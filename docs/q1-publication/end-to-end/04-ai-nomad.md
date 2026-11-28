@@ -1,31 +1,31 @@
 # 04 — AI NOMAD: End-to-End Research Plan
 
-**Working study title:** Robust perception and traversability estimation for compact outdoor mobile robots under terrain and weather variation.  
+**Working study title:** Load-aware wheel-slip estimation and safe mobility for an upright four-wheel suitcase-style mobile assistant.  
 **Status:** Proposed research; outdoor operation and field robustness are not yet demonstrated.
 
 ## 1. Research question
 
-Can a compact outdoor mobile assistant estimate traversability and detect hazards across unseen routes, surface types, illumination and weather? NOMAD is a distinct outdoor four-wheel concept, not AI HOME. Its current design target is 8–10 kg payload with a 10 kg maximum target; these are design targets, not measured performance.
+Can wheel-encoder and IMU fusion estimate wheel slip and mobility risk under changing payload and indoor/outdoor floor conditions? NOMAD is an upright premium suitcase-style mobile assistant with four integrated wheels and a retractable telescopic handle, distinct from indoor-focused AI HOME. Its restrained luggage-inspired appearance is a design objective; safety status and required disclosures must remain clear. Autonomous following and unsupervised public-space operation are not assumed.
 
 ## 2. Literature and expert review
 
-Review traversability estimation, terrain classification, outdoor SLAM, visual/depth/LiDAR perception, adverse-weather robustness, domain generalisation, uncertainty and compact mobile robotics. Seek review from robotics, field operations, terrain/agricultural engineering and safety specialists. Establish a clear operational envelope before experiments.
+Review wheel-slip estimation, encoder/IMU sensor fusion, mobile-robot state estimation, payload-dependent dynamics, floor/surface variation, uncertainty-aware mobility and safe low-speed assistance. Seek review from robotics, field operations, terrain/agricultural engineering and safety specialists. Establish a clear operational envelope before experiments.
 
 ## 3. Global real-world data plan
 
-Collect or license imagery/sensor data covering trails, grass, gravel, soil, mud, slopes, uneven ground, vegetation, puddles, wet/dry surfaces, shadows, glare and day/night. Seek multiple sites and climate zones via permission-based field partners and verified open datasets. Log weather, route, surface, sensor pose, robot speed, payload and session. Never infer traversability ground truth from appearance alone; use documented expert labels and safe physical measurements where possible.
+Collect or license synchronised wheel-encoder, IMU and (where justified) independent motion-reference data across representative indoor floors and controlled outdoor surfaces. Vary payload, speed, surface, wheel condition and controlled disturbances. Record sensor calibration, robot configuration, payload/centre of gravity, surface, speed, session and ground-truth method. Do not infer wheel slip from appearance alone; define a measurable reference using independent motion/odometry instrumentation.
 
 ## 4. Annotation
 
-Define traversable, conditionally traversable, non-traversable, obstacle and unknown classes. Annotate terrain masks/regions, hazard type, slope/roughness where measured, wetness only when observable/verified, and confidence. Preserve unknown labels. Use independent annotators and adjudication. Ground-truth sensor geometry must be calibrated.
+Define wheel-slip events and severity using an explicit physical reference and predeclared thresholds; retain continuous slip estimates where possible and preserve unknown/invalid intervals. Document encoder/IMU calibration, synchronisation, independent reference uncertainty and adjudication of ambiguous events.
 
 ## 5. Dataset splits
 
-Group by site, route, date/session and weather episode; keep repeated passes on the same route in one partition. Hold out entire routes/sites for generalisation. Avoid video-frame leakage. Freeze manifests and hashes before training and seal the final test.
+Group by physical unit, payload configuration, surface sample/site and test session. Keep repeated traversals of the same setup in one partition; hold out entire surface/site or payload conditions where feasible. Freeze manifests and hashes before model fitting and seal the final test.
 
 ## 6. Baselines and candidate methods
 
-Compare visual-only classification/segmentation, geometric/depth baseline where valid sensors exist, conventional traversability estimation and proposed multimodal uncertainty-aware fusion. Include simple rules as a sanity baseline. Exact sensor and model configurations must be recorded; a sensor modality cannot be claimed if absent from the experiment. Review model lineage/licence and hardware fit.
+Compare encoder-only, IMU-only, conventional encoder/IMU fusion, simple physics/rule-based estimation and the proposed uncertainty-aware estimator. Include a no-AI deterministic baseline. Record exact sensors, calibration, payload, firmware and model versions; do not claim a modality absent from the experiment. Review model lineage/licence and hardware fit.
 
 ## 7. Experiment matrix
 
@@ -38,7 +38,7 @@ Compare visual-only classification/segmentation, geometric/depth baseline where 
 - E7: controlled physical trials only after safety review; compare simulation and field data separately.
 - E8: edge compute, latency, memory and energy benchmark on actual hardware.
 
-Primary outcome: predeclared traversability or hazard-detection metric on held-out routes. Secondary outcomes: route completion, intervention/stuck/slip events, localisation drift, false-safe and false-hazard rates, latency and energy if measured.
+Primary outcomes: wheel-slip estimation error and event-detection performance on held-out conditions, with confidence intervals. Secondary outcomes: false-negative slip events, false alarms, state-estimation drift, stop-policy latency, intervention frequency, runtime, memory and energy where measured.
 
 ## 8. Statistical analysis
 
@@ -54,7 +54,7 @@ Provide Thai field manuals, terrain vocabulary, annotation guide, safety notices
 
 ## 11. Safety and risks
 
-Risks include slope/rollover, water ingress, loss of traction, moving vehicles/people, weather exposure and misleading safe classification. Use controlled test sites, speed limits, emergency stop, safety observer, weather stop criteria and mechanical inspection. No public-road autonomy or operation in hazardous floodwater is implied.
+Risks include tip-over under payload, wheel jam, loss of traction, uncontrolled movement on slopes, collision with people, battery/charging faults and misleading low-slip estimates. Use controlled test sites, speed limits, emergency stop, safety observer, weather stop criteria and mechanical inspection. No public-road autonomy or operation in hazardous floodwater is implied.
 
 ## 12. Deliverables
 
