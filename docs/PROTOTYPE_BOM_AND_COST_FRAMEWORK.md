@@ -108,3 +108,8 @@ Track shared tools separately from product BOMs so they are not charged six time
 - No supplier is selected and no purchase or commitment is authorized by this framework.
 
 **ภาษาไทย:** [กรอบ BOM และต้นทุนต้นแบบ 6 ผลิตภัณฑ์ (ภาษาไทย)](PROTOTYPE_BOM_AND_COST_FRAMEWORK.th.md)
+
+
+## 7. Item-level worksheets
+
+Use the [six-product BOM worksheet index](bom/README.md) to maintain one structured CSV per first-prototype scope. The worksheets separate specification, quantity, manufacturer, exact part number, country-of-origin evidence, supplier, dated price, logistics, evidence status and compatibility review. Unknown fields remain TBD. The worksheets are planning records, not selected configurations or procurement approvals.
