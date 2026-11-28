@@ -114,3 +114,5 @@ The latest repository activity confirms that the six-product register, environme
 - [Thai version](docs/PUI89_SIX_PRODUCT_ENGINEERING_GOVERNANCE_V1.0.th.md).
 
 These are proposed governance baselines. They do not establish product safety, certification, manufacturer acceptance, completed experiments or journal acceptance.
+
+- [Six-Product Item-Level BOM Worksheets](docs/bom/README.md) — six structured CSV worksheets for first-prototype scoping, part provenance, dated pricing and compatibility review. Unknown selections and costs remain TBD.
