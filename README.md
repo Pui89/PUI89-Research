@@ -106,3 +106,11 @@ The latest repository activity confirms that the six-product register, environme
 - These are repository/documentation milestones, not evidence of completed experiments, model benchmarks, physical integration, field validation or certification.
 
 **Portfolio boundary:** exactly six active products. Shared AI Core is common infrastructure, not a seventh product. Extreme Flood Rescue AI and the former Sentinel narcotics/X-ray screening scope are excluded from the active portfolio.
+
+
+## Portfolio-wide engineering governance (28 November 2026)
+
+- [Six-Product Engineering Governance](docs/PUI89_SIX_PRODUCT_ENGINEERING_GOVERNANCE_V1.0.md) — common requirements, human approval, evidence maturity, manufacturing readiness, standards, free-tool/model controls and change governance.
+- [Thai version](docs/PUI89_SIX_PRODUCT_ENGINEERING_GOVERNANCE_V1.0.th.md).
+
+These are proposed governance baselines. They do not establish product safety, certification, manufacturer acceptance, completed experiments or journal acceptance.
