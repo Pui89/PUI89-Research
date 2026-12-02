@@ -138,3 +138,12 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English matrix](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.md).
 
 โมเดลและข้อมูลทุกชนิดยังเป็น Candidate จนกว่าจะตรวจสอบสิทธิ์เชิงพาณิชย์ Provenance และประเทศต้นกำเนิด/การควบคุมที่ไม่ขัดต่อนโยบาย ไม่มีการกล่าวอ้างผล Benchmark หรือการ Validate ผลิตภัณฑ์
+
+
+## ทะเบียนชุดข้อมูลและหลักฐานภาพจริงทั้ง 6 ผลิตภัณฑ์ — v0.1
+
+- [ทะเบียนภาษาไทยและขั้นตอนดำเนินงาน](docs/PUI89_SIX_PRODUCT_DATASET_REAL_IMAGE_EVIDENCE_REGISTER_V0.1.th.md).
+- [English register](docs/PUI89_SIX_PRODUCT_DATASET_REAL_IMAGE_EVIDENCE_REGISTER_V0.1.md).
+- CSV Template ว่างแยกตามผลิตภัณฑ์ทั้ง 6 อยู่ใน [datasets/register/](datasets/register/)
+
+ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
