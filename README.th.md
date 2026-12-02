@@ -68,7 +68,7 @@ PUI89-Research มุ่งศึกษาปัญญาประดิษฐ�
 - [แนวทางตรวจสอบและ Benchmark ระบบรับรู้ 360 องศา](docs/q1-publication/360_DEGREE_PERCEPTION_VALIDATION_PROTOCOL.md) — การวัดพื้นที่ครอบคลุม Calibration, Sensor Fusion, Fault Injection, ตัวชี้วัดทั้ง 6 โครงการ และการทดสอบ Edge AI
 - [แผนการพัฒนาด้วยเทคโนโลยี Free/Open Source](docs/q1-publication/FREE_OPEN_SOURCE_IMPLEMENTATION_PLAN.md) — แผนวิจัย Q1 แยก 6 เรื่อง เครื่องมือที่แนะนำ วิธีเปรียบเทียบ Ablation ตัวชี้วัด และขั้นตอนการพัฒนา
 - [เครื่องมือวิจัยขนาดเล็ก](research_tools/README.md) — เครื่องมือตรวจสอบ Data Leakage และบันทึกการทดลองที่ไม่ต้องติดตั้งไลบรารีภายนอก
-- [แนวทางผลิตวิดีโอภายในเครื่องด้วย FreeCut](docs/FREECUT_LOCAL_VIDEO_PRODUCTION_WORKFLOW.md) — Workflow ตัดต่อวิดีโอผ่าน Browser แบบ Local-first สำหรับสื่อวิจัยและผลิตภัณฑ์ทั้ง 7 รายการ โดยแยกจากหลักฐานวิจัย เครื่องมือทดลอง และการตรวจสอบผล
+- [แนวทางผลิตวิดีโอภายในเครื่องด้วย FreeCut](docs/FREECUT_LOCAL_VIDEO_PRODUCTION_WORKFLOW.md) — Workflow ตัดต่อวิดีโอผ่าน Browser แบบ Local-first สำหรับสื่อวิจัยและผลิตภัณฑ์ทั้ง 6 รายการ โดยแยกจากหลักฐานวิจัย เครื่องมือทดลอง และการตรวจสอบผล
 - [โครงการเตรียมผลงานวิจัยเพื่อส่งวารสาร Q1](docs/q1-publication/README.md) — ขั้นตอนและเกณฑ์หลักฐานร่วมสำหรับทั้ง 6 โครงการ
 - [กรอบการศึกษาวิจัยทั้ง 6 โครงการ](docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md) — คำถามวิจัย วิธีทดลอง Baseline ตัวชี้วัด และขอบเขตการตรวจสอบ
 - [มาตรฐานต้นฉบับและสถิติ](docs/q1-publication/MANUSCRIPT_AND_STATISTICAL_STANDARD.md) — การทบทวนวรรณกรรม การออกแบบสถิติ การทำซ้ำผล จริยธรรม และการตรวจสอบวารสาร
@@ -110,3 +110,31 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English version](docs/PUI89_SIX_PRODUCT_ENGINEERING_GOVERNANCE_V1.0.md).
 
 เอกสารนี้เป็นกรอบกำกับดูแลที่เสนอ ไม่ใช่หลักฐานว่าผลิตภัณฑ์ปลอดภัย ได้รับการรับรอง ผู้ผลิตยอมรับ ทดลองเสร็จ หรือได้รับการตอบรับตีพิมพ์
+
+
+## กรอบวิศวกรรมหลักของ PUI89
+
+- [PUI89 Master Engineering Baseline v1.0](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.th.md) — กรอบวิศวกรรมร่วมสำหรับผลิตภัณฑ์ทั้ง 6 รายการ ครอบคลุมงาน AI/Perception ฮาร์ดแวร์และวัสดุ ตัวชี้วัดหลักฐาน ความปลอดภัย การทดสอบยืนยัน และ milestone
+- [English version](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.md).
+
+
+## เอกสารข้อกำหนดผลิตภัณฑ์ (PRS) — v0.1
+
+เอกสารข้อกำหนดเสนอเพื่อให้เจ้าของโครงการทบทวน ครบทั้ง 6 ผลิตภัณฑ์ ค่า metric AI เป็นเป้าหมายวิจัยเบื้องต้น ส่วนขีดจำกัดทางกายภาพยังเป็น TBD จนกว่าจะกำหนด configuration วิเคราะห์ความเสี่ยง และอนุมัติ protocol การทดสอบ เอกสารไม่ได้ยืนยันว่ามีต้นแบบหรือผ่านการทดสอบแล้ว
+
+| ผลิตภัณฑ์ | English PRS | ภาษาไทย |
+|---|---|---|
+| Coconut Harvest AI | [PRS](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.th.md) |
+| Sentinel Robot Dog | [PRS](docs/prs/PUI89_SENTINEL_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_SENTINEL_PRS_V0.1.th.md) |
+| AI HOME | [PRS](docs/prs/PUI89_AI_HOME_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_HOME_PRS_V0.1.th.md) |
+| AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
+| AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
+| AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
+
+
+## เมทริกซ์ความสามารถ AI และการประเมินโมเดลทั้ง 6 ผลิตภัณฑ์ — v0.1
+
+- [เมทริกซ์ภาษาไทย](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.th.md) — งาน AI รายผลิตภัณฑ์ ความต้องการภาพ/วิดีโอ กลุ่มวิธีการที่อาจใช้ Metric ระดับ Compute การจัดการความล้มเหลว การตรวจสิทธิ์/ต้นกำเนิด และประตูการทดสอบยืนยัน
+- [English matrix](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.md).
+
+โมเดลและข้อมูลทุกชนิดยังเป็น Candidate จนกว่าจะตรวจสอบสิทธิ์เชิงพาณิชย์ Provenance และประเทศต้นกำเนิด/การควบคุมที่ไม่ขัดต่อนโยบาย ไม่มีการกล่าวอ้างผล Benchmark หรือการ Validate ผลิตภัณฑ์
