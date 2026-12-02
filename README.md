@@ -120,3 +120,17 @@ These are proposed governance baselines. They do not establish product safety, c
 
 - [PUI89 Master Engineering Baseline v1.0](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.md) — portfolio-wide engineering reference for the six active products, AI/perception task families, hardware and material requirements, evidence metrics, safety, validation and stage gates.
 - [ภาษาไทย](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.th.md).
+
+
+## Product Requirements Specifications (PRS) — v0.1
+
+Proposed, owner-review-required requirements for the six active products. AI metrics are provisional research targets; physical limits remain TBD until configuration, risk analysis and approved protocols exist. No prototype or validation is implied.
+
+| Product | English PRS | ภาษาไทย |
+|---|---|---|
+| Coconut Harvest AI | [PRS](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.th.md) |
+| Sentinel Robot Dog | [PRS](docs/prs/PUI89_SENTINEL_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_SENTINEL_PRS_V0.1.th.md) |
+| AI HOME | [PRS](docs/prs/PUI89_AI_HOME_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_HOME_PRS_V0.1.th.md) |
+| AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
+| AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
+| AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
