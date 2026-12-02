@@ -68,7 +68,7 @@ PUI89-Research มุ่งศึกษาปัญญาประดิษฐ�
 - [แนวทางตรวจสอบและ Benchmark ระบบรับรู้ 360 องศา](docs/q1-publication/360_DEGREE_PERCEPTION_VALIDATION_PROTOCOL.md) — การวัดพื้นที่ครอบคลุม Calibration, Sensor Fusion, Fault Injection, ตัวชี้วัดทั้ง 6 โครงการ และการทดสอบ Edge AI
 - [แผนการพัฒนาด้วยเทคโนโลยี Free/Open Source](docs/q1-publication/FREE_OPEN_SOURCE_IMPLEMENTATION_PLAN.md) — แผนวิจัย Q1 แยก 6 เรื่อง เครื่องมือที่แนะนำ วิธีเปรียบเทียบ Ablation ตัวชี้วัด และขั้นตอนการพัฒนา
 - [เครื่องมือวิจัยขนาดเล็ก](research_tools/README.md) — เครื่องมือตรวจสอบ Data Leakage และบันทึกการทดลองที่ไม่ต้องติดตั้งไลบรารีภายนอก
-- [แนวทางผลิตวิดีโอภายในเครื่องด้วย FreeCut](docs/FREECUT_LOCAL_VIDEO_PRODUCTION_WORKFLOW.md) — Workflow ตัดต่อวิดีโอผ่าน Browser แบบ Local-first สำหรับสื่อวิจัยและผลิตภัณฑ์ทั้ง 7 รายการ โดยแยกจากหลักฐานวิจัย เครื่องมือทดลอง และการตรวจสอบผล
+- [แนวทางผลิตวิดีโอภายในเครื่องด้วย FreeCut](docs/FREECUT_LOCAL_VIDEO_PRODUCTION_WORKFLOW.md) — Workflow ตัดต่อวิดีโอผ่าน Browser แบบ Local-first สำหรับสื่อวิจัยและผลิตภัณฑ์ทั้ง 6 รายการ โดยแยกจากหลักฐานวิจัย เครื่องมือทดลอง และการตรวจสอบผล
 - [โครงการเตรียมผลงานวิจัยเพื่อส่งวารสาร Q1](docs/q1-publication/README.md) — ขั้นตอนและเกณฑ์หลักฐานร่วมสำหรับทั้ง 6 โครงการ
 - [กรอบการศึกษาวิจัยทั้ง 6 โครงการ](docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md) — คำถามวิจัย วิธีทดลอง Baseline ตัวชี้วัด และขอบเขตการตรวจสอบ
 - [มาตรฐานต้นฉบับและสถิติ](docs/q1-publication/MANUSCRIPT_AND_STATISTICAL_STANDARD.md) — การทบทวนวรรณกรรม การออกแบบสถิติ การทำซ้ำผล จริยธรรม และการตรวจสอบวารสาร
@@ -110,3 +110,9 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English version](docs/PUI89_SIX_PRODUCT_ENGINEERING_GOVERNANCE_V1.0.md).
 
 เอกสารนี้เป็นกรอบกำกับดูแลที่เสนอ ไม่ใช่หลักฐานว่าผลิตภัณฑ์ปลอดภัย ได้รับการรับรอง ผู้ผลิตยอมรับ ทดลองเสร็จ หรือได้รับการตอบรับตีพิมพ์
+
+
+## กรอบวิศวกรรมหลักของ PUI89
+
+- [PUI89 Master Engineering Baseline v1.0](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.th.md) — กรอบวิศวกรรมร่วมสำหรับผลิตภัณฑ์ทั้ง 6 รายการ ครอบคลุมงาน AI/Perception ฮาร์ดแวร์และวัสดุ ตัวชี้วัดหลักฐาน ความปลอดภัย การทดสอบยืนยัน และ milestone
+- [English version](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.md).
