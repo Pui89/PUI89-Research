@@ -130,3 +130,11 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
 | AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
 | AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
+
+
+## เมทริกซ์ความสามารถ AI และการประเมินโมเดลทั้ง 6 ผลิตภัณฑ์ — v0.1
+
+- [เมทริกซ์ภาษาไทย](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.th.md) — งาน AI รายผลิตภัณฑ์ ความต้องการภาพ/วิดีโอ กลุ่มวิธีการที่อาจใช้ Metric ระดับ Compute การจัดการความล้มเหลว การตรวจสิทธิ์/ต้นกำเนิด และประตูการทดสอบยืนยัน
+- [English matrix](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.md).
+
+โมเดลและข้อมูลทุกชนิดยังเป็น Candidate จนกว่าจะตรวจสอบสิทธิ์เชิงพาณิชย์ Provenance และประเทศต้นกำเนิด/การควบคุมที่ไม่ขัดต่อนโยบาย ไม่มีการกล่าวอ้างผล Benchmark หรือการ Validate ผลิตภัณฑ์
