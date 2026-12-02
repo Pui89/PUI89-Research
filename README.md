@@ -134,3 +134,11 @@ Proposed, owner-review-required requirements for the six active products. AI met
 | AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
 | AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
 | AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
+
+
+## Six-Product AI Capability & Model Evaluation Matrix — v0.1
+
+- [English matrix](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.md) — product-by-product AI tasks, image/video evidence needs, candidate method families, metrics, compute tiers, failure handling, rights/origin gates and validation stages.
+- [เมทริกซ์ภาษาไทย](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.th.md).
+
+All models and data remain candidates until exact commercial-use rights, provenance and non-China origin/control are verified. No benchmark or product validation is claimed.
