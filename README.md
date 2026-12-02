@@ -142,3 +142,12 @@ Proposed, owner-review-required requirements for the six active products. AI met
 - [เมทริกซ์ภาษาไทย](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.th.md).
 
 All models and data remain candidates until exact commercial-use rights, provenance and non-China origin/control are verified. No benchmark or product validation is claimed.
+
+
+## Dataset & Real-Image Evidence Register — v0.1
+
+- [English register and workflow](docs/PUI89_SIX_PRODUCT_DATASET_REAL_IMAGE_EVIDENCE_REGISTER_V0.1.md).
+- [ทะเบียนภาษาไทย](docs/PUI89_SIX_PRODUCT_DATASET_REAL_IMAGE_EVIDENCE_REGISTER_V0.1.th.md).
+- Six product-specific, header-only CSV templates are in [datasets/register/](datasets/register/).
+
+The register contains no acquired images/videos. Rights, commercial ML permission, non-China origin/control, privacy, SHA-256 and annotation/split evidence must be reviewed per asset before use.
