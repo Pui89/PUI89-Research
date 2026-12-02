@@ -116,3 +116,17 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 - [PUI89 Master Engineering Baseline v1.0](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.th.md) — กรอบวิศวกรรมร่วมสำหรับผลิตภัณฑ์ทั้ง 6 รายการ ครอบคลุมงาน AI/Perception ฮาร์ดแวร์และวัสดุ ตัวชี้วัดหลักฐาน ความปลอดภัย การทดสอบยืนยัน และ milestone
 - [English version](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.md).
+
+
+## เอกสารข้อกำหนดผลิตภัณฑ์ (PRS) — v0.1
+
+เอกสารข้อกำหนดเสนอเพื่อให้เจ้าของโครงการทบทวน ครบทั้ง 6 ผลิตภัณฑ์ ค่า metric AI เป็นเป้าหมายวิจัยเบื้องต้น ส่วนขีดจำกัดทางกายภาพยังเป็น TBD จนกว่าจะกำหนด configuration วิเคราะห์ความเสี่ยง และอนุมัติ protocol การทดสอบ เอกสารไม่ได้ยืนยันว่ามีต้นแบบหรือผ่านการทดสอบแล้ว
+
+| ผลิตภัณฑ์ | English PRS | ภาษาไทย |
+|---|---|---|
+| Coconut Harvest AI | [PRS](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.th.md) |
+| Sentinel Robot Dog | [PRS](docs/prs/PUI89_SENTINEL_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_SENTINEL_PRS_V0.1.th.md) |
+| AI HOME | [PRS](docs/prs/PUI89_AI_HOME_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_HOME_PRS_V0.1.th.md) |
+| AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
+| AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
+| AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
