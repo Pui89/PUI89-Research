@@ -103,7 +103,7 @@ PUI89 policy:
 
 **Real-world data and geometry**
 - Prioritise genuine orchard photographs/video showing whole trees, crowns, bunches and fruit at varied viewpoints, distances, lighting and weather.
-- Explicitly capture tall and high-in-canopy coconuts. Target a documented 0–30 m image-observation distance/height coverage where safely obtainable; an initial 0–20 m subset is acceptable if each range is measured and clearly reported. These are dataset-coverage targets, not validated robot reach or operating limits.
+- Explicitly capture tall trees and coconuts high in the canopy. Target documented tree/canopy-height coverage up to 0–30 m where safely obtainable; an initial 0–20 m height subset is acceptable if measured and clearly reported. Record camera-to-target distance as a separate field rather than treating it as tree height. These are dataset-coverage targets, not validated robot reach or operating limits.
 - Record tree height, camera-to-target distance, lens/FOV, viewpoint, date, orchard/site, scale reference and measurement method. Do not label metric height from visual impression.
 - Preserve natural orchard conditions, including grass/weeds, realistic 5–7 m tree spacing where representative, and varied backgrounds. Avoid synthetic-only evidence for final claims.
 - Use four-class expert annotation, inter-annotator agreement, adjudication, group/site/tree-aware train/validation/test splits and leakage checks.
