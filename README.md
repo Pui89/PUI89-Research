@@ -153,3 +153,11 @@ All models and data remain candidates until exact commercial-use rights, provena
 - Six product-specific, header-only CSV templates are in [datasets/register/](datasets/register/).
 
 The register contains no acquired images/videos. Rights, commercial ML permission, non-China origin/control, privacy, SHA-256 and annotation/split evidence must be reviewed per asset before use.
+
+## 2027–2028 research alignment
+
+The research programme supports the six active products with two candidate study tracks per product (12 topics total). Candidate directions include: uncertainty-aware four-stage coconut maturity assessment and reachability-aware crane-arm harvesting; quadruped balance recovery, terrain adaptation and evidence-grounded inspection; privacy-preserving indoor multimodal hazard awareness; adaptive wheel–terrain interaction and predictive mobility; evidence-grounded multimodal temporal road/flood hazard world modelling; and uncertainty-aware flood perception plus action-conditioned mild-hybrid two-wheel mobility modelling.
+
+These are research directions, not confirmed novelty, completed experiments, validated results or guaranteed Q1 publications. Each study must independently establish its literature gap, permitted data, baseline, protocol, metrics, statistical plan, limitations and reproducibility package. Use only resources whose commercial-use rights and provenance are verified and which satisfy PUI89's origin restrictions. Candidate resources remain HOLD until checked.
+
+**Research-to-product boundary:** research outputs may inform product requirements, but no model or method becomes an approved product capability until engineering integration, safety review and product-specific verification are documented.
