@@ -4,7 +4,9 @@
 
 ## 1. Programme architecture
 
-PUI89 has exactly six active product programmes, supported by the Shared AI Core as common infrastructure—not a seventh product. Each product has two candidate research topics, for 12 topics total. Research outputs inform product requirements but do not automatically become approved product capabilities.
+**Canonical title register:** [PUI89 Twelve-Paper Research Title Register](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_TWELVE_PAPER_TITLE_REGISTER.md). Preserve recovered wording and do not invent the missing AI NOMAD Paper 2 title.
+
+PUI89 has exactly six active product programmes, supported by the Shared AI Core as common infrastructure—not a seventh product. Each product has two research-topic slots, for 12 slots total. The recovered-title register contains 11 recovered/working titles and one unrecovered AI NOMAD Paper 2 title; preserve this gap explicitly and do not invent the missing title. Research outputs inform product requirements but do not automatically become approved product capabilities.
 
 ## 2. Twelve reusable engineering systems
 
@@ -28,54 +30,54 @@ These systems are shared design capabilities. They must be implemented only wher
 ### Product 1 — Coconut Harvest AI
 **System priorities:** four-stage maturity perception; 3D fruit/bunch localization; height/reachability estimation; crane-arm workspace and collision checking; safe cutting-point and trajectory planning; orchard mapping; human-supervised harvesting; load and energy monitoring.
 
-**Research Topic 1:** Grounded, Uncertainty-Aware VLM for Four-Stage Coconut Maturity Assessment.
+**Paper 1 (recovered title; verify against the original sent copy):** Grounded and Uncertainty-Aware Vision-Language Models for Four-Stage Coconut Maturity Assessment Across Unseen Orchards.
 
-**Research Topic 2:** 3D Fruit Localization and Safe Robotic Harvest Planning.
+**Paper 2 (recovered title; verify against the original sent copy):** Uncertainty-Aware 3D Coconut Localization and Harvest-Readiness Estimation for Robotic Harvesting Across Unseen Orchards.
 
 **Constraints:** ground-based crane/robotic arm; no tree climbing. Four classes are Young Green, Mature Green, Yellow and Brown; do not classify by colour alone. 0–30 m is a research/design reach target; 0–20 m is acceptable for staged evaluation. Neither is verified performance.
 
 ### Product 2 — PUI89 Sentinel
 **System priorities:** disturbance-aware quadruped balance; gait and foothold adaptation; terrain classification; obstacle negotiation; fall recovery; predictive actuator/mechanical fault detection; energy-aware locomotion; supervised mission planning; 3D mapping and inspection evidence.
 
-**Research Topic 3:** Adaptive Quadruped Locomotion and Terrain Interaction.
+**Paper 1 (recovered title; verify against the original sent copy):** Open-Set Multimodal Perception and Evidence-Grounded Anomaly Detection for All-Terrain Robotic Inspection.
 
-**Research Topic 4:** Balance Recovery and Predictive Failure-Aware Control.
+**Paper 2 (recovered title; verify against the original sent copy):** Uncertainty-Aware Multimodal Perception for Autonomous Mobile Inspection in Challenging Outdoor Environments: A Framework for Quadruped Inspection Robots.
 
 **Constraints:** retain four-legged quadruped architecture. No morphobot conversion. Narcotics detection, X-ray screening and enforcement are out of scope. Hazardous missions require human supervision.
 
 ### Product 3 — AI HOME
 **System priorities:** privacy-preserving RGB/depth/thermal fusion; indoor 3D spatial understanding; doorway/lift/corridor navigation; human-safe obstacle handling; smoke/heat/environmental hazard awareness; fall/unusual-event detection as decision support; evidence-linked local alerts; offline operation and privacy threat modelling.
 
-**Research Topic 5:** Privacy-Preserving Multimodal Indoor Safety Perception.
+**Paper 1 (recovered title; verify against the original sent copy):** Privacy-Aware Multimodal Perception for Intelligent Indoor Assistive Robots.
 
-**Research Topic 6:** Uncertainty-Aware Human-Safe Navigation and Event Reasoning.
+**Paper 2 (recovered title; verify against the original sent copy):** Privacy-Preserving Edge Intelligence for Human-Centred Indoor Assistive Robotics.
 
 **Constraints:** initial target is condominium common areas such as lobbies and corridors. No face identification, resident scoring, enforcement, intrusive surveillance or remote camera activation. No medical diagnosis or guaranteed emergency detection claims.
 
 ### Product 4 — AI NOMAD
 **System priorities:** adaptive wheel–terrain interaction; slip/traction estimation; ramp and threshold negotiation; predictive obstacle avoidance; payload-aware stability; local mapping; human-following at safe distance; battery-aware planning; quiet operation and modular serviceability.
 
-**Research Topic 7:** Learning Adaptive Wheel–Terrain Interaction.
+**Paper 1 (recovered title; verify against the original sent copy):** Risk-Aware Multimodal Perception for Human-Aware Navigation in Intelligent Outdoor Mobile Assistive Robots.
 
-**Research Topic 8:** Predictive Mobility and Payload-Aware World Models.
+**Paper 2 title: NOT RECOVERED — do not invent.** Source retrieval is required. Candidate research direction (not an official title): learning adaptive wheel–terrain interaction and predictive mobility under payload and terrain uncertainty.
 
 **Constraints:** compact upright/vertical body, four small integrated wheels, Deep Navy + Electric Cyan. 8–9 kg is a proposed target only until CAD, verified BOM and physical measurement. Not a quadruped, bodyguard or bulky conventional luggage product.
 
 ### Product 5 — PUI89 AI Global SUV
 **System priorities:** evidence-grounded temporal road/flood world model; calibrated uncertainty and conservative warnings; all-terrain condition awareness; petrol-primary Full HEV energy optimization; battery/thermal health; predictive maintenance; climate/water-ingress durability; modular diagnostics; global serviceability; cabin comfort/privacy and digital-twin-supported verification.
 
-**Research Topic 9:** Evidence-Grounded Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence.
+**Paper 1 (working title; verify exact submitted wording):** Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence.
 
-**Research Topic 10:** ECHO-Safe Evidence-Conditioned Self-Challenging Intelligence.
+**Paper 2 (working title; verify exact submitted wording):** ECHO-Safe Evidence-Conditioned Self-Challenging Intelligence.
 
 **Constraints:** five-seat luxury SUV; petrol-primary Full HEV, not PHEV; RWD-first with AWD under study. AI is advisory-only and must not directly command steering, throttle or braking. Engine, mass, payload, GVWR, wading and climate figures remain targets unless formally specified and tested.
 
 ### Product 6 — PUI89 AI Step-Through Scooter
 **System priorities:** road/wet-surface perception; flood hazard and water-depth estimation with uncertainty; conservative rider warnings; predictive hazard assessment; engine/electric-assist energy coordination; battery/motor thermal monitoring; water-ingress protection; corrosion resistance; durable serviceable design and low-maintenance diagnostics.
 
-**Research Topic 11:** Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Risk Assessment and Adaptive Rider Assistance.
+**Paper 1 (working title; verify exact submitted wording):** Uncertainty-Aware Multimodal Flood-Hazard Perception & Water-Depth Estimation for Risk Assessment and Adaptive Rider Assistance.
 
-**Research Topic 12:** Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers.
+**Paper 2 (working title; verify exact submitted wording):** Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers.
 
 **Constraints:** petrol-primary Mild Hybrid with electric assist, not battery-electric-only. 20 cm water depth is a design/validation target only, not a safe crossing recommendation or verified capability. AI is advisory-only and must not command steering, throttle or braking.
 
