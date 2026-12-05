@@ -119,3 +119,6 @@ A document, plan, PR or simulation does not by itself establish implementation o
 ## 8. Programme-level definition of progress
 
 Progress is measured by verified requirements, rights-cleared data, reproducible baselines, tested interfaces, documented failures, simulation evidence, physical evidence when hardware exists, maintainability and user/customer evidence—not by the number of models, commits or marketing claims.
+
+
+**Canonical title register:** [PUI89 Twelve-Paper Research Title Register](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_TWELVE_PAPER_TITLE_REGISTER.md). Preserve recovered wording and do not invent the missing AI NOMAD Paper 2 title.
