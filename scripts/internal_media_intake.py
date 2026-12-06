@@ -22,7 +22,7 @@ ALLOWED_LICENSE_MARKERS = (
 BLOCKED_LICENSE_MARKERS = ("cc-by-nd", "cc-by-nc-nd", "all rights reserved", "unknown", "proprietary")
 
 def license_allowed(value: str, research_permission: bool) -> tuple[bool, str]:
-    text = re.sub(r"\\s+", "-", (value or "").strip().lower().replace("_", "-"))
+    text = re.sub(r"\s+", "-", (value or "").strip().lower().replace("_", "-"))
     if not research_permission:
         return False, "research_permission_not_explicit"
     if not text:
