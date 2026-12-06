@@ -5,7 +5,7 @@ Downloads only explicitly listed assets. It does not crawl arbitrary sites.
 No commercial/product use is permitted for this internal-only collection.
 """
 from __future__ import annotations
-import argparse, hashlib, json, mimetypes, os, pathlib, sys, urllib.error, urllib.request
+import argparse, hashlib, json, pathlib, re, sys, urllib.request
 
 ALLOWED_PRODUCTS = {
     "coconut_harvest_ai", "sentinel", "ai_home", "ai_nomad",
@@ -22,7 +22,7 @@ ALLOWED_LICENSE_MARKERS = (
 BLOCKED_LICENSE_MARKERS = ("cc-by-nd", "cc-by-nc-nd", "all rights reserved", "unknown", "proprietary")
 
 def license_allowed(value: str, research_permission: bool) -> tuple[bool, str]:
-    text = (value or "").strip().lower().replace("_", "-")
+    text = re.sub(r"\\s+", "-", (value or "").strip().lower().replace("_", "-"))
     if not research_permission:
         return False, "research_permission_not_explicit"
     if not text:
@@ -40,7 +40,7 @@ def main() -> int:
     parser.add_argument("--max-total-mb", type=int, default=430)
     parser.add_argument("--max-file-mb", type=int, default=100)
     args = parser.parse_args()
-    manifest = json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
+    if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):\n        raise SystemExit("Hard limits: max-total-mb 1..430; max-file-mb 1..100")\n    manifest = json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
     if manifest.get("policy") != "INTERNAL_RESEARCH_ONLY":
         raise SystemExit("Manifest policy must be INTERNAL_RESEARCH_ONLY")
     assets = manifest.get("assets", [])
