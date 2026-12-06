@@ -40,7 +40,9 @@ def main() -> int:
     parser.add_argument("--max-total-mb", type=int, default=430)
     parser.add_argument("--max-file-mb", type=int, default=100)
     args = parser.parse_args()
-    if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):\n        raise SystemExit("Hard limits: max-total-mb 1..430; max-file-mb 1..100")\n    manifest = json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
+    if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):
+        raise SystemExit("Hard limits: max-total-mb 1..430; max-file-mb 1..100")
+    manifest = json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
     if manifest.get("policy") != "INTERNAL_RESEARCH_ONLY":
         raise SystemExit("Manifest policy must be INTERNAL_RESEARCH_ONLY")
     assets = manifest.get("assets", [])
