@@ -124,3 +124,7 @@ PUI89 มีผลิตภัณฑ์ active จำนวน 6 รายกา
 
 
 **ทะเบียนชื่อหัวข้ออ้างอิงหลัก:** [PUI89 Twelve-Paper Research Title Register](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_TWELVE_PAPER_TITLE_REGISTER.md) ต้องรักษาชื่อที่กู้คืนได้ และห้ามแต่งชื่อ Paper 2 ของ NOMAD แทนข้อมูลที่ยังขาด
+
+## 9. ทะเบียนช่องว่างและการควบคุมการดำเนินงาน
+
+ใช้ [ทะเบียนช่องว่างและการยกระดับ 6 ผลิตภัณฑ์ v1.0](PUI89_SIX_PRODUCT_GAP_AND_UPGRADE_REGISTER_V1.0.th.md) สำหรับช่องว่างหลักฐานรายผลิตภัณฑ์ สัญญาคุณภาพงานวิจัย 12 หัวข้อ รากฐานร่วม การตัดสินใจ ADD/IMPROVE/DELETE/REDUCE โอกาสระยะยาวแบบมีเงื่อนไข และ Roadmap P0–P7 เอกสารนี้เป็นส่วนเสริมสำหรับวางแผน ไม่ใช้แทนทะเบียนผลิตภัณฑ์ ทะเบียนชื่อบทความ 12 หัวข้อ Annotation Ontology หรือสถาปัตยกรรม Shared AI Core
