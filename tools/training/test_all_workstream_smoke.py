@@ -1,5 +1,8 @@
 """Tests for the 12-route synthetic-only smoke benchmark."""
 import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_all_synthetic_smoke import run_smoke
 
 class AllWorkstreamSmokeTests(unittest.TestCase):
