@@ -161,3 +161,10 @@ The research programme supports the six active products with two candidate study
 These are research directions, not confirmed novelty, completed experiments, validated results or guaranteed Q1 publications. Each study must independently establish its literature gap, permitted data, baseline, protocol, metrics, statistical plan, limitations and reproducibility package. Use only resources whose commercial-use rights and provenance are verified and which satisfy PUI89's origin restrictions. Candidate resources remain HOLD until checked.
 
 **Research-to-product boundary:** research outputs may inform product requirements, but no model or method becomes an approved product capability until engineering integration, safety review and product-specific verification are documented.
+
+## Unified System Upgrade Master Plan (2027–2028)
+
+- [Six-Product × Twelve-Research-Topic System Upgrade Master Plan](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.md)
+- The Thai edition is available [here](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.th.md).
+
+This proposed plan maps 12 reusable engineering systems to the six active products and 12 candidate research topics, with interfaces, evaluation gates, metrics and governance constraints. It does not claim implementation, novelty, validation or Q1 acceptance.
