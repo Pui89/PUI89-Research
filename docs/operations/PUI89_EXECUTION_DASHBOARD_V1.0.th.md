@@ -3,7 +3,8 @@
 
 แผนปฏิบัติการ: [PUI89 Maximum-Speed Execution System](PUI89_MAXIMUM_SPEED_EXECUTION_SYSTEM_V1.0.th.md)  
 ทะเบียนงาน CSV: [PUI89 Master Task Register](PUI89_MASTER_TASK_REGISTER_V1.0.csv)  
-แฟ้มตรวจสอบสิทธิ์มะพร้าว DOA: [โครงการ 2359 และ 2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.th.md)
+แฟ้มตรวจสอบสิทธิ์มะพร้าว DOA: [โครงการ 2359 และ 2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.th.md)  
+แผนวิจัย 12 หัวข้อ: [ภาษาไทย](../research/PUI89_TWELVE_WORKSTREAM_RESEARCH_EXECUTION_BLUEPRINT_V1.0.th.md) | [English](../research/PUI89_TWELVE_WORKSTREAM_RESEARCH_EXECUTION_BLUEPRINT_V1.0.md)
 
 > กติกาความถูกต้อง: Dashboard นี้เป็นเครื่องมือติดตาม ไม่ใช่การอ้างว่าผลิตภัณฑ์สร้างเสร็จหรือบทความเสร็จแล้ว ไม่มีรายการใดเป็น Tested หรือ Validated หากไม่มีหลักฐานทดสอบที่เชื่อมโยงได้
 
