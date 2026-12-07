@@ -2,7 +2,8 @@
 **Version:** 1.0 | **Updated:** 2026-12-08 | **Portfolio:** 6 products + 12 research workstreams
 
 Operating plan: [Maximum-Speed Execution System](PUI89_MAXIMUM_SPEED_EXECUTION_SYSTEM_V1.0.md)  
-Machine-readable register: [Master Task Register CSV](PUI89_MASTER_TASK_REGISTER_V1.0.csv)
+Machine-readable register: [Master Task Register CSV](PUI89_MASTER_TASK_REGISTER_V1.0.csv)  
+DOA coconut rights dossier: [Records 2359 and 2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.md)
 
 > Truth rule: This is a control dashboard, not a claim that products are built or papers are complete. No item is marked Tested or Validated without linked evidence.
 
@@ -35,7 +36,7 @@ Status key: PROPOSED = concept/target; SPECIFIED = requirements/direction record
 
 | ID | Product | Planning status | Immediate next verifiable deliverable | Main gate / blocker |
 |---|---|---|---|---|
-| P01 | Coconut | SPECIFIED | Literature-gap matrix and DOA 2359/2361 source-and-rights dossier | G1 original media/licensor not confirmed |
+| P01 | Coconut | SPECIFIED | Literature-gap matrix and source-and-rights dossier; see [DOA 2359/2361 dossier](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.md) | G1 original media/licensor not confirmed |
 | P02 | Coconut | PROPOSED | Detection/counting/localisation labels, 3D ground-truth protocol and metrics | G1 dataset rights; ground-truth availability |
 | P03 | AI HOME | SPECIFIED | Privacy-first taxonomy, scenario matrix and benchmark protocol | G1 lawful indoor data and consent |
 | P04 | AI HOME | PROPOSED | Human-aware navigation and uncertainty-triggered safe-hold hypotheses and metrics | G1 indoor data; G3 human safety |
