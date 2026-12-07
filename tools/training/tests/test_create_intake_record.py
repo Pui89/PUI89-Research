@@ -60,7 +60,6 @@ class IntakeHelperTests(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_rejects_missing_asset(self):
-        result=self.command(asset_unused="x") if False else None
         missing=self.root/"missing.bin"
         cmd=self.command()
         cmd_args=cmd.args
