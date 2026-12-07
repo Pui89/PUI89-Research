@@ -1,0 +1,70 @@
+{
+  "report_type": "SYNTHETIC_ONLY_NOT_PRODUCT_VALIDATION",
+  "method": "Local smoke simulation of the PUI89 baseline algorithms using generated numeric feature vectors; no real product data.",
+  "routes_passed": 12,
+  "routes_failed": 0,
+  "split_per_route": {
+    "train": 20,
+    "validation": 6,
+    "test": 6
+  },
+  "classification": {
+    "P01": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P03": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P04": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P05": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P06": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P07": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P08": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    },
+    "P10": {
+      "test_accuracy": 1,
+      "test_macro_f1": 1
+    }
+  },
+  "regression": {
+    "P02": {
+      "test_mae": 0.001768746167399736,
+      "test_rmse": 0.0017756294800103367
+    },
+    "P09": {
+      "test_mae": 0.001768746167399736,
+      "test_rmse": 0.0017756294800103367
+    },
+    "P11": {
+      "test_mae": 0.001768746167399736,
+      "test_rmse": 0.0017756294800103367
+    },
+    "P12": {
+      "test_mae": 0.001768746167399736,
+      "test_rmse": 0.0017756294800103367
+    }
+  },
+  "limitations": [
+    "Generated feature vectors only; not real images, video, depth, LiDAR, IMU or vehicle data.",
+    "All synthetic examples are deliberately separable/linear to test training code mechanics.",
+    "Perfect classification metrics are an artifact of the synthetic construction and must not be interpreted as product accuracy.",
+    "No real dataset was ingested; no PUI89 real-world model training or product validation has occurred.",
+    "Repository smoke runner and unittest files are committed but have not been executed in the GitHub environment; no Actions were run."
+  ]
+}
