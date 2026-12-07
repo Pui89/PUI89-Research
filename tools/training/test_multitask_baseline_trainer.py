@@ -51,7 +51,7 @@ class BaselineTests(unittest.TestCase):
         import tempfile, json
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"rows.jsonl"
-            p.write_text("".join(json.dumps(r)+"\\n" for r in rows),encoding="utf-8")
+            p.write_text("".join(json.dumps(r)+"\n" for r in rows),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"group leakage"):
                 trainer.load_dataset(p,"P01")
 
