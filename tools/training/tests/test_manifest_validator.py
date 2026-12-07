@@ -67,7 +67,7 @@ class ManifestGateTests(unittest.TestCase):
     def run_manifest(self, records):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "manifest.jsonl"
-            path.write_text("".join(json.dumps(r)+"\\n" for r in records), encoding="utf-8")
+            path.write_text("".join(json.dumps(r)+"\n" for r in records), encoding="utf-8")
             output = io.StringIO()
             with patch.object(sys, "argv", ["validator", str(path)]), contextlib.redirect_stdout(output):
                 code = validator.main()
