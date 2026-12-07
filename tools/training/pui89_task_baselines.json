@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "status": "specified; baseline trainer supports feature-vector experiments only",
+  "workstreams": {
+    "P01": {
+      "product": "coconut-harvest-ai",
+      "task": "four-stage coconut maturity",
+      "starter_mode": "classification",
+      "starter_target": "maturity_class",
+      "raw_perception_status": "not_implemented"
+    },
+    "P02": {
+      "product": "coconut-harvest-ai",
+      "task": "fruit count and harvest-target localisation",
+      "starter_mode": "regression",
+      "starter_target": "fruit_count",
+      "raw_perception_status": "not_implemented"
+    },
+    "P03": {
+      "product": "ai-home",
+      "task": "identity-free indoor hazard perception",
+      "starter_mode": "classification",
+      "starter_target": "hazard_present",
+      "raw_perception_status": "not_implemented"
+    },
+    "P04": {
+      "product": "ai-home",
+      "task": "human-aware navigation and safe-hold",
+      "starter_mode": "classification",
+      "starter_target": "safe_hold_required",
+      "raw_perception_status": "not_implemented"
+    },
+    "P05": {
+      "product": "sentinel",
+      "task": "terrain and slip perception",
+      "starter_mode": "classification",
+      "starter_target": "slip_risk_class",
+      "raw_perception_status": "not_implemented"
+    },
+    "P06": {
+      "product": "sentinel",
+      "task": "stability event prediction",
+      "starter_mode": "classification",
+      "starter_target": "instability_event",
+      "raw_perception_status": "not_implemented"
+    },
+    "P07": {
+      "product": "ai-nomad",
+      "task": "free-space and traversability perception",
+      "starter_mode": "classification",
+      "starter_target": "traversable",
+      "raw_perception_status": "not_implemented"
+    },
+    "P08": {
+      "product": "ai-nomad",
+      "task": "wheel-terrain interaction and mobility failure",
+      "starter_mode": "classification",
+      "starter_target": "wheel_slip_event",
+      "raw_perception_status": "not_implemented"
+    },
+    "P09": {
+      "product": "global-suv",
+      "task": "temporal road hazard world modelling",
+      "starter_mode": "regression",
+      "starter_target": "hazard_risk_score",
+      "raw_perception_status": "not_implemented"
+    },
+    "P10": {
+      "product": "global-suv",
+      "task": "evidence-conditioned risk assessment",
+      "starter_mode": "classification",
+      "starter_target": "escalate_or_abstain",
+      "raw_perception_status": "not_implemented"
+    },
+    "P11": {
+      "product": "step-through-scooter",
+      "task": "flood hazard and water-depth estimation",
+      "starter_mode": "regression",
+      "starter_target": "water_depth_cm",
+      "raw_perception_status": "not_implemented"
+    },
+    "P12": {
+      "product": "step-through-scooter",
+      "task": "action-conditioned two-wheeler future-state prediction",
+      "starter_mode": "regression",
+      "starter_target": "future_speed_mps",
+      "raw_perception_status": "not_implemented"
+    }
+  }
+}
