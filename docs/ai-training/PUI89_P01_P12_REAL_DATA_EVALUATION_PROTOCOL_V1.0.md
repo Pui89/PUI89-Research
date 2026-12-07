@@ -29,3 +29,11 @@
 
 ## Current evaluation evidence
 The synthetic smoke harness can verify that P01-P12 routes execute and emit generic train/validation/test metrics. It cannot validate any metric listed in the table against product reality. Real-data evaluation remains NOT STARTED until rights-cleared, annotated, group-split datasets exist.
+
+## Reproducible synthetic route smoke
+From the repository root:
+```bash
+python tools/training/run_all_synthetic_smoke.py --output reports/ai-training/local-smoke.json
+python -m unittest tools.training.test_all_workstream_smoke -v
+```
+This generates 32 artificial feature-vector records per workstream (20 train / 6 validation / 6 test), checks the sample-level gates and runs the generic classification/regression baseline. It is only a software wiring test. The checked-in reference report is `reports/ai-training/PUI89_P01_P12_SYNTHETIC_SMOKE_REPORT_V1.0.json`. Do not use its scores in product claims, investor claims, safety cases or research conclusions.
