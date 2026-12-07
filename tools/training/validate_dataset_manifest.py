@@ -8,10 +8,12 @@ from pathlib import Path
 REQUIRED = (
     "sample_id", "source_url", "source_owner", "licence_name",
     "commercial_training", "commercial_deployment", "rights_evidence_url",
-    "origin_country", "beneficial_owner_country", "processing_country",
+    "rights_review", "origin_country", "beneficial_owner_country",
+    "processing_country", "china_control_review", "provenance_review",
     "group_id", "split", "label_status", "privacy_review",
 )
 BLOCKED_COUNTRY_TOKENS = {"china", "prc", "people's republic of china", "mainland china"}
+UNKNOWN_VALUES = {"unknown", "not disclosed", "n/a", "tbd"}
 VALID_SPLITS = {"train", "validation", "test"}
 PASS_VALUES = {"pass", "approved", "verified", "true"}
 
@@ -31,20 +33,25 @@ def validate_record(record, line_no):
         if record[key] is not True:
             errors.append(f"line {line_no}: {key} must be explicitly true")
     for key in ("origin_country", "beneficial_owner_country", "processing_country"):
-        if norm(record[key]) in BLOCKED_COUNTRY_TOKENS:
+        value = norm(record[key])
+        if value in BLOCKED_COUNTRY_TOKENS:
             errors.append(f"line {line_no}: blocked China-origin/control/processing value in {key}")
-        if norm(record[key]) in {"unknown", "not disclosed", "n/a", "tbd"}:
+        if value in UNKNOWN_VALUES:
             errors.append(f"line {line_no}: unresolved {key}")
-    if norm(record["label_status"]) not in PASS_VALUES:
-        errors.append(f"line {line_no}: labels are not verified/approved")
-    if norm(record["privacy_review"]) not in PASS_VALUES:
-        errors.append(f"line {line_no}: privacy/consent review has not passed")
+    for key, message in (
+        ("rights_review", "written commercial rights review has not passed"),
+        ("china_control_review", "China-origin/control exclusion review has not passed"),
+        ("provenance_review", "data provenance review has not passed"),
+        ("label_status", "labels are not verified/approved"),
+        ("privacy_review", "privacy/consent review has not passed"),
+    ):
+        if norm(record[key]) not in PASS_VALUES:
+            errors.append(f"line {line_no}: {message}")
     if norm(record["split"]) not in VALID_SPLITS:
         errors.append(f"line {line_no}: split must be train, validation, or test")
-    if not str(record["source_url"]).startswith(("https://", "http://")):
-        errors.append(f"line {line_no}: source_url must be an HTTP(S) URL")
-    if not str(record["rights_evidence_url"]).startswith(("https://", "http://")):
-        errors.append(f"line {line_no}: rights_evidence_url must point to written evidence")
+    for key in ("source_url", "rights_evidence_url"):
+        if not str(record[key]).startswith(("https://", "http://")):
+            errors.append(f"line {line_no}: {key} must be an HTTP(S) URL")
     return errors
 
 def main():
@@ -79,7 +86,7 @@ def main():
             print(f"- {item}")
         return 1
     print(f"PASS: {count} manifest record(s) passed the declared rights/provenance/label/privacy gate.")
-    print("This validates metadata only; it does not verify the truth of licences or train a model.")
+    print("Metadata validation only; this does not independently verify licences or train a model.")
     return 0
 
 if __name__ == "__main__":
