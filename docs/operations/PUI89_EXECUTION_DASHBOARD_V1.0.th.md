@@ -2,7 +2,8 @@
 **เวอร์ชัน:** 1.0 | **ปรับปรุง:** 2026-12-08 | **พอร์ต:** 6 ผลิตภัณฑ์ + 12 workstreams
 
 แผนปฏิบัติการ: [PUI89 Maximum-Speed Execution System](PUI89_MAXIMUM_SPEED_EXECUTION_SYSTEM_V1.0.th.md)  
-ทะเบียนงาน CSV: [PUI89 Master Task Register](PUI89_MASTER_TASK_REGISTER_V1.0.csv)
+ทะเบียนงาน CSV: [PUI89 Master Task Register](PUI89_MASTER_TASK_REGISTER_V1.0.csv)  
+แฟ้มตรวจสอบสิทธิ์มะพร้าว DOA: [โครงการ 2359 และ 2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.th.md)
 
 > กติกาความถูกต้อง: Dashboard นี้เป็นเครื่องมือติดตาม ไม่ใช่การอ้างว่าผลิตภัณฑ์สร้างเสร็จหรือบทความเสร็จแล้ว ไม่มีรายการใดเป็น Tested หรือ Validated หากไม่มีหลักฐานทดสอบที่เชื่อมโยงได้
 
@@ -35,7 +36,7 @@
 
 | ID | ผลิตภัณฑ์ | สถานะ | สิ่งส่งมอบถัดไปที่ตรวจสอบได้ | ด่าน/อุปสรรค |
 |---|---|---|---|---|
-| P01 | Coconut | SPECIFIED | ตาราง research gap และแฟ้มแหล่งข้อมูล/สิทธิ์ DOA 2359/2361 | G1 ยังไม่ยืนยันไฟล์ต้นฉบับ/ผู้ให้สิทธิ์ |
+| P01 | Coconut | SPECIFIED | ตาราง research gap และแฟ้มแหล่งข้อมูล/สิทธิ์ [DOA 2359/2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.th.md) | G1 ยังไม่ยืนยันไฟล์ต้นฉบับ/ผู้ให้สิทธิ์ |
 | P02 | Coconut | PROPOSED | label ตรวจจับ/นับ/ระบุตำแหน่ง 3D, protocol ground truth และ metrics | G1 สิทธิ์ dataset; ความพร้อม ground truth |
 | P03 | AI HOME | SPECIFIED | taxonomy ที่คำนึงถึง privacy, scenario matrix และ benchmark protocol | G1 ข้อมูลภายในอาคารที่ชอบด้วยกฎหมาย/ความยินยอม |
 | P04 | AI HOME | PROPOSED | สมมติฐานและ metrics สำหรับ human-aware navigation และ safe-hold เมื่อไม่มั่นใจ | G1 สิทธิ์ข้อมูล; G3 ความปลอดภัยมนุษย์ |
