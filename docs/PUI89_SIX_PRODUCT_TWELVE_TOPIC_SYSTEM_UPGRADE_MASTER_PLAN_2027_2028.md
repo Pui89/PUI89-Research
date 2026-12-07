@@ -124,3 +124,7 @@ Progress is measured by verified requirements, rights-cleared data, reproducible
 
 
 **Canonical title register:** [PUI89 Twelve-Paper Research Title Register](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_TWELVE_PAPER_TITLE_REGISTER.md). Preserve recovered wording and do not invent the missing AI NOMAD Paper 2 title.
+
+## 9. Gap register and execution controls
+
+Use the [Six-Product Gap & Upgrade Register v1.0](PUI89_SIX_PRODUCT_GAP_AND_UPGRADE_REGISTER_V1.0.md) for the product-by-product evidence gaps, twelve-topic research quality contracts, cross-product foundations, ADD/IMPROVE/DELETE/REDUCE decisions, conditional long-term opportunities and P0–P7 execution roadmap. The register is an implementation-planning companion; it does not replace the canonical product registry, twelve-paper title register, annotation ontology or Shared AI Core architecture.
