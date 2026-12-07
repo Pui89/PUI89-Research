@@ -3,7 +3,8 @@
 
 Operating plan: [Maximum-Speed Execution System](PUI89_MAXIMUM_SPEED_EXECUTION_SYSTEM_V1.0.md)  
 Machine-readable register: [Master Task Register CSV](PUI89_MASTER_TASK_REGISTER_V1.0.csv)  
-DOA coconut rights dossier: [Records 2359 and 2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.md)
+DOA coconut rights dossier: [Records 2359 and 2361](../data-acquisition/PUI89_DOA_COCONUT_RECORDS_2359_2361_RIGHTS_DOSSIER_V1.0.md)  
+Twelve-paper research blueprint: [English](../research/PUI89_TWELVE_WORKSTREAM_RESEARCH_EXECUTION_BLUEPRINT_V1.0.md) | [Thai](../research/PUI89_TWELVE_WORKSTREAM_RESEARCH_EXECUTION_BLUEPRINT_V1.0.th.md)
 
 > Truth rule: This is a control dashboard, not a claim that products are built or papers are complete. No item is marked Tested or Validated without linked evidence.
 
