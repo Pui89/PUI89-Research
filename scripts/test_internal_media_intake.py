@@ -66,10 +66,12 @@ class CommercialOriginGateTests(unittest.TestCase):
         asset["china_controlled"] = True
         self.assertEqual(validate_asset(asset), (False, "non_china_control_not_explicitly_verified"))
 
-    def test_rejects_china_origin(self):
-        asset = valid_asset()
-        asset["origin_country"] = "China"
-        self.assertEqual(validate_asset(asset), (False, "china_origin_prohibited"))
+    def test_rejects_china_origin_and_common_country_codes(self):
+        for country in ("China", "CN", "CHN", "Hong Kong", "Macau"):
+            with self.subTest(country=country):
+                asset = valid_asset()
+                asset["origin_country"] = country
+                self.assertEqual(validate_asset(asset), (False, "china_origin_prohibited"))
 
     def test_requires_rights_holder_and_https_evidence(self):
         asset = valid_asset()
