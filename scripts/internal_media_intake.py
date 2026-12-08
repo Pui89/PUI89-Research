@@ -8,12 +8,10 @@ human review approval. No automated metadata check can establish legal rights.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import pathlib
 import re
 import sys
-import urllib.request
 from datetime import datetime
 
 ALLOWED_PRODUCTS = {
@@ -88,28 +86,17 @@ def validate_asset(item: dict) -> tuple[bool, str]:
 
 
 def human_review_is_approved(item: dict) -> bool:
-    review = item.get("pui89_human_review")
-    if not isinstance(review, dict) or review.get("status") != "APPROVED":
-        return False
-    if not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip():
-        return False
-    if not _https(review.get("evidence_url")):
-        return False
-    if review.get("scope") != "COMMERCIAL_ML_TRAINING_AND_PRODUCT_USE":
-        return False
-    reviewed_at = review.get("reviewed_at")
-    if not isinstance(reviewed_at, str):
-        return False
-    try:
-        parsed = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
-    except ValueError:
-        return False
-    return parsed.tzinfo is not None
+    """Downloads remain disabled until approval can be independently authenticated.
+
+    Reviewer names and HTTPS evidence URLs in an editable manifest are
+    assertions, not authenticated identity or proof of approval.
+    """
+    return False
 
 
 def download_authorized(item: dict, explicit_flag: bool) -> bool:
-    ok, _ = validate_asset(item)
-    return bool(ok and explicit_flag and human_review_is_approved(item))
+    """Fail closed: no manifest field can authorize network retrieval."""
+    return False
 
 
 def main() -> int:
@@ -125,6 +112,11 @@ def main() -> int:
     args = parser.parse_args()
     if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):
         raise SystemExit("Hard limits: max-total-mb 1..430; max-file-mb 1..100")
+    if args.download_approved:
+        raise SystemExit(
+            "Downloads are disabled: manifest-supplied reviewer/evidence fields "
+            "are not authenticated. Use metadata-only mode."
+        )
 
     manifest = json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
     if manifest.get("policy") != "PUI89_COMMERCIAL_USE_ONLY":
@@ -135,9 +127,7 @@ def main() -> int:
 
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    total_limit = args.max_total_mb * 1024 * 1024
-    file_limit = args.max_file_mb * 1024 * 1024
-    total = downloaded = rejected = pending = 0
+    downloaded = rejected = pending = 0
     report = []
 
     for index, item in enumerate(assets):
@@ -155,84 +145,16 @@ def main() -> int:
         if not ok:
             record["reason"] = reason
             rejected += 1
-            report.append(record)
-            continue
-
-        if not args.download_approved:
+        else:
             record["status"] = "metadata_valid_not_downloaded"
-            record["reason"] = "metadata_only_mode_no_network_download"
+            record["reason"] = "network_download_disabled_pending_authenticated_pui89_approval"
             pending += 1
-            report.append(record)
-            continue
-
-        if not human_review_is_approved(item):
-            record["status"] = "held_pending_pui89_human_review"
-            record["reason"] = "valid_pui89_human_review_record_required"
-            pending += 1
-            report.append(record)
-            continue
-
-        if total >= total_limit:
-            record["reason"] = "total_size_cap_reached"
-            rejected += 1
-            report.append(record)
-            continue
-
-        name = pathlib.Path(
-            item.get("filename") or item["url"].split("?", 1)[0].rstrip("/").split("/")[-1]
-        ).name
-        if not name or name in (".", ".."):
-            name = f"{record['id']}.bin"
-        dest = out / item["product"] / name
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(
-            item["url"], headers={"User-Agent": "PUI89-Commercial-Media-Intake/1.0"}
-        )
-        digest = hashlib.sha256()
-        size = 0
-        try:
-            with urllib.request.urlopen(req, timeout=30) as response, dest.open("wb") as target:
-                content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
-                if not (
-                    content_type.startswith("image/")
-                    or content_type.startswith("video/")
-                    or name.lower().endswith((
-                        ".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff",
-                        ".mp4", ".mov", ".avi", ".mkv"
-                    ))
-                ):
-                    raise ValueError(f"not_image_or_video:{content_type}")
-                while True:
-                    chunk = response.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    size += len(chunk)
-                    if size > file_limit or total + size > total_limit:
-                        raise ValueError("size_limit_exceeded")
-                    digest.update(chunk)
-                    target.write(chunk)
-            total += size
-            record.update(
-                status="downloaded_pending_final_file_verification",
-                filename=str(dest),
-                bytes=size,
-                sha256=digest.hexdigest(),
-                detected_content_type=content_type,
-                pui89_human_review=item["pui89_human_review"],
-                use_restriction="COMMERCIAL_USE_ONLY",
-            )
-            downloaded += 1
-        except Exception as exc:
-            if dest.exists():
-                dest.unlink()
-            record["reason"] = f"download_or_validation_failed:{type(exc).__name__}:{exc}"
-            rejected += 1
         report.append(record)
 
     summary = {
         "policy": "PUI89_COMMERCIAL_USE_ONLY",
-        "mode": "download_approved" if args.download_approved else "metadata_only_no_network",
-        "notice": "Metadata validation is not legal approval. Downloads require an explicit CLI flag and a documented PUI89 human review record for the exact asset. Training/product use still requires final file-level verification.",
+        "mode": "metadata_only_network_download_hard_disabled",
+        "notice": "Metadata validation is not legal approval. Network downloads are hard-disabled because manifest-supplied reviewer/evidence fields are not authenticated. No asset is eligible for training or product use without a separately implemented and verified approval process plus final file-level rights verification.",
         "downloaded": downloaded,
         "pending": pending,
         "rejected": rejected,
