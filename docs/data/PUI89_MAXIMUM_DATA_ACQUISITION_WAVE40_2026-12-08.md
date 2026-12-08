@@ -78,3 +78,47 @@ Not executed. After item-level rights approval only, candidate inspection may us
 6. Search for rights-cleared rider-view flood videos, coconut bunch imagery, compact rover wheel telemetry and real privacy-reviewed residential data.
 
 No further action beyond read-only source-page research and metadata recording is authorized by this wave.
+
+
+## Global Discovery Wave 41 — 2026-12-08
+
+This continuation adds seven source records from official dataset pages and institutional catalogues. All were desk-reviewed only; no files were downloaded, installed, previewed as media, or passed to model inference.
+
+| ID | Source | Topic mapping | Evidence surfaced | Decision |
+|---|---|---|---|---|
+| W41-001 | [Zenseact Open Dataset](https://zod.zenseact.com/) | V01/V02/M01/M02 | Official creator page states 100k curated images, 1,473 sequences, 29 drives, camera, 3 LiDAR, radar, GNSS/IMU and vehicle controls; CC BY-SA 4.0; European collection and anonymization described. | HOLD — strong candidate; verify full licence, share-alike implications, third-party scope and anonymization details. |
+| W41-002 | [AG-LOAM](https://registry.opendata.aws/ag-loam/) | N01/N02/C02 | AWS Open Data Registry states UCR wheeled agricultural robot data, 18 sequences, 3 hours, LiDAR + RTK-GPS; CC BY-SA 4.0. | HOLD — commercial use subject to share-alike; verify source package and adaptation obligations. |
+| W41-003 | [CitrusFarm](https://registry.opendata.aws/citrus-farm/) | C02/N01/N02/H02 | AWS registry states stereo RGB, depth, NIR, thermal, wheel odometry, LiDAR, IMU and GPS-RTK; seven sequences; CC BY-SA 4.0; UCR collection. | HOLD — strong agricultural/robotics transfer candidate; citrus domain and share-alike obligations; 1.3 TB reported, no download. |
+| W41-004 | [CropDriveSD](https://huggingface.co/datasets/Sainath001/CropDriveSD) | N01/N02/C02 | Dataset card states 4.93 hours, 2 RGB-D cameras, LiDAR, IMU, RTK, encoders and operator commands; CC BY 4.0; 97 segments; South Dakota field collection. | HOLD — creator origin/control and complete provenance still require confirmation; 167 GB reported, no download. |
+| W41-005 | [FZI-AURA](https://huggingface.co/datasets/fzi-forschungszentrum-informatik/FZI-AURA) | V01/V02/M01/M02/N01/N02 | FZI institutional page states 2,473 scenes, 8 cameras, up to 12 LiDAR, up to 3 radar, IMU/GNSS, 4.1M 3D boxes and 30B semantic points; CC BY-SA 4.0. | HOLD — commercial use is stated, but share-alike, OSM/OpenWeather third-party metadata, attribution and exact revision scope need review. |
+| W41-006 | [CEAR quadruped event-camera dataset](https://daroslab.github.io/cear/) | S01/S02 | Official lab page describes 100+ real-world sequences with event camera, RGB-D, IMU, LiDAR, joint encoders and 6DoF poses; UMass Amherst lab. | HOLD — no commercial dataset licence displayed on official page; not training eligible. |
+| W41-007 | [nuScenes / nuImages](https://www.nuscenes.org/) | V01/V02/M01/M02 | Official page states free use is non-commercial and commercial licence requires contact. | REJECT — standard free terms do not meet commercial-use-only; paid/contact route conflicts with no-paid-service instruction. |
+
+### Wave 41 topic gaps and implications
+- **C01/C02:** CitrusFarm/AG-LOAM/CropDriveSD offer agricultural RGB-D and navigation transfer, but none provides coconut bunch four-stage maturity labels or calibrated coconut reach distance.
+- **S01/S02:** CEAR offers unusually strong quadruped multimodal sensor coverage, but the official landing page does not show a commercial licence; retain HOLD.
+- **H01/H02:** no new real residential common-area dataset cleared. CitrusFarm is outdoor agricultural data and only a weak transfer source.
+- **N01/N02:** AG-LOAM, CitrusFarm and CropDriveSD materially improve wheel/terrain and synchronized sensing discovery, but none is the exact compact four-wheel assistant platform.
+- **V01/V02:** ZOD and FZI-AURA provide substantial multimodal road-scene coverage with stated commercial-capable licences, subject to share-alike and third-party checks.
+- **M01/M02:** ZOD/FZI-AURA improve general road and weather coverage, but no measured street-level flood-depth rider POV or two-wheeler Mild-Hybrid telemetry was cleared.
+
+### Updated cumulative discovery counts (Wave 40 + Wave 41)
+- Source records: **22**
+- HOLD / pending primary review: **19**
+- Excluded: **3** (two explicit non-commercial/paid-route exclusions plus one paid procurement exclusion; see row-level status)
+- Training-approved datasets/assets: **0**
+- Downloaded files: **0**
+- Original media files visually inspected: **0**
+- Extracted/retained frames: **0**
+- Model inference or training runs: **0**
+
+Counts refer to source records, not individual images, videos, frames, or files. Topic mappings overlap; do not sum topic counts to infer unique datasets.
+
+### Additional review cautions
+- CC BY-SA 4.0 permits commercial use but imposes share-alike conditions; PUI89 must obtain legal review of adaptations, derived datasets and model artefacts before any use.
+- CropDriveSD's stated CC BY 4.0 is not enough by itself to clear creator origin/control and full data provenance.
+- CEAR's research publication and lab hosting do not substitute for a dataset commercial licence.
+- ZOD anonymization is a positive privacy signal but does not replace PUI89's own privacy review.
+- No source in Wave 41 is approved for training. All new CSV rows set `downloaded=false` and `training_approved=false`.
+
+No main-branch edits, merges, downloads, installations, purchases, paid services, Actions, model inference, frame extraction or training were performed.
