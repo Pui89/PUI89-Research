@@ -42,7 +42,7 @@ C01/C02 Coconut Harvest AI; S01/S02 Sentinel; H01/H02 AI HOME; N01/N02 AI NOMAD;
 ## Counts for this desk-research wave
 These are **source records**, not image/video/file counts:
 - New source records reviewed: **15**
-- Explicitly rejected/excluded in this wave: **2** (ScanNet pending terms is conservatively not training-eligible; STURM-FloodDepth is explicit NC; Kled excluded for paid procurement — see statuses individually)
+- Explicitly rejected/excluded in this wave: **2** (STURM-FloodDepth is explicit non-commercial; Kled excluded for paid procurement). ScanNet remains HOLD because its commercial grant is not established.
 - HOLD / pending primary review: **12**
 - Training-approved datasets/assets: **0**
 - Downloaded files: **0**
