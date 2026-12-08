@@ -103,7 +103,7 @@ Report counts separately; do not conflate sources, datasets, videos, frames and 
 - Coverage by each of the 12 topics and each hard-case stratum
 - Missing-data priorities and next verification action
 
-**Current report:** 12 topics mapped; 12 source leads recorded in the first-pass table; 0 datasets/assets approved for training; 2 explicit non-commercial exclusions identified (Waymo Open Dataset and Construction Traversability Dataset); remaining leads pending primary-source or per-dataset review. Counts describe this initial desk-research pass only, not a complete global search.
+**Current report:** 12 topics mapped; 10 unique source records represented in the first-pass table (including topic-specific entries from shared discovery portals); 0 datasets/assets approved for training; 2 explicit non-commercial exclusions identified (Waymo Open Dataset and Construction Traversability Dataset); remaining leads pending primary-source or per-dataset review. Counts describe this initial desk-research pass only, not a complete global search.
 
 ## 8. Source notes and citations
 
