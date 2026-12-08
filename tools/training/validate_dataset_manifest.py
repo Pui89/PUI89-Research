@@ -2,8 +2,10 @@
 """Fail-closed PUI89 dataset rights/provenance gate. Python standard library only."""
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REQUIRED = (
     "sample_id", "source_url", "source_owner", "licence_name",
@@ -11,7 +13,10 @@ REQUIRED = (
     "rights_review", "origin_country", "beneficial_owner_country",
     "processing_country", "china_control_review", "provenance_review",
     "group_id", "split", "label_status", "privacy_review",
+    "product_id", "workstream_id", "asset_sha256",
 )
+PRODUCT_IDS = {"coconut-harvest-ai", "sentinel", "ai-home", "ai-nomad", "global-suv", "step-through-scooter"}
+WORKSTREAM_IDS = {f"P{i:02d}" for i in range(1, 13)}
 BLOCKED_COUNTRY_TOKENS = {"china", "prc", "people's republic of china", "mainland china"}
 UNKNOWN_VALUES = {"unknown", "not disclosed", "n/a", "tbd"}
 VALID_SPLITS = {"train", "validation", "test"}
@@ -19,6 +24,13 @@ PASS_VALUES = {"pass", "approved", "verified", "true"}
 
 def norm(value):
     return str(value).strip().lower() if value is not None else ""
+
+def valid_http_url(value):
+    try:
+        parsed = urlsplit(str(value))
+        return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+    except ValueError:
+        return False
 
 def validate_record(record, line_no):
     errors = []
@@ -34,7 +46,7 @@ def validate_record(record, line_no):
             errors.append(f"line {line_no}: {key} must be explicitly true")
     for key in ("origin_country", "beneficial_owner_country", "processing_country"):
         value = norm(record[key])
-        if value in BLOCKED_COUNTRY_TOKENS:
+        if any(token in value for token in BLOCKED_COUNTRY_TOKENS):
             errors.append(f"line {line_no}: blocked China-origin/control/processing value in {key}")
         if value in UNKNOWN_VALUES:
             errors.append(f"line {line_no}: unresolved {key}")
@@ -49,9 +61,15 @@ def validate_record(record, line_no):
             errors.append(f"line {line_no}: {message}")
     if norm(record["split"]) not in VALID_SPLITS:
         errors.append(f"line {line_no}: split must be train, validation, or test")
+    if record["product_id"] not in PRODUCT_IDS:
+        errors.append(f"line {line_no}: product_id is not one of the six active products")
+    if record["workstream_id"] not in WORKSTREAM_IDS:
+        errors.append(f"line {line_no}: workstream_id must be P01 through P12")
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", str(record["asset_sha256"])):
+        errors.append(f"line {line_no}: asset_sha256 must be a 64-character SHA-256 hex digest")
     for key in ("source_url", "rights_evidence_url"):
-        if not str(record[key]).startswith(("https://", "http://")):
-            errors.append(f"line {line_no}: {key} must be an HTTP(S) URL")
+        if not valid_http_url(record[key]):
+            errors.append(f"line {line_no}: {key} must be a valid HTTP(S) URL")
     return errors
 
 def main():
@@ -61,7 +79,7 @@ def main():
     if not args.manifest.is_file():
         print(f"FAIL: manifest not found: {args.manifest}", file=sys.stderr)
         return 2
-    errors, count, groups = [], 0, {}
+    errors, count, groups, sample_ids = [], 0, {}, set()
     with args.manifest.open(encoding="utf-8") as handle:
         for line_no, raw in enumerate(handle, 1):
             if not raw.strip() or raw.lstrip().startswith("#"):
@@ -73,8 +91,14 @@ def main():
                 errors.append(f"line {line_no}: invalid JSON: {exc}")
                 continue
             errors.extend(validate_record(record, line_no))
-            if isinstance(record, dict) and record.get("group_id") and record.get("split") in VALID_SPLITS:
-                groups.setdefault(record["group_id"], set()).add(record["split"])
+            if isinstance(record, dict):
+                sample_id = record.get("sample_id")
+                if sample_id:
+                    if sample_id in sample_ids:
+                        errors.append(f"line {line_no}: duplicate sample_id '{sample_id}'")
+                    sample_ids.add(sample_id)
+                if record.get("group_id") and record.get("split") in VALID_SPLITS:
+                    groups.setdefault(record["group_id"], set()).add(record["split"])
     for group_id, splits in groups.items():
         if len(splits) > 1:
             errors.append(f"group leakage: group_id '{group_id}' appears in {sorted(splits)}")
