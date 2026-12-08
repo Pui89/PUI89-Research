@@ -81,17 +81,19 @@ class CommercialOriginGateTests(unittest.TestCase):
         asset["license_url"] = "http://example.org/license"
         self.assertEqual(validate_asset(asset), (False, "license_url_must_be_https"))
 
-    def test_human_review_requires_complete_scoped_evidence(self):
+    def test_manifest_cannot_self_authenticate_human_review(self):
         self.assertFalse(human_review_is_approved(valid_asset()))
+        # Even a complete-looking, editable manifest record is not trusted.
+        self.assertFalse(human_review_is_approved(approved_asset()))
         asset = approved_asset()
-        self.assertTrue(human_review_is_approved(asset))
-        asset["pui89_human_review"]["scope"] = "INTERNAL_RESEARCH_ONLY"
+        asset["pui89_human_review"]["reviewer"] = "Founder"
+        asset["pui89_human_review"]["evidence_url"] = "https://pui89.example/approval"
         self.assertFalse(human_review_is_approved(asset))
 
-    def test_download_requires_both_explicit_flag_and_human_review(self):
+    def test_download_is_hard_disabled_for_all_manifest_inputs(self):
         self.assertFalse(download_authorized(approved_asset(), False))
         self.assertFalse(download_authorized(valid_asset(), True))
-        self.assertTrue(download_authorized(approved_asset(), True))
+        self.assertFalse(download_authorized(approved_asset(), True))
 
     def test_unknown_licence_fails_closed(self):
         self.assertEqual(
