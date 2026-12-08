@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fail-closed, evidence-gated media intake for PUI89.
+"""Fail-closed PUI89 media intake.
 
-Only assets with explicit commercial-use permission and verified non-China
-origin/control declarations may be downloaded. A passing metadata gate is not
-a substitute for human legal review of the exact asset and its evidence.
+Default mode is metadata-only. Network downloads are impossible unless both
+--download-approved is supplied and the exact asset has a documented PUI89
+human review approval. No automated metadata check can establish legal rights.
 """
 from __future__ import annotations
 
@@ -14,18 +14,17 @@ import pathlib
 import re
 import sys
 import urllib.request
+from datetime import datetime
 
 ALLOWED_PRODUCTS = {
     "coconut_harvest_ai", "sentinel", "ai_home", "ai_nomad",
     "global_suv", "step_through_scooter"
 }
-# Narrow allow-list. Share-alike is commercially usable but still requires
-# asset-level compatibility review; no broad licence-family matching.
+# Conservative allow-list; ShareAlike and unclear terms stay on hold.
 LICENSE_ALIASES = {
     "cc0-1.0": "cc0-1.0",
     "cc0-1-0": "cc0-1.0",
     "cc-by-4.0": "cc-by-4.0",
-    "cc-by-sa-4.0": "cc-by-sa-4.0",
     "public-domain": "public-domain",
     "public domain": "public-domain",
     "pd": "public-domain",
@@ -50,9 +49,9 @@ def license_allowed(value: str, commercial_permission: bool) -> tuple[bool, str]
     normalized = normalize_license(value)
     if not normalized:
         return False, "missing_license"
-    if normalized not in {"cc0-1.0", "cc-by-4.0", "cc-by-sa-4.0", "public-domain"}:
+    if normalized not in {"cc0-1.0", "cc-by-4.0", "public-domain"}:
         return False, "license_not_on_pui89_allowlist_or_requires_review"
-    return True, "license_candidate_requires_asset_level_review"
+    return True, "metadata_candidate_only"
 
 
 def _https(value: object) -> bool:
@@ -60,7 +59,7 @@ def _https(value: object) -> bool:
 
 
 def validate_asset(item: dict) -> tuple[bool, str]:
-    """Validate required declarations without inferring provenance or rights."""
+    """Validate declarations only; this does not establish legal approval."""
     if item.get("product") not in ALLOWED_PRODUCTS:
         return False, "unknown_product"
     if item.get("media_type") not in ("image", "video"):
@@ -84,7 +83,32 @@ def validate_asset(item: dict) -> tuple[bool, str]:
     for field in ("license_url", "source_page", "url"):
         if not _https(item.get(field)):
             return False, f"{field}_must_be_https"
-    return True, "metadata_gate_passed_pending_human_review"
+    return True, "metadata_gate_passed_not_legal_approval"
+
+
+def human_review_is_approved(item: dict) -> bool:
+    review = item.get("pui89_human_review")
+    if not isinstance(review, dict) or review.get("status") != "APPROVED":
+        return False
+    if not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip():
+        return False
+    if not _https(review.get("evidence_url")):
+        return False
+    if review.get("scope") != "COMMERCIAL_ML_TRAINING_AND_PRODUCT_USE":
+        return False
+    reviewed_at = review.get("reviewed_at")
+    if not isinstance(reviewed_at, str):
+        return False
+    try:
+        parsed = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None
+
+
+def download_authorized(item: dict, explicit_flag: bool) -> bool:
+    ok, _ = validate_asset(item)
+    return bool(ok and explicit_flag and human_review_is_approved(item))
 
 
 def main() -> int:
@@ -93,6 +117,10 @@ def main() -> int:
     parser.add_argument("--out", default="intake")
     parser.add_argument("--max-total-mb", type=int, default=430)
     parser.add_argument("--max-file-mb", type=int, default=100)
+    parser.add_argument(
+        "--download-approved", action="store_true",
+        help="Explicitly enable downloads for assets with a documented PUI89 human approval."
+    )
     args = parser.parse_args()
     if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):
         raise SystemExit("Hard limits: max-total-mb 1..430; max-file-mb 1..100")
@@ -100,7 +128,6 @@ def main() -> int:
     manifest = json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
     if manifest.get("policy") != "PUI89_COMMERCIAL_USE_ONLY":
         raise SystemExit("Manifest policy must be PUI89_COMMERCIAL_USE_ONLY")
-
     assets = manifest.get("assets", [])
     if not isinstance(assets, list):
         raise SystemExit("Manifest assets must be a list")
@@ -109,7 +136,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     total_limit = args.max_total_mb * 1024 * 1024
     file_limit = args.max_file_mb * 1024 * 1024
-    total = accepted = rejected = 0
+    total = downloaded = rejected = pending = 0
     report = []
 
     for index, item in enumerate(assets):
@@ -129,6 +156,21 @@ def main() -> int:
             rejected += 1
             report.append(record)
             continue
+
+        if not args.download_approved:
+            record["status"] = "eligible_pending_human_review_or_explicit_download_flag"
+            record["reason"] = "metadata_only_mode_no_network_download"
+            pending += 1
+            report.append(record)
+            continue
+
+        if not human_review_is_approved(item):
+            record["status"] = "held_pending_pui89_human_review"
+            record["reason"] = "valid_pui89_human_review_record_required"
+            pending += 1
+            report.append(record)
+            continue
+
         if total >= total_limit:
             record["reason"] = "total_size_cap_reached"
             rejected += 1
@@ -170,21 +212,15 @@ def main() -> int:
                     target.write(chunk)
             total += size
             record.update(
-                status="downloaded_pending_human_review",
+                status="downloaded_pending_final_file_verification",
                 filename=str(dest),
                 bytes=size,
                 sha256=digest.hexdigest(),
                 detected_content_type=content_type,
-                license_url=item["license_url"],
-                source_page=item["source_page"],
-                rights_holder=item["rights_holder"],
-                origin_country=item["origin_country"],
-                china_origin=False,
-                china_controlled=False,
-                commercial_permission=True,
-                use_restriction="COMMERCIAL_USE_ONLY_PENDING_ASSET_LEVEL_HUMAN_REVIEW",
+                pui89_human_review=item["pui89_human_review"],
+                use_restriction="COMMERCIAL_USE_ONLY",
             )
-            accepted += 1
+            downloaded += 1
         except Exception as exc:
             if dest.exists():
                 dest.unlink()
@@ -194,14 +230,16 @@ def main() -> int:
 
     summary = {
         "policy": "PUI89_COMMERCIAL_USE_ONLY",
-        "notice": "A metadata pass is not legal approval. Human review of exact asset, licence, provenance and commercial ML rights remains mandatory before training or product use.",
-        "accepted": accepted,
+        "mode": "download_approved" if args.download_approved else "metadata_only_no_network",
+        "notice": "Metadata validation is not legal approval. Downloads require an explicit CLI flag and a documented PUI89 human review record for the exact asset. Training/product use still requires final file-level verification.",
+        "downloaded": downloaded,
+        "pending": pending,
         "rejected": rejected,
         "downloaded_bytes": total,
         "assets": report,
     }
     (out / "intake_report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(json.dumps({k: summary[k] for k in ("policy", "accepted", "rejected", "downloaded_bytes")}, indent=2))
+    print(json.dumps({k: summary[k] for k in ("policy", "mode", "downloaded", "pending", "rejected", "downloaded_bytes")}, indent=2))
     return 0
 
 
