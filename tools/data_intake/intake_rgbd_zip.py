@@ -9,7 +9,11 @@ import argparse, hashlib, json, re, shutil, stat, sys, zipfile
 from pathlib import Path, PurePosixPath
 from datetime import datetime, timezone
 
-IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.tif', '.tiff', '.bmp'}
+IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.tif', '.tiff', '.bmp', '.webp', '.gif'}
+VIDEO_EXTS = {'.mp4', '.mov', '.avi', '.mkv', '.webm', '.mpeg', '.mpg', '.m4v'}
+AUDIO_EXTS = {'.wav', '.mp3', '.flac', '.m4a', '.ogg'}
+TABULAR_EXTS = {'.csv', '.tsv', '.xlsx', '.xls', '.parquet', '.json', '.jsonl'}
+DEPTH_EXTS = {'.npy', '.npz', '.pfm', '.exr', '.dpt'}
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -58,14 +62,24 @@ def main() -> int:
             dest.parent.mkdir(parents=True, exist_ok=True)
             with zf.open(info) as src, dest.open('wb') as dst: shutil.copyfileobj(src, dst)
             rel = dest.relative_to(out).as_posix()
-            entries.append({'path': rel, 'bytes': dest.stat().st_size, 'sha256': sha256_file(dest),
-                            'kind': 'image_candidate' if dest.suffix.lower() in IMAGE_EXTS else 'other'})
+            ext = dest.suffix.lower()
+            if ext in IMAGE_EXTS: kind = 'image_candidate'
+            elif ext in VIDEO_EXTS: kind = 'video_candidate'
+            elif ext in AUDIO_EXTS: kind = 'audio_candidate'
+            elif ext in TABULAR_EXTS: kind = 'tabular_candidate'
+            elif ext in DEPTH_EXTS: kind = 'depth_or_array_candidate'
+            else: kind = 'other'
+            entries.append({'path': rel, 'bytes': dest.stat().st_size, 'sha256': sha256_file(dest), 'kind': kind})
+    counts = {}
+    for entry in entries:
+        counts[entry['kind']] = counts.get(entry['kind'], 0) + 1
     image_files = [e for e in entries if e['kind'] == 'image_candidate']
+    video_files = [e for e in entries if e['kind'] == 'video_candidate']
     result = {
         'schema_version': 1, 'created_utc': datetime.now(timezone.utc).isoformat(),
         'source_archive': archive.name, 'archive_sha256': sha256_file(archive),
         'extraction_root': str(out),
-        'summary': {'files': len(entries), 'image_candidates': len(image_files), 'uncompressed_bytes': total},
+        'summary': {'files': len(entries), 'image_candidates': len(image_files), 'video_candidates': len(video_files), 'by_kind': counts, 'uncompressed_bytes': total},
         'rights_reviewed': False, 'commercial_ml_cleared': False,
         'asset_provenance_reviewed': False, 'privacy_reviewed': False, 'training_approved': False,
         'files': entries,
