@@ -127,7 +127,7 @@ def main() -> int:
 
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    downloaded = rejected = pending = 0
+    total = downloaded = rejected = pending = 0
     report = []
 
     for index, item in enumerate(assets):
