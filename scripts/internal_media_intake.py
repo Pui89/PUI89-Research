@@ -30,8 +30,9 @@ LICENSE_ALIASES = {
     "pd": "public-domain",
 }
 CHINA_COUNTRY_NAMES = {
-    "china", "prc", "p.r.c.", "people's republic of china",
-    "people’s republic of china", "mainland china"
+    "china", "cn", "chn", "prc", "p.r.c.", "people's republic of china",
+    "people’s republic of china", "mainland china", "china mainland",
+    "hong kong", "hong kong sar", "macau", "macau sar", "macao"
 }
 
 
@@ -158,7 +159,7 @@ def main() -> int:
             continue
 
         if not args.download_approved:
-            record["status"] = "eligible_pending_human_review_or_explicit_download_flag"
+            record["status"] = "metadata_valid_not_downloaded"
             record["reason"] = "metadata_only_mode_no_network_download"
             pending += 1
             report.append(record)
