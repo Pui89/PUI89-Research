@@ -13,7 +13,7 @@ python tools/data_intake/intake_rgbd_zip.py \
   --manifest ./data/manifests/baby-broccoli-v3.json
 ```
 
-The script rejects path traversal, symbolic-link entries, and archives exceeding the configured uncompressed-size limit. It creates a SHA-256 manifest. It does not verify that RGB/depth files are paired correctly or that images are visually valid; those require a separate review.
+The script rejects path traversal, symbolic-link entries, and archives exceeding the configured uncompressed-size limit. It creates a SHA-256 manifest and classifies image, video, audio, tabular, and depth/array file candidates. It does not decode media, verify RGB/depth pairing, validate video streams, or confirm that labels are correct; those require separate inspection.
 
 ## 3. Review before training
 A human reviewer must verify:
