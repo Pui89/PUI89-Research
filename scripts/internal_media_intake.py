@@ -107,7 +107,7 @@ def main() -> int:
     parser.add_argument("--max-file-mb", type=int, default=100)
     parser.add_argument(
         "--download-approved", action="store_true",
-        help="Explicitly enable downloads for assets with a documented PUI89 human approval."
+        help="Deprecated: downloads are hard-disabled; this flag always exits."
     )
     args = parser.parse_args()
     if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):
