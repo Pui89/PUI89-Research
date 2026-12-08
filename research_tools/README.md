@@ -43,3 +43,16 @@ Run its dependency-free unit tests with:
 ```bash
 python -m unittest discover -s scripts -p 'test_internal_media_intake.py'
 ```
+
+
+### Download safety gate
+
+The intake command is metadata-only by default and makes no network requests. Downloading requires both the explicit `--download-approved` command-line flag and a complete `pui89_human_review` record for the exact asset (`status=APPROVED`, named reviewer, timezone-aware review timestamp, HTTPS evidence URL, and scope `COMMERCIAL_ML_TRAINING_AND_PRODUCT_USE`). ShareAlike and unknown licences remain on hold. A metadata pass or a review record does not replace final file-level verification before training.
+
+Example metadata-only run:
+
+```bash
+python scripts/internal_media_intake.py --manifest datasets/sources/internal_media_manifest.json --out intake
+```
+
+Do not add approval records or pass `--download-approved` until the Founder-authorized review is complete.
