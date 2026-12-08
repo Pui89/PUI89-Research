@@ -92,31 +92,29 @@ def main() -> int:
         out = args.out.expanduser().resolve()
         out.parent.mkdir(parents=True, exist_ok=True)
         part = out.with_suffix(out.suffix + ".part")
-        offset = part.stat().st_size if part.exists() else 0
-        headers = {"User-Agent": USER_AGENT, "Accept": "application/zip, */*"}
-        if offset:
-            headers["Range"] = f"bytes={offset}-"
-        req = urllib.request.Request(download_url, headers=headers)
         last = None
         for attempt in range(args.attempts):
+            # Restart each attempt from byte zero. This avoids corrupt appends when
+            # a connection drops mid-stream or a redirect does not honor Range.
+            part.unlink(missing_ok=True)
+            req = urllib.request.Request(download_url, headers={
+                "User-Agent": USER_AGENT, "Accept": "application/zip, */*"
+            })
             try:
                 with urllib.request.urlopen(req, timeout=args.timeout) as response:
-                    code = getattr(response, "status", response.getcode())
-                    if offset and code != 206:
-                        offset = 0
-                        part.unlink(missing_ok=True)
-                    mode = "ab" if offset and code == 206 else "wb"
-                    with part.open(mode) as stream:
+                    with part.open("wb") as stream:
                         while True:
                             block = response.read(CHUNK)
                             if not block:
                                 break
                             stream.write(block)
-                    break
+                break
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 last = exc
                 if attempt + 1 < args.attempts:
-                    time.sleep(min(30, 2 ** attempt))
+                    delay = min(30, 2 ** attempt)
+                    print(f"Download retry {attempt+1}/{args.attempts-1}: {exc}; wait {delay}s", file=sys.stderr)
+                    time.sleep(delay)
                     continue
                 raise FetchError(f"Download failed after retries: {last}") from exc
 
