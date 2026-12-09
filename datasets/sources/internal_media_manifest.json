@@ -1,0 +1,6 @@
+{
+  "schema_version": "2.0",
+  "policy": "PUI89_COMMERCIAL_USE_ONLY",
+  "notice": "No asset may be downloaded unless commercial_permission is explicitly true, the exact asset licence is on the narrow allow-list, origin_country is declared, china_origin and china_controlled are explicitly false, and rights-holder/source/licence evidence is provided. Every asset remains pending human legal review before training or product use. No China-origin or China-controlled resources.",
+  "assets": []
+}
