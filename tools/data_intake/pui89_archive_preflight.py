@@ -11,9 +11,9 @@ import zipfile
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
-DEFAULT_MAX_TOTAL_BYTES = 50 * 1024**3
-DEFAULT_MAX_FILES = 250_000
-DEFAULT_MAX_RATIO = 200.0
+DEFAULT_MAX_TOTAL_BYTES = 2 * 1024**3
+DEFAULT_MAX_FILES = 100_000
+DEFAULT_MAX_RATIO = 100.0
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -70,9 +70,11 @@ def inspect_zip(path: Path, max_total_bytes: int, max_files: int,
             for info in infos:
                 for issue in validate_member(info, max_ratio):
                     report["issues"].append(f"{issue}:{info.filename}")
-            bad_member = archive.testzip()
-            if bad_member:
-                report["issues"].append(f"crc_failure:{bad_member}")
+            # Avoid decompressing content when structural/resource limits already fail.
+            if not report["issues"]:
+                bad_member = archive.testzip()
+                if bad_member:
+                    report["issues"].append(f"crc_failure:{bad_member}")
     except (zipfile.BadZipFile, OSError, RuntimeError) as exc:
         report["issues"].append(f"archive_read_error:{type(exc).__name__}")
     if report["issues"]:
@@ -83,7 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Existing local ZIP file; no download")
     parser.add_argument("--expected-sha256")
-    parser.add_argument("--max-total-bytes", type=int, default=DEFAULT_MAX_TOTAL_BYTES)
+    parser.add_argument("--max-total-bytes", type=int, default=DEFAULT_MAX_TOTAL_BYTES,
+                        help="Maximum expanded archive size (default: 2 GiB)")
     parser.add_argument("--max-files", type=int, default=DEFAULT_MAX_FILES)
     parser.add_argument("--max-ratio", type=float, default=DEFAULT_MAX_RATIO)
     parser.add_argument("--output", type=Path, help="Optional JSON report path")
