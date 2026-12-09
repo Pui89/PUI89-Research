@@ -13,7 +13,7 @@ Combine four independently generated artefacts into one fail-closed decision rep
 - `BLOCKED`: one or more machine-checkable gates failed or required evidence is absent.
 - `READY_FOR_HUMAN_REVIEW`: machine-checkable checks passed; a qualified human must still review the underlying evidence.
 
-The tool can **never** grant training approval. Even if the input manifest contains `training_approved: true`, output `training_approved` is hard-coded false. The manifest flag is only checked as a prerequisite and does not authenticate the approver or evidence.
+The tool can **never** grant training approval. It does not require a prior `training_approved: true` flag to reach human review, because that would create a circular gate. Output `training_approved` is hard-coded false. Human approval must occur separately after review and does not authenticate itself merely by appearing in a manifest.
 
 ## Default thresholds
 - At least 2 annotations per declared class.
