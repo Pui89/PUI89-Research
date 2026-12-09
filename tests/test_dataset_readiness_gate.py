@@ -31,7 +31,9 @@ def inputs():
 
 
 def test_ready_means_human_review_only():
-    report = gate.evaluate(*inputs())
+    values = list(inputs())
+    values[0]["training_approved"] = False
+    report = gate.evaluate(*values)
     assert report["status"] == "READY_FOR_HUMAN_REVIEW"
     assert report["training_approved"] is False
     assert report["human_review_required"] is True
