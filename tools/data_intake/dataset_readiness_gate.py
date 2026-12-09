@@ -15,7 +15,6 @@ CLEARANCES = (
     "commercial_ml_cleared",
     "asset_provenance_reviewed",
     "privacy_reviewed",
-    "training_approved",
 )
 
 
