@@ -24,6 +24,7 @@
 - Global candidate source register: [CSV](../../datasets/global-source-register/pui89_global_dataset_candidates_wave45.csv)
 - Wave 53 source rights screen: [Report](../global-data-intelligence/PUI89_GLOBAL_DATA_DISCOVERY_WAVE53_2026-12-09.md)
 - Canonical research blueprint: [P01–P12](../research/PUI89_TWELVE_WORKSTREAM_RESEARCH_EXECUTION_BLUEPRINT_V1.0.md)
+- Master 18-workstream task register: [CSV](PUI89_MASTER_TASK_REGISTER_V1.0.csv)
 
 ## Six product immediate options
 | Product | Next deliverable | Gate |
