@@ -76,3 +76,22 @@ A source is not “PASS for training” until all applicable checks are recorded
 - No training, testing, validation or evaluation was run.
 - No paid service, cloud GPU, purchase, GitHub Actions, merge or deployment was initiated.
 - This report is not legal advice and is not a licence approval.
+
+
+## Wave 58A — Focused gap discoveries (same review date)
+
+| ID | Source | Relevant topics | Evidence and modalities | Rights / decision | Next safe action |
+|---|---|---|---|---|---|
+| W58-007 | QCAT DyRET quadruped terrain dataset (CSIRO DOI 10.25919/5f88b9c730442) | P05-P06 | Real quadruped recordings on six surfaces (concrete, grass, gravel, mulch, dirt, sand); four foot-end 3-axis force sensors plus IMU; 2,880 steps with multiple speeds/step lengths; collected in Brisbane in Nov 2019. | CONDITIONAL PASS for metadata/rights gate: CSIRO record explicitly lists CC BY 4.0 and free access. It is force/IMU time-series, not image/video data; task coverage is narrow. | Verify actual file inventory, units, missingness and checksums; preserve attribution. Use as a small terrain-contact/IMU pilot only after Gate B and Founder approval. |
+| W58-008 | Indi2Go two-wheeler dataset | P11-P12; P09-P10 transfer | Real Indian mixed-traffic scooter recordings: ~9 hours, 69 rides, 1,080 scenes, 59,657 six-camera keyframes and ~1.43M images including sweeps; timestamped ego poses, GPS/IMU, camera calibration and recording-disjoint splits. Raw iPhone depth is not calibrated as metric ground truth for the external camera rig. | HOLD: paper/release record located, but exact dataset-level commercial licence not verified. | Verify official data release, licence, privacy/consent, annotation scope, file inventory and checksums. Do not infer permission from the paper. |
+| W58-009 | NavWareSet socially compliant robot navigation | P03-P04; P07-P08 transfer | Real indoor human-robot interaction: >192 minutes, >172 minutes annotated trajectories, >1,000 human tracks, >600 robot tracks; LiDAR, RGB-D, video, odometry, positions and occupancy grids. | HOLD: exact dataset licence and component rights not yet verified. | Verify official download terms, consent/privacy, annotations, data version and file hashes. |
+| W58-010 | RawRipe coconut subset | P01 transfer only | Repository reports 72 raw and 78 ripe coconut images among 1,630 fruit images, image-level labels only. The README says source images came from search engines/agricultural sources; repository CC BY 4.0 may cover its code/structure but does not establish rights to original image assets. | HOLD: original asset-level licence/provenance unresolved; two classes do not match PUI89's four-stage colour taxonomy. | Trace each original image to source and rights; exclude any untraceable image. Not suitable as four-stage or detection ground truth. |
+| W58-011 | MOTOR two-wheeler rider behaviour dataset | P11-P12 | 106 GB; 1,629 sequences / 25+ hours / 16 riders (as previously screened); video/telemetry and rider behaviour. | REJECT for commercial training: current release states CC BY-NC 4.0. | Keep only as non-commercial literature reference; do not ingest into PUI89 training. |
+
+### Wave 58A coverage correction
+- QCAT upgrades from unresolved HOLD to CONDITIONAL PASS at the source-rights/metadata level only. It does not provide camera imagery or video, and it does not validate a full locomotion model by itself.
+- Indi2Go is a particularly strong task match for scooter P11-P12 because it is recorded from a scooter in real mixed traffic with six calibrated views and timestamped motion. It remains HOLD until commercial rights and privacy are confirmed.
+- NavWareSet is a strong real indoor social-navigation candidate, but it remains HOLD pending rights and privacy.
+- RawRipe remains HOLD; the repository's licence must not be assumed to cover third-party image assets.
+- MOTOR is explicitly non-commercial and is rejected for commercial PUI89 training.
+
