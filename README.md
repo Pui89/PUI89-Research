@@ -177,3 +177,11 @@ This proposed plan maps 12 reusable engineering systems to the six active produc
 - [Machine-readable candidate register](datasets/global-source-register/pui89_global_dataset_candidates_wave45.csv) — 29 candidate leads mapped to products, modalities, reported characteristics, initial status and blocking checks.
 
 All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML rights, non-China origin/control, privacy and source-authority verification. This is a discovery/documentation update only: no media downloaded, no training or evaluation run, and no main-branch change.
+
+
+### Wave 45A — Primary-Source Rights Verification Sprint (9 December 2026)
+
+- [English verification report](docs/global-data-intelligence/PUI89_WAVE45A_PRIMARY_SOURCE_RIGHTS_VERIFICATION_2026-12-09.md).
+- [รายงานตรวจสอบสิทธิ์ภาษาไทย](docs/global-data-intelligence/PUI89_WAVE45A_PRIMARY_SOURCE_RIGHTS_VERIFICATION_2026-12-09.th.md).
+
+Primary-source review identified conditional rights evidence for Zenseact Open Dataset (CC BY-SA), the Mendeley motorcycle helmet video dataset (CC BY 4.0), and BDRS2025 road images/videos (CC BY 4.0). NVIDIA PhysicalAI is gated by a restrictive AV-purpose agreement. Open X-Embodiment requires per-contributor screening; RawRipe's original image archive rights remain distinct from its GitHub scripts/repository licence. **All remain HOLD** pending PUI89-specific commercial-use, asset authority, non-China provenance/control, privacy and Founder approval. No downloads or training were performed.
