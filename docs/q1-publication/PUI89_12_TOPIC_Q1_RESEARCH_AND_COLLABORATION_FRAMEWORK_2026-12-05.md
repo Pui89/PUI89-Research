@@ -1,8 +1,5 @@
 # PUI89 Twelve-Topic Q1 Research Portfolio & Academic Collaboration Framework
 
-**Record date:** 2026-12-05  
-**Status:** PROPOSED. Literature gaps, novelty, data rights, protocols and experiments remain to be independently verified. This document does not appoint a supervisor or co-author and does not claim Q1 readiness or acceptance.
-
 ## 1. Purpose and boundary
 
 This framework maps two distinct candidate studies to each of PUI89's six active products (12 topics total). Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
