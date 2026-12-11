@@ -1,4 +1,4 @@
-# PUI89 Global Real-World Media Intake & AI Training Policy v3.0
+# PUI89 Global Real-World Media Intake & AI Training Policy v3.1
 
 **Policy owner:** PUI89 Founder  
 **Scope:** All six PUI89 products and the Shared AI Core  
@@ -343,3 +343,62 @@ For any China-origin media candidate:
 - Different versions, licence subsets or access terms require separate rows (for example RH20T-C and RH20T-NC must never be combined).
 - Dataset mirrors and repackaged derivatives must be recorded separately only when they have distinct files, provenance or licence scope.
 - Counts must report both unique dataset releases and legacy aliases; never inflate candidate counts by duplicate rows.
+
+
+## 14. v3.1 — faster global intake operating rules
+
+### 14.1 Parallel source triage
+- Run source discovery in parallel across all six products and all 12 research topics; do not finish one product before starting another.
+- Maintain one canonical dataset-release record, then create asset/file-level sub-manifests only when files are actually accessible.
+- For each candidate, capture source URL, immutable release/version, capture geography, original creator, rights holder, licence text/version, file inventory, modalities, size, access requirements and intended PUI89 topics in one pass.
+- A missing field is UNKNOWN and routes only the affected gate to HOLD; it must not block metadata intake or unrelated candidates.
+- Keep the global discovery queue open. Do not wait for one candidate's permission clarification before searching or triaging others.
+
+### 14.2 Distinguish four separate permissions
+1. **View/list:** permission to view public metadata or preview content.
+2. **Copy/retain:** permission to download, cache, mirror or retain the actual media.
+3. **Annotate/transform:** permission to label, crop, normalize, derive, or create training/evaluation subsets.
+4. **Commercial AI/ML train and deploy:** permission to train, fine-tune, evaluate, and use resulting models in commercial PUI89 products.
+A permission at one level never implies the next. A public download link or free account does not itself establish copying or AI-training rights.
+
+### 14.3 Zero-cost acquisition rule
+- Prioritise direct public downloads with no fee, no subscription, no paid API, no cloud compute and no paid GPU.
+- Account registration or acceptance of a dataset agreement may be considered only after its terms are reviewed and it requires no payment or prohibited service.
+- Any paid sample, quote, subscription, bespoke collection, or commercial data licence is HOLD/REJECT for the current zero-cost programme; do not purchase or initiate paid contact.
+- Where the source offers a free preview but charges for full data, record the preview as metadata-only unless its terms expressly permit retaining and using the preview.
+- Large datasets (for example multi-terabyte or petabyte-scale releases) must not be bulk-downloaded. First inspect file lists, sizes, subsets and access terms; choose the smallest useful permitted sample.
+
+### 14.4 Sample-first and storage controls
+- Prefer a small, representative, rights-cleared sample spanning scenes, sensors, lighting, weather and labels rather than downloading a whole corpus.
+- Record expected bytes before download; hash every acquired file (SHA-256); preserve original path/name and source revision; never overwrite originals.
+- Quarantine is read-only for source files. Derived files go to a separate working area with parent hashes and transformation records.
+- A sample is not training-approved merely because it passed download checks. Keep training_authorized=NO until all required gates and the exact purpose-specific manifest pass.
+- No cloud upload, paid storage, external API or automated workflow is implied by this policy.
+
+### 14.5 Six-product routing and transfer labels
+- Coconut Harvest AI: coconut/bunch maturity, fruit detection, occlusion, canopy geometry, orchard RGB-D, depth, localization and safe reach. Non-coconut fruit datasets are **transfer-only**, never coconut maturity ground truth.
+- PUI89 Sentinel: quadruped terrain, obstacle, slip/recovery, RGB-D, event camera, LiDAR, IMU and proprioception. Different robot embodiments are transfer/evaluation data, not proof of Sentinel hardware performance.
+- AI HOME: indoor navigation, common-area perception, object interaction and RGB-D. Exclude private or intimate spaces and unconsented identifiable people.
+- AI NOMAD: mobile navigation, pedestrian/crowd awareness, obstacle avoidance, low-light and indoor/outdoor transitions. Do not infer personal identity or track people.
+- PUI89 AI Global SUV: road scenes, vehicles, pedestrians, weather, lanes, sensor fusion and localization. Respect dataset-specific AV-only limitations and road-user privacy.
+- PUI89 AI Step-Through Scooter: road hazards, two-wheeler scenes, rider/helmet visibility, wet roads, potholes, traffic and low-speed manoeuvres. Car datasets are transfer data only; do not represent them as scooter-specific ground truth.
+- Shared AI Core: reusable perception/localization primitives with per-product evaluation splits and no leakage across train/validation/test.
+- Every dataset record must list which of the six products and which of the 12 research topics it can support. Cross-product transfer must be labelled explicitly.
+
+### 14.6 Release and model safeguards
+- Pin licence, terms, dataset revision and file hashes at approval time. Re-check terms if the dataset is updated or its host changes access conditions.
+- Keep incompatible licence subsets separate (for example commercial and non-commercial partitions); never merge their media or derived annotations into one training manifest.
+- Share-alike, attribution, database rights, publicity/privacy, biometric, audio and location-data obligations require explicit review before annotation or training.
+- Test and validation sets require the same rights and privacy clearance as training sets. "Evaluation only" is not a licence bypass.
+- Report counts separately: discovered leads, metadata verified, copy-authorized, quarantined files, rights-cleared, annotation-approved, training-approved, trained, tested and validated.
+- Never report a source as "acquired" unless actual files exist and their hashes, sizes and provenance have been recorded.
+
+### 14.7 v3.1 source additions
+New source leads added in the accompanying queue:
+- CitrusFarm (UC Riverside): real agricultural robot sequences with stereo RGB, depth, NIR, thermal, LiDAR, IMU and RTK-GPS; CC BY-SA 4.0 reported; large 1.3 TB corpus, so sample-first and share-alike review.
+- CEAR: quadruped real-world event/RGB-D/IMU/LiDAR/joint data across 31 environments; exact dataset licence remains unverified, so HOLD.
+- TAIL: real wheeled and quadruped robot terrain sequences with LiDAR, stereo, ground-facing RGB-D, IMU and RTK-GPS; exact dataset licence remains unverified, so HOLD.
+- NVIDIA PhysicalAI Autonomous Vehicles: real fleet data from 25 countries, 1,700 hours, multi-camera/LiDAR/radar; gated NVIDIA dataset agreement states commercial AV use is allowed within its terms; conditional pending legal scope, free access confirmation and exact version/file review.
+- Kled Consumer Dashcam: 1.2M+ real dashcam clips from 100+ countries, including two-wheeler traffic, with a stated commercial training licence; HOLD until a zero-cost, no-subscription, no-purchase access route is confirmed.
+
+These are candidate leads only. No media acquisition or training is claimed by adding them to the queue.
