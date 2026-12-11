@@ -253,6 +253,10 @@ Additional source-specific checks used for the 11 December intake queue:
 - A2D2 official dataset and licence: https://a2d2-dataset.github.io/
 - CROWD dataset release: https://crowd-dataset.github.io/
 - Kled dashcam collection (commercial licence advertised; no-cost access not established): https://www.kled.ai/datasets/upload-your-dashcam
+- Tender Coconut Dataset (Mendeley Data, CC BY 4.0 claim): https://data.mendeley.com/datasets/7gsnxrrfkr/1
+- Coconut Tree Crown (Mendeley Data, CC BY 4.0 claim): https://data.mendeley.com/datasets/w4t73tvrf8/1
+- Oil Palm Fruits Dataset (Scientific Data; follow article to original data repository and verify dataset-level terms): https://www.nature.com/articles/s41597-025-05227-x
+- Baby Broccoli RGB-Depth dataset (Mendeley Data; article reports CC BY 4.0): https://data.mendeley.com/datasets/px5p6zdk6k/3
 
 The following pages were used as discovery references and must not replace original licence verification:
 
