@@ -259,7 +259,7 @@ Never count DISCOVERED, QUARANTINED or HOLD as training-ready. Report asset coun
 
 ## 11. Immediate execution order
 
-The global intake queue now includes additional orchard, agricultural RGB-D, field-robotics and fruit-visibility leads. See [PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). The queue is a discovery/triage register, not proof that files were downloaded or rights cleared.
+The global intake queue now includes additional orchard, agricultural RGB-D, field-robotics, fruit-visibility, real-world manipulation and multi-country road-sensor leads, plus explicit non-commercial exclusions. See [PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). The queue is a discovery/triage register, not proof that files were downloaded or rights cleared.
 
 ### Intake priority and batch strategy
 
