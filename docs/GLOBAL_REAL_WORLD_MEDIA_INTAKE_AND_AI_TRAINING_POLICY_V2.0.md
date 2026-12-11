@@ -227,6 +227,13 @@ Never count DISCOVERED, QUARANTINED or HOLD as training-ready. Report asset coun
 
 ## 11. Immediate execution order
 
+The live candidate queue is maintained at [`datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv`](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). It records source-specific evidence, product/topic mapping, decision, permitted next action, and separate download/training authorizations. The initial queue deliberately distinguishes candidates with promising licences from candidates whose underlying media rights remain unresolved.
+
+**Intake rule:** a source may enter D0 immediately. D1 metadata intake is allowed immediately. Binary media may enter isolated quarantine only when the exact access route and storage are lawful and permitted; a clear dataset-level licence is not enough if constituent assets or source provenance remain unresolved. Quarantine is not annotation, training, evaluation, or product use.
+
+**Training rule:** no dataset in the initial queue is yet marked APPROVED FOR TRAINING. A candidate marked CONDITIONAL or HOLD cannot train. Only an item-level PASS through rights/origin, privacy, real-world integrity, quality, annotation, split, and experiment gates may be promoted. The Founder’s general instruction to accelerate research does not replace the asset-specific rights evidence or the recorded approval.
+
+
 1. Build a global source register with country, ownership/control, original creator, media type, exact licence and preliminary state.
 2. Prioritise candidates with clear commercial training rights and real-world imagery; start with small sample batches and verify before bulk intake.
 3. Search and contact direct first-party data owners for coconut orchards, robot field trials, indoor environments, suitcase-height mobility, road vehicles and scooters.
@@ -235,6 +242,17 @@ Never count DISCOVERED, QUARANTINED or HOLD as training-ready. Report asset coun
 6. Report actual acquired asset counts and states; never claim downloads, training or validation that have not occurred.
 
 ## 12. Evidence and source notes
+
+Additional source-specific checks used for the 11 December intake queue:
+- WE3DS original Zenodo record: https://zenodo.org/records/7457983
+- CropDriveSD dataset card: https://huggingface.co/datasets/Sainath001/CropDriveSD
+- GrandTour official dataset page: https://grandtour.leggedrobotics.com/
+- Weed-AI official collection and contributor rights: https://weed-ai.sydney.edu.au/
+- AppleGrowthVision original project page: https://fraunhofer-hhi.github.io/AppleGrowthVision/
+- TomatoMAP original repository: https://github.com/0YJ/TomatoMAP
+- A2D2 official dataset and licence: https://a2d2-dataset.github.io/
+- CROWD dataset release: https://crowd-dataset.github.io/
+- Kled dashcam collection (commercial licence advertised; no-cost access not established): https://www.kled.ai/datasets/upload-your-dashcam
 
 The following pages were used as discovery references and must not replace original licence verification:
 
