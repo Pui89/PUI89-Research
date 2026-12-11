@@ -4,7 +4,7 @@
 
 This framework maps two distinct candidate studies to each of PUI89's six active products (12 topics total). Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
 
-These are candidates, not 12 simultaneous experiments. Review the literature and data feasibility first, then advance one lead study at a time. Apply the PUI89 rules: no paid services or purchases without approval; no China-origin/control resources; require verified commercial and ML-training rights; no training on unclear material.
+These are candidates, not 12 simultaneous experiments. Review literature and data feasibility across all topics in parallel, then advance a lead study when its evidence is ready. PUI89 may discover and lawfully intake genuine media from any country, including China, subject to privacy, provenance and explicit commercial AI-training rights. This media-origin neutrality does not change the separate exclusion on China-origin/China-controlled models, weights, software, tools, cloud, hardware, suppliers or technology partners. No paid services/purchases, Kaggle, or training on unclear/unapproved material. Follow the [PUI89 Q1 Research Quality and Publication Standard](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_Q1_RESEARCH_QUALITY_AND_PUBLICATION_STANDARD_V1.0.md); Q1 acceptance is never guaranteed.
 
 ## 2. Twelve candidate topics
 
@@ -149,7 +149,7 @@ Offer one bounded task, not all 12 topics at once: ask for review of a one-page 
 ## 5. Mandatory evidence gates for every topic
 
 1. **Literature:** current reproducible search and claim-to-source matrix; novelty remains unconfirmed until reviewed.
-2. **Rights and ethics:** exact asset-level permission for commercial use and ML training, provenance, non-China origin/control, privacy/consent and publication rights.
+2. **Rights and ethics:** exact asset-level permission for lawful acquisition, commercial AI/ML training and adaptation, provenance, privacy/consent and publication rights. Media country is not a veto; apply the separate non-media technology-origin exclusion to PUI89's models, software, tools, cloud and hardware.
 3. **Ground truth:** defensible labels or physical measurements, annotator agreement, uncertainty and adjudication.
 4. **Protocol:** unit of analysis, sample-size/power or precision rationale, primary endpoint, inclusion/exclusion, grouped split, baselines and statistical plan frozen before final test access.
 5. **Experiments:** reproducible code/model/data versions, local cost-free execution, baselines, ablations, robustness, failure cases and resource measurements.
