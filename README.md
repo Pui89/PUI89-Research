@@ -188,3 +188,11 @@ All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML righ
 - [รายงานตรวจสอบสิทธิ์ภาษาไทย](docs/global-data-intelligence/PUI89_WAVE45A_PRIMARY_SOURCE_RIGHTS_VERIFICATION_2026-12-09.th.md).
 
 Primary-source review identified conditional rights evidence for Zenseact Open Dataset (CC BY-SA), the Mendeley motorcycle helmet video dataset (CC BY 4.0), and BDRS2025 road images/videos (CC BY 4.0). NVIDIA PhysicalAI is gated by a restrictive AV-purpose agreement. Open X-Embodiment requires per-contributor screening; RawRipe's original image archive rights remain distinct from its GitHub scripts/repository licence. **All remain HOLD** pending PUI89-specific commercial-use, asset authority, non-China provenance/control, privacy and Founder approval. No downloads or training were performed.
+
+
+## Global Dataset Discovery Expansion — Wave 03 (12 December 2026)
+
+- [Candidate register — Wave 01–03](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md).
+- Wave 03 adds primary-source screening for NVIDIA PhysicalAI AV, RoboCasa365, CEAR quadruped data, GraspNet-1Billion, AI2-THOR/ViewSuite and a GrandTour rights re-review.
+- New policy rules separate real capture from simulation, and screen custom-purpose, non-transferable, research-only and non-commercial terms against PUI89's intended product use.
+- **Discovery and policy documentation only:** no Wave 03 media downloaded, no rights-holder permissions obtained, no new dataset approved for training, and no training/test/validation run claimed. PR #73 remains unmerged pending Founder approval.
