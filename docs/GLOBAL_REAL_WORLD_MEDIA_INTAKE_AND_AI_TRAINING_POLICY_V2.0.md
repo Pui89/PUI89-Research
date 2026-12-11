@@ -3,7 +3,7 @@
 **Policy owner:** PUI89 Founder  
 **Scope:** All six PUI89 products and the Shared AI Core  
 **Status:** Operational intake baseline implemented under Founder direction; each asset still requires its own evidence-backed gate approval before annotation, commercial AI training, evaluation or release.  
-**Priority:** Maximise lawful, zero-cost acquisition of real photographs, real video and real sensor recordings from worldwide sources, while preserving commercial-use rights, provenance, privacy and the zero-China-dependence rule.
+**Priority:** Maximise lawful, zero-cost acquisition of real photographs, real video and real sensor recordings from worldwide sources, while preserving commercial-use rights, provenance, privacy and PUI89's separate technology-sourcing exclusions.
 
 ## 1. Policy correction — remove the unnecessary intake bottleneck
 
@@ -39,7 +39,7 @@ A dataset captured in China, created by a Chinese research group, published by a
 
 ### Source checks
 
-Record and verify separately: original creator; original publisher; dataset maintainer; beneficial ownership/control; source country; capture country/region; hosting location; licence issuer; and any third-party contributors. A non-Chinese mirror or company registration does not cure China-origin or China-control.
+Record and verify separately: original creator; original publisher; dataset maintainer; beneficial ownership/control; source country; capture country/region; hosting location; licence issuer; and any third-party contributors. For excluded technology resources, a non-Chinese mirror or company registration does not cure China-origin or China-control. For media/data, China origin is allowed and is assessed under the media rights, privacy and provenance gates.
 
 ### China-origin media/data rule — explicit separation from technology sourcing
 
@@ -322,7 +322,7 @@ The following pages were used as discovery references and must not replace origi
 - Purdue RCAC Anvil AI datasets announcement (3 December 2026): https://www.rcac.purdue.edu/news/7955
 - Kinetic Blocks robotics dataset index: https://kineticblocks.com/open-data
 
-**Current execution status:** Policy SPECIFIED in this proposed revision. This change does not claim any dataset has been downloaded, rights-cleared, annotated, approved for training, trained, tested or validated. Populate those states only from asset-level evidence and reproducible records.
+**Current execution status:** Policy v3.0 is implemented on the Draft PR branch for review. This change does not claim any dataset has been downloaded, rights-cleared, annotated, approved for training, trained, tested or validated. Populate those states only from asset-level evidence and reproducible records.
 
 
 ## 12. China-origin media intake implementation (v3.0)
