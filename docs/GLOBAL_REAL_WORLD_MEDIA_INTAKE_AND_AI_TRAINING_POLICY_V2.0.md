@@ -42,6 +42,38 @@ A dataset captured in a country is not automatically controlled by that country;
 
 Record and verify separately: original creator; original publisher; dataset maintainer; beneficial ownership/control; source country; capture country/region; hosting location; licence issuer; and any third-party contributors. A non-Chinese mirror or company registration does not cure China-origin or China-control.
 
+## 3. Expanded intake permissions — maximise lawful intake without weakening training rights
+
+Use a tiered intake model so that a missing training licence does not prevent discovery or metadata collection:
+
+- **D0 — Discover (always open):** record public source URL, title, publisher, creator if known, country, media type, candidate products/topics and evidence links. Do not copy media.
+- **D0.5 — Metadata intake (allowed immediately):** capture public catalogue metadata, licence statements, file inventory, declared size, DOI, release/version, contact/permission route and preliminary risk. Metadata intake is not a media download and must not copy protected thumbnails or files.
+- **D1-M — Media quarantine (conditional):** download a small sample or full dataset only when the exact access route and applicable law/terms permit making and retaining that copy. A public download button, search result, research paper, repository presence or “open access” label alone is not proof of copying or AI-training rights. Store separately with restricted access; no annotation, model input, benchmarking or redistribution.
+- **D1-L — Link-only hold:** when download/copy rights are uncertain, retain URL and minimal factual metadata only. Continue rights clarification; do not abandon the lead.
+- **D1-S — Selective sample:** where the source licence clearly permits copying and commercial reuse but file-level rights, privacy or provenance still need checking, acquire only the smallest permitted representative sample into quarantine. Do not use it to train, validate, benchmark or create annotations.
+- **D2 — Rights & origin gate:** verify the exact asset-level rights, commercial AI/ML training and evaluation permission, derivative-model/product use, attribution and ownership/control.
+- **D3 — Privacy, ethics & safety gate:** verify lawful basis/consent where required, sensitive data and minimisation.
+- **D4 — Real-media integrity & quality gate:** verify capture authenticity, file hashes, sensor provenance, duplicates and task relevance.
+- **D5 — Annotation gate:** only D2–D4 PASS items may be annotated for model development.
+- **D6 — Split & experiment approval:** group by source/site/session/subject/route/time and freeze leakage-resistant splits.
+- **D7 — Train / evaluate:** only the exact approved manifest, model and purpose may be used.
+- **D8 — Product / publication release:** separately approve model deployment, external examples, figures and source-media redistribution.
+
+**Important:** D0 and D0.5 are always allowed for lawful public metadata. D1-M and D1-S require a lawful basis to copy and retain the exact files. D1-L is the default when uncertain. None of D0–D1 grants training permission.
+
+### Intake decision sub-states
+
+Use these explicit operational sub-states in the queue:
+- `DISCOVERED` — lead found; metadata incomplete.
+- `METADATA-INTAKE` — public metadata and source links recorded; no media copied.
+- `QUARANTINE-ELIGIBLE` — lawful copying/retention appears permitted; awaiting file-level checks.
+- `QUARANTINED` — files actually copied lawfully and isolated; record exact file hashes and storage manifest.
+- `HOLD-LINK-ONLY` — media copying is not yet justified; metadata/link only.
+- `PASS-INTAKE` — rights/origin/privacy checks passed for the defined intake scope.
+- `APPROVED-FOR-ANNOTATION`, `APPROVED-FOR-TRAINING`, `TRAINED`, `TESTED`, `VALIDATED`, `REJECTED`.
+
+A queue row must never use “download authorized” or “training authorized” as an affirmative value unless an identified reviewer has recorded the evidence and scope. The default is NO / PENDING.
+
 ## 3. What may enter quarantine vs. what may train
 
 | Stage | Permitted action | Conditions |
@@ -56,7 +88,7 @@ Record and verify separately: original creator; original publisher; dataset main
 | D7 — Train / evaluate | Train or evaluate only the approved dataset version for the approved purpose. | Record exact hashes, licence evidence, model/weights revision, environment, metrics and failures. |
 | D8 — Product / publication release | Use model, examples, figures or media externally only within granted rights. | Separate approval for model deployment, redistribution, publication figures and source-media release. |
 
-**Fast-track:** A candidate with a clear permissive licence and complete provenance may be processed through D2–D6 in parallel by separate reviewers. The gates remain mandatory; speed comes from parallel review, not from waiving checks.
+**Fast-track:** A candidate with a clear permissive licence and complete provenance may be processed through D2–D6 in parallel by separate reviewers. The gates remain mandatory; speed comes from parallel review, not from waiving checks. D0.5 metadata intake can proceed while rights, origin, privacy and technical reviewers work in parallel. A candidate can remain in D1-L while clarification is pending without blocking discovery of other candidates.
 
 ## 4. Rights decision rules
 
@@ -226,6 +258,21 @@ Never count DISCOVERED, QUARANTINED or HOLD as training-ready. Report asset coun
 - Preserve source media immutably; annotation, redaction and transforms create linked derived records with their own hashes.
 
 ## 11. Immediate execution order
+
+The global intake queue now includes additional orchard, agricultural RGB-D, field-robotics and fruit-visibility leads. See [PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). The queue is a discovery/triage register, not proof that files were downloaded or rights cleared.
+
+### Intake priority and batch strategy
+
+1. **First wave — low-friction small datasets:** prioritise candidate datasets with an original-source licence statement, a manageable file manifest and real field captures. Verify a small representative sample before any bulk transfer.
+2. **Second wave — large multi-sensor datasets:** inspect file inventory, sizes, release pinning and terms first. Download only a small sequence/run where permitted; never fetch 100+ GB blindly.
+3. **Third wave — rights clarification:** keep promising sources in D1-L while seeking original rights-holder clarification. Continue other intake work in parallel.
+4. **Product-domain gap fill:** actively search each of the six products separately; do not let generic robotics or road data substitute for coconut bunch maturity, scooter-specific rider views, suitcase-height mobility, indoor common-area navigation or SUV-specific vehicle sensors.
+5. **Shared AI Core transfer:** cross-product reuse is allowed only when the exact licence permits it and the data is genuinely relevant. Mark transfer-learning data separately from product-domain ground truth.
+
+### Minimum metadata to start intake
+
+A lead may be entered with only: source URL, title, original publisher/creator (or UNKNOWN), country (or UNKNOWN), media type, candidate product/topic, visible licence statement (or UNKNOWN), preliminary state and next verification action. Missing fields are UNKNOWN, not a reason to discard the lead. Add source/version/hash/rights evidence as the candidate advances.
+
 
 The live candidate queue is maintained at [`datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv`](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). It records source-specific evidence, product/topic mapping, decision, permitted next action, and separate download/training authorizations. The initial queue deliberately distinguishes candidates with promising licences from candidates whose underlying media rights remain unresolved.
 
