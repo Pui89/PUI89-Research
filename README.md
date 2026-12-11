@@ -201,3 +201,10 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 ### Wave 04 — Real Sensor & Two-Wheeler Source Screening (12 December 2026)
 
 Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences, THUD++ indoor RGB-D/trajectory data and RideSafe-400 two-wheeler dashcam leads to the [candidate register](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md). All remain conditional or HOLD; no media was acquired and no training approval is implied.
+
+
+### Wave 05 — Metadata Intake Ledger (12 December 2026)
+
+- [Wave 05 metadata intake and rights-screening records](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md#metadata-intake--wave-05-12-december-2026).
+- [Machine-readable Wave 05 intake ledger](datasets/intake/metadata_intake_wave05.csv).
+- Four source records entered; **zero binary datasets acquired and zero newly training-approved datasets**. Conditional/HOLD states remain in force until rights, origin/control, privacy and file-level checks pass.
