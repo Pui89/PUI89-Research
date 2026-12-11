@@ -71,3 +71,8 @@ These are indexes or repositories, not blanket-approved datasets:
 - RobotData index: https://robotdata.dev/
 - Kinetic Blocks Open Data: https://kineticblocks.com/open-data
 - Purdue RCAC dataset announcement: https://www.rcac.purdue.edu/news/7955
+
+
+## Policy v3.0 status update — 11 December 2026
+
+The proposed [PUI89 Global Fast-Track Real-World Media Intake & AI Training Policy v3.0](PUI89_GLOBAL_FAST_TRACK_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V3.0.md) introduces three permission levels (discovery/metadata, lawful quarantine/non-ML QA, and cleared dataset/AI use), parallel independent gate reviews, non-automatic treatment of share-alike licences, explicit conditional-resolution workflows, and separate intake/training readiness states. This is a policy proposal only: it does not grant rights, approve candidates, or report any files downloaded or trained. Candidate statuses in this register remain unchanged until new evidence is reviewed.
