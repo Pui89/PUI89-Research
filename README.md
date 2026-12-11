@@ -196,3 +196,8 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 - Wave 03 adds primary-source screening for NVIDIA PhysicalAI AV, RoboCasa365, CEAR quadruped data, GraspNet-1Billion, AI2-THOR/ViewSuite and a GrandTour rights re-review.
 - New policy rules separate real capture from simulation, and screen custom-purpose, non-transferable, research-only and non-commercial terms against PUI89's intended product use.
 - **Discovery and policy documentation only:** no Wave 03 media downloaded, no rights-holder permissions obtained, no new dataset approved for training, and no training/test/validation run claimed. PR #73 remains unmerged pending Founder approval.
+
+
+### Wave 04 — Real Sensor & Two-Wheeler Source Screening (12 December 2026)
+
+Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences, THUD++ indoor RGB-D/trajectory data and RideSafe-400 two-wheeler dashcam leads to the [candidate register](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md). All remain conditional or HOLD; no media was acquired and no training approval is implied.
