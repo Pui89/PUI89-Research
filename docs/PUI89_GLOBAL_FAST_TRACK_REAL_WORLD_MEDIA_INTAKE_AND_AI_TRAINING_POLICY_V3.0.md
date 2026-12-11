@@ -252,3 +252,21 @@ Report at least: source leads; sources with primary terms checked; metadata-only
 
 ### 12.8 Non-negotiable boundaries
 No rights shortcut, scraping, paywall bypass, unapproved access, China-origin/China-controlled source, paid acquisition/cloud/GPU/API, Kaggle, unapproved GitHub Actions, or main-branch change/merge/deployment without Founder approval. These controls apply equally to donated and public data.
+
+
+## 13. Separate simulation, restricted-purpose and research-only data tracks
+
+### 13.1 Real-world and simulated data are separate evidence classes
+Every asset must carry an immutable class: REAL_CAPTURE, SIMULATED_RENDER, SYNTHETIC_GENERATED, or UNKNOWN. Unknown is HOLD. Simulation/rendered frames must never be added to real image/video totals, used as real-world ground truth, or presented as field validation. Keep separate manifests, splits, metrics and dataset cards. Simulation may support task taxonomy, controlled stress tests, ablations and pretraining only where exact asset/dependency terms allow; claims of real-world generalisation require cleared real-world evaluation.
+
+### 13.2 Custom-purpose and non-transferable licences
+A page saying “commercial use” is not sufficient. Review the operative agreement for permitted purpose, required technology stack, internal-only wording, transferability, sublicensing, derivative-work restrictions, product embedding/distribution, confidentiality, retention/deletion, term/expiry, feedback/IP clauses and access conditions. If terms prevent PUI89 from using trained weights or outputs in its intended products, mark HOLD or REJECT for that intended use. Do not assume a licence to download data includes the right to train a model that is commercialised or shipped.
+
+### 13.3 Research-only / non-commercial data
+CC BY-NC, CC BY-NC-SA, “research only”, and similar restrictions are REJECT for PUI89 commercial training unless the actual rights holder grants a separate written commercial licence. A secondary catalogue's licence label never overrides the original publisher. Copyright-reserved pages, papers, videos and demonstrations are metadata/discovery only until written rights are obtained.
+
+### 13.4 Simulation-to-reality evidence ladder
+For each product/topic, label results separately: (1) SIMULATION-ONLY, (2) BENCHMARK-ONLY, (3) CLEARED-REAL-DATA EVALUATION, (4) CROSS-DOMAIN / FIELD VALIDATION. No result may be promoted to a higher level without the corresponding evidence, lawful data and documented protocol. Synthetic-to-real transfer must be measured, not assumed.
+
+### 13.5 Zero-cost access condition
+Registration or acceptance of a free licence may be considered only after legal/terms review; no paid membership, paid sample, subscription, paid API, paid cloud or paid compute. “Free download” does not imply training permission, and a gated dataset is not approved merely because registration is free.
