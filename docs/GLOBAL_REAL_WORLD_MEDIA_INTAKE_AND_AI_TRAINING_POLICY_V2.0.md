@@ -1,0 +1,271 @@
+# PUI89 Global Real-World Media Intake & AI Training Policy v2.0
+
+**Policy owner:** PUI89 Founder  
+**Scope:** All six PUI89 products and the Shared AI Core  
+**Status:** Proposed controlled policy for Founder review; this document does not itself grant rights to third-party media.  
+**Priority:** Maximise lawful, zero-cost acquisition of real photographs, real video and real sensor recordings from worldwide sources, while preserving commercial-use rights, provenance, privacy and the zero-China-dependence rule.
+
+## 1. Policy correction — remove the unnecessary intake bottleneck
+
+The previous process treated incomplete rights verification as a reason not to bring a candidate into the intake pipeline. This is replaced by a staged system:
+
+- **Discovery is open:** search worldwide across publishers, universities, government agencies, research groups, manufacturers, public repositories, camera/sensor programmes and direct contributors.
+- **Quarantine intake is allowed:** a candidate may be recorded and, where access terms and law permit, downloaded into an isolated quarantine area before final training approval.
+- **Training is gated:** no candidate enters annotation for model development, training, fine-tuning, validation or product evaluation until the required rights, provenance, origin/control, privacy and quality gates are passed.
+- **Unclear is HOLD, not automatic permanent rejection:** actively seek the original licence, permission, author clarification or a lawful alternative. Never silently promote HOLD to PASS.
+- **No circumvention:** do not bypass access controls, paywalls, account restrictions, robots restrictions, technical protections or explicit site terms. No scraping of search thumbnails or social-media content as a shortcut.
+
+**Free means no purchase, subscription, paid API, paid cloud, paid GPU or other paid acquisition cost. Free access does not mean free of copyright, privacy or licence restrictions.**
+
+This policy applies to data acquisition. It does not prohibit properly licensed software, libraries or model weights from being evaluated separately under the software/model licensing policy.
+
+## 2. Global search and source eligibility
+
+There is no five-country limit. Search all countries and regions worldwide, including public-sector, academic, commercial-publisher and first-party sources, subject to the checks below.
+
+### Mandatory exclusions
+
+Reject a source or asset when evidence establishes any of the following:
+
+1. China-origin dataset, media publisher, original creator or data-collection programme.
+2. China-controlled entity, beneficial owner, parent, government or other controlling interest, even if the website, reseller, subsidiary or hosting server is in another country.
+3. Unverifiable source identity, provenance or material chain of custody after reasonable investigation.
+4. Explicit non-commercial, research-only, academic-only or personal-use-only terms.
+5. Terms that prohibit machine-learning/AI training, commercial exploitation, adaptation needed for the intended use, or the required internal use.
+6. No licence/permission, contradictory terms, or unresolved restrictions after reasonable attempts to clarify.
+7. Unlawfully obtained, privacy-invasive, confidential, sensitive, unlawfully recorded or otherwise unauthorised media.
+8. Synthetic, simulated, rendered, AI-generated, game-engine or digitally fabricated imagery/video when the record is intended to satisfy the **real-world media** intake requirement.
+
+A dataset captured in a country is not automatically controlled by that country; nevertheless, for the user's zero-China-origin rule, a China-based capture programme or China-origin dataset is excluded. Record capture geography separately from publisher ownership and hosting location.
+
+### Source checks
+
+Record and verify separately: original creator; original publisher; dataset maintainer; beneficial ownership/control; source country; capture country/region; hosting location; licence issuer; and any third-party contributors. A non-Chinese mirror or company registration does not cure China-origin or China-control.
+
+## 3. What may enter quarantine vs. what may train
+
+| Stage | Permitted action | Conditions |
+|---|---|---|
+| D0 — Discover | Record a lead, source URL and preliminary metadata. | No use of the media. |
+| D1 — Intake / Quarantine | Download or copy only if access and applicable terms permit; otherwise record metadata/link only. | Isolated storage, no annotation for training, no model use, no redistribution. Mark rights/origin pending. |
+| D2 — Rights & origin gate | Verify exact asset/dataset licence, commercial use, ML/AI training, adaptation, attribution, share-alike, redistribution and ownership/control. | Rights reviewer records PASS / CONDITIONAL / HOLD / REJECT and evidence. |
+| D3 — Privacy, ethics & safety gate | Review identifiable people, faces, plates, homes, location trails, voice, minors, sensitive sites, consent/legal basis and retention. | Redact/minimise where lawful; reject if no adequate basis or permission. |
+| D4 — Integrity & quality gate | Verify real-world status, file integrity, hashes, metadata, duplicates, corruption, relevance, label reliability and sensor provenance. | No synthetic substitution; retain exclusions and uncertainty. |
+| D5 — Annotation gate | Create/version label guide, annotator instructions and quality-control plan. | Only D2–D4 PASS assets; independent review/adjudication as appropriate. |
+| D6 — Split & experiment approval | Group related media; freeze train/validation/test manifests and experiment plan. | No leakage; test set sealed; compute and intended model use approved. |
+| D7 — Train / evaluate | Train or evaluate only the approved dataset version for the approved purpose. | Record exact hashes, licence evidence, model/weights revision, environment, metrics and failures. |
+| D8 — Product / publication release | Use model, examples, figures or media externally only within granted rights. | Separate approval for model deployment, redistribution, publication figures and source-media release. |
+
+**Fast-track:** A candidate with a clear permissive licence and complete provenance may be processed through D2–D6 in parallel by separate reviewers. The gates remain mandatory; speed comes from parallel review, not from waiving checks.
+
+## 4. Rights decision rules
+
+### PASS — eligible to proceed
+
+Use only when the exact dataset and its constituent assets have a traceable licence/permission that allows the intended commercial use and the intended AI/ML training or evaluation, with all conditions operationally satisfiable. Examples that may qualify after asset-level verification include:
+
+- CC0 / public-domain works, subject to privacy, personality, trademark and source restrictions.
+- CC BY 4.0 or equivalent permissive terms, with attribution and notices recorded, provided the source's rights and AI-training interpretation are confirmed for the use.
+- Written permission from the actual rights holder explicitly covering commercial AI/ML training, evaluation, fine-tuning and the intended deployment/derivative use.
+- Government or institutional open data where the exact legal terms grant the intended commercial and machine-learning use.
+
+A licence label alone is not sufficient. Confirm the licence applies to the actual files, not only the code, website, annotations or wrapper repository.
+
+### CONDITIONAL — usable only after listed conditions
+
+- CC BY-SA / ODbL: commercial use may be allowed, but share-alike, database rights and obligations for models/derivatives require written legal review and a documented compliance plan before training.
+- Custom or click-through licence: inspect the complete current agreement, field-of-use, user/entity eligibility, geographic limits, derivative model clauses, redistribution and termination provisions.
+- Collections and aggregators: review every constituent dataset and asset; the collection's top-level licence does not override item licences.
+- Publicly funded or government data outside clearly permissive public-domain regimes: verify the exact jurisdictional licence and any third-party rights.
+- Identifiable people, vehicles, homes or private property: require a documented lawful basis, consent/permission where required, privacy review and minimisation/anonymisation plan.
+
+### HOLD — do not train
+
+- Licence absent, unclear, conflicting, incomplete or only described by a third-party index.
+- Terms say research use but do not clearly permit commercial use.
+- AI-training rights or downstream model use are uncertain.
+- Ownership/control, original source or China screening is incomplete.
+- Privacy/consent or collection method is unresolved.
+- Real-world capture cannot be distinguished from synthetic/simulated content.
+
+HOLD assets may remain in quarantine only if the access and storage themselves are lawful and permitted. Otherwise retain only the source URL and minimal metadata.
+
+### REJECT — do not acquire for training
+
+- Non-commercial / academic-only / personal-only restrictions.
+- Explicit prohibition on commercial AI/ML training or required use.
+- China-origin or China-controlled source.
+- Unlawful, confidential, sensitive or unauthorised media.
+- Synthetic or simulated media when the target is real-world evidence.
+- Rights holder denies permission or unresolved conflict makes use impermissible.
+
+## 5. Real-world media definition and quality requirements
+
+Eligible evidence includes original photographs, original video, dashcam/rider-view recordings, real CCTV/security recordings with proper authority, real RGB/depth/thermal/LiDAR/radar recordings, real drone/aerial/satellite captures, real robot-mounted recordings, real orchard/road/indoor/outdoor recordings and real manufacturer or institutional field recordings.
+
+For every asset or coherent dataset release, record:
+
+- Unique asset/dataset ID, exact source URL, original publisher and creator.
+- Capture date/time if known; access/download date; source version/release and geographic region at a privacy-safe level.
+- File name, format, dimensions/resolution, duration/frame rate, sensor and camera model if known, calibration/time-sync metadata if available.
+- Cryptographic file hash (SHA-256 preferred), byte size, integrity result and duplicate/near-duplicate group.
+- Original licence text and URL, permission evidence, attribution, restrictions, permitted purposes and reviewer/date.
+- Origin/control checks, privacy/ethics decision, real-vs-synthetic classification and quality score.
+- Labels, annotation guide version, annotator/reviewer, disagreement and adjudication record.
+- Dataset split/group ID, approved use, model run IDs and any deletion/withdrawal obligations.
+
+Do not infer missing capture dates, camera models, geographic origin, consent or licence. Mark unknown explicitly.
+
+## 6. Six-product intake priorities
+
+| Product | Priority real-world media to acquire | Minimum domain diversity |
+|---|---|---|
+| Coconut Harvest AI | Coconut bunch and whole-tree photographs/videos; ground-based boom viewpoint; maturity and cutting-context imagery; real orchard RGB/depth/stereo/3D captures where available. | Multiple countries and growing regions; orchard/site, tree, season, cultivar if known, maturity classes, height/distance, camera, lighting, weather, occlusion. |
+| PUI89 Sentinel | Real robot-mounted and operator-view footage of permitted inspection environments; real terrain, obstacles, stairs, ramps, gravel, mud, vegetation, recovery and sensor-fault scenarios. | Multiple sites, surfaces, weather, camera heights, lighting and robot/sensor configurations. No narcotics, X-ray or excluded forensic scope. |
+| AI HOME | Real indoor RGB/depth/thermal recordings of rooms, furniture, obstacles, doorways, floors, lighting changes and safe human-aware navigation. | Homes/building types, room layouts, floor materials, day/night, camera positions and privacy-reviewed occupancy conditions. |
+| AI NOMAD | Real suitcase-height/wheel-height outdoor recordings of pavements, curbs, ramps, steps, crossings, crowds, luggage handling and adverse weather. | Cities/countries, pavement materials, slopes, lighting, weather, crowd density and camera viewpoints. |
+| PUI89 AI Global SUV | Real road video and sensor recordings: multi-camera, dashcam, road users, road surface, standing water/flood boundaries, weather, low visibility, night, debris and vehicle-health signals where authorised. | Countries, road classes, routes, sessions, seasons, traffic regimes, weather and sensor modalities. AI remains advisory-only. |
+| PUI89 AI Step-Through Scooter | Real rider-view/motorcycle/scooter camera footage, road hazards, potholes, lane filtering where lawful, rain, night, road surface, intersections and authorised vehicle-condition signals. | Countries, road types, rider/camera mount, helmets, vehicle types, traffic, weather and lighting. Car-only data is not a substitute. |
+
+## 7. Global discovery catalogue — leads, not approvals
+
+The following are additional worldwide discovery leads. Their inclusion is **not** a PASS decision. Verify original publisher terms, exact asset rights, source origin/control, commercial AI-training permission and real-world status before D1/D2.
+
+### Agriculture / coconut / field robotics
+
+- AI in Agriculture dataset catalogue: https://aiinagriculture.org/datasets/ — useful discovery index; verify each original dataset page and item-level terms.
+- DeepWeeds (Australia): https://github.com/AlexOlsen/DeepWeeds — catalogue reports CC BY 4.0; verify repository/data files and creator rights.
+- TomatoMAP (Germany): https://github.com/plant-ai-biophysics-lab/TomatoMap — catalogue reports CC BY 4.0; verify release and exact media.
+- AppleGrowthVision (Germany): search original publisher/source through the AI in Agriculture catalogue; reported CC BY 4.0, but original download terms must be checked.
+- WE3DS (Austria): RGB-D field/weed imagery; catalogue reports CC BY 4.0; verify original publisher and all files.
+- Weed-AI collection (Australia/global): https://weed-ai.sydney.edu.au/ — collection-level discovery only; inspect each constituent dataset.
+- BonnBeetClouds3D (Germany): real UAV-derived point-cloud lead; catalogue reports CC0; verify source, data capture and commercial suitability.
+- Global Wheat Head Dataset 2021: multi-country real field imagery lead, but commercial status is reported inconsistently; HOLD until original rights holder confirms commercial AI training.
+- PhenoBench: real UAV imagery lead; conflicting licence information has been reported; HOLD until resolved by the rights holder.
+- AgML / iNatAg / Fields of the World / CropHarvest: collections only; item-level licences differ. Do not accept collection metadata as blanket permission.
+- Direct acquisition: agricultural universities, research stations, extension services, orchard operators and equipment manufacturers worldwide. Obtain written permission for commercial AI training and record the orchard/site consent and privacy terms.
+
+### Road / automotive / mobility
+
+- NVIDIA PhysicalAI-Autonomous-Vehicles: https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles — large real multi-sensor driving dataset; dataset card describes 1,700 hours, 25 countries and a specific AV-use licence agreement allowing commercial/non-commercial AV use subject to terms. **CONDITIONAL/HOLD** until current agreement, entity eligibility, model derivative rights, origin/control and exact download permissions are reviewed and accepted. It is not a blanket right to redistribute raw data.
+- Waymo Open Dataset: https://waymo.com/open/ — valuable real driving benchmark, but current published terms are non-commercial and prohibit commercial/production use of the dataset and derived models. **REJECT for PUI89 commercial training** unless a separate commercial licence is obtained in writing.
+- Oxford RobotCar: https://robotcar-dataset.robots.ox.ac.uk/ — real urban driving data lead; Purdue's catalogue lists CC BY-NC-SA 4.0. **REJECT for commercial training** unless rights holder grants a separate commercial licence.
+- Manufacturer direct programmes: approach vehicle, tyre, sensor and road-infrastructure manufacturers for real test-track/road media under explicit commercial AI-training permissions; no brand or distributor is pre-approved.
+- Government transport agencies and open road authorities worldwide: search only datasets with explicit commercial reuse and ML training permission; verify personal data, plates, faces, maps and third-party content.
+
+### Robotics / indoor / outdoor / embodied perception
+
+- Kinetic Blocks open robotics dataset index: https://kineticblocks.com/open-data — discovery index of robot and first-person video; inspect the original publisher's terms for every dataset. It is not itself a blanket licence.
+- Purdue Anvil AI datasets / OSDF announcement: https://www.rcac.purdue.edu/news/7955 — lists COCO, LVIS, Visual Genome and robot-related datasets with differing licences. The announcement says Oxford RobotCar and GR00T Teleop Sim are non-commercial; SmartSpaces is synthetic and excluded from real-media intake. For COCO/LVIS/Visual Genome, inspect source image-level rights and provenance, not just the index label.
+- Direct university robotics labs and robot manufacturers: seek real RGB/RGB-D/thermal/LiDAR recordings from manipulation, navigation, quadruped inspection and assistive robot trials, with explicit commercial training permission and non-China provenance.
+
+### General image/video discovery and institutional sources
+
+- Wikimedia Commons: https://commons.wikimedia.org/ — asset-by-asset rights and creator checks; only qualifying commercial licences.
+- Openverse: https://openverse.org/ — discovery only; follow every result to the original source.
+- GBIF: https://www.gbif.org/ — biodiversity media; item-level media rights and sensitive-location review.
+- iNaturalist: https://www.inaturalist.org/ — observation-level rights, privacy and contributor terms; collection cards do not override photo licences.
+- US government agencies, NASA, NOAA, USGS, USDA and other national public-data agencies: evaluate each specific dataset and third-party contribution; government hosting alone does not prove public-domain status.
+- European and national research infrastructures, universities, public broadcasters and open data portals: inspect exact data licences and third-party rights; no country or institution is pre-approved.
+- First-party manufacturer media: request original real test footage and permission directly from the rights holder; marketing image permission is not necessarily AI-training permission.
+
+### Known unsuitable examples
+
+- Waymo Open Dataset under its non-commercial agreement: not for PUI89 commercial training.
+- Oxford RobotCar under CC BY-NC-SA terms: not for PUI89 commercial training unless separately relicensed.
+- Any dataset carrying CC BY-NC, CC BY-NC-SA, academic-only or research-only terms: reject for commercial training.
+- Synthetic PhysicalAI-SmartSpaces, Isaac Sim output, generated imagery, simulation renders and AI-generated video: exclude from the real-world media intake register; they may be separately catalogued as simulation assets, never counted as real media.
+- Any source with unresolved China origin/control: reject or hold outside the approved intake pool; do not route around the rule through a mirror.
+
+## 8. Train eligibility checklist — all mandatory
+
+A dataset version may be marked **APPROVED FOR TRAINING** only if every item is PASS:
+
+- [ ] Original source, creator, publisher and data custodian identified.
+- [ ] Beneficial ownership/control and source origin checked; no China-origin or China-controlled source.
+- [ ] Exact licence/permission for the actual media files archived.
+- [ ] Commercial AI/ML training and evaluation rights confirmed for the intended use.
+- [ ] Derivative model/weights, fine-tuning and product deployment rights checked.
+- [ ] Attribution, share-alike, notice, retention, deletion and audit obligations implementable.
+- [ ] Privacy, consent/legal basis, ethics, personal-data and sensitive-location review passed.
+- [ ] Media verified as real-world capture, not synthetic/simulated/AI-generated.
+- [ ] File integrity, hashes, provenance and metadata recorded.
+- [ ] Product/task relevance and label feasibility reviewed.
+- [ ] Duplicate/leakage groups established; train/validation/test split plan approved.
+- [ ] Data security, access control and retention/deletion plan established.
+- [ ] Dataset version, intended model, experiment protocol and accountable reviewer recorded.
+
+**One failed mandatory item means HOLD or REJECT, never APPROVED FOR TRAINING.** A model trained on a mixed dataset inherits the strictest applicable data restrictions unless each subset and resulting model rights are demonstrably separable.
+
+## 9. Data states and reporting vocabulary
+
+Use these exact states:
+
+- **DISCOVERED:** source lead identified; no media rights decision.
+- **QUARANTINED:** lawfully accessed candidate isolated; not usable for training.
+- **HOLD:** a named requirement remains unresolved.
+- **PASS — INTAKE:** rights/origin/privacy gate passed; may be curated under approved scope.
+- **PASS — ANNOTATION:** permitted to label for the approved task.
+- **APPROVED FOR TRAINING:** every mandatory checklist item passed and split/protocol approved.
+- **TRAINED:** a reproducible run completed on the exact approved manifest.
+- **TESTED:** a specified evaluation completed; report metrics and failures.
+- **VALIDATED:** acceptance criteria met on an untouched, appropriate test/field dataset and independently reviewed.
+- **REJECTED:** cannot be used for the intended PUI89 purpose.
+
+Never count DISCOVERED, QUARANTINED or HOLD as training-ready. Report asset counts by state and by product; do not merge counts across products unless deduplicated and rights allow cross-product use.
+
+## 10. No-cost operating rules
+
+- Use public direct downloads and free institutional access only where terms permit.
+- No paid subscriptions, paid APIs, cloud GPU, hosted training, commercial download fees or purchases under this acquisition mission.
+- No Kaggle.
+- Do not trigger unapproved GitHub Actions or metered workflows.
+- Do not download multi-terabyte collections by default. First inspect file manifests, licences, sizes, representative samples and product relevance; then intake the smallest useful real-world subset.
+- Prefer resumable, checksum-verified, rate-limited downloads and local/offline curation. Keep raw source data separate from derived/annotated copies.
+- No bulk scraping of sites or indiscriminate crawling. Use official download tools/APIs only within published terms.
+- Preserve source media immutably; annotation, redaction and transforms create linked derived records with their own hashes.
+
+## 11. Immediate execution order
+
+The live candidate queue is maintained at [`datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv`](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). It records source-specific evidence, product/topic mapping, decision, permitted next action, and separate download/training authorizations. The initial queue deliberately distinguishes candidates with promising licences from candidates whose underlying media rights remain unresolved.
+
+**Intake rule:** a source may enter D0 immediately. D1 metadata intake is allowed immediately. Binary media may enter isolated quarantine only when the exact access route and storage are lawful and permitted; a clear dataset-level licence is not enough if constituent assets or source provenance remain unresolved. Quarantine is not annotation, training, evaluation, or product use.
+
+**Training rule:** no dataset in the initial queue is yet marked APPROVED FOR TRAINING. A candidate marked CONDITIONAL or HOLD cannot train. Only an item-level PASS through rights/origin, privacy, real-world integrity, quality, annotation, split, and experiment gates may be promoted. The Founder’s general instruction to accelerate research does not replace the asset-specific rights evidence or the recorded approval.
+
+
+1. Build a global source register with country, ownership/control, original creator, media type, exact licence and preliminary state.
+2. Prioritise candidates with clear commercial training rights and real-world imagery; start with small sample batches and verify before bulk intake.
+3. Search and contact direct first-party data owners for coconut orchards, robot field trials, indoor environments, suitcase-height mobility, road vehicles and scooters.
+4. Run rights/origin/privacy checks in parallel with file integrity and technical quality checks.
+5. Move only fully approved subsets to annotation and then to frozen train/validation/test manifests.
+6. Report actual acquired asset counts and states; never claim downloads, training or validation that have not occurred.
+
+## 12. Evidence and source notes
+
+Additional source-specific checks used for the 11 December intake queue:
+- WE3DS original Zenodo record: https://zenodo.org/records/7457983
+- CropDriveSD dataset card: https://huggingface.co/datasets/Sainath001/CropDriveSD
+- GrandTour official dataset page: https://grandtour.leggedrobotics.com/
+- Weed-AI official collection and contributor rights: https://weed-ai.sydney.edu.au/
+- AppleGrowthVision original project page: https://fraunhofer-hhi.github.io/AppleGrowthVision/
+- TomatoMAP original repository: https://github.com/0YJ/TomatoMAP
+- A2D2 official dataset and licence: https://a2d2-dataset.github.io/
+- CROWD dataset release: https://crowd-dataset.github.io/
+- Kled dashcam collection (commercial licence advertised; no-cost access not established): https://www.kled.ai/datasets/upload-your-dashcam
+- Tender Coconut Dataset (Mendeley Data, CC BY 4.0 claim): https://data.mendeley.com/datasets/7gsnxrrfkr/1
+- Coconut Tree Crown (Mendeley Data, CC BY 4.0 claim): https://data.mendeley.com/datasets/w4t73tvrf8/1
+- Oil Palm Fruits Dataset (Scientific Data; follow article to original data repository and verify dataset-level terms): https://www.nature.com/articles/s41597-025-05227-x
+- Baby Broccoli RGB-Depth dataset (Mendeley Data; article reports CC BY 4.0): https://data.mendeley.com/datasets/px5p6zdk6k/3
+
+The following pages were used as discovery references and must not replace original licence verification:
+
+- AI in Agriculture dataset catalogue: https://aiinagriculture.org/datasets/
+- AI in Agriculture licensing guide: https://aiinagriculture.org/datasets/licences/
+- NVIDIA PhysicalAI-Autonomous-Vehicles dataset card: https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles
+- Waymo Open Dataset description: https://waymo.com/open/about/
+- Waymo current terms: https://waymo.com/intl/es/open/terms/
+- Purdue RCAC Anvil AI datasets announcement (3 December 2026): https://www.rcac.purdue.edu/news/7955
+- Kinetic Blocks robotics dataset index: https://kineticblocks.com/open-data
+
+**Current execution status:** Policy SPECIFIED in this proposed revision. This change does not claim any dataset has been downloaded, rights-cleared, annotated, approved for training, trained, tested or validated. Populate those states only from asset-level evidence and reproducible records.
