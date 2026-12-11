@@ -1,9 +1,9 @@
-# PUI89 Global Real-World Media Intake & AI Training Policy v2.0
+# PUI89 Global Real-World Media Intake & AI Training Policy v3.0
 
 **Policy owner:** PUI89 Founder  
 **Scope:** All six PUI89 products and the Shared AI Core  
-**Status:** Proposed controlled policy for Founder review; this document does not itself grant rights to third-party media.  
-**Priority:** Maximise lawful, zero-cost acquisition of real photographs, real video and real sensor recordings from worldwide sources, while preserving commercial-use rights, provenance, privacy and the zero-China-dependence rule.
+**Status:** Operational intake baseline implemented under Founder direction; each asset still requires its own evidence-backed gate approval before annotation, commercial AI training, evaluation or release.  
+**Priority:** Maximise lawful, zero-cost acquisition of real photographs, real video and real sensor recordings from worldwide sources, while preserving commercial-use rights, provenance, privacy and PUI89's separate technology-sourcing exclusions.
 
 ## 1. Policy correction — remove the unnecessary intake bottleneck
 
@@ -27,20 +27,27 @@ There is no five-country limit. Search all countries and regions worldwide, incl
 
 Reject a source or asset when evidence establishes any of the following:
 
-1. China-origin dataset, media publisher, original creator or data-collection programme.
-2. China-controlled entity, beneficial owner, parent, government or other controlling interest, even if the website, reseller, subsidiary or hosting server is in another country.
-3. Unverifiable source identity, provenance or material chain of custody after reasonable investigation.
-4. Explicit non-commercial, research-only, academic-only or personal-use-only terms.
-5. Terms that prohibit machine-learning/AI training, commercial exploitation, adaptation needed for the intended use, or the required internal use.
-6. No licence/permission, contradictory terms, or unresolved restrictions after reasonable attempts to clarify.
-7. Unlawfully obtained, privacy-invasive, confidential, sensitive, unlawfully recorded or otherwise unauthorised media.
-8. Synthetic, simulated, rendered, AI-generated, game-engine or digitally fabricated imagery/video when the record is intended to satisfy the **real-world media** intake requirement.
+1. Unverifiable source identity, provenance or material chain of custody after reasonable investigation.
+2. Explicit non-commercial, research-only, academic-only or personal-use-only terms where the intended PUI89 use is commercial.
+3. Terms that prohibit machine-learning/AI training, commercial exploitation, adaptation needed for the intended use, or the required internal use.
+4. No licence/permission, contradictory terms, or unresolved restrictions after reasonable attempts to clarify.
+5. Unlawfully obtained, privacy-invasive, confidential, sensitive, unlawfully recorded or otherwise unauthorised media.
+6. Synthetic, simulated, rendered, AI-generated, game-engine or digitally fabricated imagery/video when the record is intended to satisfy the **real-world media** intake requirement.
+7. China-origin or China-controlled **AI models/weights, cloud/compute infrastructure, hardware, sensors, robots or other technology resources**. These are technology exclusions, not a ban on media/data.
 
-A dataset captured in a country is not automatically controlled by that country; nevertheless, for the user's zero-China-origin rule, a China-based capture programme or China-origin dataset is excluded. Record capture geography separately from publisher ownership and hosting location.
+A dataset captured in China, created by a Chinese research group, published by a Chinese institution or hosted on a China-based platform is **not rejected for that reason**. China-origin real photographs, real videos and raw real-world datasets may enter discovery, metadata intake, lawful quarantine, annotation, testing and validation as permitted by their rights and the gates below. Commercial AI training is permitted only after explicit commercial-use and AI-training rights are verified for the exact files and purpose. Record capture geography, original creator, publisher, owner/control, collection programme, platform and hosting separately. This media permission does not authorise PUI89 to adopt or procure China-origin AI models/weights, cloud/compute, hardware, sensors or robots.
 
 ### Source checks
 
-Record and verify separately: original creator; original publisher; dataset maintainer; beneficial ownership/control; source country; capture country/region; hosting location; licence issuer; and any third-party contributors. A non-Chinese mirror or company registration does not cure China-origin or China-control.
+Record and verify separately: original creator; original publisher; dataset maintainer; beneficial ownership/control; source country; capture country/region; hosting location; licence issuer; and any third-party contributors. For excluded technology resources, a non-Chinese mirror or company registration does not cure China-origin or China-control. For media/data, China origin is allowed and is assessed under the media rights, privacy and provenance gates.
+
+### China-origin media/data rule — explicit separation from technology sourcing
+
+- **ALLOW as data:** real photographs, real videos, raw sensor recordings and real-world datasets originating in, captured in, created in, published by or hosted in China may enter D0 discovery and D0.5 metadata intake. They may enter D1-M/D1-S quarantine where the exact access route and applicable law/terms permit copying and retention.
+- **ALLOW conditionally for downstream work:** annotation, testing and validation may proceed only within the rights and privacy scope established for that asset. Commercial AI training requires an explicit PASS for commercial use **and** AI/ML training on the exact files, including derivative-model/product use where relevant.
+- **DO NOT REJECT solely because of China:** country of capture, Chinese-language metadata, Chinese university/research institution, Chinese publisher, or China-based hosting is not by itself a reason to reject a media dataset.
+- **TECHNOLOGY EXCLUSION REMAINS:** do not procure, integrate, deploy or depend on China-origin/China-controlled AI models or weights, cloud/compute infrastructure, hardware, sensors, robots or other technology resources for PUI89 products and core systems. A dataset containing recorded outputs from such equipment may be assessed as a data asset only; this does not approve the equipment or its technology for PUI89 use.
+- **Evidence:** record origin, creator, publisher, rights holder, controlling entity, capture location, hosting location, file-level licence, collection equipment if known, privacy status and immutable release/version. Unknown fields remain UNKNOWN/HOLD; do not infer a technology ban from a media source's nationality.
 
 ## 3. Expanded intake permissions — maximise lawful intake without weakening training rights
 
@@ -259,7 +266,7 @@ Never count DISCOVERED, QUARANTINED or HOLD as training-ready. Report asset coun
 
 ## 11. Immediate execution order
 
-The global intake queue now includes additional orchard, agricultural RGB-D, field-robotics, fruit-visibility, real-world manipulation and multi-country road-sensor leads, plus explicit non-commercial exclusions. See [PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). The queue is a discovery/triage register, not proof that files were downloaded or rights cleared.
+The global intake queue includes orchard, agricultural RGB-D, field-robotics, fruit-visibility, real-world manipulation and multi-country road-sensor leads, including China-origin real media/data candidates. It also records explicit non-commercial exclusions. See [PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv](../datasets/intake-manifests/PUI89_GLOBAL_INTAKE_QUEUE_2026-12-11.csv). The queue is a discovery/triage register, not proof that files were downloaded or rights cleared. Duplicate source records are consolidated under one canonical candidate ID, with legacy IDs retained as aliases in the notes.
 
 ### Intake priority and batch strategy
 
@@ -315,4 +322,24 @@ The following pages were used as discovery references and must not replace origi
 - Purdue RCAC Anvil AI datasets announcement (3 December 2026): https://www.rcac.purdue.edu/news/7955
 - Kinetic Blocks robotics dataset index: https://kineticblocks.com/open-data
 
-**Current execution status:** Policy SPECIFIED in this proposed revision. This change does not claim any dataset has been downloaded, rights-cleared, annotated, approved for training, trained, tested or validated. Populate those states only from asset-level evidence and reproducible records.
+**Current execution status:** Policy v3.0 is implemented on the Draft PR branch for review. This change does not claim any dataset has been downloaded, rights-cleared, annotated, approved for training, trained, tested or validated. Populate those states only from asset-level evidence and reproducible records.
+
+
+## 12. China-origin media intake implementation (v3.0)
+
+The prior blanket exclusion of China-origin media is superseded. Apply the explicit separation between **media/data** and **technology resources** in Section 2. The queue may include Chinese universities, public data banks, research laboratories, dataset publishers and China-based repositories. This is a data-source permission only and does not relax PUI89's technology sourcing exclusions.
+
+For any China-origin media candidate:
+1. Record the exact data release and whether files are original captures, processed copies, augmented derivatives or annotations.
+2. Check the rights holder's exact licence and whether commercial AI/ML training is expressly permitted. A CC BY 4.0 label is promising but still requires verification that the licence covers the actual media files and contributors.
+3. Preserve source attribution and any share-alike obligations. Keep non-commercial subsets separate and excluded from commercial model training.
+4. Record camera/robot/sensor provenance for understanding the dataset, but do not procure or integrate excluded China-origin equipment into PUI89 systems.
+5. Permit lawful small-sample quarantine where terms permit; keep training authorization set to NO until every required gate passes.
+
+## 13. Queue hygiene and candidate identity
+
+- One canonical row per exact dataset release/version and source URL.
+- When duplicates are found, preserve old candidate IDs as aliases in the canonical row's blocking-checks/notes field; do not silently discard history.
+- Different versions, licence subsets or access terms require separate rows (for example RH20T-C and RH20T-NC must never be combined).
+- Dataset mirrors and repackaged derivatives must be recorded separately only when they have distinct files, provenance or licence scope.
+- Counts must report both unique dataset releases and legacy aliases; never inflate candidate counts by duplicate rows.
