@@ -192,3 +192,63 @@ One unresolved mandatory item means HOLD/CONDITIONAL, not APPROVED-FOR-TRAINING.
 
 This is a controlled policy proposal. Founder approval is required before it becomes the operative PUI89 policy. Until approval, v2.0 remains the prior documented proposal. This change does not grant rights to third-party data, approve any candidate dataset, claim any download, or authorise training. No merge to main, deployment or paid acquisition is authorised by this document.
 
+
+
+## 12. Intake scale-up rules — maximise volume without lowering evidence standards
+
+### 12.1 Expand the source funnel (not just dataset websites)
+Run parallel discovery across these source classes for every product/topic:
+1. Original dataset repositories and institutional data portals.
+2. Data papers and supplementary repositories (follow the DOI to the actual binary files and licence).
+3. Government/open-data portals, road authorities, transport agencies, meteorological and geospatial agencies.
+4. Universities, research labs, field stations, botanical gardens, agricultural cooperatives and extension services.
+5. Manufacturer/OEM and sensor-maker sample data, developer portals and technical demonstrations (verify third-party rights and commercial terms).
+6. Direct contributor programmes: voluntary dashcam/rider/robot-camera/field-camera uploads with explicit commercial AI-training opt-in and documented contributor authority.
+7. Public-domain and CC0 archives; commercial-permissive CC BY sources; direct no-fee rights-holder permissions.
+8. Research consortia and cross-institutional repositories, screened by contributor, capture site and licence component.
+9. Existing real-world video repositories only where the publisher permits access, copying and the proposed use; a public URL is not permission to scrape or download.
+10. Local/Thailand field-partner opportunities as one region among all global sources, with written capture and participant permissions.
+
+Do not restrict discovery to sources labelled “AI dataset”. Raw, unlabelled real-world media may be valuable if it is lawfully obtained, rights-cleared for commercial AI training, and can be annotated under an approved protocol. Keep raw unlabelled and labelled datasets as separate inventory classes.
+
+### 12.2 Add a rights-first contributor route
+Where a high-value domain is missing (especially coconut bunches, scooter rider-view, suitcase-height mobility and privacy-safe indoor common areas), invite rights holders/contributors to donate or provide a no-fee non-exclusive licence. The written instrument must identify the contributor, prove authority over the media, specify commercial AI/ML training, evaluation, fine-tuning, model/product use, territory, duration, withdrawal/retention handling, privacy consent, attribution and whether sublicensing to PUI89's processors is permitted. No implied consent and no upload-before-terms assumption.
+
+### 12.3 Two-track acquisition queue
+Maintain independent queues:
+- **Track A — immediate lawful intake:** source terms and exact files permit download/storage; perform quarantine manifest and non-ML QA immediately.
+- **Track B — permission/metadata queue:** keep URL and minimal metadata, seek clarification or written permission, and continue discovering alternatives in parallel.
+
+Track B must never block Track A. A missing licence for one source must not stop intake from unrelated sources. Assign each HOLD item a named role-owner, exact missing evidence, next action, target review date and fallback source.
+
+### 12.4 Increase usable coverage through controlled diversity
+For each product/topic, deliberately cover geography, season, weather, day/night, camera viewpoint, device/sensor, operating context, demographic/privacy risk, rare events and failure cases. Track coverage by strata, not just total image count. Record whether media are original video, sampled frames, still images, depth, thermal, LiDAR or telemetry. Do not count extracted frames as independent capture events.
+
+### 12.5 Q1 research evidence standard
+A dataset is not Q1-ready merely because it is large or open. Each of the 12 candidate studies must have:
+- a literature-backed research gap and clearly bounded contribution (no novelty claims before systematic review);
+- primary-source rights and provenance evidence for every dataset component;
+- a dataset card, data dictionary, capture protocol, label ontology and known limitations;
+- a predeclared protocol, primary/secondary metrics, baseline selection and statistical analysis plan;
+- leakage-resistant splits grouped by orchard/site, person/vehicle, route, session, device or recording date as appropriate;
+- comparison against strong, relevant baselines and ablations that isolate the proposed contribution;
+- external or cross-domain validation where data rights and feasibility permit;
+- calibration/uncertainty, robustness and failure-case analysis where relevant to the claim;
+- reproducible environment, fixed seeds where meaningful, model/data version hashes and experiment logs;
+- ethical/privacy review, limitations, error analysis and transparent reporting of negative results.
+
+Q1 status is a target, not a guarantee. Journal quartile must be checked against the applicable indexing database and year at submission. No fabricated sample size, result, citation, novelty, peer-review status or Q1 acceptance.
+
+### 12.6 Data volume and quality reporting
+Report at least: source leads; sources with primary terms checked; metadata-only leads; lawful quarantined datasets; number of original files; number of videos; total video hours; image count; unique capture sessions; geography/condition strata; rights-cleared files; annotation-ready files; training-approved files; and trained/tested/validated runs. Distinguish raw video duration from sampled frames. Never use inflated frame counts to imply independent data volume.
+
+### 12.7 Product-specific minimum coverage map
+- Coconut Harvest AI: tree-level and bunch-level views; four maturity colours; cultivar/variety only as metadata where justified; distance, height, occlusion, lighting, orchard background, bunch position, ground-based boom/camera viewpoints and expert ground truth. Do not let generic fruit datasets stand in for coconut bunch maturity labels.
+- Sentinel: quadruped locomotion and inspection in indoor/outdoor terrain; stairs/ramps/rocks/grass/mud/water where safe; obstacle contact, slip, recovery, sensor dropouts and synchronized RGB/depth/LiDAR/IMU/proprioception.
+- AI HOME: privacy-safe common-area indoor scenes; RGB/depth/thermal; furniture, doors, floors, obstacles, lighting, navigation and non-identifying human presence. Exclude private/sensitive rooms and unconsented identifiable residents.
+- AI NOMAD: suitcase/wheel-height POV; pavement cracks, curbs, ramps, tactile paving, stairs/lifts, crowds, crossings, rain, night, wheel occlusion and route transitions.
+- AI Global SUV: multi-country road scenes; camera/radar/LiDAR where authorised; road users, weather, glare, tunnels, water, hazards, vehicle-state signals and rare-event coverage. Advisory-only system boundary remains.
+- AI Step-Through Scooter: helmet/handlebar/vehicle-mounted rider POV, motorcycles and scooters, road surface, potholes, lane boundaries, traffic, rain, night, intersections and vibration; do not treat car-only dashcam data as scooter ground truth.
+
+### 12.8 Non-negotiable boundaries
+No rights shortcut, scraping, paywall bypass, unapproved access, China-origin/China-controlled source, paid acquisition/cloud/GPU/API, Kaggle, unapproved GitHub Actions, or main-branch change/merge/deployment without Founder approval. These controls apply equally to donated and public data.
