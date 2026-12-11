@@ -143,3 +143,26 @@ The proposed [PUI89 Global Fast-Track Real-World Media Intake & AI Training Poli
 - THUD++ has a permissive Zenodo label but unresolved creator affiliation, capture origin/control and real/simulation separation; the PUI89 no-China rule is decisive.
 - RideSafe-400's permission statement is not equivalent to a commercial AI-training licence. Its enforcement-oriented labels must not be repurposed into prohibited surveillance or enforcement capabilities.
 - Continue prioritising original video and sensor captures, not just extracted stills. Maintain independent-capture counts and never treat thousands of adjacent frames as thousands of independent events.
+
+
+## Metadata intake — Wave 05 (12 December 2026)
+
+**Intake type:** Source metadata and rights evidence only. These records are now entered into PUI89's intake register. No binary media files were downloaded, stored, hashed or inspected in this action. No dataset is approved for annotation or training.
+
+| Intake ID | Source | Verified source facts | Intake status | Gate blockers / next action |
+|---|---|---|---|---|
+| MI-W05-001 | [MaRTA RGB-Depth-Thermal Rover dataset, Zenodo 20289198](https://zenodo.org/records/20289198) | Primary Zenodo record identifies five creators affiliated with Universidad de Málaga / University of Luxembourg; capture at Bardenas Reales, Navarra, Spain; RGB PNG, depth and radiometric thermal CSV, masks at 1280×720; one ZIP listed at 5.2 GB; record explicitly links CC BY 4.0. | **METADATA-INTAKE / CONDITIONAL** | Confirm rights scope for all files and related works, source/control declarations, privacy review and storage capacity. Then acquire a lawful bounded sample or full archive; compute SHA-256 and inspect archive manifest. Rover terrain data is transfer data, not quadruped ground truth. |
+| MI-W05-002 | [Tender Coconut Dataset, Mendeley Data DOI 10.17632/7gsnxrrfkr.1](https://data.mendeley.com/datasets/7gsnxrrfkr/1) | Primary record identifies five contributors and Sri Ramakrishna Institute of Technology, Coimbatore, India; describes multi-angle tender coconut still images (125 views per coconut); ZIP listed at 1.96 GB; record states CC BY 4.0. | **METADATA-INTAKE / CONDITIONAL** | Confirm CC BY applies to every file and that contributors control the imagery; inspect coconut maturity labels (record describes tender coconuts, not PUI89's four-stage tree-bunch maturity); confirm provenance/privacy and archive contents. |
+| MI-W05-003 | [BDMCPF motorcycle POV, Hugging Face dataset](https://huggingface.co/datasets/arissassina/dantdm) | Dataset card states Bangladesh motorcycle POV road-condition footage, CC BY 4.0, one MP4, 3.78 GB. | **METADATA-INTAKE / HOLD** | Uploader's authority to license original footage, camera operator/participant rights, exact recording location/date, source/control and privacy remain unverified. Do not download for ML until resolved. |
+| MI-W05-004 | [DROID original dataset](https://droid-dataset.github.io/) | Official project docs describe public GCS access and full raw data around 8.7 TB; a 100-episode example around 2 GB is documented. A third-party Purdue catalogue reports CC BY 4.0, but a separate source-level audit notes the official DROID project page/repository may not itself state a licence. | **METADATA-INTAKE / HOLD** | Do not rely on third-party catalogue or converter licence. Obtain authoritative written rights from DROID rights holders for commercial AI training, derivative weights and PUI89 product use; review privacy/consent and contributor scope. |
+
+### Intake ledger and evidence accounting
+
+- Metadata records added this wave: **4**.
+- Binary datasets acquired in this wave: **0**.
+- Files hashed / archive manifests inspected: **0**.
+- Rights-cleared assets for PUI89 training added in this wave: **0**.
+- Training-approved datasets added in this wave: **0**.
+- New training / evaluation runs: **0**.
+
+**Correction / interpretation:** MaRTA and Tender Coconut have explicit CC BY 4.0 signals on their primary repository records. This is stronger than a secondary index label, but does not alone prove every embedded or third-party component is covered, the uploader's full authority, privacy clearance or PUI89's no-China origin/control condition. BDMCPF and DROID remain HOLD for the reasons above. Metadata intake must not be represented as binary acquisition or training clearance.
