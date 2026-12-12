@@ -15,8 +15,6 @@ def valid_asset():
         "media_type": "image",
         "license": "CC BY 4.0",
         "commercial_permission": True,
-        "china_origin": False,
-        "china_controlled": False,
         "origin_country": "Thailand",
         "rights_holder": "Named rights holder",
         "license_url": "https://example.org/license",
@@ -58,20 +56,19 @@ class CommercialOriginGateTests(unittest.TestCase):
         asset["commercial_permission"] = False
         self.assertEqual(validate_asset(asset), (False, "commercial_permission_not_explicit"))
 
-    def test_requires_explicit_non_china_origin_and_control(self):
+    def test_accepts_china_origin_media_when_rights_and_metadata_are_valid(self):
         asset = valid_asset()
-        asset["china_origin"] = None
-        self.assertEqual(validate_asset(asset), (False, "non_china_origin_not_explicitly_verified"))
-        asset = valid_asset()
-        asset["china_controlled"] = True
-        self.assertEqual(validate_asset(asset), (False, "non_china_control_not_explicitly_verified"))
+        asset["origin_country"] = "China"
+        # Technology sourcing is checked separately; this gate evaluates media.
+        self.assertEqual(
+            validate_asset(asset),
+            (True, "metadata_gate_passed_not_legal_approval"),
+        )
 
-    def test_rejects_china_origin_and_common_country_codes(self):
-        for country in ("China", "CN", "CHN", "Hong Kong", "Macau"):
-            with self.subTest(country=country):
-                asset = valid_asset()
-                asset["origin_country"] = country
-                self.assertEqual(validate_asset(asset), (False, "china_origin_prohibited"))
+    def test_origin_country_is_required_for_provenance(self):
+        asset = valid_asset()
+        asset["origin_country"] = ""
+        self.assertEqual(validate_asset(asset), (False, "origin_country_missing"))
 
     def test_requires_rights_holder_and_https_evidence(self):
         asset = valid_asset()
