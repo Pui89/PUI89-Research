@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "title": "PUI89 12-topic eight-stage execution tracker",
-  "status": "IMPLEMENTATION_TRACKER_INITIALIZED_NO_REAL_DATA_EXECUTION",
+  "status": "DISCOVERY_AND_PARTIAL_METADATA_PREVIEW_IMPLEMENTED_RIGHTS_GATE_CLOSED",
   "repository": "Pui89/PUI89-Research",
   "branch": "feature/global-real-media-intake-policy-v2",
   "policy": {
@@ -161,8 +161,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -211,8 +213,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -261,8 +265,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -311,8 +317,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -361,8 +369,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -411,8 +421,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -461,8 +473,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -511,8 +525,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -561,8 +577,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
@@ -611,8 +629,10 @@
           "evidence": []
         },
         "PREVIEW": {
-          "status": "NOT_STARTED",
-          "evidence": []
+          "status": "LANDING_PAGE_AND_LICENSE_METADATA_REVIEWED_SAMPLE_FILES_NOT_PREVIEWED",
+          "evidence": [
+            "Public publisher/dataset landing page reviewed; exact sample-file content and full item manifest still require inspection."
+          ]
         },
         "RIGHTS_GATE": {
           "status": "NOT_STARTED",
