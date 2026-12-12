@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "purpose": "SYNTHETIC_SMOKE_ONLY_NOT_PRODUCT_VALIDATION",
+  "workstreams": {
+    "P01": {
+      "product": "Coconut Harvest AI",
+      "task": "Maturity class baseline",
+      "starter_mode": "classification"
+    },
+    "P02": {
+      "product": "Coconut Harvest AI",
+      "task": "Bunch position regression baseline",
+      "starter_mode": "regression"
+    },
+    "P03": {
+      "product": "AI HOME",
+      "task": "Identity-free hazard class baseline",
+      "starter_mode": "classification"
+    },
+    "P04": {
+      "product": "AI HOME",
+      "task": "Navigation state baseline",
+      "starter_mode": "classification"
+    },
+    "P05": {
+      "product": "PUI89 Sentinel",
+      "task": "Terrain class baseline",
+      "starter_mode": "classification"
+    },
+    "P06": {
+      "product": "PUI89 Sentinel",
+      "task": "Stability event baseline",
+      "starter_mode": "classification"
+    },
+    "P07": {
+      "product": "AI NOMAD",
+      "task": "Traversability class baseline",
+      "starter_mode": "classification"
+    },
+    "P08": {
+      "product": "AI NOMAD",
+      "task": "Wheel terrain failure baseline",
+      "starter_mode": "classification"
+    },
+    "P09": {
+      "product": "PUI89 AI Global SUV",
+      "task": "Temporal road hazard numeric baseline",
+      "starter_mode": "regression"
+    },
+    "P10": {
+      "product": "PUI89 AI Global SUV",
+      "task": "Evidence-conditioned risk class baseline",
+      "starter_mode": "classification"
+    },
+    "P11": {
+      "product": "PUI89 AI Step-Through Scooter",
+      "task": "Flood depth numeric baseline",
+      "starter_mode": "regression"
+    },
+    "P12": {
+      "product": "PUI89 AI Step-Through Scooter",
+      "task": "Action-conditioned future state numeric baseline",
+      "starter_mode": "regression"
+    }
+  }
+}
