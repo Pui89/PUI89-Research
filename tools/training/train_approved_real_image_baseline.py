@@ -48,8 +48,13 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
         if key not in approved: raise PermissionError(f"row {i}: Founder approval does not cover exact asset/subset")
         if right.get("file_sha256")!=r["source_sha256"]: raise ValueError(f"row {i}: annotation source SHA-256 mismatch")
         group=r["capture_group_id"];groups.setdefault(group,set()).add(r["split"])
-        path=(annotation_csv.parent/r["image_path"]).resolve()
+        root=annotation_csv.parent.resolve()
+        path=(root/r["image_path"]).resolve()
+        if root not in path.parents: raise PermissionError(f"row {i}: image path escapes annotation root")
         if not path.is_file(): raise FileNotFoundError(path)
+        actual_hash=hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual_hash.lower()!=r["source_sha256"].lower():
+            raise ValueError(f"row {i}: actual image bytes do not match source_sha256")
         identity=(str(path),r["split"])
         if identity in seen: raise ValueError(f"duplicate annotation path: {path}")
         seen.add(identity);r["_path"]=str(path)
@@ -64,7 +69,18 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
     val_pred=model.predict(X["validation"]); test_pred=model.predict(X["test"])
     model_path.parent.mkdir(parents=True,exist_ok=True);joblib.dump(model,model_path)
     hashes=sorted({r["source_sha256"] for r in rows})
-    metrics={"status":"REAL_DATA_BASELINE_TRAINED_AND_EVALUATED","model_type":"RGB_16x16_LogisticRegression",
+    inference_path=metrics_path.with_name("inference_test.jsonl")
+    inference_rows=[]
+    test_rows=[r for r in rows if r["split"]=="test"]
+    for row,pred in zip(test_rows,test_pred):
+        inference_rows.append({"asset_id":row["asset_id"],"subset_id":row["subset_id"],
+            "source_sha256":row["source_sha256"],"split":"test","ground_truth":row["label"],
+            "prediction":str(pred),"correct":str(pred)==row["label"],
+            "model_type":"RGB_16x16_LogisticRegression"})
+    inference_path.parent.mkdir(parents=True,exist_ok=True)
+    inference_path.write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in inference_rows),encoding="utf-8")
+    metrics={"status":"REAL_DATA_BASELINE_TRAINED_INFERRED_AND_EVALUATED","model_type":"RGB_16x16_LogisticRegression",
+      "inference_file":str(inference_path),"inference_rows":len(inference_rows),
       "dataset_annotation_rows":len(rows),"class_names":sorted(set(y["train"]+y["validation"]+y["test"])),
       "validation":{"accuracy":float(accuracy_score(y["validation"],val_pred)),"macro_f1":float(f1_score(y["validation"],val_pred,average="macro",zero_division=0))},
       "test":{"accuracy":float(accuracy_score(y["test"],test_pred)),"macro_f1":float(f1_score(y["test"],test_pred,average="macro",zero_division=0)),
