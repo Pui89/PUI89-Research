@@ -14,13 +14,25 @@ MEDIA_SUFFIXES={
 }
 REQUIRED_EVIDENCE=("source_url","source_title","origin_country","controller","license_id",
  "rights_evidence_ref","privacy_evidence_ref","provenance_evidence_ref",
- "annotation_version","annotator_qa_ref","split","reviewer")
+ "annotation_version","annotator_qa_ref","split","reviewer",
+ "technology_dependency_inventory_ref","technology_controller_country")
+
 SPLITS={"TRAIN","VALIDATION","TEST","EXTERNAL_TEST"}
+
+def _has_symlink_component(path):
+    """Reject symlinked path components, not only a symlink at the final filename."""
+    p=Path(path).absolute()
+    return any(part.is_symlink() for part in (p, *p.parents))
+
+def _is_china(value):
+    normalized=str(value).strip().casefold().replace("_"," ").replace("-"," ")
+    return normalized in {"china","cn","prc","p r c","people's republic of china",
+                          "peoples republic of china","mainland china"}
 
 def sha256_file(path, chunk_size=1024*1024):
     """Hash actual local file bytes; returns lowercase SHA-256 and byte count."""
     p=Path(path)
-    if not p.is_file() or p.is_symlink(): raise ValueError("asset must be a regular non-symlink file")
+    if _has_symlink_component(p) or not p.is_file(): raise ValueError("asset must be a regular file with no symlinked path components")
     digest=hashlib.sha256(); size=0
     with p.open("rb") as stream:
         while True:
@@ -39,7 +51,7 @@ def media_kind(path):
 def inspect_asset(path, quarantine_root):
     """Create technical metadata only; does not imply permission to retain/train."""
     original=Path(path)
-    if original.is_symlink(): raise ValueError("asset must not be a symbolic link")
+    if _has_symlink_component(original): raise ValueError("asset path must not contain symlinked components")
     p=original.resolve(); root=Path(quarantine_root).resolve()
     if root not in p.parents: raise ValueError("asset must reside under the designated quarantine root")
     digest,size=sha256_file(p)
@@ -63,9 +75,13 @@ def validate_d2_d6(asset):
     if asset.get("media_kind") not in {"image","video","sensor"}: errors.append("unsupported_media_kind")
     # Country of origin is retained for transparency. PUI89's exclusion applies to
     # technical dependencies/controllers, not media origin alone.
-    dep_countries={str(x).strip().lower() for x in asset.get("technology_dependency_origin_countries",[])}
-    controller_country=str(asset.get("technology_controller_country","")).strip().lower()
-    if dep_countries & {"china","cn","prc"} or controller_country in {"china","cn","prc"}:
+    dep_origins=asset.get("technology_dependency_origin_countries")
+    dep_controls=asset.get("technology_dependency_control_countries")
+    if not isinstance(dep_origins,list): errors.append("technology_dependency_origin_inventory_missing")
+    if not isinstance(dep_controls,list): errors.append("technology_dependency_control_inventory_missing")
+    dep_countries=(dep_origins or [])+(dep_controls or [])
+    controller_country=asset.get("technology_controller_country","")
+    if any(_is_china(x) for x in dep_countries) or _is_china(controller_country):
         errors.append("prohibited_china_origin_or_controlled_technology_dependency")
     if asset.get("technology_dependency_review") is not True:
         errors.append("technology_dependency_review_not_pass")
@@ -78,7 +94,7 @@ def verify_file_matches_manifest(asset, quarantine_root):
     path=asset.get("local_quarantine_path")
     if not path: return {"status":"BLOCKED","error":"local_quarantine_path_missing"}
     root=Path(quarantine_root).resolve(); original=Path(path)
-    if original.is_symlink(): return {"status":"BLOCKED","error":"asset_is_symlink"}
+    if _has_symlink_component(original): return {"status":"BLOCKED","error":"asset_path_contains_symlink"}
     p=original.resolve()
     if root not in p.parents: return {"status":"BLOCKED","error":"asset_outside_quarantine_root"}
     try:
@@ -89,6 +105,22 @@ def verify_file_matches_manifest(asset, quarantine_root):
     return {"status":"PASS" if observed==expected else "BLOCKED",
             "observed_sha256":observed,"expected_sha256":expected,"size_bytes":size,
             "hash_match":observed==expected}
+
+def validate_training_asset(asset, quarantine_root):
+    """Single fail-closed decision joining D2-D6 evidence to the actual local bytes.
+
+    A manifest-only PASS is insufficient: the local file must exist inside quarantine
+    and its current SHA-256 must equal the declared digest before training eligibility.
+    """
+    evidence=validate_d2_d6(asset)
+    integrity=verify_file_matches_manifest(asset,quarantine_root)
+    errors=list(evidence["errors"])
+    if integrity.get("status") != "PASS":
+        errors.append("file_integrity_not_pass:"+str(integrity.get("error","sha256_mismatch")))
+    return {"status":"PASS" if not errors else "BLOCKED",
+            "training_eligible":not errors,"errors":errors,
+            "d2_d6":evidence,"file_integrity":integrity,
+            "notice":"This is a technical gate only. Human verification of rights, privacy, labels, provenance and dependency inventory remains mandatory."}
 
 def write_manifest(path, manifest):
     """Create a new manifest only; never overwrite an existing evidence record."""
