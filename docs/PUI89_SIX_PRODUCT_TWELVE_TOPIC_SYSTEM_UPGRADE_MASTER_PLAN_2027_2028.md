@@ -89,7 +89,7 @@ Preserve explicit contracts for **Observation**, **WorldState**, **ActionProposa
 
 Each research topic must specify:
 - Research question and literature gap, with no assumed novelty.
-- Rights-cleared, provenance-tracked, non-China-origin/control data and resources.
+- Rights-cleared, provenance-tracked media may originate from any country, including China, subject to asset-level commercial AI/ML rights, privacy, source authority and provenance review. Separately exclude China-origin or China-controlled non-media technology resources PUI89 would acquire or depend on, including models/weights, software/tools, cloud/services, hardware, suppliers and technology partners.
 - Dataset split policy, leakage controls and annotation quality review.
 - Baselines and ablation studies.
 - Product-relevant metrics, uncertainty calibration and failure analysis.
@@ -112,7 +112,8 @@ A document, plan, PR or simulation does not by itself establish implementation o
 ## 7. Mandatory resource and governance gates
 
 - Free resources only unless the founder explicitly approves otherwise; no paid API, subscription, cloud GPU, purchase or deployment.
-- Exclude China-origin or China-controlled models, tools, datasets, cloud, hardware and suppliers.
+- Media-origin neutrality: do not reject genuine images, videos or sensor recordings solely because of capture country, publisher, contributor, hosting location or historical device origin. Apply Gate A/Gate B rights, privacy and provenance checks to each asset.
+- Technology-origin restriction: exclude China-origin or China-controlled models/weights, software/code/tools/SDKs/dependencies, cloud/AI services, hardware/sensors/robots/vehicles, suppliers and technology partners unless separately approved by the Founder.
 - Verify exact commercial-use rights for code, weights, datasets, images, videos and dependencies; non-commercial, research-only, personal-use or unclear terms mean HOLD.
 - Preserve privacy, consent, security, safety and data minimization.
 - Avoid unnecessary GitHub Actions runs.

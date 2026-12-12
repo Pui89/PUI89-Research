@@ -145,7 +145,7 @@ Proposed, owner-review-required requirements for the six active products. AI met
 - [English matrix](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.md) — product-by-product AI tasks, image/video evidence needs, candidate method families, metrics, compute tiers, failure handling, rights/origin gates and validation stages.
 - [เมทริกซ์ภาษาไทย](docs/PUI89_SIX_PRODUCT_AI_CAPABILITY_MODEL_EVALUATION_MATRIX_V0.1.th.md).
 
-All models and data remain candidates until exact commercial-use rights, provenance and non-China origin/control are verified. No benchmark or product validation is claimed.
+All candidate resources remain on HOLD until their exact rights and provenance are verified. Media (images, video and sensor recordings) may originate in any country, including China, subject to asset-level commercial AI/ML rights, privacy and provenance review. The separate non-China-origin/control restriction applies to non-media technology resources PUI89 would acquire or depend on, including models/weights, software/tools, cloud/services, hardware, suppliers and technology partners. No benchmark or product validation is claimed.
 
 
 ## Dataset & Real-Image Evidence Register — v0.1
@@ -178,7 +178,7 @@ This proposed plan maps 12 reusable engineering systems to the six active produc
 - [เอกสารภาษาไทย](docs/global-data-intelligence/PUI89_GLOBAL_DATA_DISCOVERY_EXPANSION_WAVE45_2026-12-09.th.md).
 - [Machine-readable candidate register](datasets/global-source-register/pui89_global_dataset_candidates_wave45.csv) — 29 candidate leads mapped to products, modalities, reported characteristics, initial status and blocking checks.
 
-All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML rights, non-China origin/control, privacy and source-authority verification. This is a discovery/documentation update only: no media downloaded, no training or evaluation run, and no main-branch change.
+All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML rights, privacy, provenance and source-authority verification. Media origin is not a rejection criterion; media from any country, including China, remains subject to rights and privacy review. Separately screen non-media models, software, tools, cloud, hardware, suppliers and technology partners against PUI89's non-China-origin/control restriction. This is a discovery/documentation update only: no media downloaded, no training or evaluation run, and no main-branch change.
 
 
 ### Wave 45A — Primary-Source Rights Verification Sprint (9 December 2026)
