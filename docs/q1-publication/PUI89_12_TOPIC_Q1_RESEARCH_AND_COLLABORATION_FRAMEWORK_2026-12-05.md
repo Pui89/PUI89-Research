@@ -65,7 +65,7 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 - **Evaluation:** Kinematic/physics and conventional slip-estimator baselines; slip MAE/F1, odometry drift, traction-state classification, route completion and energy per distance.
 - **Validation:** Hold out routes, surfaces and payloads. Preserve the four-wheel architecture.
 
-**N02 — Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots**
+**N02 — OFFICIAL TITLE NOT RECOVERED.** The following is a working research scope only, not an approved or recovered paper title: uncertainty-aware traversability and mobility-failure prediction for four-wheel outdoor robots.
 - **Question:** Can a compact four-wheel robot identify unsafe or low-confidence terrain before committing to a route segment?
 - **Candidate contribution:** Joint traversability, obstacle and failure-risk estimation with calibrated abstention and safe-stop/human-review output.
 - **Evidence:** Stratified trails, grass, gravel, soil, slopes, wet/dry surfaces and route/session metadata; visual/depth and odometry where available; documented geometry and payload.
