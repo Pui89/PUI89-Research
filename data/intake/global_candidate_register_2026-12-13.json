@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-13",
+  "purpose": "Global candidate discovery register for lawful real image/video/sensor-data intake. This is not an approved training manifest.",
+  "policy": {
+    "commercial_use_required": true,
+    "china_origin_or_controlled_technology_dependencies_allowed": false,
+    "media_origin_alone_is_not_a_technology_dependency": true,
+    "no_paid_download_or_cloud_gpu": true,
+    "no_kaggle": true,
+    "raw_media_must_remain_outside_git": true,
+    "training_requires_d2_d6_and_scoped_d7": true
+  },
+  "candidates": [
+    {
+      "candidate_id": "SRC-CITRUSFARM-002",
+      "name": "CitrusFarm Dataset",
+      "source_url": "https://registry.opendata.aws/citrus-farm/",
+      "origin_country": "United States (collection site, California)",
+      "modalities": [
+        "stereo RGB",
+        "depth",
+        "monochrome",
+        "near-infrared",
+        "thermal",
+        "wheel odometry",
+        "LiDAR",
+        "IMU",
+        "GPS-RTK"
+      ],
+      "scale": "7 sequences; 1.7 hours; 1.3 TB",
+      "license_claim": "CC BY-SA 4.0",
+      "commercial_use": "Permitted by stated license, subject to attribution and ShareAlike obligations",
+      "pui89_status": "CONDITIONAL",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P11"
+      ],
+      "candidate_products": [
+        "Coconut Harvest AI",
+        "PUI89 Sentinel",
+        "PUI89 AI Global SUV"
+      ],
+      "blockers": [
+        "Review exact source files and embedded third-party materials",
+        "Review ShareAlike compatibility with PUI89 proprietary model/product strategy",
+        "Verify download path, checksums, and retention rights",
+        "Review people/vehicle identifiers and privacy"
+      ],
+      "source_evidence": "AWS Open Data Registry description and license statement"
+    },
+    {
+      "candidate_id": "SRC-ZOD-002",
+      "name": "Zenseact Open Dataset",
+      "source_url": "https://zod.zenseact.com/",
+      "origin_country": "Europe (14 countries; exact per-asset location metadata required)",
+      "modalities": [
+        "camera images",
+        "sequence video",
+        "multi-sensor vehicle data"
+      ],
+      "scale": "100,000 curated frames; 1,473 sequences; 29 drives",
+      "license_claim": "CC BY-SA 4.0",
+      "commercial_use": "Permitted by stated license, subject to attribution and ShareAlike obligations",
+      "pui89_status": "CONDITIONAL",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12"
+      ],
+      "candidate_products": [
+        "PUI89 AI Global SUV",
+        "PUI89 AI Step-Through Scooter",
+        "PUI89 Sentinel"
+      ],
+      "blockers": [
+        "Review ShareAlike compatibility with PUI89 proprietary model/product strategy",
+        "Inspect source-level privacy and image rights",
+        "Pin dataset version and verify per-file hashes",
+        "Review SDK dependencies for prohibited origin/control"
+      ],
+      "source_evidence": "Official ZOD website states CC BY-SA 4.0 and commercial/non-commercial use"
+    },
+    {
+      "candidate_id": "SRC-GRANDTOUR-002",
+      "name": "ANYmal GrandTour Dataset",
+      "source_url": "https://grandtour.leggedrobotics.com/",
+      "origin_country": "Switzerland (publisher/collection context; verify per sequence)",
+      "modalities": [
+        "10 cameras",
+        "RGB-D",
+        "6 depth cameras",
+        "3 LiDAR",
+        "8 IMUs",
+        "proprioception",
+        "RTK-GPS"
+      ],
+      "scale": "49+ environments; 150,000 images; 40,000 LiDAR point clouds",
+      "license_claim": "CC BY-SA 4.0 (data); MIT (software)",
+      "commercial_use": "Permitted by stated data license, subject to attribution and ShareAlike obligations",
+      "pui89_status": "CONDITIONAL",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P11"
+      ],
+      "candidate_products": [
+        "PUI89 Sentinel",
+        "AI HOME",
+        "AI NOMAD"
+      ],
+      "blockers": [
+        "Review ShareAlike compatibility",
+        "Verify sensor payload and third-party component terms",
+        "Check human/face/privacy exposure in indoor and public scenes",
+        "Pin revision and verify actual data checksums"
+      ],
+      "source_evidence": "Official dataset website states commercial use and CC BY-SA 4.0 for data"
+    },
+    {
+      "candidate_id": "SRC-FZIAURA-002",
+      "name": "FZI-AURA",
+      "source_url": "https://huggingface.co/datasets/fzi-forschungszentrum-informatik/FZI-AURA",
+      "origin_country": "Germany",
+      "modalities": [
+        "8 cameras",
+        "up to 12 LiDAR",
+        "up to 3 radar",
+        "IMU/GNSS",
+        "vehicle signals",
+        "3D boxes",
+        "semantic LiDAR labels"
+      ],
+      "scale": "2,473 scenes; 13.70 hours; 4.11 million 3D-box annotations",
+      "license_claim": "CC BY-SA 4.0",
+      "commercial_use": "Permitted by stated license, subject to attribution and ShareAlike obligations",
+      "pui89_status": "CONDITIONAL",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12"
+      ],
+      "candidate_products": [
+        "PUI89 AI Global SUV",
+        "PUI89 AI Step-Through Scooter",
+        "PUI89 Sentinel"
+      ],
+      "blockers": [
+        "Review ShareAlike compatibility",
+        "Review OpenStreetMap/weather metadata constituent terms",
+        "Review SDK and all transitive dependencies for origin/control",
+        "Pin exact dataset revision and verify checksums"
+      ],
+      "source_evidence": "Official FZI-AURA dataset card states CC BY-SA 4.0 and commercial use"
+    },
+    {
+      "candidate_id": "SRC-CROPDRIVESD-001",
+      "name": "CropDriveSD",
+      "source_url": "https://huggingface.co/datasets/Sainath001/CropDriveSD",
+      "origin_country": "United States (South Dakota field collection)",
+      "modalities": [
+        "forward RGB-D",
+        "side RGB-D",
+        "360 LiDAR",
+        "IMU",
+        "RTK-GNSS",
+        "track encoders",
+        "operator steering/throttle commands"
+      ],
+      "scale": "4.93 hours; 9 runs; 4 fields; 532,436 forward and 532,372 side colour frames; 3.55 billion LiDAR points; 167 GB",
+      "license_claim": "CC BY 4.0",
+      "commercial_use": "Permitted by stated license, subject to attribution; verify source file scope",
+      "pui89_status": "CONDITIONAL",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P09",
+        "P11",
+        "P12"
+      ],
+      "candidate_products": [
+        "Coconut Harvest AI",
+        "PUI89 Sentinel"
+      ],
+      "blockers": [
+        "Verify uploader authority and license applies to every media/sensor file",
+        "Verify consent/privacy claims and removal of identifiers",
+        "Review sensor/SDK/firmware dependencies and controllers",
+        "Pin revision and obtain official checksums",
+        "Transfer-only for crop/stalk perception; not coconut ground truth"
+      ],
+      "source_evidence": "Dataset card claims CC BY 4.0 and describes South Dakota field data"
+    },
+    {
+      "candidate_id": "SRC-A2D2-002",
+      "name": "Audi A2D2",
+      "source_url": "https://a2d2-dataset.github.io/",
+      "origin_country": "Germany",
+      "modalities": [
+        "6 cameras",
+        "5 LiDAR",
+        "semantic images",
+        "semantic point clouds",
+        "3D boxes",
+        "vehicle bus"
+      ],
+      "scale": "41,277 annotated frames; 12,497 frames with 3D boxes",
+      "license_claim": "CC BY-ND 4.0",
+      "commercial_use": "Commercial use stated, but NoDerivatives terms create unresolved model-training, preprocessing, and derivative-output questions",
+      "pui89_status": "HOLD",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P06",
+        "P08",
+        "P11"
+      ],
+      "candidate_products": [
+        "PUI89 AI Global SUV",
+        "PUI89 AI Step-Through Scooter"
+      ],
+      "blockers": [
+        "Do not train until legal review resolves NoDerivatives implications",
+        "Review source file and annotation terms",
+        "No automatic approval based on free download"
+      ],
+      "source_evidence": "Official A2D2 page states CC BY-ND 4.0"
+    },
+    {
+      "candidate_id": "SRC-NUScenes-002",
+      "name": "nuScenes / nuImages",
+      "source_url": "https://www.nuscenes.org/",
+      "origin_country": "United States and Singapore (collection locations)",
+      "modalities": [
+        "camera",
+        "LiDAR",
+        "radar",
+        "IMU",
+        "GPS"
+      ],
+      "scale": "1,000 scenes; 1.4 million camera images; 390,000 LiDAR sweeps",
+      "license_claim": "Official non-commercial terms",
+      "commercial_use": "Not permitted under standard terms",
+      "pui89_status": "REJECT",
+      "candidate_topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P06",
+        "P08"
+      ],
+      "candidate_products": [
+        "PUI89 AI Global SUV"
+      ],
+      "blockers": [
+        "Commercial-use restriction"
+      ],
+      "source_evidence": "Official nuScenes page states free for non-commercial use; commercial license required"
+    }
+  ],
+  "intake_status_summary": {
+    "candidates": 7,
+    "conditional": 5,
+    "hold": 1,
+    "reject": 1,
+    "approved_for_training": 0,
+    "files_downloaded": 0,
+    "hashes_verified": 0
+  },
+  "important_notice": "No candidate in this discovery register is cleared for training. Dataset origin countries describe the data collection/publisher context and do not by themselves approve or reject technology dependencies. All source SDKs, tools, controllers, privacy evidence, file-level license scope, and attribution/share-alike implications require review."
+}
