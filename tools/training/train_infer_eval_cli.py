@@ -77,7 +77,7 @@ def main(argv=None):
     payload=json.loads(args.input.read_text(encoding="utf-8"))
     result=run_payload(payload,allow_synthetic=args.allow_synthetic)
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\\n",encoding="utf-8")
+    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps({"status":result["status"],"workstream_id":result["workstream_id"],
                       "heldout_test_metrics":result["heldout_test_metrics"]},ensure_ascii=False))
     return 0
