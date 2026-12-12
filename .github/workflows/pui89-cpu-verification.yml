@@ -1,0 +1,41 @@
+name: PUI89 CPU verification
+
+on:
+  push:
+    branches:
+      - feature/global-real-media-intake-policy-v2
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pui89-cpu-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Unit tests and P01-P12 synthetic CPU experiments
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out approved branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m compileall -q tools
+      - name: Run repository unit tests
+        run: python -m unittest discover -s tools -p "test_*.py" -v
+      - name: Run all 12 synthetic workstreams on both CPU backends
+        run: python -m tools.shared_ai_core.synthetic_all_workstreams --output artifacts/pui89_all_synthetic_smoke.json
+      - name: Upload synthetic experiment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pui89-all-synthetic-smoke
+          path: artifacts/pui89_all_synthetic_smoke.json
+          if-no-files-found: warn
+          retention-days: 14
