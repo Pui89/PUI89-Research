@@ -57,17 +57,27 @@ def require_attestations(args: argparse.Namespace) -> None:
         "origin_control_review_id": args.origin_control_review_id,
         "source_country": args.source_country,
         "beneficial_owner_country": args.beneficial_owner_country,
+        "controller_country": args.controller_country,
         "processing_country": args.processing_country,
+        "code_dependency_review_id": args.code_dependency_review_id,
     }
     missing = [key for key, value in required.items() if not value.strip()]
     if missing:
         raise SystemExit("BLOCKED: missing reviewer evidence: " + ", ".join(missing))
+    placeholders = {"todo", "tbd", "unknown", "n/a", "na", "none", "null", "verified country",
+                    "rights-review-id", "origin-control-review-id", "evidence reference"}
+    invalid = [key for key, value in required.items() if value.strip().casefold() in placeholders]
+    if invalid:
+        raise SystemExit("BLOCKED: placeholder values are not evidence: " + ", ".join(invalid))
     countries = [
         args.source_country,
         args.beneficial_owner_country,
+        args.controller_country,
         args.processing_country,
     ]
-    if any("china" in country.casefold() or "中国" in country for country in countries):
+    prohibited = ("china", "中国", "prc", "people's republic of china",
+                  "mainland china", "hong kong", "香港", "macau", "macao", "澳门")
+    if any(any(term in country.casefold() for term in prohibited) for country in countries):
         raise SystemExit("REJECTED: PUI89 excludes China-origin, China-controlled, or China-processed resources.")
     if not args.founder_approval:
         raise SystemExit("BLOCKED: explicit Founder approval flag is required.")
@@ -110,7 +120,9 @@ def main() -> int:
     parser.add_argument("--origin-control-review-id", default="")
     parser.add_argument("--source-country", default="")
     parser.add_argument("--beneficial-owner-country", default="")
+    parser.add_argument("--controller-country", default="")
     parser.add_argument("--processing-country", default="")
+    parser.add_argument("--code-dependency-review-id", default="")
     parser.add_argument("--founder-approval", action="store_true")
     args = parser.parse_args()
 
@@ -141,7 +153,9 @@ def main() -> int:
         "origin_control_review_id": args.origin_control_review_id,
         "source_country": args.source_country,
         "beneficial_owner_country": args.beneficial_owner_country,
+        "controller_country": args.controller_country,
         "processing_country": args.processing_country,
+        "code_dependency_review_id": args.code_dependency_review_id,
         "founder_approval_for_acquisition": True,
         "training_approval": False,
         "note": "Hash verifies integrity only. Independent model-code, dependency, data provenance, license obligations, safety and training gates remain required.",
