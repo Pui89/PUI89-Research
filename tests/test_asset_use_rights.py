@@ -11,7 +11,7 @@ class GateTests(unittest.TestCase):
  def test_sharealike_needs_exact_review(self):self.assertTrue(any("exact-use" in x for x in g.validate_record(rec(license_name="CC BY-SA 4.0"),1)))
  def test_noncommercial_rejected_for_training(self):self.assertTrue(any("non-commercial" in x for x in g.validate_record(rec(license_name="CC BY-NC 4.0"),1)))
  def test_test_only_not_training(self):self.assertEqual(g.validate_record(rec(use_type="test",status="TEST-ONLY",ai_training_permission=False),1),[])
- def test_free_access_not_reuse(self):self.assertTrue(any("access-only" in x for x in g.validate_record(rec(status="FREE-ACCESS-ONLY"),1)))
+ def test_free_access_not_reuse(self):self.assertTrue(any("access-only" in x for x in g.validate_record(rec(status="FREE-ACCESS-ONLY"),1)))\n def test_free_access_does_not_require_file_hash_or_privacy_clearance(self):\n  x=rec(use_type="access",status="FREE-ACCESS-ONLY");x.pop("file_sha256");x.pop("privacy_review");x.pop("provenance_review")\n  self.assertEqual(g.validate_record(x,1),[])
  def test_download_ready_is_separate_from_quarantine(self):self.assertEqual(g.validate_record(rec(use_type="download",status="DOWNLOAD-READY"),1),[])\n def test_quarantine_needs_download_permission(self):self.assertTrue(any("lawful acquisition" in x for x in g.validate_record(rec(use_type="quarantine",status="QUARANTINE",download_permission=False),1)))
  def test_annotation_needs_derivative_permission(self):self.assertTrue(any("derivative/annotation" in x for x in g.validate_record(rec(use_type="annotate",status="ANNOTATE-READY",derivative_permission=False),1)))
  def test_train_needs_privacy_pass(self):self.assertTrue(any("privacy_review" in x for x in g.validate_record(rec(privacy_review="HOLD"),1)))
