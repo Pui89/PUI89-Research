@@ -18,7 +18,9 @@
     ],
     "zero_cost_only": true,
     "quarantine_before_training": true,
-    "no_unapproved_github_actions": true
+    "no_unapproved_github_actions": true,
+    "capture_origin_exception": "China-origin real images/videos may be screened asset-by-asset; origin alone is not a rejection reason.",
+    "prohibited_jurisdictions_scope": "Applies to control_country, beneficial_owner_country and processing_country; does not prohibit capture_origin_country for real media screening."
   },
   "products": [
     {
