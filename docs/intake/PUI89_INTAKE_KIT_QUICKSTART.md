@@ -1,17 +1,33 @@
 # PUI89 Intake Kit — Quick Start
 
-1. Copy `datasets/intake-manifests/PUI89_ASSET_LEVEL_INTAKE_TEMPLATE_v1.0.csv` to a private working location.
-2. Add one row per original asset. Use semicolons for multiple product codes, topic codes and modality codes.
-3. Do not put raw media, personal information, credentials, consent forms or private contracts in this repository.
-4. Keep acquired originals read-only in a private quarantine directory. Preserve original filenames and calculate SHA-256.
-5. Run the validator:
-
+## 1. Automated tests (synthetic fixtures only)
+Run from repository root:
 ```bash
-python tools/intake/validate_asset_manifest.py /private/path/intake.csv
-python tools/intake/validate_asset_manifest.py /private/path/intake.csv --root /private/path/quarantine
+python -m unittest discover -s tools/intake/tests -v
 ```
+These tests exercise the offline quarantine utility with synthetic files; they do not validate real-world rights, privacy, labels or product performance.
 
-The validator checks CSV structure, required fields, approved product/topic codes, decision/gate consistency, permission flags, optional file existence, file size and SHA-256. A structure PASS is not legal approval or permission to train. Human review and the D0–D8 process remain mandatory.
+## 2. Single-file binary quarantine
+```bash
+python tools/intake/quarantine_binary.py --source /private/inbox/example.jpg --root /private/quarantine --asset-id ASSET-0001 --evidence-ref RIGHTS-REVIEW-001
+```
+The tool requires a copy/retention evidence reference, allowlists file types, enforces a size cap, refuses overwrite and symlinks, hashes while copying, writes a private JSON receipt, and never extracts archives. It is an offline local CLI, not a deployed network service. Configure OS-level access controls, encrypted storage, malware scanning and backups before production use.
 
-## Current operation status
-This repository contains templates and a validator, not an upload service. Transfer data only through a separately approved private channel. No raw data should be committed to Git.
+## 3. Manifest validation
+```bash
+python tools/intake/validate_asset_manifest.py /private/intake.csv --root /private/quarantine
+```
+A structural PASS is not rights, privacy or training approval.
+
+## 4. CPU image-classification baseline
+```bash
+python tools/training/train_eval_image_baseline.py --manifest /private/approved_manifest.csv --root /private/quarantine --output /private/runs/run-001 --epochs 5
+```
+Requires local `torch`, `Pillow`, and `numpy`. Uses random initialization and makes no model-weight downloads. Every row must have `class_label`, D7 PASS, explicit training authorization, commercial rights, verified provenance, privacy review, approved annotations, SHA-256 and TRAIN/VALIDATION/TEST split. This runner is for single-image classification only, not all 72 workstreams.
+
+## 5. Global discovery
+- Candidate expansion: `datasets/intake-manifests/PUI89_GLOBAL_DISCOVERY_BATCH_2026-12-12.csv` (INT-058–070).
+- Execution status and blockers: `docs/intake/PUI89_EXECUTION_STATUS_2026-12-12.md`.
+
+## Operating boundary
+Do not commit raw media, personal data, signatures, credentials or private permissions to Git. No real data is accepted until the Founder approves a private transfer channel. No candidate is training-ready merely because it is listed or downloadable.
