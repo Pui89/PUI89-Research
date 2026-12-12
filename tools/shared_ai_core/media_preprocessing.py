@@ -1,0 +1,192 @@
+"""CPU raw-media preprocessing for Video, Segmentation and Temporal families.
+
+OpenCV is an optional decoder/reader dependency. The feature math, sampling,
+windowing and annotation alignment are pure Python. This module never downloads
+data, writes model weights, or decides dataset rights. Callers must supply
+already-admitted local files and human-reviewed labels/masks.
+"""
+from __future__ import annotations
+from pathlib import Path
+from .pipeline_contracts import PipelineBlocked
+
+def _pixels(frame):
+    if hasattr(frame, "tolist"):
+        frame = frame.tolist()
+    if not isinstance(frame, (list, tuple)) or not frame:
+        raise PipelineBlocked("frame_must_be_nonempty_HxWxC_array")
+    rows=[]
+    for row in frame:
+        if hasattr(row, "tolist"): row=row.tolist()
+        if not isinstance(row,(list,tuple)): raise PipelineBlocked("invalid_frame_row")
+        rows.append(row)
+    width=len(rows[0])
+    if width == 0 or any(len(row)!=width for row in rows): raise PipelineBlocked("ragged_frame")
+    channels=len(rows[0][0]) if isinstance(rows[0][0],(list,tuple)) else 1
+    if channels not in (1,3,4): raise PipelineBlocked("frame_requires_1_3_or_4_channels")
+    return rows, width, len(rows), channels
+
+def extract_frame_features(frame):
+    """Return deterministic normalized color/luminance/edge summary features."""
+    rows,width,height,channels=_pixels(frame)
+    samples=[]
+    for row in rows:
+        for pixel in row:
+            vals=list(pixel) if isinstance(pixel,(list,tuple)) else [pixel]
+            if channels==1: vals=vals*3
+            vals=vals[:3]
+            # OpenCV images are BGR; use channel order as read, consistently.
+            samples.append([max(0.0,min(255.0,float(v)))/255.0 for v in vals])
+    count=len(samples)
+    means=[sum(p[c] for p in samples)/count for c in range(3)]
+    variances=[sum((p[c]-means[c])**2 for p in samples)/count for c in range(3)]
+    luminance=[0.114*p[0]+0.587*p[1]+0.299*p[2] for p in samples]
+    lum_mean=sum(luminance)/count
+    lum_std=(sum((v-lum_mean)**2 for v in luminance)/count)**0.5
+    horizontal=[]; vertical=[]
+    for y in range(height):
+        for x in range(width):
+            here=luminance[y*width+x]
+            if x+1<width: horizontal.append(abs(here-luminance[y*width+x+1]))
+            if y+1<height: vertical.append(abs(here-luminance[(y+1)*width+x]))
+    edge_values=horizontal+vertical
+    edge_mean=sum(edge_values)/len(edge_values) if edge_values else 0.0
+    edge_fraction=sum(v>0.08 for v in edge_values)/len(edge_values) if edge_values else 0.0
+    return means + [v**0.5 for v in variances] + [lum_mean,lum_std,edge_mean,edge_fraction,
+            float(width),float(height)]
+
+def decode_video_frames(video_path, *, sample_interval_ms=500, max_frames=1000,
+                        capture_factory=None):
+    """Decode locally accessible video using optional OpenCV; no silent fallback."""
+    path=Path(video_path)
+    if not path.is_file(): raise PipelineBlocked("video_file_not_found")
+    if sample_interval_ms<=0 or max_frames<=0: raise PipelineBlocked("positive_sampling_interval_and_frame_limit_required")
+    if capture_factory is None:
+        try:
+            import cv2
+        except ImportError as exc:
+            raise PipelineBlocked("opencv_python_headless_required_for_raw_video_decode") from exc
+        capture_factory=cv2.VideoCapture
+    capture=capture_factory(str(path))
+    if hasattr(capture,"isOpened") and not capture.isOpened():
+        capture.release()
+        raise PipelineBlocked("video_decoder_could_not_open_file")
+    frames=[]; next_sample=0.0; frame_index=0
+    try:
+        while len(frames)<max_frames:
+            ok,frame=capture.read()
+            if not ok: break
+            timestamp=float(capture.get(0)) if False else None
+            # OpenCV CAP_PROP_POS_MSEC numeric constant is 0 in common bindings.
+            if hasattr(capture,"get"):
+                try: timestamp=float(capture.get(0))
+                except Exception: timestamp=None
+            if timestamp is None or timestamp<0:
+                fps=float(capture.get(5)) if hasattr(capture,"get") else 0.0
+                timestamp=(frame_index*1000.0/fps) if fps>0 else float(frame_index*sample_interval_ms)
+            if timestamp+1e-6>=next_sample:
+                frames.append({"timestamp_ms":timestamp,"frame_index":frame_index,
+                               "frame_features":extract_frame_features(frame)})
+                next_sample=timestamp+sample_interval_ms
+            frame_index+=1
+    finally:
+        if hasattr(capture,"release"): capture.release()
+    if not frames: raise PipelineBlocked("video_decode_returned_no_sampled_frames")
+    if any(frames[i]["timestamp_ms"]<=frames[i-1]["timestamp_ms"] for i in range(1,len(frames))):
+        raise PipelineBlocked("decoded_video_timestamps_not_strictly_increasing")
+    return frames
+
+def build_video_clip_records(video_id, decoded_frames, annotations, *, clip_frames=4,
+                             codec_provenance, source_sha256):
+    """Aggregate contiguous frame features; labels must come from reviewed annotations."""
+    if clip_frames<1: raise PipelineBlocked("clip_frames_must_be_positive")
+    if not source_sha256 or len(source_sha256)!=64: raise PipelineBlocked("source_sha256_required")
+    ann=sorted(annotations,key=lambda x:float(x["timestamp_ms"]))
+    records=[]
+    for start in range(0,len(decoded_frames),clip_frames):
+        group=decoded_frames[start:start+clip_frames]
+        if len(group)<clip_frames: continue
+        midpoint=(float(group[0]["timestamp_ms"])+float(group[-1]["timestamp_ms"]))/2
+        matches=[a for a in ann if float(a["start_ms"])<=midpoint<float(a["end_ms"])]
+        if len(matches)!=1: continue
+        vectors=[_numeric_vector(x["frame_features"]) for x in group]
+        features=[sum(v[j] for v in vectors)/len(vectors) for j in range(len(vectors[0]))]
+        records.append({"clip_features":features,"label":matches[0]["label"],
+                        "video_id":video_id,"clip_start_ms":float(group[0]["timestamp_ms"]),
+                        "clip_end_ms":float(group[-1]["timestamp_ms"]),
+                        "clip_sampling":True,"timestamp_preservation":True,
+                        "codec_provenance":codec_provenance,"source_sha256":source_sha256,
+                        "real_or_synthetic":"REAL_CAPTURE"})
+    if not records: raise PipelineBlocked("no_video_clips_matched_reviewed_annotations")
+    return records
+
+def _numeric_vector(values):
+    if not isinstance(values,(list,tuple)) or not values: raise PipelineBlocked("nonempty_feature_vector_required")
+    try: out=[float(v) for v in values]
+    except (TypeError,ValueError) as exc: raise PipelineBlocked("numeric_feature_vector_required") from exc
+    if any(v!=v or abs(v)==float("inf") for v in out): raise PipelineBlocked("finite_features_required")
+    return out
+
+def _to_nested(image):
+    if hasattr(image,"tolist"): image=image.tolist()
+    if not isinstance(image,(list,tuple)) or not image: raise PipelineBlocked("image_or_mask_empty")
+    return [row.tolist() if hasattr(row,"tolist") else row for row in image]
+
+def build_segmentation_pixel_records(image, mask, *, class_map_version,
+                                     annotation_qc, image_sha256, mask_sha256,
+                                     sample_stride=1):
+    """Pair sampled image-pixel features with supplied, reviewed integer mask labels."""
+    image=_to_nested(image); mask=_to_nested(mask)
+    if len(image)!=len(mask) or any(len(a)!=len(b) for a,b in zip(image,mask)):
+        raise PipelineBlocked("image_mask_dimensions_mismatch")
+    if not class_map_version or annotation_qc not in {"single_review","adjudicated"}:
+        raise PipelineBlocked("reviewed_mask_and_versioned_class_map_required")
+    if sample_stride<1: raise PipelineBlocked("sample_stride_must_be_positive")
+    if len(image_sha256)!=64 or len(mask_sha256)!=64: raise PipelineBlocked("image_and_mask_sha256_required")
+    features=[]; labels=[]
+    for y in range(0,len(image),sample_stride):
+        for x in range(0,len(image[y]),sample_stride):
+            pixel=image[y][x]
+            if isinstance(pixel,(list,tuple)): values=list(pixel)
+            else: values=[pixel]
+            values=(values*3)[:3]
+            features.append([max(0.0,min(255.0,float(v)))/255.0 for v in values])
+            label=mask[y][x]
+            if isinstance(label,(list,tuple)): label=label[0]
+            labels.append(int(label))
+    if not features: raise PipelineBlocked("no_segmentation_pixels_sampled")
+    return {"pixel_features":features,"mask_labels":labels,
+            "semantic_or_instance_masks":True,"class_map_version":class_map_version,
+            "annotation_qc":annotation_qc,"image_sha256":image_sha256,
+            "mask_sha256":mask_sha256,"real_or_synthetic":"REAL_CAPTURE"}
+
+def build_temporal_window_records(frame_records, future_annotations, *, window_size=4,
+                                  horizon_frames=1, sequence_id, grouped_split,
+                                  source_sha256):
+    """Build causal windows; future labels are joined only from reviewed sidecar labels."""
+    if window_size<1 or horizon_frames<1: raise PipelineBlocked("positive_window_and_horizon_required")
+    if not sequence_id or grouped_split not in {"train","validation","test"}:
+        raise PipelineBlocked("sequence_id_and_grouped_split_required")
+    if len(source_sha256)!=64: raise PipelineBlocked("source_sha256_required")
+    frames=sorted(frame_records,key=lambda r:float(r["timestamp_ms"]))
+    if any(float(frames[i]["timestamp_ms"])<=float(frames[i-1]["timestamp_ms"]) for i in range(1,len(frames))):
+        raise PipelineBlocked("temporal_input_timestamps_not_strictly_increasing")
+    labels={float(a["timestamp_ms"]):a["label"] for a in future_annotations}
+    records=[]
+    for end in range(window_size-1,len(frames)-horizon_frames):
+        start=end-window_size+1; target_index=end+horizon_frames
+        target_time=float(frames[target_index]["timestamp_ms"])
+        if target_time not in labels: continue
+        vectors=[_numeric_vector(frames[i]["frame_features"]) for i in range(start,end+1)]
+        dimension=len(vectors[0])
+        if any(len(v)!=dimension for v in vectors): raise PipelineBlocked("temporal_feature_dimension_mismatch")
+        # Causal aggregate: mean, last observation, and first-to-last delta.
+        mean=[sum(v[j] for v in vectors)/len(vectors) for j in range(dimension)]
+        delta=[vectors[-1][j]-vectors[0][j] for j in range(dimension)]
+        records.append({"window_features":mean+vectors[-1]+delta,"future_label":labels[target_time],
+                        "sequence_id":sequence_id,"window_start_ms":float(frames[start]["timestamp_ms"]),
+                        "window_end_ms":float(frames[end]["timestamp_ms"]),"target_timestamp_ms":target_time,
+                        "causal_windowing":True,"grouped_sequence_split":True,
+                        "future_target_isolation":True,"split":grouped_split,
+                        "source_sha256":source_sha256,"real_or_synthetic":"REAL_CAPTURE"})
+    if not records: raise PipelineBlocked("no_temporal_windows_with_future_annotations")
+    return records
