@@ -12,10 +12,10 @@ UNKNOWN = {"", "unknown", "undisclosed", "unspecified", "multiple", "various", "
 
 def blocked_country(value: str) -> bool:
     text = str(value).strip().lower()
-    negative = re.search(r"\b(outside|not\s+(?:in|based\s+in|processed\s+in|from)|no|exclude|excluding)\s+(?:of\\s+)?(china|prc|mainland\s+china|people'?s\\s+republic\s+of\s+china)\b", text)
+    negative = re.search(r"\b(outside|not\s+(?:in|based\s+in|processed\s+in|from)|no|exclude|excluding)\s+(?:of\s+)?(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text)
     if negative:
         return False
-    return bool(re.search(r"\\b(china|prc|mainland\s+china|people'?s\\s+republic\s+of\s+china)\b", text))
+    return bool(re.search(r"\b(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text))
 
 def validate_country(value: str, field: str) -> str:
     text = str(value).strip()
