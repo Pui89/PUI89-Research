@@ -54,3 +54,31 @@ These are transfer-learning/evaluation support datasets only. They do not close 
 - No data, weights, or binaries were downloaded or committed by this change.
 - No archive was extracted; no SHA-256 receipts, annotations, training, inference, or real-data evaluation were created.
 - D2–D6 and exact run-scoped D7 remain mandatory. Model/technology dependencies must satisfy PUI89 origin/control restrictions. No paid services, cloud GPU, Kaggle, GitHub Actions, raw media in Git, merge, or deployment.
+
+
+## Executable acquisition implementation
+
+Added `tools/data_intake/run_wave78_official_acquisition.py` and safety tests at `tools/data_intake/tests/test_wave78_official_acquisition.py`.
+
+The runner defaults to metadata-only mode. With explicit `--download`, it queries official Mendeley Data and Zenodo metadata for Baby Broccoli RGB-D v3 and WE3DS v1, checks CC BY 4.0, expected version/file, Wave 74 bounded sample-first permission, source size and official HTTPS endpoints, then streams the archive to private quarantine outside Git. It verifies provider size and checksum and records local SHA-256. It refuses overwrites, unexpected redirects, non-CC-BY terms, unapproved capture-country values, and over-limit archives. It does not extract archives, clear individual assets, annotate, train, infer, or evaluate.
+
+Commands from repository root:
+
+```bash
+# Metadata only; no bytes transferred
+python tools/data_intake/run_wave78_official_acquisition.py --source both
+
+# Explicitly download the two bounded sample-first archives
+python tools/data_intake/run_wave78_official_acquisition.py --source both --download
+
+# Download one source only
+python tools/data_intake/run_wave78_official_acquisition.py --source baby-broccoli --download
+python tools/data_intake/run_wave78_official_acquisition.py --source we3ds --download
+
+# Run safety tests
+python -m unittest tools.data_intake.tests.test_wave78_official_acquisition -v
+```
+
+Default quarantine: `~/pui89-quarantine/wave78`. WE3DS is approximately 10.8 GB; ensure sufficient free disk. The runner requires outbound HTTPS/DNS to the official APIs and file hosts. If the runtime cannot reach them, it stops without using mirrors or bypasses.
+
+**Execution truth:** code and tests authored but not executed in this session; no archive downloaded, extracted, or hashed. No D2-D6 clearance, annotation, training, inference, or real-data evaluation has occurred. Downloaded files remain quarantine-only and non-trainable until per-file gates pass.
