@@ -44,9 +44,10 @@ def evaluate(rights_rows,annotation,split,approval):
  else:
   for field in ("approved_by","approved_at_utc","purpose","model_id","dataset_version"):
    if not isinstance(approval.get(field),str) or not approval[field].strip():blockers.append(f"APPROVAL_FIELD_MISSING:{field}")
-  ids={r.get("asset_id") for r in rights_rows if isinstance(r,dict) and r.get("use_type")=="train" and r.get("status")=="TRAIN-READY"}
-  approved=set(approval.get("approved_asset_ids",[])) if isinstance(approval.get("approved_asset_ids"),list) else set()
-  if not ids or not ids.issubset(approved):blockers.append("APPROVAL_DOES_NOT_COVER_ALL_TRAIN_ASSETS")
+  train_pairs={(r.get("asset_id"),r.get("subset_id")) for r in rights_rows if isinstance(r,dict) and r.get("use_type")=="train" and r.get("status")=="TRAIN-READY"}
+  approved_rows=approval.get("approved_asset_subsets",[]) if isinstance(approval.get("approved_asset_subsets"),list) else []
+  approved_pairs={(x.get("asset_id"),x.get("subset_id")) for x in approved_rows if isinstance(x,dict) and x.get("use_type")=="train"}
+  if not train_pairs or not train_pairs.issubset(approved_pairs):blockers.append("APPROVAL_DOES_NOT_COVER_ALL_TRAIN_ASSET_SUBSETS")
  return {"status":"BLOCKED" if blockers else "READY_FOR_EXPLICIT_TRAINER_HANDOFF",
          "blocker_count":len(blockers),"blockers":blockers,
          "trainer_started":False,"training_authorized_by_this_tool":False,
