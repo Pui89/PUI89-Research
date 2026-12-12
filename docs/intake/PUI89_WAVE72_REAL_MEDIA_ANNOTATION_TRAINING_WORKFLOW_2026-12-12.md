@@ -47,3 +47,11 @@ python tools/training/train_approved_real_image_baseline.py --annotations data/a
 - Download only the exact approved file, verify checksum and provenance, inspect privacy and source-to-file correspondence.
 - For LiRAnomaly, preserve sequence/folder ID as capture_group_id; do not split adjacent frames across train/validation/test.
 - Obtain human labels/QA and explicit exact-subset Founder approval before training.
+
+## Additional exact-file intake candidate INT-066
+- Dataset for Traffic Evaluation, Zenodo record 10.5281/zenodo.14041920.
+- Exact file: `video3.mp4`, 9.4 MB, record MD5 `9dae5722a3294b37f4747ffd45c639d3`.
+- Record lists the data under CC BY 4.0; MIT applies to code. The individual video is scoped separately from the other videos and software.
+- Per-use status: access FREE-ACCESS-ONLY; download DOWNLOAD-READY (public API content URL still needs resolution); annotate/test/train HOLD.
+- This is a raw real-world road video candidate, not an annotated or training-ready subset.
+- No file has been acquired in this ChatGPT execution because outbound network/DNS is unavailable. The new acquirer probes the public Zenodo API and can download only a Founder-approved exact file, with MD5 verification and SHA-256 provenance.
