@@ -15,6 +15,13 @@
 3. Compute SHA-256, byte size, source URL, access time and version; then record QUARANTINE.
 4. Run the applicable quarantine integrity audit. Quarantine is not permission to annotate, test or train.
 
+### Offline binary quarantine utility
+The Wave 73 branch includes tools/intake/quarantine_binary.py. It is a local command-line utility, not a deployed network service or upload portal. Run only after the exact file has a lawful download/copy-retention evidence reference and verified non-China media origin, beneficial owner and processing country. Store the quarantine root outside the Git repository.
+
+python tools/intake/quarantine_binary.py --source <local-file> --root <external-quarantine-root> --asset-id <unique-asset-id> --evidence-ref <rights-record> --media-origin-country <verified-country> --beneficial-owner-country <verified-country> --processing-country <verified-country>
+
+The utility computes SHA-256, creates a read-only copy and receipt, refuses overwrite and does not extract archives. It deliberately records rights/privacy/training approval as false. A quarantine receipt is not TRAIN-READY and cannot start training.
+
 Example rights check:
 python tools/data_intake/validate_asset_use_rights.py --manifest datasets/intake-manifests/<per-use-records>.jsonl --out reports/intake/rights-check.json
 
