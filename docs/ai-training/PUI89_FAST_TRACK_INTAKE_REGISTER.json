@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-13",
+  "policy": {
+    "commercial_use_required": true,
+    "ai_training_and_adaptation_permission_required": true,
+    "china_origin_real_media_allowed_at_asset_level": true,
+    "china_control_or_beneficial_ownership_allowed": false,
+    "china_processing_allowed": false,
+    "kaggle_allowed": false,
+    "paid_services_or_compute_allowed": false,
+    "automatic_download_or_training_from_unverified_sources": false
+  },
+  "counts": {
+    "workstreams": 12,
+    "approved_real_assets": 0,
+    "quarantined_real_assets": 0,
+    "approved_model_binaries": 0,
+    "models_ready_to_train": 0,
+    "real_data_training_runs": 0,
+    "real_world_product_validations": 0
+  },
+  "real_media_candidates": [
+    {
+      "id": "MEDIA-A2D2-001",
+      "name": "Audi Autonomous Driving Dataset (A2D2)",
+      "source_url": "https://a2d2-dataset.github.io/",
+      "source_country": "DE",
+      "media_type": [
+        "images",
+        "sequential_frames",
+        "lidar"
+      ],
+      "publisher_license": "CC-BY-ND-4.0",
+      "commercial_use": "publisher_says_permitted",
+      "ai_training_and_adaptation": "not_cleared_for_PUI89",
+      "status": "HOLD",
+      "reason": "No-derivatives condition requires legal interpretation for model training/adaptation and generated derivatives; asset-level source/control/processing and privacy review still pending.",
+      "eligible_for_download": false,
+      "eligible_for_training": false
+    },
+    {
+      "id": "MEDIA-NUSCENES-001",
+      "name": "nuScenes / nuImages",
+      "source_url": "https://www.nuscenes.org/",
+      "source_country": "US",
+      "media_type": [
+        "images",
+        "video_clips",
+        "lidar",
+        "radar"
+      ],
+      "publisher_license": "non-commercial terms",
+      "commercial_use": "not_permitted_under_standard_terms",
+      "status": "REJECT",
+      "reason": "Publisher states free use is non-commercial; incompatible with PUI89 commercial-use-only policy unless separate commercial license is granted.",
+      "eligible_for_download": false,
+      "eligible_for_training": false
+    },
+    {
+      "id": "MEDIA-AGRI-CATALOG-001",
+      "name": "AI in Agriculture dataset catalogue (discovery index only)",
+      "source_url": "https://aiinagriculture.org/datasets/",
+      "source_country": "MULTIPLE",
+      "media_type": [
+        "images",
+        "point_clouds"
+      ],
+      "publisher_license": "varies_by_dataset",
+      "commercial_use": "varies_by_dataset",
+      "status": "CONDITIONAL",
+      "reason": "Discovery index, not an asset license or source of permission. Each original publisher, dataset revision, owner, terms, media item, and AI-training right must be checked independently.",
+      "eligible_for_download": false,
+      "eligible_for_training": false
+    }
+  ],
+  "model_candidates": [
+    {
+      "id": "MODEL-SMOLVLM2-500M-001",
+      "name": "SmolVLM2-500M-Video-Instruct",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "revision": "3444947b810d9efa1173515e44396d7710ba1042",
+      "publisher_license": "Apache-2.0 checkpoint claim",
+      "binary": "model.safetensors",
+      "publisher_sha256": "b9bfd456c9472c0acd5719d6e514c4b859891af205ee1a736552fd3497b8b0c3",
+      "status": "HOLD",
+      "reason": "Non-China origin, beneficial ownership/control, processing, full code/dependency license and runtime review are not yet verified. Do not download until evidence and Founder acquisition approval are recorded.",
+      "downloaded": false,
+      "training_authorized": false
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "P01",
+      "product": "Coconut Harvest AI",
+      "topic": "Coconut maturity and bunch-state perception",
+      "pipeline": "Video / Segmentation",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P02",
+      "product": "Coconut Harvest AI",
+      "topic": "Coconut bunch localization",
+      "pipeline": "Depth / LiDAR / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P03",
+      "product": "AI HOME",
+      "topic": "Identity-free indoor hazard perception",
+      "pipeline": "Video / Segmentation",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P04",
+      "product": "AI HOME",
+      "topic": "Indoor navigation state",
+      "pipeline": "Depth / Temporal / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P05",
+      "product": "PUI89 Sentinel",
+      "topic": "All-terrain classification",
+      "pipeline": "Video / Segmentation / LiDAR",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P06",
+      "product": "PUI89 Sentinel",
+      "topic": "Stability, disturbance and recovery events",
+      "pipeline": "Temporal / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P07",
+      "product": "AI NOMAD",
+      "topic": "Traversability and path surface classification",
+      "pipeline": "Video / Depth / LiDAR",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P08",
+      "product": "AI NOMAD",
+      "topic": "Wheel and terrain failure events",
+      "pipeline": "Temporal / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P09",
+      "product": "PUI89 AI Global SUV",
+      "topic": "Temporal road hazard perception",
+      "pipeline": "Video / LiDAR / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P10",
+      "product": "PUI89 AI Global SUV",
+      "topic": "Evidence-conditioned risk assessment",
+      "pipeline": "Temporal / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P11",
+      "product": "PUI89 AI Step-Through Scooter",
+      "topic": "Flood-depth estimation",
+      "pipeline": "Video / Depth / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    },
+    {
+      "id": "P12",
+      "product": "PUI89 AI Step-Through Scooter",
+      "topic": "Action-conditioned future state",
+      "pipeline": "Temporal / Sensor Fusion",
+      "data_status": "NO_APPROVED_REAL_ASSETS",
+      "model_status": "UNSCREENED",
+      "training_status": "BLOCKED"
+    }
+  ],
+  "execution_rules": {
+    "quarantine_status_is_not_training_approval": true,
+    "synthetic_experiments_are_not_real_data_evaluation": true,
+    "model_license_does_not_prove_model_origin_or_control": true,
+    "dataset_access_does_not_prove_commercial_ai_training_rights": true,
+    "real_world_product_validation_requires_product_hardware_and_field_protocol": true
+  }
+}
