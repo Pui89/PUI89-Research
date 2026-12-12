@@ -60,7 +60,7 @@ def main():
     output = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        with args.output.open("x", encoding="utf-8") as handle: handle.write(output + "\\n")
+        with args.output.open("x", encoding="utf-8") as handle: handle.write(output + "\n")
     print(output)
     return 0 if report["routes_failed"] == 0 and report["routes_passed"] == report["registry_workstreams"] else 1
 
