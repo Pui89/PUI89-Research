@@ -34,6 +34,10 @@ def check(manifest,workstream,registry):
   if len(digest)!=64 or any(ch not in "0123456789abcdefABCDEF" for ch in digest):
    errors.append(f"assets[{i}] sha256 is not a 64-character hex digest")
  return errors
+def write_report(path, rendered):
+ path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+ with path.open("x",encoding="utf-8") as stream: stream.write(rendered+"\n")
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--manifest",required=True,type=Path)
  p.add_argument("--registry",required=True,type=Path);p.add_argument("--workstream",required=True);p.add_argument("--out",type=Path)
@@ -47,8 +51,6 @@ def main():
          "training_started":False,"errors":errors,
          "notice":"Preflight only. No model is trained and D7 approval is not inferred from this report."}
  rendered=json.dumps(report,indent=2)
- if a.out:
-  a.out.parent.mkdir(parents=True,exist_ok=True)
-  with a.out.open("x",encoding="utf-8") as f:f.write(rendered+"\n")
+ if a.out: write_report(a.out, rendered)
  print(rendered);return 0 if not errors else 3
 if __name__=="__main__":raise SystemExit(main())
