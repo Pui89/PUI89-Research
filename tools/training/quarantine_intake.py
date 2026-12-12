@@ -10,6 +10,13 @@ from .asset_intake_gate import screen_asset_candidate
 
 class QuarantineBlocked(ValueError): pass
 
+def _sha256_path(path):
+    digest=hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda:handle.read(1024*1024),b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
 def quarantine_local_file(source_path, quarantine_root, metadata, *, max_bytes=20_000_000_000):
     decision=screen_asset_candidate(metadata)
     if not decision["quarantine_eligible"]:
@@ -45,9 +52,10 @@ def quarantine_local_file(source_path, quarantine_root, metadata, *, max_bytes=2
         if copied!=before.st_size: raise QuarantineBlocked("copied_size_mismatch")
         destination_dir=root/sha[:2]
         destination_dir.mkdir(mode=0o700,exist_ok=True)
+        os.chmod(destination_dir,stat.S_IRWXU)
         destination=destination_dir/sha
         if destination.exists():
-            if hashlib.sha256(destination.read_bytes()).hexdigest()!=sha:
+            if _sha256_path(destination)!=sha:
                 raise QuarantineBlocked("existing_content_address_collision")
             tmp_path.unlink(missing_ok=True)
         else:

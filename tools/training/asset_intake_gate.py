@@ -14,10 +14,10 @@ def screen_asset_candidate(item):
     if not isinstance(item,dict):
         return {"status":"HOLD","reasons":["asset_metadata_missing"],"quarantine_eligible":False,"training_eligible":False}
     reasons=[]; rejects=[]
-    for key in ("asset_id","source_country","beneficial_owner_country","processing_country",
+    for key in ("asset_id","source_country","control_country","beneficial_owner_country","processing_country",
                 "access_method","access_evidence_ref","provenance_evidence_ref"):
         if item.get(key) in (None,"",False): reasons.append("missing:"+key)
-    for key in ("source_country","beneficial_owner_country","processing_country"):
+    for key in ("source_country","control_country","beneficial_owner_country","processing_country"):
         if _country(item.get(key)) in CHINA:
             rejects.append("prohibited_china_origin_control_or_processing:"+key)
     access=item.get("access_method")

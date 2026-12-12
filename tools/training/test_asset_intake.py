@@ -5,7 +5,7 @@ from tools.training.quarantine_intake import quarantine_local_file, QuarantineBl
 
 class AssetIntakeTests(unittest.TestCase):
     def metadata(self):
-        return {"asset_id":"asset-1","source_country":"US","beneficial_owner_country":"US",
+        return {"asset_id":"asset-1","source_country":"US","control_country":"US","beneficial_owner_country":"US",
                 "processing_country":"US","access_method":"authorized_contributor_upload",
                 "contributor_authorization_ref":"permission-1","access_evidence_ref":"access-1",
                 "provenance_evidence_ref":"source-1"}
