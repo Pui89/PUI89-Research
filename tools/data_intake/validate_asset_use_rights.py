@@ -44,10 +44,10 @@ def valid_url(value):
 def is_china_processing_location(value):
     """Block a China location, but do not misread 'outside China' as a China location."""
     text = str(value).strip().lower()
-    negative = re.search(r"\b(outside|not\s+in|not\s+based\s+in|not\s+processed\s+in|excluding)\s+(?:of\s+)?(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\\b", text)
+    negative = re.search(r"\b(outside|not\s+in|not\s+based\s+in|not\s+processed\s+in|excluding)\s+(?:of\s+)?(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text)
     if negative:
         return False
-    return bool(re.search(r"\b(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\\b", text))
+    return bool(re.search(r"\b(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text))
 
 def validate_record(record, line_no):
     errors = []
