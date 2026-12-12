@@ -1,7 +1,12 @@
 import argparse
 import unittest
 
-from tools.model_intake.download_pinned_model import MODEL, require_attestations
+from tools.model_intake.download_pinned_model import (
+    MAX_DOWNLOAD_BYTES,
+    MODEL,
+    require_attestations,
+    validate_download_size,
+)
 
 
 def args(**overrides):
@@ -37,6 +42,17 @@ class IntakeTests(unittest.TestCase):
 
     def test_complete_non_china_evidence_passes_metadata_gate(self):
         require_attestations(args())
+
+    def test_content_length_above_limit_is_rejected(self):
+        with self.assertRaises(RuntimeError):
+            validate_download_size(str(MAX_DOWNLOAD_BYTES + 1))
+
+    def test_content_length_within_limit_is_accepted(self):
+        validate_download_size(str(MAX_DOWNLOAD_BYTES))
+
+    def test_invalid_content_length_is_rejected(self):
+        with self.assertRaises(RuntimeError):
+            validate_download_size("not-a-number")
 
 
 if __name__ == "__main__":
