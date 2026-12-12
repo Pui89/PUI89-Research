@@ -47,7 +47,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P02",
@@ -68,7 +81,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P03",
@@ -89,7 +115,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P04",
@@ -110,7 +149,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P05",
@@ -131,7 +183,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P06",
@@ -152,7 +217,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P07",
@@ -173,7 +251,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P08",
@@ -194,7 +285,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P09",
@@ -215,7 +319,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P10",
@@ -236,7 +353,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P11",
@@ -257,7 +387,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR01-P12",
@@ -278,7 +421,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P01",
@@ -299,7 +455,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P02",
@@ -320,7 +489,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P03",
@@ -341,7 +523,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P04",
@@ -362,7 +557,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P05",
@@ -383,7 +591,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P06",
@@ -404,7 +625,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P07",
@@ -425,7 +659,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P08",
@@ -446,7 +693,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P09",
@@ -467,7 +727,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P10",
@@ -488,7 +761,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P11",
@@ -509,7 +795,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR02-P12",
@@ -530,7 +829,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P01",
@@ -551,7 +863,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P02",
@@ -572,7 +897,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P03",
@@ -593,7 +931,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P04",
@@ -614,7 +965,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P05",
@@ -635,7 +999,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P06",
@@ -656,7 +1033,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P07",
@@ -677,7 +1067,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P08",
@@ -698,7 +1101,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P09",
@@ -719,7 +1135,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P10",
@@ -740,7 +1169,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P11",
@@ -761,7 +1203,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR03-P12",
@@ -782,7 +1237,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P01",
@@ -803,7 +1271,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P02",
@@ -824,7 +1305,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P03",
@@ -845,7 +1339,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P04",
@@ -866,7 +1373,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P05",
@@ -887,7 +1407,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P06",
@@ -908,7 +1441,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P07",
@@ -929,7 +1475,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P08",
@@ -950,7 +1509,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P09",
@@ -971,7 +1543,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P10",
@@ -992,7 +1577,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P11",
@@ -1013,7 +1611,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR04-P12",
@@ -1034,7 +1645,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P01",
@@ -1055,7 +1679,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P02",
@@ -1076,7 +1713,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P03",
@@ -1097,7 +1747,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P04",
@@ -1118,7 +1781,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P05",
@@ -1139,7 +1815,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P06",
@@ -1160,7 +1849,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P07",
@@ -1181,7 +1883,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P08",
@@ -1202,7 +1917,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P09",
@@ -1223,7 +1951,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P10",
@@ -1244,7 +1985,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P11",
@@ -1265,7 +2019,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR05-P12",
@@ -1286,7 +2053,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P01",
@@ -1307,7 +2087,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P02",
@@ -1328,7 +2121,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P03",
@@ -1349,7 +2155,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P04",
@@ -1370,7 +2189,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P05",
@@ -1391,7 +2223,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P06",
@@ -1412,7 +2257,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P07",
@@ -1433,7 +2291,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P08",
@@ -1454,7 +2325,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P09",
@@ -1475,7 +2359,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P10",
@@ -1496,7 +2393,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P11",
@@ -1517,7 +2427,20 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     },
     {
       "workstream_id": "PR06-P12",
@@ -1538,7 +2461,22 @@
       "weights_status": "NONE_APPROVED",
       "trainer_status": "NOT_IMPLEMENTED",
       "training_status": "BLOCKED_NO_D7_ASSETS",
-      "evaluation_status": "NOT_RUN"
+      "evaluation_status": "NOT_RUN",
+      "intake_routes": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "intake_status": "OPEN_FOR_DISCOVERY",
+      "asset_count_D2_D6": 0,
+      "asset_count_D7": 0,
+      "training_authorized": false
     }
-  ]
+  ],
+  "intake_policy_ref": "config/shared_ai_core/intake_routes.json",
+  "intake_pipeline_ref": "tools/shared_ai_core/intake_pipeline.py"
 }
