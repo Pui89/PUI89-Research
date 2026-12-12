@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "generated_date": "2026-12-13",
+  "policy": {
+    "commercial_use_only": true,
+    "ai_training_and_adaptation_permission_required": true,
+    "china_origin_real_media": "Allowed for asset-level screening under Founder approval; not automatic training approval",
+    "prohibited_jurisdictions": [
+      "China",
+      "CN",
+      "PRC",
+      "Mainland China"
+    ],
+    "prohibited_fields": [
+      "control_country",
+      "beneficial_owner_country",
+      "processing_country"
+    ],
+    "zero_cost_only": true,
+    "quarantine_before_training": true,
+    "no_unapproved_github_actions": true
+  },
+  "products": [
+    {
+      "product_id": "P01",
+      "product": "Coconut Harvest AI",
+      "workstreams": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "product_id": "P02",
+      "product": "PUI89 Sentinel",
+      "workstreams": [
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "product_id": "P03",
+      "product": "AI HOME",
+      "workstreams": [
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "product_id": "P04",
+      "product": "AI NOMAD",
+      "workstreams": [
+        "P07",
+        "P08"
+      ]
+    },
+    {
+      "product_id": "P05",
+      "product": "PUI89 AI Global SUV",
+      "workstreams": [
+        "P09",
+        "P10"
+      ]
+    },
+    {
+      "product_id": "P06",
+      "product": "PUI89 AI Step-Through Scooter",
+      "workstreams": [
+        "P11",
+        "P12"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "HUSKY_UAL_2026",
+      "title": "Husky UAL LiDAR-Inertial Dataset",
+      "source_url": "https://w3.ual.es/~jlblanco/datasets/husky-ual-lidar-inertial-dataset/",
+      "download_url": "https://ingmec.ual.es/~jlblanco/downloads/dataset-husky-2026-11-16/husky_2026-11-16_campus_wheels_imu_gnss.zip",
+      "modality": [
+        "wheel_odometry",
+        "IMU",
+        "GNSS"
+      ],
+      "real_world": true,
+      "license": "CC BY 4.0",
+      "license_evidence": "Official dataset page states commercial reuse with attribution.",
+      "intended_workstreams": [
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "intake_status": "DOWNLOAD_BLOCKED_DNS",
+      "quarantine_status": "NOT_DOWNLOADED",
+      "training_status": "NOT_APPROVED",
+      "notes": "69 MB subset is wheels/IMU/GNSS only; verify sensor/vendor/control provenance."
+    },
+    {
+      "dataset_id": "TARTANGROUND_VOXEL51",
+      "title": "TartanGround ground-robot perception episodes",
+      "source_url": "https://huggingface.co/datasets/Voxel51/TartanGround",
+      "download_url": "https://huggingface.co/datasets/Voxel51/TartanGround/resolve/main/data/AbandonedFactory/P0000/episode.fo.mcap",
+      "modality": [
+        "RGB_camera",
+        "segmentation",
+        "LiDAR",
+        "ego_pose",
+        "IMU"
+      ],
+      "real_world": false,
+      "license": "CC BY 4.0",
+      "license_evidence": "Dataset card states source subset under CC BY 4.0.",
+      "intended_workstreams": [
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "intake_status": "DOWNLOAD_BLOCKED_DNS",
+      "quarantine_status": "NOT_DOWNLOADED",
+      "training_status": "NOT_APPROVED",
+      "notes": "Simulation only; not evidence of real-world product performance."
+    },
+    {
+      "dataset_id": "BABY_BROCCOLI_RGBD_V3",
+      "title": "Field-Acquired RGB-Depth Image Dataset for Baby Broccoli",
+      "source_url": "https://data.mendeley.com/datasets/px5p6zdk6k/3",
+      "download_url": "https://data.mendeley.com/datasets/px5p6zdk6k/3",
+      "modality": [
+        "RGB_image",
+        "16bit_depth"
+      ],
+      "real_world": true,
+      "license": "CC BY 4.0",
+      "license_evidence": "Mendeley Data version 3 source page states CC BY 4.0.",
+      "intended_workstreams": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "intake_status": "DOWNLOAD_BLOCKED_DNS",
+      "quarantine_status": "NOT_DOWNLOADED",
+      "training_status": "NOT_APPROVED",
+      "notes": "1,759 paired RGB/depth frames from Australian broccoli fields; transfer for generic RGB-D/depth/illumination only. No segmentation masks; 94 size measurements validation-only."
+    },
+    {
+      "dataset_id": "RAWRipe_COCONUT",
+      "title": "RawRipe fruit maturity image dataset",
+      "source_url": "https://github.com/ai-agriculture-circuits-and-systems/RawRipe",
+      "download_url": "https://ieeexplore.ieee.org/document/9589215",
+      "modality": [
+        "RGB_image"
+      ],
+      "real_world": true,
+      "license": "CC BY 4.0 (repository statement; original data access needs verification)",
+      "license_evidence": "Repository states CC BY 4.0 and points to original IEEE paper for data.",
+      "intended_workstreams": [
+        "P01",
+        "P02"
+      ],
+      "intake_status": "HOLD_ORIGINAL_BINARY_AND_RIGHTS",
+      "quarantine_status": "NOT_DOWNLOADED",
+      "training_status": "NOT_APPROVED",
+      "notes": "Reported coconut subset 72 raw + 78 ripe images, only two classes; not PUI89 four-stage ground truth."
+    }
+  ],
+  "workstream_status": [
+    {
+      "workstream_id": "P01",
+      "product_id": "P01",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P02",
+      "product_id": "P01",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P03",
+      "product_id": "P02",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P04",
+      "product_id": "P02",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P05",
+      "product_id": "P03",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P06",
+      "product_id": "P03",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P07",
+      "product_id": "P04",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P08",
+      "product_id": "P04",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P09",
+      "product_id": "P05",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P10",
+      "product_id": "P05",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P11",
+      "product_id": "P06",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    },
+    {
+      "workstream_id": "P12",
+      "product_id": "P06",
+      "intake_status": "NO_APPROVED_REAL_ASSETS",
+      "real_training_status": "NOT_STARTED",
+      "deep_learning_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evaluation_status": "NOT_RUN_ON_REAL_DATA"
+    }
+  ]
+}
