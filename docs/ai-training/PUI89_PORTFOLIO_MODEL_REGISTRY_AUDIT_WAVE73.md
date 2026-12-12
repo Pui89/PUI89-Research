@@ -17,7 +17,11 @@ The current PUI89-Shared-AI-Core/config/pui89_shared_ai_model_registry.v1.json c
 All 12 canonical records currently state training_status=NOT_TRAINED; no trained checkpoint or experiment ID is recorded. The C01 limited baseline is code availability, not a trained model or verified real-image performance.
 
 ## Shared model candidates
-PUI89-Shared-AI-Core/config/pui89_model_candidate_registry.v1.csv is a separate candidate catalogue. Its external families and PUI89-proposed architectures must not be counted as admitted or trained models. Every candidate remains subject to exact code/weight licence, origin/control, commercial-use, dependency and compute review. Pretrained weights remain disallowed by the current shared registry policy; random initialisation or PUI89-trained weights only.
+PUI89-Shared-AI-Core/config/pui89_model_candidate_registry.v1.csv contains **20 candidate families**:
+- External families MC001–MC014: RF-DETR, Florence-2, SAM 2, DINOv2, Detectron2, Torchvision ResNet, MobileNetV3, Faster R-CNN, Mask R-CNN, Keypoint R-CNN, DeepLabV3, DocTR, TrOCR and Intel Anomalib.
+- PUI89-proposed architectures MC015–MC020: TCN, Temporal Transformer, Sensor Fusion Network, Metric Depth and Range Network, Uncertainty/OOD/Abstention Heads, and Anomaly/Change Detection.
+
+These are candidate families, not 20 admitted or trained models. The external candidates remain LICENSE_REVIEW_REQUIRED; the PUI89 architectures remain PUI89_DESIGN_PROPOSED. Every candidate is subject to exact code/weight licence, origin/control, commercial-use, dependency and compute review. Pretrained weights remain disallowed by the current shared registry policy; random initialisation or PUI89-trained weights only.
 
 ## Product-repository model/adapter files found in the current main trees
 These paths are implementation modules/adapters, not evidence of trained weights or completed perception tasks.
