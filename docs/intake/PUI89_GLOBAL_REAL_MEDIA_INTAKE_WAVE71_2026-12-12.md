@@ -14,7 +14,7 @@ Global search across agriculture, coconut/fruit, robotics, RGB-D sensor research
 | INT-059 | Coconut Tree Disease Dataset | 5,798 labelled images; five classes; 967 MB ZIP | CC BY 4.0 | CONDITIONAL |
 | INT-060 | LiRAnomaly robotic pick-and-place | 31,642 normal + 5,434 anomalous RGB frames | CC BY 4.0 | CONDITIONAL |
 | INT-061 | US DOT roundabout traffic support data | Traffic video + derived road-user trajectories/speed/heading | CC0 1.0 reported | CONDITIONAL |
-| INT-062 | DhakaDrive dashcam | Dashcam video + 2D boxes | CC0 1.0 catalog-reported | CONDITIONAL |
+| INT-062 | DhakaDrive dashcam | 173 videos / 6 h 18 min / ~634k annotated frames / 2.18m boxes | CC0 catalog-reported | CONDITIONAL |
 | INT-063 | Dataset for Traffic Evaluation | Road-monitoring video for traffic/red-light analysis | CC BY 4.0 catalog-reported | CONDITIONAL |
 | INT-064 | RGB-D depth uncertainty / manipulator research | 59 MB package; experimental sensor/uncertainty data; raw-vs-derived to inspect | CC BY 4.0 data; MIT code reported | CONDITIONAL |
 
@@ -48,8 +48,8 @@ The rights validator now distinguishes CC BY, CC BY-SA, CC BY-NC, CC BY-ND, CC B
 - Citrus Fruit Images: https://data.mendeley.com/datasets/bxfgvsn9kw/4
 - Coconut Tree Disease Dataset: https://data.mendeley.com/datasets/gh56wbsnj5/1
 - LiRAnomaly: https://zenodo.org/records/15694846
-- US DOT roundabout support dataset: https://rosap.ntl.bts.gov/view/dot/94151
-- DhakaDrive: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/RYTRRM
+- US DOT roundabout support dataset: https://rosap.ntl.bts.gov/view/dot/94151 (licence conflict: metadata Right Statement says CC BY 4.0; description says CC0 1.0; HOLD)
+- DhakaDrive: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/RYTRRM (173 videos, 6 h 18 min, ~634k labelled frames; catalog reports CC0 1.0)
 - Dataset for Traffic Evaluation: https://doi.org/10.5281/zenodo.14041920
 - RGB-D depth uncertainty dataset: https://zenodo.org/records/22238703
 
