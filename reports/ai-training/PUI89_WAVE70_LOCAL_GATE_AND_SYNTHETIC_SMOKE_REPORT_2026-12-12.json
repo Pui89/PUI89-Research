@@ -1,0 +1,74 @@
+{
+  "report_id": "PUI89-WAVE70-LOCAL-GATE-SYNTHETIC-SMOKE-2026-12-12",
+  "date": "2026-12-12",
+  "execution_scope": "Isolated local copies of the newly implemented rights/annotation/preflight logic and the Wave 68 synthetic smoke baseline; no GitHub Actions or cloud compute.",
+  "local_checks": {
+    "rights_gate_unit_checks": {
+      "passed": 13,
+      "failed": 0
+    },
+    "annotation_schema_adapter_checks": {
+      "passed": 4,
+      "failed": 0
+    },
+    "per_file_training_preflight_checks": {
+      "passed": 5,
+      "failed": 0
+    },
+    "total_focused_checks": {
+      "passed": 22,
+      "failed": 0
+    },
+    "repository_full_test_suite": "NOT_RUN",
+    "exact_github_branch_full_test_suite": "NOT_RUN"
+  },
+  "synthetic_smoke": {
+    "source": "Wave 68 P01-P12 synthetic baseline branch",
+    "routes_total": 12,
+    "routes_passed": 12,
+    "routes_failed": 0,
+    "classification_routes": 8,
+    "regression_routes": 4,
+    "samples_per_route": {
+      "train": 20,
+      "validation": 6,
+      "test": 6
+    },
+    "total_synthetic_numeric_samples": 384,
+    "classification_test_accuracy": 1,
+    "classification_test_macro_f1": 1,
+    "regression_test_mae": 0.01593,
+    "regression_test_rmse": 0.018249,
+    "limitations": [
+      "Generated numeric fixtures only; no image, video, RGB-D, LiDAR, thermal, IMU or vehicle/robot data.",
+      "Perfect classification scores reflect deliberately separable synthetic fixtures, not real perception quality.",
+      "Synthetic smoke is not Q1 evidence, safety validation or physical product validation."
+    ]
+  },
+  "real_world_status": {
+    "real_media_downloaded": 0,
+    "real_media_quarantined": 0,
+    "rights_cleared_real_training_subsets": 0,
+    "real_annotation_records_created": 0,
+    "real_data_training_runs": 0,
+    "real_data_test_or_evaluation_runs": 0,
+    "physical_product_validation": "NOT_RUN",
+    "real_training_authorized": false
+  },
+  "portfolio_scope": {
+    "q1_topics_total": 12,
+    "products_total": 6,
+    "topics_per_product": 2,
+    "perception_tasks_specified": 120,
+    "tasks_per_product": 20,
+    "tasks_per_topic": 10,
+    "exact_submitted_q1_title_wording": "NOT_RECOVERED; P01-P12 task archetypes used as provisional mapping only"
+  },
+  "guardrails": [
+    "No paid services, paid APIs, cloud GPU or purchases.",
+    "No GitHub Actions.",
+    "No media download or external data transfer.",
+    "China-origin media is permitted for consideration as data; China-origin/controlled technology and China-based processing remain prohibited.",
+    "No merge or deployment performed."
+  ]
+}
