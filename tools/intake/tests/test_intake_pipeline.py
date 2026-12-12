@@ -23,14 +23,19 @@ class IntakeGateTests(unittest.TestCase):
         a["training_job_id"]="RUN1"
         self.assertTrue(any("non_train_ready" in e for e in validate_asset(a)))
     def test_test_only_never_train(self):
-        a=ready_asset(); a["status"]="TEST-ONLY"; a["test_permission"]="verified"
-        self.assertTrue(any("non_train_ready" in e for e in validate_asset(a)))
+        a=ready_asset(); a["status"]="TEST-ONLY"; a["test_permission"]="verified"; a["training_job_id"]="RUN1"
+        self.assertTrue(any("test_only_asset_cannot_train" in e for e in validate_asset(a)))
     def test_china_origin_blocked(self):
         a=ready_asset(); a["capture_country"]="China"
         self.assertTrue(any("china" in e for e in validate_asset(a)))
     def test_cc_by_sa_needs_obligations_review(self):
         a=ready_asset(); a["license_id"]="CC-BY-SA"; a["license_obligations_review"]="pending"
         self.assertTrue(any("license_specific" in e for e in validate_asset(a)))
+    def test_cc_by_nc_requires_separate_commercial_permission(self):
+        a=ready_asset(); a["license_id"]="CC-BY-NC"; a["license_obligations_review"]="approved"
+        self.assertTrue(any("cc_by_nc_requires_separate_commercial_permission" in e for e in validate_asset(a)))
+        a["separate_commercial_permission"]="verified"
+        self.assertFalse(any("cc_by_nc_requires_separate_commercial_permission" in e for e in validate_asset(a)))
     def test_valid_manifest_requires_founder_approval(self):
         a=ready_asset()
         m={"dataset_version":"D1","model_version":"M1","experiment_id":"E1",
