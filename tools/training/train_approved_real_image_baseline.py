@@ -78,7 +78,7 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
             "prediction":str(pred),"correct":str(pred)==row["label"],
             "model_type":"RGB_16x16_LogisticRegression"})
     inference_path.parent.mkdir(parents=True,exist_ok=True)
-    inference_path.write_text("".join(json.dumps(x,ensure_ascii=False)+"\\n" for x in inference_rows),encoding="utf-8")
+    inference_path.write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in inference_rows),encoding="utf-8")
     metrics={"status":"REAL_DATA_BASELINE_TRAINED_INFERRED_AND_EVALUATED","model_type":"RGB_16x16_LogisticRegression",
       "inference_file":str(inference_path),"inference_rows":len(inference_rows),
       "dataset_annotation_rows":len(rows),"class_names":sorted(set(y["train"]+y["validation"]+y["test"])),
