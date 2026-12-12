@@ -3,6 +3,7 @@ from .pipeline_registry import get_route
 from .backend_registry import validate_family_training_records
 from .pipeline_contracts import PipelineBlocked
 from tools.training.training_gate import validate_training_manifest_data
+from .media_preprocessing import audit_grouped_splits
 
 def train_and_evaluate(workstream_id, family_records, backend_registry, backend_ids, *,
                        training_manifest, real_data=True, config=None):
@@ -18,6 +19,11 @@ def train_and_evaluate(workstream_id, family_records, backend_registry, backend_
         if family not in family_records: raise PipelineBlocked(f"missing_family_records:{family}")
         records=family_records[family]
         validate_family_training_records(family,records)
+        if real_data:
+            group_key={"video":"video_id","segmentation":"scene_id","temporal":"sequence_id"}.get(family)
+            if family=="segmentation" and any(not r.get("scene_id") for r in records):
+                group_key="image_sha256"
+            audit_grouped_splits(records,group_key=group_key)
         backend=backend_registry.get(family,backend_ids[family])
         if real_data and any(r.get("real_or_synthetic")!="REAL_CAPTURE" for r in records):
             raise PipelineBlocked("real_experiment_contains_non_real_capture_record")
