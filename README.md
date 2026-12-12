@@ -190,6 +190,14 @@ All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML righ
 Primary-source review identified conditional rights evidence for Zenseact Open Dataset (CC BY-SA), the Mendeley motorcycle helmet video dataset (CC BY 4.0), and BDRS2025 road images/videos (CC BY 4.0). NVIDIA PhysicalAI is gated by a restrictive AV-purpose agreement. Open X-Embodiment requires per-contributor screening; RawRipe's original image archive rights remain distinct from its GitHub scripts/repository licence. **All remain HOLD** pending PUI89-specific commercial-use, asset authority, non-China provenance/control, privacy and Founder approval. No downloads or training were performed.
 
 
+
+## Shared AI Core — Six Reusable Pipeline Families
+
+- [Six Pipeline Families v1.0](docs/ai-training/PUI89_SHARED_AI_CORE_SIX_PIPELINE_FAMILIES_V1.0.md) — Video, Segmentation, Temporal, Depth, LiDAR and ROS Bag shared across six products and P01–P12.
+- [Six-family annotation workflow templates](docs/ai-training/PUI89_ANNOTATION_WORKFLOWS_SIX_FAMILIES_V1.0.json).
+- Implementation: tools/shared_ai_core/ (pipeline contracts, P01–P12 registry, metadata runtime, sensor-fusion synchronization, optional ROS 2 adapter, backend registry and experiment dispatcher).
+- Synthetic-only contract regression checks are separate from real-data training. No production model weights or real-data results are claimed.
+
 ## Global Dataset Discovery Expansion — Wave 03 (12 December 2026)
 
 - [Candidate register — Wave 01–03](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md).
