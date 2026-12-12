@@ -22,6 +22,7 @@ def feature(path):
 def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path,metrics_path:Path):
     rights=read_jsonl(rights_jsonl); approval=json.loads(approval_path.read_text(encoding="utf-8"))
     train_rights={(r.get("asset_id"),r.get("subset_id")):r for r in rights if r.get("use_type")=="train"}
+    annotate_rights={(r.get("asset_id"),r.get("subset_id")):r for r in rights if r.get("use_type")=="annotate"}
     if approval.get("approval_status")!="APPROVED": raise PermissionError("explicit Founder training approval missing")
     approved={(x.get("asset_id"),x.get("subset_id")) for x in approval.get("approved_asset_subsets",[]) if x.get("use_type")=="train"}
     rows=list(csv.DictReader(annotation_csv.open(encoding="utf-8",newline="")))
@@ -35,6 +36,11 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
         if r["split"] not in {"train","validation","test"}: raise ValueError(f"row {i}: invalid split")
         key=(r["asset_id"],r["subset_id"]); right=train_rights.get(key)
         if not right or right.get("status")!="TRAIN-READY": raise PermissionError(f"row {i}: exact asset/subset is not TRAIN-READY")
+        ann_right=annotate_rights.get(key)
+        if not ann_right or ann_right.get("status")!="ANNOTATE-READY":
+            raise PermissionError(f"row {i}: exact asset/subset is not ANNOTATE-READY")
+        if ann_right.get("derivative_permission") is not True or ann_right.get("privacy_review")!="PASS":
+            raise PermissionError(f"row {i}: annotation derivative/privacy rights not approved")
         for flag in ("commercial_use","ai_training_permission","evaluation_permission","derivative_permission","download_permission"):
             if right.get(flag) is not True: raise PermissionError(f"row {i}: {flag} not approved")
         for flag in ("rights_review","license_review","privacy_review","provenance_review","technology_exclusion_review"):
