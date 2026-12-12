@@ -19,7 +19,7 @@ Global search across agriculture, coconut/fruit, robotics, RGB-D sensor research
 | INT-064 | RGB-D depth uncertainty / manipulator research | 59 MB package; experimental sensor/uncertainty data; raw-vs-derived to inspect | CC BY 4.0 data; MIT code reported | CONDITIONAL |
 
 ## Per-file/use register
-Added 36 metadata-level records: four use rows per candidate (access, download, annotate, test, train). Access is FREE-ACCESS-ONLY; all other uses are HOLD. This is conservative because exact binary inventories, component-level rights, contributor authority, privacy and direct download routes are not yet pinned. No row authorizes training.
+Added 45 metadata-level records: five use rows per candidate (access, download, annotate, test, train). Access is FREE-ACCESS-ONLY; all other uses are HOLD. This is conservative because exact binary inventories, component-level rights, contributor authority, privacy and direct download routes are not yet pinned. No row authorizes training.
 
 ## Licence separation hardening
 The rights validator now distinguishes CC BY, CC BY-SA, CC BY-NC, CC BY-ND, CC BY-NC-SA, CC0, custom and other terms. NC, SA, ND and custom restrictions are assessed independently. SA/ND/custom require explicit exact-use review before a non-HOLD status; NC remains incompatible with PUI89 commercial reuse.
