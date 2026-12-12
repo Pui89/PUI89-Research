@@ -56,7 +56,7 @@ def validate_record(record, line_no):
     complex_license = any(token in license_name for token in ("SA", "SHAREALIKE", "ND", "NODERIVATIVES", "CUSTOM"))
     if use in {"annotate", "test", "train", "publish", "redistribute"} and complex_license and norm(record.get("license_review", "")) not in PASS and status not in {"HOLD", "REJECT"}:
         errors.append(f"line {line_no}: SA/ND/custom licence requires exact-use license_review PASS")
-    if "NC" in license_name and use in {"train", "annotate", "publish", "redistribute"} and status != "REJECT":
+    if "NC" in license_name and record["commercial_use"] is True and use in {"train", "annotate", "test", "publish", "redistribute"} and status != "REJECT":
         errors.append(f"line {line_no}: non-commercial licence cannot clear PUI89 commercial use")
 
     if status in {"QUARANTINE", "ANNOTATE-READY", "TEST-ONLY", "TRAIN-READY"}:
