@@ -6,8 +6,8 @@ class GateTests(unittest.TestCase):
  def test_report_writer_uses_real_trailing_newline(self):
   with tempfile.TemporaryDirectory() as tmp:
    path=Path(tmp)/"report.json"
-   write_report(path, "{\\"status\\": \\"BLOCKED\\"}")
-   self.assertTrue(path.read_bytes().endswith(b"\\n"))
+   write_report(path, '{"status": "BLOCKED"}')
+   self.assertTrue(path.read_bytes().endswith(b"\n"))
  def test_empty_manifest_blocked(self):
   self.assertTrue(check({"assets":[]},"PR01-P01",{"workstreams":[]}))
  def test_missing_d7_blocked(self):
