@@ -6,14 +6,14 @@
 **Status:** Proposed data-governance workflow — owner review required  
 **Portfolio:** Exactly six active products. Shared AI Core is infrastructure, not a seventh product.
 
-> **Status notice:** This is a schema and review workflow, not a dataset. No real images or videos are included or claimed as acquired, licensed, approved, annotated or validated. The six CSV files are empty templates. Do not download, copy, upload, train on or redistribute any asset until its rights and origin have been reviewed and explicitly approved under PUI89 policy.
+> **Status notice:** This is a schema and review workflow, not a dataset. No real images or videos are included or claimed as acquired, licensed, approved, annotated or validated. The six CSV files are empty templates. Do not download, copy, upload, train on or redistribute any asset until its rights, privacy and provenance have been reviewed and the required approval has been recorded under PUI89 policy. Media may originate from any country, including China; the separate non-China-origin/control restriction applies to non-media technology resources.
 
 ## 1. Purpose and mandatory rules
 
 This register makes every proposed image, video, extracted frame, annotation and dataset split traceable to its source and permitted use. It connects the six-product AI Capability Matrix to future dataset/model experiments.
 
 1. Commercial-use-only: non-commercial, research-only, personal-use, unclear or conflicting rights are unacceptable.
-2. Non-China origin/control: reject China-origin or China-controlled sources, models, datasets, suppliers and relevant infrastructure. Unresolved origin/control means HOLD.
+2. Media-origin neutrality: genuine images, videos and sensor recordings may originate in any country, including China. Do not reject media solely by capture country, publisher/contributor location, hosting country or historical device make. Each asset still requires source-authority, provenance, privacy and explicit commercial AI/ML rights review. Separately, PUI89 excludes China-origin or China-controlled non-media technology it would acquire or depend on (models/weights, software/tools/SDKs, cloud/services, hardware/sensors/robots/vehicles, suppliers and technology partners) unless separately approved.
 3. Evidence before use: a URL, search result, model-card badge, free download or public visibility is not proof of a commercial-use licence.
 4. Review rights separately for access, download, storage, modification, annotation, ML training, evaluation, publication, redistribution and commercial product use.
 5. Code, model weights, datasets, images, videos, annotations and metadata may have different rights.
@@ -81,8 +81,9 @@ Before acquisition or ML use, retain exact licence text or a durable evidence re
 - Explicit commercial-use permission and separate permission for ML training, evaluation, modification, annotation, publication and redistribution.
 - Whether the licence applies to the image/video itself, not merely the hosting website or surrounding code.
 - Model releases, property releases, location restrictions and privacy/consent where relevant.
-- Country of creation, owner/maintainer, controlling organisation, relevant supplier and hosting/control relationships.
-- If evidence is unclear or conflicting, set HOLD. Non-commercial/research-only/personal-use or prohibited origin means reject.
+- For media assets, record capture country/date/site where known, creator/contributor, publisher/depositor, rights holder, source authority, hosting location and device make/model where known. Unknown media-origin details are provenance gaps to investigate; they are not an automatic country-based rejection.
+- For non-media technology resources, record country of origin, owner/maintainer, controlling organisation, supplier and hosting/control relationships, and apply the separate PUI89 technology-origin restriction.
+- If rights, source authority, privacy or relevant provenance evidence is unclear or conflicting, set HOLD. Non-commercial/research-only/personal-use or prohibited technology origin means reject.
 
 A search thumbnail, social-media post, public web page, “free” label, unverified Creative Commons badge, unrelated permissive code licence or dataset page that omits underlying image rights is insufficient by itself.
 
@@ -166,7 +167,7 @@ Maintain a versioned handbook per task with class definitions, edge cases, exclu
 |---|---|---|
 | R0 — Candidate | Source identified and asset ID assigned | DISCOVERED |
 | R1 — Rights | Exact asset licence and explicit commercial/ML rights reviewed | PASS or HOLD/FAIL |
-| R2 — Origin | Country, owner/control and supplier provenance reviewed against PUI89 policy | PASS or HOLD/FAIL |
+| R2 — Provenance & technology-origin scope | Media source/capture provenance reviewed without country-based exclusion; non-media technology origin/control reviewed against PUI89 restrictions | PASS or HOLD/FAIL |
 | R3 — Acquisition | Explicit owner authorisation and permitted acquisition method | APPROVED_FOR_ACQUISITION |
 | R4 — Integrity/privacy | Local file hash, metadata, privacy/consent and storage review | INTEGRITY_VERIFIED |
 | R5 — Annotation | Handbook version, labels, reviewer and QA evidence | QA_PASSED |
@@ -179,7 +180,7 @@ No asset advances by implication. Rights/origin revocation returns affected asse
 
 1. Create candidate records from source leads without downloading files.
 2. Review exact source rights and commercial ML permissions.
-3. Review non-China origin/control and provenance.
+3. Review media provenance without country-based exclusion; separately screen non-media technology origin/control against PUI89 restrictions.
 4. Obtain owner approval for acquisition scope and method.
 5. Only then acquire permitted assets, hash originals and inspect metadata.
 6. Build product-specific annotation handbooks and quality checks.
