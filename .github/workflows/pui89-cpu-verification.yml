@@ -27,8 +27,14 @@ jobs:
           python-version: "3.12"
       - name: Compile Python sources
         run: python -m compileall -q tools
-      - name: Run repository unit tests
-        run: python -m unittest discover -s tools -p "test_*.py" -v
+      - name: Run Shared AI Core unit tests
+        run: python -m unittest discover -s tools/shared_ai_core/tests -p "test_*.py" -v
+      - name: Run training and data-intake unit tests
+        run: |
+          python -m unittest discover -s tools/training -p "test_*.py" -v
+          python -m unittest discover -s tools/training/tests -p "test_*.py" -v
+      - name: Run pinned-model intake unit tests
+        run: python -m unittest discover -s tools/model_intake/tests -p "test_*.py" -v
       - name: Run all 12 synthetic workstreams on both CPU backends
         run: python -m tools.shared_ai_core.synthetic_all_workstreams --output artifacts/pui89_all_synthetic_smoke.json
       - name: Upload synthetic experiment report
