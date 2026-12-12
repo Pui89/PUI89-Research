@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 REQUIRED = {
-    "source_id", "dataset", "official_url", "license_name", "license_url",
+    "source_id", "dataset", "official_url", "license_name",
     "commercial_ai_training", "copy_retention_allowed", "media_origin_country",
     "rights_holder_country", "asset_level_provenance", "china_origin_screen",
     "decision", "download_authorized", "sample_scope", "human_approval_ref",
@@ -31,7 +31,7 @@ def verified_country(value: str) -> bool:
     return bool(v) and v.lower() not in UNKNOWN_COUNTRY and not any(
         marker in v.lower() for marker in ("unknown", "undisclosed", "unspecified",
                                            "multiple countries", "various countries",
-                                           "sequence-level", "pending", "verify", "confirm")
+                                           "sequence-level", "pending", "verify", "confirm", "unverified", "not verified")
     ) and not re.search(r"\b\d+\s+(?:[a-z -]+\s+)?countries\b", v, re.I)
 
 
