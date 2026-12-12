@@ -12,7 +12,7 @@ def screen_model_candidate(candidate):
     if not isinstance(candidate,dict):
         return {"status":"HOLD","reasons":["candidate_metadata_missing"],"downloaded":False,"training_authorized":False}
     required=("model_id","revision","source_url","weights_license_id","code_license_id",
-              "commercial_use","source_country","control_country","processing_country",
+              "commercial_use","rights_evidence_ref","source_country","control_country","processing_country",
               "weights_sha256","code_sha256","provenance_evidence_ref")
     reasons=[]; rejects=[]
     for key in required:
@@ -30,6 +30,8 @@ def screen_model_candidate(candidate):
                 reasons.append("license_requires_manual_legal_review:"+key)
     if candidate.get("commercial_use") is False:
         rejects.append("commercial_use_prohibited")
+    elif candidate.get("commercial_use") is not True:
+        reasons.append("commercial_use_not_verified_as_boolean_true")
     for key in ("source_country","control_country","processing_country"):
         value=_country(candidate.get(key))
         if value in CHINA:

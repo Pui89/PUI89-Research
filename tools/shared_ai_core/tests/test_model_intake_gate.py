@@ -4,7 +4,7 @@ from tools.shared_ai_core.model_intake_gate import screen_model_candidate
 class ModelIntakeGateTests(unittest.TestCase):
     def candidate(self):
         return {"model_id":"test-model","revision":"v1","source_url":"https://example.org/model",
-                "weights_license_id":"MIT","code_license_id":"Apache-2.0","commercial_use":True,
+                "weights_license_id":"MIT","code_license_id":"Apache-2.0","commercial_use":True,"rights_evidence_ref":"rights-1",
                 "source_country":"US","control_country":"US","processing_country":"US",
                 "weights_sha256":"a"*64,"code_sha256":"b"*64,"provenance_evidence_ref":"evidence://test"}
     def test_complete_commercial_candidate_is_metadata_pass_only(self):

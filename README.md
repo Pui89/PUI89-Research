@@ -193,7 +193,7 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 
 ## Shared AI Core — Seven Reusable Pipeline Families
 
-- [Seven Pipeline Families v1.0](docs/ai-training/PUI89_SHARED_AI_CORE_SIX_PIPELINE_FAMILIES_V1.0.md) — Video, Segmentation, Temporal, Depth, LiDAR, ROS Bag and Sensor Fusion shared across six products and P01–P12.
+- [Seven Pipeline Families v1.0](docs/ai-training/PUI89_SHARED_AI_CORE_SEVEN_PIPELINE_FAMILIES_V1.0.md) — Video, Segmentation, Temporal, Depth, LiDAR, ROS Bag and Sensor Fusion shared across six products and P01–P12.
 - [Six-family annotation workflow templates](docs/ai-training/PUI89_ANNOTATION_WORKFLOWS_SIX_FAMILIES_V1.0.json).
 - Implementation: tools/shared_ai_core/ (pipeline contracts, P01–P12 registry, metadata runtime, sensor-fusion synchronization, optional ROS 2 adapter, backend registry and experiment dispatcher).
 - Synthetic-only contract regression checks are separate from real-data training. No production model weights or real-data results are claimed.
