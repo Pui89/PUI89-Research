@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Submit one source per issue. This is a metadata intake route, not permission to download or train. Do not attach personal, confidential, restricted or large raw files. China-origin or China-controlled sources are out of scope.
+        Submit one source per issue. This is a metadata intake route, not permission to download or train. Do not attach personal, confidential, restricted or large raw files. China-origin real images/videos may be screened asset-by-asset; China-based control, beneficial ownership, or processing remains prohibited. Other China-origin technology/resources remain excluded unless separately approved.
   - type: input
     id: source_title
     attributes:
