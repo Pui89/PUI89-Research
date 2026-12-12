@@ -1,26 +1,23 @@
 #!/usr/bin/env python3
-"""Fail-closed manifest gate before any PUI89 training backend is called."""
+"""Fail-closed manifest gate before any PUI89 real-data training backend is called."""
 import argparse, json, re, sys
 from pathlib import Path
 
-REQUIRED = (
- "rights_reviewed","commercial_ml_cleared","asset_provenance_reviewed",
- "privacy_reviewed","training_approved","founder_approval",
- "annotation_approved","split_approved","origin_control_passed",
- "zero_cost_compute_approved",
-)
-PROHIBITED={"china","prc","mainland china","people's republic of china"}
+PROHIBITED={"china","prc","mainland china","people's republic of china","中国","hong kong","macau","macao"}
+
+def _is_prohibited(value):
+    return str(value or "").strip().casefold() in PROHIBITED
 
 def validate_training_manifest_data(data, allow_synthetic=False):
     if not isinstance(data,dict): return ["manifest_not_object"]
-    # Synthetic-only model smoke tests are segregated from real-data approval.
     if allow_synthetic and data.get("synthetic_only") is True:
-        if data.get("synthetic_data_only_approval") is not True:
-            return ["synthetic_data_only_approval_required"]
-        if data.get("files", []) != []:
-            return ["synthetic_manifest_must_not_contain_real_assets"]
+        if data.get("synthetic_data_only_approval") is not True: return ["synthetic_data_only_approval_required"]
+        if data.get("files",[]) != []: return ["synthetic_manifest_must_not_contain_real_assets"]
         return []
-    missing=[k for k in REQUIRED if data.get(k) is not True]
+    required=("rights_reviewed","commercial_ml_cleared","asset_provenance_reviewed",
+              "privacy_reviewed","training_approved","founder_approval","annotation_approved",
+              "split_approved","origin_control_passed","zero_cost_compute_approved")
+    missing=[k for k in required if data.get(k) is not True]
     files=data.get("files")
     if not isinstance(files,list) or not files: missing.append("nonempty_file_inventory")
     else:
@@ -28,9 +25,12 @@ def validate_training_manifest_data(data, allow_synthetic=False):
             if not isinstance(item,dict): missing.append(f"file_{i}_not_object"); continue
             if item.get("status")!="TRAIN-READY": missing.append(f"file_{i}_not_train_ready")
             if not re.fullmatch(r"[0-9a-fA-F]{64}",str(item.get("sha256",""))): missing.append(f"file_{i}_sha256_invalid")
-            for key in ("source_country","beneficial_owner_country","processing_country"):
-                if str(item.get(key,"")).strip().lower() in PROHIBITED: missing.append(f"file_{i}_prohibited_{key}")
-            if item.get("commercial_use_permission")!="verified" or item.get("training_permission")!="verified": missing.append(f"file_{i}_commercial_training_rights_unverified")
+            # China-origin real media is allowed by Founder policy. Technology
+            # control, beneficial ownership and processing jurisdictions are not.
+            for key in ("beneficial_owner_country","controller_country","processing_country"):
+                if _is_prohibited(item.get(key)): missing.append(f"file_{i}_prohibited_{key}")
+            if item.get("commercial_use_permission")!="verified" or item.get("training_permission")!="verified":
+                missing.append(f"file_{i}_commercial_training_rights_unverified")
     return sorted(set(missing))
 
 def main():
