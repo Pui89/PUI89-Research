@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pui89.github.io/schemas/pui89-asset-intake-v1.0.schema.json",
+  "title": "PUI89 Asset-Level Intake Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intake_id",
+    "asset_id",
+    "source_name",
+    "source_url",
+    "product_ids",
+    "topic_ids",
+    "modality",
+    "license_name",
+    "commercial_ai_training",
+    "copy_retention_allowed",
+    "gate",
+    "decision",
+    "download_authorized",
+    "training_authorized"
+  ],
+  "properties": {
+    "intake_id": {
+      "type": "string",
+      "pattern": "^INT-[0-9]{3,}$"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher_or_owner": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "doi_or_version": {
+      "type": "string"
+    },
+    "product_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "COCONUT",
+          "SENTINEL",
+          "HOME",
+          "NOMAD",
+          "SUV",
+          "SCOOTER"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "topic_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "capture_country": {
+      "type": "string"
+    },
+    "capture_context": {
+      "type": "string"
+    },
+    "modality": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "RGB_IMAGE",
+          "VIDEO",
+          "DEPTH",
+          "STEREO",
+          "LIDAR",
+          "RADAR",
+          "THERMAL",
+          "IMU",
+          "GNSS",
+          "ODOMETRY",
+          "CAN",
+          "ROBOT_STATE",
+          "FORCE_CONTACT",
+          "ENVIRONMENTAL",
+          "AGRICULTURAL",
+          "OTHER"
+        ]
+      },
+      "minItems": 1
+    },
+    "original_filename": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "byte_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "capture_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capture_end_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "frame_rate_hz": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "sensor_rate_hz": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "units": {
+      "type": "string"
+    },
+    "calibration_ref": {
+      "type": "string"
+    },
+    "published_checksum": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "license_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license_url": {
+      "type": "string"
+    },
+    "commercial_ai_training": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "WRITTEN_PERMISSION"
+      ]
+    },
+    "commercial_evaluation": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "WRITTEN_PERMISSION"
+      ]
+    },
+    "derivatives_allowed": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "WRITTEN_PERMISSION"
+      ]
+    },
+    "model_deployment_allowed": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "WRITTEN_PERMISSION"
+      ]
+    },
+    "copy_retention_allowed": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "WRITTEN_PERMISSION"
+      ]
+    },
+    "redistribution_allowed": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "WRITTEN_PERMISSION"
+      ]
+    },
+    "attribution_required": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR"
+      ]
+    },
+    "third_party_material": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR"
+      ]
+    },
+    "consent_or_legal_basis": {
+      "type": "string"
+    },
+    "privacy_risk": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "UNCLEAR"
+      ]
+    },
+    "redaction_status": {
+      "enum": [
+        "NOT_REQUIRED",
+        "PENDING",
+        "COMPLETED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "provenance_status": {
+      "enum": [
+        "VERIFIED",
+        "PARTIAL",
+        "UNVERIFIED"
+      ]
+    },
+    "annotation_status": {
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "REVIEWED",
+        "APPROVED"
+      ]
+    },
+    "split_group": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "TRAIN",
+        "VALIDATION",
+        "TEST",
+        "EXTERNAL_TEST",
+        "UNASSIGNED"
+      ]
+    },
+    "gate": {
+      "enum": [
+        "D0",
+        "D0.5",
+        "D1-L",
+        "D1-M",
+        "D1-S",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "CONDITIONAL",
+        "HOLD",
+        "REJECT"
+      ]
+    },
+    "download_authorized": {
+      "enum": [
+        "YES",
+        "NO"
+      ]
+    },
+    "training_authorized": {
+      "enum": [
+        "YES",
+        "NO"
+      ]
+    },
+    "blocker": {
+      "type": "string"
+    },
+    "next_action": {
+      "type": "string"
+    },
+    "evidence_ref": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
