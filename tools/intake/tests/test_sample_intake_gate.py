@@ -32,6 +32,11 @@ class SampleIntakeGateTests(unittest.TestCase):
         row["media_origin_country"] = "UNVERIFIED"
         self.assertTrue(any("verified media_origin_country" in e for e in row_errors(row)))
 
+    def test_unverified_country_blocks_download(self):
+        row = base_row()
+        row["media_origin_country"] = "UNVERIFIED"
+        self.assertTrue(any("verified media_origin_country" in e for e in row_errors(row)))
+
     def test_china_origin_blocks_download(self):
         row = base_row()
         row["media_origin_country"] = "China"
