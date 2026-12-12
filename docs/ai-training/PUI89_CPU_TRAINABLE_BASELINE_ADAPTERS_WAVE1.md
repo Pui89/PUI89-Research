@@ -58,3 +58,24 @@ The synthetic-only path is narrowly scoped: it requires the explicit synthetic-o
 - Synthetic training gate: OPEN only with explicit synthetic-only manifest and no real assets.
 - Real-data training gate: CLOSED pending all existing rights, provenance, privacy, origin/control, quality, annotation, split, zero-cost and Founder approvals.
 - Release/deployment gate: CLOSED. PR remains Draft; no merge, deployment, or Actions workflow was triggered.
+
+
+## Wave 1A — Raw-media feature preparation added
+
+The follow-on implementation adds `tools/shared_ai_core/media_preprocessing.py`:
+
+- Optional OpenCV local video decoding and frame sampling, preserving sampled timestamps.
+- Deterministic CPU frame descriptors: normalized channel means/standard deviations, luminance, edge summaries and frame dimensions.
+- Clip aggregation with reviewed time-interval labels; ambiguous or unlabeled clips are dropped rather than guessed.
+- Optional local image + integer-mask reading, streamed SHA-256 hashing, and image-pixel/mask-label pairing. Mask annotation QC and class-map version are required.
+- Causal temporal windows with future labels joined only from a separately supplied timestamped annotation sidecar. It never uses future frame pixels as input features.
+- Deterministic group-level train/validation/test assignment and a leakage audit. Whole video IDs, scenes or sequences remain in one split.
+
+### Raw-media dependency and limitations
+
+- OpenCV is optional and must be present in the runtime for MP4/MOV and common image decoding. The repository does not install it or download any binary. The feature math and annotation/split logic remain standard-library Python.
+- The descriptors are simple handcrafted statistics, not learned visual embeddings. The segmentation baseline classifies sampled pixel colors; it does not generate masks. A human-reviewed integer mask is required.
+- Temporal future-state labels must be supplied by a reviewed annotation sidecar; no label is inferred from the future observation.
+- The video decoder's metadata properties are read through OpenCV. Container/codec support depends on the local OpenCV build.
+- These functions operate only on local paths. They do not acquire or upload datasets, implement secure quarantine, or clear rights. Run only on files already admitted under PUI89 intake policy.
+- Tests were added for frame descriptors, video sampling, annotation alignment, mask pairing, temporal target isolation, SHA-256 and group split leakage. They have **NOT YET BEEN EXECUTED** in the repository runtime.
