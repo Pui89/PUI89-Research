@@ -14,11 +14,15 @@ def evaluate(rights_rows,annotation,split,approval):
  blockers=[]
  if not isinstance(rights_rows,list) or not rights_rows:blockers.append("NO_RIGHTS_RECORDS")
  else:
+  train_rows=[]
   for i,row in enumerate(rights_rows,1):
    errors=gate.validate_record(row,i)
    blockers.extend(f"RIGHTS:{x}" for x in errors)
-   if row.get("use_type")!="train" or row.get("status")!="TRAIN-READY":
-    blockers.append(f"NOT_TRAIN_READY:{row.get('asset_id')}:{row.get('subset_id')}")
+   if row.get("use_type")=="train":
+    train_rows.append(row)
+    if row.get("status")!="TRAIN-READY":
+     blockers.append(f"NOT_TRAIN_READY:{row.get('asset_id')}:{row.get('subset_id')}")
+  if not train_rows:blockers.append("NO_TRAIN_USE_RECORDS")
  if not isinstance(annotation,dict) or annotation.get("status")!="APPROVED" or annotation.get("annotation_quality_review")!="PASS":
   blockers.append("ANNOTATION_HUMAN_QA_NOT_APPROVED")
  if not isinstance(split,dict) or not isinstance(split.get("assignments"),list):
@@ -40,7 +44,7 @@ def evaluate(rights_rows,annotation,split,approval):
  else:
   for field in ("approved_by","approved_at_utc","purpose","model_id","dataset_version"):
    if not isinstance(approval.get(field),str) or not approval[field].strip():blockers.append(f"APPROVAL_FIELD_MISSING:{field}")
-  ids={r.get("asset_id") for r in rights_rows if isinstance(r,dict) and r.get("use_type")=="train"}
+  ids={r.get("asset_id") for r in rights_rows if isinstance(r,dict) and r.get("use_type")=="train" and r.get("status")=="TRAIN-READY"}
   approved=set(approval.get("approved_asset_ids",[])) if isinstance(approval.get("approved_asset_ids"),list) else set()
   if not ids or not ids.issubset(approved):blockers.append("APPROVAL_DOES_NOT_COVER_ALL_TRAIN_ASSETS")
  return {"status":"BLOCKED" if blockers else "READY_FOR_EXPLICIT_TRAINER_HANDOFF",
