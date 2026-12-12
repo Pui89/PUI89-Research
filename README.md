@@ -216,3 +216,18 @@ Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences,
 - [Machine-readable Wave 06 intake ledger](datasets/intake/metadata_intake_wave06.csv).
 - Five new leads screened: GrandTour, Kled Consumer Dashcam, Visaitech Mixed-Traffic, CROWD and MOTOR. One is metadata-only, three remain HOLD, and MOTOR is rejected under its non-commercial licence.
 - **No Wave 06 binary media acquired, hashed or approved for training.** PR #73 remains a Draft and unmerged pending Founder approval.
+
+
+### Wave 07 — Sensor and road-data screening (12 December 2026)
+
+- [Wave 07 source screening](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md#intake-and-model-readiness-screening--wave-07-12-december-2026).
+- [Wave 07 metadata ledger](datasets/intake/metadata_intake_wave07.csv).
+- QCAT is a conditional real-capture Sentinel sensor-data lead; TartanGround is simulation-only; Audi A2D2 is HOLD under CC BY-ND 4.0 pending model/derivative-rights clarification. No Wave 07 binary data acquired.
+
+### Synthetic smoke execution — P01–P12 (12 December 2026)
+
+- Added the missing standard-library baseline trainer, explicit 12-workstream registry and fail-closed smoke tests.
+- Ran all 12 synthetic routes in an isolated Python runtime: **12 passed / 0 failed**; 4 unit tests passed.
+- These are generated numeric vectors only, not images, video, depth, LiDAR, IMU or vehicle recordings. Perfect metrics are synthetic artifacts, not product accuracy.
+- No real-world dataset training, GitHub Actions run, product validation or deployment was performed.
+- [Synthetic smoke run report](reports/ai-training/PUI89_P01_P12_SYNTHETIC_SMOKE_RUN_2026-12-12.json).
