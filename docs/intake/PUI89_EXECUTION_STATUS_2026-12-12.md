@@ -6,7 +6,7 @@
 - Offline single-file quarantine utility: extension allowlist, explicit copy/retention evidence reference, size cap, no-overwrite, SHA-256 during copy, private file modes where supported, JSON receipt; no archive extraction.
 - Synthetic unit tests for quarantine validation and integrity controls.
 - Offline CPU image-classification baseline with no pretrained weights or network downloads; strict D7/training authorisation, rights, provenance, privacy, annotation, split, size and hash preflight.
-- Operational instructions and expanded global dataset discovery batch INT-058–067.
+- Operational instructions and expanded global dataset discovery batch INT-058–070.
 
 ## Execution record
 - Quarantine unit-test harness: **6 tests passed** using synthetic fixture bytes in an isolated local test environment.
