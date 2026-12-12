@@ -63,6 +63,18 @@ class MediaPreprocessingTests(unittest.TestCase):
                 class_map_version="v1",annotation_qc="adjudicated",
                 image_sha256=SHA,mask_sha256=SHA)
 
+    def test_grouped_split_keeps_source_groups_intact(self):
+        from tools.shared_ai_core.media_preprocessing import assign_grouped_splits, audit_grouped_splits
+        rows=[{"video_id":f"video-{i}","clip":j} for i in range(8) for j in range(2)]
+        split=assign_grouped_splits(rows,group_key="video_id",seed="fixed")
+        report=audit_grouped_splits(split,group_key="video_id")
+        self.assertEqual(report["status"],"PASS")
+        mapping={}
+        for row in split:
+            mapping.setdefault(row["video_id"],set()).add(row["split"])
+        self.assertTrue(all(len(value)==1 for value in mapping.values()))
+        self.assertEqual({r["split"] for r in split},{"train","validation","test"})
+
     def test_temporal_windows_use_future_sidecar_labels(self):
         frames=[{"timestamp_ms":i*100,"frame_features":[float(i),float(i+1)]} for i in range(5)]
         rows=build_temporal_window_records(frames,[{"timestamp_ms":400,"label":"slip"}],
