@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "title": "PUI89 Real-World Dataset Discovery Register",
-  "status": "CANDIDATE_LEADS_FOUND_NO_ASSETS_GATE_B_PASSED",
+  "status": "CANDIDATE_LEADS_EXPANDED_NO_ASSETS_GATE_B_PASSED",
   "policy": {
     "scope": "Zero-cost global discovery of real image, video, depth, LiDAR and sensor/telemetry data for 12 canonical research topics.",
     "china_media_exception": "China-origin real images/videos may be screened individually under the approved exception. China-controlled ownership, control or processing remains blocked. The exception does not extend to hardware, models, software, cloud or other technology resources.",
@@ -15,7 +15,7 @@
     "canonical_topics": 12,
     "native_workstreams": 12,
     "transfer_candidates": 60,
-    "candidate_sources": 4,
+    "candidate_sources": 11,
     "assets_found": 0,
     "assets_rights_passed": 0,
     "assets_train_ready": 0
@@ -303,6 +303,29 @@
           "decision": "CONDITIONAL",
           "reason": "Potential fit for terrain/obstacle perception; confirm underlying image rights, item-level provenance, privacy, source jurisdiction and file hashes before download.",
           "download_authorized": false
+        },
+        {
+          "source_id": "SRC-P05-GRANDTOUR-ETHZ",
+          "topic_id": "P05",
+          "publisher": "ETH Zurich Robotic Systems Lab / GrandTour Dataset",
+          "url": "https://grand-tour.leggedrobotics.com/",
+          "modality": [
+            "rgb",
+            "video",
+            "rgbd",
+            "depth",
+            "lidar",
+            "imu",
+            "proprioception"
+          ],
+          "real_or_synthetic": "real quadruped robot field data",
+          "reported_license": "CC BY-SA 4.0",
+          "license_evidence_url": "https://grand-tour.leggedrobotics.com/",
+          "reported_scope": "150k captured images, 40k LiDAR point clouds, 49+ environments; multimodal calibrated sensors.",
+          "access": "request-access registration required",
+          "decision": "CONDITIONAL",
+          "reason": "Publisher states commercial use is allowed under CC BY-SA 4.0. Review share-alike obligations, dataset-specific access terms, item provenance, privacy and exact labels before use.",
+          "download_authorized": false
         }
       ],
       "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
@@ -341,8 +364,30 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P06-GRANDTOUR-ETHZ",
+          "topic_id": "P06",
+          "publisher": "ETH Zurich Robotic Systems Lab / GrandTour Dataset",
+          "url": "https://grand-tour.leggedrobotics.com/",
+          "modality": [
+            "video",
+            "imu",
+            "proprioception",
+            "lidar",
+            "depth"
+          ],
+          "real_or_synthetic": "real quadruped robot field data",
+          "reported_license": "CC BY-SA 4.0",
+          "license_evidence_url": "https://grand-tour.leggedrobotics.com/",
+          "reported_scope": "Quadruped locomotion in 49+ environments with synchronized IMU and proprioception; explicit PUI89 stability/recovery event labels not verified.",
+          "access": "request-access registration required",
+          "decision": "CONDITIONAL",
+          "reason": "Potential sensor/time-series source, but exact recovery event labels and annotation ground truth must be confirmed. Review share-alike and item-level rights.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -377,8 +422,30 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P07-HUSKY-UAL",
+          "topic_id": "P07",
+          "publisher": "University of Almeria / Husky UAL LiDAR-Inertial Dataset",
+          "url": "https://w3.ual.es/~jlblanco/datasets/",
+          "modality": [
+            "lidar",
+            "stereo",
+            "imu",
+            "wheel_odometry",
+            "rosbag"
+          ],
+          "real_or_synthetic": "real mobile robot campus sequences",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://w3.ual.es/~jlblanco/datasets/",
+          "reported_scope": "Six sequences, 5.8 km, LiDAR, stereo, IMU, wheel odometry and RTK GNSS ground truth.",
+          "access": "free download listed by publisher; exact item files and metadata require preview",
+          "decision": "CONDITIONAL",
+          "reason": "Potential wheeled mobile-robot navigation/odometry source, but not suitcase-specific terrain or wheel-failure labels. Confirm item-level terms, provenance and task suitability.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -454,8 +521,29 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P09-NVIDIA-PHYSICALAI-AV",
+          "topic_id": "P09",
+          "publisher": "NVIDIA / PhysicalAI-Autonomous-Vehicles",
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+          "modality": [
+            "multi_camera_video",
+            "lidar",
+            "radar",
+            "metadata"
+          ],
+          "real_or_synthetic": "real multi-country driving sensor data",
+          "reported_license": "NVIDIA Autonomous Vehicle Dataset License Agreement",
+          "license_evidence_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+          "reported_scope": "1,700 hours, 306,150 20-second clips, multi-camera coverage, LiDAR and radar; access requires agreement acceptance.",
+          "access": "registration and acceptance of NVIDIA dataset agreement required",
+          "decision": "HOLD",
+          "reason": "Agreement limits use to internal development of autonomous vehicles/ADAS using NVIDIA technology, restricts derivative works and redistribution, and prohibits identity profiling. Legal review must determine whether PUI89 intended training/product use is permitted. P12 action-control labels are not verified.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -490,8 +578,29 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P10-NVIDIA-PHYSICALAI-AV",
+          "topic_id": "P10",
+          "publisher": "NVIDIA / PhysicalAI-Autonomous-Vehicles",
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+          "modality": [
+            "multi_camera_video",
+            "lidar",
+            "radar",
+            "metadata"
+          ],
+          "real_or_synthetic": "real multi-country driving sensor data",
+          "reported_license": "NVIDIA Autonomous Vehicle Dataset License Agreement",
+          "license_evidence_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+          "reported_scope": "1,700 hours, 306,150 20-second clips, multi-camera coverage, LiDAR and radar; access requires agreement acceptance.",
+          "access": "registration and acceptance of NVIDIA dataset agreement required",
+          "decision": "HOLD",
+          "reason": "Agreement limits use to internal development of autonomous vehicles/ADAS using NVIDIA technology, restricts derivative works and redistribution, and prohibits identity profiling. Legal review must determine whether PUI89 intended training/product use is permitted. P12 action-control labels are not verified.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -527,8 +636,27 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P11-FLOOD-VEHICLE-DEPTH-2026",
+          "topic_id": "P11",
+          "publisher": "Elsevier / International Journal of Disaster Risk Reduction article 106541",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2212420926005534",
+          "modality": [
+            "images",
+            "vehicle_flood_depth_annotations"
+          ],
+          "real_or_synthetic": "mixed: reported rendered images plus small real-world evaluation set",
+          "reported_license": "Open access under a Creative Commons license (exact license and supplement terms unverified)",
+          "license_evidence_url": "https://www.sciencedirect.com/science/article/pii/S2212420926005534",
+          "reported_scope": "Article reports 13,752 renderings and two 200-image datasets for synthetic and real-world evaluation; real depth ground-truth details need inspection.",
+          "access": "article page accessible; data supplement download and terms not verified",
+          "decision": "HOLD",
+          "reason": "Verify exact Creative Commons license, supplementary dataset availability, image provenance, real-vs-rendered composition and measured depth ground truth before use.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -563,8 +691,29 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P12-NVIDIA-PHYSICALAI-AV",
+          "topic_id": "P12",
+          "publisher": "NVIDIA / PhysicalAI-Autonomous-Vehicles",
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+          "modality": [
+            "multi_camera_video",
+            "lidar",
+            "radar",
+            "metadata"
+          ],
+          "real_or_synthetic": "real multi-country driving sensor data",
+          "reported_license": "NVIDIA Autonomous Vehicle Dataset License Agreement",
+          "license_evidence_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+          "reported_scope": "1,700 hours, 306,150 20-second clips, multi-camera coverage, LiDAR and radar; access requires agreement acceptance.",
+          "access": "registration and acceptance of NVIDIA dataset agreement required",
+          "decision": "HOLD",
+          "reason": "Agreement limits use to internal development of autonomous vehicles/ADAS using NVIDIA technology, restricts derivative works and redistribution, and prohibits identity profiling. Legal review must determine whether PUI89 intended training/product use is permitted. P12 action-control labels are not verified.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
