@@ -44,9 +44,13 @@ def asset_ready(asset):
     return (not missing, "all D2-D6 fields present" if not missing else "missing/invalid: "+", ".join(missing))
 def d7_ready(approval, workstream_id):
     if not isinstance(approval,dict): return False, "D7 approval record missing"
-    if approval.get("approval_id") in (None,"") or approval.get("approver") in (None,"") or approval.get("approved_at_utc") in (None,""):
+    approver = approval.get("approver") or approval.get("approver_role")
+    if not approval.get("approval_id") or not approver or not approval.get("approved_at_utc"):
         return False, "D7 approval identity/timestamp incomplete"
-    if workstream_id not in approval.get("approved_workstreams",[]): return False, "workstream not explicitly approved in D7"
+    approved = set(approval.get("approved_workstreams", []))
+    approved.update(item.get("workstream_id") for item in approval.get("workstreams", [])
+                    if isinstance(item, dict) and item.get("approval") == "D7_APPROVED_CONDITIONAL_ON_D2_D6_AND_MODEL_READINESS")
+    if workstream_id not in approved: return False, "workstream not explicitly approved in D7"
     return True, "explicit D7 approval found"
 def build_plan(registry, assets=None, approvals=None):
     assets=assets or []; approvals=approvals or {}
@@ -54,10 +58,12 @@ def build_plan(registry, assets=None, approvals=None):
     for w in registry.get("workstreams",[]):
         wid=w["workstream_id"]; relevant=[a for a in assets if wid in a.get("workstreams",[])]
         ready_assets=[a for a in relevant if asset_ready(a)[0]]
-        d7, d7_reason=d7_ready(approvals.get(wid),wid)
+        approval_record = approvals.get(wid, approvals) if isinstance(approvals, dict) else None
+        d7, d7_reason=d7_ready(approval_record,wid)
         model_ok=(w.get("model_adapter_status") in ("REGISTERED","IMPLEMENTED")
                   and w.get("trainer_status") in ("IMPLEMENTED","READY")
-                  and w.get("weights_status") in ("APPROVED","PASS")\n                  and w.get("model_candidate_status") in ("APPROVED","PASS"))
+                  and w.get("weights_status") in ("APPROVED","PASS")
+                  and w.get("model_candidate_status") in ("APPROVED","PASS"))
         can_train=bool(ready_assets and d7 and model_ok)
         blockers=[]
         if not ready_assets: blockers.append("no D2-D6 approved workstream asset")
