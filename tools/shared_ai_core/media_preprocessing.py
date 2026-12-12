@@ -249,3 +249,58 @@ def build_temporal_window_records(frame_records, future_annotations, *, window_s
                         "source_sha256":source_sha256,"real_or_synthetic":"REAL_CAPTURE"})
     if not records: raise PipelineBlocked("no_temporal_windows_with_future_annotations")
     return records
+
+
+def assign_grouped_splits(records, *, group_key, seed="pui89-split-v1",
+                          train_ratio=0.70, validation_ratio=0.15, test_ratio=0.15):
+    """Assign whole videos/scenes/sequences to splits; never split adjacent frames across sets."""
+    ratios=(float(train_ratio),float(validation_ratio),float(test_ratio))
+    if any(r<=0 for r in ratios) or abs(sum(ratios)-1.0)>1e-8:
+        raise PipelineBlocked("split_ratios_must_be_positive_and_sum_to_one")
+    if not group_key or not seed: raise PipelineBlocked("group_key_and_seed_required")
+    groups={}
+    for index,row in enumerate(records):
+        group=row.get(group_key)
+        if group in (None,""): raise PipelineBlocked(f"record_{index}:group_id_missing:{group_key}")
+        groups.setdefault(str(group),[]).append(index)
+    names=sorted(groups,key=lambda g:hashlib.sha256((str(seed)+"|"+g).encode("utf-8")).hexdigest())
+    if len(names)<3: raise PipelineBlocked("at_least_three_independent_groups_required_for_train_validation_test")
+    total=len(names)
+    raw=[r*total for r in ratios]
+    counts=[max(1,int(v)) for v in raw]
+    while sum(counts)>total:
+        candidates=[i for i in range(3) if counts[i]>1]
+        if not candidates: raise PipelineBlocked("cannot_allocate_grouped_splits")
+        index=max(candidates,key=lambda i:counts[i]-raw[i])
+        counts[index]-=1
+    while sum(counts)<total:
+        index=max(range(3),key=lambda i:raw[i]-counts[i])
+        counts[index]+=1
+    assignments={}
+    cursor=0
+    for split,count in zip(("train","validation","test"),counts):
+        for group in names[cursor:cursor+count]: assignments[group]=split
+        cursor+=count
+    output=[]
+    for row in records:
+        group=str(row[group_key]); updated=dict(row)
+        updated["group_id"]=group; updated["split"]=assignments[group]
+        if group_key=="sequence_id": updated["grouped_sequence_split"]=True
+        output.append(updated)
+    audit_grouped_splits(output,group_key=group_key)
+    return output
+
+def audit_grouped_splits(records, *, group_key="group_id"):
+    """Fail if any group crosses train/validation/test or any split is empty."""
+    observed={}
+    counts={name:0 for name in ("train","validation","test")}
+    for index,row in enumerate(records):
+        split=row.get("split"); group=row.get(group_key,row.get("group_id"))
+        if split not in counts or group in (None,""):
+            raise PipelineBlocked(f"split_audit_invalid_record:{index}")
+        counts[split]+=1
+        previous=observed.setdefault(str(group),split)
+        if previous!=split: raise PipelineBlocked(f"group_leakage_detected:{group}")
+    if any(value==0 for value in counts.values()): raise PipelineBlocked("one_or_more_splits_empty")
+    return {"status":"PASS","group_count":len(observed),"record_counts":counts,
+            "grouped_by":group_key}
