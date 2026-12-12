@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.0",
+  "title": "PUI89 Real-World Dataset Discovery Register",
+  "status": "DISCOVERY_PLAN_READY_NO_ASSETS_SCREENED",
+  "policy": {
+    "scope": "Zero-cost global discovery of real image, video, depth, LiDAR and sensor/telemetry data for 12 canonical research topics.",
+    "china_media_exception": "China-origin real images/videos may be screened individually under the approved exception. China-controlled ownership, control or processing remains blocked. The exception does not extend to hardware, models, software, cloud or other technology resources.",
+    "commercial_rights": "No asset is PASS without verified item-level provenance and explicit commercial-use, AI-training and adaptation permission.",
+    "zero_cost": "No purchases, subscriptions, paid APIs, paid cloud or paid GPU. Free access alone does not establish reuse rights.",
+    "training": "Discovery does not authorize download, training, inference or evaluation. Existing Founder gates and runbook remain mandatory.",
+    "transfer_policy": "60 cross-product transfer candidates remain HOLD until product-specific adapters, label mapping and safety review are approved."
+  },
+  "counts": {
+    "products": 6,
+    "canonical_topics": 12,
+    "native_workstreams": 12,
+    "transfer_candidates": 60,
+    "candidate_sources": 0,
+    "assets_found": 0,
+    "assets_rights_passed": 0,
+    "assets_train_ready": 0
+  },
+  "asset_record_required_fields": [
+    "asset_id",
+    "topic_id",
+    "product_id",
+    "publisher",
+    "canonical_item_url",
+    "asset_or_file_url",
+    "asset_sha256",
+    "source_country",
+    "beneficial_owner_country",
+    "controller_country",
+    "processing_countries",
+    "licence_name",
+    "licence_url",
+    "commercial_use_permission_evidence",
+    "ai_training_permission_evidence",
+    "adaptation_permission_evidence",
+    "privacy_review_evidence",
+    "provenance_evidence",
+    "annotation_or_ground_truth_description",
+    "modality",
+    "capture_conditions",
+    "download_approval"
+  ],
+  "gate_order": [
+    "DISCOVERY_LEAD",
+    "SOURCE_TERMS_REVIEW",
+    "ITEM_LEVEL_PROVENANCE_REVIEW",
+    "COMMERCIAL_AND_AI_TRAINING_RIGHTS_REVIEW",
+    "PRIVACY_AND_JURISDICTION_REVIEW",
+    "FOUNDER_DOWNLOAD_APPROVAL",
+    "QUARANTINE_AND_HASH",
+    "ANNOTATION_QC_AND_SPLIT",
+    "FOUNDER_TRAINING_APPROVAL",
+    "APPROVED_BACKEND"
+  ],
+  "decision_codes": [
+    "PASS",
+    "CONDITIONAL",
+    "HOLD",
+    "REJECT"
+  ],
+  "decision_rule": "PASS applies only to the reviewed asset and intended use. CONDITIONAL and HOLD assets must not enter training.",
+  "topics": [
+    {
+      "topic_id": "P01",
+      "topic": "Coconut maturity / bunch-state perception",
+      "owner_product_id": "coconut-harvest-ai",
+      "task_type": "classification",
+      "required_modalities": [
+        "rgb",
+        "video"
+      ],
+      "required_label_fields": [
+        "bunch_stage",
+        "mixed_or_uncertain",
+        "occlusion",
+        "lighting"
+      ],
+      "discovery_queries": [
+        "coconut bunch maturity stage RGB images video dataset",
+        "coconut palm fruit maturity annotated agricultural dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P02",
+      "topic": "Coconut bunch 3D localization",
+      "owner_product_id": "coconut-harvest-ai",
+      "task_type": "localization_3d",
+      "required_modalities": [
+        "rgb",
+        "depth",
+        "lidar"
+      ],
+      "required_label_fields": [
+        "bbox_xyxy",
+        "center_xyz_m",
+        "position_uncertainty_m",
+        "calibration_id",
+        "visibility"
+      ],
+      "discovery_queries": [
+        "coconut bunch 3D point cloud RGB-D localization dataset",
+        "tropical fruit 3D localization depth camera dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P03",
+      "topic": "Identity-free indoor hazard perception",
+      "owner_product_id": "ai-home",
+      "task_type": "detection_segmentation",
+      "required_modalities": [
+        "rgb",
+        "depth",
+        "thermal"
+      ],
+      "required_label_fields": [
+        "hazard_class",
+        "severity",
+        "bbox_xyxy",
+        "mask_ref"
+      ],
+      "discovery_queries": [
+        "indoor household hazard detection segmentation RGB depth thermal dataset",
+        "indoor robot hazard perception benchmark"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P04",
+      "topic": "Indoor navigation state",
+      "owner_product_id": "ai-home",
+      "task_type": "navigation_state",
+      "required_modalities": [
+        "rgb",
+        "depth",
+        "odometry",
+        "imu"
+      ],
+      "required_label_fields": [
+        "traversability",
+        "surface_class",
+        "obstacle_present",
+        "pose_ref"
+      ],
+      "discovery_queries": [
+        "indoor mobile robot navigation RGB-D odometry IMU dataset",
+        "indoor robot navigation state benchmark"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P05",
+      "topic": "Sentinel terrain classification",
+      "owner_product_id": "sentinel",
+      "task_type": "terrain_classification",
+      "required_modalities": [
+        "rgb",
+        "video",
+        "depth",
+        "lidar"
+      ],
+      "required_label_fields": [
+        "terrain_class",
+        "obstacle_present",
+        "distance_m"
+      ],
+      "discovery_queries": [
+        "quadruped outdoor terrain classification RGB-D LiDAR dataset",
+        "off-road robot terrain perception dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P06",
+      "topic": "Sentinel stability / recovery events",
+      "owner_product_id": "sentinel",
+      "task_type": "temporal_event",
+      "required_modalities": [
+        "imu",
+        "joint_telemetry",
+        "contact_sensor",
+        "video"
+      ],
+      "required_label_fields": [
+        "event_type",
+        "start_ms",
+        "end_ms",
+        "severity",
+        "recovery_outcome"
+      ],
+      "discovery_queries": [
+        "quadruped slip stumble fall recovery IMU telemetry video dataset",
+        "legged robot locomotion failure event dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P07",
+      "topic": "NOMAD traversability",
+      "owner_product_id": "ai-nomad",
+      "task_type": "traversability",
+      "required_modalities": [
+        "rgb",
+        "depth",
+        "wheel_odometry",
+        "imu"
+      ],
+      "required_label_fields": [
+        "surface_class",
+        "traversability",
+        "obstacle_present",
+        "path_segment_id"
+      ],
+      "discovery_queries": [
+        "wheeled robot traversability carpet threshold ramp curb dataset",
+        "mobile robot traversability RGB-D odometry dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P08",
+      "topic": "NOMAD wheel / terrain failure events",
+      "owner_product_id": "ai-nomad",
+      "task_type": "temporal_event",
+      "required_modalities": [
+        "wheel_odometry",
+        "motor_telemetry",
+        "imu",
+        "video"
+      ],
+      "required_label_fields": [
+        "event_type",
+        "start_ms",
+        "end_ms",
+        "wheel_id",
+        "severity",
+        "recovery_outcome"
+      ],
+      "discovery_queries": [
+        "mobile robot wheel stall slip motor current IMU dataset",
+        "robot wheel failure temporal telemetry dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P09",
+      "topic": "SUV temporal road hazard detection",
+      "owner_product_id": "global-suv",
+      "task_type": "temporal_detection_tracking",
+      "required_modalities": [
+        "rgb",
+        "video",
+        "lidar",
+        "radar",
+        "vehicle_state"
+      ],
+      "required_label_fields": [
+        "object_class",
+        "track_id",
+        "bbox_xyxy",
+        "distance_m",
+        "occlusion",
+        "hazard_event"
+      ],
+      "discovery_queries": [
+        "road hazard detection tracking video debris water dataset",
+        "autonomous driving temporal hazard benchmark"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P10",
+      "topic": "SUV evidence-conditioned risk",
+      "owner_product_id": "global-suv",
+      "task_type": "evidence_conditioned_risk",
+      "required_modalities": [
+        "perception_outputs",
+        "vehicle_state",
+        "road_weather"
+      ],
+      "required_label_fields": [
+        "risk_level",
+        "evidence_refs",
+        "severity",
+        "outcome",
+        "uncertainty"
+      ],
+      "discovery_queries": [
+        "driving risk prediction calibrated uncertainty near miss dataset",
+        "vehicle risk estimation road weather benchmark"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P11",
+      "topic": "Scooter flood-depth estimation",
+      "owner_product_id": "step-through-scooter",
+      "task_type": "regression",
+      "required_modalities": [
+        "rgb",
+        "video",
+        "depth",
+        "vehicle_geometry"
+      ],
+      "required_label_fields": [
+        "measured_depth_cm",
+        "camera_pose_ref",
+        "reference_marker",
+        "visibility",
+        "out_of_range"
+      ],
+      "discovery_queries": [
+        "road flood water depth estimation image ground truth dataset",
+        "flood depth vision reference measurement dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    },
+    {
+      "topic_id": "P12",
+      "topic": "Scooter action-conditioned future state",
+      "owner_product_id": "step-through-scooter",
+      "task_type": "action_conditioned_prediction",
+      "required_modalities": [
+        "video",
+        "vehicle_state",
+        "imu"
+      ],
+      "required_label_fields": [
+        "action_type",
+        "prediction_horizon_ms",
+        "future_state",
+        "hazard_flag",
+        "uncertainty"
+      ],
+      "discovery_queries": [
+        "motorcycle scooter action-conditioned trajectory prediction dataset",
+        "two-wheeler IMU video braking steering prediction dataset"
+      ],
+      "preferred_source_types": [
+        "official dataset publisher",
+        "government open-data portal",
+        "university/research repository",
+        "journal supplementary data with explicit reuse terms",
+        "industry source with written commercial AI-training permission",
+        "PUI89-controlled field collection"
+      ],
+      "candidate_sources": [],
+      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "assets_found": 0,
+      "assets_rights_passed": 0,
+      "assets_train_ready": 0,
+      "notes": "Search leads are not approved datasets. Rights must be verified for each asset and intended use."
+    }
+  ]
+}
