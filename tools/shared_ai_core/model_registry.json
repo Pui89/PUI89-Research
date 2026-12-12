@@ -43,10 +43,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -64,7 +64,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P02",
@@ -81,10 +83,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -102,7 +104,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P03",
@@ -119,10 +123,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -138,7 +142,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P04",
@@ -155,10 +161,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -176,7 +182,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P05",
@@ -193,10 +201,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -214,7 +222,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P06",
@@ -231,10 +241,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -250,7 +260,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P07",
@@ -267,10 +279,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -286,7 +298,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P08",
@@ -303,10 +317,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -324,7 +338,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P09",
@@ -341,10 +357,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -360,7 +376,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P10",
@@ -377,10 +395,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -398,7 +416,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P11",
@@ -415,10 +435,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "NOT_APPLICABLE_AUDIT",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "AUDIT_IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -436,7 +456,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR01-P12",
@@ -453,10 +475,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -472,7 +494,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P01",
@@ -489,10 +513,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -510,7 +534,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P02",
@@ -527,10 +553,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -548,7 +574,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P03",
@@ -565,10 +593,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -584,7 +612,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P04",
@@ -601,10 +631,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -622,7 +652,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P05",
@@ -639,10 +671,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -660,7 +692,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P06",
@@ -677,10 +711,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -696,7 +730,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P07",
@@ -713,10 +749,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -732,7 +768,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P08",
@@ -749,10 +787,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -770,7 +808,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P09",
@@ -787,10 +827,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -806,7 +846,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P10",
@@ -823,10 +865,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -844,7 +886,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P11",
@@ -861,10 +905,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "NOT_APPLICABLE_AUDIT",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "AUDIT_IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -882,7 +926,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR02-P12",
@@ -899,10 +945,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -918,7 +964,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P01",
@@ -935,10 +983,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -956,7 +1004,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P02",
@@ -973,10 +1023,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -994,7 +1044,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P03",
@@ -1011,10 +1063,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1030,7 +1082,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P04",
@@ -1047,10 +1101,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1068,7 +1122,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P05",
@@ -1085,10 +1141,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1106,7 +1162,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P06",
@@ -1123,10 +1181,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1142,7 +1200,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P07",
@@ -1159,10 +1219,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1178,7 +1238,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P08",
@@ -1195,10 +1257,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1216,7 +1278,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P09",
@@ -1233,10 +1297,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1252,7 +1316,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P10",
@@ -1269,10 +1335,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1290,7 +1356,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P11",
@@ -1307,10 +1375,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "NOT_APPLICABLE_AUDIT",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "AUDIT_IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1328,7 +1396,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR03-P12",
@@ -1345,10 +1415,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1364,7 +1434,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P01",
@@ -1381,10 +1453,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1402,7 +1474,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P02",
@@ -1419,10 +1493,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1440,7 +1514,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P03",
@@ -1457,10 +1533,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1476,7 +1552,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P04",
@@ -1493,10 +1571,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1514,7 +1592,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P05",
@@ -1531,10 +1611,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1552,7 +1632,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P06",
@@ -1569,10 +1651,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1588,7 +1670,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P07",
@@ -1605,10 +1689,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1624,7 +1708,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P08",
@@ -1641,10 +1727,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1662,7 +1748,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P09",
@@ -1679,10 +1767,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1698,7 +1786,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P10",
@@ -1715,10 +1805,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1736,7 +1826,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P11",
@@ -1753,10 +1845,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "NOT_APPLICABLE_AUDIT",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "AUDIT_IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1774,7 +1866,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR04-P12",
@@ -1791,10 +1885,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1810,7 +1904,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P01",
@@ -1827,10 +1923,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1848,7 +1944,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P02",
@@ -1865,10 +1963,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1886,7 +1984,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P03",
@@ -1903,10 +2003,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1922,7 +2022,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P04",
@@ -1939,10 +2041,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1960,7 +2062,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P05",
@@ -1977,10 +2081,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -1998,7 +2102,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P06",
@@ -2015,10 +2121,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2034,7 +2140,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P07",
@@ -2051,10 +2159,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2070,7 +2178,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P08",
@@ -2087,10 +2197,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2108,7 +2218,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P09",
@@ -2125,10 +2237,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2144,7 +2256,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P10",
@@ -2161,10 +2275,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2182,7 +2296,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P11",
@@ -2199,10 +2315,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "NOT_APPLICABLE_AUDIT",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "AUDIT_IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2220,7 +2336,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR05-P12",
@@ -2237,10 +2355,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2256,7 +2374,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P01",
@@ -2273,10 +2393,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2294,7 +2414,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P02",
@@ -2311,10 +2433,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2332,7 +2454,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P03",
@@ -2349,10 +2473,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2368,7 +2492,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P04",
@@ -2385,10 +2511,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2406,7 +2532,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P05",
@@ -2423,10 +2551,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2444,7 +2572,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P06",
@@ -2461,10 +2591,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2480,7 +2610,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P07",
@@ -2497,10 +2629,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2516,7 +2648,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P08",
@@ -2533,10 +2667,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2554,7 +2688,9 @@
       "model_candidates": [
         "MOD-SAM2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P09",
@@ -2571,10 +2707,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2590,7 +2726,9 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P10",
@@ -2607,10 +2745,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2628,7 +2766,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P11",
@@ -2645,10 +2785,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "NOT_APPLICABLE_AUDIT",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "AUDIT_IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2666,7 +2806,9 @@
       "model_candidates": [
         "MOD-FLORENCE2-001"
       ],
-      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     },
     {
       "workstream_id": "PR06-P12",
@@ -2683,10 +2825,10 @@
         "PF-06"
       ],
       "fusion_layer": "PF-07",
-      "model_adapter_status": "NOT_REGISTERED",
+      "model_adapter_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
       "weights_status": "NONE_APPROVED",
-      "trainer_status": "NOT_IMPLEMENTED",
-      "training_status": "BLOCKED_NO_D7_ASSETS",
+      "trainer_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "training_status": "BLOCKED_NO_D2_D6_ASSETS_OR_APPROVED_WEIGHTS",
       "evaluation_status": "NOT_RUN",
       "intake_routes": [
         "IR01",
@@ -2702,11 +2844,35 @@
       "asset_count_D7": 0,
       "training_authorized": false,
       "model_candidates": [],
-      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED",
+      "evaluator_status": "IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+      "execution_note": "Source implementation exists on Draft PR #110; no runtime tests, real assets, approved weights, training, or evaluation verified."
     }
   ],
   "intake_policy_ref": "config/shared_ai_core/intake_routes.json",
   "intake_pipeline_ref": "tools/shared_ai_core/intake_pipeline.py",
   "model_candidate_register_ref": "models/shared_ai_core/PUI89_MODEL_WEIGHT_CANDIDATE_REGISTER_v1.json",
-  "dataset_candidate_register_ref": "data/intake/PUI89_DATASET_CANDIDATE_REGISTER_v1.json"
+  "dataset_candidate_register_ref": "data/intake/PUI89_DATASET_CANDIDATE_REGISTER_v1.json",
+  "implementation_snapshot": {
+    "pr": 110,
+    "pr_url": "https://github.com/Pui89/PUI89-Research/pull/110",
+    "branch": "feat/shared-ai-core-12-task-trainers-evaluators-2026-12-13",
+    "trainers": {
+      "neural_task_topics": 11,
+      "audit_topic": "P11",
+      "status": "IMPLEMENTED_IN_SOURCE_NOT_RUNTIME_VERIFIED"
+    },
+    "evaluators": {
+      "topics": 12,
+      "status": "IMPLEMENTED_IN_SOURCE_NOT_RUNTIME_VERIFIED"
+    },
+    "real_assets_D2_D6_approved": 0,
+    "approved_weights": 0,
+    "training_runs": 0,
+    "evaluation_runs": 0,
+    "checkpoints": 0,
+    "github_actions_invoked": false,
+    "raw_media_committed": false,
+    "merged": false
+  }
 }
