@@ -192,3 +192,24 @@ The proposed [PUI89 Global Fast-Track Real-World Media Intake & AI Training Poli
 - Training, testing or validation runs: **0**.
 
 **Decision note:** GrandTour's project website now expressly states commercial use under CC BY-SA 4.0, but the separate ETH institutional record states non-commercial use only. This unresolved conflict is why the source remains HOLD rather than PASS. Kled's commercial-training statement is promising but cannot override PUI89's no-paid-access condition; a no-fee route and complete contract must be confirmed first. CROWD's licence is limited to its own structured dataset and does not grant rights to source videos.
+
+
+## Intake and model-readiness screening — Wave 07 (12 December 2026)
+
+**Status:** Primary/registry source metadata review. No Wave 07 files downloaded or processed. Real capture, simulation and restricted-purpose data remain separate.
+
+| ID | Candidate / source | Verified facts | PUI89 decision | Next action |
+|---|---|---|---|---|
+| MI-W07-001 | [QCAT legged robot terrain classification dataset — CSIRO](https://researchdata.edu.au/qcat-legged-robot-classification-dataset/1606263) | CSIRO-published record identifies five authors; DyRET quadruped data captured at CSIRO QCAT site, Brisbane, Australia (Nov 2019); 2,880 steps across concrete, grass, gravel, mulch, dirt and sand; foot force sensors and IMU; CC BY 4.0 and free online access are stated by the Australian Research Data registry. | **CONDITIONAL — HIGH-PRIORITY SENTINEL SENSOR DATA.** Strong real captured terrain/IMU data but no RGB/video; not a direct visual-perception dataset. The data portal requires a separate file-list/manifest and archive audit before quarantine. | Confirm CSIRO portal file manifest, exact collection-level licence, file sizes/checksums, code dependencies and data dictionary; then bounded lawful download and SHA-256 before any model use. |
+| MI-W07-002 | [TartanGround — AirLab CMU](https://huggingface.co/datasets/theairlabcmu/TartanGround) | Dataset card states 63 photorealistic **simulation** environments, 878 trajectories, 1.44M+ samples, quadruped and wheeled platforms, RGB/depth/LiDAR/IMU/poses/occupancy, 17.9 TB total; CC BY 4.0. | **CONDITIONAL — SIMULATION TRACK ONLY.** Not real-world media; cannot count as real capture or field validation. | Verify full license/dependency notices and exact downloadable subsets; use only in a separately labelled simulation experiment after review. |
+| MI-W07-003 | [Audi A2D2 autonomous driving dataset](https://a2d2-dataset.github.io/) | Official dataset page describes 41,277 annotated frames, 12,497 3D-box frames and 392,556 sequential LiDAR-depth frames across three southern German cities; faces and plates blurred; public AWS access. Licence is CC BY-ND 4.0, which permits commercial use but prohibits sharing adaptations. | **HOLD — DERIVATIVE/MODEL RIGHTS REVIEW.** Relevant to SUV road perception, but ND terms create unresolved risk for preprocessing, adaptation and trained model/product use. Do not train until rights-holder/legal interpretation is documented. | Obtain written Audi clarification that commercial ML training, derived weights, preprocessing and PUI89 product deployment are permitted under the operative terms. |
+
+### Wave 07 accounting
+
+- New candidates screened: **3**.
+- Real-capture candidates: **2** (QCAT, A2D2); simulation-only: **1** (TartanGround).
+- Conditional: **2**; HOLD: **1**.
+- Binary datasets acquired: **0**; files hashed: **0**; new training-approved datasets: **0**.
+- Real-data training/testing/validation: **0**.
+
+**Scope note:** QCAT is useful for a narrow Sentinel terrain/contact/IMU task and does not satisfy visual perception requirements. TartanGround is explicitly simulated. A2D2's commercial-use statement does not remove its NoDerivatives condition; it remains HOLD for model training pending clarification.
