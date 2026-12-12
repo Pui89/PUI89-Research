@@ -40,6 +40,15 @@ def valid_url(value):
     except ValueError:
         return False
 
+
+def is_china_processing_location(value):
+    """Block a China location, but do not misread 'outside China' as a China location."""
+    text = str(value).strip().lower()
+    negative = re.search(r"\b(outside|not\s+in|not\s+based\s+in|not\s+processed\s+in|excluding)\s+(?:of\s+)?(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text)
+    if negative:
+        return False
+    return bool(re.search(r"\b(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text))
+
 def validate_record(record, line_no):
     errors = []
     if not isinstance(record, dict):
@@ -69,7 +78,7 @@ def validate_record(record, line_no):
     # Media origin is provenance, not technology origin. China-origin media is allowed.
     if any(token in str(record["technology_dependency_origin"]).lower() for token in BLOCKED):
         errors.append(f"line {line_no}: China-origin technology dependency prohibited")
-    if any(token in str(record["processing_country"]).lower() for token in BLOCKED):
+    if is_china_processing_location(record["processing_country"]):
         errors.append(f"line {line_no}: China-based processing prohibited")
 
     license_family = classify_license(record["license_name"])
