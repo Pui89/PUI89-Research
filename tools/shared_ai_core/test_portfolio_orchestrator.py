@@ -33,6 +33,25 @@ class PortfolioOrchestratorTests(unittest.TestCase):
         self.assertIn("d2_rights",reason)
 
 
+    def test_asset_cannot_pass_without_quarantine_root(self):
+        asset={"decision":"PASS","d2_rights":True,"d3_privacy":True,"d4_integrity":True,
+          "d5_annotation":True,"d6_split":True,"asset_id":"a","sha256":"a"*64,
+          "rights_evidence_ref":"r","privacy_evidence_ref":"p","provenance_evidence_ref":"v",
+          "annotation_version":"v1","split":"TRAIN","reviewer":"human"}
+        ok,reason=asset_ready(asset)
+        self.assertFalse(ok)
+        self.assertIn("quarantine_root_missing",reason)
+
+    def test_plan_records_no_execution_when_no_approved_assets_or_weights(self):
+        registry={"workstreams":[{"workstream_id":"PR01-P01","product_id":"PR01","topic_id":"P01",
+          "model_adapter_status":"IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
+          "trainer_status":"IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED","weights_status":"NONE_APPROVED",
+          "model_candidate_status":"CONDITIONAL_NOT_APPROVED"}]}
+        plan=build_plan(registry,assets=[],approvals={})
+        self.assertEqual(plan["trainable_workstreams"],0)
+        self.assertFalse(plan["real_training_started"])
+        self.assertFalse(plan["real_evaluation_started"])
+
     def test_weights_must_be_approved_before_training(self):
         registry={"workstreams":[{"workstream_id":"PR01-P01","product_id":"PR01","topic_id":"P01",
           "model_adapter_status":"REGISTERED","weights_status":"NONE_APPROVED","trainer_status":"IMPLEMENTED",
