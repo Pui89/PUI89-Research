@@ -21,6 +21,9 @@ ALLOWED_PRODUCTS = {
     "global_suv", "step_through_scooter"
 }
 # Conservative allow-list; ShareAlike and unclear terms stay on hold.
+# This is a MEDIA intake gate. Country of capture/origin is provenance metadata,
+# not a technology-origin exclusion. China-origin media may proceed through the
+# same rights, privacy, provenance and quality gates as media from any country.
 LICENSE_ALIASES = {
     "cc0-1.0": "cc0-1.0",
     "cc0-1-0": "cc0-1.0",
@@ -29,13 +32,6 @@ LICENSE_ALIASES = {
     "public domain": "public-domain",
     "pd": "public-domain",
 }
-CHINA_COUNTRY_NAMES = {
-    "china", "cn", "chn", "prc", "p.r.c.", "people's republic of china",
-    "people’s republic of china", "mainland china", "china mainland",
-    "hong kong", "hong kong sar", "macau", "macau sar", "macao"
-}
-
-
 def normalize_license(value: str) -> str:
     value = re.sub(r"\s+", " ", (value or "").strip().lower())
     value = value.replace("_", "-")
@@ -70,15 +66,11 @@ def validate_asset(item: dict) -> tuple[bool, str]:
     if not ok:
         return False, reason
 
-    if item.get("china_origin") is not False:
-        return False, "non_china_origin_not_explicitly_verified"
-    if item.get("china_controlled") is not False:
-        return False, "non_china_control_not_explicitly_verified"
-    country = re.sub(r"\s+", " ", str(item.get("origin_country", "")).strip().lower())
+    # Require origin metadata for provenance, but do not reject media because
+    # it was captured in China or hosted by a China-based repository.
+    country = re.sub(r"\\s+", " ", str(item.get("origin_country", "")).strip())
     if not country:
         return False, "origin_country_missing"
-    if country in CHINA_COUNTRY_NAMES:
-        return False, "china_origin_prohibited"
     if not item.get("rights_holder"):
         return False, "rights_holder_missing"
     for field in ("license_url", "source_page", "url"):
