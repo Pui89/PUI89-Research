@@ -7,7 +7,7 @@ def row():
 def fixtures():
  ann={"status":"APPROVED","annotation_quality_review":"PASS"}
  split={"assignments":[{"path":"a.jpg","group_id":"g1","split":"train"},{"path":"b.jpg","group_id":"g2","split":"validation"},{"path":"c.jpg","group_id":"g3","split":"test"}]}
- approval={"approval_status":"APPROVED","approved_by":"founder","approved_at_utc":"2026-12-12T10:00:00Z","purpose":"commercial AI training P01","model_id":"model-v1","dataset_version":"ds-v1","approved_asset_ids":["a1"]}
+ approval={"approval_status":"APPROVED","approved_by":"founder","approved_at_utc":"2026-12-12T10:00:00Z","purpose":"commercial AI training P01","model_id":"model-v1","dataset_version":"ds-v1","approved_asset_subsets":[{"asset_id":"a1","subset_id":"s1","use_type":"train"}]}
  return ann,split,approval
 class PreflightTests(unittest.TestCase):
  def test_complete_preflight_is_ready_but_does_not_start(self):
@@ -23,7 +23,7 @@ class PreflightTests(unittest.TestCase):
  def test_leakage_blocks(self):
   ann,split,approval=fixtures();split["assignments"][1]["group_id"]="g1"
   self.assertTrue(any(x.startswith("GROUP_LEAKAGE") for x in m.evaluate([row()],ann,split,approval)["blockers"]))
- def test_approval_must_cover_every_asset(self):
-  ann,split,approval=fixtures();approval["approved_asset_ids"]=[]
-  self.assertIn("APPROVAL_DOES_NOT_COVER_ALL_TRAIN_ASSETS",m.evaluate([row()],ann,split,approval)["blockers"])
+ def test_approval_must_cover_every_asset_subset(self):
+  ann,split,approval=fixtures();approval["approved_asset_subsets"]=[]
+  self.assertIn("APPROVAL_DOES_NOT_COVER_ALL_TRAIN_ASSET_SUBSETS",m.evaluate([row()],ann,split,approval)["blockers"])
 if __name__=="__main__":unittest.main()
