@@ -37,9 +37,13 @@ After preflight passes, a product-specific training implementation still needs t
 | Item | Status |
 |---|---|
 | Per-file rights validator | IMPLEMENTED on feature branch |
-| China-origin media exclusion | IMPLEMENTED on Wave 73 feature branch; tests authored, execution not yet verified |
-| Beneficial-owner country gate for reuse | IMPLEMENTED on Wave 73 feature branch; tests authored, execution not yet verified |
+| China-origin media exclusion | IMPLEMENTED on Wave 73 feature branch; rights-gate suite NOT YET RUN |
+| Beneficial-owner country gate for reuse | IMPLEMENTED on Wave 73 feature branch; rights-gate suite NOT YET RUN |
 | Training manifest preflight | IMPLEMENTED on feature branch |
+| Offline binary quarantine utility | IMPLEMENTED locally on feature branch; NOT DEPLOYED |
+| Quarantine focused tests | 11/11 PASS in isolated cloud run |
+| P01–P12 synthetic numeric smoke | 12/12 routes PASS; 4 test methods PASS |
+| Full repository / six-product test suites | NOT YET RUN |
 | Rights-cleared training assets | 0 verified |
 | Approved training manifests | 0 |
 | Training runs | 0 |
@@ -47,4 +51,4 @@ After preflight passes, a product-specific training implementation still needs t
 | Real-data evaluation runs | 0 |
 | Product validation | NOT YET VERIFIED |
 
-No GitHub Actions workflow was started or re-run by this status update. No paid cloud/GPU/API/storage was used. No user laptop is required.
+No GitHub Actions workflow was started or re-run. No paid cloud/GPU/API/storage was used. No user laptop is required. The quarantine and synthetic smoke checks are isolated software tests, not real-data training or deployment.
