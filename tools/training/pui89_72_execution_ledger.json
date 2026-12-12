@@ -1,0 +1,4183 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-12T22:11:06.156Z",
+  "policy": "Evidence-only ledger. No stage is complete without immutable evidence references and reviewer approval.",
+  "workstreams": [
+    {
+      "workstream_id": "coconut-harvest-ai__P01",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P01",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P02",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P02",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P03",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P03",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P04",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P04",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P05",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P05",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P06",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P06",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P07",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P07",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P08",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P08",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P09",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P09",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P10",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P10",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P11",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P11",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P12",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P12",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P01",
+      "product_id": "sentinel",
+      "research_topic_id": "P01",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P02",
+      "product_id": "sentinel",
+      "research_topic_id": "P02",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P03",
+      "product_id": "sentinel",
+      "research_topic_id": "P03",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P04",
+      "product_id": "sentinel",
+      "research_topic_id": "P04",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P05",
+      "product_id": "sentinel",
+      "research_topic_id": "P05",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P06",
+      "product_id": "sentinel",
+      "research_topic_id": "P06",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P07",
+      "product_id": "sentinel",
+      "research_topic_id": "P07",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P08",
+      "product_id": "sentinel",
+      "research_topic_id": "P08",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P09",
+      "product_id": "sentinel",
+      "research_topic_id": "P09",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P10",
+      "product_id": "sentinel",
+      "research_topic_id": "P10",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P11",
+      "product_id": "sentinel",
+      "research_topic_id": "P11",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "sentinel__P12",
+      "product_id": "sentinel",
+      "research_topic_id": "P12",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P01",
+      "product_id": "ai-home",
+      "research_topic_id": "P01",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P02",
+      "product_id": "ai-home",
+      "research_topic_id": "P02",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P03",
+      "product_id": "ai-home",
+      "research_topic_id": "P03",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P04",
+      "product_id": "ai-home",
+      "research_topic_id": "P04",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P05",
+      "product_id": "ai-home",
+      "research_topic_id": "P05",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P06",
+      "product_id": "ai-home",
+      "research_topic_id": "P06",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P07",
+      "product_id": "ai-home",
+      "research_topic_id": "P07",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P08",
+      "product_id": "ai-home",
+      "research_topic_id": "P08",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P09",
+      "product_id": "ai-home",
+      "research_topic_id": "P09",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P10",
+      "product_id": "ai-home",
+      "research_topic_id": "P10",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P11",
+      "product_id": "ai-home",
+      "research_topic_id": "P11",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-home__P12",
+      "product_id": "ai-home",
+      "research_topic_id": "P12",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P01",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P01",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P02",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P02",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P03",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P03",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P04",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P04",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P05",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P05",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P06",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P06",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P07",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P07",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P08",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P08",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P09",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P09",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P10",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P10",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P11",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P11",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "ai-nomad__P12",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P12",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P01",
+      "product_id": "global-suv",
+      "research_topic_id": "P01",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P02",
+      "product_id": "global-suv",
+      "research_topic_id": "P02",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P03",
+      "product_id": "global-suv",
+      "research_topic_id": "P03",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P04",
+      "product_id": "global-suv",
+      "research_topic_id": "P04",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P05",
+      "product_id": "global-suv",
+      "research_topic_id": "P05",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P06",
+      "product_id": "global-suv",
+      "research_topic_id": "P06",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P07",
+      "product_id": "global-suv",
+      "research_topic_id": "P07",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P08",
+      "product_id": "global-suv",
+      "research_topic_id": "P08",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P09",
+      "product_id": "global-suv",
+      "research_topic_id": "P09",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P10",
+      "product_id": "global-suv",
+      "research_topic_id": "P10",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P11",
+      "product_id": "global-suv",
+      "research_topic_id": "P11",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "global-suv__P12",
+      "product_id": "global-suv",
+      "research_topic_id": "P12",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P01",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P01",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P02",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P02",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P03",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P03",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P04",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P04",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P05",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P05",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P06",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P06",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P07",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P07",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P08",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P08",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P09",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P09",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P10",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P10",
+      "relationship": "TRANSFER_CANDIDATE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P11",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P11",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    },
+    {
+      "workstream_id": "step-through-scooter__P12",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P12",
+      "relationship": "NATIVE",
+      "stages": {
+        "discovery": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "rights_review": {
+          "status": "BLOCKED_NO_ASSET_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "quarantine": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "dataset_validation": {
+          "status": "BLOCKED_NO_APPROVED_ASSETS",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "annotation_qc": {
+          "status": "BLOCKED_NO_APPROVED_DATASET",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "training": {
+          "status": "BLOCKED_NO_APPROVED_DATASET_OR_BACKEND",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "inference": {
+          "status": "BLOCKED_NO_APPROVED_MODEL",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        },
+        "evaluation": {
+          "status": "BLOCKED_NO_REAL_EVALUATION_EVIDENCE",
+          "evidence": [],
+          "reviewer": null,
+          "updated_at_utc": "2026-12-12T22:11:06.156Z"
+        }
+      },
+      "metrics": {},
+      "notes": []
+    }
+  ]
+}
