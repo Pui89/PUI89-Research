@@ -29,7 +29,7 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 def write_json(path, obj):
     p=Path(path); p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"\\n", encoding="utf-8")
+    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
 def asset_ready(asset):
     if asset.get("decision") != "PASS": return False, "asset decision is not PASS"
     missing=[k for k in REQUIRED if asset.get(k) is not True]
@@ -57,7 +57,7 @@ def build_plan(registry, assets=None, approvals=None):
         d7, d7_reason=d7_ready(approvals.get(wid),wid)
         model_ok=(w.get("model_adapter_status") in ("REGISTERED","IMPLEMENTED")
                   and w.get("trainer_status") in ("IMPLEMENTED","READY")
-                  and w.get("model_candidate_status") in ("APPROVED","PASS"))
+                  and w.get("weights_status") in ("APPROVED","PASS")\n                  and w.get("model_candidate_status") in ("APPROVED","PASS"))
         can_train=bool(ready_assets and d7 and model_ok)
         blockers=[]
         if not ready_assets: blockers.append("no D2-D6 approved workstream asset")
@@ -68,7 +68,7 @@ def build_plan(registry, assets=None, approvals=None):
           "workstream_id":wid,"product_id":w.get("product_id"),"topic_id":w.get("topic_id"),
           "pipeline_family":contract.get("family","unmapped"),"evaluation_metrics":contract.get("metrics",[]),
           "candidate_asset_count":len(relevant),"D2_D6_ready_asset_count":len(ready_assets),
-          "model_adapter_status":w.get("model_adapter_status"),"trainer_status":w.get("trainer_status"),
+          "model_adapter_status":w.get("model_adapter_status"),"weights_status":w.get("weights_status"),"trainer_status":w.get("trainer_status"),
           "model_candidate_status":w.get("model_candidate_status"),"D7_status":"APPROVED" if d7 else "NOT_APPROVED",
           "training_status":"READY_FOR_EXECUTION" if can_train else "BLOCKED",
           "evaluation_status":"WAITING_FOR_TRAINED_CHECKPOINT" if can_train else "BLOCKED",
