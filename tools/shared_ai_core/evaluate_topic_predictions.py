@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
-from tools.shared_ai_core.task_evaluators import evaluate
+from task_evaluators import evaluate
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
