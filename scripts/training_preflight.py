@@ -24,6 +24,11 @@ PRODUCTS = {
     "global_suv", "step_through_scooter",
 }
 MODEL_LICENSES = {"mit", "apache-2.0", "bsd-3-clause", "bsd-2-clause"}
+EXCLUDED_TECHNOLOGY_ORIGINS = {
+    "china", "cn", "chn", "prc", "p.r.c.", "people's republic of china",
+    "people’s republic of china", "mainland china", "hong kong", "hong kong sar",
+    "macau", "macau sar", "macao",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -75,6 +80,8 @@ def validate_manifest(data: dict[str, Any], root: Path) -> dict[str, Any]:
     for field in ("task", "framework", "code_revision", "primary_metric"):
         if not isinstance(config.get(field), str) or not config[field].strip():
             errors.append(f"training_config_{field}_missing")
+    if re.fullmatch(r"[0-9a-fA-F]{40}", str(config.get("code_revision", ""))) is None:
+        errors.append("training_config_code_revision_must_be_40_char_sha")
     if not isinstance(config.get("seed"), int) or config.get("seed") < 0:
         errors.append("training_config_seed_invalid")
     if not isinstance(config.get("epochs"), int) or config.get("epochs") < 1:
@@ -94,6 +101,8 @@ def validate_manifest(data: dict[str, Any], root: Path) -> dict[str, Any]:
     origin = str(model.get("technology_origin_country", "")).strip()
     if not origin:
         errors.append("model_technology_origin_missing")
+    elif origin.strip().lower() in EXCLUDED_TECHNOLOGY_ORIGINS:
+        errors.append("china_origin_model_or_technology_not_permitted")
     if model.get("china_controlled") is not False:
         errors.append("china_controlled_model_or_technology_not_permitted")
     if model.get("weights_source_url") and not str(model["weights_source_url"]).startswith("https://"):
