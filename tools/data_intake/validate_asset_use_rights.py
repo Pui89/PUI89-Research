@@ -30,7 +30,7 @@ def validate_record(r,line):
  if any(x in str(r["processing_country"]).lower() for x in BLOCKED):e.append(f"line {line}: China-based processing prohibited")
  # Media origin is provenance only; no country-origin exclusion applies to media.
  lic=str(r["license_name"]).upper()
- if any(x in lic for x in ("SA","SHAREALIKE","ND","NODERIVATIVES","CUSTOM")) and n(r.get("license_review","")) not in PASS and st not in {"HOLD","REJECT"}:
+ if use in {"annotate","test","train","publish","redistribute"} and any(x in lic for x in ("SA","SHAREALIKE","ND","NODERIVATIVES","CUSTOM")) and n(r.get("license_review","")) not in PASS and st not in {"HOLD","REJECT"}:
   e.append(f"line {line}: SA/ND/custom licence requires exact-use license_review PASS")
  if "NC" in lic and use in {"train","annotate","publish","redistribute"} and st!="REJECT":e.append(f"line {line}: non-commercial licence cannot clear PUI89 commercial use")
  if st=="FREE-ACCESS-ONLY":
