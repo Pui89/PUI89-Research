@@ -30,9 +30,9 @@ jobs:
       - name: Run Shared AI Core unit tests
         run: python -m unittest discover -s tools/shared_ai_core/tests -p "test_*.py" -v
       - name: Run training and data-intake unit tests
-        run: |
-          python -m unittest discover -s tools/training -p "test_*.py" -v
-          python -m unittest discover -s tools/training/tests -p "test_*.py" -v
+        env:
+          PYTHONPATH: tools/training
+        run: python -m unittest discover -s tools/training -p "test_*.py" -v
       - name: Run pinned-model intake unit tests
         run: python -m unittest discover -s tools/model_intake/tests -p "test_*.py" -v
       - name: Run all 12 synthetic workstreams on both CPU backends
