@@ -44,12 +44,18 @@ def validate_record(record, line_no):
     for key in ("commercial_training", "commercial_deployment"):
         if record[key] is not True:
             errors.append(f"line {line_no}: {key} must be explicitly true")
-    for key in ("origin_country", "beneficial_owner_country", "processing_country"):
+    # Media origin and media rights-holder country are provenance fields, not technology origin.
+    # China-origin media is permitted under the current PUI89 data-source exception.
+    for key in ("origin_country", "beneficial_owner_country"):
         value = norm(record[key])
-        if any(token in value for token in BLOCKED_COUNTRY_TOKENS):
-            errors.append(f"line {line_no}: blocked China-origin/control/processing value in {key}")
         if value in UNKNOWN_VALUES:
             errors.append(f"line {line_no}: unresolved {key}")
+    # Processing infrastructure remains subject to the PUI89 technology-origin exclusion.
+    value = norm(record["processing_country"])
+    if any(token in value for token in BLOCKED_COUNTRY_TOKENS):
+        errors.append(f"line {line_no}: China-based processing is prohibited in processing_country")
+    if value in UNKNOWN_VALUES:
+        errors.append(f"line {line_no}: unresolved processing_country")
     for key, message in (
         ("rights_review", "written commercial rights review has not passed"),
         ("china_control_review", "China-origin/control exclusion review has not passed"),
