@@ -77,7 +77,7 @@ def main():
     args = parser.parse_args()
     payload = build(args.registry)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"PASS: generated {payload['workstream_count']} slots "
           f"({payload['native_workstream_count']} native, "
           f"{payload['transfer_candidate_count']} transfer candidates).")
