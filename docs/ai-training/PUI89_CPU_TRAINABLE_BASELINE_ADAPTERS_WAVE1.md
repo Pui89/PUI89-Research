@@ -79,3 +79,13 @@ The follow-on implementation adds `tools/shared_ai_core/media_preprocessing.py`:
 - The video decoder's metadata properties are read through OpenCV. Container/codec support depends on the local OpenCV build.
 - These functions operate only on local paths. They do not acquire or upload datasets, implement secure quarantine, or clear rights. Run only on files already admitted under PUI89 intake policy.
 - Tests were added for frame descriptors, video sampling, annotation alignment, mask pairing, temporal target isolation, SHA-256 and group split leakage. They have **NOT YET BEEN EXECUTED** in the repository runtime.
+
+
+## Real-data split gate integration
+
+The existing `train_and_evaluate` dispatcher now runs a group-leakage audit before any real-data adapter training:
+- Video groups by `video_id`.
+- Segmentation groups by `scene_id` when provided; otherwise by `image_sha256`.
+- Temporal groups by `sequence_id`.
+
+Every group must appear in exactly one of train/validation/test, and all three splits must be populated. This supplements (does not replace) the file-level Founder/legal/privacy/provenance training manifest gate. Synthetic-only tests remain isolated from the real-data gate.
