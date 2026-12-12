@@ -142,7 +142,7 @@ def main(argv=None):
     manifest=json.loads(args.manifest.read_text(encoding="utf-8"))
     rows=extract_manifest(manifest,args.data_root,args.workstream_id)
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(rows,ensure_ascii=False,indent=2,allow_nan=False)+"\\n",encoding="utf-8")
+    args.output.write_text(json.dumps(rows,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps({"status":"FEATURES_EXTRACTED","records":len(rows),"feature_width":len(rows[0]["feature_vector"]) if rows else 0}))
     return 0
 
