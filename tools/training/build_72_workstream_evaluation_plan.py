@@ -121,7 +121,7 @@ def build(matrix):
 def main():
     matrix = json.loads(MATRIX.read_text(encoding="utf-8"))
     result = build(matrix)
-    OUTPUT.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(result['workstreams'])} evaluation protocols to {OUTPUT}")
 
 if __name__ == "__main__":
