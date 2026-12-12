@@ -17,9 +17,11 @@ def screen_asset_candidate(item):
     for key in ("asset_id","source_country","control_country","beneficial_owner_country","processing_country",
                 "access_method","access_evidence_ref","provenance_evidence_ref"):
         if item.get(key) in (None,"",False): reasons.append("missing:"+key)
-    for key in ("source_country","control_country","beneficial_owner_country","processing_country"):
+    # Founder-approved exception: China-origin real media may be screened.
+    # China-based control, beneficial ownership, and processing remain barred.
+    for key in ("control_country","beneficial_owner_country","processing_country"):
         if _country(item.get(key)) in CHINA:
-            rejects.append("prohibited_china_origin_control_or_processing:"+key)
+            rejects.append("prohibited_china_control_ownership_or_processing:"+key)
     access=item.get("access_method")
     if access=="public_direct_download":
         url=item.get("source_url","")
