@@ -3,7 +3,7 @@
 **Status:** IMPLEMENTED as a documented intake pathway proposal; not yet a live external upload service or data acquisition.
 
 ## Objective
-Open lawful, zero-cost routes for original real-world images, video and raw sensor/machine data for all six PUI89 products and 12 research-topic slots per product (72 product-topic cells). Preserve original files and provenance. Synthetic fixtures are not real-world evidence.
+Open lawful, zero-cost routes for original real-world images, video and raw sensor/machine data for all six PUI89 products and 12 Q1 research topics total (two topics per product). The portfolio audit separately specifies 120 lower-level perception tasks (20 per product and 10 per topic).. Preserve original files and provenance. Synthetic fixtures are not real-world evidence.
 
 ## Five acquisition channels
 1. **Open research repositories:** original institutional/author releases on repositories such as Zenodo, Mendeley Data, institutional repositories and project sites. Record DOI, version, rights statement, file inventory and exact file-level licence. A paper's open-access licence does not automatically license its supplementary media.
