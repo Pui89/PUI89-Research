@@ -145,7 +145,7 @@ def fuse_events(payload: dict) -> dict:
     indexed={}
     for name,events in streams.items():
         rows=_require_list(events,f"streams.{name}")
-        indexed[name]=sorted((_finite(e.get("timestamp_s"),"timestamp_s"),e) for e in rows)
+        indexed[name]=sorted(((_finite(e.get("timestamp_s"),"timestamp_s"),e) for e in rows), key=lambda pair: pair[0])
     timeline=sorted({t for rows in indexed.values() for t,_ in rows})
     fused=[]
     for t in timeline:
