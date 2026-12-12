@@ -32,6 +32,26 @@ class GateTests(unittest.TestCase):
         self.assertTrue(any("processing prohibited" in x for x in gate.validate_record(record(processing_country="China"), 1)))
     def test_sharealike_needs_exact_review(self):
         self.assertTrue(any("exact-use" in x for x in gate.validate_record(record(license_name="CC BY-SA 4.0"), 1)))
+    def test_license_families_are_distinct(self):
+        self.assertEqual(gate.classify_license("CC BY 4.0"), "CC-BY")
+        self.assertEqual(gate.classify_license("CC BY-SA 4.0"), "CC-BY-SA")
+        self.assertEqual(gate.classify_license("CC BY-NC 4.0"), "CC-BY-NC")
+        self.assertEqual(gate.classify_license("CC BY-ND 4.0"), "CC-BY-ND")
+        self.assertEqual(gate.classify_license("CC BY-NC-SA 4.0"), "CC-BY-NC-SA")
+        self.assertEqual(gate.classify_license("Custom licence"), "CUSTOM")
+
+    def test_nd_requires_separate_derivative_review(self):
+        errors=gate.validate_record(record(license_name="CC BY-ND 4.0"),1)
+        self.assertTrue(any("CC BY-ND" in x for x in errors))
+
+    def test_nd_can_clear_only_after_exact_use_review(self):
+        value=record(license_name="CC BY-ND 4.0",license_review="PASS")
+        self.assertEqual(gate.validate_record(value,1), [])
+
+    def test_sharealike_requires_distinct_review_message(self):
+        errors=gate.validate_record(record(license_name="CC BY-SA 4.0"),1)
+        self.assertTrue(any("CC BY-SA" in x for x in errors))
+
     def test_noncommercial_rejected_for_training(self):
         self.assertTrue(any("non-commercial" in x for x in gate.validate_record(record(license_name="CC BY-NC 4.0"), 1)))
     def test_test_only_not_training(self):
