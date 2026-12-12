@@ -1,4 +1,5 @@
 import unittest
+import json
 from tools.shared_ai_core.portfolio_orchestrator import build_plan, evaluate_scalar_records, asset_ready, d7_ready
 
 class PortfolioOrchestratorTests(unittest.TestCase):
@@ -30,5 +31,22 @@ class PortfolioOrchestratorTests(unittest.TestCase):
         ok,reason=asset_ready({"decision":"PASS"})
         self.assertFalse(ok)
         self.assertIn("d2_rights",reason)
+
+
+    def test_weights_must_be_approved_before_training(self):
+        registry={"workstreams":[{"workstream_id":"PR01-P01","product_id":"PR01","topic_id":"P01",
+          "model_adapter_status":"REGISTERED","weights_status":"NONE_APPROVED","trainer_status":"IMPLEMENTED",
+          "model_candidate_status":"APPROVED"}]}
+        plan=build_plan(registry)
+        self.assertEqual(plan["trainable_workstreams"],0)
+
+    def test_write_json_produces_parseable_json(self):
+        import tempfile
+        from pathlib import Path
+        from tools.shared_ai_core.portfolio_orchestrator import write_json
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/"plan.json"
+            write_json(target,{"ok":True})
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")),{"ok":True})
 
 if __name__=="__main__": unittest.main()
