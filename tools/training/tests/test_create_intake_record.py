@@ -21,7 +21,7 @@ class IntakeHelperTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def command(self, **overrides):
+    def command(self, asset=None, **overrides):
         args = {
             "sample_id":"sample-01", "product_id":"coconut-harvest-ai",
             "workstream_id":"P01", "source_url":"https://example.org/source",
@@ -32,7 +32,7 @@ class IntakeHelperTests(unittest.TestCase):
             "output":str(self.output)
         }
         args.update(overrides)
-        cmd=[sys.executable,str(SCRIPT),str(self.asset)]
+        cmd=[sys.executable,str(SCRIPT),str(asset or self.asset)]
         for key,value in args.items():
             cmd.extend(["--"+key.replace("_","-"),str(value)])
         return subprocess.run(cmd,capture_output=True,text=True)
@@ -61,10 +61,7 @@ class IntakeHelperTests(unittest.TestCase):
 
     def test_rejects_missing_asset(self):
         missing=self.root/"missing.bin"
-        cmd=self.command()
-        cmd_args=cmd.args
-        cmd_args[1]=str(missing)
-        result=subprocess.run(cmd_args,capture_output=True,text=True)
+        result=self.command(asset=missing)
         self.assertNotEqual(result.returncode,0)
         self.assertFalse(self.output.exists())
 
