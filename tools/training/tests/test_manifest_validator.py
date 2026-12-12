@@ -44,9 +44,13 @@ class ManifestGateTests(unittest.TestCase):
         record = valid_record(); record["origin_country"] = "unknown"
         self.assertTrue(any("origin_country" in e for e in validator.validate_record(record, 1)))
 
-    def test_china_origin_fails(self):
+    def test_china_origin_real_media_is_allowed_after_asset_review(self):
         record = valid_record(); record["origin_country"] = "China (PRC)"
-        self.assertTrue(any("China-origin" in e for e in validator.validate_record(record, 1)))
+        self.assertEqual(validator.validate_record(record, 1), [])
+
+    def test_china_beneficial_owner_fails(self):
+        record = valid_record(); record["beneficial_owner_country"] = "China (PRC)"
+        self.assertTrue(any("control/processing" in e for e in validator.validate_record(record, 1)))
 
     def test_unreviewed_privacy_fails(self):
         record = valid_record(); record["privacy_review"] = "pending"
