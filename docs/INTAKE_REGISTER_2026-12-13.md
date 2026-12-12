@@ -19,7 +19,7 @@ On 2026-12-13, outbound DNS resolution from the available execution runtime fail
 
 ## Workstream coverage
 
-The machine-readable intake_registry.json tracks P01–P12 across the six products. All 12 currently remain NO_APPROVED_REAL_ASSETS; real-data training and real-data evaluation have not started.
+The machine-readable intake_registry.json tracks T01–T12 across the six products. All 12 currently remain NO_APPROVED_REAL_ASSETS; real-data training and real-data evaluation have not started.
 
 ## Mandatory next gates
 
