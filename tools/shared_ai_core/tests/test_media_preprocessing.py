@@ -26,7 +26,14 @@ class FakeCapture:
 class MediaPreprocessingTests(unittest.TestCase):
     def test_frame_feature_extractor_is_deterministic(self):
         a=extract_frame_features(FRAME0); b=extract_frame_features(FRAME0)
-        self.assertEqual(a,b); self.assertEqual(len(a),10)
+        self.assertEqual(a,b); self.assertEqual(len(a),12)
+
+    def test_sha256_streams_local_media_file(self):
+        from tools.shared_ai_core.media_preprocessing import sha256_file
+        import hashlib
+        with tempfile.NamedTemporaryFile() as f:
+            f.write(b"pui89-test-media"); f.flush()
+            self.assertEqual(sha256_file(f.name),hashlib.sha256(b"pui89-test-media").hexdigest())
 
     def test_video_decoder_samples_local_file(self):
         with tempfile.NamedTemporaryFile() as f:
