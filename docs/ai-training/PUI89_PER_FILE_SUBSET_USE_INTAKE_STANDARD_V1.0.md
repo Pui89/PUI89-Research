@@ -18,7 +18,7 @@ The independently reviewable unit is **asset/file × subset × purpose/use**. On
 | Status | Meaning | Permitted action |
 |---|---|---|
 | FREE-ACCESS-ONLY | View/access is lawful; reuse rights not established | Discover/access only; download only if separately allowed; no reuse |
-| QUARANTINE | File acquired lawfully; rights/use review pending | Isolated storage, hashing, inventory and non-substantive integrity checks |
+| DOWNLOAD-READY | Lawful download is permitted for this exact file/subset | Download once within approved limits, then hash and quarantine |\n| QUARANTINE | File acquired lawfully; rights/use review pending | Isolated storage, hashing, inventory and non-substantive integrity checks |
 | ANNOTATE-READY | Exact annotation/derivative permission confirmed | Annotate/prepare only within approved scope |
 | TEST-ONLY | Explicit evaluation permission; no training permission | Locked evaluation only; no tuning/model selection |
 | TRAIN-READY | Commercial AI-training rights and required derivative rights confirmed, privacy/provenance/technology checks pass | Approved training purpose only |
