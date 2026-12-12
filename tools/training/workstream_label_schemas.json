@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "status": "IMPLEMENTED_SCHEMA_NOT_DATA",
+  "note": "Label contracts only. These schemas do not grant data rights, authorize downloads, or imply training readiness.",
+  "workstreams": [
+    {
+      "id": "P01",
+      "product_id": "coconut-harvest-ai",
+      "task_type": "classification",
+      "modalities": [
+        "rgb",
+        "video"
+      ],
+      "label_fields": [
+        "bunch_stage",
+        "mixed_or_uncertain",
+        "occlusion",
+        "lighting"
+      ],
+      "enums": {
+        "bunch_stage": [
+          "young_green",
+          "mature_green",
+          "yellow",
+          "brown",
+          "mixed",
+          "uncertain"
+        ],
+        "mixed_or_uncertain": [
+          "yes",
+          "no"
+        ],
+        "occlusion": [
+          "none",
+          "partial",
+          "heavy"
+        ],
+        "lighting": [
+          "sunny",
+          "cloudy",
+          "shade",
+          "backlit",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "product_id": "coconut-harvest-ai",
+      "task_type": "localization_3d",
+      "modalities": [
+        "rgb",
+        "depth",
+        "lidar"
+      ],
+      "label_fields": [
+        "bbox_xyxy",
+        "center_xyz_m",
+        "position_uncertainty_m",
+        "calibration_id",
+        "visibility"
+      ],
+      "enums": {
+        "visibility": [
+          "visible",
+          "partial",
+          "occluded",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "product_id": "ai-home",
+      "task_type": "detection_segmentation",
+      "modalities": [
+        "rgb",
+        "depth",
+        "thermal"
+      ],
+      "label_fields": [
+        "hazard_class",
+        "severity",
+        "bbox_xyxy",
+        "mask_ref"
+      ],
+      "enums": {
+        "hazard_class": [
+          "spill",
+          "obstacle",
+          "smoke_fire_indicator",
+          "open_edge",
+          "blocked_path",
+          "other",
+          "none"
+        ],
+        "severity": [
+          "low",
+          "medium",
+          "high",
+          "critical",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "product_id": "ai-home",
+      "task_type": "navigation_state",
+      "modalities": [
+        "rgb",
+        "depth",
+        "odometry",
+        "imu"
+      ],
+      "label_fields": [
+        "traversability",
+        "surface_class",
+        "obstacle_present",
+        "pose_ref"
+      ],
+      "enums": {
+        "traversability": [
+          "free",
+          "blocked",
+          "uncertain"
+        ],
+        "surface_class": [
+          "floor",
+          "ramp",
+          "step",
+          "doorway",
+          "temporary_blockage",
+          "other",
+          "unknown"
+        ],
+        "obstacle_present": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "product_id": "sentinel",
+      "task_type": "terrain_classification",
+      "modalities": [
+        "rgb",
+        "video",
+        "depth",
+        "lidar"
+      ],
+      "label_fields": [
+        "terrain_class",
+        "obstacle_present",
+        "distance_m"
+      ],
+      "enums": {
+        "terrain_class": [
+          "firm_ground",
+          "loose_soil",
+          "grass",
+          "mud",
+          "gravel",
+          "rock",
+          "standing_water",
+          "ditch_edge",
+          "obstacle",
+          "unknown"
+        ],
+        "obstacle_present": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "product_id": "sentinel",
+      "task_type": "temporal_event",
+      "modalities": [
+        "imu",
+        "joint_telemetry",
+        "contact_sensor",
+        "video"
+      ],
+      "label_fields": [
+        "event_type",
+        "start_ms",
+        "end_ms",
+        "severity",
+        "recovery_outcome"
+      ],
+      "enums": {
+        "event_type": [
+          "slip",
+          "stumble",
+          "tilt",
+          "blocked_motion",
+          "recovery_attempt",
+          "stable",
+          "unstable",
+          "other"
+        ],
+        "severity": [
+          "low",
+          "medium",
+          "high",
+          "critical",
+          "unknown"
+        ],
+        "recovery_outcome": [
+          "recovered",
+          "not_recovered",
+          "not_applicable",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "product_id": "ai-nomad",
+      "task_type": "traversability",
+      "modalities": [
+        "rgb",
+        "depth",
+        "wheel_odometry",
+        "imu"
+      ],
+      "label_fields": [
+        "surface_class",
+        "traversability",
+        "obstacle_present",
+        "path_segment_id"
+      ],
+      "enums": {
+        "surface_class": [
+          "smooth_floor",
+          "carpet",
+          "threshold",
+          "ramp",
+          "curb",
+          "gravel",
+          "wet_indicator",
+          "obstacle",
+          "other",
+          "unknown"
+        ],
+        "traversability": [
+          "free",
+          "blocked",
+          "uncertain"
+        ],
+        "obstacle_present": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "product_id": "ai-nomad",
+      "task_type": "temporal_event",
+      "modalities": [
+        "wheel_odometry",
+        "motor_telemetry",
+        "imu",
+        "video"
+      ],
+      "label_fields": [
+        "event_type",
+        "start_ms",
+        "end_ms",
+        "wheel_id",
+        "severity",
+        "recovery_outcome"
+      ],
+      "enums": {
+        "event_type": [
+          "wheel_stall",
+          "slip",
+          "repeated_impact",
+          "overcurrent",
+          "overtemperature",
+          "blocked_wheel",
+          "tip_risk",
+          "other"
+        ],
+        "severity": [
+          "low",
+          "medium",
+          "high",
+          "critical",
+          "unknown"
+        ],
+        "recovery_outcome": [
+          "recovered",
+          "not_recovered",
+          "not_applicable",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "product_id": "global-suv",
+      "task_type": "temporal_detection_tracking",
+      "modalities": [
+        "rgb",
+        "video",
+        "lidar",
+        "radar",
+        "vehicle_state"
+      ],
+      "label_fields": [
+        "object_class",
+        "track_id",
+        "bbox_xyxy",
+        "distance_m",
+        "occlusion",
+        "hazard_event"
+      ],
+      "enums": {
+        "object_class": [
+          "vehicle",
+          "pedestrian",
+          "cyclist",
+          "animal",
+          "debris",
+          "road_edge",
+          "water",
+          "other"
+        ],
+        "occlusion": [
+          "none",
+          "partial",
+          "heavy"
+        ],
+        "hazard_event": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "product_id": "global-suv",
+      "task_type": "evidence_conditioned_risk",
+      "modalities": [
+        "perception_outputs",
+        "vehicle_state",
+        "road_weather"
+      ],
+      "label_fields": [
+        "risk_level",
+        "evidence_refs",
+        "severity",
+        "outcome",
+        "uncertainty"
+      ],
+      "enums": {
+        "risk_level": [
+          "low",
+          "moderate",
+          "high",
+          "critical",
+          "unknown"
+        ],
+        "severity": [
+          "low",
+          "medium",
+          "high",
+          "critical",
+          "unknown"
+        ],
+        "outcome": [
+          "no_event",
+          "near_miss",
+          "hazard",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "product_id": "step-through-scooter",
+      "task_type": "regression",
+      "modalities": [
+        "rgb",
+        "video",
+        "depth",
+        "vehicle_geometry"
+      ],
+      "label_fields": [
+        "measured_depth_cm",
+        "camera_pose_ref",
+        "reference_marker",
+        "visibility",
+        "out_of_range"
+      ],
+      "enums": {
+        "visibility": [
+          "clear",
+          "partial",
+          "poor",
+          "unknown"
+        ],
+        "out_of_range": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "product_id": "step-through-scooter",
+      "task_type": "action_conditioned_prediction",
+      "modalities": [
+        "video",
+        "vehicle_state",
+        "imu"
+      ],
+      "label_fields": [
+        "action_type",
+        "prediction_horizon_ms",
+        "future_state",
+        "hazard_flag",
+        "uncertainty"
+      ],
+      "enums": {
+        "action_type": [
+          "brake",
+          "accelerate",
+          "steer_left",
+          "steer_right",
+          "coast",
+          "other"
+        ],
+        "future_state": [
+          "stable",
+          "unstable",
+          "stopped",
+          "moving",
+          "unknown"
+        ],
+        "hazard_flag": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      }
+    }
+  ]
+}
