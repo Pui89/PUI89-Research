@@ -93,8 +93,13 @@ class CpuKnnAdapter:
         near=sorted(model["records"],key=lambda r:sum((a-b)**2 for a,b in zip(x,r["x"])))[:model["k"]]
         if self.task=="regression": return sum(r["y"] for r in near)/len(near)
         votes={}
-        for r in near: votes[r["y"]]=votes.get(r["y"],0)+1
-        return sorted(votes,key=lambda y:(-votes[y],str(y)))[0]
+        nearest_distance={}
+        for r in near:
+            distance=sum((a-b)**2 for a,b in zip(x,r["x"]))
+            votes[r["y"]]=votes.get(r["y"],0)+1
+            nearest_distance[r["y"]]=min(distance,nearest_distance.get(r["y"],float("inf")))
+        # Resolve equal vote counts by the closest supporting neighbour, then label.
+        return sorted(votes,key=lambda y:(-votes[y],nearest_distance[y],str(y)))[0]
     def evaluate(self, model_artifact, test_records, metrics):
         rows=self._rows(test_records)
         if not rows: raise PipelineBlocked(f"{self.family}:nonempty_test_split_required")
