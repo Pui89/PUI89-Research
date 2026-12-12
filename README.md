@@ -256,3 +256,5 @@ Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences,
 - Added `tools/shared_ai_core/media_preprocessing.py`: optional OpenCV local video decode/frame sampling; deterministic CPU frame features; reviewed clip-interval label alignment; image + integer-mask pairing; SHA-256; causal temporal windows with separately reviewed future labels; deterministic group-level train/validation/test splits and leakage audit.
 - Raw-media readers require optional OpenCV in the execution environment. No dependency installation, dataset acquisition, secure upload, real-data approval or training was performed.
 - The preprocessing/test suite is committed but has NOT YET BEEN EXECUTED in the repository runtime.
+
+- Added a JSON CLI: `python -m tools.shared_ai_core.cpu_experiment_cli --input experiment.json --output report.json`; real-data runs remain gated and the committed CLI tests have not yet been executed.
