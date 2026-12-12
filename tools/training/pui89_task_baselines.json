@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "synthetic-only smoke routes; not real product training",
+  "workstreams": {
+    "P01": {
+      "product": "Coconut Harvest AI",
+      "task": "maturity classification and instance signal baseline",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P02": {
+      "product": "Coconut Harvest AI",
+      "task": "3D localization numeric regression wiring",
+      "starter_mode": "regression",
+      "raw_perception_status": "not_implemented"
+    },
+    "P03": {
+      "product": "AI HOME",
+      "task": "identity-free hazard classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P04": {
+      "product": "AI HOME",
+      "task": "navigation state classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P05": {
+      "product": "PUI89 Sentinel",
+      "task": "terrain and slip classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P06": {
+      "product": "PUI89 Sentinel",
+      "task": "stability event classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P07": {
+      "product": "AI NOMAD",
+      "task": "traversability classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P08": {
+      "product": "AI NOMAD",
+      "task": "wheel terrain failure classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P09": {
+      "product": "PUI89 AI Global SUV",
+      "task": "temporal road risk regression wiring",
+      "starter_mode": "regression",
+      "raw_perception_status": "not_implemented"
+    },
+    "P10": {
+      "product": "PUI89 AI Global SUV",
+      "task": "evidence-conditioned risk classification wiring",
+      "starter_mode": "classification",
+      "raw_perception_status": "not_implemented"
+    },
+    "P11": {
+      "product": "PUI89 AI Step-Through Scooter",
+      "task": "flood depth regression wiring",
+      "starter_mode": "regression",
+      "raw_perception_status": "not_implemented"
+    },
+    "P12": {
+      "product": "PUI89 AI Step-Through Scooter",
+      "task": "future state regression wiring",
+      "starter_mode": "regression",
+      "raw_perception_status": "not_implemented"
+    }
+  }
+}
