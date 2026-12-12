@@ -138,7 +138,7 @@ def audit_dataset(asset_rows):
     """P11 deterministic audit; does not infer copyright or legal rights from URLs."""
     import hashlib
     required=("asset_id","sha256","source_url","origin_country","controller","license_id",
-              "commercial_training_rights","privacy_review","annotation_version","split")
+              "commercial_training_rights","privacy_review","technology_dependency_review","annotation_version","split")
     seen={}; errors=[]; rows=list(asset_rows)
     for i,row in enumerate(rows):
         missing=[k for k in required if row.get(k) in (None,"")]
@@ -148,8 +148,14 @@ def audit_dataset(asset_rows):
             errors.append({"row":i,"error":"invalid_sha256"}); continue
         if row["commercial_training_rights"] is not True: errors.append({"row":i,"error":"commercial_training_rights_not_pass"})
         if row["privacy_review"] is not True: errors.append({"row":i,"error":"privacy_review_not_pass"})
-        if row["origin_country"].strip().lower() in {"china","cn","prc"} or row.get("controller_country","").strip().lower() in {"china","cn","prc"}:
-            errors.append({"row":i,"error":"prohibited_technology_origin_or_control_requires_manual_scope_review"})
+        # Media/data origin is recorded, not automatically rejected. The PUI89 exclusion
+        # applies to technology dependencies and their controlling entities.
+        dep_countries=[str(x).strip().lower() for x in row.get("technology_dependency_origin_countries",[])]
+        dep_controller=str(row.get("technology_controller_country","")).strip().lower()
+        if any(x in {"china","cn","prc"} for x in dep_countries) or dep_controller in {"china","cn","prc"}:
+            errors.append({"row":i,"error":"prohibited_china_origin_or_controlled_technology_dependency"})
+        if row.get("technology_dependency_review") is not True:
+            errors.append({"row":i,"error":"technology_dependency_review_not_pass"})
         if digest in seen: errors.append({"row":i,"error":"duplicate_sha256","duplicate_of":seen[digest]})
         else: seen[digest]=i
     split_assets={}
