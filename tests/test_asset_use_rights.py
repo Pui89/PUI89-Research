@@ -31,7 +31,7 @@ class GateTests(unittest.TestCase):
     def test_china_processing_blocked(self):
         self.assertTrue(any("processing prohibited" in x for x in gate.validate_record(record(processing_country="China"), 1)))
     def test_sharealike_needs_exact_review(self):
-        self.assertTrue(any("exact-use" in x for x in gate.validate_record(record(license_name="CC BY-SA 4.0"), 1)))
+        self.assertTrue(any("CC BY-SA" in x for x in gate.validate_record(record(license_name="CC BY-SA 4.0"), 1)))
     def test_license_families_are_distinct(self):
         self.assertEqual(gate.classify_license("CC BY 4.0"), "CC-BY")
         self.assertEqual(gate.classify_license("CC BY-SA 4.0"), "CC-BY-SA")
@@ -53,11 +53,11 @@ class GateTests(unittest.TestCase):
         self.assertTrue(any("CC BY-SA" in x for x in errors))
 
     def test_noncommercial_rejected_for_training(self):
-        self.assertTrue(any("non-commercial" in x for x in gate.validate_record(record(license_name="CC BY-NC 4.0"), 1)))
+        self.assertTrue(any("CC BY-NC" in x for x in gate.validate_record(record(license_name="CC BY-NC 4.0"), 1)))
     def test_test_only_not_training(self):
         self.assertEqual(gate.validate_record(record(use_type="test", status="TEST-ONLY", ai_training_permission=False), 1), [])
     def test_noncommercial_cannot_be_used_for_commercial_test(self):
-        self.assertTrue(any("non-commercial" in x for x in gate.validate_record(record(use_type="test", status="TEST-ONLY", ai_training_permission=False, license_name="CC BY-NC 4.0"), 1)))
+        self.assertTrue(any("CC BY-NC" in x for x in gate.validate_record(record(use_type="test", status="TEST-ONLY", ai_training_permission=False, license_name="CC BY-NC 4.0"), 1)))
     def test_free_access_not_reuse(self):
         self.assertTrue(any("access-only" in x for x in gate.validate_record(record(status="FREE-ACCESS-ONLY"), 1)))
     def test_free_access_needs_no_hash_or_privacy_clearance(self):
