@@ -13,7 +13,7 @@ class TaskAdapterTests(unittest.TestCase):
     def test_p11_audit_fails_closed_on_missing_rights_and_origin(self):
         report=audit_dataset([{"asset_id":"a","sha256":"a"*64,"source_url":"https://example.org/a",
           "origin_country":"France","controller":"Org","license_id":"CC-BY-4.0",
-          "commercial_training_rights":False,"privacy_review":True,"annotation_version":"v1","split":"TRAIN"}])
+          "commercial_training_rights":False,"privacy_review":True,"technology_dependency_review":True,"technology_dependency_origin_countries":[],"technology_controller_country":"France","annotation_version":"v1","split":"TRAIN"}])
         self.assertEqual(report["status"],"BLOCKED")
     def test_p11_is_not_misrepresented_as_neural_training(self):
         with self.assertRaises(NonTrainableTaskError):
