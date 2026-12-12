@@ -7,7 +7,7 @@ or network downloads are used.
 """
 from __future__ import annotations
 from collections import defaultdict
-from math import sqrt
+from math import exp
 from .backend_registry import BackendDescriptor, BackendRegistry
 from .pipeline_contracts import PipelineBlocked
 
@@ -40,6 +40,27 @@ def _macro_f1(y_true, y_pred):
         denom=2*tp+fp+fn
         scores.append((2*tp/denom) if denom else 0.0)
     return sum(scores)/len(scores) if scores else 0.0
+
+def _confidence(model, feature):
+    keys=list(model["centroids"])
+    distances=[_distance(feature,model["centroids"][key]) for key in keys]
+    base=min(distances)
+    weights=[exp(-(d-base)) for d in distances]
+    total=sum(weights)
+    return max(weights)/total if total else 0.0
+
+def _expected_calibration_error(confidences, correct, bins=10):
+    total=len(confidences)
+    if not total: return 0.0
+    error=0.0
+    for index in range(bins):
+        low=index/bins; high=(index+1)/bins
+        selected=[i for i,c in enumerate(confidences) if (c>=low and (c<high or index==bins-1 and c<=high))]
+        if selected:
+            avg_conf=sum(confidences[i] for i in selected)/len(selected)
+            avg_acc=sum(1.0 if correct[i] else 0.0 for i in selected)/len(selected)
+            error += len(selected)/total*abs(avg_conf-avg_acc)
+    return error
 
 def _examples(family, records):
     rows=[]
@@ -104,8 +125,11 @@ class CpuCentroidClassifier:
         for label in labels:
             support=sum(v==label for v in y)
             per_class[str(label)]={"recall":sum(a==label and b==label for a,b in zip(y,pred))/support if support else 0.0,"support":support}
-        result={"sample_count":len(y),"accuracy":sum(a==b for a,b in zip(y,pred))/len(y),
-                "macro_f1":_macro_f1(y,pred),"per_class":per_class}
+        correct=[a==b for a,b in zip(y,pred)]
+        confidences=[_confidence(model_artifact,x) for x,_ in rows]
+        result={"sample_count":len(y),"accuracy":sum(correct)/len(y),
+                "macro_f1":_macro_f1(y,pred),"per_class":per_class,
+                "expected_calibration_error":_expected_calibration_error(confidences,correct)}
         if self.family=="segmentation":
             ious=[]
             for label in labels:
