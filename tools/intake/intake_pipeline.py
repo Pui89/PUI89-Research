@@ -59,9 +59,14 @@ def validate_asset(asset):
             errors.append("blocked:test_only_permission_not_verified")
         if asset.get("training_permission") == "verified":
             errors.append("review:test_only_training_permission_conflict")
+        if asset.get("training_job_id"):
+            errors.append("blocked:test_only_asset_cannot_train")
     if asset.get("license_id") in LICENSES_REQUIRING_SEPARATE_REVIEW:
-        if asset.get("license_obligations_review") != "completed":
+        if asset.get("license_obligations_review") not in {"completed", "approved"}:
             errors.append("blocked:license_specific_obligations_not_reviewed")
+    if asset.get("license_id") == "CC-BY-NC":
+        if asset.get("separate_commercial_permission") != "verified":
+            errors.append("blocked:cc_by_nc_requires_separate_commercial_permission")
     if asset.get("status") == "TRAIN-READY":
         for field in (
             "access_permission", "training_permission", "commercial_use_permission",
