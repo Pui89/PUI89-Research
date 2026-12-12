@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0",
+  "title": "PUI89 12-topic eight-stage execution tracker",
+  "status": "IMPLEMENTATION_TRACKER_INITIALIZED_NO_REAL_DATA_EXECUTION",
+  "repository": "Pui89/PUI89-Research",
+  "branch": "feature/global-real-media-intake-policy-v2",
+  "policy": {
+    "eight_stages": [
+      "DISCOVER",
+      "PREVIEW",
+      "RIGHTS_GATE",
+      "INTAKE",
+      "ANNOTATION",
+      "TRAIN",
+      "INFERENCE",
+      "EVALUATION"
+    ],
+    "no_training_before": "Rights Gate PASS + Founder download approval + quarantine SHA256 + annotation QC/split + Founder training approval + approved zero-cost backend",
+    "commercial_use_required": true,
+    "ai_training_permission_required": true,
+    "adaptation_permission_required": true,
+    "private_quarantine_required": true,
+    "cpu_first": true,
+    "paid_compute_allowed": false,
+    "china_real_media_exception": "Allowed for asset-level review only; China-controlled ownership, control or processing remains blocked; no exception for hardware/models/software/cloud/technology.",
+    "kaggle_allowed": false,
+    "main_branch_changes_allowed": false,
+    "unapproved_actions_allowed": false
+  },
+  "counts": {
+    "canonical_topics": 12,
+    "candidate_source_leads_recorded": 4,
+    "previewed_assets": 0,
+    "rights_gate_pass": 0,
+    "assets_quarantined": 0,
+    "annotation_qc_pass": 0,
+    "real_data_training_runs": 0,
+    "unseen_real_inference_runs": 0,
+    "real_data_evaluation_reports": 0,
+    "validated_topics": 0
+  },
+  "stage_definitions": {
+    "DISCOVER": "Search worldwide and record source/publisher/item URL, modality, provenance and owner/controller/processing jurisdiction.",
+    "PREVIEW": "Inspect sample/metadata/schema/quality without bulk acquisition; store evidence.",
+    "RIGHTS_GATE": "Verify item-level commercial, AI-training and adaptation rights, privacy, provenance and jurisdiction; only PASS proceeds.",
+    "INTAKE": "Founder-approved download to private quarantine; compute SHA-256 and chain-of-custody record.",
+    "ANNOTATION": "Canonical labels, annotation guide, expert adjudication, QC and leakage-safe frozen splits.",
+    "TRAIN": "Approved real data + Founder approval + approved zero-cost backend; CPU baseline first.",
+    "INFERENCE": "Run frozen unseen test/OOD data; store predictions, confidence, abstention, latency and errors.",
+    "EVALUATION": "Per-topic reproducible metrics, uncertainty, failure analysis and expert review."
+  },
+  "topics": [
+    {
+      "topic_id": "P01",
+      "title": "Coconut maturity / bunch-state perception",
+      "owner_product_id": "coconut-harvest-ai",
+      "task_type": "classification",
+      "stages": {
+        "DISCOVER": {
+          "status": "CANDIDATE_LEADS_RECORDED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Preview RawRipe and Roboflow item records; verify underlying image rights and creator authority before any download.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P02",
+      "title": "Coconut bunch 3D localization",
+      "owner_product_id": "coconut-harvest-ai",
+      "task_type": "localization_3d",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P03",
+      "title": "Identity-free indoor hazard perception",
+      "owner_product_id": "ai-home",
+      "task_type": "detection_segmentation",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P04",
+      "title": "Indoor navigation state",
+      "owner_product_id": "ai-home",
+      "task_type": "navigation_state",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P05",
+      "title": "Sentinel terrain classification",
+      "owner_product_id": "sentinel",
+      "task_type": "terrain_classification",
+      "stages": {
+        "DISCOVER": {
+          "status": "CANDIDATE_LEADS_RECORDED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Preview ForestTrav and TerrainSense records; verify exact file-level rights, provenance and controller/processing jurisdiction before any download.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P06",
+      "title": "Sentinel stability / recovery events",
+      "owner_product_id": "sentinel",
+      "task_type": "temporal_event",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P07",
+      "title": "NOMAD traversability",
+      "owner_product_id": "ai-nomad",
+      "task_type": "traversability",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P08",
+      "title": "NOMAD wheel / terrain failure events",
+      "owner_product_id": "ai-nomad",
+      "task_type": "temporal_event",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P09",
+      "title": "SUV temporal road hazard detection",
+      "owner_product_id": "global-suv",
+      "task_type": "temporal_detection_tracking",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P10",
+      "title": "SUV evidence-conditioned risk",
+      "owner_product_id": "global-suv",
+      "task_type": "evidence_conditioned_risk",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P11",
+      "title": "Scooter flood-depth estimation",
+      "owner_product_id": "step-through-scooter",
+      "task_type": "regression",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    },
+    {
+      "topic_id": "P12",
+      "title": "Scooter action-conditioned future state",
+      "owner_product_id": "step-through-scooter",
+      "task_type": "action_conditioned_prediction",
+      "stages": {
+        "DISCOVER": {
+          "status": "SEARCH_PLAN_DEFINED",
+          "evidence": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "decision": "HOLD_UNTIL_ITEM_LEVEL_REVIEW",
+          "evidence": []
+        },
+        "INTAKE": {
+          "status": "BLOCKED_PENDING_RIGHTS_PASS_AND_FOUNDER_APPROVAL",
+          "files": 0,
+          "sha256_records": 0,
+          "evidence": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "expert_qc_pass": false,
+          "evidence": []
+        },
+        "TRAIN": {
+          "status": "BLOCKED_NO_TRAIN_READY_REAL_DATA_OR_APPROVED_BACKEND",
+          "runs": 0,
+          "evidence": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "unseen_real_samples": 0,
+          "evidence": []
+        },
+        "EVALUATION": {
+          "status": "PROTOCOL_DEFINED_NOT_EVALUATED",
+          "reports": 0,
+          "expert_review": false,
+          "evidence": []
+        }
+      },
+      "next_action": "Discover at least two candidate publishers; preview metadata and sample assets; do not download until Rights Gate PASS.",
+      "last_updated": "2026-12-13"
+    }
+  ]
+}
