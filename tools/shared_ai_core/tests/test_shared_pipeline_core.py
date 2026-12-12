@@ -5,7 +5,7 @@ from tools.shared_ai_core.pipeline_contracts import PipelineBlocked
 from tools.shared_ai_core.sensor_fusion import synchronize
 from tools.shared_ai_core.experiment_runner import prepare_experiment
 class SharedPipelineTests(unittest.TestCase):
- def test_registry_covers_six_families_twelve_topics_six_products(self): self.assertEqual(validate_registry(),{"pipeline_families":6,"workstreams":12,"products":6})
+ def test_registry_covers_six_families_twelve_topics_six_products(self): self.assertEqual(validate_registry(),{"pipeline_families":7,"workstreams":12,"products":6})
  def test_routes_use_shared_families(self): self.assertIn("video",get_route("P09").pipeline_families); self.assertIn("temporal",get_route("P12").pipeline_families)
  def test_video_frame_metadata(self): self.assertEqual(run_metadata_pipeline("video",[{"uri":"synthetic://frame1","timestamp_ms":0}],synthetic_smoke=True).output_count,1)
  def test_segmentation_requires_mask_and_label_map(self):

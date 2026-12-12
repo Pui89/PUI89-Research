@@ -39,7 +39,7 @@ class ExtendedAdapterTests(unittest.TestCase):
         result=adapter.evaluate(model,[row(0,"a"),row(9,"b")],())
         self.assertGreaterEqual(result["accuracy"],0.5)
     def test_model_intake_pass_and_china_reject(self):
-        base={"model_id":"m","revision":"v1","source_url":"https://example.org/model","license_id":"MIT","commercial_use":True,"source_country":"US","control_country":"US","processing_country":"US","weights_sha256":"a"*64,"code_sha256":"b"*64}
+        base={"model_id":"m","revision":"v1","source_url":"https://example.org/model","weights_license_id":"MIT","code_license_id":"Apache-2.0","commercial_use":True,"source_country":"US","control_country":"US","processing_country":"US","weights_sha256":"a"*64,"code_sha256":"b"*64,"provenance_evidence_ref":"evidence://test"}
         self.assertEqual(screen_model_candidate(base)["status"],"PASS")
         self.assertEqual(screen_model_candidate({**base,"control_country":"CN"})["status"],"REJECT")
 

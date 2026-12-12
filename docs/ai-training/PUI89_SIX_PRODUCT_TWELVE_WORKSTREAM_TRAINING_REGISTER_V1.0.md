@@ -21,3 +21,11 @@
 - Real-world data ingestion/training/evaluation: NOT STARTED.
 - Model adapters for raw RGB/video/depth/LiDAR/IMU/temporal inputs: NOT IMPLEMENTED.
 - Never mark a real product task as TRAINED or VALIDATED from synthetic tests.
+
+
+## Updated implementation register — 13 December 2026
+- Shared AI Core now has seven registered families: Video, Segmentation, Temporal, Depth, LiDAR, ROS Bag-derived features and Sensor Fusion.
+- Classical CPU baselines and a pure-Python MLP backend are implemented for numeric feature records. These are research baselines, not product-ready deep perception models.
+- The synthetic harness is designed to execute all 12 routes under both backend modes. Execution status: NOT YET RUN in repository runtime.
+- Real dataset inventory approved for training: 0 confirmed in this update.
+- Real-data training and evaluation: NOT STARTED; Founder/legal/provenance/privacy/origin/compute gates remain CLOSED.

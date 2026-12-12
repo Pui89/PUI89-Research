@@ -191,9 +191,9 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 
 
 
-## Shared AI Core — Six Reusable Pipeline Families
+## Shared AI Core — Seven Reusable Pipeline Families
 
-- [Six Pipeline Families v1.0](docs/ai-training/PUI89_SHARED_AI_CORE_SIX_PIPELINE_FAMILIES_V1.0.md) — Video, Segmentation, Temporal, Depth, LiDAR and ROS Bag shared across six products and P01–P12.
+- [Seven Pipeline Families v1.0](docs/ai-training/PUI89_SHARED_AI_CORE_SIX_PIPELINE_FAMILIES_V1.0.md) — Video, Segmentation, Temporal, Depth, LiDAR, ROS Bag and Sensor Fusion shared across six products and P01–P12.
 - [Six-family annotation workflow templates](docs/ai-training/PUI89_ANNOTATION_WORKFLOWS_SIX_FAMILIES_V1.0.json).
 - Implementation: tools/shared_ai_core/ (pipeline contracts, P01–P12 registry, metadata runtime, sensor-fusion synchronization, optional ROS 2 adapter, backend registry and experiment dispatcher).
 - Synthetic-only contract regression checks are separate from real-data training. No production model weights or real-data results are claimed.
@@ -258,3 +258,12 @@ Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences,
 - The preprocessing/test suite is committed but has NOT YET BEEN EXECUTED in the repository runtime.
 
 - Added a JSON CLI: `python -m tools.shared_ai_core.cpu_experiment_cli --input experiment.json --output report.json`; real-data runs remain gated and the committed CLI tests have not yet been executed.
+
+
+### CPU model implementation update — 13 December 2026
+
+- Added Depth, LiDAR, ROS Bag-derived feature and Sensor Fusion CPU adapters; added a pure-Python MLP backend and model metadata intake screening.
+- Added a synthetic execution harness for all 12 workstreams and both classical/MLP backends: `python -m tools.shared_ai_core.synthetic_all_workstreams`.
+- Added full test coverage for the seven-family registry, model intake and P01–P12 synthetic route execution. **The newly added suite has not yet been executed in a repository runtime.**
+- No real media/model binaries were acquired; no real-data training or real-data evaluation was performed. ROS Bag CDR extraction requires a compatible ROS 2 runtime and does not claim typed message decoding.
+- The real-data gate remains CLOSED. No Actions, main-branch changes, merge or deployment were performed.

@@ -1,8 +1,8 @@
-"""Shared pipeline contracts for six modality families; no vendor SDK required."""
+"""Shared pipeline contracts for seven modality/model families; no vendor SDK required."""
 from dataclasses import dataclass, asdict
 from typing import Any
 
-PIPELINE_FAMILIES = ("video", "segmentation", "temporal", "depth", "lidar", "rosbag")
+PIPELINE_FAMILIES = ("video", "segmentation", "temporal", "depth", "lidar", "rosbag", "sensor_fusion")
 
 @dataclass(frozen=True)
 class AssetRef:
