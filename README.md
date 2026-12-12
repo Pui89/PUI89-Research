@@ -208,3 +208,11 @@ Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences,
 - [Wave 05 metadata intake and rights-screening records](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md#metadata-intake--wave-05-12-december-2026).
 - [Machine-readable Wave 05 intake ledger](datasets/intake/metadata_intake_wave05.csv).
 - Four source records entered; **zero binary datasets acquired and zero newly training-approved datasets**. Conditional/HOLD states remain in force until rights, origin/control, privacy and file-level checks pass.
+
+
+### Wave 06 — Global source screening (12 December 2026)
+
+- [Wave 06 source screening and decisions](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md#global-source-screening--wave-06-12-december-2026).
+- [Machine-readable Wave 06 intake ledger](datasets/intake/metadata_intake_wave06.csv).
+- Five new leads screened: GrandTour, Kled Consumer Dashcam, Visaitech Mixed-Traffic, CROWD and MOTOR. One is metadata-only, three remain HOLD, and MOTOR is rejected under its non-commercial licence.
+- **No Wave 06 binary media acquired, hashed or approved for training.** PR #73 remains a Draft and unmerged pending Founder approval.
