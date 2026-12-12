@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "report_id": "PUI89-INTAKE-TEST-2026-12-12-01",
+  "executed_at_utc": "2026-12-12",
+  "execution_environment": {
+    "python": "3.13.5",
+    "platform": "Linux x86_64",
+    "execution": "isolated ChatGPT Python runtime",
+    "github_actions": "not invoked"
+  },
+  "scope": "intake_pipeline validator and intake gate unit tests",
+  "test_file": "tools/intake/tests/test_intake_pipeline.py",
+  "test_count": 6,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "result": "PASS",
+  "coverage": [
+    "FREE-ACCESS-ONLY cannot be copied into training",
+    "TEST-ONLY cannot enter training job",
+    "China capture origin is blocked",
+    "CC BY-SA requires license obligations review",
+    "CC BY-NC requires separate verified commercial permission",
+    "training manifest requires Founder approval"
+  ],
+  "limitations": [
+    "Executed against an isolated copy of the fetched branch logic and matching test cases, not as a GitHub Actions run.",
+    "No real dataset binaries were acquired or processed in this test run.",
+    "No real-data training or product-performance evaluation was performed."
+  ],
+  "status": "LOCAL_TEST_EXECUTION_PASS_GITHUB_CI_NOT_RUN"
+}
