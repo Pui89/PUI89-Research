@@ -13,3 +13,16 @@ class BackendGateTests(unittest.TestCase):
    descriptor=type("D",(),{"family":"video","backend_id":"fake","commercial_use_verified":False,"origin_control_verified":True,"model_revision":"1","model_license":"MIT"})()
   with self.assertRaises(PipelineBlocked): BackendRegistry().register(Fake())
 if __name__=="__main__": unittest.main()
+
+from tools.training.training_gate import validate_training_manifest_data
+class TrainingManifestGateTests(unittest.TestCase):
+ def test_missing_founder_approval_blocks(self):
+  self.assertIn("founder_approval",validate_training_manifest_data({}))
+ def test_non_train_ready_asset_blocks(self):
+  data={k:True for k in ("rights_reviewed","commercial_ml_cleared","asset_provenance_reviewed","privacy_reviewed","training_approved","founder_approval","annotation_approved","split_approved","origin_control_passed","zero_cost_compute_approved")}
+  data["files"]=[{"status":"HOLD","sha256":"a"*64,"commercial_use_permission":"verified","training_permission":"verified"}]
+  self.assertIn("file_0_not_train_ready",validate_training_manifest_data(data))
+ def test_china_processing_blocks(self):
+  data={k:True for k in ("rights_reviewed","commercial_ml_cleared","asset_provenance_reviewed","privacy_reviewed","training_approved","founder_approval","annotation_approved","split_approved","origin_control_passed","zero_cost_compute_approved")}
+  data["files"]=[{"status":"TRAIN-READY","sha256":"a"*64,"commercial_use_permission":"verified","training_permission":"verified","processing_country":"China"}]
+  self.assertIn("file_0_prohibited_processing_country",validate_training_manifest_data(data))
