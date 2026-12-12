@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "products": 6,
+  "topics": 12,
+  "workstreams": 72,
+  "intake_routes": 7,
+  "intake_enabled_workstreams": 72,
+  "candidate_assets": 0,
+  "D2_D6_approved_assets": 0,
+  "D7_authorized_assets": 0,
+  "registered_model_adapters": 0,
+  "implemented_trainers": 0,
+  "real_data_training_runs": 0,
+  "evaluation_runs": 0,
+  "training_authorized": false,
+  "tests": "ADDED_NOT_RUN",
+  "status": "INTAKE_FRAMEWORK_IMPLEMENTED; DATA_AND_MODEL_EXECUTION_NOT_YET_AVAILABLE"
+}
