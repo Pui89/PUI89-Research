@@ -17,8 +17,8 @@
 
 Run only on an explicitly approved zero-cost execution host with sufficient disk space and network access. The script:
 - pins an immutable revision and one exact binary;
-- requires reviewer evidence IDs, country attestations and explicit Founder acquisition approval;
-- rejects China country declarations;
+- requires reviewer evidence IDs for rights, origin/control and code/dependencies; separate source, beneficial-owner, controller and processing-country attestations; and explicit Founder acquisition approval;
+- rejects China/PRC, mainland China, Hong Kong and Macau jurisdiction declarations, and obvious placeholder evidence values;
 - downloads to a content-addressed quarantine directory;
 - enforces a 2.5 GB hard transfer ceiling (publisher size is approximate), independently computes SHA-256 and deletes a mismatched file;
 - writes `QUARANTINED_NOT_TRAIN_READY`; it never opens a training job;
@@ -32,7 +32,9 @@ python tools/model_intake/download_pinned_model.py \
   --origin-control-review-id ORIGIN-CONTROL-REVIEW-ID \
   --source-country "Verified country" \
   --beneficial-owner-country "Verified country" \
+  --controller-country "Verified country" \
   --processing-country "Verified country" \
+  --code-dependency-review-id DEPENDENCY-REVIEW-ID \
   --founder-approval
 ```
 
