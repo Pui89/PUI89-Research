@@ -29,7 +29,7 @@
   },
   "counts": {
     "canonical_topics": 12,
-    "candidate_source_leads_recorded": 4,
+    "candidate_source_leads_recorded": 15,
     "previewed_assets": 0,
     "rights_gate_pass": 0,
     "assets_quarantined": 0,
@@ -157,7 +157,7 @@
       "task_type": "detection_segmentation",
       "stages": {
         "DISCOVER": {
-          "status": "SEARCH_PLAN_DEFINED",
+          "status": "CANDIDATE_LEADS_RECORDED",
           "evidence": []
         },
         "PREVIEW": {
@@ -207,7 +207,7 @@
       "task_type": "navigation_state",
       "stages": {
         "DISCOVER": {
-          "status": "SEARCH_PLAN_DEFINED",
+          "status": "CANDIDATE_LEADS_RECORDED",
           "evidence": []
         },
         "PREVIEW": {
@@ -357,7 +357,7 @@
       "task_type": "traversability",
       "stages": {
         "DISCOVER": {
-          "status": "SEARCH_PLAN_DEFINED",
+          "status": "CANDIDATE_LEADS_RECORDED",
           "evidence": []
         },
         "PREVIEW": {
@@ -407,7 +407,7 @@
       "task_type": "temporal_event",
       "stages": {
         "DISCOVER": {
-          "status": "SEARCH_PLAN_DEFINED",
+          "status": "CANDIDATE_LEADS_RECORDED",
           "evidence": []
         },
         "PREVIEW": {
