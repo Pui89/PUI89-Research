@@ -36,7 +36,7 @@ def main(argv=None):
     manifest=json.loads(args.manifest.read_text(encoding="utf-8"))
     result=run_pipeline(manifest,args.data_root,args.workstream_id,args.mode,args.target_key)
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\\n",encoding="utf-8")
+    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps({"status":result["status"],"workstream_id":args.workstream_id,
                       "input_media_count":result["input_media_count"],
                       "heldout_test_metrics":result["heldout_test_metrics"]},ensure_ascii=False))
