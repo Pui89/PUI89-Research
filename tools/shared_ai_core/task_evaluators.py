@@ -65,7 +65,7 @@ def evaluate_p03(rows):
         if math.isfinite(g) and math.isfinite(p) and g>0: errors.append((g,p))
     if not errors: raise ValueError("P03 has no valid positive metric-depth pairs")
     e=[p-g for g,p in errors]
-    return {"topic_id":"P03","valid_points":len(e),"mae_m":_mean([abs(x) for x in e]),"rmse_m":math.sqrt(_mean([x*x for x in e])),"abs_rel":_mean([abs(x)/g for g,(g,p) in zip(e,errors)])}
+    return {"topic_id":"P03","valid_points":len(e),"mae_m":_mean([abs(x) for x in e]),"rmse_m":math.sqrt(_mean([x*x for x in e])),"abs_rel":_mean([abs(p-g)/g for g,p in errors])}
 def evaluate_p04(rows, translation_tolerance_m=0.25, rotation_tolerance_deg=5.0):
     rows=_rows(rows,"rows"); te=[]; re=[]
     for r in rows:
