@@ -95,14 +95,28 @@ def validate(data: object, root: Path | None = None) -> list[str]:
             video_count += kind == "video_candidate"
 
         if root is not None:
-            candidate = root / Path(*PurePosixPath(rel).parts)
+            root_input = Path(root).absolute()
             try:
+                quarantine_root = root_input.resolve(strict=True)
+                candidate = quarantine_root / Path(*PurePosixPath(rel).parts)
+                # Reject symlinks in every path component below the quarantine root.
+                # Checking only candidate.is_symlink() misses symlinked parent folders.
+                current = candidate
+                symlink_component = False
+                while current != quarantine_root:
+                    if current.is_symlink():
+                        symlink_component = True
+                        break
+                    current = current.parent
                 resolved = candidate.resolve(strict=True)
-                resolved.relative_to(root.resolve(strict=True))
+                resolved.relative_to(quarantine_root)
             except (OSError, ValueError):
                 errors.append(f"file missing or escapes quarantine root: {rel}")
                 continue
-            if candidate.is_symlink() or not resolved.is_file():
+            if symlink_component:
+                errors.append(f"symlinked path component is not allowed: {rel}")
+                continue
+            if not resolved.is_file():
                 errors.append(f"not a regular, non-symlink file: {rel}")
                 continue
             if isinstance(size, int) and not isinstance(size, bool) and resolved.stat().st_size != size:
