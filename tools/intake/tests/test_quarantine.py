@@ -1,5 +1,6 @@
-import hashlib, json, tempfile, unittest
+import hashlib, json, tempfile, unittest, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from quarantine_binary import quarantine
 
 class QuarantineTests(unittest.TestCase):
