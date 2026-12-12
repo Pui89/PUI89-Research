@@ -46,8 +46,8 @@
 | Stage | Status |
 |---|---|
 | Global candidate discovery | IMPLEMENTED / Wave 73 candidates screened |
-| Offline binary quarantine utility | IMPLEMENTED on feature branch; local-only, NOT DEPLOYED |
-| Focused quarantine unit tests | 11/11 PASS in isolated cloud test run |
+| Offline binary quarantine utility | IMPLEMENTED in related Draft PR #90; local-only, NOT DEPLOYED |
+| Focused quarantine unit tests in PR #90 | 11/11 PASS in isolated cloud test run |
 | P01–P12 synthetic numeric smoke | 12/12 routes PASS; 4 test methods PASS |
 | Full repository / six-product test suites | NOT YET RUN |
 | Exact file inventory for new candidates | NOT YET VERIFIED |
