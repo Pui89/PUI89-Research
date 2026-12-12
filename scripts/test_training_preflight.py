@@ -102,8 +102,9 @@ class TrainingPreflightTests(unittest.TestCase):
     def test_china_controlled_model_technology_is_blocked(self):
         self.manifest["model"]["technology_origin_country"] = "China"
         self.manifest["model"]["china_controlled"] = True
-        self.assertIn("china_controlled_model_or_technology_not_permitted",
-                      validate_manifest(self.manifest, self.root)["errors"])
+        errors = validate_manifest(self.manifest, self.root)["errors"]
+        self.assertIn("china_origin_model_or_technology_not_permitted", errors)
+        self.assertIn("china_controlled_model_or_technology_not_permitted", errors)
 
 
 if __name__ == "__main__":
