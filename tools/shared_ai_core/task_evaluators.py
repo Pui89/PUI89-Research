@@ -98,12 +98,16 @@ def evaluate_p07(rows, bins=10):
         if idx: ece+=len(idx)/len(rows)*abs(_mean([conf[i] for i in idx])-_mean([correct[i] for i in idx]))
     risk=1-_mean(correct)
     return {"topic_id":"P07","ece":ece,"ood_auroc":_auc(scores,ood),"selective_risk":risk}
-def evaluate_p08(rows):
+def evaluate_p08(rows, clean_condition_id="clean"):
     rows=_rows(rows,"rows"); groups={}
     for r in rows:
         g=str(r["condition_id"]); groups.setdefault(g,[]).append(int(bool(r["correct"])))
     scores={g:_mean(v) for g,v in groups.items()}; vals=list(scores.values())
-    return {"topic_id":"P08","group_accuracy":scores,"worst_group_score":min(vals),"mean_group_score":_mean(vals),"relative_corruption_drop":max(vals)-min(vals)}
+    worst=min(vals); clean=scores.get(str(clean_condition_id))
+    relative_drop=max(0.0,(clean-worst)/clean) if clean is not None and clean>0 else None
+    return {"topic_id":"P08","group_accuracy":scores,"worst_group_score":worst,
+            "mean_group_score":_mean(vals),"relative_corruption_drop":relative_drop,
+            "clean_condition_id":str(clean_condition_id)}
 def evaluate_p09(rows):
     rows=_rows(rows,"rows"); action=[int(r["action_pred"])==int(r["action_true"]) for r in rows]
     tp=sum(bool(r["contact_pred"]) and bool(r["contact_true"]) for r in rows)
