@@ -15,7 +15,7 @@ def norm(value):
 
 def classify_license(value):
     """Classify licence families separately; do not collapse NC, SA, ND or custom."""
-    compact = re.sub(r"[\\s_-]+", "", str(value).upper())
+    compact = re.sub(r"[\s_-]+", "", str(value).upper())
     if "CUSTOM" in compact:
         return "CUSTOM"
     if "CC0" in compact or "PUBLICDOMAIN" in compact:
