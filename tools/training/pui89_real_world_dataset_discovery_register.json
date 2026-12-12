@@ -15,7 +15,7 @@
     "canonical_topics": 12,
     "native_workstreams": 12,
     "transfer_candidates": 60,
-    "candidate_sources": 11,
+    "candidate_sources": 15,
     "assets_found": 0,
     "assets_rights_passed": 0,
     "assets_train_ready": 0
@@ -197,8 +197,27 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P03-HAZARDS-ROBOTS",
+          "topic_id": "P03",
+          "publisher": "IDSIA / Hazards&Robots",
+          "url": "https://zenodo.org/records/7859211",
+          "modality": [
+            "rgb_frames",
+            "visual_anomaly_labels"
+          ],
+          "real_or_synthetic": "real robot corridor video frames",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://zenodo.org/records/7859211",
+          "reported_scope": "324,408 RGB frames; 20 anomaly classes; 145,470 normal and 178,938 anomalous frames.",
+          "access": "Zenodo open record; files total about 21.2 GB",
+          "decision": "CONDITIONAL",
+          "reason": "Publisher lists CC BY 4.0. Review embedded people/privacy, underlying image rights, class mapping to HOME hazards and exact asset provenance before use.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -233,8 +252,31 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P04-THUDPP",
+          "topic_id": "P04",
+          "publisher": "Tsinghua University authors / THUD++ via Zenodo",
+          "url": "https://zenodo.org/records/18459791",
+          "modality": [
+            "rgb",
+            "depth",
+            "point_cloud",
+            "camera_pose",
+            "imu",
+            "trajectory"
+          ],
+          "real_or_synthetic": "mixed; 8 real indoor scenes and 5 synthetic scenes; trajectory component synthetic",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://zenodo.org/records/18459791",
+          "reported_scope": "90,000+ RGB-D frames, 20M+ 2D/3D boxes, poses and IMU; 34.6 GB total.",
+          "access": "Zenodo open record; large RGB-D archive 20 GB",
+          "decision": "CONDITIONAL",
+          "reason": "Zenodo lists CC BY 4.0. Separate real scenes from synthetic scenes; confirm file manifest, privacy, exact labels and suitability for indoor navigation before use.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -443,6 +485,27 @@
           "decision": "CONDITIONAL",
           "reason": "Potential wheeled mobile-robot navigation/odometry source, but not suitcase-specific terrain or wheel-failure labels. Confirm item-level terms, provenance and task suitability.",
           "download_authorized": false
+        },
+        {
+          "source_id": "SRC-P07-THUDPP",
+          "topic_id": "P07",
+          "publisher": "Tsinghua University authors / THUD++ via Zenodo",
+          "url": "https://zenodo.org/records/18459791",
+          "modality": [
+            "rgb",
+            "depth",
+            "point_cloud",
+            "camera_pose",
+            "imu"
+          ],
+          "real_or_synthetic": "mixed; real indoor mobile-robot scenes plus synthetic emulator scenes",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://zenodo.org/records/18459791",
+          "reported_scope": "Real indoor RGB-D robot scenes with aligned depth, point clouds, camera intrinsics and 2D/3D labels.",
+          "access": "Zenodo open record; 34.6 GB total",
+          "decision": "CONDITIONAL",
+          "reason": "Potential wheeled robot perception/navigation benchmark only; not outdoor rough-terrain traversability. Confirm real-scene split, item provenance, privacy and label suitability.",
+          "download_authorized": false
         }
       ],
       "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
@@ -482,8 +545,28 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P08-WHEEL-MOUNTED-IMU",
+          "topic_id": "P08",
+          "publisher": "ANSFL / Wheel-Mounted Inertial Datasets (WMI)",
+          "url": "https://figshare.com/articles/dataset/Alostar_Passenger_Car_Dataset/27129999",
+          "modality": [
+            "wheel_imu",
+            "chassis_imu",
+            "ground_truth_trajectory"
+          ],
+          "real_or_synthetic": "real omnidirectional robot and passenger car recordings",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0000684686",
+          "reported_scope": "Five IMUs on an omnidirectional robot and nine on a passenger car; 490 minutes total recordings with ground-truth trajectory.",
+          "access": "Figshare v7 dataset; free public record",
+          "decision": "CONDITIONAL",
+          "reason": "CC BY 4.0 is reported by the NLM dataset catalogue. Confirm exact Figshare file licence and provenance; useful for wheel dynamics/slip research but does not provide PUI89 suitcase-specific failure labels.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
