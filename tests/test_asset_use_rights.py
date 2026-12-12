@@ -52,6 +52,14 @@ class GateTests(unittest.TestCase):
         errors=gate.validate_record(record(license_name="CC BY-SA 4.0"),1)
         self.assertTrue(any("CC BY-SA" in x for x in errors))
 
+    def test_outside_china_processing_description_is_not_blocked(self):
+        value=record(processing_country="NOT_PROCESSED; future processing must be outside China")
+        self.assertEqual(gate.validate_record(value,1), [])
+
+    def test_china_processing_location_is_blocked(self):
+        value=record(processing_country="Beijing, China")
+        self.assertTrue(any("China-based processing prohibited" in x for x in gate.validate_record(value,1)))
+
     def test_noncommercial_rejected_for_training(self):
         self.assertTrue(any("CC BY-NC" in x for x in gate.validate_record(record(license_name="CC BY-NC 4.0"), 1)))
     def test_test_only_not_training(self):
