@@ -249,3 +249,10 @@ Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences,
 - Added unit tests for each adapter and P01 dispatch. **These committed tests have not yet been executed in the repository runtime.**
 - These adapters train on numeric feature records; raw video decoding, image/pixel feature extraction, segmentation annotation generation, and temporal feature construction remain not implemented. No real data was trained.
 - Depth, LiDAR, ROS Bag and trainable Sensor Fusion adapters remain NOT IMPLEMENTED. PR #73 remains Draft and unmerged; no Actions or deployment were run.
+
+
+#### Wave 1A — local raw-media preprocessing and leakage-safe splits
+
+- Added `tools/shared_ai_core/media_preprocessing.py`: optional OpenCV local video decode/frame sampling; deterministic CPU frame features; reviewed clip-interval label alignment; image + integer-mask pairing; SHA-256; causal temporal windows with separately reviewed future labels; deterministic group-level train/validation/test splits and leakage audit.
+- Raw-media readers require optional OpenCV in the execution environment. No dependency installation, dataset acquisition, secure upload, real-data approval or training was performed.
+- The preprocessing/test suite is committed but has NOT YET BEEN EXECUTED in the repository runtime.
