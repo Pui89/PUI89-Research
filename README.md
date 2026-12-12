@@ -120,7 +120,7 @@ The latest repository activity confirms that the six-product register, environme
 These are proposed governance baselines. They do not establish product safety, certification, manufacturer acceptance, completed experiments or journal acceptance.
 
 
-## Master engineering baseline
+## World-class product, brand and certification roadmap\n\n- [World-Class Six-Product, Brand & Certification Roadmap v1.0](docs/PUI89_WORLD_CLASS_SIX_PRODUCT_BRAND_AND_CERTIFICATION_ROADMAP_V1.0.md) — six product differentiators, 12 research topics, shared engineering gates, product-specific conformity pathways, certification evidence packs and phased global launch strategy. This is a planning baseline, not evidence of certification.\n\n## Master engineering baseline
 
 - [PUI89 Master Engineering Baseline v1.0](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.md) — portfolio-wide engineering reference for the six active products, AI/perception task families, hardware and material requirements, evidence metrics, safety, validation and stage gates.
 - [ภาษาไทย](docs/PUI89_MASTER_ENGINEERING_BASELINE_V1.0.th.md).
