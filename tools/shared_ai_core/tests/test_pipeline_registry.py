@@ -29,7 +29,14 @@ class PipelineRegistryTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             family("unknown")
 
-    def test_all_topics_have_valid_family_routes(self):\n        for topic in TOPICS:\n            self.assertTrue(families_for_topic(topic))\n        self.assertIn("PF-01", families_for_topic("P05"))\n        with self.assertRaises(KeyError):\n            families_for_topic("P13")\n\n    def test_registry_invariants(self):
+    def test_all_topics_have_valid_family_routes(self):
+        for topic in TOPICS:
+            self.assertTrue(families_for_topic(topic))
+        self.assertIn("PF-01", families_for_topic("P05"))
+        with self.assertRaises(KeyError):
+            families_for_topic("P13")
+
+    def test_registry_invariants(self):
         validate_registry()
 
 if __name__ == "__main__":
