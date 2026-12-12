@@ -26,6 +26,11 @@
       "passed": 4,
       "failed": 0,
       "scope": "INT-055 exact-file records: download, annotate, test and train purposes"
+    },
+    "per_file_manifest_validation": {
+      "records_checked": 4,
+      "errors": 0,
+      "status": "PASS_FOR_DECLARED_RECORD_STRUCTURE_ONLY"
     }
   },
   "synthetic_smoke": {
@@ -61,7 +66,18 @@
     "physical_product_validation": "NOT_RUN",
     "real_training_authorized": false,
     "download_ready_candidates": 1,
-    "candidate_note": "INT-055 Coconutsfruits.jpg: CC0 1.0 exact file and original URL verified; download permission recorded, but binary transfer failed/not acquired; annotation/test/train remain HOLD pending actual file, hash, visual/privacy and QA review."
+    "candidate_note": "INT-055 Coconutsfruits.jpg: CC0 1.0 exact file and original URL verified; download permission recorded, but binary transfer failed/not acquired; annotation/test/train remain HOLD pending actual file, hash, visual/privacy and QA review.",
+    "int055_training_preflight": {
+      "status": "BLOCKED",
+      "blockers": [
+        "NOT_TRAIN_READY",
+        "ANNOTATION_HUMAN_QA_NOT_APPROVED",
+        "ALL_THREE_SPLITS_REQUIRED",
+        "EXPLICIT_TRAINING_APPROVAL_MISSING"
+      ],
+      "trainer_started": false,
+      "training_authorized": false
+    }
   },
   "portfolio_scope": {
     "q1_topics_total": 12,
