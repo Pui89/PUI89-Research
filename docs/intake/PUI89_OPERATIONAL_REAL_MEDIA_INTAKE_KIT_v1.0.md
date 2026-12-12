@@ -1,7 +1,7 @@
 # PUI89 Operational Real-Media Intake Kit
 **Version:** 1.0  
 **Date:** 2026-12-12  
-**Scope:** Six products × P01–P12 (72 workstreams)
+**Scope:** Six products × 12 Q1 topics total (two topics per product); 120 lower-level perception tasks are specified (20 per product, 10 per topic).
 
 ## Purpose
 This kit turns the global acquisition pathways into a repeatable intake operation. It accepts real images, real video, depth, LiDAR, thermal, IMU, GNSS, CAN/vehicle telemetry, robot state, force/contact, agricultural and environmental sensor records.

@@ -3,7 +3,7 @@
 **Status:** IMPLEMENTED as a documented intake pathway proposal; not yet a live external upload service or data acquisition.
 
 ## Objective
-Open lawful, zero-cost routes for original real-world images, video and raw sensor/machine data for all six PUI89 products and 12 research-topic slots per product (72 product-topic cells). Preserve original files and provenance. Synthetic fixtures are not real-world evidence.
+Open lawful, zero-cost routes for original real-world images, video and raw sensor/machine data for all six PUI89 products and 12 Q1 research topics total (two topics per product). The portfolio audit separately specifies 120 lower-level perception tasks (20 per product and 10 per topic). Preserve original files and provenance. Synthetic fixtures are not real-world evidence.
 
 ## Five acquisition channels
 1. **Open research repositories:** original institutional/author releases on repositories such as Zenodo, Mendeley Data, institutional repositories and project sites. Record DOI, version, rights statement, file inventory and exact file-level licence. A paper's open-access licence does not automatically license its supplementary media.
@@ -21,7 +21,7 @@ Open lawful, zero-cost routes for original real-world images, video and raw sens
 - **PUI89 AI Step-Through Scooter:** rider-perspective and vehicle-mounted road video, road surface/water/flood observations, depth where available, IMU, wheel speed/odometry, GNSS and braking/vehicle-state logs where lawfully collected; rider remains in control.
 
 ## 12-topic coverage
-The companion CSV creates 72 planning cells (six products × T01–T12). The 12 research-topic titles are not embedded in the current source register available to this implementation, so T01–T12 are explicitly placeholders. Map the approved Q1 titles to these slots before claiming topic coverage. Existing P01–P12 synthetic routes are two per product and are not a substitute for 72 topic-specific real-data plans.
+The companion CSV now contains 12 topic rows (P01–P12), mapped as two topics per product. The exact original Q1 title wording was not recovered from the available files; the task archetypes are retained as provisional mappings, not represented as the submitted paper titles. The portfolio audit specifies 120 lower-level perception tasks (20 per product, 10 per topic); those are task specifications, not 120 trained models.
 
 ## Intake gates
 - **G0 Discover:** source lead only; capture canonical URL, owner, country/origin, source type, modality, DOI/release and candidate topic mapping.

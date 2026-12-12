@@ -15,8 +15,27 @@ from pathlib import Path
 
 def load_schema(path: Path) -> dict:
     schema = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(schema, dict) or not isinstance(schema.get("tasks"), dict):
-        raise ValueError("schema must contain a tasks object")
+    if not isinstance(schema, dict):
+        raise ValueError("schema must be an object")
+    if not isinstance(schema.get("tasks"), dict):
+        workstreams = schema.get("workstreams")
+        if isinstance(workstreams, dict):
+            tasks = {}
+            for workstream_id, definition in workstreams.items():
+                if not isinstance(definition, dict):
+                    raise ValueError(f"workstream {workstream_id!r} must be an object")
+                task_name = definition.get("task")
+                labels = definition.get("labels")
+                if isinstance(labels, list) and labels:
+                    normalized = {"labels": labels, "bbox_required": False,
+                                  "workstream_id": workstream_id,
+                                  "required_fields": definition.get("fields", [])}
+                    tasks[workstream_id] = normalized
+                    if isinstance(task_name, str) and task_name:
+                        tasks[task_name] = normalized
+            schema["tasks"] = tasks
+        else:
+            raise ValueError("schema must contain tasks or P01-P12 workstreams")
     for task, definition in schema["tasks"].items():
         if not isinstance(definition, dict):
             raise ValueError(f"task {task!r} definition must be an object")
@@ -47,6 +66,24 @@ def validate_record(record: object, schema: dict, line_number: int) -> list[dict
         errors.append({"line": line_number, "code": "LABEL_NOT_IN_SCHEMA",
                        "field": "label", "value": label})
 
+    # Enforce the shared provenance fields when using the P01-P12 schema.
+    if isinstance(schema.get("common"), dict):
+        common_required = ("sample_id", "product_id", "workstream_id", "source_asset_id",
+                           "capture_group_id", "capture_timestamp", "source_country",
+                           "rights_record_id", "annotation_version", "annotator_id",
+                           "review_status", "split")
+        for field in common_required:
+            if field not in record or (field != "capture_timestamp" and
+                    (not isinstance(record.get(field), str) or not record[field].strip())):
+                errors.append({"line": line_number, "code": "MISSING_PROVENANCE_FIELD",
+                               "field": field})
+        if definition.get("workstream_id") and record.get("workstream_id") != definition["workstream_id"]:
+            errors.append({"line": line_number, "code": "WORKSTREAM_ID_MISMATCH"})
+        if record.get("split") not in ("train", "validation", "test"):
+            errors.append({"line": line_number, "code": "INVALID_SPLIT"})
+        if "depth_or_pointcloud_ref" in definition.get("required_fields", []) or "camera_intrinsics_ref" in definition.get("required_fields", []):
+            if not record.get("calibration_ref") and not record.get("camera_intrinsics_ref"):
+                errors.append({"line": line_number, "code": "CALIBRATION_REFERENCE_REQUIRED"})
     bbox = record.get("bbox")
     if definition.get("bbox_required", False) and bbox is None:
         errors.append({"line": line_number, "code": "BBOX_REQUIRED"})
