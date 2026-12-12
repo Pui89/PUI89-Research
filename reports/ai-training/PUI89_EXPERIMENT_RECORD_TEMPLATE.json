@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "PUI89-EXP-REPLACE",
+  "approved_topic": "P01",
+  "dataset_version": "DATASET-VERSION-REPLACE",
+  "model_name": "MODEL-NAME-REPLACE",
+  "model_version": "MODEL-COMMIT-OR-HASH-REPLACE",
+  "code_version": "CODE-COMMIT-REPLACE",
+  "environment": "ENVIRONMENT-AND-DEPENDENCIES-REPLACE",
+  "seed": 89,
+  "split_strategy": "GROUPED-SPLIT-REPLACE",
+  "leakage_controls": "documented",
+  "founder_approval": false,
+  "assets": [],
+  "annotation_protocol_id": "ANNOTATION-PROTOCOL-REPLACE",
+  "training_config": {},
+  "validation_metrics": {},
+  "test_metrics": {},
+  "error_analysis": "PENDING",
+  "robustness_analysis": "PENDING",
+  "calibration_analysis": "PENDING",
+  "limitations": [],
+  "reproducibility": {
+    "command": "REPLACE",
+    "dependency_lock_hash": "REPLACE",
+    "hardware": "REPLACE",
+    "logs_uri": "REPLACE",
+    "model_artifact_sha256": "REPLACE"
+  },
+  "status": "TEMPLATE_NOT_RUN"
+}
