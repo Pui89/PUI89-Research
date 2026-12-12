@@ -89,3 +89,14 @@ The existing `train_and_evaluate` dispatcher now runs a group-leakage audit befo
 - Temporal groups by `sequence_id`.
 
 Every group must appear in exactly one of train/validation/test, and all three splits must be populated. This supplements (does not replace) the file-level Founder/legal/privacy/provenance training manifest gate. Synthetic-only tests remain isolated from the real-data gate.
+
+
+## Command-line experiment entry point
+
+A standard-library JSON CLI is now available at `tools/shared_ai_core/cpu_experiment_cli.py`:
+
+```bash
+python -m tools.shared_ai_core.cpu_experiment_cli --input experiment.json --output report.json
+```
+
+The input JSON must include `workstream_id`, `family_records` keyed by family, and `training_manifest`. For synthetic-only smoke runs it must additionally set `real_data: false` and use the explicit synthetic-only manifest with an empty `files` array. Real runs default to `real_data: true` and remain blocked unless the complete real-data manifest passes. The CLI only runs locally in the repository's Python environment; no hosted execution has been started.
