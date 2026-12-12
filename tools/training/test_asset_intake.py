@@ -13,8 +13,17 @@ class AssetIntakeTests(unittest.TestCase):
         r=screen_asset_candidate(self.metadata())
         self.assertTrue(r["quarantine_eligible"]); self.assertFalse(r["training_eligible"])
         self.assertEqual(r["status"],"CONDITIONAL")
+    def test_china_origin_media_is_allowed_to_enter_asset_review(self):
+        m=self.metadata(); m["source_country"]="CN"
+        r=screen_asset_candidate(m)
+        self.assertTrue(r["quarantine_eligible"])
+        self.assertEqual(r["status"],"CONDITIONAL")
+        self.assertFalse(r["training_eligible"])
     def test_china_control_rejected(self):
         m=self.metadata(); m["beneficial_owner_country"]="CN"
+        self.assertEqual(screen_asset_candidate(m)["status"],"REJECT")
+    def test_china_processing_rejected(self):
+        m=self.metadata(); m["processing_country"]="CN"
         self.assertEqual(screen_asset_candidate(m)["status"],"REJECT")
     def test_access_bypass_rejected(self):
         m=self.metadata(); m["access_control_bypass"]=True
