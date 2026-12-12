@@ -60,8 +60,10 @@ def acquire(approval_path: Path, quarantine: Path) -> dict:
     try:
         with os.fdopen(fd,"wb") as out, urllib.request.urlopen(req,timeout=45) as response:
             final=urlparse(response.geturl())
-            if final.scheme!="https" or final.hostname not in {"zenodo.org","www.zenodo.org"}:
-                raise PermissionError("unexpected redirect host")
+            host=final.hostname or ""
+            if final.scheme!="https" or not (host in {"zenodo.org","www.zenodo.org"} or
+                    (host.startswith("zenodo") and host.endswith(".s3.amazonaws.com"))):
+                raise PermissionError("unexpected redirect host; only Zenodo or its named S3 object-storage host is allowed")
             while True:
                 chunk=response.read(1024*1024)
                 if not chunk: break
