@@ -13,6 +13,26 @@ BLOCKED = {"china", "prc", "people's republic of china", "mainland china"}
 def norm(value):
     return str(value).strip().upper()
 
+def classify_license(value):
+    """Classify licence families separately; do not collapse NC, SA, ND or custom."""
+    compact = re.sub(r"[\\s_-]+", "", str(value).upper())
+    if "CUSTOM" in compact:
+        return "CUSTOM"
+    if "CC0" in compact or "PUBLICDOMAIN" in compact:
+        return "CC0"
+    if "CCBYNCSA" in compact:
+        return "CC-BY-NC-SA"
+    if "CCBYNC" in compact:
+        return "CC-BY-NC"
+    if "CCBYSA" in compact:
+        return "CC-BY-SA"
+    if "CCBYND" in compact:
+        return "CC-BY-ND"
+    if "CCBY" in compact:
+        return "CC-BY"
+    return "OTHER"
+
+
 def valid_url(value):
     try:
         parsed = urlsplit(str(value))
@@ -52,12 +72,16 @@ def validate_record(record, line_no):
     if any(token in str(record["processing_country"]).lower() for token in BLOCKED):
         errors.append(f"line {line_no}: China-based processing prohibited")
 
-    license_name = str(record["license_name"]).upper()
-    complex_license = any(token in license_name for token in ("SA", "SHAREALIKE", "ND", "NODERIVATIVES", "CUSTOM"))
-    if use in {"annotate", "test", "train", "publish", "redistribute"} and complex_license and norm(record.get("license_review", "")) not in PASS and status not in {"HOLD", "REJECT"}:
-        errors.append(f"line {line_no}: SA/ND/custom licence requires exact-use license_review PASS")
-    if "NC" in license_name and record["commercial_use"] is True and use in {"train", "annotate", "test", "publish", "redistribute"} and status != "REJECT":
-        errors.append(f"line {line_no}: non-commercial licence cannot clear PUI89 commercial use")
+    license_family = classify_license(record["license_name"])
+    # Keep Creative Commons families distinct; their legal effects are not interchangeable.
+    if "NC" in license_family and record["commercial_use"] is True and use in {"train", "annotate", "test", "publish", "redistribute"} and status != "REJECT":
+        errors.append(f"line {line_no}: CC BY-NC family cannot clear PUI89 commercial reuse")
+    if "SA" in license_family and use in {"annotate", "test", "train", "publish", "redistribute"} and norm(record.get("license_review", "")) not in PASS and status not in {"HOLD", "REJECT"}:
+        errors.append(f"line {line_no}: CC BY-SA family requires separate exact-use ShareAlike review")
+    if "ND" in license_family and use in {"annotate", "train", "publish", "redistribute"} and norm(record.get("license_review", "")) not in PASS and status not in {"HOLD", "REJECT"}:
+        errors.append(f"line {line_no}: CC BY-ND family requires separate exact-use no-derivatives review")
+    if license_family == "CUSTOM" and use in {"download", "annotate", "test", "train", "publish", "redistribute"} and norm(record.get("license_review", "")) not in PASS and status not in {"HOLD", "REJECT"}:
+        errors.append(f"line {line_no}: custom licence requires separate rights-holder and exact-use review")
 
     if status in {"QUARANTINE", "ANNOTATE-READY", "TEST-ONLY", "TRAIN-READY"}:
         if not re.fullmatch(r"[0-9a-fA-F]{64}", str(record.get("file_sha256", ""))):
