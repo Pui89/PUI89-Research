@@ -63,10 +63,11 @@ def evaluate_segmentation(payload: dict) -> dict:
             if any(not isinstance(x,int) or x < 0 for x in gs|ps):
                 raise ValueError("mask pixel indices must be non-negative integers")
             # Compact binary-mask IoU for one class per sample.
-            if g.get("class_id") == cls:
-                tp += len(gs & ps); fn += len(gs-ps); fp += len(ps-gs)
-            elif p.get("class_id") == cls:
-                fp += len(ps)
+            gmask = gs if g.get("class_id") == cls else set()
+            pmask = ps if p.get("class_id") == cls else set()
+            tp += len(gmask & pmask)
+            fn += len(gmask - pmask)
+            fp += len(pmask - gmask)
         denom=tp+fp+fn
         per_class[str(cls)]={"iou":tp/denom if denom else None,"tp":tp,"fp":fp,"fn":fn}
     values=[v["iou"] for v in per_class.values() if v["iou"] is not None]
