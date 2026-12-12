@@ -61,6 +61,21 @@ class ManifestValidationTests(unittest.TestCase):
             errors = validate(self.manifest, root)
             self.assertTrue(any("SHA-256 mismatch" in e for e in errors))
 
+    def test_symlinked_parent_directory_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            real_dir = root / "real"
+            real_dir.mkdir()
+            (real_dir / "sample.jpg").write_bytes(self.payload)
+            alias = root / "alias"
+            try:
+                alias.symlink_to(real_dir, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("directory symlinks are unavailable on this platform")
+            self.manifest["files"][0]["path"] = "alias/sample.jpg"
+            errors = validate(self.manifest, root)
+            self.assertTrue(any("symlinked path component" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
