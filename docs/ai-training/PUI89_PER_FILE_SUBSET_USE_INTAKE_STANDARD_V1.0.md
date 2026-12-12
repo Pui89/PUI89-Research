@@ -30,10 +30,13 @@ A single asset can have different statuses by purpose. Never use one overall dat
 
 ## Licence handling
 - **CC BY:** verify attribution, exact file scope and permission for commercial AI training/derivatives.
-- **CC BY-SA:** HOLD until case-specific review documents ShareAlike implications for each intended use.
-- **CC BY-NC:** REJECT for PUI89 commercial training/product use.
-- **CC BY-ND:** HOLD for annotation, adaptation and training unless exact intended operation is explicitly cleared; evaluation may be separately reviewed.
-- **Custom/other:** HOLD until rights-holder authority and exact use are documented.
+- **CC BY:** verify attribution, exact file scope, contributor authority and rights for each intended use; do not infer that a landing-page licence covers every bundled component.
+- **CC BY-SA:** assess separately. Commercial use may be possible, but ShareAlike obligations for annotations, adaptations, datasets and model derivatives require documented exact-use review.
+- **CC BY-NC:** reject for PUI89 commercial annotation, evaluation, training, publication or product use. Lawful access/download does not grant commercial reuse.
+- **CC BY-ND:** assess separately from SA and NC. Do not assume annotation, adaptation or model training is permitted; require documented exact-use review for derivative-producing actions. Non-derivative evaluation may be reviewed independently.
+- **CC BY-NC-SA / combinations:** apply each relevant restriction independently; NC remains incompatible with PUI89 commercial reuse.
+- **Custom/other:** HOLD until rights-holder authority, exact files, use scope, retention and derivative/model terms are documented.
+- The validator distinguishes CC-BY, CC-BY-SA, CC-BY-NC, CC-BY-ND, CC-BY-NC-SA, CC0, CUSTOM and OTHER; these are not interchangeable legal permissions.
 - Public domain/CC0 still requires authenticity, third-party content, privacy and provenance checks.
 Paper licences do not automatically cover media files; image rights do not automatically cover video or sensor streams.
 
