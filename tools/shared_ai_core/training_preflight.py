@@ -113,7 +113,7 @@ def main():
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("x", encoding="utf-8") as stream:
-            stream.write(rendered + "\\n")
+            stream.write(rendered + "\n")
     print(rendered)
     return 0 if not errors else 3
 
