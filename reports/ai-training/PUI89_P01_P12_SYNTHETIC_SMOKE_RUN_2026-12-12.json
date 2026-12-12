@@ -1,0 +1,67 @@
+{
+  "report_type": "SYNTHETIC_ONLY_NOT_PRODUCT_VALIDATION",
+  "execution_environment": "ChatGPT isolated Python runtime; Python 3.13.5; Linux x86_64",
+  "repository_branch": "feature/global-real-media-intake-policy-v2",
+  "execution_date": "2026-12-12",
+  "runner": "tools/training/run_all_synthetic_smoke.py",
+  "trainer": "tools/training/multitask_baseline_trainer.py",
+  "registry": "tools/training/pui89_task_baselines.json",
+  "run_status": "PASS",
+  "workstreams_registered": 12,
+  "workstreams_trained": 12,
+  "workstreams_failed": 0,
+  "samples_per_workstream": {
+    "train": 20,
+    "validation": 6,
+    "test": 6,
+    "total": 32
+  },
+  "model_types": {
+    "classification": "nearest_centroid_synthetic_baseline",
+    "regression": "ordinary_least_squares_synthetic_baseline"
+  },
+  "classification_routes": [
+    "P01",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P10"
+  ],
+  "regression_routes": [
+    "P02",
+    "P09",
+    "P11",
+    "P12"
+  ],
+  "classification_metrics": {
+    "test_accuracy": 1,
+    "test_macro_f1": 1
+  },
+  "regression_metrics": {
+    "test_mae_approx": 1.0343577846091042e-11,
+    "test_rmse_approx": 1.2098797224648642e-11
+  },
+  "unit_tests": {
+    "run": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "safety_checks": [
+    "commercial_training must be true",
+    "rights_review must be approved",
+    "provenance_review must be verified",
+    "china_control_review must pass",
+    "privacy_review must pass",
+    "China origin/control/processing declarations rejected"
+  ],
+  "limitations": [
+    "Generated numeric feature vectors only; no real images, video, depth, LiDAR, IMU or vehicle data were ingested.",
+    "Perfect classification metrics and near-zero regression errors are artifacts of deliberately separable/linear synthetic data.",
+    "No product accuracy, safety, robustness, external validation or Q1 research claim is supported.",
+    "No PUI89 real-world dataset was trained; all real-data training remains blocked pending rights, provenance, privacy, file and annotation gates.",
+    "This run used the ChatGPT isolated Python runtime; no GitHub Actions workflow was dispatched and no Actions minutes were consumed."
+  ]
+}
