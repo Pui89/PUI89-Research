@@ -239,3 +239,13 @@ Wave 04 adds MaRTA RGB-D-Thermal rover data, LiRAnomaly robot anomaly sequences,
 - These are generated numeric vectors only, not images, video, depth, LiDAR, IMU or vehicle recordings. Perfect metrics are synthetic artifacts, not product accuracy.
 - No real-world dataset training, GitHub Actions run, product validation or deployment was performed.
 - [Synthetic smoke run report](reports/ai-training/PUI89_P01_P12_SYNTHETIC_SMOKE_RUN_2026-12-12.json).
+
+
+### CPU-trainable Shared AI Core adapters — Wave 1 (13 December 2026)
+
+- [CPU baseline adapter implementation and gate status](docs/ai-training/PUI89_CPU_TRAINABLE_BASELINE_ADAPTERS_WAVE1.md).
+- Added standard-library CPU centroid classifiers for Video clip features, Segmentation pixel features + supplied masks, and Temporal causal-window features + future-state labels.
+- Added a gated `run_cpu_experiment` entry point through the existing P01–P12 route registry and backend registry, plus synthetic-only manifest isolation.
+- Added unit tests for each adapter and P01 dispatch. **These committed tests have not yet been executed in the repository runtime.**
+- These adapters train on numeric feature records; raw video decoding, image/pixel feature extraction, segmentation annotation generation, and temporal feature construction remain not implemented. No real data was trained.
+- Depth, LiDAR, ROS Bag and trainable Sensor Fusion adapters remain NOT IMPLEMENTED. PR #73 remains Draft and unmerged; no Actions or deployment were run.
