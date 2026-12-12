@@ -80,7 +80,7 @@ def inspect_video_metadata(video_path, *, capture_factory=None):
             try: return float(capture.get(key))
             except Exception: return 0.0
         fourcc=int(prop(6))
-        codec="".join(chr((fourcc >> (8*i)) & 0xff) for i in range(4)).strip("\\x00")
+        codec="".join(chr((fourcc >> (8*i)) & 0xff) for i in range(4)).replace(chr(0),"")
         return {"container_path":str(path),"source_sha256":sha256_file(path),
                 "fps":prop(5),"frame_count":int(prop(7)),"width":int(prop(3)),
                 "height":int(prop(4)),"codec_fourcc":codec or "unknown"}
@@ -146,7 +146,11 @@ def build_video_clip_records(video_id, decoded_frames, annotations, *, clip_fram
     """Aggregate contiguous frame features; labels must come from reviewed annotations."""
     if clip_frames<1: raise PipelineBlocked("clip_frames_must_be_positive")
     if not source_sha256 or len(source_sha256)!=64: raise PipelineBlocked("source_sha256_required")
+    if any(float(decoded_frames[i]["timestamp_ms"])<=float(decoded_frames[i-1]["timestamp_ms"]) for i in range(1,len(decoded_frames))):
+        raise PipelineBlocked("video_frame_timestamps_not_strictly_increasing")
     ann=sorted(annotations,key=lambda x:float(x["timestamp_ms"]))
+    if any(not a.get("label") or float(a["end_ms"])<=float(a["start_ms"]) for a in ann):
+        raise PipelineBlocked("video_annotation_requires_label_and_positive_interval")
     records=[]
     for start in range(0,len(decoded_frames),clip_frames):
         group=decoded_frames[start:start+clip_frames]
@@ -155,6 +159,7 @@ def build_video_clip_records(video_id, decoded_frames, annotations, *, clip_fram
         matches=[a for a in ann if float(a["start_ms"])<=midpoint<float(a["end_ms"])]
         if len(matches)!=1: continue
         vectors=[_numeric_vector(x["frame_features"]) for x in group]
+        if any(len(v)!=len(vectors[0]) for v in vectors): raise PipelineBlocked("video_frame_feature_dimension_mismatch")
         features=[sum(v[j] for v in vectors)/len(vectors) for j in range(len(vectors[0]))]
         records.append({"clip_features":features,"label":matches[0]["label"],
                         "video_id":video_id,"clip_start_ms":float(group[0]["timestamp_ms"]),
@@ -198,7 +203,9 @@ def build_segmentation_pixel_records(image, mask, *, class_map_version,
             features.append([max(0.0,min(255.0,float(v)))/255.0 for v in values])
             label=mask[y][x]
             if isinstance(label,(list,tuple)): label=label[0]
-            labels.append(int(label))
+            numeric_label=float(label)
+            if not numeric_label.is_integer(): raise PipelineBlocked("segmentation_mask_labels_must_be_integers")
+            labels.append(int(numeric_label))
     if not features: raise PipelineBlocked("no_segmentation_pixels_sampled")
     return {"pixel_features":features,"mask_labels":labels,
             "semantic_or_instance_masks":True,"class_map_version":class_map_version,
@@ -216,7 +223,12 @@ def build_temporal_window_records(frame_records, future_annotations, *, window_s
     frames=sorted(frame_records,key=lambda r:float(r["timestamp_ms"]))
     if any(float(frames[i]["timestamp_ms"])<=float(frames[i-1]["timestamp_ms"]) for i in range(1,len(frames))):
         raise PipelineBlocked("temporal_input_timestamps_not_strictly_increasing")
-    labels={float(a["timestamp_ms"]):a["label"] for a in future_annotations}
+    labels={}
+    for annotation in future_annotations:
+        stamp=float(annotation["timestamp_ms"])
+        if stamp in labels or annotation.get("label") in (None,""):
+            raise PipelineBlocked("future_annotations_require_unique_timestamps_and_labels")
+        labels[stamp]=annotation["label"]
     records=[]
     for end in range(window_size-1,len(frames)-horizon_frames):
         start=end-window_size+1; target_index=end+horizon_frames
