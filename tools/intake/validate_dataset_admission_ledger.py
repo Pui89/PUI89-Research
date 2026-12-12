@@ -10,10 +10,10 @@ UNKNOWN={"","unknown","undisclosed","unspecified","multiple","various","various 
 REVIEW_MARKERS=("confirm","verify","to be verified","pending","multi-environment","sequence-level","multiple countries","countries;")
 def china_linked(value:str)->bool:
     v=value.strip().lower()
-    return bool(re.search(r"\\b(china|prc|mainland china|people'?s republic of china)\\b",v))
+    return bool(re.search(r"\b(china|prc|mainland china|people'?s republic of china)\b",v))
 def country_unresolved(value:str)->bool:
     v=value.strip().lower()
-    return v in UNKNOWN or any(marker in v for marker in REVIEW_MARKERS) or bool(re.search(r"\\b\\d+\\s+(?:[a-z -]+\\s+)?countries\\b",v))
+    return v in UNKNOWN or any(marker in v for marker in REVIEW_MARKERS) or bool(re.search(r"\b\d+\s+(?:[a-z -]+\s+)?countries\b",v))
 def validate(path:Path)->list[str]:
     errors=[]
     try:
