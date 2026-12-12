@@ -40,8 +40,8 @@ After preflight passes, a product-specific training implementation still needs t
 | China-origin media exclusion | IMPLEMENTED on Wave 73 feature branch; rights-gate suite NOT YET RUN |
 | Beneficial-owner country gate for reuse | IMPLEMENTED on Wave 73 feature branch; rights-gate suite NOT YET RUN |
 | Training manifest preflight | IMPLEMENTED on feature branch |
-| Offline binary quarantine utility | IMPLEMENTED locally on feature branch; NOT DEPLOYED |
-| Quarantine focused tests | 11/11 PASS in isolated cloud run |
+| Offline binary quarantine utility | IMPLEMENTED in related Draft PR #90; NOT DEPLOYED |
+| Quarantine focused tests in PR #90 | 11/11 PASS in isolated cloud run |
 | P01–P12 synthetic numeric smoke | 12/12 routes PASS; 4 test methods PASS |
 | Full repository / six-product test suites | NOT YET RUN |
 | Rights-cleared training assets | 0 verified |
