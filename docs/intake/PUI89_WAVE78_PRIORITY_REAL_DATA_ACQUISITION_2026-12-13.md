@@ -54,3 +54,37 @@ These are transfer-learning/evaluation support datasets only. They do not close 
 - No data, weights, or binaries were downloaded or committed by this change.
 - No archive was extracted; no SHA-256 receipts, annotations, training, inference, or real-data evaluation were created.
 - D2–D6 and exact run-scoped D7 remain mandatory. Model/technology dependencies must satisfy PUI89 origin/control restrictions. No paid services, cloud GPU, Kaggle, GitHub Actions, raw media in Git, merge, or deployment.
+
+
+## Executable acquisition implementation
+
+Added `tools/data_intake/run_wave78_official_acquisition.py` and safety tests at `tools/data_intake/tests/test_wave78_official_acquisition.py`.
+
+The runner:
+- Defaults to metadata-only mode; no bytes are transferred unless `--download` is explicitly supplied.
+- Queries the official Mendeley Data API for Baby Broccoli v3 and the official Zenodo API for WE3DS v1.
+- Requires the exact source metadata to report CC BY 4.0, the expected dataset/version/file, a positive archive size, and the previously recorded Wave 74 sample-first permission.
+- Streams archives into a quarantine directory outside Git; verifies provider size and SHA-256 (Mendeley) or MD5 (Zenodo), then calculates and records local SHA-256.
+- Refuses overwrite, unexpected source/redirect hosts, unapproved capture-country values, and files exceeding configured limits.
+- Records a quarantine-only receipt; it never extracts archives, clears individual assets, annotates, trains, infers, or evaluates.
+
+Commands from repository root:
+
+```bash
+# Metadata preflight only; no download
+python tools/data_intake/run_wave78_official_acquisition.py --source both
+
+# Download both approved source archives into private quarantine
+python tools/data_intake/run_wave78_official_acquisition.py --source both --download
+
+# Download only one source if storage/bandwidth is limited
+python tools/data_intake/run_wave78_official_acquisition.py --source baby-broccoli --download
+python tools/data_intake/run_wave78_official_acquisition.py --source we3ds --download
+
+# Safety tests
+python -m unittest tools.data_intake.tests.test_wave78_official_acquisition -v
+```
+
+Default quarantine path: `~/pui89-quarantine/wave78`. WE3DS is approximately 10.8 GB, so ensure free disk space before selecting it. The runner requires outbound HTTPS/DNS to the official source APIs and file hosts. If the runtime cannot resolve or reach those hosts, it stops without substituting a mirror or bypassing access controls.
+
+**Runtime status for this change:** source and tests authored; tests have not been executed in this session; no archive downloaded. Actual acquisition remains unverified until the runner executes successfully in an approved zero-cost environment.
