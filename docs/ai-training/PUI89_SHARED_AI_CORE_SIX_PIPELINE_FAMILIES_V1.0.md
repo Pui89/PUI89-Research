@@ -38,6 +38,6 @@ One reusable Shared AI Core serves all six products and P01–P12. Product/works
 - Fusion requires explicit timestamp tolerance and coordinate transforms. Missing modalities, excessive skew or missing transforms are dropped, never guessed.
 
 ## Implementation status
-Implemented: family contracts, registry, P01–P12 routes, metadata validators, sensor-fusion synchronizer, optional ROS2 adapter boundary, experiment router and unit tests.
-Not implemented: production video codec/decode backend, segmentation neural model, temporal neural model, metric depth network, LiDAR neural model, complete ROS2 message extraction/clock correction, trainable sensor-fusion network, model weights, GPU backend or secure binary quarantine.
+Implemented: family contracts, registry, P01–P12 routes, metadata validators, sensor-fusion synchronizer, optional ROS2 adapter boundary, experiment router, backend registration contract, family training-record gates, annotation workflow templates and unit tests.
+Not implemented: concrete production video codec/decode backend, segmentation neural model, temporal neural model, metric depth network, LiDAR neural model, complete ROS2 message extraction/clock correction, trainable sensor-fusion network, model weights, GPU backend or secure binary quarantine. Backend interfaces are ready for individually rights-cleared implementations; no backend is falsely marked trained or approved.
 Next: add lawful local file loaders and CPU-compatible train/evaluate adapters behind these interfaces; verify package and weight licences before adoption.
