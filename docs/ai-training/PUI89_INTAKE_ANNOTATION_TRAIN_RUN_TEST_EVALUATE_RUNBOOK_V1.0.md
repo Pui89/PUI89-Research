@@ -1,0 +1,72 @@
+# PUI89 Intake → Annotation → Train → Run → Test → Evaluate Runbook v1.0
+**Status:** Operational commands and gates. Real-data training is blocked until eligible files and task-specific trainers exist.
+
+## A. Discover and access-check
+- Record each source/release/version and each exact file/subset in the per-use rights JSONL.
+- Metadata-only discovery is the default for `scripts/internal_media_intake.py`.
+- Before any download, confirm the exact URL, file bytes, licence/permission, platform terms, contributor authority, privacy and zero-cost route.
+- Do not use scraping, access-control bypass, non-permitted automated access or unapproved external outreach.
+- No large transfer without explicit approval; retain the existing PUI89 transfer cap and do not use paid storage/compute.
+
+## B. Download and quarantine
+1. Set the exact file/subset use record to `DOWNLOAD-READY` only after a human has verified lawful download permission.
+2. Acquire the file through the permitted route; retain the original bytes read-only.
+3. Compute SHA-256, byte size, source URL, access time and version; then record `QUARANTINE`.
+4. Run the applicable quarantine integrity audit. Quarantine is not permission to annotate, test or train.
+
+Example rights check:
+```bash
+python tools/data_intake/validate_asset_use_rights.py --manifest datasets/intake-manifests/<per-use-records>.jsonl --out reports/intake/rights-check.json
+```
+
+## C. Rights by use
+Create separate rows for each asset/subset and each intended use. Do not reuse one status across uses.
+```bash
+python tools/data_intake/validate_asset_use_rights.py --manifest <per-use-records>.jsonl --out <rights-report>.json
+```
+CC BY-SA, CC BY-ND and custom licences remain HOLD for derivative/training/evaluation use until exact-use review is recorded. CC BY-NC is REJECT for PUI89 commercial training/product use. A source paper's licence is not proof for media files.
+
+## D. Annotation and preparation
+- Only records with `ANNOTATE-READY` can be annotated or transformed.
+- Use the P01–P12 ontology at `docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json`.
+- The annotation validator accepts this P01–P12 schema and checks common provenance metadata.
+```bash
+python tools/data_intake/validate_annotations.py --annotations <annotations.jsonl> --schema docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json --out <annotation-validation.json>
+python tools/data_intake/profile_annotation_coverage.py --annotations <annotations.jsonl> --schema docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json --out <coverage.json>
+python tools/data_intake/compute_annotator_agreement.py --annotations <double-annotations.jsonl> --schema docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json --out <agreement.json>
+```
+Structural validity and class coverage are not visual correctness. Human QA/adjudication remains mandatory. Keep originals immutable; derived annotations/preprocessing have their own versions and parent hashes.
+
+## E. Split and leakage audit
+Create group-based splits by orchard/site/tree/session, building/room/session, robot mission, road route/day/vehicle or rider/session. Never split adjacent frames or correlated sequences across partitions.
+```bash
+python tools/training/grouped_split.py --manifest <files-and-group-ids.json> --out <split-plan.json> --seed pui89-v1
+python research_tools/leakage_audit.py --help
+```
+Inspect split counts and class/domain balance; freeze the test set before model selection.
+
+## F. Per-file training preflight
+The preflight requires all of:
+- every training asset/subset record is `TRAIN-READY` for `use_type=train`;
+- rights, commercial AI training, derivative permission, provenance, privacy and technology exclusion checks pass;
+- human annotation QA is approved;
+- train/validation/test assignments exist with no group leakage;
+- an explicit approval record names the purpose/model/dataset version and covers every train asset.
+```bash
+python tools/training/per_file_training_preflight.py --rights-manifest <per-use-records.jsonl> --annotation-review <human-annotation-review.json> --split-report <split-plan.json> --approval-record <founder-training-approval.json> --out <training-preflight.json>
+```
+A READY result is a handoff check only; the tool does not execute training. If any field is missing or any asset is TEST-ONLY/HOLD/REJECT, training is blocked.
+
+## G. Train, run, test and evaluate
+- Use only a task-specific model adapter and legally cleared model/weights/dependencies that meet PUI89 technology-origin and commercial-use policy.
+- The existing synthetic baseline in the separate Wave 68 draft is a plumbing smoke only; it is not an image/video perception model and is not a real-data run.
+- For each real run, record model/weights version and hashes, code commit, dependency versions/licences/origin, dataset and annotation hashes, approved asset IDs, group splits, config, seed, compute environment, command, UTC timestamps, checkpoints/logs and metrics.
+- Report train, validation and locked test separately. Never tune on test.
+- Evaluate task metrics, class/domain slices, calibration, OOD/abstention, failure cases, robustness and resource use according to `PUI89_P01_P12_REAL_DATA_EVALUATION_PROTOCOL_V1.0.md`.
+- Simulation, bench, controlled physical and field results are separate evidence tiers. Offline model scores do not prove physical product validation.
+
+## H. Q1 evidence bundle
+For each topic/run retain: exact source/release/file manifest; rights evidence and status by use; checksums; provenance; annotation guide and version; annotator agreement/adjudication; frozen splits and leakage audit; code/model/config hashes; run logs; metrics and confidence intervals; failure analysis; limitations; reproducible commands; reviewer and approval record.
+
+## Current limitations
+This repository contains P01–P12 task schemas, annotation validators/profiling/agreement tools, group split/leakage tooling, and this per-file rights/training preflight. It does not provide a universal CV annotation UI, a task-specific production perception trainer for all 72 product-topic cells, or a public upload portal. Real files must be lawfully supplied/ingested and reviewed. No real-data training is to be claimed until a task-specific adapter and TRAIN-READY assets are available.
