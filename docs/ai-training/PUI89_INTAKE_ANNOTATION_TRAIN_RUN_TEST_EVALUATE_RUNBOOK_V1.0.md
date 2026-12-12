@@ -28,7 +28,7 @@ CC BY-SA, CC BY-ND and custom licences remain HOLD for derivative/training/evalu
 
 ## D. Annotation and preparation
 - Only records with `ANNOTATE-READY` can be annotated or transformed.
-- The current `PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json` defines 12 task archetypes across the six-product portfolio; it is not 72 separate product-topic ontologies. The 72-cell register is `PUI89_72_PRODUCT_TOPIC_ANNOTATION_SCHEMA_REGISTER_V1.0.json`. Each cell remains blocked until its approved Q1 title, modality mapping and label ontology are confirmed. Do not invent labels.
+- The current `PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json` defines 12 task archetypes across the six-product portfolio; it is not 72 separate product-topic ontologies. The 12-topic register is `PUI89_12_Q1_TOPIC_ANNOTATION_SCHEMA_REGISTER_V1.0.json` (two topics per product). The portfolio audit specifies 120 lower-level perception tasks; these are task specifications, not trained models. Exact submitted Q1 titles were not recovered, so do not invent title wording or labels.
 - The annotation validator accepts this P01–P12 schema and checks common provenance metadata.
 ```bash
 python tools/data_intake/validate_annotations.py --annotations <annotations.jsonl> --schema docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json --out <annotation-validation.json>
