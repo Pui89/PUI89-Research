@@ -96,8 +96,14 @@ def main() -> int:
                 errors.append(f"{prefix}: training authorization requires reviewed privacy risk")
             if (row.get("annotation_status") or "").upper() != "APPROVED":
                 errors.append(f"{prefix}: training authorization requires approved annotation status")
-            if (row.get("split") or "").upper() == "UNASSIGNED":
-                errors.append(f"{prefix}: training authorization requires an assigned split")
+            if (row.get("split") or "").upper() not in {"TRAIN", "VALIDATION", "TEST", "EXTERNAL_TEST"}:
+                errors.append(f"{prefix}: training authorization requires TRAIN/VALIDATION/TEST/EXTERNAL_TEST split")
+            if not (row.get("evidence_ref") or "").strip():
+                errors.append(f"{prefix}: training authorization requires rights/privacy approval evidence_ref")
+            if not (row.get("reviewed_by") or "").strip():
+                errors.append(f"{prefix}: training authorization requires a named human reviewer")
+            if (row.get("privacy_risk") or "").upper() == "MEDIUM" and (row.get("redaction_status") or "").upper() != "COMPLETED":
+                errors.append(f"{prefix}: MEDIUM privacy risk requires completed redaction")
         if args.root and (row.get("original_filename") or "").strip():
             relative = Path(row["original_filename"])
             if relative.is_absolute() or ".." in relative.parts:
