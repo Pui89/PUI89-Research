@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "created": "2026-12-13",
+  "purpose": "Multi-source lawful dataset discovery for PUI89 six products and twelve research topics.",
+  "hard_gates": {
+    "commercial_use_required": true,
+    "asset_level_provenance_required": true,
+    "privacy_review_required": true,
+    "exact_file_sha256_required": true,
+    "annotation_qa_required": true,
+    "group_or_sequence_split_required": true,
+    "founder_run_approval_required": true,
+    "public_download_is_not_training_permission": true,
+    "no_kaggle": true,
+    "no_paid_services_or_cloud_gpu": true,
+    "no_unapproved_github_actions": true,
+    "china_origin_media_allowed_only_after_asset_level_rights_and_privacy_review": true,
+    "china_origin_or_controlled_non_media_technology_excluded_unless_separately_approved": true
+  },
+  "routes": [
+    {
+      "id": "AGRI-CATALOG",
+      "name": "AI in Agriculture dataset catalogue",
+      "url": "https://aiinagriculture.org/datasets/",
+      "route": "Discovery index only; verify every candidate at original host.",
+      "status": "DISCOVERY_ONLY",
+      "notes": "Catalogue flags licence inconsistencies; never treat catalogue listing as final rights evidence."
+    },
+    {
+      "id": "HF-HUB",
+      "name": "Hugging Face Datasets Hub",
+      "url": "https://huggingface.co/datasets",
+      "route": "Search datasets by task/modality and inspect each dataset card, file manifest, upstream rights, and maintainer.",
+      "status": "DISCOVERY_ONLY",
+      "notes": "Hub presence does not grant rights; skip any China-origin/controlled model, tool, or platform resource under PUI89 restrictions."
+    },
+    {
+      "id": "PHYSICAL-AI-DIRECTORY",
+      "name": "Physical AI Dataset Directory",
+      "url": "https://truelabel.ai/datasets",
+      "route": "Discovery index for robotics modalities; verify license and source ownership independently.",
+      "status": "DISCOVERY_ONLY",
+      "notes": "Directory metadata is not a substitute for source-level rights review."
+    },
+    {
+      "id": "DIGITAL-AGRI-GITHUB",
+      "name": "Digital Agriculture Datasets index",
+      "url": "https://github.com/ricber/digital-agriculture-datasets",
+      "route": "Discovery index for agriculture and off-road data; verify each linked dataset and its individual files.",
+      "status": "DISCOVERY_ONLY",
+      "notes": "Repository licence does not automatically license linked datasets."
+    },
+    {
+      "id": "GEO-WM",
+      "name": "William & Mary GeoLab datasets",
+      "url": "https://geolab.wm.edu/data/",
+      "route": "Candidate source for road infrastructure imagery; inspect source collection and terms.",
+      "status": "CONDITIONAL_REVIEW",
+      "notes": "Catalogue states CC-BY-4.0 for hosted datasets; confirm individual asset provenance and upstream imagery rights."
+    },
+    {
+      "id": "NVIDIA-PHYSICALAI",
+      "name": "NVIDIA PhysicalAI WorldModel Synthetic Embodied Robot Scenes",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes",
+      "route": "Synthetic simulation data candidate for robotics perception and scenario testing.",
+      "status": "CONDITIONAL_REVIEW",
+      "notes": "Synthetic only, not real-world validation; inspect OpenMDW 1.1 terms, components, and upstream asset terms before use."
+    },
+    {
+      "id": "NVIDIA-HUMAN1M",
+      "name": "NVIDIA PhysicalAI Human-1M-100K",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+      "route": "Egocentric video and motion discovery candidate; assess human privacy, consent, biometric and commercial rights before any intake.",
+      "status": "HOLD_PRIVACY_AND_TERMS",
+      "notes": "No download or training until detailed rights and privacy review."
+    },
+    {
+      "id": "W78-001",
+      "name": "Baby Broccoli RGB-D v3",
+      "url": "https://data.mendeley.com/datasets/px5p6zdk6k/3",
+      "route": "Sample-first official acquisition only under prior Wave 74 permission.",
+      "status": "SAMPLE_FIRST_DOWNLOAD_PERMITTED",
+      "notes": "CC BY 4.0 stated; transfer learning only, not coconut maturity ground truth; no training authorization."
+    },
+    {
+      "id": "W78-002",
+      "name": "WE3DS",
+      "url": "https://zenodo.org/records/7457983",
+      "route": "Sample-first official acquisition only under prior Wave 74 permission.",
+      "status": "SAMPLE_FIRST_DOWNLOAD_PERMITTED",
+      "notes": "CC BY 4.0 stated; verify record/files and per-asset provenance; no training authorization."
+    },
+    {
+      "id": "W79-001",
+      "name": "Vegetable Crops Dataset (VCD)",
+      "url": "https://data.mendeley.com/datasets/d7kbzjr83k/1",
+      "route": "Metadata-only pending source and licence verification.",
+      "status": "METADATA_ONLY"
+    },
+    {
+      "id": "W79-002",
+      "name": "BDRS2025 Bangladesh Road Surface",
+      "url": "https://data.mendeley.com/datasets/n6cvjnx3b6/1",
+      "route": "Metadata-only pending source and licence verification.",
+      "status": "METADATA_ONLY"
+    },
+    {
+      "id": "W79-003",
+      "name": "Husky UAL LiDAR-Inertial Dataset",
+      "url": "https://w3.ual.es/~jlblanco/datasets/husky-ual-lidar-inertial-dataset/",
+      "route": "Metadata-only pending source and licence verification.",
+      "status": "METADATA_ONLY",
+      "notes": "Wheeled platform localisation/sensor fusion only; not quadruped gait or terrain recovery ground truth."
+    }
+  ],
+  "product_mapping": {
+    "coconut_harvest_ai": [
+      "RGB fruit/plant detection and segmentation",
+      "RGB-D/depth transfer learning",
+      "3D localization methodology; coconut-specific labels must be collected/approved separately"
+    ],
+    "sentinel": [
+      "terrain and obstacle perception",
+      "RGB-D/LiDAR localization transfer",
+      "quadruped-specific gait/recovery requires platform-matched data"
+    ],
+    "ai_home": [
+      "indoor object/obstacle perception",
+      "depth-based navigation",
+      "privacy-preserving evaluation; avoid face identity and private CCTV"
+    ],
+    "ai_nomad": [
+      "wheeled indoor/outdoor navigation",
+      "obstacle detection and localization",
+      "suitcase form-factor data requires PUI89-specific collection"
+    ],
+    "global_suv": [
+      "road-surface and scene perception",
+      "vehicle/environment detection",
+      "sensor fusion and adverse-weather evaluation"
+    ],
+    "step_through_scooter": [
+      "road-surface and hazard perception",
+      "vehicle/environment detection",
+      "two-wheel dynamics and flood performance require PUI89-specific data"
+    ]
+  },
+  "current_state": {
+    "approved_training_datasets": 0,
+    "downloaded_files_verified": 0,
+    "sha256_manifests": 0,
+    "approved_annotation_pilots": 0,
+    "approved_train_validation_test_splits": 0,
+    "training_runs": 0,
+    "checkpoints": 0
+  }
+}
