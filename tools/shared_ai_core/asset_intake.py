@@ -38,7 +38,9 @@ def media_kind(path):
 
 def inspect_asset(path, quarantine_root):
     """Create technical metadata only; does not imply permission to retain/train."""
-    p=Path(path).resolve(); root=Path(quarantine_root).resolve()
+    original=Path(path)
+    if original.is_symlink(): raise ValueError("asset must not be a symbolic link")
+    p=original.resolve(); root=Path(quarantine_root).resolve()
     if root not in p.parents: raise ValueError("asset must reside under the designated quarantine root")
     digest,size=sha256_file(p)
     return {"local_quarantine_path":str(p),"file_name":p.name,"media_kind":media_kind(p),
@@ -75,12 +77,14 @@ def verify_file_matches_manifest(asset, quarantine_root):
     """Re-hash the local bytes and compare with the declared manifest digest."""
     path=asset.get("local_quarantine_path")
     if not path: return {"status":"BLOCKED","error":"local_quarantine_path_missing"}
+    root=Path(quarantine_root).resolve(); original=Path(path)
+    if original.is_symlink(): return {"status":"BLOCKED","error":"asset_is_symlink"}
+    p=original.resolve()
+    if root not in p.parents: return {"status":"BLOCKED","error":"asset_outside_quarantine_root"}
     try:
-        observed,size=sha256_file(path)
+        observed,size=sha256_file(p)
     except (OSError,ValueError) as exc:
         return {"status":"BLOCKED","error":str(exc)}
-    root=Path(quarantine_root).resolve(); p=Path(path).resolve()
-    if root not in p.parents: return {"status":"BLOCKED","error":"asset_outside_quarantine_root"}
     expected=str(asset.get("sha256","")).lower()
     return {"status":"PASS" if observed==expected else "BLOCKED",
             "observed_sha256":observed,"expected_sha256":expected,"size_bytes":size,
