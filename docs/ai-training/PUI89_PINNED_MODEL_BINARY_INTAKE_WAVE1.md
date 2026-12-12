@@ -20,7 +20,7 @@ Run only on an explicitly approved zero-cost execution host with sufficient disk
 - requires reviewer evidence IDs, country attestations and explicit Founder acquisition approval;
 - rejects China country declarations;
 - downloads to a content-addressed quarantine directory;
-- independently computes SHA-256 and deletes a mismatched file;
+- enforces a 2.5 GB hard transfer ceiling (publisher size is approximate), independently computes SHA-256 and deletes a mismatched file;
 - writes `QUARANTINED_NOT_TRAIN_READY`; it never opens a training job;
 - never commits binaries to Git.
 
