@@ -20,9 +20,11 @@ def train_and_evaluate(workstream_id, family_records, backend_registry, backend_
         records=family_records[family]
         validate_family_training_records(family,records)
         if real_data:
-            group_key={"video":"video_id","segmentation":"scene_id","temporal":"sequence_id"}.get(family)
+            group_key={"video":"video_id","segmentation":"scene_id","temporal":"sequence_id","depth":"sequence_id","lidar":"sequence_id","rosbag":"bag_id","sensor_fusion":"sequence_id"}.get(family)
             if family=="segmentation" and any(not r.get("scene_id") for r in records):
                 group_key="image_sha256"
+            if family in ("depth","lidar","sensor_fusion") and any(not r.get("sequence_id") for r in records):
+                group_key="asset_id"
             audit_grouped_splits(records,group_key=group_key)
         backend=backend_registry.get(family,backend_ids[family])
         if real_data and any(r.get("real_or_synthetic")!="REAL_CAPTURE" for r in records):

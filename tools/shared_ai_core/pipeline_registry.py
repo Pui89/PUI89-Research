@@ -8,20 +8,21 @@ PIPELINES = {
  "depth": {"inputs": ("depth_map","rgbd","stereo_depth"), "outputs": ("depth_ref","unit","validity_mask","calibration_ref"), "description": "Validate metric units, calibration, invalid pixels and alignment."},
  "lidar": {"inputs": ("pcd","ply","las","bin","pointcloud"), "outputs": ("pointcloud_ref","frame_id","unit","calibration_ref"), "description": "Validate point-cloud schema, coordinate frame, units and calibration."},
  "rosbag": {"inputs": ("ros2_bag","mcap","db3"), "outputs": ("topic_index","timestamped_messages","sensor_metadata"), "description": "Extract ROS 2 topics/messages via optional rosbag2_py or MCAP reader."},
+ "sensor_fusion": {"inputs": ("timestamp_aligned_modalities","calibrated_features","common_frame"), "outputs": ("fused_feature_vector","sync_quality","calibration_ref"), "description": "Synchronize calibrated multi-sensor features and train/evaluate CPU fusion baselines."},
 }
 ROUTES = {
  "P01": ("coconut-harvest-ai","classification+detection",("video","segmentation","temporal"),("macro_f1","per_class_recall","ece")),
  "P02": ("coconut-harvest-ai","instance_detection+3d_localisation",("video","segmentation","temporal","depth","lidar"),("ap50_95","count_mae","3d_position_error_m")),
  "P03": ("ai-home","identity_free_hazard_perception",("video","segmentation","temporal"),("hazard_recall","false_alarm_rate","privacy_audit_pass")),
- "P04": ("ai-home","navigation_state_estimation",("video","segmentation","temporal","depth","lidar","rosbag"),("navigation_success","minimum_clearance","safe_hold_recall")),
- "P05": ("sentinel","terrain_and_slip_perception",("video","segmentation","temporal","depth","lidar","rosbag"),("miou","obstacle_recall","slip_auprc")),
+ "P04": ("ai-home","navigation_state_estimation",("video","segmentation","temporal","depth","lidar","rosbag","sensor_fusion"),("navigation_success","minimum_clearance","safe_hold_recall")),
+ "P05": ("sentinel","terrain_and_slip_perception",("video","segmentation","temporal","depth","lidar","rosbag","sensor_fusion"),("miou","obstacle_recall","slip_auprc")),
  "P06": ("sentinel","stability_event_prediction",("temporal","rosbag"),("auroc","auprc","lead_time_ms")),
  "P07": ("ai-nomad","traversability_perception",("video","segmentation","temporal","depth","lidar"),("miou","traversability_macro_f1","calibration_error")),
- "P08": ("ai-nomad","wheel_terrain_failure_prediction",("temporal","depth","lidar","rosbag"),("event_auprc","failure_lead_time_s","false_alarm_per_hour")),
- "P09": ("global-suv","temporal_road_hazard_world_model",("video","segmentation","temporal","depth","lidar","rosbag"),("map","track_idf1","forecast_ade_fde","ece")),
+ "P08": ("ai-nomad","wheel_terrain_failure_prediction",("temporal","depth","lidar","rosbag","sensor_fusion"),("event_auprc","failure_lead_time_s","false_alarm_per_hour")),
+ "P09": ("global-suv","temporal_road_hazard_world_model",("video","segmentation","temporal","depth","lidar","rosbag","sensor_fusion"),("map","track_idf1","forecast_ade_fde","ece")),
  "P10": ("global-suv","evidence_conditioned_risk_assessment",("video","segmentation","temporal"),("selective_risk","coverage","false_safe_rate")),
- "P11": ("step-through-scooter","flood_hazard_and_depth_estimation",("video","segmentation","temporal","depth","rosbag"),("miou","depth_mae_cm","unsafe_hazard_recall")),
- "P12": ("step-through-scooter","action_conditioned_future_state_prediction",("temporal","rosbag"),("ade_fde","state_rmse","risk_auprc")),
+ "P11": ("step-through-scooter","flood_hazard_and_depth_estimation",("video","segmentation","temporal","depth","rosbag","sensor_fusion"),("miou","depth_mae_cm","unsafe_hazard_recall")),
+ "P12": ("step-through-scooter","action_conditioned_future_state_prediction",("temporal","rosbag","sensor_fusion"),("ade_fde","state_rmse","risk_auprc")),
 }
 def get_route(workstream_id: str) -> ExperimentRoute:
     if workstream_id not in ROUTES: raise ValueError(f"Unknown workstream: {workstream_id}")

@@ -29,9 +29,9 @@ FAMILY_BACKEND_REQUIREMENTS = {
  "video": ("clip_sampling","timestamp_preservation","codec_provenance"),
  "segmentation": ("semantic_or_instance_masks","class_map_version","annotation_qc"),
  "temporal": ("causal_windowing","grouped_sequence_split","future_target_isolation"),
- "depth": ("metric_scale","camera_or_depth_calibration","validity_mask"),
- "lidar": ("point_format","coordinate_frame","sensor_extrinsics"),
- "rosbag": ("topic_allowlist","message_schema","clock_and_timestamp_policy"),
+ "depth": ("unit","calibration_id","validity_mask_ref"),
+ "lidar": ("point_format","frame_id","extrinsics_id"),
+ "rosbag": ("topic_allowlist","message_schema","clock_policy"),
 }
 
 class BackendRegistry:
