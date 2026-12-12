@@ -19,7 +19,7 @@ class PreflightTests(unittest.TestCase):
   self.assertIn("EXPLICIT_TRAINING_APPROVAL_MISSING",m.evaluate([row()],ann,split,approval)["blockers"])
  def test_test_only_cannot_train(self):
   ann,split,approval=fixtures();x=row();x["status"]="TEST-ONLY";x["use_type"]="test";x["ai_training_permission"]=False
-  self.assertTrue(any(x.startswith("NOT_TRAIN_READY") for x in m.evaluate([x],ann,split,approval)["blockers"]))
+  self.assertIn("NO_TRAIN_USE_RECORDS",m.evaluate([x],ann,split,approval)["blockers"])
  def test_leakage_blocks(self):
   ann,split,approval=fixtures();split["assignments"][1]["group_id"]="g1"
   self.assertTrue(any(x.startswith("GROUP_LEAKAGE") for x in m.evaluate([row()],ann,split,approval)["blockers"]))
