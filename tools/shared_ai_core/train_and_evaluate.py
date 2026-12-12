@@ -1,13 +1,15 @@
-"""Fail-closed adapter dispatch. This does not bypass the existing intake gate."""
+"""Fail-closed adapter dispatch using the authoritative training manifest gate."""
 from .pipeline_registry import get_route
 from .backend_registry import validate_family_training_records
 from .pipeline_contracts import PipelineBlocked
+from tools.training.training_gate import validate_training_manifest_data
 
 def train_and_evaluate(workstream_id, family_records, backend_registry, backend_ids, *,
-                       rights_manifest_passed=False, founder_approval=False, real_data=False, config=None):
-    if not rights_manifest_passed: raise PipelineBlocked("intake_rights_manifest_gate_not_passed")
-    if not founder_approval: raise PipelineBlocked("founder_approval_required")
+                       training_manifest, real_data=True, config=None):
+    gate_errors=validate_training_manifest_data(training_manifest)
+    if gate_errors: raise PipelineBlocked("training_manifest_gate_failed:"+",".join(gate_errors))
     route=get_route(workstream_id); reports={}
+    approved_ids={x.get("asset_id") for x in training_manifest.get("files",[]) if isinstance(x,dict)}
     for family in route.pipeline_families:
         if family not in family_records: raise PipelineBlocked(f"missing_family_records:{family}")
         records=family_records[family]
@@ -17,9 +19,11 @@ def train_and_evaluate(workstream_id, family_records, backend_registry, backend_
             raise PipelineBlocked("real_experiment_contains_non_real_capture_record")
         if not real_data and any(r.get("real_or_synthetic")=="REAL_CAPTURE" for r in records):
             raise PipelineBlocked("synthetic_experiment_contains_real_capture_record")
-        train=[r for r in records if r.get("split")=="train"]
-        validation=[r for r in records if r.get("split")=="validation"]
-        test=[r for r in records if r.get("split")=="test"]
+        if real_data and any(r.get("asset_id") not in approved_ids for r in records):
+            raise PipelineBlocked("record_asset_not_in_founder_approved_manifest")
+        train=[x for x in records if x.get("split")=="train"]
+        validation=[x for x in records if x.get("split")=="validation"]
+        test=[x for x in records if x.get("split")=="test"]
         if not train or not validation or not test: raise PipelineBlocked(f"{family}:train_validation_test_splits_required")
         model=backend.train(train,validation,config or {})
         metrics=backend.evaluate(model,test,route.metrics)
