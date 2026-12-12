@@ -121,7 +121,7 @@ def decode_video_frames(video_path, *, sample_interval_ms=500, max_frames=1000,
         while len(frames)<max_frames:
             ok,frame=capture.read()
             if not ok: break
-            timestamp=float(capture.get(0)) if False else None
+            timestamp=None
             # OpenCV CAP_PROP_POS_MSEC numeric constant is 0 in common bindings.
             if hasattr(capture,"get"):
                 try: timestamp=float(capture.get(0))
@@ -145,10 +145,11 @@ def build_video_clip_records(video_id, decoded_frames, annotations, *, clip_fram
                              codec_provenance, source_sha256):
     """Aggregate contiguous frame features; labels must come from reviewed annotations."""
     if clip_frames<1: raise PipelineBlocked("clip_frames_must_be_positive")
-    if not source_sha256 or len(source_sha256)!=64: raise PipelineBlocked("source_sha256_required")
+    if not codec_provenance: raise PipelineBlocked("video_codec_provenance_required")
+    if not source_sha256 or len(source_sha256)!=64 or any(ch not in "0123456789abcdefABCDEF" for ch in source_sha256): raise PipelineBlocked("source_sha256_required")
     if any(float(decoded_frames[i]["timestamp_ms"])<=float(decoded_frames[i-1]["timestamp_ms"]) for i in range(1,len(decoded_frames))):
         raise PipelineBlocked("video_frame_timestamps_not_strictly_increasing")
-    ann=sorted(annotations,key=lambda x:float(x["timestamp_ms"]))
+    ann=sorted(annotations,key=lambda x:float(x["start_ms"]))
     if any(not a.get("label") or float(a["end_ms"])<=float(a["start_ms"]) for a in ann):
         raise PipelineBlocked("video_annotation_requires_label_and_positive_interval")
     records=[]
@@ -219,7 +220,7 @@ def build_temporal_window_records(frame_records, future_annotations, *, window_s
     if window_size<1 or horizon_frames<1: raise PipelineBlocked("positive_window_and_horizon_required")
     if not sequence_id or grouped_split not in {"train","validation","test"}:
         raise PipelineBlocked("sequence_id_and_grouped_split_required")
-    if len(source_sha256)!=64: raise PipelineBlocked("source_sha256_required")
+    if len(source_sha256)!=64 or any(ch not in "0123456789abcdefABCDEF" for ch in source_sha256): raise PipelineBlocked("source_sha256_required")
     frames=sorted(frame_records,key=lambda r:float(r["timestamp_ms"]))
     if any(float(frames[i]["timestamp_ms"])<=float(frames[i-1]["timestamp_ms"]) for i in range(1,len(frames))):
         raise PipelineBlocked("temporal_input_timestamps_not_strictly_increasing")
