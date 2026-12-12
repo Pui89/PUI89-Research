@@ -14,5 +14,15 @@
   "evaluation_runs": 0,
   "training_authorized": false,
   "tests": "ADDED_NOT_RUN",
-  "status": "INTAKE_FRAMEWORK_IMPLEMENTED; DATA_AND_MODEL_EXECUTION_NOT_YET_AVAILABLE"
+  "status": "INTAKE_FRAMEWORK_IMPLEMENTED; DATA_AND_MODEL_EXECUTION_NOT_YET_AVAILABLE",
+  "dataset_candidates_screened": 9,
+  "dataset_candidates_conditional": 5,
+  "dataset_candidates_hold": 1,
+  "dataset_candidates_rejected": 3,
+  "model_weight_candidates_screened": 2,
+  "model_weight_candidates_conditional": 2,
+  "model_weights_downloaded": 0,
+  "model_candidates_registered_as_approved": 0,
+  "real_data_evaluation_runs": 0,
+  "note": "Candidate discovery and preliminary source screening are implemented. Candidate status is not legal clearance; no dataset bytes or model weights were acquired."
 }
