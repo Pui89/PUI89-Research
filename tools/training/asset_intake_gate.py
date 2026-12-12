@@ -1,6 +1,8 @@
 """Asset-level rights/provenance screening before quarantine or training.
 
-No network access, downloading, archive extraction or access-control bypass occurs here.
+China-origin real media may be considered at asset level under the 2026-12-13
+Founder policy. China-based control, beneficial ownership or processing remains
+a rejection. No network access, downloading, archive extraction or bypass occurs.
 """
 from __future__ import annotations
 from urllib.parse import urlparse
@@ -14,12 +16,16 @@ def screen_asset_candidate(item):
     if not isinstance(item,dict):
         return {"status":"HOLD","reasons":["asset_metadata_missing"],"quarantine_eligible":False,"training_eligible":False}
     reasons=[]; rejects=[]
-    for key in ("asset_id","source_country","control_country","beneficial_owner_country","processing_country",
-                "access_method","access_evidence_ref","provenance_evidence_ref"):
+    required=("asset_id","source_country","control_country","beneficial_owner_country","processing_country",
+              "access_method","access_evidence_ref","provenance_evidence_ref")
+    for key in required:
         if item.get(key) in (None,"",False): reasons.append("missing:"+key)
-    for key in ("source_country","control_country","beneficial_owner_country","processing_country"):
+    # Source/recording country is intentionally not blocked: Founder approved
+    # China-origin real images/videos. Control, beneficial ownership and
+    # processing jurisdiction remain excluded when China/PRC.
+    for key in ("control_country","beneficial_owner_country","processing_country"):
         if _country(item.get(key)) in CHINA:
-            rejects.append("prohibited_china_origin_control_or_processing:"+key)
+            rejects.append("prohibited_china_control_or_processing:"+key)
     access=item.get("access_method")
     if access=="public_direct_download":
         url=item.get("source_url","")
