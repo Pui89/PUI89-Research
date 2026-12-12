@@ -23,7 +23,24 @@ PRODUCTS: Tuple[str, ...] = (
     "PUI89 AI Global SUV", "PUI89 AI Step-Through Scooter",
 )
 TOPICS: Tuple[str, ...] = tuple(f"P{i:02d}" for i in range(1, 13))
-FUSION_LAYER = {
+
+# Default family routing for every research topic. These are routing defaults,
+# not exclusions: cross-family evidence may be consumed by any workstream.
+TOPIC_FAMILY_ROUTING = {
+    "P01": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05"),
+    "P02": ("PF-02", "PF-01", "PF-04", "PF-05"),
+    "P03": ("PF-04", "PF-05", "PF-01"),
+    "P04": ("PF-04", "PF-05", "PF-06"),
+    "P05": ("PF-01", "PF-03", "PF-06"),
+    "P06": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "P07": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "P08": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "P09": ("PF-03", "PF-06", "PF-04", "PF-05"),
+    "P10": ("PF-01", "PF-02", "PF-03", "PF-06"),
+    "P11": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "P12": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+}
+\nFUSION_LAYER = {
     "name": "sensor_fusion_orchestrator",
     "consumes": tuple(f.family_id for f in FAMILIES),
     "outputs": ("aligned_multimodal_state", "uncertainty", "missing_sensor_flags", "fusion_report"),
@@ -36,7 +53,7 @@ def validate_registry() -> None:
         raise ValueError("Pipeline family IDs and names must be unique")
     if len(PRODUCTS) != 6 or len(TOPICS) != 12:
         raise ValueError("PUI89 scope must remain six products × twelve topics")
-    if set(FUSION_LAYER["consumes"]) != set(ids):
+    if set(TOPIC_FAMILY_ROUTING) != set(TOPICS):\n        raise ValueError("Every P01-P12 topic must have a routing rule")\n    if any(not set(route).issubset(set(ids)) for route in TOPIC_FAMILY_ROUTING.values()):\n        raise ValueError("Topic routing references an unknown pipeline family")\n    if set(FUSION_LAYER["consumes"]) != set(ids):
         raise ValueError("Fusion must consume all six pipeline families")
     if any(f.wave not in (1, 2) for f in FAMILIES):
         raise ValueError("Invalid implementation wave")
@@ -55,7 +72,7 @@ def routes_for_product(product: str) -> Tuple[str, ...]:
         raise KeyError(product)
     return tuple(f.family_id for f in FAMILIES)
 
-def iter_workstreams() -> Iterable[Dict[str, str]]:
+def families_for_topic(topic_id: str) -> Tuple[str, ...]:\n    try:\n        return TOPIC_FAMILY_ROUTING[topic_id]\n    except KeyError:\n        raise KeyError(topic_id) from None\n\ndef iter_workstreams() -> Iterable[Dict[str, str]]:
     for index, product in enumerate(PRODUCTS, start=1):
         for topic in TOPICS:
             yield {"product": product, "topic_id": topic, "workstream_id": f"WS-{index:02d}-{topic}"}
