@@ -9,6 +9,7 @@ USES = {"access", "download", "quarantine", "annotate", "test", "train", "publis
 STATUSES = {"FREE-ACCESS-ONLY", "DOWNLOAD-READY", "QUARANTINE", "ANNOTATE-READY", "TEST-ONLY", "TRAIN-READY", "HOLD", "REJECT"}
 PASS = {"PASS", "APPROVED", "VERIFIED", "TRUE"}
 BLOCKED = {"china", "prc", "people's republic of china", "mainland china"}
+UNKNOWN_ORIGIN = {"", "unknown", "undisclosed", "unspecified", "multiple", "various", "various countries", "not stated", "n/a", "na"}
 
 def norm(value):
     return str(value).strip().upper()
@@ -32,7 +33,6 @@ def classify_license(value):
         return "CC-BY"
     return "OTHER"
 
-
 def valid_url(value):
     try:
         parsed = urlsplit(str(value))
@@ -40,14 +40,20 @@ def valid_url(value):
     except ValueError:
         return False
 
-
-def is_china_processing_location(value):
-    """Block a China location, but do not misread 'outside China' as a China location."""
+def is_china_location(value):
+    """Block China-linked locations while allowing explicit negative statements."""
     text = str(value).strip().lower()
-    negative = re.search(r"\b(outside|not\s+in|not\s+based\s+in|not\s+processed\s+in|excluding)\s+(?:of\s+)?(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text)
+    negative = re.search(
+        r"\b(outside|not\s+(?:in|based\s+in|processed\s+in|from)|no|exclude|excluding)\s+(?:of\s+)?"
+        r"(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text
+    )
     if negative:
         return False
     return bool(re.search(r"\b(china|prc|mainland\s+china|people'?s\s+republic\s+of\s+china)\b", text))
+
+def origin_is_unknown(value):
+    text = re.sub(r"[\s_-]+", " ", str(value).strip().lower())
+    return text in UNKNOWN_ORIGIN or any(token in text for token in ("unknown", "undisclosed", "unspecified", "various countries", "multiple countries", "not stated"))
 
 def validate_record(record, line_no):
     errors = []
@@ -75,14 +81,23 @@ def validate_record(record, line_no):
     if not valid_url(record["source_url"]) or not valid_url(record["rights_evidence_url"]):
         errors.append(f"line {line_no}: source and rights evidence URLs must be HTTP(S)")
 
-    # Media origin is provenance, not technology origin. China-origin media is allowed.
-    if any(token in str(record["technology_dependency_origin"]).lower() for token in BLOCKED):
+    # PUI89 excludes China-origin and China-controlled media, technology and processing.
+    if is_china_location(record["media_origin_country"]):
+        errors.append(f"line {line_no}: China-origin media prohibited")
+    if is_china_location(record["technology_dependency_origin"]):
         errors.append(f"line {line_no}: China-origin technology dependency prohibited")
-    if is_china_processing_location(record["processing_country"]):
+    if is_china_location(record["processing_country"]):
         errors.append(f"line {line_no}: China-based processing prohibited")
 
+    # Reuse cannot pass on unknown origin/control. Require an attributable beneficial-owner country.
+    if status in {"QUARANTINE", "ANNOTATE-READY", "TEST-ONLY", "TRAIN-READY"}:
+        for field in ("media_origin_country", "technology_dependency_origin", "processing_country", "beneficial_owner_country"):
+            if field not in record or origin_is_unknown(record.get(field)):
+                errors.append(f"line {line_no}: {field} must identify a verified non-China country before reuse")
+            elif is_china_location(record.get(field)):
+                errors.append(f"line {line_no}: China-linked {field} prohibited")
+
     license_family = classify_license(record["license_name"])
-    # Keep Creative Commons families distinct; their legal effects are not interchangeable.
     if "NC" in license_family and record["commercial_use"] is True and use in {"train", "annotate", "test", "publish", "redistribute"} and status != "REJECT":
         errors.append(f"line {line_no}: CC BY-NC family cannot clear PUI89 commercial reuse")
     if "SA" in license_family and use in {"annotate", "test", "train", "publish", "redistribute"} and norm(record.get("license_review", "")) not in PASS and status not in {"HOLD", "REJECT"}:
