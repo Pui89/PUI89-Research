@@ -1,0 +1,2457 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Pre-register task-appropriate evaluation metrics for all 72 product/topic slots. This plan contains no measured results or thresholds.",
+  "slot_count": 72,
+  "metric_definitions": {
+    "classification": [
+      "macro_f1",
+      "balanced_accuracy",
+      "per_class_precision_recall",
+      "confusion_matrix",
+      "calibration_error"
+    ],
+    "localization_3d": [
+      "mean_absolute_xyz_error",
+      "median_3d_position_error",
+      "pck_at_approved_tolerance",
+      "error_by_distance_and_occlusion"
+    ],
+    "detection_segmentation": [
+      "map_at_approved_iou",
+      "mean_iou",
+      "per_class_precision_recall",
+      "false_alarm_rate",
+      "privacy_leakage_review"
+    ],
+    "navigation_state": [
+      "macro_f1",
+      "balanced_accuracy",
+      "transition_confusion_matrix",
+      "state_change_detection_latency"
+    ],
+    "terrain_classification": [
+      "macro_f1",
+      "per_terrain_recall",
+      "confusion_matrix",
+      "calibration_error"
+    ],
+    "temporal_event": [
+      "event_f1",
+      "event_detection_latency",
+      "false_alarms_per_hour",
+      "missed_event_rate"
+    ],
+    "traversability": [
+      "per_surface_precision_recall",
+      "false_safe_rate",
+      "calibration_error",
+      "performance_by_slope_and_surface"
+    ],
+    "temporal_detection_tracking": [
+      "map_at_approved_iou",
+      "track_idf1_if_tracking_labels_exist",
+      "time_to_detection",
+      "false_alarm_rate"
+    ],
+    "evidence_conditioned_risk": [
+      "brier_score",
+      "expected_calibration_error",
+      "auroc_if_class_imbalance_requires",
+      "false_reassurance_rate",
+      "evidence_abstention_rate"
+    ],
+    "regression": [
+      "mae",
+      "rmse",
+      "mean_bias",
+      "r_squared",
+      "error_by_depth_band"
+    ],
+    "action_conditioned_prediction": [
+      "state_prediction_accuracy",
+      "ade_if_trajectory_labels_exist",
+      "fde_if_trajectory_labels_exist",
+      "unsafe_prediction_rate",
+      "performance_by_action"
+    ]
+  },
+  "global_rules": [
+    "Do not report a metric until a frozen test set and approved ground truth exist.",
+    "Thresholds must come from product requirements, safety analysis and Founder approval; never invent thresholds.",
+    "Report confidence intervals and subgroup/failure-case analysis where sample size permits.",
+    "Do not use synthetic smoke-test results as real-world product validation.",
+    "Transfer candidates remain blocked until product adapter, label mapping and safety review are approved."
+  ],
+  "workstreams": [
+    {
+      "workstream_id": "coconut-harvest-ai__P01",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P01",
+      "task_type": "classification",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_precision_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P02",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P02",
+      "task_type": "localization_3d",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "mean_absolute_xyz_error",
+        "median_3d_position_error",
+        "pck_at_approved_tolerance",
+        "error_by_distance_and_occlusion"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P03",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P03",
+      "task_type": "detection_segmentation",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "mean_iou",
+        "per_class_precision_recall",
+        "false_alarm_rate",
+        "privacy_leakage_review"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P04",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P04",
+      "task_type": "navigation_state",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "transition_confusion_matrix",
+        "state_change_detection_latency"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P05",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P05",
+      "task_type": "terrain_classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "per_terrain_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P06",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P06",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P07",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P07",
+      "task_type": "traversability",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "per_surface_precision_recall",
+        "false_safe_rate",
+        "calibration_error",
+        "performance_by_slope_and_surface"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P08",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P08",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P09",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P09",
+      "task_type": "temporal_detection_tracking",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "track_idf1_if_tracking_labels_exist",
+        "time_to_detection",
+        "false_alarm_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P10",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P10",
+      "task_type": "evidence_conditioned_risk",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "brier_score",
+        "expected_calibration_error",
+        "auroc_if_class_imbalance_requires",
+        "false_reassurance_rate",
+        "evidence_abstention_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "report abstention and false-reassurance separately",
+        "advisory-only; no autonomous control claim"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P11",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P11",
+      "task_type": "regression",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mae",
+        "rmse",
+        "mean_bias",
+        "r_squared",
+        "error_by_depth_band"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "depth estimate must not imply riding safety",
+        "report uncertainty and sensor limitations"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "coconut-harvest-ai__P12",
+      "product_id": "coconut-harvest-ai",
+      "research_topic_id": "P12",
+      "task_type": "action_conditioned_prediction",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "state_prediction_accuracy",
+        "ade_if_trajectory_labels_exist",
+        "fde_if_trajectory_labels_exist",
+        "unsafe_prediction_rate",
+        "performance_by_action"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P01",
+      "product_id": "sentinel",
+      "research_topic_id": "P01",
+      "task_type": "classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_precision_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P02",
+      "product_id": "sentinel",
+      "research_topic_id": "P02",
+      "task_type": "localization_3d",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mean_absolute_xyz_error",
+        "median_3d_position_error",
+        "pck_at_approved_tolerance",
+        "error_by_distance_and_occlusion"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P03",
+      "product_id": "sentinel",
+      "research_topic_id": "P03",
+      "task_type": "detection_segmentation",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "mean_iou",
+        "per_class_precision_recall",
+        "false_alarm_rate",
+        "privacy_leakage_review"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P04",
+      "product_id": "sentinel",
+      "research_topic_id": "P04",
+      "task_type": "navigation_state",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "transition_confusion_matrix",
+        "state_change_detection_latency"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P05",
+      "product_id": "sentinel",
+      "research_topic_id": "P05",
+      "task_type": "terrain_classification",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "macro_f1",
+        "per_terrain_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P06",
+      "product_id": "sentinel",
+      "research_topic_id": "P06",
+      "task_type": "temporal_event",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P07",
+      "product_id": "sentinel",
+      "research_topic_id": "P07",
+      "task_type": "traversability",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "per_surface_precision_recall",
+        "false_safe_rate",
+        "calibration_error",
+        "performance_by_slope_and_surface"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P08",
+      "product_id": "sentinel",
+      "research_topic_id": "P08",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P09",
+      "product_id": "sentinel",
+      "research_topic_id": "P09",
+      "task_type": "temporal_detection_tracking",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "track_idf1_if_tracking_labels_exist",
+        "time_to_detection",
+        "false_alarm_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P10",
+      "product_id": "sentinel",
+      "research_topic_id": "P10",
+      "task_type": "evidence_conditioned_risk",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "brier_score",
+        "expected_calibration_error",
+        "auroc_if_class_imbalance_requires",
+        "false_reassurance_rate",
+        "evidence_abstention_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "report abstention and false-reassurance separately",
+        "advisory-only; no autonomous control claim"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P11",
+      "product_id": "sentinel",
+      "research_topic_id": "P11",
+      "task_type": "regression",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mae",
+        "rmse",
+        "mean_bias",
+        "r_squared",
+        "error_by_depth_band"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "depth estimate must not imply riding safety",
+        "report uncertainty and sensor limitations"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "sentinel__P12",
+      "product_id": "sentinel",
+      "research_topic_id": "P12",
+      "task_type": "action_conditioned_prediction",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "state_prediction_accuracy",
+        "ade_if_trajectory_labels_exist",
+        "fde_if_trajectory_labels_exist",
+        "unsafe_prediction_rate",
+        "performance_by_action"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P01",
+      "product_id": "ai-home",
+      "research_topic_id": "P01",
+      "task_type": "classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_precision_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P02",
+      "product_id": "ai-home",
+      "research_topic_id": "P02",
+      "task_type": "localization_3d",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mean_absolute_xyz_error",
+        "median_3d_position_error",
+        "pck_at_approved_tolerance",
+        "error_by_distance_and_occlusion"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P03",
+      "product_id": "ai-home",
+      "research_topic_id": "P03",
+      "task_type": "detection_segmentation",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "mean_iou",
+        "per_class_precision_recall",
+        "false_alarm_rate",
+        "privacy_leakage_review"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P04",
+      "product_id": "ai-home",
+      "research_topic_id": "P04",
+      "task_type": "navigation_state",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "transition_confusion_matrix",
+        "state_change_detection_latency"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P05",
+      "product_id": "ai-home",
+      "research_topic_id": "P05",
+      "task_type": "terrain_classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "per_terrain_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P06",
+      "product_id": "ai-home",
+      "research_topic_id": "P06",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P07",
+      "product_id": "ai-home",
+      "research_topic_id": "P07",
+      "task_type": "traversability",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "per_surface_precision_recall",
+        "false_safe_rate",
+        "calibration_error",
+        "performance_by_slope_and_surface"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P08",
+      "product_id": "ai-home",
+      "research_topic_id": "P08",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P09",
+      "product_id": "ai-home",
+      "research_topic_id": "P09",
+      "task_type": "temporal_detection_tracking",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "track_idf1_if_tracking_labels_exist",
+        "time_to_detection",
+        "false_alarm_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P10",
+      "product_id": "ai-home",
+      "research_topic_id": "P10",
+      "task_type": "evidence_conditioned_risk",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "brier_score",
+        "expected_calibration_error",
+        "auroc_if_class_imbalance_requires",
+        "false_reassurance_rate",
+        "evidence_abstention_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "report abstention and false-reassurance separately",
+        "advisory-only; no autonomous control claim"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P11",
+      "product_id": "ai-home",
+      "research_topic_id": "P11",
+      "task_type": "regression",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mae",
+        "rmse",
+        "mean_bias",
+        "r_squared",
+        "error_by_depth_band"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "depth estimate must not imply riding safety",
+        "report uncertainty and sensor limitations"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-home__P12",
+      "product_id": "ai-home",
+      "research_topic_id": "P12",
+      "task_type": "action_conditioned_prediction",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "state_prediction_accuracy",
+        "ade_if_trajectory_labels_exist",
+        "fde_if_trajectory_labels_exist",
+        "unsafe_prediction_rate",
+        "performance_by_action"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P01",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P01",
+      "task_type": "classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_precision_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P02",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P02",
+      "task_type": "localization_3d",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mean_absolute_xyz_error",
+        "median_3d_position_error",
+        "pck_at_approved_tolerance",
+        "error_by_distance_and_occlusion"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P03",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P03",
+      "task_type": "detection_segmentation",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "mean_iou",
+        "per_class_precision_recall",
+        "false_alarm_rate",
+        "privacy_leakage_review"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P04",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P04",
+      "task_type": "navigation_state",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "transition_confusion_matrix",
+        "state_change_detection_latency"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P05",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P05",
+      "task_type": "terrain_classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "per_terrain_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P06",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P06",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P07",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P07",
+      "task_type": "traversability",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "per_surface_precision_recall",
+        "false_safe_rate",
+        "calibration_error",
+        "performance_by_slope_and_surface"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P08",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P08",
+      "task_type": "temporal_event",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P09",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P09",
+      "task_type": "temporal_detection_tracking",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "track_idf1_if_tracking_labels_exist",
+        "time_to_detection",
+        "false_alarm_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P10",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P10",
+      "task_type": "evidence_conditioned_risk",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "brier_score",
+        "expected_calibration_error",
+        "auroc_if_class_imbalance_requires",
+        "false_reassurance_rate",
+        "evidence_abstention_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "report abstention and false-reassurance separately",
+        "advisory-only; no autonomous control claim"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P11",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P11",
+      "task_type": "regression",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mae",
+        "rmse",
+        "mean_bias",
+        "r_squared",
+        "error_by_depth_band"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "depth estimate must not imply riding safety",
+        "report uncertainty and sensor limitations"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "ai-nomad__P12",
+      "product_id": "ai-nomad",
+      "research_topic_id": "P12",
+      "task_type": "action_conditioned_prediction",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "state_prediction_accuracy",
+        "ade_if_trajectory_labels_exist",
+        "fde_if_trajectory_labels_exist",
+        "unsafe_prediction_rate",
+        "performance_by_action"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P01",
+      "product_id": "global-suv",
+      "research_topic_id": "P01",
+      "task_type": "classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_precision_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P02",
+      "product_id": "global-suv",
+      "research_topic_id": "P02",
+      "task_type": "localization_3d",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mean_absolute_xyz_error",
+        "median_3d_position_error",
+        "pck_at_approved_tolerance",
+        "error_by_distance_and_occlusion"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P03",
+      "product_id": "global-suv",
+      "research_topic_id": "P03",
+      "task_type": "detection_segmentation",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "mean_iou",
+        "per_class_precision_recall",
+        "false_alarm_rate",
+        "privacy_leakage_review"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P04",
+      "product_id": "global-suv",
+      "research_topic_id": "P04",
+      "task_type": "navigation_state",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "transition_confusion_matrix",
+        "state_change_detection_latency"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P05",
+      "product_id": "global-suv",
+      "research_topic_id": "P05",
+      "task_type": "terrain_classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "per_terrain_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P06",
+      "product_id": "global-suv",
+      "research_topic_id": "P06",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P07",
+      "product_id": "global-suv",
+      "research_topic_id": "P07",
+      "task_type": "traversability",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "per_surface_precision_recall",
+        "false_safe_rate",
+        "calibration_error",
+        "performance_by_slope_and_surface"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P08",
+      "product_id": "global-suv",
+      "research_topic_id": "P08",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P09",
+      "product_id": "global-suv",
+      "research_topic_id": "P09",
+      "task_type": "temporal_detection_tracking",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "track_idf1_if_tracking_labels_exist",
+        "time_to_detection",
+        "false_alarm_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P10",
+      "product_id": "global-suv",
+      "research_topic_id": "P10",
+      "task_type": "evidence_conditioned_risk",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "brier_score",
+        "expected_calibration_error",
+        "auroc_if_class_imbalance_requires",
+        "false_reassurance_rate",
+        "evidence_abstention_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "report abstention and false-reassurance separately",
+        "advisory-only; no autonomous control claim"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P11",
+      "product_id": "global-suv",
+      "research_topic_id": "P11",
+      "task_type": "regression",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mae",
+        "rmse",
+        "mean_bias",
+        "r_squared",
+        "error_by_depth_band"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "depth estimate must not imply riding safety",
+        "report uncertainty and sensor limitations"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "global-suv__P12",
+      "product_id": "global-suv",
+      "research_topic_id": "P12",
+      "task_type": "action_conditioned_prediction",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "state_prediction_accuracy",
+        "ade_if_trajectory_labels_exist",
+        "fde_if_trajectory_labels_exist",
+        "unsafe_prediction_rate",
+        "performance_by_action"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P01",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P01",
+      "task_type": "classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_precision_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P02",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P02",
+      "task_type": "localization_3d",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "mean_absolute_xyz_error",
+        "median_3d_position_error",
+        "pck_at_approved_tolerance",
+        "error_by_distance_and_occlusion"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P03",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P03",
+      "task_type": "detection_segmentation",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "mean_iou",
+        "per_class_precision_recall",
+        "false_alarm_rate",
+        "privacy_leakage_review"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P04",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P04",
+      "task_type": "navigation_state",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "balanced_accuracy",
+        "transition_confusion_matrix",
+        "state_change_detection_latency"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P05",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P05",
+      "task_type": "terrain_classification",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "macro_f1",
+        "per_terrain_recall",
+        "confusion_matrix",
+        "calibration_error"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P06",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P06",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P07",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P07",
+      "task_type": "traversability",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "per_surface_precision_recall",
+        "false_safe_rate",
+        "calibration_error",
+        "performance_by_slope_and_surface"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P08",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P08",
+      "task_type": "temporal_event",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "event_f1",
+        "event_detection_latency",
+        "false_alarms_per_hour",
+        "missed_event_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P09",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P09",
+      "task_type": "temporal_detection_tracking",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "map_at_approved_iou",
+        "track_idf1_if_tracking_labels_exist",
+        "time_to_detection",
+        "false_alarm_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P10",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P10",
+      "task_type": "evidence_conditioned_risk",
+      "relationship": "TRANSFER_CANDIDATE",
+      "execution_eligibility": "HOLD_TRANSFER_ADAPTER_AND_SAFETY_REVIEW",
+      "primary_metrics": [
+        "brier_score",
+        "expected_calibration_error",
+        "auroc_if_class_imbalance_requires",
+        "false_reassurance_rate",
+        "evidence_abstention_rate"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "report abstention and false-reassurance separately",
+        "advisory-only; no autonomous control claim"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P11",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P11",
+      "task_type": "regression",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "mae",
+        "rmse",
+        "mean_bias",
+        "r_squared",
+        "error_by_depth_band"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [
+        "depth estimate must not imply riding safety",
+        "report uncertainty and sensor limitations"
+      ],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    },
+    {
+      "workstream_id": "step-through-scooter__P12",
+      "product_id": "step-through-scooter",
+      "research_topic_id": "P12",
+      "task_type": "action_conditioned_prediction",
+      "relationship": "NATIVE",
+      "execution_eligibility": "NATIVE_TOPIC_REQUIRES_DATA_AND_APPROVAL",
+      "primary_metrics": [
+        "state_prediction_accuracy",
+        "ade_if_trajectory_labels_exist",
+        "fde_if_trajectory_labels_exist",
+        "unsafe_prediction_rate",
+        "performance_by_action"
+      ],
+      "metric_thresholds": "NOT_SET_REQUIRES_PRODUCT_REQUIREMENTS_AND_FOUNDER_APPROVAL",
+      "dataset_split": [
+        "group_by_source_or_subject_before_sampling",
+        "keep_near_duplicate_frames_in_one_split",
+        "temporal_holdout_for_video_or_sensor_sequences",
+        "freeze_test_set_before_model_selection"
+      ],
+      "required_reporting": [
+        "sample_count_and_class_distribution",
+        "dataset_hashes_and_license_evidence",
+        "labeler_and_adjudication_protocol",
+        "per_class_metrics_and_confidence_intervals",
+        "failure_cases_and_out_of_distribution_cases",
+        "model_and_code_revision_hashes",
+        "compute_cost_and_hardware"
+      ],
+      "safety_notes": [],
+      "status": "PROTOCOL_DEFINED_NOT_EVALUATED"
+    }
+  ]
+}
