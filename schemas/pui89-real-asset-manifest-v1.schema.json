@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pui89.github.io/schemas/pui89-real-asset-manifest-v1.schema.json",
+  "title": "PUI89 Real Asset Training Manifest v1",
+  "description": "Fail-closed manifest schema for real assets. A valid record is necessary but not sufficient: rights evidence, privacy review, annotation QC, split integrity, zero-cost compute and explicit Founder approval must also be independently verified before training.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_id", "schema_version", "synthetic_only", "founder_training_approval", "assets"],
+  "properties": {
+    "manifest_id": {"type": "string", "minLength": 1},
+    "schema_version": {"const": "1.0"},
+    "synthetic_only": {"const": false},
+    "founder_training_approval": {"const": true},
+    "approval_evidence_ref": {"type": "string", "minLength": 1},
+    "assets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/asset"}}
+  },
+  "$defs": {
+    "country": {"type": "string", "minLength": 2, "not": {"enum": ["CN", "China", "CHINA", "PRC", "People's Republic of China"]}},
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "topic_id", "product_id", "asset_type", "source_url", "source_country", "control_country", "beneficial_owner_country", "processing_country", "access_method", "access_evidence_ref", "provenance_evidence_ref", "licence_id", "rights_evidence_ref", "commercial_use_permission", "ai_training_permission", "adaptation_permission", "privacy_review_status", "rights_review_status", "annotation_policy_status", "sha256", "size_bytes", "group_id", "split", "annotation_qc_status"],
+      "properties": {
+        "asset_id": {"type": "string", "minLength": 1},
+        "topic_id": {"enum": ["P01","P02","P03","P04","P05","P06","P07","P08","P09","P10","P11","P12"]},
+        "product_id": {"enum": ["coconut-harvest-ai","sentinel","ai-home","ai-nomad","global-suv","step-through-scooter"]},
+        "asset_type": {"enum": ["image","video","depth_map","point_cloud","ros2_bag","mcap","sensor_log","annotation"]},
+        "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "source_country": {"$ref": "#/$defs/country"},
+        "control_country": {"$ref": "#/$defs/country"},
+        "beneficial_owner_country": {"$ref": "#/$defs/country"},
+        "processing_country": {"$ref": "#/$defs/country"},
+        "access_method": {"enum": ["public_direct_download","authorized_contributor_upload"]},
+        "access_evidence_ref": {"type": "string", "minLength": 1},
+        "provenance_evidence_ref": {"type": "string", "minLength": 1},
+        "licence_id": {"type": "string", "minLength": 1},
+        "rights_evidence_ref": {"type": "string", "minLength": 1},
+        "commercial_use_permission": {"const": "verified"},
+        "ai_training_permission": {"const": "verified"},
+        "adaptation_permission": {"const": "verified"},
+        "privacy_review_status": {"const": "passed"},
+        "rights_review_status": {"const": "passed"},
+        "annotation_policy_status": {"const": "approved"},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "group_id": {"type": "string", "minLength": 1},
+        "split": {"enum": ["train","validation","test"]},
+        "annotation_qc_status": {"const": "passed"},
+        "calibration_id": {"type": "string"},
+        "coordinate_frame_id": {"type": "string"},
+        "timestamp_policy": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
