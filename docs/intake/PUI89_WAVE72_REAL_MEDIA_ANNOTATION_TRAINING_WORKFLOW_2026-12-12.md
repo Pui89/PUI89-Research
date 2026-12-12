@@ -6,7 +6,7 @@
 - Modality: 31,642 normal and 5,434 anomalous RGB frames from a Franka EMIKA pick-and-place robot.
 - Labels: normal, visual sensor occlusion, grasp failure, gripper malfunction, path obstruction.
 - Licence: CC BY 4.0 is explicitly stated by the record README/description.
-- Binary hosting: public Google Drive folder linked by the official Zenodo record; the Zenodo record itself contains README and licence metadata only.
+- Binary hosting: [public Google Drive folder](https://drive.google.com/drive/folders/1LltfOwVVPZj3zg4vVmwnIxaUMDF6Durs?usp=drive_link) linked by the official Zenodo record; the Zenodo record itself contains README and licence metadata only.
 - Decision: CONDITIONAL. Record-level rights are promising, but exact external folder inventory, file-level correspondence, sample integrity, privacy and no-login download path must be checked before acquisition. No external folder binaries were acquired in this run.
 
 ## Implemented tools
@@ -28,6 +28,7 @@
 
 ## Commands
 ```bash
+python -m pip install -r requirements-real-media.txt
 python tools/data_intake/zenodo_public_file_acquirer.py probe 14041920 --max-bytes 50000000
 python tools/data_intake/zenodo_public_file_acquirer.py acquire --approval approvals/INT-xxx-file-approval.json --quarantine data/quarantine
 python tools/annotation/extract_video_frames_for_cvat.py --video data/quarantine/sample.mp4 --output data/annotation/cvat_task --interval 2 --max-frames 120
@@ -55,3 +56,4 @@ python tools/training/train_approved_real_image_baseline.py --annotations data/a
 - Per-use status: access FREE-ACCESS-ONLY; download DOWNLOAD-READY (public API content URL still needs resolution); annotate/test/train HOLD.
 - This is a raw real-world road video candidate, not an annotated or training-ready subset.
 - No file has been acquired in this ChatGPT execution because outbound network/DNS is unavailable. The new acquirer probes the public Zenodo API and can download only a Founder-approved exact file, with MD5 verification and SHA-256 provenance.
+- INT-066 exact file candidate: [video3.mp4, 9.4 MB](https://zenodo.org/records/14041920), record MD5 `9dae5722a3294b37f4747ffd45c639d3`, CC BY 4.0 data licence. A fail-closed approval template is at `approvals/templates/INT-066-video3-download.template.json`; its status remains HOLD until the exact URL and Founder approval fields are filled.
