@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "title": "PUI89 Real-World Dataset Discovery Register",
-  "status": "DISCOVERY_PLAN_READY_NO_ASSETS_SCREENED",
+  "status": "CANDIDATE_LEADS_FOUND_NO_ASSETS_GATE_B_PASSED",
   "policy": {
     "scope": "Zero-cost global discovery of real image, video, depth, LiDAR and sensor/telemetry data for 12 canonical research topics.",
     "china_media_exception": "China-origin real images/videos may be screened individually under the approved exception. China-controlled ownership, control or processing remains blocked. The exception does not extend to hardware, models, software, cloud or other technology resources.",
     "commercial_rights": "No asset is PASS without verified item-level provenance and explicit commercial-use, AI-training and adaptation permission.",
     "zero_cost": "No purchases, subscriptions, paid APIs, paid cloud or paid GPU. Free access alone does not establish reuse rights.",
-    "training": "Discovery does not authorize download, training, inference or evaluation. Existing Founder gates and runbook remain mandatory.",
+    "training": "Candidate leads are not assets and are not approved for download or training. Download only after source/item rights, provenance, privacy/jurisdiction and Founder approval are recorded; then quarantine and hash before training gate.",
     "transfer_policy": "60 cross-product transfer candidates remain HOLD until product-specific adapters, label mapping and safety review are approved."
   },
   "counts": {
@@ -15,7 +15,7 @@
     "canonical_topics": 12,
     "native_workstreams": 12,
     "transfer_candidates": 60,
-    "candidate_sources": 0,
+    "candidate_sources": 4,
     "assets_found": 0,
     "assets_rights_passed": 0,
     "assets_train_ready": 0
@@ -91,8 +91,43 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P01-RAWRipe",
+          "topic_id": "P01",
+          "publisher": "ai-agriculture-circuits-and-systems / RawRipe",
+          "url": "https://github.com/ai-agriculture-circuits-and-systems/RawRipe",
+          "modality": [
+            "rgb"
+          ],
+          "real_or_synthetic": "real",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://github.com/ai-agriculture-circuits-and-systems/RawRipe",
+          "reported_scope": "1,630 labeled fruit images; 150 coconut images (raw/ripe labels)",
+          "access": "repository contains structure/scripts; original images reportedly distributed via IEEE Xplore",
+          "decision": "HOLD",
+          "reason": "Original image-level provenance and copyright/AI-training/adaptation rights have not been verified. Repository license alone does not prove rights to every embedded image.",
+          "download_authorized": false
+        },
+        {
+          "source_id": "SRC-P01-COCONUT-ROBOFLOW",
+          "topic_id": "P01",
+          "publisher": "MindSys / Roboflow Universe Coconut maturity",
+          "url": "https://universe.roboflow.com/mindsys/coconut-maturity-quwpk",
+          "modality": [
+            "rgb"
+          ],
+          "real_or_synthetic": "reported real images",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://universe.roboflow.com/mindsys/coconut-maturity-quwpk",
+          "reported_scope": "Coconut maturity dataset; page indicates 100 images available for viewing",
+          "access": "dataset export/access conditions need verification",
+          "decision": "CONDITIONAL",
+          "reason": "Verify creator authority, asset-level provenance, exact export terms, commercial AI training/adaptation rights and privacy before download.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
@@ -233,8 +268,44 @@
         "industry source with written commercial AI-training permission",
         "PUI89-controlled field collection"
       ],
-      "candidate_sources": [],
-      "discovery_status": "SEARCH_PLAN_DEFINED_NO_SOURCE_ASSET_VERIFIED",
+      "candidate_sources": [
+        {
+          "source_id": "SRC-P05-FORESTTRAV",
+          "topic_id": "P05",
+          "publisher": "CSIRO / ForestTrav Dataset v2",
+          "url": "https://researchdata.edu.au/foresttrav-data-set/2592966",
+          "modality": [
+            "point_cloud",
+            "terrain_labels"
+          ],
+          "real_or_synthetic": "real robot field data",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "reported_scope": "Labeled and voxelized point-cloud data for autonomous ground vehicle traversability",
+          "access": "reported open/free; exact files and terms to verify",
+          "decision": "CONDITIONAL",
+          "reason": "Potential fit for Sentinel terrain work; verify exact downloadable item, provenance, data owner/controller/processing, file-level rights and labels before quarantine.",
+          "download_authorized": false
+        },
+        {
+          "source_id": "SRC-P05-TERRAINSENSE",
+          "topic_id": "P05",
+          "publisher": "Mendeley Data / TerrainSense v3",
+          "url": "https://data.mendeley.com/datasets/r6cmjrr6kv/3",
+          "modality": [
+            "rgb"
+          ],
+          "real_or_synthetic": "real outdoor images",
+          "reported_license": "CC BY 4.0",
+          "license_evidence_url": "https://data.mendeley.com/datasets/r6cmjrr6kv/3",
+          "reported_scope": "2,882 labeled off-road obstacle images; 11,841 bounding boxes",
+          "access": "reported open dataset; file access and exact rights evidence to verify",
+          "decision": "CONDITIONAL",
+          "reason": "Potential fit for terrain/obstacle perception; confirm underlying image rights, item-level provenance, privacy, source jurisdiction and file hashes before download.",
+          "download_authorized": false
+        }
+      ],
+      "discovery_status": "CANDIDATE_LEADS_FOUND_NOT_GATE_B_PASSED",
       "assets_found": 0,
       "assets_rights_passed": 0,
       "assets_train_ready": 0,
