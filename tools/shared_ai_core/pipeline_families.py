@@ -56,13 +56,17 @@ def evaluate_segmentation(payload: dict) -> dict:
     allowed = set(classes); per_class = {}
     for cls in classes:
         tp=fp=fn=0
-        for g,p in zip(truth,pred):
-            gs=set(g.get("pixels",[])) if isinstance(g,dict) else set(g)
-            ps=set(p.get("pixels",[])) if isinstance(p,dict) else set(p)
-            if any(not isinstance(x,int) or x < 0 for x in gs|ps): raise ValueError("mask pixel indices must be non-negative integers")
-            # This compact evaluator treats each sample as a binary mask for the requested class.
-            if g.get("class_id") == cls: tp += len(gs & ps); fn += len(gs-ps); fp += len(ps-gs)
-            elif p.get("class_id") == cls: fp += len(ps)
+        for i,(g,p) in enumerate(zip(truth,pred)):
+            if not isinstance(g,dict) or not isinstance(p,dict):
+                raise ValueError(f"mask sample {i} must contain class_id and pixels objects")
+            gs=set(g.get("pixels",[])); ps=set(p.get("pixels",[]))
+            if any(not isinstance(x,int) or x < 0 for x in gs|ps):
+                raise ValueError("mask pixel indices must be non-negative integers")
+            # Compact binary-mask IoU for one class per sample.
+            if g.get("class_id") == cls:
+                tp += len(gs & ps); fn += len(gs-ps); fp += len(ps-gs)
+            elif p.get("class_id") == cls:
+                fp += len(ps)
         denom=tp+fp+fn
         per_class[str(cls)]={"iou":tp/denom if denom else None,"tp":tp,"fp":fp,"fn":fn}
     values=[v["iou"] for v in per_class.values() if v["iou"] is not None]
