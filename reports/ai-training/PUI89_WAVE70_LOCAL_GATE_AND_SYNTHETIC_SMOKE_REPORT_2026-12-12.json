@@ -20,7 +20,13 @@
       "failed": 0
     },
     "repository_full_test_suite": "NOT_RUN",
-    "exact_github_branch_full_test_suite": "NOT_RUN"
+    "exact_github_branch_full_test_suite": "NOT_RUN",
+    "per_file_manifest_records": {
+      "checked": 4,
+      "passed": 4,
+      "failed": 0,
+      "scope": "INT-055 exact-file records: download, annotate, test and train purposes"
+    }
   },
   "synthetic_smoke": {
     "source": "Wave 68 P01-P12 synthetic baseline branch",
@@ -53,7 +59,9 @@
     "real_data_training_runs": 0,
     "real_data_test_or_evaluation_runs": 0,
     "physical_product_validation": "NOT_RUN",
-    "real_training_authorized": false
+    "real_training_authorized": false,
+    "download_ready_candidates": 1,
+    "candidate_note": "INT-055 Coconutsfruits.jpg: CC0 1.0 exact file and original URL verified; download permission recorded, but binary transfer failed/not acquired; annotation/test/train remain HOLD pending actual file, hash, visual/privacy and QA review."
   },
   "portfolio_scope": {
     "q1_topics_total": 12,
