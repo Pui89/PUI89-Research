@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse, json, math
 from datetime import datetime, timezone
 from pathlib import Path
+from tools.shared_ai_core.asset_intake import validate_training_asset
 
 TOPIC_CONTRACTS = {
  "P01": {"family":"detection", "metrics":["precision","recall","f1","map50"], "unit":"object/frame"},
@@ -30,7 +31,7 @@ def read_json(path):
 def write_json(path, obj):
     p=Path(path); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
-def asset_ready(asset):
+def asset_ready(asset, quarantine_root=None):
     if asset.get("decision") != "PASS": return False, "asset decision is not PASS"
     missing=[k for k in REQUIRED if asset.get(k) is not True]
     for k in ("asset_id","sha256","rights_evidence_ref","privacy_evidence_ref",
@@ -41,7 +42,14 @@ def asset_ready(asset):
     digest=str(asset.get("sha256",""))
     if len(digest)!=64 or any(c not in "0123456789abcdefABCDEF" for c in digest):
         missing.append("valid_sha256")
-    return (not missing, "all D2-D6 fields present" if not missing else "missing/invalid: "+", ".join(missing))
+    if missing:
+        return False, "missing/invalid: "+", ".join(missing)
+    if not quarantine_root:
+        return False, "quarantine_root_missing: cannot bind manifest evidence to actual file bytes"
+    gate=validate_training_asset(asset,quarantine_root)
+    if gate["status"] != "PASS":
+        return False, "combined D2-D6/hash gate blocked: "+", ".join(gate["errors"])
+    return True, "D2-D6 evidence and current local SHA-256 verified"
 def d7_ready(approval, workstream_id):
     if not isinstance(approval,dict): return False, "D7 approval record missing"
     approver = approval.get("approver") or approval.get("approver_role")
@@ -52,12 +60,12 @@ def d7_ready(approval, workstream_id):
                     if isinstance(item, dict) and item.get("approval") == "D7_APPROVED_CONDITIONAL_ON_D2_D6_AND_MODEL_READINESS")
     if workstream_id not in approved: return False, "workstream not explicitly approved in D7"
     return True, "explicit D7 approval found"
-def build_plan(registry, assets=None, approvals=None):
+def build_plan(registry, assets=None, approvals=None, quarantine_root=None):
     assets=assets or []; approvals=approvals or {}
     rows=[]
     for w in registry.get("workstreams",[]):
         wid=w["workstream_id"]; relevant=[a for a in assets if wid in a.get("workstreams",[])]
-        ready_assets=[a for a in relevant if asset_ready(a)[0]]
+        ready_assets=[a for a in relevant if asset_ready(a,quarantine_root)[0]]
         approval_record = approvals.get(wid, approvals) if isinstance(approvals, dict) else None
         d7, d7_reason=d7_ready(approval_record,wid)
         model_ok=(w.get("model_adapter_status") in ("REGISTERED","IMPLEMENTED")
@@ -82,7 +90,7 @@ def build_plan(registry, assets=None, approvals=None):
         })
     return {"generated_at_utc":datetime.now(timezone.utc).isoformat(),"products":6,"topics":12,
             "workstreams":len(rows),"trainable_workstreams":sum(r["training_status"]=="READY_FOR_EXECUTION" for r in rows),
-            "real_training_started":False,"real_evaluation_started":False,"rows":rows}
+            "real_training_started":False,"real_evaluation_started":False,"quarantine_root_supplied":bool(quarantine_root),"rows":rows}
 def _mean(xs): return sum(xs)/len(xs) if xs else None
 def evaluate_scalar_records(records, task):
     """Evaluate held-out scalar records; caller must supply untouched TEST/EXTERNAL_TEST data."""
@@ -110,12 +118,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--registry",default="tools/shared_ai_core/model_registry.json")
     p.add_argument("--assets",help="JSON array of workstream-linked asset manifests")
+    p.add_argument("--quarantine-root",help="Local quarantine directory; required to verify current bytes before an asset can pass D2-D6")
     p.add_argument("--approvals",help="JSON object keyed by workstream_id with D7 approval records")
     p.add_argument("--out",default="reports/shared_ai_core/PUI89_PORTFOLIO_EXECUTION_PLAN.json")
     a=p.parse_args()
     registry=read_json(a.registry); assets=read_json(a.assets) if a.assets else []
     approvals=read_json(a.approvals) if a.approvals else {}
-    plan=build_plan(registry,assets,approvals); write_json(a.out,plan)
+    plan=build_plan(registry,assets,approvals,a.quarantine_root); write_json(a.out,plan)
     print(json.dumps({k:v for k,v in plan.items() if k!="rows"},indent=2))
     return 0
 if __name__=="__main__": raise SystemExit(main())
