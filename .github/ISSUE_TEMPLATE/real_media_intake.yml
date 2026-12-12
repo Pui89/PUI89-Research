@@ -1,0 +1,128 @@
+name: PUI89 Real Media / Raw Data Intake
+description: Submit one real image, video, sensor-data or multimodal dataset source for rights and technical screening. Metadata only; do not attach restricted/raw personal files.
+title: "[INTAKE] "
+labels: ["data-intake", "needs-screening"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one source per issue. This is a metadata intake route, not permission to download or train. Do not attach personal, confidential, restricted or large raw files. China-origin or China-controlled sources are out of scope.
+  - type: input
+    id: source_title
+    attributes:
+      label: Dataset / source title
+      placeholder: Exact dataset or collection name
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Canonical source URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: asset_type
+    attributes:
+      label: Asset type
+      options:
+        - REAL_IMAGE
+        - REAL_VIDEO
+        - REAL_SENSOR
+        - REAL_MULTIMODAL
+        - ANNOTATION
+        - SIMULATION
+    validations:
+      required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: PUI89 product
+      options:
+        - Coconut Harvest AI
+        - PUI89 Sentinel
+        - AI HOME
+        - AI NOMAD
+        - PUI89 AI Global SUV
+        - PUI89 AI Step-Through Scooter
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Primary research topic
+      options:
+        - P01 Coconut maturity / bunch-state perception
+        - P02 Coconut bunch localization
+        - P03 HOME identity-free hazard perception
+        - P04 HOME indoor navigation state
+        - P05 Sentinel terrain classification
+        - P06 Sentinel stability / recovery events
+        - P07 NOMAD traversability
+        - P08 NOMAD wheel / terrain failure
+        - P09 SUV temporal road hazard
+        - P10 SUV evidence-conditioned risk
+        - P11 Scooter flood-depth estimation
+        - P12 Scooter action-conditioned future state
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: Creator / publisher / rights holder
+      placeholder: Names and organization
+    validations:
+      required: true
+  - type: input
+    id: capture_country
+    attributes:
+      label: Capture country and context
+      placeholder: Where and how the data was actually captured
+    validations:
+      required: true
+  - type: input
+    id: license_url
+    attributes:
+      label: Exact license / contract URL
+      placeholder: Link to the full terms, not just a search result
+    validations:
+      required: true
+  - type: textarea
+    id: commercial_ai_rights
+    attributes:
+      label: Evidence of commercial AI/ML training rights
+      description: Quote or link the exact clause covering commercial AI training, adaptation, evaluation and intended product use. If unknown, say UNKNOWN.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: provenance_control
+    attributes:
+      label: Provenance and origin/control
+      description: Uploader authority, original source, capture country, beneficial owner/control, hosting/processing country. State UNKNOWN where not verified.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy / consent / de-identification
+      description: Identify faces, plates, voices, location traces or other personal data and the lawful basis/mitigation.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: manifest
+    attributes:
+      label: File manifest and technical details
+      description: Number of files, formats, size, resolution/frame rate, duration, sensors, sampling rates, labels, calibration, checksums, synchronization.
+      render: text
+  - type: checkboxes
+    id: submitter_attestation
+    attributes:
+      label: Submitter confirmation
+      options:
+        - label: I have authority to submit this source's metadata and have not attached restricted or personal raw files.
+          required: true
+        - label: I understand that submission does not grant PUI89 permission to download, copy, annotate or train.
+          required: true
