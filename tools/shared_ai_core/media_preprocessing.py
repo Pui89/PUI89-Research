@@ -7,6 +7,7 @@ already-admitted local files and human-reviewed labels/masks.
 """
 from __future__ import annotations
 from pathlib import Path
+import hashlib
 from .pipeline_contracts import PipelineBlocked
 
 def _pixels(frame):
@@ -53,6 +54,51 @@ def extract_frame_features(frame):
     edge_fraction=sum(v>0.08 for v in edge_values)/len(edge_values) if edge_values else 0.0
     return means + [v**0.5 for v in variances] + [lum_mean,lum_std,edge_mean,edge_fraction,
             float(width),float(height)]
+
+def sha256_file(file_path, chunk_size=1024*1024):
+    """Stream a local media file into SHA-256 without loading it all into RAM."""
+    path=Path(file_path)
+    if not path.is_file(): raise PipelineBlocked("media_file_not_found_for_hash")
+    digest=hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda:stream.read(chunk_size),b""): digest.update(chunk)
+    return digest.hexdigest()
+
+def inspect_video_metadata(video_path, *, capture_factory=None):
+    """Read codec/dimension/FPS metadata through optional OpenCV."""
+    path=Path(video_path)
+    if not path.is_file(): raise PipelineBlocked("video_file_not_found")
+    if capture_factory is None:
+        try: import cv2
+        except ImportError as exc: raise PipelineBlocked("opencv_python_headless_required_for_video_metadata") from exc
+        capture_factory=cv2.VideoCapture
+    capture=capture_factory(str(path))
+    try:
+        if hasattr(capture,"isOpened") and not capture.isOpened():
+            raise PipelineBlocked("video_decoder_could_not_open_file")
+        def prop(key):
+            try: return float(capture.get(key))
+            except Exception: return 0.0
+        fourcc=int(prop(6))
+        codec="".join(chr((fourcc >> (8*i)) & 0xff) for i in range(4)).strip("\\x00")
+        return {"container_path":str(path),"source_sha256":sha256_file(path),
+                "fps":prop(5),"frame_count":int(prop(7)),"width":int(prop(3)),
+                "height":int(prop(4)),"codec_fourcc":codec or "unknown"}
+    finally:
+        if hasattr(capture,"release"): capture.release()
+
+def load_image_and_mask(image_path, mask_path):
+    """Load local image/mask arrays with optional OpenCV and return verified hashes."""
+    try: import cv2
+    except ImportError as exc: raise PipelineBlocked("opencv_python_headless_required_for_image_mask_read") from exc
+    image_path=Path(image_path); mask_path=Path(mask_path)
+    if not image_path.is_file() or not mask_path.is_file():
+        raise PipelineBlocked("image_or_mask_file_not_found")
+    image=cv2.imread(str(image_path),cv2.IMREAD_COLOR)
+    mask=cv2.imread(str(mask_path),cv2.IMREAD_UNCHANGED)
+    if image is None or mask is None: raise PipelineBlocked("opencv_could_not_decode_image_or_mask")
+    return {"image":image,"mask":mask,"image_sha256":sha256_file(image_path),
+            "mask_sha256":sha256_file(mask_path)}
 
 def decode_video_frames(video_path, *, sample_interval_ms=500, max_frames=1000,
                         capture_factory=None):
