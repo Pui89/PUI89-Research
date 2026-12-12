@@ -30,3 +30,6 @@ Command: `python -m unittest -v` and `python run_all_synthetic_smoke.py`.
 - Training authorization for INT-041–INT-044: **NO**.
 - Synthetic smoke results validate only Python training-route wiring and metric generation; they do not validate any PUI89 product, safety capability or research claim.
 - No paid compute, cloud GPU, GitHub Actions or external data transfer was used.
+
+## Portfolio intake queue snapshot
+The current main-branch global intake queue was rechecked after the Wave 67 merge: it contains **47 candidate rows**, with IDs through INT-051. INT-045–INT-051 were already present in main at this check and were not duplicated by this wave. Their own individual decisions and blockers remain as recorded in the queue; this report does not change their download or training authorization.
