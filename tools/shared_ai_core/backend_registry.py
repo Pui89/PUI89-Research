@@ -32,6 +32,7 @@ FAMILY_BACKEND_REQUIREMENTS = {
  "depth": ("unit","calibration_id","validity_mask_ref"),
  "lidar": ("point_format","frame_id","extrinsics_id"),
  "rosbag": ("topic_allowlist","message_schema","clock_policy"),
+ "sensor_fusion": ("calibration_id","common_frame_id","max_skew_ms","observed_skew_ms","modality_features"),
 }
 
 class BackendRegistry:

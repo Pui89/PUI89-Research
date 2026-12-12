@@ -121,6 +121,8 @@ def build_full_cpu_registry():
     adapters=(VideoCpuAdapter(),SegmentationCpuAdapter(),TemporalCpuAdapter(),
               DepthCpuAdapter(),LidarCpuAdapter(),RosbagCpuAdapter(),SensorFusionCpuAdapter())
     for adapter in adapters: registry.register(adapter)
+    from .deep_cpu_adapter import register_mlp_backends
+    register_mlp_backends(registry)
     return registry
 
 def describe_all_cpu_backends():
