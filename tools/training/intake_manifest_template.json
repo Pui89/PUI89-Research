@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "workstream_id": "REPLACE_WITH_P01_TO_P12",
+  "synthetic_only": false,
+  "rights_reviewed": false,
+  "commercial_ml_cleared": false,
+  "asset_provenance_reviewed": false,
+  "privacy_reviewed": false,
+  "training_approved": false,
+  "founder_approval": false,
+  "annotation_approved": false,
+  "split_approved": false,
+  "origin_control_passed": false,
+  "zero_cost_compute_approved": false,
+  "files": []
+}
