@@ -60,7 +60,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P02",
@@ -94,7 +98,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P03",
@@ -128,7 +136,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR01-P04",
@@ -162,7 +172,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P05",
@@ -196,7 +210,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P06",
@@ -230,7 +248,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR01-P07",
@@ -264,7 +284,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR01-P08",
@@ -298,7 +320,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P09",
@@ -332,7 +358,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR01-P10",
@@ -366,7 +394,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P11",
@@ -400,7 +432,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR01-P12",
@@ -434,7 +470,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR02-P01",
@@ -468,7 +506,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P02",
@@ -502,7 +544,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P03",
@@ -536,7 +582,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR02-P04",
@@ -570,7 +618,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P05",
@@ -604,7 +656,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P06",
@@ -638,7 +694,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR02-P07",
@@ -672,7 +730,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR02-P08",
@@ -706,7 +766,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P09",
@@ -740,7 +804,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR02-P10",
@@ -774,7 +840,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P11",
@@ -808,7 +878,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR02-P12",
@@ -842,7 +916,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR03-P01",
@@ -876,7 +952,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P02",
@@ -910,7 +990,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P03",
@@ -944,7 +1028,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR03-P04",
@@ -978,7 +1064,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P05",
@@ -1012,7 +1102,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P06",
@@ -1046,7 +1140,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR03-P07",
@@ -1080,7 +1176,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR03-P08",
@@ -1114,7 +1212,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P09",
@@ -1148,7 +1250,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR03-P10",
@@ -1182,7 +1286,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P11",
@@ -1216,7 +1324,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR03-P12",
@@ -1250,7 +1362,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR04-P01",
@@ -1284,7 +1398,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P02",
@@ -1318,7 +1436,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P03",
@@ -1352,7 +1474,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR04-P04",
@@ -1386,7 +1510,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P05",
@@ -1420,7 +1548,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P06",
@@ -1454,7 +1586,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR04-P07",
@@ -1488,7 +1622,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR04-P08",
@@ -1522,7 +1658,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P09",
@@ -1556,7 +1696,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR04-P10",
@@ -1590,7 +1732,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P11",
@@ -1624,7 +1770,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR04-P12",
@@ -1658,7 +1808,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR05-P01",
@@ -1692,7 +1844,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P02",
@@ -1726,7 +1882,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P03",
@@ -1760,7 +1920,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR05-P04",
@@ -1794,7 +1956,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P05",
@@ -1828,7 +1994,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P06",
@@ -1862,7 +2032,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR05-P07",
@@ -1896,7 +2068,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR05-P08",
@@ -1930,7 +2104,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P09",
@@ -1964,7 +2142,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR05-P10",
@@ -1998,7 +2178,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P11",
@@ -2032,7 +2216,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR05-P12",
@@ -2066,7 +2254,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR06-P01",
@@ -2100,7 +2290,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P02",
@@ -2134,7 +2328,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P03",
@@ -2168,7 +2366,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR06-P04",
@@ -2202,7 +2402,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P05",
@@ -2236,7 +2440,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P06",
@@ -2270,7 +2478,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR06-P07",
@@ -2304,7 +2514,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR06-P08",
@@ -2338,7 +2550,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-SAM2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P09",
@@ -2372,7 +2588,9 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     },
     {
       "workstream_id": "PR06-P10",
@@ -2406,7 +2624,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P11",
@@ -2440,7 +2662,11 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [
+        "MOD-FLORENCE2-001"
+      ],
+      "model_candidate_status": "CONDITIONAL_NOT_APPROVED"
     },
     {
       "workstream_id": "PR06-P12",
@@ -2474,9 +2700,13 @@
       "intake_status": "OPEN_FOR_DISCOVERY",
       "asset_count_D2_D6": 0,
       "asset_count_D7": 0,
-      "training_authorized": false
+      "training_authorized": false,
+      "model_candidates": [],
+      "model_candidate_status": "NO_VERIFIED_CANDIDATE_REGISTERED"
     }
   ],
   "intake_policy_ref": "config/shared_ai_core/intake_routes.json",
-  "intake_pipeline_ref": "tools/shared_ai_core/intake_pipeline.py"
+  "intake_pipeline_ref": "tools/shared_ai_core/intake_pipeline.py",
+  "model_candidate_register_ref": "models/shared_ai_core/PUI89_MODEL_WEIGHT_CANDIDATE_REGISTER_v1.json",
+  "dataset_candidate_register_ref": "data/intake/PUI89_DATASET_CANDIDATE_REGISTER_v1.json"
 }
