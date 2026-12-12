@@ -11,8 +11,15 @@ REQUIRED = (
 )
 PROHIBITED={"china","prc","mainland china","people's republic of china"}
 
-def validate_training_manifest_data(data):
+def validate_training_manifest_data(data, allow_synthetic=False):
     if not isinstance(data,dict): return ["manifest_not_object"]
+    # Synthetic-only model smoke tests are segregated from real-data approval.
+    if allow_synthetic and data.get("synthetic_only") is True:
+        if data.get("synthetic_data_only_approval") is not True:
+            return ["synthetic_data_only_approval_required"]
+        if data.get("files", []) != []:
+            return ["synthetic_manifest_must_not_contain_real_assets"]
+        return []
     missing=[k for k in REQUIRED if data.get(k) is not True]
     files=data.get("files")
     if not isinstance(files,list) or not files: missing.append("nonempty_file_inventory")
@@ -27,11 +34,11 @@ def validate_training_manifest_data(data):
     return sorted(set(missing))
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument("--manifest",required=True,type=Path); args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument("--manifest",required=True,type=Path); ap.add_argument("--allow-synthetic",action="store_true",help="Allow segregated synthetic-only smoke training"); args=ap.parse_args()
     if not args.manifest.is_file(): print("BLOCKED: intake manifest not found",file=sys.stderr); return 2
     try: data=json.loads(args.manifest.read_text(encoding="utf-8"))
     except Exception as exc: print(f"BLOCKED: invalid manifest: {exc}",file=sys.stderr); return 2
-    missing=validate_training_manifest_data(data)
+    missing=validate_training_manifest_data(data,allow_synthetic=args.allow_synthetic)
     if missing: print("BLOCKED: training prerequisites are not cleared: "+", ".join(missing),file=sys.stderr); return 3
     print("PASS: manifest gates marked clear. Human/legal evidence remains subject to independent review.")
     return 0
