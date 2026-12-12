@@ -19,6 +19,12 @@ Example rights check:
 python tools/data_intake/validate_asset_use_rights.py --manifest datasets/intake-manifests/<per-use-records>.jsonl --out reports/intake/rights-check.json
 ```
 
+## Current exact-file intake example
+- `INT-055-Coconutsfruits.jpg` is one creator-declared original coconut photograph on Wikimedia Commons. The file page identifies Judgefloro, own work, CC0 1.0, and an original JPEG of 91,928 bytes.
+- Per-use records are separate: `download = DOWNLOAD-READY`; `annotate = HOLD`; `test = HOLD`; `train = HOLD`.
+- The direct binary transfer was attempted but did not complete in this environment. Therefore: **0 files acquired, 0 SHA-256 hashes recorded, 0 annotations, 0 training runs**. Do not count the source page or preview as an acquired image.
+- The CC0 file is a one-image intake pilot only, not a representative coconut dataset or maturity ground truth. Visual/privacy inspection must occur after the exact original bytes are obtained.
+
 ## C. Rights by use
 Create separate rows for each asset/subset and each intended use. Do not reuse one status across uses.
 ```bash
