@@ -55,7 +55,7 @@ The preflight requires all of:
 ```bash
 python tools/training/per_file_training_preflight.py --rights-manifest <per-use-records.jsonl> --annotation-review <human-annotation-review.json> --split-report <split-plan.json> --approval-record <founder-training-approval.json> --out <training-preflight.json>
 ```
-A READY result is a handoff check only; the tool does not execute training. If any field is missing or any asset is TEST-ONLY/HOLD/REJECT, training is blocked.
+A READY result is a handoff check only; the tool does not execute training. If any field is missing or any train-use record is not TRAIN-READY, training is blocked.
 
 ## G. Train, run, test and evaluate
 - Use only a task-specific model adapter and legally cleared model/weights/dependencies that meet PUI89 technology-origin and commercial-use policy.
