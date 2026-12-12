@@ -11,10 +11,15 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 import joblib
 
-REQUIRED=("image_path","label","asset_id","subset_id","source_sha256","capture_group_id","split",
+REQUIRED=("image_path","label","asset_id","subset_id","source_sha256","image_sha256","capture_group_id","split",
           "annotator_id","review_status","annotation_version","rights_record_id")
 def read_jsonl(path):
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+def sha256_file(path:Path)->str:
+    digest=hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b""): digest.update(chunk)
+    return digest.hexdigest()
 def feature(path):
     with Image.open(path) as im:
         im=im.convert("RGB").resize((16,16))
@@ -24,11 +29,14 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
     train_rights={(r.get("asset_id"),r.get("subset_id")):r for r in rights if r.get("use_type")=="train"}
     annotate_rights={(r.get("asset_id"),r.get("subset_id")):r for r in rights if r.get("use_type")=="annotate"}
     if approval.get("approval_status")!="APPROVED": raise PermissionError("explicit Founder training approval missing")
+    if not approval.get("approval_id") or not approval.get("approved_by") or not approval.get("approved_at_utc"):
+        raise PermissionError("Founder approval ID, approver and UTC timestamp are required")
     approved={(x.get("asset_id"),x.get("subset_id")) for x in approval.get("approved_asset_subsets",[]) if x.get("use_type")=="train"}
     rows=list(csv.DictReader(annotation_csv.open(encoding="utf-8",newline="")))
     if not rows: raise ValueError("no human annotations")
     missing=[x for x in REQUIRED if x not in rows[0]]
     if missing: raise ValueError("annotation CSV missing fields: "+", ".join(missing))
+    base_dir=annotation_csv.resolve().parent
     groups={}; seen=set()
     for i,r in enumerate(rows,2):
         if r["review_status"]!="APPROVED" or not r["annotator_id"] or not r["annotation_version"]:
@@ -46,13 +54,19 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
         for flag in ("rights_review","license_review","privacy_review","provenance_review","technology_exclusion_review"):
             if right.get(flag)!="PASS": raise PermissionError(f"row {i}: {flag} not PASS")
         if key not in approved: raise PermissionError(f"row {i}: Founder approval does not cover exact asset/subset")
-        if right.get("file_sha256")!=r["source_sha256"]: raise ValueError(f"row {i}: annotation source SHA-256 mismatch")
-        group=r["capture_group_id"];groups.setdefault(group,set()).add(r["split"])
-        path=(annotation_csv.parent/r["image_path"]).resolve()
+        if right.get("file_sha256")!=r["source_sha256"]: raise ValueError(f"row {i}: source asset SHA-256 does not match rights register")
+        raw_path=Path(r["image_path"])
+        if raw_path.is_absolute(): raise PermissionError(f"row {i}: image_path must be relative to the annotation directory")
+        path=(base_dir/raw_path).resolve()
+        if not path.is_relative_to(base_dir): raise PermissionError(f"row {i}: image_path escapes annotation directory")
         if not path.is_file(): raise FileNotFoundError(path)
-        identity=(str(path),r["split"])
-        if identity in seen: raise ValueError(f"duplicate annotation path: {path}")
-        seen.add(identity);r["_path"]=str(path)
+        if path in seen: raise ValueError(f"duplicate annotation image path: {path}")
+        seen.add(path)
+        actual_image_sha=sha256_file(path)
+        if actual_image_sha.lower()!=r["image_sha256"].lower():
+            raise ValueError(f"row {i}: image file SHA-256 mismatch")
+        group=r["capture_group_id"];groups.setdefault(group,set()).add(r["split"])
+        r["_path"]=str(path)
     if any(len(parts)>1 for parts in groups.values()): raise ValueError("capture-group leakage across splits")
     if {r["split"] for r in rows}!={"train","validation","test"}: raise ValueError("train, validation and test splits all required")
     labels={r["split"]:{x["label"] for x in rows if x["split"]==r["split"]} for r in rows}
@@ -70,7 +84,8 @@ def run(annotation_csv:Path,rights_jsonl:Path,approval_path:Path,model_path:Path
       "test":{"accuracy":float(accuracy_score(y["test"],test_pred)),"macro_f1":float(f1_score(y["test"],test_pred,average="macro",zero_division=0)),
               "confusion_matrix":confusion_matrix(y["test"],test_pred,labels=sorted(set(y["train"]+y["test"]))).tolist(),
               "classification_report":classification_report(y["test"],test_pred,output_dict=True,zero_division=0)},
-      "source_file_sha256":hashes,"model_file":str(model_path),"training_approval_record":approval.get("approval_id"),
+      "source_file_sha256":hashes,"verified_image_sha256_count":len(seen),"model_file":str(model_path),
+      "training_approval_record":approval.get("approval_id"),
       "limitations":["CPU baseline only; RGB downsample features; not an object detector, VLM or production product model.",
                      "Metrics apply only to this approved dataset/split and do not prove physical product validation."]}
     metrics_path.parent.mkdir(parents=True,exist_ok=True);metrics_path.write_text(json.dumps(metrics,indent=2)+"\n",encoding="utf-8")
