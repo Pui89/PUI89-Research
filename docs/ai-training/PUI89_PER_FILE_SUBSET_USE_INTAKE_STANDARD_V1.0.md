@@ -2,7 +2,7 @@
 **Status:** Policy and automated declaration validator implemented. No dataset is cleared by this document.
 
 ## Governing unit
-The independently reviewable unit is **asset/file × subset × purpose/use**. One JSONL record is required for each asset_id × subset_id × use_type. Rights for one image do not transfer to another image, video, annotation, modality, mirror, subset, release or use. Track access, download, quarantine, annotate, test, train, publish and redistribute separately.
+The independently reviewable unit is **asset/file × subset × purpose/use**. The current P01–P12 schemas define 12 task archetypes, not 72 fully specified product-topic ontologies; the 72-cell register remains pending approved Q1 topic-title and ontology mapping. One JSONL record is required for each asset_id × subset_id × use_type. Rights for one image do not transfer to another image, video, annotation, modality, mirror, subset, release or use. Track access, download, quarantine, annotate, test, train, publish and redistribute separately.
 
 ## New Intake Pipeline
 1. **DISCOVER** — global search, including unlabelled images/video, raw media, sensor logs and metadata.
