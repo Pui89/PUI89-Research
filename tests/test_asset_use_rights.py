@@ -36,6 +36,8 @@ class GateTests(unittest.TestCase):
         self.assertTrue(any("non-commercial" in x for x in gate.validate_record(record(license_name="CC BY-NC 4.0"), 1)))
     def test_test_only_not_training(self):
         self.assertEqual(gate.validate_record(record(use_type="test", status="TEST-ONLY", ai_training_permission=False), 1), [])
+    def test_noncommercial_cannot_be_used_for_commercial_test(self):
+        self.assertTrue(any("non-commercial" in x for x in gate.validate_record(record(use_type="test", status="TEST-ONLY", ai_training_permission=False, license_name="CC BY-NC 4.0"), 1)))
     def test_free_access_not_reuse(self):
         self.assertTrue(any("access-only" in x for x in gate.validate_record(record(status="FREE-ACCESS-ONLY"), 1)))
     def test_free_access_needs_no_hash_or_privacy_clearance(self):
