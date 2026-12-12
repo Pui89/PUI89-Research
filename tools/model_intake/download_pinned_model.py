@@ -27,6 +27,19 @@ MODEL = {
 }
 
 CHUNK = 8 * 1024 * 1024
+MAX_DOWNLOAD_BYTES = 2_500_000_000  # hard ceiling; publisher size is approximate
+
+
+def validate_download_size(content_length: str | None, max_bytes: int = MAX_DOWNLOAD_BYTES) -> None:
+    """Reject oversized responses before or during transfer."""
+    if content_length is None:
+        return
+    try:
+        size = int(content_length)
+    except (TypeError, ValueError):
+        raise RuntimeError("Invalid Content-Length header")
+    if size < 0 or size > max_bytes:
+        raise RuntimeError(f"Download exceeds safety limit ({size} > {max_bytes} bytes)")
 
 
 def sha256_file(path: Path) -> str:
@@ -69,10 +82,17 @@ def download(url: str, destination: Path) -> None:
             with urllib.request.urlopen(request, timeout=60) as response:
                 if response.status != 200:
                     raise RuntimeError(f"Unexpected HTTP status: {response.status}")
+                validate_download_size(response.headers.get("Content-Length"))
+                total = 0
                 while True:
                     block = response.read(CHUNK)
                     if not block:
                         break
+                    total += len(block)
+                    if total > MAX_DOWNLOAD_BYTES:
+                        raise RuntimeError(
+                            f"Download exceeded safety limit ({total} > {MAX_DOWNLOAD_BYTES} bytes)"
+                        )
                     tmp.write(block)
             tmp.flush()
             os.fsync(tmp.fileno())
