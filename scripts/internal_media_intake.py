@@ -68,7 +68,7 @@ def validate_asset(item: dict) -> tuple[bool, str]:
 
     # Require origin metadata for provenance, but do not reject media because
     # it was captured in China or hosted by a China-based repository.
-    country = re.sub(r"\\s+", " ", str(item.get("origin_country", "")).strip())
+    country = re.sub(r"\s+", " ", str(item.get("origin_country", "")).strip())
     if not country:
         return False, "origin_country_missing"
     if not item.get("rights_holder"):
