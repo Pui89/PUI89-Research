@@ -28,7 +28,7 @@ CC BY-SA, CC BY-ND and custom licences remain HOLD for derivative/training/evalu
 
 ## D. Annotation and preparation
 - Only records with `ANNOTATE-READY` can be annotated or transformed.
-- Use the P01–P12 ontology at `docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json`.
+- The current `PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json` defines 12 task archetypes across the six-product portfolio; it is not 72 separate product-topic ontologies. The 72-cell register is `PUI89_72_PRODUCT_TOPIC_ANNOTATION_SCHEMA_REGISTER_V1.0.json`. Each cell remains blocked until its approved Q1 title, modality mapping and label ontology are confirmed. Do not invent labels.
 - The annotation validator accepts this P01–P12 schema and checks common provenance metadata.
 ```bash
 python tools/data_intake/validate_annotations.py --annotations <annotations.jsonl> --schema docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json --out <annotation-validation.json>
@@ -69,4 +69,4 @@ A READY result is a handoff check only; the tool does not execute training. If a
 For each topic/run retain: exact source/release/file manifest; rights evidence and status by use; checksums; provenance; annotation guide and version; annotator agreement/adjudication; frozen splits and leakage audit; code/model/config hashes; run logs; metrics and confidence intervals; failure analysis; limitations; reproducible commands; reviewer and approval record.
 
 ## Current limitations
-This repository contains P01–P12 task schemas, annotation validators/profiling/agreement tools, group split/leakage tooling, and this per-file rights/training preflight. It does not provide a universal CV annotation UI, a task-specific production perception trainer for all 72 product-topic cells, or a public upload portal. Real files must be lawfully supplied/ingested and reviewed. No real-data training is to be claimed until a task-specific adapter and TRAIN-READY assets are available.
+This repository contains 12 current P01–P12 task archetypes, a separate 72-cell product-topic register awaiting approved Q1 title/ontology mapping, annotation validators/profiling/agreement tools, group split/leakage tooling, and this per-file rights/training preflight. It does not provide a universal CV annotation UI, a task-specific production perception trainer for all 72 product-topic cells, or a public upload portal. Real files must be lawfully supplied/ingested and reviewed. No real-data training is to be claimed until a task-specific adapter and TRAIN-READY assets are available.
