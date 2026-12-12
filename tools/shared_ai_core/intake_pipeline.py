@@ -34,6 +34,10 @@ def workstream_ids():
 def screen(candidate):
     """Conservative screen from declared evidence; human review remains mandatory."""
     status = candidate.get("decision","HOLD")
+    if candidate.get("technology_origin_review") == "REJECT":
+        return "REJECT", ["technology dependency is China-origin/China-controlled or otherwise prohibited"]
+    if candidate.get("technology_origin_review") == "HOLD":
+        return "HOLD", ["technology dependency origin/control review is unresolved"]
     if status not in STATUSES: return "HOLD", ["decision must be PASS, CONDITIONAL, HOLD or REJECT"]
     reasons=[]
     license_name=str(candidate.get("license","")).upper()
@@ -54,6 +58,7 @@ def screen(candidate):
     if candidate.get("decision")=="REJECT": return "REJECT", reasons or ["human reviewer rejected source"]
     if candidate.get("decision")=="HOLD": return "HOLD", reasons or ["human review required"]
     if reasons: return "CONDITIONAL", reasons
+    if status == "CONDITIONAL": return "CONDITIONAL", ["candidate remains conditional pending human review"]
     return "PASS", ["declared evidence complete; independent human verification still required"]
 def ingest(candidate, source_path, quarantine_root):
     if candidate.get("decision") not in ("PASS","CONDITIONAL"):
