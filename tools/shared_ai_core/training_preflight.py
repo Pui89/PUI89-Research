@@ -49,6 +49,6 @@ def main():
  rendered=json.dumps(report,indent=2)
  if a.out:
   a.out.parent.mkdir(parents=True,exist_ok=True)
-  with a.out.open("x",encoding="utf-8") as f:f.write(rendered+"\\n")
+  with a.out.open("x",encoding="utf-8") as f:f.write(rendered+"\n")
  print(rendered);return 0 if not errors else 3
 if __name__=="__main__":raise SystemExit(main())
