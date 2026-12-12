@@ -1,0 +1,13 @@
+{
+ "schema_version":"1.0",
+ "status":"ANNOTATION_WORKFLOW_TEMPLATES_NOT_ANNOTATED_DATA",
+ "common":{"asset_id":"required","subset_id":"required","sample_id":"required","sequence_id":"required_for_temporal","timestamp_ms":"required_for_video_temporal","source_sha256":"required_for_real_capture","rights_record_id":"required","annotator_id":"pseudonymous","review_status":"unreviewed|single_review|adjudicated","split_group_id":"site_session_sequence_subject_or_vehicle"},
+ "families":{
+  "video":{"steps":["verify_video_file_hash_and_rights","record_codec_duration_fps_resolution","preserve_original_timestamps","sample_frames_with_sampling_policy","link_frames_to_source_video"],"labels":["clip_id","frame_id","timestamp_ms","camera_id","weather","capture_context"],"qc":["timestamp_monotonic","no_unapproved_audio_or_personal_data","frame_sampling_reproducible"]},
+  "segmentation":{"steps":["pin_class_map_version","annotate_semantic_or_instance_masks","record_occlusion_and_uncertainty","second_review_high_risk_classes","adjudicate_disagreements"],"labels":["image_ref","mask_ref","class_id","instance_id","occlusion","uncertainty"],"qc":["mask_dimensions_match_image","class_ids_in_schema","review_status_recorded"]},
+  "temporal":{"steps":["group_by_original_sequence","sort_by_capture_timestamp","define_history_and_prediction_horizons","keep_future_targets_out_of_input","split_by_sequence_site_or_subject"],"labels":["sequence_id","timestamp_ms","history_window_ref","future_target_ref","horizon_ms"],"qc":["strictly_increasing_timestamps","no_window_crosses_split","no_future_leakage"]},
+  "depth":{"steps":["record_sensor_model_and_intrinsics","record_depth_unit_and_scale","record_invalid_value_convention","calibrate_rgb_depth_alignment"],"labels":["depth_ref","unit","scale","validity_mask_ref","calibration_ref"],"qc":["metric_unit_present","calibration_verified","invalid_pixels_masked"]},
+  "lidar":{"steps":["record_sensor_and_firmware","record_point_schema_and_unit","record_coordinate_frame","record_extrinsics_and_time_reference"],"labels":["pointcloud_ref","format","unit","frame_id","calibration_ref","timestamp_ns"],"qc":["coordinate_frame_known","units_verified","calibration_and_timestamp_present"]},
+  "rosbag":{"steps":["inventory_topics_and_types","allowlist_required_topics","record_storage_and_ros_distribution","document_clock_and_time_sync","extract_to_immutable_message_index"],"labels":["bag_ref","topic","message_type","timestamp_ns","serialization_format","frame_id"],"qc":["topic_allowlist_approved","message_schema_known","time_policy_documented","raw_bag_hash_verified"]}
+ }
+}
