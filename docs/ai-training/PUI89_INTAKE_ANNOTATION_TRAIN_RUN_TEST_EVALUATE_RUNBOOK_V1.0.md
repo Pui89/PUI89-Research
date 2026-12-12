@@ -41,7 +41,7 @@ Structural validity and class coverage are not visual correctness. Human QA/adju
 Create group-based splits by orchard/site/tree/session, building/room/session, robot mission, road route/day/vehicle or rider/session. Never split adjacent frames or correlated sequences across partitions.
 ```bash
 python tools/training/grouped_split.py --manifest <files-and-group-ids.json> --out <split-plan.json> --seed pui89-v1
-python research_tools/leakage_audit.py --help
+python research_tools/leakage_audit.py <split-manifest.csv> --output <leakage-report.json>
 ```
 Inspect split counts and class/domain balance; freeze the test set before model selection.
 
