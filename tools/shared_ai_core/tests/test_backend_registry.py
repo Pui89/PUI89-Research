@@ -26,3 +26,5 @@ class TrainingManifestGateTests(unittest.TestCase):
   data={k:True for k in ("rights_reviewed","commercial_ml_cleared","asset_provenance_reviewed","privacy_reviewed","training_approved","founder_approval","annotation_approved","split_approved","origin_control_passed","zero_cost_compute_approved")}
   data["files"]=[{"status":"TRAIN-READY","sha256":"a"*64,"commercial_use_permission":"verified","training_permission":"verified","processing_country":"China"}]
   self.assertIn("file_0_prohibited_processing_country",validate_training_manifest_data(data))
+
+if __name__=="__main__": unittest.main()
