@@ -36,7 +36,7 @@ No third-party package is required.
 
 ## Media intake hard gate
 
-The bounded media intake script uses the `PUI89_COMMERCIAL_USE_ONLY` manifest policy. Every asset must explicitly declare commercial permission, an allow-listed exact licence identifier, origin country, `china_origin: false`, `china_controlled: false`, rights holder, HTTPS source page and licence evidence. Non-commercial/research-only, unknown, incomplete and China-origin/China-controlled records are rejected. A metadata pass is only a candidate gate: a human must still review the exact asset's terms and provenance before training or product use.
+The bounded media intake script uses the `PUI89_COMMERCIAL_USE_ONLY` manifest policy. Every asset must explicitly declare commercial permission, an allow-listed exact licence identifier, origin country, rights holder, HTTPS source page and licence evidence. China-origin media is eligible for intake; media origin/capture location is not a technology-origin exclusion. Non-commercial/research-only, unknown and incomplete rights records remain rejected or held. China-origin or China-controlled models, weights, compute, hardware, sensors, robots and technology dependencies remain excluded under the separate technology-sourcing policy. A metadata pass is only a candidate gate: a human must still review the exact asset's terms and provenance before training or product use.
 
 Run its dependency-free unit tests with:
 
