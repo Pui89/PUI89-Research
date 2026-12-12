@@ -37,3 +37,16 @@ The machine-readable intake_registry.json tracks T01–T12 across the six produc
 - China-based control, beneficial ownership or processing remains prohibited.
 - No paid API, paid cloud, cloud GPU, Kaggle or unapproved GitHub Actions.
 - Simulation results must never be represented as real-world product validation.
+
+
+## Structural validation
+
+The registry is checked by `tools/training/intake_registry_validator.py`. It fails closed if the six product IDs or T01-T12 coverage is incomplete, a workstream is duplicated or mapped to the wrong product, a dataset references an unknown workstream, or a dataset is marked training-approved before quarantine passes. The manifest template defaults to T01 and all approval flags remain false; copy it per workstream and change the workstream ID before use.
+
+Local test command (run only in an approved local/offline Python environment; this PR does not trigger GitHub Actions):
+
+```bash
+python -m pytest tools/training/tests/test_intake_registry.py
+```
+
+The repository files have been structurally inspected through GitHub. The pytest suite has not yet been executed; do not treat these checks as a passing test run.
