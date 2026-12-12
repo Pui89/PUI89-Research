@@ -1,0 +1,70 @@
+{
+  "report_type": "SYNTHETIC_ONLY_NOT_PRODUCT_VALIDATION",
+  "run_scope": "P01-P12 synthetic numeric plumbing smoke",
+  "environment": "Isolated temporary cloud execution environment; dependency-free Python standard library",
+  "registry_workstreams": 12,
+  "routes_passed": 12,
+  "routes_failed": 0,
+  "per_route_samples": {
+    "train": 20,
+    "validation": 6,
+    "test": 6
+  },
+  "result": "PASS",
+  "routes": [
+    {
+      "workstream_id": "P01",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P02",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P03",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P04",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P05",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P06",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P07",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P08",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P09",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P10",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P11",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    },
+    {
+      "workstream_id": "P12",
+      "status": "SYNTHETIC_SMOKE_PASS"
+    }
+  ],
+  "limitations": [
+    "Generated numeric feature vectors only; no real images, video, depth, LiDAR, IMU or vehicle data.",
+    "Synthetic results do not establish product accuracy, safety, robustness or Q1 research performance.",
+    "No PUI89 real-world dataset was ingested or trained.",
+    "This is not a full repository test suite or physical product validation."
+  ]
+}

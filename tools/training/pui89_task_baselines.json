@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "status": "SYNTHETIC_SMOKE_ONLY_NOT_PRODUCT_MODELS",
+  "workstreams": {
+    "P01": {
+      "product": "Coconut Harvest AI",
+      "task": "coconut_maturity_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P02": {
+      "product": "Coconut Harvest AI",
+      "task": "fruit_detection_3d_localisation_numeric_smoke",
+      "starter_mode": "regression",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P03": {
+      "product": "AI HOME",
+      "task": "identity_free_hazard_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P04": {
+      "product": "AI HOME",
+      "task": "indoor_navigation_state_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P05": {
+      "product": "PUI89 Sentinel",
+      "task": "terrain_state_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P06": {
+      "product": "PUI89 Sentinel",
+      "task": "balance_event_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P07": {
+      "product": "AI NOMAD",
+      "task": "traversability_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P08": {
+      "product": "AI NOMAD",
+      "task": "wheel_terrain_failure_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P09": {
+      "product": "PUI89 AI Global SUV",
+      "task": "temporal_road_hazard_regression_smoke",
+      "starter_mode": "regression",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P10": {
+      "product": "PUI89 AI Global SUV",
+      "task": "evidence_conditioned_risk_classification_smoke",
+      "starter_mode": "classification",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P11": {
+      "product": "PUI89 AI Step-Through Scooter",
+      "task": "flood_depth_regression_smoke",
+      "starter_mode": "regression",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    },
+    "P12": {
+      "product": "PUI89 AI Step-Through Scooter",
+      "task": "two_wheeler_future_state_regression_smoke",
+      "starter_mode": "regression",
+      "raw_perception_status": "NOT_IMPLEMENTED"
+    }
+  }
+}
