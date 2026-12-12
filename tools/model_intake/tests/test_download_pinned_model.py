@@ -16,7 +16,9 @@ def args(**overrides):
         origin_control_review_id="OC-1",
         source_country="Germany",
         beneficial_owner_country="France",
+        controller_country="Germany",
         processing_country="Thailand",
+        code_dependency_review_id="DEP-1",
         founder_approval=True,
     )
     values.update(overrides)
@@ -35,6 +37,14 @@ class IntakeTests(unittest.TestCase):
     def test_china_origin_blocks(self):
         with self.assertRaises(SystemExit):
             require_attestations(args(source_country="China"))
+
+    def test_china_control_jurisdiction_blocks(self):
+        with self.assertRaises(SystemExit):
+            require_attestations(args(controller_country="Hong Kong"))
+
+    def test_placeholder_evidence_blocks(self):
+        with self.assertRaises(SystemExit):
+            require_attestations(args(code_dependency_review_id="TODO"))
 
     def test_missing_founder_approval_blocks(self):
         with self.assertRaises(SystemExit):
