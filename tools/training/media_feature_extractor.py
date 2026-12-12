@@ -94,7 +94,13 @@ def extract_manifest(manifest, data_root, workstream_id):
     root=Path(data_root)
     output=[]
     for item in manifest["files"]:
-        path=_safe_asset_path(root,item.get("relative_path",""))
+        for key in ("asset_id","relative_path","modality","group_id","split","target",
+                    "control_country","beneficial_owner_country","processing_country"):
+            if item.get(key) in (None,""):
+                raise ValueError("MEDIA_MANIFEST_FIELD_REQUIRED:"+key)
+        if item["split"] not in {"train","validation","test"}:
+            raise ValueError("INVALID_GROUP_SPLIT:"+str(item["asset_id"]))
+        path=_safe_asset_path(root,item["relative_path"])
         actual=_sha256(path)
         if actual.lower()!=str(item.get("sha256","")).lower():
             raise ValueError("SHA256_MISMATCH:"+str(item.get("asset_id","unknown")))
