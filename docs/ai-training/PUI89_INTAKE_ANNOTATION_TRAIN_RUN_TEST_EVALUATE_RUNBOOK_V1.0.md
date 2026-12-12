@@ -51,7 +51,7 @@ The preflight requires all of:
 - rights, commercial AI training, derivative permission, provenance, privacy and technology exclusion checks pass;
 - human annotation QA is approved;
 - train/validation/test assignments exist with no group leakage;
-- an explicit approval record names the purpose/model/dataset version and covers every train asset.
+- an explicit approval record names the purpose/model/dataset version and covers every exact train asset/subset pair.
 ```bash
 python tools/training/per_file_training_preflight.py --rights-manifest <per-use-records.jsonl> --annotation-review <human-annotation-review.json> --split-report <split-plan.json> --approval-record <founder-training-approval.json> --out <training-preflight.json>
 ```
