@@ -6,8 +6,12 @@ from tools.training.training_gate import validate_training_manifest_data
 
 def train_and_evaluate(workstream_id, family_records, backend_registry, backend_ids, *,
                        training_manifest, real_data=True, config=None):
-    gate_errors=validate_training_manifest_data(training_manifest)
+    gate_errors=validate_training_manifest_data(training_manifest,allow_synthetic=not real_data)
     if gate_errors: raise PipelineBlocked("training_manifest_gate_failed:"+",".join(gate_errors))
+    if not real_data and training_manifest.get("synthetic_only") is not True:
+        raise PipelineBlocked("synthetic_only_manifest_required_for_smoke_training")
+    if real_data and training_manifest.get("synthetic_only") is True:
+        raise PipelineBlocked("synthetic_manifest_cannot_authorize_real_training")
     route=get_route(workstream_id); reports={}
     approved_ids={x.get("asset_id") for x in training_manifest.get("files",[]) if isinstance(x,dict)}
     for family in route.pipeline_families:
