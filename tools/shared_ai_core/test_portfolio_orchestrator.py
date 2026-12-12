@@ -50,3 +50,11 @@ class PortfolioOrchestratorTests(unittest.TestCase):
             self.assertEqual(json.loads(target.read_text(encoding="utf-8")),{"ok":True})
 
 if __name__=="__main__": unittest.main()
+
+
+    def test_actual_founder_d7_record_schema_is_supported(self):
+        approval={"approval_id":"D7-FOUNDER-2026-12-13-ALL-72","approver_role":"PUI89 Founder",
+          "approved_at_utc":"2026-12-13","workstreams":[
+            {"workstream_id":"PR01-P01","approval":"D7_APPROVED_CONDITIONAL_ON_D2_D6_AND_MODEL_READINESS"}]}
+        self.assertTrue(d7_ready(approval,"PR01-P01")[0])
+        self.assertFalse(d7_ready(approval,"PR01-P02")[0])
