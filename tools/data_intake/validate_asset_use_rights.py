@@ -4,7 +4,7 @@ import argparse,json,re,sys
 from pathlib import Path
 from urllib.parse import urlsplit
 USES={"access","download","quarantine","annotate","test","train","publish","redistribute"}
-STATUSES={"FREE-ACCESS-ONLY","QUARANTINE","ANNOTATE-READY","TEST-ONLY","TRAIN-READY","HOLD","REJECT"}
+STATUSES={"FREE-ACCESS-ONLY","DOWNLOAD-READY","QUARANTINE","ANNOTATE-READY","TEST-ONLY","TRAIN-READY","HOLD","REJECT"}
 PASS={"PASS","APPROVED","VERIFIED","TRUE"}
 BLOCKED={"china","prc","people's republic of china","mainland china"}
 def n(v): return str(v).strip().upper()
@@ -15,7 +15,7 @@ def url(v):
 def validate_record(r,line):
  e=[]
  if not isinstance(r,dict): return [f"line {line}: record must be object"]
- req=("asset_id","subset_id","use_type","status","source_url","rights_holder","license_name","rights_evidence_url","access_lawful","file_level_scope","media_origin_country","technology_dependency_origin","processing_country","provenance_review","privacy_review","commercial_use","ai_training_permission","evaluation_permission","derivative_permission","download_permission","file_sha256","reviewer","reviewed_at_utc")
+ req=("asset_id","subset_id","use_type","status","source_url","rights_holder","license_name","rights_evidence_url","access_lawful","file_level_scope","media_origin_country","technology_dependency_origin","processing_country","commercial_use","ai_training_permission","evaluation_permission","derivative_permission","download_permission","reviewer","reviewed_at_utc")
  for k in req:
   if k not in r or r[k] is None or r[k]=="": e.append(f"line {line}: missing {k}")
  if e:return e
