@@ -11,11 +11,11 @@
 ## 2. หัวข้อวิจัย 12 เรื่อง
 
 ### 1) Coconut Harvest AI
-- **C01 — Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features (การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา):** จำแนกกลุ่มลักษณะภายนอก 4 กลุ่มจากคุณลักษณะภาพที่วัดได้และข้อมูลตามเวลา โดยไม่ใช้ Human Annotation หรือให้ผู้เชี่ยวชาญกำหนด/แก้ป้ายกำกับ ไม่อ้างว่าเป็นความสุกทางชีวภาพ คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว ใช้ machine-generated pseudo-labels จากกฎ/การจัดกลุ่มที่ทำซ้ำได้ และกำหนดกรณีหลักฐานไม่พอเป็น `UNKNOWN` ประเมินความสม่ำเสมอข้ามต้น/สวน/รอบถ่าย/สภาพแสง ความคงทนของกลุ่ม การ abstain และความสอดคล้องเชิงเวลา ห้ามรายงาน accuracy เทียบกับ pseudo-labels เสมือนเป็น independent ground truth
+- **C01 — Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features (การจำแนกระยะลักษณะปรากฏของมะพร้าวโดยอัตโนมัติด้วยคุณลักษณะภาพและข้อมูลตามเวลา):** จำแนกกลุ่มลักษณะภายนอก 4 กลุ่มจากคุณลักษณะภาพที่วัดได้และข้อมูลตามเวลา โดยไม่ใช้ Human Annotation หรือให้ผู้เชี่ยวชาญกำหนด/แก้ป้ายกำกับ ไม่อ้างว่าเป็นความสุกทางชีวภาพ คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว ใช้คุณลักษณะภาพที่วัดได้ กฎสี/พื้นผิวแบบกำหนดแน่นอน และข้อมูลตามเวลา โดยไม่ใช้ pseudo-labels และกำหนดกรณีหลักฐานไม่พอเป็น `UNKNOWN` ประเมินความสม่ำเสมอข้ามต้น/สวน/รอบถ่าย/สภาพแสง ความคงทนของกลุ่ม การ abstain และความสอดคล้องเชิงเวลา ห้ามรายงาน accuracy เทียบกับ pseudo-labels เสมือนเป็น independent ground truth
 - **C02 — Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization:** ตรวจจับและประมาณระยะ/ตำแหน่งเป้าหมายสำหรับแขนเก็บเกี่ยวแบบเครนที่ไม่ปีนต้น ต้องมี RGB/depth หรือหลายมุมมองที่สอบเทียบแล้ว และค่าระยะ/ตำแหน่งอ้างอิงที่วัดจริง ประเมิน detection AP, range MAE/RMSE และ 3D target error ซอฟต์แวร์ไม่ใช่หลักฐานความปลอดภัยของแขนจริง
 
 ### 2) PUI89 Sentinel — หุ่นยนต์ตรวจสอบสี่ขา
-- **S01 — Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots:** ใช้ RGB/Depth/LiDAR และ IMU/ข้อมูลข้อต่อหรือเท้าเมื่อมี เพื่อจำแนกลักษณะพื้นผิวและประเมินว่าเส้นทางมีโอกาสเคลื่อนผ่านได้เพียงใด พร้อมระบุความไม่แน่นอนและสถานะ Unknown/Abstain สร้าง pseudo-label อัตโนมัติจากเรขาคณิตพื้นผิว เช่น ความชัน ความขรุขระ ขั้นต่างระดับ/สิ่งกีดขวาง ร่วมกับ sensor cues และ clustering/temporal consistency ต้องซิงโครไนซ์และสอบเทียบเซนเซอร์ แยก pseudo-label จากผลการผ่านเส้นทางที่วัดได้จริง ประเมิน terrain macro-F1, traversability AUROC/AUPRC/F1 (เมื่อมีผลอิสระ), false-safe rate, calibration error, abstention coverage และ latency; การอ้างผลการเคลื่อนที่จริงต้องทดสอบฮาร์ดแวร์ภายใต้การควบคุม
+- **S01 — Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots:** ใช้ RGB/Depth/LiDAR และ IMU/ข้อมูลข้อต่อหรือเท้าเมื่อมี เพื่อจำแนกลักษณะพื้นผิวและประเมินว่าเส้นทางมีโอกาสเคลื่อนผ่านได้เพียงใด พร้อมระบุความไม่แน่นอนและสถานะ Unknown/Abstain สร้าง label จากค่าที่วัดได้โดยตรง เรขาคณิตที่สอบเทียบแล้ว กฎแบบกำหนดแน่นอน ข้อจำกัดทางฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้เท่านั้น ต้องซิงโครไนซ์และสอบเทียบเซนเซอร์ และแยกผลจำลองออกจากผลฮาร์ดแวร์จริง ประเมิน terrain macro-F1, traversability AUROC/AUPRC/F1 (เมื่อมีผลอิสระ), false-safe rate, calibration error, abstention coverage และ latency; การอ้างผลการเคลื่อนที่จริงต้องทดสอบฮาร์ดแวร์ภายใต้การควบคุม
 - **S02 — Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection:** ตรวจจับสัญญาณก่อนเสียสมดุลและประเมินสถานะฟื้นตัว ต้องมี IMU/ข้อต่อ/แรงสัมผัสเท้า protocol การทดลองควบคุม และการตรวจสอบความปลอดภัย ประเมิน event F1, warning lead time, recovery success และ safe-stop rate ห้ามอ้างการฟื้นตัวเองก่อนพิสูจน์ด้วยฮาร์ดแวร์
 
 ### 3) AI HOME Safety Robot
@@ -100,3 +100,14 @@
 ## 7. ขอบเขตและสิ่งที่ยังไม่ได้ทำ
 
 เอกสารนี้ไม่ได้ดาวน์โหลดหรืออนุมัติชุดข้อมูล ไม่ได้ให้สิทธิใช้งาน ไม่ได้อนุมัติค่าใช้จ่าย/ซื้อฮาร์ดแวร์ ไม่ได้ฝึกโมเดล ไม่ได้ยืนยันผลทางกายภาพ ไม่ได้ติดต่ออาจารย์หรือส่งอีเมล ไม่ได้แต่งตั้งผู้เขียนร่วม ไม่ได้ merge โค้ด และไม่ได้เผยแพร่คำกล่าวอ้างผลิตภัณฑ์ ให้ใช้ feature branch และ Draft PR เพื่อการตรวจสอบ ห้าม merge หรือ deploy หากไม่มีการอนุมัติจากผู้ก่อตั้งอย่างชัดเจน
+
+
+## มาตรฐาน PUI89 Automatic Label Generation — ทั้ง 12 หัวข้อ
+
+**ข้อบังคับ:** สร้าง Label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction, Expert-created Labels, Model-generated Pseudo-Labels, Clustering-derived Pseudo-Labels หรือ Ground Truth ที่สร้างขึ้นเอง
+
+แหล่งสร้าง Label ที่อนุญาตมี 5 ประเภท: (1) Sensor-derived labels จากค่าที่วัดได้จริง (2) Geometry-based labels จากเรขาคณิตที่สอบเทียบ (3) Rule-based labels จากกฎ deterministic ที่มีเวอร์ชัน (4) Physics-based labels จากสมการ/ข้อจำกัดฟิสิกส์ และ (5) Metadata-based labels จากข้อมูลอ้างอิงที่ตรวจสอบที่มาและสิทธิ์ได้
+
+ทุก Label ต้องบันทึก provenance, calibration, synchronization, เวอร์ชันสูตร/กฎ, timestamp และ uncertainty หากหลักฐานไม่พอให้ใช้ UNKNOWN หรือ abstain ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง Label หากไม่มี ให้รายงานเฉพาะ repeatability/consistency ห้ามอ้าง accuracy หรือผลทางกายภาพที่ยังพิสูจน์ไม่ได้
+
+ดู [เมทริกซ์ Automatic Label Generation ทั้ง 12 หัวข้อ](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md).
