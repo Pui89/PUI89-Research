@@ -1,5 +1,7 @@
 # PUI89-Research — Q1 Publication Engineering Programme
 
+> **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across all 12 canonical topics, with independent paper release gates. See [PUI89 Q1 Maximum-Speed Execution Plan — All 12 Topics](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
+
 **Status: Research framework and publication-readiness specification. No manuscript, experiment, Q1 acceptance, or product validation is claimed.**
 
 PUI89-Research is the central research programme for the six active PUI89 projects. Its job is to turn each project into a defensible, reproducible scientific study: research question → literature gap → protocol → rights-cleared evidence → controlled experiment → statistical analysis → independently reviewable manuscript.
