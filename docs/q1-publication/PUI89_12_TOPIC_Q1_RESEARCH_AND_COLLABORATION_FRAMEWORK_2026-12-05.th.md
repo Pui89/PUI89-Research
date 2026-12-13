@@ -38,7 +38,7 @@
 
 | ผลิตภัณฑ์ | หัวข้อเริ่มต้น | หัวข้อต่อยอด | ข้อมูลสำคัญ |
 |---|---|---|---|
-| Coconut | C01 ลักษณะภายนอก/ข้อมูลตามเวลา | C02 ตำแหน่ง/ระยะ | ภาพจริง + pseudo-labels อัตโนมัติ; ไม่ใช้ human annotation |
+| Coconut | C01 ลักษณะภายนอก/ข้อมูลตามเวลา | C02 ตำแหน่ง/ระยะ | ภาพจริง + measured visual features/rules; ไม่ใช้ human annotation หรือ pseudo-labels |
 | Sentinel | S01 terrain perception/traversability | S02 สมดุล/ฟื้นตัว | telemetry หุ่นยนต์สี่ขา |
 | AI HOME | H01 privacy perception | H02 indoor navigation | ข้อมูลพื้นที่ส่วนกลางที่ผ่านการตรวจ |
 | NOMAD | N01 wheel-terrain | N02 traversability | telemetry สี่ล้อและเส้นทาง |
@@ -72,7 +72,7 @@
 
 1. **วรรณกรรม:** สืบค้นปัจจุบันอย่างทำซ้ำได้และมีตารางแหล่งอ้างอิง ความใหม่ยังไม่ยืนยันจนกว่าจะตรวจสอบ
 2. **สิทธิและจริยธรรม:** ตรวจสิทธิรายไฟล์สำหรับการใช้เชิงพาณิชย์และฝึก ML ที่มา แหล่งกำเนิด/การควบคุมที่ไม่ขัดกฎ PUI89 ความเป็นส่วนตัว/ความยินยอม และสิทธิตีพิมพ์
-3. **Ground truth:** ใช้ค่าที่วัดได้จริงหรือ labels ที่มีหลักฐานจากแหล่งข้อมูลเดิม; สำหรับ C01 ใช้ machine-generated pseudo-labels/visual measurements เท่านั้น ไม่ใช้ human annotation และห้ามอ้าง pseudo-labels เป็น independent ground truth
+3. **Ground truth:** ใช้ค่าที่วัดได้จริงหรือ labels ที่มีหลักฐานจากแหล่งข้อมูลเดิม; ใช้เฉพาะ Sensor-derived, Geometry-based, Rule-based, Physics-based และ Metadata-based references ที่ตรวจสอบได้ ห้ามใช้ Human Annotation หรือ Pseudo-Labels
 4. **Protocol:** หน่วยวิเคราะห์ เหตุผลขนาดตัวอย่าง/กำลังทดสอบหรือ precision, primary endpoint, เกณฑ์คัดเข้า/ออก grouped split, baseline และแผนสถิติก่อนเปิด test set
 5. **การทดลอง:** code/model/data version ที่ทำซ้ำได้ การรัน local ไม่มีค่าใช้จ่าย baseline, ablation, robustness, failure cases และการวัดทรัพยากร
 6. **การตรวจอิสระ:** ผู้ตรวจที่ไม่ได้พัฒนาระบบตรวจ protocol สิทธิข้อมูล สถิติ การตีความ และการเชื่อมข้อกล่าวอ้างกับหลักฐาน
