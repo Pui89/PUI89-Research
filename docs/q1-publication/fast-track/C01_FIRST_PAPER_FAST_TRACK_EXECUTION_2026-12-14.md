@@ -108,7 +108,7 @@ For each eligible observation, produce:
 | Work package | Current status | Evidence / exit condition |
 |---|---|---|
 | WP1 Literature and novelty | **IMPLEMENTED — preliminary scoping update only** | Existing repository scoping review plus targeted 14 Dec search. Full-text screening, database search log and independent novelty review remain NOT COMPLETE. |
-| WP2 Data and rights | **NOT ASSESSED** | Audit each candidate asset's commercial ML, adaptation, publication, provenance and privacy permissions. |
+| WP2 Data and rights | **PARTIALLY ASSESSED — BLOCKED** | The C01 asset register currently contains only its header (no admitted assets). The latest Wave 57 register contains a RawRipe candidate describing 1,630 images (72 raw and 78 ripe); its README claims CC BY 4.0, but original capture provenance and per-asset rights remain unresolved, so status is HOLD—not approved for training. No C01 asset is cleared. |
 | WP3 Ground truth / measurement reference | **NOT ASSESSED** | Specify and verify traceable colour calibration and independent reference basis. No pseudo-labels. |
 | WP4 Method and baselines | **SPECIFIED** | Deterministic calibrated colour/texture features, temporal repeatability, UNKNOWN/ABSTAIN. No model selected. |
 | WP5 Evaluation protocol | **PROPOSED** | Freeze endpoints, sampling unit, grouped splits and statistical plan after data feasibility. |
@@ -117,7 +117,7 @@ For each eligible observation, produce:
 | WP8 Manuscript | **NOT READY** | Prepare structure only after WP1–WP5 establish a defensible study. |
 | WP9 Journal fit | **NOT ASSESSED** | Check current journal scope, instructions and authoritative current Q1 category/year before submission. |
 
-## 8. Immediate execution order
+## 8. Data-readiness audit (repository snapshot checked 14 December 2026)\n\n- `datasets/register/coconut_harvest_ai_assets.csv` contains its schema header but no asset records.\n- The latest checked global candidate register lists RawRipe as a coconut-related candidate, but records original capture provenance as pending and says the source image rights are unresolved. Its candidate status is HOLD. A public CC BY 4.0 claim in a repository README is not sufficient to clear the original media or every included file.\n- The checked global candidate register also contains CropDriveSD and CitrusFarm, but these are crop/agricultural datasets, not coconut appearance ground truth; they are not substitutes for C01 labels or reference measurements.\n- Therefore, **approved C01 training assets = 0 in the checked register**. No download, training, or real-data evaluation is authorized by this record.\n\n## 9. Immediate execution order
 
 1. Verify the 2026 IEEE four-label coconut paper in full text; extract class definitions, data unit, split method, ground truth and limitations.
 2. Expand and log a reproducible literature search across coconut RGB appearance/maturity, colour calibration, fruit-level repeatability, temporal consistency, selective prediction and orchard/site generalisation.
@@ -128,11 +128,11 @@ For each eligible observation, produce:
 7. Start the real-data experiment only after the rights and measurement-reference gates pass.
 8. Draft the manuscript with empirical-result placeholders left empty until actual experiments produce retained evidence.
 
-## 9. Release rule
+## 10. Release rule
 
 C01 may be submitted independently only after all applicable G1–G12 gates in the canonical 14 December execution plan are recorded PASS. If the literature shows no defensible contribution, or rights/reference evidence is unavailable, narrow or stop C01 and fast-track the next topic based on evidence—not by weakening the publication standard.
 
-## 10. Source links for the screening log
+## 11. Source links for the screening log
 
 - 2021 *Biosystems Engineering*: https://doi.org/10.1016/j.biosystemseng.2020.12.002
 - 2025 RIVF / IEEE: https://doi.org/10.1109/RIVF68649.2025.11365215
