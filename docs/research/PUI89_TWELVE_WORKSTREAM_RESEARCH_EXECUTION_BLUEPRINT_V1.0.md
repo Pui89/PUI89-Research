@@ -150,3 +150,15 @@ For each study, report dataset source and licence, sample counts, capture condit
 - P07/P08: NOMAD footprint/clearance specification; recover P08 title from original correspondence.
 - P09/P10: road-hazard ontology, temporal benchmark and ECHO-Safe formalisation.
 - P11/P12: safe water-depth ground truth and two-wheeler state/action schema.
+
+## Cross-topic product objective: measurable human-work reduction
+
+Every P01–P12 research workstream must state which repetitive, physically demanding, time-consuming or hazardous task the product is intended to reduce or automate. Where applicable, define a baseline and measure:
+- human labor-hours per task / per operating cycle;
+- task completion time and throughput;
+- manual interventions and exception frequency;
+- error rate and task success rate;
+- safety events, near misses and exposure to hazardous conditions;
+- uptime, recovery time, energy use and lifecycle/service cost.
+
+Do not claim "workers replaced" or productivity gains without a defined baseline, representative trials and independently reviewable evidence. Automation must preserve human control over critical safety-sensitive decisions and provide safe-stop/fallback behavior. ZERO HUMAN LABELING applies to all 72 workstreams; machine-generated labels require provenance and must not be used as their own independent evaluation truth.
