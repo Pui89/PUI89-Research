@@ -85,3 +85,8 @@ A gate may be marked `PASS`, `PARTIAL`, `BLOCKED` or `NOT ASSESSED`. No automate
 ## 6. Current status
 
 This framework and the pinned contract snapshots are research infrastructure. It does not mean that any dataset is rights-cleared, any experiment has run, any hypothesis is supported, or any manuscript is submission-ready. The first scientific priority is to complete one rigorous, independently reviewable study at a time while maintaining separate evidence registers for all six projects.
+
+
+## 7. Mandatory automatic-label policy
+
+All 12 topics follow the [PUI89 Automatic Label Generation Standard](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md) and [Thai edition](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md): no human annotation, manual correction or pseudo-labels; only sensor-derived, geometry-based, deterministic rule-based, physics-based and traceable metadata-based labels. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
