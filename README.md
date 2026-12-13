@@ -187,3 +187,8 @@ All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML righ
 - [รายงานตรวจสอบสิทธิ์ภาษาไทย](docs/global-data-intelligence/PUI89_WAVE45A_PRIMARY_SOURCE_RIGHTS_VERIFICATION_2026-12-09.th.md).
 
 Primary-source review identified conditional rights evidence for Zenseact Open Dataset (CC BY-SA), the Mendeley motorcycle helmet video dataset (CC BY 4.0), and BDRS2025 road images/videos (CC BY 4.0). NVIDIA PhysicalAI is gated by a restrictive AV-purpose agreement. Open X-Embodiment requires per-contributor screening; RawRipe's original image archive rights remain distinct from its GitHub scripts/repository licence. **All remain HOLD** pending PUI89-specific commercial-use, asset authority, non-China provenance/control, privacy and Founder approval. No downloads or training were performed.
+
+
+## Founder directive — ZERO HUMAN LABELING (2026-12-13)
+
+All six products × 12 research topics (72 workstreams) must use automated label generation. Manual image/video annotation, human box/mask drawing, frame-by-frame classification and per-sample labeling are prohibited. Machine-generated labels are not independent ground truth; use calibrated references and report UNKNOWN/NOT_EVALUABLE when evidence is insufficient. See [Zero Human Labeling Research Standard](docs/research/PUI89_ZERO_HUMAN_LABELING_STANDARD_6X12_V1.0.md).
