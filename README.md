@@ -192,3 +192,14 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 ## Founder directive — ZERO HUMAN LABELING (2026-12-13)
 
 All six products × 12 research topics (72 workstreams) must use automated label generation. Manual image/video annotation, human box/mask drawing, frame-by-frame classification and per-sample labeling are prohibited. Machine-generated labels are not independent ground truth; use calibrated references and report UNKNOWN/NOT_EVALUABLE when evidence is insufficient. See [Zero Human Labeling Research Standard](docs/research/PUI89_ZERO_HUMAN_LABELING_STANDARD_6X12_V1.0.md).
+
+
+## PUI89 AI & Automation Philosophy
+
+**Make Work Easier. Reduce Human Labor. Improve Productivity and Safety.**
+
+Research across all six products and 12 topics must prioritize reliable automation of repetitive, physically demanding, time-consuming and hazardous work. Study measurable human-work reduction, task-time improvement, error reduction, safety, uptime, energy use and lifecycle cost against documented baselines.
+
+No manual image/video labeling is permitted. Use automated labels with provenance, independent reference evidence and UNKNOWN/NOT_EVALUABLE when evidence is insufficient. Human governance remains for rights, privacy, security, safety and critical decisions; it is not manual per-sample annotation.
+
+This is a research design requirement, not evidence that a system is implemented, trained, tested or validated.
