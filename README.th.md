@@ -156,7 +156,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 |---|---|---|
 | C01 | Coconut Harvest AI | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features |
 | C02 | Coconut Harvest AI | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization |
-| S01 | PUI89 Sentinel | Multimodal Terrain-State Estimation and Slip-Aware Locomotion for a Quadruped Inspection Robot |
+| S01 | PUI89 Sentinel | Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots |
 | S02 | PUI89 Sentinel | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection |
 | H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
 | H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
