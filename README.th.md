@@ -148,6 +148,33 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
 
+## ทะเบียนชื่อหัวข้องานวิจัย 12 เรื่อง (6 ผลิตภัณฑ์ × 2 เรื่อง)
+
+ตารางนี้รวบรวมชื่อหัวข้อที่กู้คืนได้จากทะเบียนชื่อวิจัยกลางของ PUI89 โดยคงชื่อเดิมเท่าที่มีหลักฐาน **ไม่ถือเป็นการยืนยันว่าทุกชื่อถูกส่งให้อาจารย์แล้ว** ต้องตรวจเทียบกับอีเมล/ข้อความต้นฉบับก่อนยืนยันฉบับส่งจริง
+
+| ลำดับ | ผลิตภัณฑ์ | หัวข้อ | ชื่อหัวข้องานวิจัย |
+|---:|---|---:|---|
+| 01 | Coconut Harvest AI | 1 | Grounded and Uncertainty-Aware Vision-Language Models for Four-Stage Coconut Maturity Assessment Across Unseen Orchards |
+| 02 | Coconut Harvest AI | 2 | Uncertainty-Aware 3D Coconut Localization and Harvest-Readiness Estimation for Robotic Harvesting Across Unseen Orchards |
+| 03 | PUI89 Sentinel | 1 | Open-Set Multimodal Perception and Evidence-Grounded Anomaly Detection for All-Terrain Robotic Inspection |
+| 04 | PUI89 Sentinel | 2 | Uncertainty-Aware Multimodal Perception for Autonomous Mobile Inspection in Challenging Outdoor Environments: A Framework for Quadruped Inspection Robots |
+| 05 | AI HOME | 1 | Privacy-Aware Multimodal Perception for Intelligent Indoor Assistive Robots |
+| 06 | AI HOME | 2 | Privacy-Preserving Edge Intelligence for Human-Centred Indoor Assistive Robotics |
+| 07 | AI NOMAD | 1 | Risk-Aware Multimodal Perception for Human-Aware Navigation in Intelligent Outdoor Mobile Assistive Robots |
+| 08 | AI NOMAD | 2 | **ยังไม่พบชื่อหัวข้อเดิม — ต้องกู้คืนจากอีเมล/ข้อความต้นฉบับ ห้ามแต่งชื่อแทน** |
+| 09 | PUI89 AI Global SUV | 1 | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
+| 10 | PUI89 AI Global SUV | 2 | ECHO-Safe Evidence-Conditioned Self-Challenging Intelligence |
+| 11 | PUI89 AI Step-Through Scooter | 1 | Uncertainty-Aware Multimodal Flood-Hazard Perception & Water-Depth Estimation for Risk Assessment and Adaptive Rider Assistance |
+| 12 | PUI89 AI Step-Through Scooter | 2 | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
+
+**สถานะการกู้คืนชื่อ:** พบชื่อที่กู้คืนได้ 11 รายการจาก 12 รายการ; หัวข้อ AI NOMAD เรื่องที่ 2 ยังขาดต้นฉบับยืนยัน ชื่อ SUV และ Scooter ในทะเบียนกลางระบุเป็น working titles จึงต้องตรวจเทียบกับฉบับที่ส่งจริงเช่นกัน
+
+### เหตุใดตอนนี้ยังไม่ควรกล่าวว่า “พร้อมตีพิมพ์ Q1”
+
+การมีชื่อหัวข้อครบหรือมีแผนวิจัยยังไม่เพียงพอสำหรับ Q1 แต่ละเรื่องต้องผ่านการทบทวนวรรณกรรมเพื่อยืนยัน research gap, ตรวจสิทธิ์และ provenance ของข้อมูล, มีชุดข้อมูลที่เหมาะกับคำถามวิจัย, กำหนด baseline และ protocol, ดำเนินการทดลองจริง, ประเมินบนชุดทดสอบอิสระ และรายงานผล/ข้อจำกัดที่ทำซ้ำได้
+
+สถานะที่ตรวจสอบได้ในขณะนี้ยังไม่มีหลักฐานว่ามี dataset ที่ผ่าน Gate B, training run หรือ checkpoint ที่ยืนยันแล้วใน Runner ปัจจุบัน จึงยังไม่มีผลทดลองสำหรับรองรับข้อกล่าวอ้างด้านประสิทธิภาพ การยืนยันความใหม่ หรือความพร้อมส่งวารสาร ทั้งนี้ไม่ได้แปลว่าหัวข้อเหล่านี้ทำไม่ได้ แต่หมายถึงหลักฐานที่จำเป็นยังไม่ครบ
+
 ## การจัดแนวงานวิจัย 2027–2028
 
 โครงการวิจัยสนับสนุนผลิตภัณฑ์ active ทั้ง 6 รายการ โดยมีหัวข้อศึกษาที่เสนอ 2 แนวทางต่อผลิตภัณฑ์ รวม 12 หัวข้อ ทิศทางประกอบด้วย การประเมินความแก่ของมะพร้าว 4 ระยะโดยคำนึงถึงความไม่แน่นอนและการวางแผนระยะเอื้อมของแขนกลเครน การฟื้นตัวของสมดุลและการปรับตัวตามพื้นผิวของหุ่นยนต์สี่ขา การตรวจสอบที่อ้างอิงหลักฐาน การรับรู้ภัยภายในอาคารแบบหลายเซนเซอร์ที่คุ้มครองความเป็นส่วนตัว การปรับตัวของล้อกับพื้นผิวและการเคลื่อนที่เชิงคาดการณ์ การสร้างแบบจำลองโลกเชิงเวลาเพื่อประเมินภัยถนน/น้ำท่วม และการรับรู้น้ำท่วมร่วมกับการสร้างแบบจำลองการเคลื่อนที่ของรถสองล้อ Mild Hybrid
