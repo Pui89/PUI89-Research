@@ -26,11 +26,12 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 
 ### Product 2 — PUI89 Sentinel (four-legged inspection robot)
 
-**S01 — Multimodal Terrain-State Estimation and Slip-Aware Locomotion for a Quadruped Inspection Robot**
-- **Question:** How reliably can visual, depth/LiDAR, inertial and available joint/foot signals identify terrain, traction loss and locomotion degradation?
-- **Candidate contribution:** Evidence-fused terrain/contact-state estimation with calibrated uncertainty and safe-hold recommendation.
-- **Evidence:** Rights-cleared or owner-generated synchronized quadruped sequences; terrain labels; robot configuration, speed, payload, foot-contact and trial metadata. Third-party robot datasets are reference/transfer evidence only until task and hardware equivalence are demonstrated.
-- **Evaluation:** Single-modality and late-fusion baselines; terrain macro-F1, slip precision/recall, detection delay, calibration and cross-surface generalization.
+**S01 — Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots**
+- **Question:** How reliably can multimodal perception identify terrain properties and estimate whether a quadruped inspection robot can traverse a candidate surface or route segment, while expressing uncertainty and abstaining when evidence is insufficient?
+- **Candidate contribution:** Automatic terrain perception and uncertainty-calibrated traversability assessment using visual, depth/LiDAR and available inertial/joint/foot signals, with an explicit UNKNOWN/ABSTAIN state and safe-hold recommendation.
+- **Automatic label generation:** Generate candidate terrain labels from deterministic geometric measurements (e.g., slope, roughness, step/obstacle geometry), sensor-derived surface cues and unsupervised clustering/temporal consistency. Generate traversability pseudo-labels only from clearly defined, traceable evidence; distinguish sensor-derived pseudo-labels from independently measured traversal outcomes. Do not treat model-generated labels as independent ground truth.
+- **Evidence:** Rights-cleared or owner-generated synchronized quadruped sequences; sensor calibration/time-sync metadata; terrain geometry and robot configuration, payload, speed, route and trial metadata. Third-party robot datasets are reference/transfer evidence only until task, sensor and hardware equivalence are demonstrated.
+- **Evaluation:** RGB-only, geometric/depth-only, conventional traversability and multimodal-fusion baselines; terrain macro-F1, traversability AUROC/AUPRC and F1 where independent outcome labels exist, false-safe rate, calibration (ECE/Brier), abstention coverage, cross-surface generalization and inference latency. Physical traversal claims require controlled hardware trials; simulation and offline datasets must be reported separately.
 - **Validation:** Separate robot/site/mission sessions; wet, loose, uneven and low-friction surfaces. Report simulation separately from physical trials.
 
 **S02 — Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection**
