@@ -78,7 +78,7 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 **V01 — Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence**
 - **Question:** Can temporal fusion of road-scene evidence and available vehicle/context signals predict hazards earlier and with better-calibrated uncertainty than frame-based perception?
 - **Candidate contribution:** Temporal world-state estimation that preserves evidence provenance, uncertainty and missing/conflicting sensor information for driver warnings.
-- **Evidence:** Rights-cleared multimodal road data grouped by route/drive/time, sensor metadata and event-level annotations; water-depth ground truth only where measured and independently documented.
+- **Evidence:** Rights-cleared multimodal road data grouped by route/drive/time, sensor metadata and independently instrumented event records; water-depth reference only where measured and independently documented.
 - **Evaluation:** Frame-based detector, temporal baseline and context-aware baseline; event recall at fixed false-alert rate, warning lead time, calibration, false alerts per driving hour and edge latency.
 - **Validation:** Hold out complete routes/drives and adverse-weather conditions. Advisory warnings only; no steering, throttle or braking claims. The 700 mm wading figure remains a proposed target, not evidence.
 
@@ -109,7 +109,7 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 
 | Product | Initial candidate | Follow-on | Main dependency |
 |---|---|---|---|
-| Coconut | C01 maturity assessment | C02 target localization/range | Expert labels and calibrated depth/pose ground truth |
+| Coconut | C01 maturity assessment | C02 target localization/range | Independent measured references and calibrated depth/pose ground truth |
 | Sentinel | S01 terrain/slip | S02 balance/recovery | Instrumented quadruped trials and safety protocol |
 | AI HOME | H01 identity-free perception | H02 human-aware navigation | Privacy-reviewed common-area data and controlled trials |
 | NOMAD | N01 wheel-terrain interaction | N02 traversability/failure prediction | Four-wheel telemetry and route trials |
@@ -166,7 +166,7 @@ A Q1 target is not a guarantee. Never invent results, sample counts, novelty, ci
 | Twelve candidate topics mapped to six products | DOCUMENTED — PROPOSED |
 | Literature-gap confirmation for all 12 | NOT YET VERIFIED |
 | Asset-level commercial + ML rights clearance | NOT YET VERIFIED |
-| Dataset acquisition and annotation | NOT STARTED / NOT EVIDENCED |
+| Dataset acquisition and automatic label generation | NOT STARTED / NOT EVIDENCED |
 | Frozen train/validation/test splits | NOT STARTED |
 | Model training and empirical testing | NOT STARTED / NOT EVIDENCED |
 | Physical validation | NOT STARTED / NOT EVIDENCED |
