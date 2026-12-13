@@ -196,3 +196,11 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [ฉบับภาษาอังกฤษ](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.md)
 
 แผนที่เสนอนี้เชื่อมโยงระบบวิศวกรรมร่วม 12 ระบบกับผลิตภัณฑ์ active ทั้ง 6 รายการและหัวข้องานวิจัย 12 หัวข้อ พร้อมอินเทอร์เฟซ เกณฑ์การประเมิน ตัวชี้วัด และข้อกำกับ ไม่ใช่การกล่าวอ้างว่า Implement แล้ว มีความใหม่ทางวิชาการ ผ่านการ Validate หรือได้รับการตอบรับ Q1
+
+
+## มาตรฐาน Automatic Label Generation สำหรับงานวิจัย 12 หัวข้อ
+
+- [มาตรฐานและเมทริกซ์ภาษาไทย](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md)
+- [English standard and topic matrix](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
+
+ใช้กับทั้ง 12 หัวข้อ: สร้าง label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction หรือ Pseudo-Labels ใช้เฉพาะค่าจากเซนเซอร์ เรขาคณิตที่สอบเทียบ กฎ deterministic สมการฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้ หากหลักฐานไม่พอให้เป็น UNKNOWN ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง label
