@@ -148,32 +148,39 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
 
-## ทะเบียนชื่อหัวข้องานวิจัย 12 เรื่อง (6 ผลิตภัณฑ์ × 2 เรื่อง)
+## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 12 เรื่อง (6 ผลิตภัณฑ์ × 2 เรื่อง)
 
-ตารางนี้รวบรวมชื่อหัวข้อที่กู้คืนได้จากทะเบียนชื่อวิจัยกลางของ PUI89 โดยคงชื่อเดิมเท่าที่มีหลักฐาน **ไม่ถือเป็นการยืนยันว่าทุกชื่อถูกส่งให้อาจารย์แล้ว** ต้องตรวจเทียบกับอีเมล/ข้อความต้นฉบับก่อนยืนยันฉบับส่งจริง
+ทะเบียนนี้ยึดรหัสและชื่อหัวข้อภาษาอังกฤษตาม [กรอบหัวข้อวิจัย Q1 จำนวน 12 หัวข้อ (ภาษาไทย)](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.th.md) เป็นชื่ออ้างอิงร่วม เพื่อให้ README และกรอบภาษาไทยใช้ชื่อเดียวกัน ส่วน [กรอบภาษาอังกฤษ](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) เป็นเอกสารคู่ภาษาอังกฤษที่ต้องรักษารหัสหัวข้อให้ตรงกัน
 
-| ลำดับ | ผลิตภัณฑ์ | หัวข้อ | ชื่อหัวข้องานวิจัย |
-|---:|---|---:|---|
-| 01 | Coconut Harvest AI | 1 | Grounded and Uncertainty-Aware Vision-Language Models for Four-Stage Coconut Maturity Assessment Across Unseen Orchards |
-| 02 | Coconut Harvest AI | 2 | Uncertainty-Aware 3D Coconut Localization and Harvest-Readiness Estimation for Robotic Harvesting Across Unseen Orchards |
-| 03 | PUI89 Sentinel | 1 | Open-Set Multimodal Perception and Evidence-Grounded Anomaly Detection for All-Terrain Robotic Inspection |
-| 04 | PUI89 Sentinel | 2 | Uncertainty-Aware Multimodal Perception for Autonomous Mobile Inspection in Challenging Outdoor Environments: A Framework for Quadruped Inspection Robots |
-| 05 | AI HOME | 1 | Privacy-Aware Multimodal Perception for Intelligent Indoor Assistive Robots |
-| 06 | AI HOME | 2 | Privacy-Preserving Edge Intelligence for Human-Centred Indoor Assistive Robotics |
-| 07 | AI NOMAD | 1 | Risk-Aware Multimodal Perception for Human-Aware Navigation in Intelligent Outdoor Mobile Assistive Robots |
-| 08 | AI NOMAD | 2 | **ยังไม่พบชื่อหัวข้อเดิม — ต้องกู้คืนจากอีเมล/ข้อความต้นฉบับ ห้ามแต่งชื่อแทน** |
-| 09 | PUI89 AI Global SUV | 1 | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
-| 10 | PUI89 AI Global SUV | 2 | ECHO-Safe Evidence-Conditioned Self-Challenging Intelligence |
-| 11 | PUI89 AI Step-Through Scooter | 1 | Uncertainty-Aware Multimodal Flood-Hazard Perception & Water-Depth Estimation for Risk Assessment and Adaptive Rider Assistance |
-| 12 | PUI89 AI Step-Through Scooter | 2 | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
+| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
+|---|---|---|
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features |
+| C02 | Coconut Harvest AI | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization |
+| S01 | PUI89 Sentinel | Multimodal Terrain-State Estimation and Slip-Aware Locomotion for a Quadruped Inspection Robot |
+| S02 | PUI89 Sentinel | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection |
+| H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
+| H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
+| N01 | AI NOMAD | Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant |
+| N02 | AI NOMAD | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots |
+| V01 | PUI89 AI Global SUV | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
+| V02 | PUI89 AI Global SUV | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings |
+| M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
+| M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
 
-**สถานะการกู้คืนชื่อ:** พบชื่อที่กู้คืนได้ 11 รายการจาก 12 รายการ; หัวข้อ AI NOMAD เรื่องที่ 2 ยังขาดต้นฉบับยืนยัน ชื่อ SUV และ Scooter ในทะเบียนกลางระบุเป็น working titles จึงต้องตรวจเทียบกับฉบับที่ส่งจริงเช่นกัน
+**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน N02 ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษฉบับปัจจุบันยังระบุว่าไม่พบชื่อทางการ จึงควรปรับเอกสารภาษาอังกฤษให้ตรงกันก่อนถือว่าทะเบียนสองภาษาสอดคล้องสมบูรณ์
+
+ชื่อหัวข้อเป็นชื่ออ้างอิงของ candidate studies ไม่ใช่หลักฐานว่ามีการส่งหัวข้อทั้งหมดให้นักวิชาการแล้ว และไม่ใช่การยืนยันความใหม่ ผลทดลอง หรือความพร้อมตีพิมพ์ Q1
 
 ### เหตุใดตอนนี้ยังไม่ควรกล่าวว่า “พร้อมตีพิมพ์ Q1”
 
-การมีชื่อหัวข้อครบหรือมีแผนวิจัยยังไม่เพียงพอสำหรับ Q1 แต่ละเรื่องต้องผ่านการทบทวนวรรณกรรมเพื่อยืนยัน research gap, ตรวจสิทธิ์และ provenance ของข้อมูล, มีชุดข้อมูลที่เหมาะกับคำถามวิจัย, กำหนด baseline และ protocol, ดำเนินการทดลองจริง, ประเมินบนชุดทดสอบอิสระ และรายงานผล/ข้อจำกัดที่ทำซ้ำได้
+- **ช่องว่างและความใหม่:** ต้องทบทวนวรรณกรรมล่าสุดอย่างทำซ้ำได้ และยืนยันว่าคำถาม/ผลงานใหม่แตกต่างจากงานเดิมจริง
+- **ข้อมูลและสิทธิ:** ต้องมีข้อมูลที่ตรวจสอบที่มา สิทธิการใช้เชิงพาณิชย์และการฝึก ML ความเป็นส่วนตัว และสิทธิตีพิมพ์ครบถ้วน
+- **Ground truth:** ต้องกำหนดหลักฐานอ้างอิงที่เหมาะกับแต่ละหัวข้อ; pseudo-labels ที่ระบบสร้างเองห้ามนำเสนอเสมือน independent ground truth
+- **ระเบียบวิธีและ Baseline:** ต้องตรึง protocol, grouped train/validation/test split, baseline, metric และแผนสถิติก่อนประเมินชุดทดสอบ
+- **ผลทดลองที่ทำซ้ำได้:** ต้องมี run records, model/data/code versions, ablation, robustness, failure analysis และผลบนชุดทดสอบอิสระ
+- **การตรวจสอบและต้นฉบับ:** ต้องผ่าน independent review, ตรวจข้อจำกัด/จริยธรรม และตรวจสถานะวารสารกับ quartile ของปีที่จะส่ง
 
-สถานะที่ตรวจสอบได้ในขณะนี้ยังไม่มีหลักฐานว่ามี dataset ที่ผ่าน Gate B, training run หรือ checkpoint ที่ยืนยันแล้วใน Runner ปัจจุบัน จึงยังไม่มีผลทดลองสำหรับรองรับข้อกล่าวอ้างด้านประสิทธิภาพ การยืนยันความใหม่ หรือความพร้อมส่งวารสาร ทั้งนี้ไม่ได้แปลว่าหัวข้อเหล่านี้ทำไม่ได้ แต่หมายถึงหลักฐานที่จำเป็นยังไม่ครบ
+สถานะตามหลักฐานที่มีในกรอบโครงการ: ยังไม่มีหลักฐานยืนยันการผ่าน Gate B ของชุดข้อมูล การฝึกที่ตรวจสอบย้อนกลับได้ หรือ checkpoint/ผลประเมินอิสระที่เพียงพอสำหรับอ้างความพร้อม Q1 ดังนั้นทั้ง 12 เรื่องยังเป็น candidate topics ที่ต้องผ่าน evidence gates ไม่ใช่บทความที่พร้อมส่ง
 
 ## การจัดแนวงานวิจัย 2027–2028
 
