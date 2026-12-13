@@ -10,10 +10,10 @@ This is the portfolio's common workflow contract. It is deliberately fail-closed
 | Stage | Required evidence | Exit condition |
 |---|---|---|
 | 1. Discover | Official source URL/title/owner and capture country | Candidate recorded; no data copied |
-| 2. Preview | Preview reference, metadata reference, sample review | Human sample review is PASS |
+| 2. Preview | Preview reference, metadata reference, machine-readable source-quality report | Technical preview checks PASS; no manual per-image labeling |
 | 3. Rights Gate | License, separate commercial-use and AI-training evidence, adaptation rights, reviewer | Explicit human PASS for commercial AI training |
 | 4. Intake | Quarantine manifest/path, SHA-256, intake receipt | Copy allowed by source terms; actual bytes hashed in private quarantine |
-| 5. Annotation | Ontology, annotation artifact, QA evidence, expert reviewer | Expert QA PASS |
+| 5. Automatic Labels | Versioned label manifest, approved source type, provenance, validation report, UNKNOWN/ABSTAIN policy, independent evaluation reference | Only the five approved automatic evidence sources; zero human annotation and zero pseudo-labels |
 | 6. Train | Successful D2–D6 preflight, approved weights, registered trainer, run ID, compute profile | CPU or approved local accelerator; no paid compute or prohibited technology dependencies |
 | 7. Inference | Verified checkpoint, held-out TEST/EXTERNAL_TEST data, run ID | Predictions recorded on data not used for training |
 | 8. Evaluation | Topic-specific metrics, evaluator, decision and limitations | Reported per workstream; PASS/CONDITIONAL/HOLD/FAIL retained |
@@ -29,7 +29,7 @@ This is the portfolio's common workflow contract. It is deliberately fail-closed
 
 ### CPU-first execution
 
-The workflow can prepare and validate metadata, local files, labels, and CPU smoke runs. Full model training may require substantial RAM, storage, or accelerators. Do not silently fall back to paid cloud compute. If CPU resources are insufficient, record the run as BLOCKED and request an approved local-resource plan.
+The workflow can prepare and validate metadata, local files, automatic-label manifests, and CPU smoke runs. Full model training may require substantial RAM, storage, or accelerators. Do not silently fall back to paid cloud compute. If CPU resources are insufficient, record the run as BLOCKED and request an approved local-resource plan.
 
 ### Commands
 
@@ -52,18 +52,18 @@ python tools/shared_ai_core/eight_stage_pipeline.py advance --state ~/pui89-quar
 python tools/shared_ai_core/eight_stage_pipeline.py status --state ~/pui89-quarantine/workflows/PR01-P01.json
 ```
 
-Repeat in strict order for Preview, Rights Gate, Intake, Annotation, Train, Inference, and Evaluation. Each evidence JSON is a record of reviewed evidence, not a substitute for the underlying source documents. The controller refuses to skip stages.
+Repeat in strict order for Preview, Rights Gate, Intake, Automatic Labels, Train, Inference, and Evaluation. Each evidence JSON is a record of reviewed evidence, not a substitute for the underlying source documents. The controller refuses to skip stages.
 
 ### Integration boundaries
 
 - **Discover / Preview:** use official-source candidate registers and metadata-only source probes; do not scrape or download before rights screening.
 - **Rights Gate:** retain file/subset-specific rights evidence and human decision.
 - **Intake:** use the existing `intake_pipeline.py` / official-source acquisition scripts only after quarantine-copy permission is recorded; hash actual bytes and keep files outside Git.
-- **Annotation:** use PUI89 topic ontologies and annotation validation; expert QA remains required.
+- **Automatic Labels:** use only sensor-derived direct measurements, calibrated geometry, deterministic versioned rules, physics-based equations/constraints, or traceable metadata-based reference records. Reject human-created labels and pseudo-labels. Preserve provenance, generator/version, configuration, uncertainty, and UNKNOWN/ABSTAIN. Keep evaluation references independent from label generation.
 - **Train:** run the exact D2–D7 training preflight with the private quarantine root and Founder D7 approval record; approved model weights and registered adapter/trainer are mandatory.
 - **Inference:** use the verified checkpoint against held-out TEST or EXTERNAL_TEST assets.
 - **Evaluation:** use topic-specific evaluators and publish limitations, split, sample counts, metrics, and reproducibility metadata per workstream.
 
 ## Current execution status
 
-The workflow controller is source-implemented in this branch. It has **not** been runtime-tested in this environment. No new data was downloaded, no annotation was performed, no training/inference/evaluation was executed, and no weights were approved by this change. PR review and local runtime verification are still required.
+The workflow controller is source-implemented in this branch. It has **not** been runtime-tested in this environment. No new data was downloaded, no labels were generated, no training/inference/evaluation was executed, and no weights were approved by this change. PR review and local runtime verification are still required.
