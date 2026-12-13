@@ -42,3 +42,22 @@ class EightStagePipelineTests(unittest.TestCase):
             self.assertEqual(r.returncode,3); self.assertIn("ai_training_use",r.stdout)
 
 if __name__=="__main__": unittest.main()
+
+    def test_automatic_labels_reject_human_and_pseudo_labels(self):
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d)/"state.json"
+            self.run_cli("init","--workstream","PR01-P01","--state",state)
+            ev=Path(d)/"evidence.json"
+            discover={"source_url":"https://example.org/dataset","source_title":"Dataset","source_owner":"Institution","capture_country":"Germany"}
+            ev.write_text(json.dumps(discover)); self.assertEqual(self.run_cli("advance","--state",state,"--stage","Discover","--evidence",ev).returncode,0)
+            preview={"preview_ref":"sample","metadata_ref":"metadata","sample_review":"PASS"}
+            ev.write_text(json.dumps(preview)); self.assertEqual(self.run_cli("advance","--state",state,"--stage","Preview","--evidence",ev).returncode,0)
+            rights={"license_id":"L1","commercial_rights_ref":"c","ai_training_rights_ref":"a","rights_reviewer":"r","rights_decision":"PASS","commercial_use":True,"ai_training_use":True,"adaptation_allowed":True}
+            ev.write_text(json.dumps(rights)); self.assertEqual(self.run_cli("advance","--state",state,"--stage","Rights Gate","--evidence",ev).returncode,0)
+            intake={"quarantine_manifest":"m","local_quarantine_path":"/private/q","sha256":"a"*64,"intake_receipt":"receipt","intake_decision":"PASS"}
+            ev.write_text(json.dumps(intake)); self.assertEqual(self.run_cli("advance","--state",state,"--stage","Intake","--evidence",ev).returncode,0)
+            labels={"label_manifest":"labels.csv","label_schema_version":"1","label_provenance_ref":"prov","label_validation_report":"report","label_generator_registry_ref":"registry","label_validation_decision":"PASS","label_source_types":["DETERMINISTIC_RULE"],"human_annotation_used":False,"pseudo_labels_used":True,"unknown_abstain_supported":True,"independent_evaluation_reference_ref":"independent"}
+            ev.write_text(json.dumps(labels))
+            r=self.run_cli("advance","--state",state,"--stage","Automatic Labels","--evidence",ev)
+            self.assertEqual(r.returncode,3)
+            self.assertIn("pseudo_labels_used",r.stdout)
