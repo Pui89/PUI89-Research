@@ -162,3 +162,8 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [ฉบับภาษาอังกฤษ](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.md)
 
 แผนที่เสนอนี้เชื่อมโยงระบบวิศวกรรมร่วม 12 ระบบกับผลิตภัณฑ์ active ทั้ง 6 รายการและหัวข้องานวิจัย 12 หัวข้อ พร้อมอินเทอร์เฟซ เกณฑ์การประเมิน ตัวชี้วัด และข้อกำกับ ไม่ใช่การกล่าวอ้างว่า Implement แล้ว มีความใหม่ทางวิชาการ ผ่านการ Validate หรือได้รับการตอบรับ Q1
+
+
+## คำสั่ง Founder — ZERO HUMAN LABELING (2026-12-13)
+
+ผลิตภัณฑ์ทั้ง 6 × งานวิจัย 12 หัวข้อ (72 workstreams) ต้องสร้าง Labels อัตโนมัติ ห้าม Manual Annotation การวาดกรอบ/Mask และการ Label ภาพหรือวิดีโอทีละรายการ Labels จาก AI ไม่ใช่ Ground Truth อิสระ ต้องใช้ข้อมูลอ้างอิงหรือ Sensor ที่สอบเทียบ และรายงาน UNKNOWN/NOT_EVALUABLE เมื่อหลักฐานไม่เพียงพอ อ่านมาตรฐานได้ที่ [Zero Human Labeling Research Standard](docs/research/PUI89_ZERO_HUMAN_LABELING_STANDARD_6X12_V1.0.md)
