@@ -47,12 +47,12 @@ python -m unittest discover -s scripts -p 'test_internal_media_intake.py'
 
 ### Download safety gate
 
-The intake command is metadata-only by default and makes no network requests. Downloading requires both the explicit `--download-approved` command-line flag and a complete `pui89_human_review` record for the exact asset (`status=APPROVED`, named reviewer, timezone-aware review timestamp, HTTPS evidence URL, and scope `COMMERCIAL_ML_TRAINING_AND_PRODUCT_USE`). ShareAlike and unknown licences remain on hold. A metadata pass or a review record does not replace final file-level verification before training.
+The intake command is metadata-only and makes no network requests. Downloading is hard-disabled in this implementation: `--download-approved` exits with an error, and no manifest-supplied reviewer name, timestamp, scope, or HTTPS evidence URL can authorize retrieval. These fields are editable assertions, not authenticated approvals.
+
+A future download capability requires a separately designed and independently verified PUI89 approval mechanism, followed by exact-file rights/provenance verification. ShareAlike, noncommercial, unknown, or ambiguous licences remain on hold. No metadata-only candidate is approved for training or product use.
 
 Example metadata-only run:
 
 ```bash
 python scripts/internal_media_intake.py --manifest datasets/sources/internal_media_manifest.json --out intake
 ```
-
-Do not add approval records or pass `--download-approved` until the Founder-authorized review is complete.
