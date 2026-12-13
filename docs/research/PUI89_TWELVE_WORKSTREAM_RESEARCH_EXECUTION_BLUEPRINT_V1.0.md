@@ -4,13 +4,13 @@
 ## Purpose and rules
 Convert the twelve canonical research directions into falsifiable, Q1-oriented study plans. Each plan must be narrowed by a current literature review before claiming novelty. Q1 publication is an aspiration, not a guarantee. No paper may use a dataset, model, codebase, image, video, or tool until its exact commercial-use rights, provenance, and origin/control pass PUI89 gates. No Kaggle. No China-origin or China-controlled resources.
 
-For each study, report dataset source and licence, sample counts, capture conditions, train/validation/test split logic, leakage controls, annotation agreement, baseline versions, hardware/runtime, random seeds, uncertainty calibration, statistical confidence intervals, failure cases, and limitations. Never fabricate results or citations.
+For each study, report dataset source and licence, sample counts, capture conditions, train/validation/test split logic, leakage controls, automatic-label provenance and independent-reference status, baseline versions, hardware/runtime, random seeds, uncertainty calibration, statistical confidence intervals, failure cases, and limitations. Never fabricate results or citations.
 
 ## Portfolio map
 
 | ID | Working research direction | Core scientific question | Main contribution to test |
 |---|---|---|---|
-| P01 | Grounded, uncertainty-aware four-stage coconut maturity assessment | Can multimodal visual evidence distinguish four agronomic maturity stages under orchard variation and abstain when evidence is insufficient? | Evidence-grounded maturity reasoning with calibrated uncertainty and expert-grounded labels |
+| P01 | Grounded, uncertainty-aware four-stage coconut maturity assessment | Can multimodal visual evidence distinguish four agronomic maturity stages under orchard variation and abstain when evidence is insufficient? | Evidence-grounded maturity reasoning with calibrated uncertainty and independent reference evidence |
 | P02 | Multi-instance coconut detection/counting and 3D harvest-target localisation | Can a system count fruit instances and estimate reachable target geometry under occlusion and viewpoint variation? | Joint instance-level perception and uncertainty-aware 3D target localisation |
 | P03 | Privacy-preserving, identity-free indoor hazard perception | Can hazards be detected and classified without identifying people or retaining unnecessary identity-bearing imagery? | Identity-free hazard representation and privacy-aware evaluation |
 | P04 | Human-aware navigation and uncertainty-triggered safe-hold | Can navigation adapt to human proximity/intent uncertainty and enter safe-hold before unsafe motion? | Risk-conditioned navigation policy with explicit abstention/safe-hold trigger |
