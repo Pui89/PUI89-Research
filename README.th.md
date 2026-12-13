@@ -148,6 +148,40 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
 
+## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 12 เรื่อง (6 ผลิตภัณฑ์ × 2 เรื่อง)
+
+ทะเบียนนี้ยึดรหัสและชื่อหัวข้อภาษาอังกฤษตาม [กรอบหัวข้อวิจัย Q1 จำนวน 12 หัวข้อ (ภาษาไทย)](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.th.md) เป็นชื่ออ้างอิงร่วม เพื่อให้ README และกรอบภาษาไทยใช้ชื่อเดียวกัน ส่วน [กรอบภาษาอังกฤษ](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) เป็นเอกสารคู่ภาษาอังกฤษที่ต้องรักษารหัสหัวข้อให้ตรงกัน
+
+| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
+|---|---|---|
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features |
+| C02 | Coconut Harvest AI | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization |
+| S01 | PUI89 Sentinel | Multimodal Terrain-State Estimation and Slip-Aware Locomotion for a Quadruped Inspection Robot |
+| S02 | PUI89 Sentinel | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection |
+| H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
+| H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
+| N01 | AI NOMAD | Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant |
+| N02 | AI NOMAD | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots |
+| V01 | PUI89 AI Global SUV | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
+| V02 | PUI89 AI Global SUV | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings |
+| M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
+| M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
+
+**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน N02 ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษฉบับปัจจุบันยังระบุว่าไม่พบชื่อทางการ จึงควรปรับเอกสารภาษาอังกฤษให้ตรงกันก่อนถือว่าทะเบียนสองภาษาสอดคล้องสมบูรณ์
+
+ชื่อหัวข้อเป็นชื่ออ้างอิงของ candidate studies ไม่ใช่หลักฐานว่ามีการส่งหัวข้อทั้งหมดให้นักวิชาการแล้ว และไม่ใช่การยืนยันความใหม่ ผลทดลอง หรือความพร้อมตีพิมพ์ Q1
+
+### เหตุใดตอนนี้ยังไม่ควรกล่าวว่า “พร้อมตีพิมพ์ Q1”
+
+- **ช่องว่างและความใหม่:** ต้องทบทวนวรรณกรรมล่าสุดอย่างทำซ้ำได้ และยืนยันว่าคำถาม/ผลงานใหม่แตกต่างจากงานเดิมจริง
+- **ข้อมูลและสิทธิ:** ต้องมีข้อมูลที่ตรวจสอบที่มา สิทธิการใช้เชิงพาณิชย์และการฝึก ML ความเป็นส่วนตัว และสิทธิตีพิมพ์ครบถ้วน
+- **Ground truth:** ต้องกำหนดหลักฐานอ้างอิงที่เหมาะกับแต่ละหัวข้อ; pseudo-labels ที่ระบบสร้างเองห้ามนำเสนอเสมือน independent ground truth
+- **ระเบียบวิธีและ Baseline:** ต้องตรึง protocol, grouped train/validation/test split, baseline, metric และแผนสถิติก่อนประเมินชุดทดสอบ
+- **ผลทดลองที่ทำซ้ำได้:** ต้องมี run records, model/data/code versions, ablation, robustness, failure analysis และผลบนชุดทดสอบอิสระ
+- **การตรวจสอบและต้นฉบับ:** ต้องผ่าน independent review, ตรวจข้อจำกัด/จริยธรรม และตรวจสถานะวารสารกับ quartile ของปีที่จะส่ง
+
+สถานะตามหลักฐานที่มีในกรอบโครงการ: ยังไม่มีหลักฐานยืนยันการผ่าน Gate B ของชุดข้อมูล การฝึกที่ตรวจสอบย้อนกลับได้ หรือ checkpoint/ผลประเมินอิสระที่เพียงพอสำหรับอ้างความพร้อม Q1 ดังนั้นทั้ง 12 เรื่องยังเป็น candidate topics ที่ต้องผ่าน evidence gates ไม่ใช่บทความที่พร้อมส่ง
+
 ## การจัดแนวงานวิจัย 2027–2028
 
 โครงการวิจัยสนับสนุนผลิตภัณฑ์ active ทั้ง 6 รายการ โดยมีหัวข้อศึกษาที่เสนอ 2 แนวทางต่อผลิตภัณฑ์ รวม 12 หัวข้อ ทิศทางประกอบด้วย การประเมินความแก่ของมะพร้าว 4 ระยะโดยคำนึงถึงความไม่แน่นอนและการวางแผนระยะเอื้อมของแขนกลเครน การฟื้นตัวของสมดุลและการปรับตัวตามพื้นผิวของหุ่นยนต์สี่ขา การตรวจสอบที่อ้างอิงหลักฐาน การรับรู้ภัยภายในอาคารแบบหลายเซนเซอร์ที่คุ้มครองความเป็นส่วนตัว การปรับตัวของล้อกับพื้นผิวและการเคลื่อนที่เชิงคาดการณ์ การสร้างแบบจำลองโลกเชิงเวลาเพื่อประเมินภัยถนน/น้ำท่วม และการรับรู้น้ำท่วมร่วมกับการสร้างแบบจำลองการเคลื่อนที่ของรถสองล้อ Mild Hybrid
