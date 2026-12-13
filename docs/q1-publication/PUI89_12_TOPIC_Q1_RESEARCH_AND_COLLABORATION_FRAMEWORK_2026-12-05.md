@@ -12,9 +12,9 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 
 **C01 — Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features**
 - **Question:** Can observable image features and temporal visual changes consistently group coconuts into four appearance stages—young green, mature green, yellow and brown—across trees, orchards, capture sessions and lighting, while assigning `UNKNOWN` when evidence is insufficient?
-- **Candidate contribution:** A reproducible, zero-human-annotation pipeline using machine-generated pseudo-labels from explicit visual rules, clustering and temporal consistency, with uncertainty-aware abstention. The task is appearance-stage classification only; it does not establish biological maturity, internal quality or harvest readiness.
-- **Evidence:** Rights-cleared orchard images/video; tree/orchard/session metadata; reproducible visual measurements and pseudo-label-generation records; borderline-case and UNKNOWN protocol; distance and lighting coverage. Do not use human annotation or expert-created/corrected labels for this study.
-- **Evaluation:** Compare repeatable rule-based, clustering and conventional self-/weak-supervised baselines; report cluster stability, cross-tree/orchard/session consistency, temporal consistency, abstention/coverage and local inference cost. Do not report accuracy against self-generated pseudo-labels as if they were independent ground truth.
+- **Candidate contribution:** A reproducible, zero-human-annotation and zero-pseudo-label pipeline deriving appearance-stage outputs from directly measured visual features, deterministic colour/texture rules and temporal measurements, with uncertainty-aware abstention. This is appearance-stage classification only; it does not establish biological maturity, internal quality or harvest readiness.
+- **Evidence:** Rights-cleared orchard images/video; tree/orchard/session metadata; calibrated colour references or other traceable measurements where available; deterministic feature/rule records; borderline-case and UNKNOWN protocol; distance and lighting coverage. Without an independent reference, report repeatability and consistency—not classification accuracy or biological validity.
+- **Evaluation:** Compare transparent deterministic rule sets and measured-feature baselines; report cross-tree/orchard/session consistency, temporal stability, abstention/coverage, calibration where independently measurable and local inference cost. Do not use clustering outputs or model predictions as labels or ground truth.
 - **Validation:** Hold out complete trees/orchards/sessions; test shade, glare, occlusion and distance. Report uncertainty and failure cases. Image classification alone does not prove biological maturity or harvesting performance.
 
 **C02 — Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization**
@@ -29,7 +29,7 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 **S01 — Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots**
 - **Question:** How reliably can multimodal perception identify terrain properties and estimate whether a quadruped inspection robot can traverse a candidate surface or route segment, while expressing uncertainty and abstaining when evidence is insufficient?
 - **Candidate contribution:** Automatic terrain perception and uncertainty-calibrated traversability assessment using visual, depth/LiDAR and available inertial/joint/foot signals, with an explicit UNKNOWN/ABSTAIN state and safe-hold recommendation.
-- **Automatic label generation:** Generate candidate terrain labels from deterministic geometric measurements (e.g., slope, roughness, step/obstacle geometry), sensor-derived surface cues and unsupervised clustering/temporal consistency. Generate traversability pseudo-labels only from clearly defined, traceable evidence; distinguish sensor-derived pseudo-labels from independently measured traversal outcomes. Do not treat model-generated labels as independent ground truth.
+- **Automatic label generation:** Generate labels only from directly measured sensor signals, calibrated geometry, pre-registered deterministic rules, physical constraints and traceable metadata. Terrain descriptors may include measured slope, roughness, step height and obstacle geometry. Traversability outcome labels require independently recorded controlled-trial outcomes or a clearly bounded physics/simulation reference; keep simulation labels separate from hardware outcomes. No clustering-derived, model-generated or other pseudo-labels.
 - **Evidence:** Rights-cleared or owner-generated synchronized quadruped sequences; sensor calibration/time-sync metadata; terrain geometry and robot configuration, payload, speed, route and trial metadata. Third-party robot datasets are reference/transfer evidence only until task, sensor and hardware equivalence are demonstrated.
 - **Evaluation:** RGB-only, geometric/depth-only, conventional traversability and multimodal-fusion baselines; terrain macro-F1, traversability AUROC/AUPRC and F1 where independent outcome labels exist, false-safe rate, calibration (ECE/Brier), abstention coverage, cross-surface generalization and inference latency. Physical traversal claims require controlled hardware trials; simulation and offline datasets must be reported separately.
 - **Validation:** Separate robot/site/mission sessions; wet, loose, uneven and low-friction surfaces. Report simulation separately from physical trials.
@@ -37,7 +37,7 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 **S02 — Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection**
 - **Question:** Can a robot detect precursors and stages of balance loss and assess recovery readiness before resuming inspection?
 - **Candidate contribution:** A measurable state taxonomy: stable, degraded balance, recovery attempt, recovered, and safe-stop/failed recovery; uncertainty-aware state transitions.
-- **Evidence:** Approved controlled trials or validated simulation; synchronized IMU, joint, foot-contact and body-pose signals; predefined perturbation protocol; independent event annotations; safety review.
+- **Evidence:** Approved controlled trials or validated simulation; synchronized IMU, joint, foot-contact and body-pose signals; predefined perturbation protocol; independent instrumented event references derived from synchronized sensor thresholds/physical criteria or external measurement; safety review.
 - **Evaluation:** Threshold/state-machine and temporal-classifier baselines; event F1, warning lead time, false recovery declarations, recovery success and safe-stop rate.
 - **Validation:** No unsafe uncontrolled falls. Simulation and physical results remain separate; do not claim autonomous recovery before hardware demonstration.
 
@@ -151,7 +151,7 @@ Offer one bounded task, not all 12 topics at once: ask for review of a one-page 
 
 1. **Literature:** current reproducible search and claim-to-source matrix; novelty remains unconfirmed until reviewed.
 2. **Rights and ethics:** exact asset-level permission for lawful acquisition, commercial AI/ML training and adaptation, provenance, privacy/consent and publication rights. Media country is not a veto; apply the separate non-media technology-origin exclusion to PUI89's models, software, tools, cloud and hardware.
-3. **Ground truth:** defensible labels or physical measurements, annotator agreement, uncertainty and adjudication.
+3. **Ground truth:** defensible labels derived from the five approved automatic methods, independent physical/reference measurements where required, uncertainty and an explicit UNKNOWN policy. Human annotation and pseudo-labels are prohibited.
 4. **Protocol:** unit of analysis, sample-size/power or precision rationale, primary endpoint, inclusion/exclusion, grouped split, baselines and statistical plan frozen before final test access.
 5. **Experiments:** reproducible code/model/data versions, local cost-free execution, baselines, ablations, robustness, failure cases and resource measurements.
 6. **Independent review:** reviewer not responsible for implementation checks protocol, rights, statistics, interpretation and claim-to-evidence traceability.
@@ -179,3 +179,10 @@ A Q1 target is not a guarantee. Never invent results, sample counts, novelty, ci
 ## 7. Governance and non-actions
 
 This framework does not download or approve datasets, grant licences, authorise paid services, purchase hardware, run training, claim physical validation, contact academics, send email, appoint co-authors, merge code or publish product claims. Continue to use feature branches and Draft PRs for review. Do not merge or deploy without explicit founder approval.
+
+
+## 7. PUI89 Automatic Label Generation Standard — all 12 topics
+
+Mandatory across C01–M02: automatic labels only; no human annotation, manual correction, expert-created labels, model-generated pseudo-labels, clustering-derived pseudo-labels or invented ground truth. Use only (1) direct sensor measurements, (2) calibrated geometry, (3) deterministic rules, (4) physics-based constraints/models, and (5) traceable metadata/reference records. Record provenance, calibration, synchronization, formula/rule version, timestamp, uncertainty and eligibility for every label. Assign UNKNOWN/abstain when evidence is insufficient.
+
+Independent ground truth must come from a separately measured reference, traceable physical outcome or independently governed reference record. If absent, report repeatability/consistency only; do not claim accuracy or physical validity. See [PUI89 Automatic Label Generation Matrix — 12 Topics](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md).
