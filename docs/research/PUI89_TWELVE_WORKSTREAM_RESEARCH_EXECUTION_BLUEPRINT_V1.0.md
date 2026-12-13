@@ -2,7 +2,7 @@
 **Version:** 1.0 | **Date:** 2026-12-08 | **Status:** Research design proposal — not experimental evidence
 
 ## Purpose and rules
-Convert the twelve canonical research directions into falsifiable, Q1-oriented study plans. Each plan must be narrowed by a current literature review before claiming novelty. Q1 publication is an aspiration, not a guarantee. No paper may use a dataset, model, codebase, image, video, or tool until its exact commercial-use rights, provenance, and origin/control pass PUI89 gates. No Kaggle. No China-origin or China-controlled resources.
+Convert the twelve canonical research directions into falsifiable, Q1-oriented study plans. Each plan must be narrowed by a current literature review before claiming novelty. Q1 publication is an aspiration, not a guarantee. No paper may use a dataset, model, codebase, image, video, or tool until its exact commercial-use rights, provenance, and origin/control pass PUI89 gates. No Kaggle. China-origin real images/videos may be screened for use subject to asset-level provenance, rights, privacy and quarantine; China-origin or China-controlled hardware, models/weights, software, cloud services, suppliers and processing remain excluded unless separately approved.
 
 For each study, report dataset source and licence, sample counts, capture conditions, train/validation/test split logic, leakage controls, automatic-label provenance and independent-reference status, baseline versions, hardware/runtime, random seeds, uncertainty calibration, statistical confidence intervals, failure cases, and limitations. Never fabricate results or citations.
 
