@@ -13,25 +13,26 @@ Human governance remains permitted for data rights, privacy, security, safety, p
 ## Automatic alternatives
 
 Select methods appropriate to each topic:
-- pretrained detectors, segmenters, classifiers and trackers after rights/origin/security review;
-- self-supervised or unsupervised representation learning;
-- weak supervision and programmatic labeling functions;
-- confidence-gated pseudo-labeling with temporal consistency and model disagreement checks;
-- geometry and calibrated RGB-D, stereo, LiDAR, IMU, odometry and physical sensor measurements;
-- physics-based rules and simulation/synthetic data with recorded generator settings and known synthetic ground truth;
-- pre-existing third-party labels only where exact dataset and asset rights allow commercial AI training.
+Only these five sources may create operational training/evaluation labels:
+1. **Sensor-derived direct measurements** — calibrated instruments and synchronized physical sensor outputs.
+2. **Geometry-based labels** — calibrated camera/depth/stereo/LiDAR geometry and verified coordinate transforms.
+3. **Deterministic versioned rules** — explicit, reproducible rules with versioned configuration.
+4. **Physics-based equations/constraints** — measured inputs and documented physical equations with uncertainty.
+5. **Traceable metadata-based reference records** — pre-existing records whose provenance and exact commercial AI-training rights are verified.
 
-Each generated label must include source asset ID/hash, product/topic, generator/model/rule and version, configuration, timestamp, confidence/uncertainty, label state and transformation lineage.
+Pretrained models may be used for feature extraction, proposals, representation learning or inference only when independently approved, but their predictions must not be converted into training labels. Self-supervised/unsupervised learning may learn representations without manufacturing sample labels. No weak-label or pseudo-label pipeline is permitted. Simulation may be used only when its known ground truth is produced by one of the five approved mechanisms and is separately identified as synthetic.
+
+Each operational label must include source asset ID/hash, product/topic, one of the five approved source types, source/evidence reference, generator/rule/equation and version where applicable, configuration, timestamp, uncertainty, label state and transformation lineage. Unknown, conflicting or unsupported cases must be UNKNOWN/ABSTAIN.
 
 ## Label state vocabulary
 
-AUTO_GENERATED, PSEUDO_LABEL, WEAK_LABEL, SENSOR_DERIVED, SYNTHETIC_GROUND_TRUTH, EXTERNAL_REFERENCE_LABEL, UNKNOWN, NOT_VISIBLE, NOT_APPLICABLE, AMBIGUOUS.
+SENSOR_DERIVED, GEOMETRY_DERIVED, DETERMINISTIC_RULE, PHYSICS_DERIVED, TRACEABLE_METADATA, SYNTHETIC_GROUND_TRUTH (only when derived through an approved source), UNKNOWN, NOT_VISIBLE, NOT_APPLICABLE, AMBIGUOUS, ABSTAIN. PSEUDO_LABEL and human annotation are prohibited states.
 
 Use UNKNOWN or abstention when evidence is insufficient, out of distribution, conflicting or below the calibrated threshold. Never force a class or fabricate a metric.
 
 ## Independent evaluation
 
-Machine-generated training labels are not independent ground truth. Evaluation must use suitable rights-cleared existing reference labels, calibrated instruments, independent sensor measurements, synthetic test scenes with known ground truth, physical/geometric constraints and leakage-safe grouped holdouts. Never score a model solely against its own generated labels. If no independent reference exists, report NOT_EVALUABLE and state the evidence gap.
+Training labels must not be reused as independent evaluation ground truth. Evaluation must use a separate rights-cleared reference record, independent calibrated measurement, independently generated geometry/physics reference, or controlled synthetic test scene with known ground truth and leakage-safe grouped holdouts. A sensor/rule that generated the operational label cannot validate that same label. If no independent reference exists, report NOT_EVALUABLE. Never score a model solely against its own generated labels. If no independent reference exists, report NOT_EVALUABLE and state the evidence gap.
 
 ## P01–P12 automatic method map
 
@@ -58,4 +59,4 @@ Zero human labeling does not relax zero-cost, lawful-access, commercial AI-train
 
 Track DOCUMENTED, IMPLEMENTED, TESTED and VALIDATED separately. A policy, schema, registry entry or source candidate is not proof of data acquisition or a successful model run.
 
-**Acceptance:** zero manual image/video annotation across all 72 workstreams; traceable automatic labels; no self-evaluation against generated training labels; UNKNOWN/NOT_EVALUABLE when evidence is insufficient.
+**Acceptance:** zero human annotation and zero pseudo-labels across all 72 workstreams; operational labels originate only from the five approved sources; traceable provenance; independent evaluation references; UNKNOWN/ABSTAIN/NOT_EVALUABLE when evidence is insufficient.
