@@ -15,7 +15,7 @@
 - **C02 — Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization:** ตรวจจับและประมาณระยะ/ตำแหน่งเป้าหมายสำหรับแขนเก็บเกี่ยวแบบเครนที่ไม่ปีนต้น ต้องมี RGB/depth หรือหลายมุมมองที่สอบเทียบแล้ว และค่าระยะ/ตำแหน่งอ้างอิงที่วัดจริง ประเมิน detection AP, range MAE/RMSE และ 3D target error ซอฟต์แวร์ไม่ใช่หลักฐานความปลอดภัยของแขนจริง
 
 ### 2) PUI89 Sentinel — หุ่นยนต์ตรวจสอบสี่ขา
-- **S01 — Multimodal Terrain-State Estimation and Slip-Aware Locomotion for a Quadruped Inspection Robot:** ใช้ภาพ depth/LiDAR, IMU และข้อมูลข้อต่อ/เท้าที่มี เพื่อประเมินพื้นผิวและการลื่น ต้องมีข้อมูลเซนเซอร์ซิงโครไนซ์และการทดลองจริงหรือข้อมูลที่มีสิทธิ์ ประเมิน terrain macro-F1, slip precision/recall และ detection delay
+- **S01 — Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots:** ใช้ RGB/Depth/LiDAR และ IMU/ข้อมูลข้อต่อหรือเท้าเมื่อมี เพื่อจำแนกลักษณะพื้นผิวและประเมินว่าเส้นทางมีโอกาสเคลื่อนผ่านได้เพียงใด พร้อมระบุความไม่แน่นอนและสถานะ Unknown/Abstain สร้าง pseudo-label อัตโนมัติจากเรขาคณิตพื้นผิว เช่น ความชัน ความขรุขระ ขั้นต่างระดับ/สิ่งกีดขวาง ร่วมกับ sensor cues และ clustering/temporal consistency ต้องซิงโครไนซ์และสอบเทียบเซนเซอร์ แยก pseudo-label จากผลการผ่านเส้นทางที่วัดได้จริง ประเมิน terrain macro-F1, traversability AUROC/AUPRC/F1 (เมื่อมีผลอิสระ), false-safe rate, calibration error, abstention coverage และ latency; การอ้างผลการเคลื่อนที่จริงต้องทดสอบฮาร์ดแวร์ภายใต้การควบคุม
 - **S02 — Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection:** ตรวจจับสัญญาณก่อนเสียสมดุลและประเมินสถานะฟื้นตัว ต้องมี IMU/ข้อต่อ/แรงสัมผัสเท้า protocol การทดลองควบคุม และการตรวจสอบความปลอดภัย ประเมิน event F1, warning lead time, recovery success และ safe-stop rate ห้ามอ้างการฟื้นตัวเองก่อนพิสูจน์ด้วยฮาร์ดแวร์
 
 ### 3) AI HOME Safety Robot
@@ -39,7 +39,7 @@
 | ผลิตภัณฑ์ | หัวข้อเริ่มต้น | หัวข้อต่อยอด | ข้อมูลสำคัญ |
 |---|---|---|---|
 | Coconut | C01 ลักษณะภายนอก/ข้อมูลตามเวลา | C02 ตำแหน่ง/ระยะ | ภาพจริง + pseudo-labels อัตโนมัติ; ไม่ใช้ human annotation |
-| Sentinel | S01 พื้นผิว/ลื่น | S02 สมดุล/ฟื้นตัว | telemetry หุ่นยนต์สี่ขา |
+| Sentinel | S01 terrain perception/traversability | S02 สมดุล/ฟื้นตัว | telemetry หุ่นยนต์สี่ขา |
 | AI HOME | H01 privacy perception | H02 indoor navigation | ข้อมูลพื้นที่ส่วนกลางที่ผ่านการตรวจ |
 | NOMAD | N01 wheel-terrain | N02 traversability | telemetry สี่ล้อและเส้นทาง |
 | SUV | V01 temporal hazard | V02 ECHO-Safe | ข้อมูลหลายโมดัลแบ่งตามเส้นทาง |
