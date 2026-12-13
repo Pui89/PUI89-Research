@@ -167,7 +167,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
 | M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
 
-**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน N02 ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษฉบับปัจจุบันยังระบุว่าไม่พบชื่อทางการ จึงควรปรับเอกสารภาษาอังกฤษให้ตรงกันก่อนถือว่าทะเบียนสองภาษาสอดคล้องสมบูรณ์
+**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน N02 ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษได้รับการปรับให้ตรงกันแล้ว
 
 ชื่อหัวข้อเป็นชื่ออ้างอิงของ candidate studies ไม่ใช่หลักฐานว่ามีการส่งหัวข้อทั้งหมดให้นักวิชาการแล้ว และไม่ใช่การยืนยันความใหม่ ผลทดลอง หรือความพร้อมตีพิมพ์ Q1
 
@@ -175,7 +175,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 - **ช่องว่างและความใหม่:** ต้องทบทวนวรรณกรรมล่าสุดอย่างทำซ้ำได้ และยืนยันว่าคำถาม/ผลงานใหม่แตกต่างจากงานเดิมจริง
 - **ข้อมูลและสิทธิ:** ต้องมีข้อมูลที่ตรวจสอบที่มา สิทธิการใช้เชิงพาณิชย์และการฝึก ML ความเป็นส่วนตัว และสิทธิตีพิมพ์ครบถ้วน
-- **Ground truth:** ต้องกำหนดหลักฐานอ้างอิงที่เหมาะกับแต่ละหัวข้อ; pseudo-labels ที่ระบบสร้างเองห้ามนำเสนอเสมือน independent ground truth
+- **Ground truth:** ต้องกำหนดหลักฐานอ้างอิงที่เหมาะกับแต่ละหัวข้อ; ห้ามใช้ pseudo-labels ทุกชนิด
 - **ระเบียบวิธีและ Baseline:** ต้องตรึง protocol, grouped train/validation/test split, baseline, metric และแผนสถิติก่อนประเมินชุดทดสอบ
 - **ผลทดลองที่ทำซ้ำได้:** ต้องมี run records, model/data/code versions, ablation, robustness, failure analysis และผลบนชุดทดสอบอิสระ
 - **การตรวจสอบและต้นฉบับ:** ต้องผ่าน independent review, ตรวจข้อจำกัด/จริยธรรม และตรวจสถานะวารสารกับ quartile ของปีที่จะส่ง
@@ -196,3 +196,11 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [ฉบับภาษาอังกฤษ](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.md)
 
 แผนที่เสนอนี้เชื่อมโยงระบบวิศวกรรมร่วม 12 ระบบกับผลิตภัณฑ์ active ทั้ง 6 รายการและหัวข้องานวิจัย 12 หัวข้อ พร้อมอินเทอร์เฟซ เกณฑ์การประเมิน ตัวชี้วัด และข้อกำกับ ไม่ใช่การกล่าวอ้างว่า Implement แล้ว มีความใหม่ทางวิชาการ ผ่านการ Validate หรือได้รับการตอบรับ Q1
+
+
+## มาตรฐาน Automatic Label Generation สำหรับงานวิจัย 12 หัวข้อ
+
+- [มาตรฐานและเมทริกซ์ภาษาไทย](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md)
+- [English standard and topic matrix](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
+
+ใช้กับทั้ง 12 หัวข้อ: สร้าง label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction หรือ Pseudo-Labels ใช้เฉพาะค่าจากเซนเซอร์ เรขาคณิตที่สอบเทียบ กฎ deterministic สมการฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้ หากหลักฐานไม่พอให้เป็น UNKNOWN ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง label
