@@ -22,7 +22,7 @@ def main():
     p.add_argument("--intake-manifest",type=Path,default=Path("datasets/sources/internal_media_manifest.json"))
     p.add_argument("--quarantine",type=Path,default=Path("../PUI89-quarantine"))
     p.add_argument("--download-approved",action="store_true",help="Download only exact assets with valid PUI89 human-review records.")
-    p.add_argument("--annotations",type=Path)
+    p.add_argument("--machine-labels",type=Path,help="CSV of traceable targets from the five approved automatic sources; no human labels or pseudo-labels.")
     p.add_argument("--rights",type=Path)
     p.add_argument("--approval",type=Path)
     p.add_argument("--model",type=Path,default=Path("../PUI89-artifacts/approved_real_image_baseline.joblib"))
@@ -51,12 +51,12 @@ def main():
         report["stages"]["intake"]={"exit_code":code,"status":"COMPLETED" if code==0 else "FAIL"}
         if code!=0: print(json.dumps(report,indent=2)); return code
     if a.stage in ("train","all"):
-        if not all((a.annotations,a.rights,a.approval)):
-            report["stages"]["training"]={"status":"BLOCKED","reason":"Provide exact approved annotations CSV, rights JSONL, and Founder approval JSON. No placeholder or synthetic data is substituted."}
+        if not all((a.machine_labels,a.rights,a.approval)):
+            report["stages"]["training"]={"status":"BLOCKED","reason":"Provide a machine-label manifest from the five approved sources, rights JSONL, and Founder approval JSON. Human annotations and pseudo-labels are prohibited."}
             if a.stage=="train": print(json.dumps(report,indent=2)); return 2
         else:
             cmd=[PY,"tools/training/train_approved_real_image_baseline.py",
-                 "--annotations",str(a.annotations),"--rights",str(a.rights),
+                 "--machine-labels",str(a.machine_labels),"--rights",str(a.rights),
                  "--approval",str(a.approval),"--model",str(a.model),"--metrics",str(a.metrics)]
             code=run("CPU TRAIN + HELD-OUT INFERENCE + EVALUATION",cmd)
             report["stages"]["training_inference_evaluation"]={"exit_code":code,"status":"COMPLETED" if code==0 else "BLOCKED"}
