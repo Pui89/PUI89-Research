@@ -10,12 +10,12 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 
 ### Product 1 — Coconut Harvest AI
 
-**C01 — Grounded and Uncertainty-Aware VLM for Four-Stage Coconut Maturity Assessment**
-- **Question:** Can a grounded vision-language approach distinguish young green, mature green, yellow and brown coconuts across independent trees, orchards, capture sessions and lighting, while abstaining on ambiguous fruit?
-- **Candidate contribution:** Combine visual grounding, four-stage maturity reasoning, calibrated uncertainty and expert adjudication rather than colour-only classification.
-- **Evidence:** Rights-cleared orchard images/video; tree/orchard/session metadata; expert-reviewed labels; borderline-case protocol; distance and lighting coverage. Use defensible agronomic ground truth where appearance alone is insufficient.
-- **Evaluation:** Class-prior and conventional vision baselines; macro-F1, balanced accuracy, per-class precision/recall, calibration, selective risk/coverage and local inference cost.
-- **Validation:** Hold out complete trees/orchards/sessions; test cultivar, season, shade, glare, occlusion and distance. Image classification alone does not prove harvesting performance.
+**C01 — Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features**
+- **Question:** Can observable image features and temporal visual changes consistently group coconuts into four appearance stages—young green, mature green, yellow and brown—across trees, orchards, capture sessions and lighting, while assigning `UNKNOWN` when evidence is insufficient?
+- **Candidate contribution:** A reproducible, zero-human-annotation pipeline using machine-generated pseudo-labels from explicit visual rules, clustering and temporal consistency, with uncertainty-aware abstention. The task is appearance-stage classification only; it does not establish biological maturity, internal quality or harvest readiness.
+- **Evidence:** Rights-cleared orchard images/video; tree/orchard/session metadata; reproducible visual measurements and pseudo-label-generation records; borderline-case and UNKNOWN protocol; distance and lighting coverage. Do not use human annotation or expert-created/corrected labels for this study.
+- **Evaluation:** Compare repeatable rule-based, clustering and conventional self-/weak-supervised baselines; report cluster stability, cross-tree/orchard/session consistency, temporal consistency, abstention/coverage and local inference cost. Do not report accuracy against self-generated pseudo-labels as if they were independent ground truth.
+- **Validation:** Hold out complete trees/orchards/sessions; test shade, glare, occlusion and distance. Report uncertainty and failure cases. Image classification alone does not prove biological maturity or harvesting performance.
 
 **C02 — Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization**
 - **Question:** Can perception estimate the position and uncertainty of a selected coconut/cluster relative to the proposed non-climbing, crane-like harvesting arm?
@@ -65,7 +65,7 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 - **Evaluation:** Kinematic/physics and conventional slip-estimator baselines; slip MAE/F1, odometry drift, traction-state classification, route completion and energy per distance.
 - **Validation:** Hold out routes, surfaces and payloads. Preserve the four-wheel architecture.
 
-**N02 — OFFICIAL TITLE NOT RECOVERED.** The following is a working research scope only, not an approved or recovered paper title: uncertainty-aware traversability and mobility-failure prediction for four-wheel outdoor robots.
+**N02 — Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots**
 - **Question:** Can a compact four-wheel robot identify unsafe or low-confidence terrain before committing to a route segment?
 - **Candidate contribution:** Joint traversability, obstacle and failure-risk estimation with calibrated abstention and safe-stop/human-review output.
 - **Evidence:** Stratified trails, grass, gravel, soil, slopes, wet/dry surfaces and route/session metadata; visual/depth and odometry where available; documented geometry and payload.
