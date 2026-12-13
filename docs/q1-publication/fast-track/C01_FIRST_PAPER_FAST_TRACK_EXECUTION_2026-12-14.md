@@ -53,7 +53,7 @@ The preliminary review already in the repository is a scoping review, not a syst
 
 **Preliminary conclusion:** “Coconut image classification” and “four-class classification” are not defensible novelty claims. A possible research contribution is a rigorously specified, colour-calibrated *appearance measurement* protocol with deterministic abstention and repeatability analysis under grouped, independent capture conditions. This contribution remains a hypothesis until full-text screening and data feasibility checks are complete.
 
-## 5. Proposed method — SPECIFIED, not implemented or tested
+## 5. Implemented deterministic baseline — code implemented; real-world validity not tested
 
 ### 5.1 Input and calibration
 - Accept only rights-cleared RGB images/video with source provenance and original-file hashes.
@@ -82,7 +82,7 @@ For each eligible observation, produce:
 - uncertainty/abstention reason;
 - reproducible processing log.
 
-## 6. Evaluation protocol — proposed
+## 6. Evaluation protocol — specified, not frozen or run
 
 **Primary endpoints (choose and freeze before test access):**
 - repeatability of calibrated visual measurements across repeated captures; and
@@ -107,17 +107,17 @@ For each eligible observation, produce:
 
 | Work package | Current status | Evidence / exit condition |
 |---|---|---|
-| WP1 Literature and novelty | **IMPLEMENTED — preliminary scoping update only** | Existing repository scoping review plus targeted 14 Dec search. Full-text screening, database search log and independent novelty review remain NOT COMPLETE. |
+| WP1 Literature and novelty | **IMPLEMENTED — targeted full-text audit** | Added `C01_LITERATURE_NOVELTY_EVIDENCE_MATRIX_2026-12-14.md`. Full publisher PDF inspected for Rizki et al. (2026); IEEE 2026 four-class abstract and author-uploaded landing page inspected, but PDF endpoint inaccessible. Systematic database screening and independent novelty review remain NOT COMPLETE. |
 | WP2 Data and rights | **PARTIALLY ASSESSED — BLOCKED** | The C01 asset register currently contains only its header (no admitted assets). The latest Wave 57 register contains a RawRipe candidate describing 1,630 images (72 raw and 78 ripe); its README claims CC BY 4.0, but original capture provenance and per-asset rights remain unresolved, so status is HOLD—not approved for training. No C01 asset is cleared. |
 | WP3 Ground truth / measurement reference | **NOT ASSESSED** | Specify and verify traceable colour calibration and independent reference basis. No pseudo-labels. |
-| WP4 Method and baselines | **SPECIFIED** | Deterministic calibrated colour/texture features, temporal repeatability, UNKNOWN/ABSTAIN. No model selected. |
+| WP4 Method and baselines | **IMPLEMENTED — deterministic baseline code** | Added CPU-only RGB affine calibration fitting, CIELAB pixel measurement, robust summaries, fail-closed four-band output and UNKNOWN handling in `research_tools/coconut_colorimetry.py`. This is a measurement baseline, not a trained model. |
 | WP5 Evaluation protocol | **PROPOSED** | Freeze endpoints, sampling unit, grouped splits and statistical plan after data feasibility. |
-| WP6 Implementation and tests | **NOT RUN** | No C01 experiment or test is claimed by this record. |
+| WP6 Implementation and tests | **TESTED — synthetic software fixtures only** | Nine local unit tests pass for colour conversion, affine calibration, singular-fit rejection, approval gates, overlap handling and no-pseudo-label behaviour. No real coconut media or calibration validation was used. |
 | WP7 Experiments | **NOT RUN** | No training, inference evaluation or real-data metrics claimed. |
 | WP8 Manuscript | **NOT READY** | Prepare structure only after WP1–WP5 establish a defensible study. |
 | WP9 Journal fit | **NOT ASSESSED** | Check current journal scope, instructions and authoritative current Q1 category/year before submission. |
 
-## 8. Data-readiness audit (repository snapshot checked 14 December 2026)\n\n- `datasets/register/coconut_harvest_ai_assets.csv` contains its schema header but no asset records.\n- The latest checked global candidate register lists RawRipe as a coconut-related candidate, but records original capture provenance as pending and says the source image rights are unresolved. Its candidate status is HOLD. A public CC BY 4.0 claim in a repository README is not sufficient to clear the original media or every included file.\n- The checked global candidate register also contains CropDriveSD and CitrusFarm, but these are crop/agricultural datasets, not coconut appearance ground truth; they are not substitutes for C01 labels or reference measurements.\n- Therefore, **approved C01 training assets = 0 in the checked register**. No download, training, or real-data evaluation is authorized by this record.\n\n## 9. Immediate execution order
+## 8. Data-readiness audit (repository snapshot checked 14 December 2026)\n\n- `datasets/register/coconut_harvest_ai_assets.csv` contains its schema header but no asset records.\n- The latest checked global candidate register lists RawRipe as a coconut-related candidate, but records original capture provenance as pending and says the source image rights are unresolved. Its candidate status is HOLD. A public CC BY 4.0 claim in a repository README is not sufficient to clear the original media or every included file.\n- The checked global candidate register also contains CropDriveSD and CitrusFarm, but these are crop/agricultural datasets, not coconut appearance ground truth; they are not substitutes for C01 labels or reference measurements.\n- Therefore, **approved C01 training assets = 0 in the checked register**. No download, training, or real-data evaluation is authorized by this record. The new deterministic colourimetry baseline does not require model training.\n\n## 9. Implemented repository artefacts\n\n- [C01 Literature and Novelty Evidence Matrix](C01_LITERATURE_NOVELTY_EVIDENCE_MATRIX_2026-12-14.md) — targeted full-text audit, prior-art comparison, reporting ambiguities and novelty decisions.\n- [C01 Deterministic Colourimetry Protocol v0.1](C01_DETERMINISTIC_COLOURIMETRY_PROTOCOL_V0.1.md) — proposed capture, calibration, reference, grouping and statistical gates.\n- [`research_tools/coconut_colorimetry.py`](../../../../research_tools/coconut_colorimetry.py) — deterministic CPU baseline; calibration candidates remain pending validation.\n- [`research_tools/test_coconut_colorimetry.py`](../../../../research_tools/test_coconut_colorimetry.py) — nine synthetic software tests.\n\n## 10. Immediate execution order
 
 1. Verify the 2026 IEEE four-label coconut paper in full text; extract class definitions, data unit, split method, ground truth and limitations.
 2. Expand and log a reproducible literature search across coconut RGB appearance/maturity, colour calibration, fruit-level repeatability, temporal consistency, selective prediction and orchard/site generalisation.
@@ -128,11 +128,11 @@ For each eligible observation, produce:
 7. Start the real-data experiment only after the rights and measurement-reference gates pass.
 8. Draft the manuscript with empirical-result placeholders left empty until actual experiments produce retained evidence.
 
-## 10. Release rule
+## 11. Release rule
 
 C01 may be submitted independently only after all applicable G1–G12 gates in the canonical 14 December execution plan are recorded PASS. If the literature shows no defensible contribution, or rights/reference evidence is unavailable, narrow or stop C01 and fast-track the next topic based on evidence—not by weakening the publication standard.
 
-## 11. Source links for the screening log
+## 12. Source links for the screening log
 
 - 2021 *Biosystems Engineering*: https://doi.org/10.1016/j.biosystemseng.2020.12.002
 - 2025 RIVF / IEEE: https://doi.org/10.1109/RIVF68649.2025.11365215
