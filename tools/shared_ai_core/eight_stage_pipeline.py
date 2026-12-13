@@ -22,13 +22,13 @@ TOPICS = {f"P{i:02d}": name for i, name in enumerate([
     "Physical interaction & action context", "Safety, privacy & human-aware operation",
     "Generalisation, data integrity & provenance", "Decision quality & system-level outcomes"
 ], 1)}
-STAGES = ("Discover", "Preview", "Rights Gate", "Intake", "Annotation", "Train", "Inference", "Evaluation")
+STAGES = ("Discover", "Preview", "Rights Gate", "Intake", "Automatic Labels", "Train", "Inference", "Evaluation")
 REQUIRED = {
  "Discover": ("source_url", "source_title", "source_owner", "capture_country"),
  "Preview": ("preview_ref", "metadata_ref", "sample_review"),
  "Rights Gate": ("license_id", "commercial_rights_ref", "ai_training_rights_ref", "rights_reviewer", "rights_decision"),
  "Intake": ("quarantine_manifest", "local_quarantine_path", "sha256", "intake_receipt"),
- "Annotation": ("ontology_version", "annotation_ref", "annotation_qa_ref", "expert_reviewer", "annotation_decision"),
+ "Automatic Labels": ("label_manifest", "label_schema_version", "label_provenance_ref", "label_validation_report", "label_generator_registry_ref", "label_validation_decision"),
  "Train": ("preflight_report", "weights_id", "weights_license_ref", "trainer_id", "compute_profile", "training_run_id"),
  "Inference": ("checkpoint_ref", "heldout_data_ref", "inference_run_id"),
  "Evaluation": ("evaluation_report", "metric_set", "evaluator_id", "evaluation_decision"),
@@ -76,8 +76,21 @@ def check_transition(state, stage, evidence):
             errors.append("intake_decision must be explicitly PASS/APPROVED/CLEARED")
         if len(str(evidence.get("sha256","")))!=64:
             errors.append("sha256 must be a 64-character digest")
-    if stage=="Annotation" and evidence.get("annotation_decision") not in PASS_VALUES:
-        errors.append("annotation_decision must be PASS/APPROVED/CLEARED")
+    if stage=="Automatic Labels":
+        allowed={"SENSOR_DERIVED","GEOMETRY_DERIVED","DETERMINISTIC_RULE","PHYSICS_DERIVED","TRACEABLE_METADATA"}
+        sources=evidence.get("label_source_types")
+        if not isinstance(sources,list) or not sources or not set(sources).issubset(allowed):
+            errors.append("label_source_types must be a non-empty subset of the five Founder-approved sources")
+        if evidence.get("label_validation_decision") not in PASS_VALUES:
+            errors.append("label_validation_decision must be PASS/APPROVED/CLEARED")
+        if evidence.get("human_annotation_used") is not False:
+            errors.append("human_annotation_used must be explicitly false")
+        if evidence.get("pseudo_labels_used") is not False:
+            errors.append("pseudo_labels_used must be explicitly false")
+        if evidence.get("unknown_abstain_supported") is not True:
+            errors.append("unknown_abstain_supported must be true")
+        if evidence.get("independent_evaluation_reference_ref") in (None,""):
+            errors.append("independent_evaluation_reference_ref is required; generated labels cannot validate themselves")
     if stage=="Train":
         if evidence.get("preflight_status")!="READY_FOR_FOUNDER_RUN_APPROVAL":
             errors.append("preflight_status must be READY_FOR_FOUNDER_RUN_APPROVAL")
