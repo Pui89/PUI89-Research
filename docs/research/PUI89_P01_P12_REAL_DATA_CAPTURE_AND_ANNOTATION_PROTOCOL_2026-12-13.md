@@ -16,13 +16,13 @@
 
 ## 2. Automatic label generation
 
-Use task-appropriate pretrained models, self-/unsupervised learning, weak supervision, programmatic rules, pseudo-labeling, temporal consistency, geometry, calibrated sensors, simulation and synthetic data. Model, weights, software, dependencies and capture hardware must pass PUI89 rights, security and origin/control screening before use.
+Operational labels may come only from five sources: (1) sensor-derived direct measurements, (2) calibrated geometry, (3) deterministic versioned rules, (4) physics-based equations/constraints, and (5) traceable metadata-based reference records. No human annotation, weak labels or pseudo-labels are allowed. Pretrained models may support feature extraction or inference only after rights/security/origin screening; their predictions must not be promoted to training labels. Self-supervised representation learning is permitted without creating sample labels. Synthetic ground truth must be produced through one of the five approved sources and clearly marked synthetic.
 
-Every machine-generated label must retain asset hash, topic ID, generator and version, configuration, timestamp, confidence, uncertainty, label state and lineage. Do not silently convert model predictions into ground truth.
+Every operational label must retain asset hash, topic ID, approved source type, evidence reference, generator/rule/equation and version where applicable, configuration hash, timestamp, uncertainty, label state and lineage. Use UNKNOWN/ABSTAIN when evidence is missing, conflicting or out of scope.
 
 ## 3. Independent evaluation
 
-Use rights-cleared pre-labeled reference data, calibrated instruments, independently measured sensor data, synthetic test cases with known truth, physical/geometric constraints and grouped holdouts. Never evaluate only against the same model's pseudo-labels. If no independent reference is available, report NOT_EVALUABLE and do not invent metrics.
+Use separate rights-cleared traceable reference records, independent calibrated instruments, independently measured sensor data, synthetic test cases with known truth, physical/geometric constraints and grouped holdouts. Never evaluate against the same source or generator that created the operational label. If no independent reference is available, report NOT_EVALUABLE and do not invent metrics.
 
 ## 4. Topic-level input and reference requirements
 
@@ -43,4 +43,4 @@ Use rights-cleared pre-labeled reference data, calibrated instruments, independe
 
 ## 5. Safety and evidence boundary
 
-No manual labeling is permitted even when an automated label is uncertain; use UNKNOWN, abstain or exclude the sample from the relevant supervised task. Human safety and release governance remains separate from annotation. No product safety, physical performance, training or validation claim may be made without corresponding evidence.
+No manual labeling or pseudo-labeling is permitted even when automatic evidence is uncertain; use UNKNOWN, ABSTAIN or exclude the sample from the relevant supervised task. Human safety and release governance remains separate from annotation. No product safety, physical performance, training or validation claim may be made without corresponding evidence.
