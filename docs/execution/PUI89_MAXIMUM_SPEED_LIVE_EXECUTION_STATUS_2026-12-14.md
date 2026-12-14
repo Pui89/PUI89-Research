@@ -23,11 +23,13 @@ The 72 records are applicability/workstream routes, not 72 trained models. The s
 
 ## 2. Model and weight candidates
 
-The checked-in model/weight candidate register currently contains two candidates:
+The feature-branch model/weight candidate register now contains four candidates:
 - Meta SAM 2 / SAM 2.1 — CONDITIONAL, not approved; exact checkpoint licence, training-data provenance, dependencies, and CPU feasibility remain to be checked.
 - Microsoft Florence-2 — CONDITIONAL, not approved; exact pinned checkpoint licence, training-data provenance, dependencies, and CPU feasibility remain to be checked.
+- Meta DINOv2 — CONDITIONAL, not approved; official model card states Apache-2.0 for code/weights and names LVD-142M as pretraining data, but source-level corpus rights/provenance remain unresolved.
+- OpenAI CLIP — HOLD, not approved; MIT code licence does not establish exact checkpoint rights or WIT training-data rights/provenance.
 
-**Approved downloadable weights: 0.** Candidate registration is not model readiness. Re-screen both candidates under the current non-China-all-resources policy before any download or use.
+**Approved downloadable weights: 0.** Candidate registration is not model readiness. Re-screen every candidate under the current non-China-all-resources policy before any download or use.
 
 ## 3. Canonical twelve-topic map
 
