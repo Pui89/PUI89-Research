@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Fail-closed PUI89 media intake.
 
-Default mode is metadata-only. Network downloads are impossible unless both
---download-approved is supplied and the exact asset has a documented PUI89
-human review approval. No automated metadata check can establish legal rights.
+Default mode is metadata-only. Downloads require --download-approved plus an
+exact-asset PUI89 review record. This tool validates declarations; it cannot
+make legal determinations or independently prove provenance.
 """
 from __future__ import annotations
 
@@ -20,18 +20,22 @@ ALLOWED_PRODUCTS = {
     "coconut_harvest_ai", "sentinel", "ai_home", "ai_nomad",
     "global_suv", "step_through_scooter"
 }
-# Conservative allow-list; ShareAlike and unclear terms stay on hold.
-# This is a MEDIA intake gate. Country of capture/origin is provenance metadata,
-# not a technology-origin exclusion. China-origin media may proceed through the
-# same rights, privacy, provenance and quality gates as media from any country.
+CHINA_ALIASES = {"china", "people's republic of china", "prc", "cn", "chn"}
 LICENSE_ALIASES = {
-    "cc0-1.0": "cc0-1.0",
-    "cc0-1-0": "cc0-1.0",
-    "cc-by-4.0": "cc-by-4.0",
-    "public-domain": "public-domain",
-    "public domain": "public-domain",
-    "pd": "public-domain",
+    "cc0-1.0": "cc0-1.0", "cc0-1-0": "cc0-1.0",
+    "cc-by-4.0": "cc-by-4.0", "public-domain": "public-domain",
+    "public domain": "public-domain", "pd": "public-domain",
 }
+
+
+def normalize_country(value: object) -> str:
+    return re.sub(r"\s+", " ", str(value or "").strip().lower())
+
+
+def is_china(value: object) -> bool:
+    return normalize_country(value) in CHINA_ALIASES
+
+
 def normalize_license(value: str) -> str:
     value = re.sub(r"\s+", " ", (value or "").strip().lower())
     value = value.replace("_", "-")
@@ -62,15 +66,22 @@ def validate_asset(item: dict) -> tuple[bool, str]:
     if item.get("media_type") not in ("image", "video"):
         return False, "unsupported_media_type"
 
-    ok, reason = license_allowed(item.get("license", ""), item.get("commercial_permission") is True)
+    ok, reason = license_allowed(
+        item.get("license", ""), item.get("commercial_permission") is True
+    )
     if not ok:
         return False, reason
 
-    # Require origin metadata for provenance, but do not reject media because
-    # it was captured in China or hosted by a China-based repository.
-    country = re.sub(r"\s+", " ", str(item.get("origin_country", "")).strip())
-    if not country:
-        return False, "origin_country_missing"
+    # Capture, publisher/rights-holder, and controlling-entity origins are
+    # separate provenance facts. Missing or China-linked facts fail closed.
+    country_fields = ("origin_country", "publisher_country", "control_country")
+    for field in country_fields:
+        country = item.get(field)
+        if not isinstance(country, str) or not country.strip():
+            return False, f"{field}_missing_hold"
+        if is_china(country):
+            return False, f"{field}_china_excluded"
+
     if not item.get("rights_holder"):
         return False, "rights_holder_missing"
     for field in ("license_url", "source_page", "url"):
@@ -112,7 +123,7 @@ def main() -> int:
     parser.add_argument("--max-file-mb", type=int, default=100)
     parser.add_argument(
         "--download-approved", action="store_true",
-        help="Explicitly enable downloads for assets with a documented PUI89 human approval."
+        help="Enable downloads only for exact assets with documented PUI89 approval."
     )
     args = parser.parse_args()
     if not (1 <= args.max_total_mb <= 430) or not (1 <= args.max_file_mb <= 100):
@@ -186,8 +197,7 @@ def main() -> int:
             with urllib.request.urlopen(req, timeout=30) as response, dest.open("wb") as target:
                 content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
                 if not (
-                    content_type.startswith("image/")
-                    or content_type.startswith("video/")
+                    content_type.startswith("image/") or content_type.startswith("video/")
                     or name.lower().endswith((
                         ".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff",
                         ".mp4", ".mov", ".avi", ".mkv"
@@ -206,9 +216,7 @@ def main() -> int:
             total += size
             record.update(
                 status="downloaded_pending_final_file_verification",
-                filename=str(dest),
-                bytes=size,
-                sha256=digest.hexdigest(),
+                filename=str(dest), bytes=size, sha256=digest.hexdigest(),
                 detected_content_type=content_type,
                 pui89_human_review=item["pui89_human_review"],
                 use_restriction="COMMERCIAL_USE_ONLY",
@@ -224,15 +232,18 @@ def main() -> int:
     summary = {
         "policy": "PUI89_COMMERCIAL_USE_ONLY",
         "mode": "download_approved" if args.download_approved else "metadata_only_no_network",
-        "notice": "Metadata validation is not legal approval. Downloads require an explicit CLI flag and a documented PUI89 human review record for the exact asset. Training/product use still requires final file-level verification.",
-        "downloaded": downloaded,
-        "pending": pending,
-        "rejected": rejected,
-        "downloaded_bytes": total,
-        "assets": report,
+        "notice": (
+            "Metadata validation is not legal approval. Downloads require an explicit CLI "
+            "flag and exact-asset PUI89 human review. Training/product use requires final "
+            "file-level verification. China-origin or China-controlled sources are excluded."
+        ),
+        "downloaded": downloaded, "pending": pending, "rejected": rejected,
+        "downloaded_bytes": total, "assets": report,
     }
     (out / "intake_report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(json.dumps({k: summary[k] for k in ("policy", "mode", "downloaded", "pending", "rejected", "downloaded_bytes")}, indent=2))
+    print(json.dumps({k: summary[k] for k in (
+        "policy", "mode", "downloaded", "pending", "rejected", "downloaded_bytes"
+    )}, indent=2))
     return 0
 
 
