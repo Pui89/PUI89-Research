@@ -29,15 +29,26 @@ The checked-in model/weight candidate register currently contains two candidates
 
 **Approved downloadable weights: 0.** Candidate registration is not model readiness. Re-screen both candidates under the current non-China-all-resources policy before any download or use.
 
-## 3. Product / topic mapping
+## 3. Canonical twelve-topic map
 
-The canonical two-topic-per-product mapping is:
-- Coconut Harvest AI: P01–P02.
-- AI HOME: P03–P04.
-- PUI89 Sentinel: P05–P06.
-- AI NOMAD: P07–P08.
-- PUI89 AI Global SUV: P09–P10.
-- PUI89 AI Step-Through Scooter: P11–P12.
+The checked-in topic register recovers these topic archetypes (not the exact submitted Q1 paper titles):
+
+| Topic | Product | Canonical task archetype |
+|---|---|---|
+| P01 | Coconut Harvest AI | coconut_four_stage_maturity |
+| P02 | Coconut Harvest AI | coconut_instance_count_and_3d_harvest_target |
+| P03 | AI HOME | identity_free_indoor_hazard_perception |
+| P04 | AI HOME | human_aware_navigation_and_safe_hold |
+| P05 | PUI89 Sentinel | quadruped_terrain_obstacle_slip_perception |
+| P06 | PUI89 Sentinel | quadruped_stability_and_balance_loss_prediction |
+| P07 | AI NOMAD | nomad_free_space_and_traversability |
+| P08 | AI NOMAD | four_wheel_terrain_interaction_and_failure_prediction |
+| P09 | PUI89 AI Global SUV | multimodal_temporal_road_hazard_world_model |
+| P10 | PUI89 AI Global SUV | evidence_conditioned_self_challenging_risk_assessment |
+| P11 | PUI89 AI Step-Through Scooter | scooter_flood_hazard_and_water_depth_estimation |
+| P12 | PUI89 AI Step-Through Scooter | action_conditioned_two_wheeler_future_state_prediction |
+
+All twelve entries currently show `TITLE_NOT_RETRIEVED` and `NOT_RUN` in the canonical topic register. Do not invent submitted paper titles.
 
 The 72-cell product-applicability matrix is a separate cross-product coverage register. Do not confuse the 72 cells with 72 Q1 papers or 72 model checkpoints.
 
