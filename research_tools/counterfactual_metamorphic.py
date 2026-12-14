@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Counterfactual/metamorphic tests for C01 appearance measurements.
-
-Counterfactuals require an object mask from simulator geometry or another
-independently verified source. No model prediction, human-drawn mask,
-pseudo-label, or biological-maturity claim is accepted.
-"""
+"""Counterfactual/metamorphic tests for C01 appearance measurements."""
 from __future__ import annotations
 import hashlib, json, random
 from pathlib import Path
@@ -14,15 +9,20 @@ try:
 except ImportError:
     Image = None
 
+ALLOWED_MASK_PROVENANCE = {"SIMULATOR_GEOMETRY", "INDEPENDENT_VERIFIED_SOURCE"}
+
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def make_counterfactual_pair(image_path: Path, object_mask_path: Path, output_dir: Path,
-                             *, gains=(1.04, 0.97, 1.02), offsets=(2.0, -1.0, 1.0),
+                             *, mask_provenance: str,
+                             gains=(1.04, 0.97, 1.02), offsets=(2.0, -1.0, 1.0),
                              texture_seed=89, max_roundtrip_error=2.0) -> dict[str, Any]:
     """Apply reversible illumination changes and a background-only pixel permutation."""
     if Image is None:
         raise RuntimeError("Pillow_required")
+    if mask_provenance not in ALLOWED_MASK_PROVENANCE:
+        raise ValueError("explicit_verified_mask_provenance_required")
     if len(gains) != 3 or len(offsets) != 3:
         raise ValueError("three_channel_gains_and_offsets_required")
     if any(not 0.5 <= float(g) <= 1.5 for g in gains):
@@ -70,7 +70,7 @@ def make_counterfactual_pair(image_path: Path, object_mask_path: Path, output_di
         "method": "reversible_channel_affine_plus_background_pixel_permutation",
         "canonical_sha256": sha256(canonical_path), "counterfactual_sha256": sha256(variant_path),
         "source_sha256": sha256(image_path), "simulator_mask_sha256": sha256(object_mask_path),
-        "mask_provenance_required": "SIMULATOR_GEOMETRY_OR_INDEPENDENT_VERIFIED_SOURCE",
+        "mask_provenance": mask_provenance,
         "transform": {"gains": list(gains), "offsets": list(offsets), "texture_seed": int(texture_seed)},
         "clipped_channel_values": clipped, "object_region_max_roundtrip_error": max_error,
         "counterfactual_pair_status": status,
@@ -78,42 +78,47 @@ def make_counterfactual_pair(image_path: Path, object_mask_path: Path, output_di
         "pseudo_label_generated": False, "biological_maturity_inferred": False,
         "harvest_readiness_inferred": False, "training_started": False,
         "limitations": ["Synthetic pairs test controlled invariance, not real-world generalisation.",
-                        "Unverified mask provenance invalidates the counterfactual claim.",
+                        "Mask provenance is caller-declared and must be independently audited.",
                         "No biological maturity or harvest-readiness inference is made."]
     }
 
 def metamorphic_check(canonical_report: dict, counterfactual_report: dict, *, allowed_delta: float = 1.0) -> dict:
     """Compare deterministic Lab summaries; UNKNOWN must remain UNKNOWN."""
-    if canonical_report.get("appearance_stage") == "UNKNOWN":
-        passed = counterfactual_report.get("appearance_stage") == "UNKNOWN"
+    stage_a, stage_b = canonical_report.get("appearance_stage"), counterfactual_report.get("appearance_stage")
+    if stage_a == "UNKNOWN":
+        passed = stage_b == "UNKNOWN"
         deltas, reason = {}, "unknown_must_remain_unknown"
     else:
+        if stage_a != stage_b:
+            return {"status":"FAIL","reason":"appearance_stage_changed",
+                    "canonical_stage":stage_a,"counterfactual_stage":stage_b,
+                    "pseudo_label_generated":False}
         a, b = canonical_report.get("lab_summary"), counterfactual_report.get("lab_summary")
         if not isinstance(a, dict) or not isinstance(b, dict):
-            return {"status": "HOLD", "reason": "missing_lab_summary"}
+            return {"status":"HOLD","reason":"missing_lab_summary"}
         deltas = {}
-        for channel in ("L_star", "a_star", "b_star"):
+        for channel in ("L_star","a_star","b_star"):
             if channel not in a or channel not in b:
-                return {"status": "HOLD", "reason": "missing_lab_channel"}
-            deltas[channel] = abs(float(a[channel]["median"]) - float(b[channel]["median"]))
-        passed = max(deltas.values(), default=0.0) <= allowed_delta
+                return {"status":"HOLD","reason":"missing_lab_channel"}
+            deltas[channel] = abs(float(a[channel]["median"])-float(b[channel]["median"]))
+        passed = max(deltas.values(),default=0.0) <= allowed_delta
         reason = "lab_measurement_invariance" if passed else "lab_measurement_changed_beyond_tolerance"
-    return {"status": "PASS" if passed else "FAIL", "reason": reason,
-            "canonical_stage": canonical_report.get("appearance_stage"),
-            "counterfactual_stage": counterfactual_report.get("appearance_stage"),
-            "lab_median_deltas": deltas, "allowed_lab_median_delta": allowed_delta,
-            "pseudo_label_generated": False}
+    return {"status":"PASS" if passed else "FAIL","reason":reason,
+            "canonical_stage":stage_a,"counterfactual_stage":stage_b,
+            "lab_median_deltas":deltas,"allowed_lab_median_delta":allowed_delta,
+            "pseudo_label_generated":False}
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--image", type=Path, required=True)
-    parser.add_argument("--simulator-mask", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
-    report = make_counterfactual_pair(args.image, args.simulator_mask, args.out)
-    print(json.dumps(report, indent=2))
-    return 0 if report["counterfactual_pair_status"] == "PASS" else 2
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image",type=Path,required=True)
+    parser.add_argument("--simulator-mask",type=Path,required=True)
+    parser.add_argument("--mask-provenance",choices=sorted(ALLOWED_MASK_PROVENANCE),required=True)
+    parser.add_argument("--out",type=Path,required=True)
+    args=parser.parse_args()
+    report=make_counterfactual_pair(args.image,args.simulator_mask,args.out,mask_provenance=args.mask_provenance)
+    print(json.dumps(report,indent=2))
+    return 0 if report["counterfactual_pair_status"]=="PASS" else 2
 
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main())
