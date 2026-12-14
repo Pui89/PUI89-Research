@@ -14,7 +14,8 @@ Run test and train separately. A test approval does not authorize training.
 
 - Exact file identity, local path and SHA-256 (the tool recomputes the hash).
 - Source URL, publisher/rightsholder, exact file/subset, exact license and URL.
-- Explicit commercial AI-training permission and exact-file scope confirmation.
+- Explicit commercial test-use permission for test preflight, or commercial AI-training permission for training preflight; these are separate rights gates.
+- Exact-file scope confirmation.
 - Privacy legal basis and passed privacy review.
 - Provenance record and verification; malware and archive-integrity checks.
 - Origins for hardware, cloud/compute, storage and AI model/weights/API.
