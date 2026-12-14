@@ -19,7 +19,7 @@ class IntakeGateTests(unittest.TestCase):
             "privacy_legal_basis":"documented consent","provenance_record":"capture record",
             "capture_country":"China","hardware_origin":"Germany",
             "cloud_compute_origin":"United States","storage_origin":"Thailand",
-            "ai_model_origin":"United States","commercial_ai_training_allowed":True,
+            "ai_model_origin":"United States","commercial_test_use_allowed":True,"commercial_ai_training_allowed":True,
             "exact_file_scope_confirmed":True,"privacy_review_passed":True,
             "provenance_verified":True,"malware_scan_passed":True,
             "archive_integrity_passed":True,"human_annotated_ground_truth":False,
@@ -37,6 +37,10 @@ class IntakeGateTests(unittest.TestCase):
         self.assertTrue(any("unresolved" in e for e in validate_file(x,"test")))
     def test_no_commercial_training_rights_holds(self):
         x=dict(self.base,commercial_ai_training_allowed=False)
+        self.assertTrue(any("commercial_ai_training_allowed" in e for e in validate_file(x,"train")))
+    def test_test_use_can_pass_without_training_rights(self):
+        x=dict(self.base,commercial_ai_training_allowed=False)
+        self.assertEqual(validate_file(x,"test"),[])
         self.assertTrue(any("commercial_ai_training_allowed" in e for e in validate_file(x,"train")))
     def test_pseudo_labels_are_not_ground_truth(self):
         x=dict(self.base,pseudo_labels_as_ground_truth=True)
