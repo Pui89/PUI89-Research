@@ -45,9 +45,11 @@ def validate_file(item: dict[str, Any], use: str) -> list[str]:
             errors.append(pfx + "prohibited China-origin/controlled technology in " + field)
         if origin in ("unknown","unclear","unverified","pending"):
             errors.append(pfx + field + " unresolved; HOLD")
-    for field in ("commercial_ai_training_allowed","exact_file_scope_confirmed",
-                  "privacy_review_passed","provenance_verified","malware_scan_passed",
-                  "archive_integrity_passed"):
+    use_right = "commercial_test_use_allowed" if use == "test" else "commercial_ai_training_allowed"
+    if item.get(use_right) is not True:
+        errors.append(pfx + use_right + "=true is required")
+    for field in ("exact_file_scope_confirmed","privacy_review_passed",
+                  "provenance_verified","malware_scan_passed","archive_integrity_passed"):
         if item.get(field) is not True:
             errors.append(pfx + field + "=true is required")
     if item.get("human_annotated_ground_truth") is True:
