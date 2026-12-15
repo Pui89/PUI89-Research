@@ -111,3 +111,13 @@
 ทุก Label ต้องบันทึก provenance, calibration, synchronization, เวอร์ชันสูตร/กฎ, timestamp และ uncertainty หากหลักฐานไม่พอให้ใช้ UNKNOWN หรือ abstain ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง Label หากไม่มี ให้รายงานเฉพาะ repeatability/consistency ห้ามอ้าง accuracy หรือผลทางกายภาพที่ยังพิสูจน์ไม่ได้
 
 ดู [เมทริกซ์ Automatic Label Generation ทั้ง 12 หัวข้อ](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md).
+
+## 8. Focused Research Methodology — Synthetic Data + Automatic Labeling + AI Model Evaluation
+
+**Implementation reference:** [PUI89 Focused Research Methodology v1.0](PUI89_FOCUSED_RESEARCH_METHODOLOGY_SYNTHETIC_DATA_AUTOMATIC_LABELING_AI_EVALUATION_V1.0.th.md).
+
+The companion document operationalizes three shared engines across the 12 approved topics: Synthetic Data Generation, Automatic Ground-Truth Labeling, and AI Model Evaluation. It includes topic-specific scenario designs, independent label evidence, inputs, baseline candidates, ablations, robustness conditions, primary outcomes, and claim boundaries.
+
+This supplement preserves all approved topic titles and scopes. It does not authorize training or dataset use by itself. Commercial/ML rights, provenance, privacy, and the applicable training gate remain mandatory. Human annotation, manual label correction, expert-created labels, model-generated pseudo-labels, and AI predictions as ground truth remain prohibited. Unsupported cases must be UNKNOWN/abstain. Synthetic and real-world results must be reported separately.
+
+The original execution rule remains: screen literature, feasibility, and rights, then select one topic at a time for protocol and experiments. Reusable preparation and independent design work may proceed in parallel. Documentation of this methodology is not evidence of data acquisition, training, test success, physical validation, novelty, or Q1 readiness.
