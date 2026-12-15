@@ -121,3 +121,81 @@ The companion document operationalizes three shared engines across the 12 approv
 This supplement preserves all approved topic titles and scopes. It does not authorize training or dataset use by itself. Commercial/ML rights, provenance, privacy, and the applicable training gate remain mandatory. Human annotation, manual label correction, expert-created labels, model-generated pseudo-labels, and AI predictions as ground truth remain prohibited. Unsupported cases must be UNKNOWN/abstain. Synthetic and real-world results must be reported separately.
 
 The original execution rule remains: screen literature, feasibility, and rights, then select one topic at a time for protocol and experiments. Reusable preparation and independent design work may proceed in parallel. Documentation of this methodology is not evidence of data acquisition, training, test success, physical validation, novelty, or Q1 readiness.
+
+
+## 9. Shared Automatic Ground-Truth Labeling + LoRA Training Protocol — ทั้ง 12 หัวข้อ
+
+ส่วนนี้เพิ่ม LoRA เป็นวิธีการฝึกแบบประหยัดพารามิเตอร์ (parameter-efficient fine-tuning) ใน Shared AI Core โดยไม่เปลี่ยนคำถามวิจัยหรือขอบเขตของ 12 หัวข้อ และไม่ถือว่า LoRA เป็นโมเดลหรือผลิตภัณฑ์ใหม่
+
+### 9.1 กฎ Automatic Ground-Truth Labeling
+
+สร้าง label จากข้อมูลที่มีหลักฐานอ้างอิงโดยอัตโนมัติเท่านั้น โดยใช้ Geometry, Physics, Simulator State, Sensor Measurement และ Deterministic Rules ตามความเหมาะสมของแต่ละหัวข้อ ห้าม Human Annotation, Manual Correction, Expert-created Labels, AI/VLM-generated labels, Pseudo-labels, clustering-derived labels หรือการใช้ prediction/reward score เป็น ground truth
+
+| Topic | แหล่ง Ground Truth / Automatic Label ที่อนุญาต |
+|---|---|
+| C01 | ค่าคุณลักษณะสี/พื้นผิวที่คำนวณจากภาพตามสูตรที่ตรึงเวอร์ชัน และกลุ่มลักษณะปรากฏจาก deterministic thresholds; ไม่อ้าง biological maturity |
+| C02 | 3D object coordinates, camera calibration, depth และระยะจาก scene geometry ที่ทราบค่า |
+| S01 | terrain geometry, slope, roughness, obstacle clearance และ physics-based traversability constraints |
+| S02 | simulator body state, angular velocity, joint state, foot-contact state และเหตุการณ์เสียสมดุลที่กำหนดจาก physics |
+| H01 | object/occupancy location, bounding geometry และ occlusion state จาก simulator; ห้าม identity labels |
+| H02 | agent/person positions, route geometry, clearance, collision และ safe-hold state จาก simulator |
+| N01 | wheel angular speed, body velocity, wheel radius และ slip ratio ที่คำนวณจาก simulator state |
+| N02 | terrain geometry, slope, friction/soil parameters และ mobility/failure state จาก physics constraints |
+| V01 | object states, trajectories, time-to-collision และ hazard events จาก simulator state ที่กำหนดไว้ |
+| V02 | sensor availability, sensor noise/disagreement และ hazard state ที่รู้ค่าจากฉากจำลอง; label ความเพียงพอของหลักฐานต้องมาจากกฎที่ประกาศล่วงหน้า |
+| M01 | water-surface level, road geometry และ reference water depth จาก simulator |
+| M02 | vehicle pose, velocity, acceleration, yaw rate, steering/action inputs และ dynamic state จากสมการ/physics simulator |
+
+ทุก label ต้องเก็บ source/provenance, scene/configuration ID, random seed, timestamp, calibration, formula/rule version, units และ uncertainty/validity flag หากไม่สามารถคำนวณ label ได้อย่างมีหลักฐาน ให้กำหนด UNKNOWN/ABSTAIN และไม่นำตัวอย่างนั้นไปฝึกแบบ supervised โดยแอบแทนค่าที่คาดเดา
+
+แยก synthetic ground truth ออกจาก physical reference measurements อย่างชัดเจน การประเมินกับ synthetic labels แสดงผลใน simulator domain เท่านั้น หากไม่มี independent reference ห้ามอ้าง physical accuracy หรือ real-world validation
+
+### 9.2 กฎ LoRA / QLoRA
+
+1. LoRA เป็น candidate training method สำหรับ neural models ที่รองรับการเพิ่ม low-rank adapters เท่านั้น ไม่ได้หมายความว่าโมเดลทุกชนิดหรือทุก pipeline จำเป็นต้องใช้ LoRA
+2. เริ่มจาก Base Model และ frozen-feature/linear-probe baseline ก่อน จากนั้นเปรียบเทียบ LoRA; ทดลอง QLoRA เฉพาะเมื่อ quantization รองรับ architecture และ runtime โดยไม่ลดความถูกต้องเกินเกณฑ์ที่กำหนด
+3. ใช้ adapter แยกตาม topic เป็นค่าเริ่มต้น ห้ามแชร์ adapter ข้ามผลิตภัณฑ์โดยไม่มีการทดลอง cross-topic transfer, negative transfer และ regression
+4. บันทึก base model/revision, weight/code/data licenses, model origin, dependency provenance, adapter config (เช่น rank, alpha, dropout, target modules), quantization config, seed, data split, optimizer, training steps, hardware, peak RAM/VRAM, latency และ checkpoint hashes
+5. เปรียบเทียบ Base/Frozen หรือ Linear Probe/LoRA และ QLoRA เมื่อทำได้; Full Fine-tuning เป็น reference เฉพาะเมื่อมีทรัพยากรที่อนุมัติ ไม่ใช่ข้อบังคับ
+6. วัด trainable parameters, model/adapter size, training time, peak memory, inference latency, task metrics, calibration, OOD/robustness และ failure cases
+7. แยก train/validation/test ตาม scene, environment, sequence, route หรือ simulator seed เพื่อป้องกัน data leakage; ตรึง test set ก่อนปรับ hyperparameters
+8. LoRA, QLoRA, VLM หรือโมเดลใด ๆ ห้ามสร้าง/แก้ไข ground truth และห้ามใช้ prediction เป็น pseudo-label
+9. การใช้ LoRA ไม่รับประกันว่าจะฝึกได้บน CPU หรือทรัพยากรฟรี ต้องทำ feasibility/runtime test ก่อน และห้ามใช้ paid GPU, paid API, paid cloud หรือบริการที่มีค่าใช้จ่าย
+10. ปิดการรัน custom remote code เป็นค่าเริ่มต้น; pin revision และตรวจ source, dependencies, license, model origin และข้อจำกัดด้าน commercial use ก่อนดาวน์โหลด/รัน
+11. การบันทึกผลการทดลองต้องทำซ้ำได้และไม่อัปโหลดข้อมูลหรือ checkpoint ไปยังบริการภายนอกโดยไม่มีการอนุมัติอย่างชัดเจน
+
+### 9.3 LoRA application map สำหรับ 12 หัวข้อ
+
+| Topic | จุดที่อาจใช้ LoRA (เมื่อ architecture รองรับ) | การประเมินเฉพาะหัวข้อ |
+|---|---|---|
+| C01 | image/temporal feature encoder หรือ classifier head | group consistency, temporal stability, abstention, illumination robustness |
+| C02 | object detector, segmentation/depth encoder หรือ localization head | AP, range MAE/RMSE, 3D localization error |
+| S01 | RGB/depth/LiDAR feature encoder หรือ traversability predictor | macro-F1, AUROC/AUPRC, false-safe rate, calibration |
+| S02 | temporal IMU/joint/contact encoder หรือ event predictor | event F1, warning lead time, recovery-state error |
+| H01 | identity-free detection/occupancy feature encoder | occupancy/obstacle metrics, privacy leakage |
+| H02 | perception encoder หรือ navigation/safe-hold policy component | task completion, minimum clearance, near-miss, false safe-go |
+| N01 | wheel/IMU time-series encoder หรือ slip estimator | slip MAE/F1, odometry drift |
+| N02 | terrain encoder หรือ mobility-risk predictor | traversability F1/AP, false-safe rate, stuck-event detection |
+| V01 | multimodal temporal encoder หรือ hazard-event predictor | event recall, warning lead time, calibration, false alerts/hour |
+| V02 | evidence-fusion encoder หรือ abstention/decision component | unsupported-alert rate, missed-event rate, abstention coverage |
+| M01 | image/depth encoder, segmentation หรือ water-depth estimator | hazard precision/recall, depth MAE/RMSE, warning lead time |
+| M02 | temporal/dynamics residual model หรือ action-conditioned world-model component | state MAE/RMSE, calibration, OOD detection |
+
+ตารางนี้เป็น mapping ของจุดที่ควรสำรวจ ไม่ใช่การยืนยันว่าโมเดลที่เลือกมี LoRA module พร้อมใช้ หรือว่าผ่านการฝึกแล้ว
+
+### 9.4 Experimental design ขั้นต่ำ
+
+สำหรับแต่ละหัวข้อที่เข้าสู่การทดลอง ให้กำหนด protocol ล่วงหน้าและเปรียบเทียบอย่างน้อย:
+- Baseline ที่ไม่ fine-tune (หรือ deterministic/physics baseline ที่เหมาะกับโจทย์)
+- Frozen encoder + linear probe เมื่อเหมาะสม
+- LoRA adapter
+- QLoRA เมื่อ architecture และทรัพยากรรองรับ
+- Full fine-tuning เฉพาะเมื่อเป็นไปได้และได้รับอนุมัติ
+
+ทำ ablation อย่างน้อยกับ adapter configuration/target modules และ input modality ที่เกี่ยวข้อง พร้อม robustness tests ต่อแสง การบังกัน noise, missing sensors, domain shift หรือ OOD ตามโจทย์ บันทึกผลทุก run รวมทั้ง failed runs ห้ามเลือกเฉพาะผลที่ดีที่สุดโดยไม่รายงาน protocol
+
+### 9.5 สถานะและข้อจำกัด
+
+การเพิ่ม protocol นี้มีสถานะ **DOCUMENTED — PROPOSED** เท่านั้น ไม่ได้หมายความว่าได้สร้าง synthetic images, สร้าง labels, ดาวน์โหลดโมเดล, ติดตั้ง LoRA, ฝึก adapter, ทดสอบ QLoRA หรือ validate ผลแล้ว แต่ละหัวข้อต้องผ่าน literature/novelty screening, data rights, model/code/weights license, origin, privacy, compute feasibility และ protocol approval ก่อนเริ่มงานจริง
+
+ลำดับสถานะต้องแยกเป็น Proposed → Discovered → Screened → Approved → Implemented → Trained → Tested → Validated โดยห้ามเลื่อนสถานะหากไม่มี artifact และหลักฐานตรวจสอบได้
