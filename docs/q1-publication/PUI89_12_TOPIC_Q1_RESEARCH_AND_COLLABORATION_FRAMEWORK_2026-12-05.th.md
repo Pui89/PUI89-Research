@@ -199,3 +199,40 @@ The original execution rule remains: screen literature, feasibility, and rights,
 การเพิ่ม protocol นี้มีสถานะ **DOCUMENTED — PROPOSED** เท่านั้น ไม่ได้หมายความว่าได้สร้าง synthetic images, สร้าง labels, ดาวน์โหลดโมเดล, ติดตั้ง LoRA, ฝึก adapter, ทดสอบ QLoRA หรือ validate ผลแล้ว แต่ละหัวข้อต้องผ่าน literature/novelty screening, data rights, model/code/weights license, origin, privacy, compute feasibility และ protocol approval ก่อนเริ่มงานจริง
 
 ลำดับสถานะต้องแยกเป็น Proposed → Discovered → Screened → Approved → Implemented → Trained → Tested → Validated โดยห้ามเลื่อนสถานะหากไม่มี artifact และหลักฐานตรวจสอบได้
+
+
+### 9.6 Shared LoRaWAN communication protocol — 6 ผลิตภัณฑ์ / 12 หัวข้อ
+
+LoRaWAN เป็นชั้นสื่อสาร IoT เสริม ไม่ใช่ AI model, ไม่ใช่ระบบสร้าง Ground Truth และไม่ใช่ช่องทางส่งภาพ/วิดีโอ/LiDAR ปริมาณมาก การสร้าง Automatic Labels ต้องอาศัยแหล่งอ้างอิงในข้อ 9.1 โดยตรง; การรับส่งแพ็กเก็ตผ่าน LoRaWAN เป็นเพียง telemetry/evidence transport และต้องตรวจสอบ timestamp, device identity แบบไม่ระบุตัวบุคคล, calibration, packet loss และ provenance ก่อนใช้เป็นข้อมูลอ้างอิง
+
+| Product | Topic | LoRaWAN use case ที่ควรศึกษา | ข้อจำกัด/label evidence |
+|---|---|---|---|
+| Coconut Harvest AI | C01 | ส่งสรุปกลุ่มลักษณะปรากฏ, sensor status และ orchard microclimate | Label มาจาก image features/rules ที่ตรึงเวอร์ชัน ไม่ใช่จากการส่งแพ็กเก็ต |
+| Coconut Harvest AI | C02 | ส่งพิกัดเป้าหมายแบบย่อ, machine status และ telemetry | 3D target ground truth มาจาก calibrated geometry/depth; ห้ามส่งภาพดิบผ่าน LoRaWAN |
+| Sentinel | S01 | ส่ง terrain summary, robot health และ sensor status | Terrain labels มาจาก geometry/physics/sensor reference ที่ตรวจสอบได้ |
+| Sentinel | S02 | ส่ง event summary และ health alert หลัง local detection | Balance/recovery labels มาจาก synchronized simulator/hardware state; safety control ต้อง local real-time |
+| AI HOME | H01 | ส่ง occupancy/environment summaries และ sensor health โดยไม่ส่ง identity | ใช้ identity-free labels จาก geometry/occupancy state; ห้ามส่งภาพหรือข้อมูลระบุตัวบุคคล |
+| AI HOME | H02 | ส่ง device status และ non-sensitive navigation alerts | Navigation/safe-hold labels มาจาก simulator geometry/state; collision avoidance ต้อง local |
+| AI NOMAD | N01 | ส่ง wheel/IMU summary, battery และ mobility telemetry | Slip labels มาจาก wheel speed + body velocity + calibrated wheel radius หรือ simulator state |
+| AI NOMAD | N02 | ส่ง mobility-risk summary และสถานะติดขัด | Failure labels มาจาก physics/contact state และเหตุการณ์ที่วัดได้ |
+| AI Global SUV | V01 | รับ/ส่ง road-infrastructure hazard alerts แบบข้อความสั้น | Vehicle perception ใช้ onboard sensors; LoRaWAN เป็นข้อมูลเสริม ไม่ใช่ ADAS safety channel |
+| AI Global SUV | V02 | รับ hazard evidence metadata และสถานะความพร้อมของ roadside sensors | Evidence sufficiency labels มาจากกฎล่วงหน้าและ known simulator hazard state |
+| Step-Through Scooter | M01 | รับระดับน้ำ/สถานะสถานีตรวจวัดจากจุดตรวจน้ำท่วม | Water-depth reference มาจาก calibrated gauge/simulator; ตรวจอายุข้อมูลและตำแหน่งสถานี |
+| Step-Through Scooter | M02 | ส่ง vehicle telemetry summary และสถานะระบบ | Dynamic-state labels มาจาก calibrated vehicle sensors/physics simulator; vehicle control ต้อง local |
+
+### 9.7 Cross-product experimental rules
+
+1. ประเมิน LoRaWAN เฉพาะหัวข้อที่มี use case จริง และรายงาน Packet Delivery Ratio, packet loss, latency, airtime/duty-cycle compliance, energy per message และ stale-message rejection แยกจาก AI task metrics
+2. ทดสอบ gateway/network outage, delayed/duplicate/out-of-order packets, clock drift, interference และ missing telemetry; ระบบต้องเข้าสู่ safe local behavior เมื่อข้อมูลเครือข่ายหมดอายุหรือขาดหาย
+3. ใช้ LoRaWAN ส่งเฉพาะข้อความ/feature summary/alerts ที่จำเป็น ไม่ส่ง raw video, images หรือ high-rate LiDAR; เลือก radio technology อื่นสำหรับข้อมูลปริมาณสูงตามความเหมาะสม
+4. อย่าใช้ LoRaWAN เป็นเส้นทางควบคุม real-time หรือ safety-critical actuator commands สำหรับแขนเก็บเกี่ยว การทรงตัว/เดินของหุ่นยนต์ การหลบคนในบ้าน ADAS การควบคุมรถยนต์/สกูตเตอร์
+5. ทำ ablation เปรียบเทียบ local-only, local + LoRaWAN telemetry และ local + delayed/lossy network เพื่อวัดว่าการสื่อสารเพิ่มประโยชน์จริงหรือไม่
+6. LoRaWAN hardware, radio modules, gateways, network server และ dependencies ต้องผ่านข้อกำหนดแหล่งกำเนิด/การควบคุมของ PUI89, license/security review และ zero-cost approval ก่อนเลือกใช้ ห้ามถือว่าผ่านเพียงเพราะเป็นมาตรฐานเปิด
+7. LoRaWAN integration มีสถานะ PROPOSED เท่านั้น จนกว่าจะมีอุปกรณ์/ชุดทดลองที่ได้รับอนุมัติ การทดสอบจริง และ artifacts ที่ตรวจสอบได้
+
+### 9.8 สถานะรวมของ Automatic Labeling, LoRA และ LoRaWAN
+
+- Automatic Ground-Truth Labeling: DOCUMENTED — PROPOSED สำหรับทั้ง 12 topics; ยังไม่มีหลักฐานว่าผลิต labels หรือ datasets ครบแล้ว
+- LoRA/QLoRA: DOCUMENTED — PROPOSED เป็น candidate fine-tuning methods; ยังไม่มีหลักฐานการฝึก adapter
+- LoRaWAN: DOCUMENTED — PROPOSED เป็น optional communication layer; ยังไม่มีหลักฐานการเลือกฮาร์ดแวร์ ติดตั้ง gateway หรือทดสอบเครือข่าย
+- ทั้งสามส่วนไม่เปลี่ยนข้อห้าม Human Annotation, Manual Correction, Pseudo-labels หรือ AI Prediction as Ground Truth และไม่อนุญาตให้กล่าวอ้าง physical validation หรือ Q1 novelty ก่อนมีหลักฐาน
