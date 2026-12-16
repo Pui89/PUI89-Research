@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Validate PUI89 asset-level intake CSV using Python standard library only.
+"""LEGACY P01-P12 asset-level intake CSV validator; not for active C01-M02 intake.
+
+Use tools/training/validate_dataset_manifest.py for the current canonical topic-ID manifest contract.
+
+Validate PUI89 legacy asset-level intake CSV using Python standard library only.
 
 This tool checks metadata consistency and optional local file integrity.
 It does not grant rights, approve privacy, or authorize training by itself.
