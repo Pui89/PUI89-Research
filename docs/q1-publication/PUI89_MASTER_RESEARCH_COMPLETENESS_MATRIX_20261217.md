@@ -201,3 +201,12 @@ For each topic, maintain one record with:
 - [G1 Topic Status CSV](PUI89_G1_TOPIC_STATUS_20261217.csv) — machine-readable preliminary screen and gate decision for each topic.
 
 **G1 result:** PRELIMINARY SCREEN COMPLETED; G1 remains HOLD for all 12 topics because systematic searching, full-text appraisal and complete closest-work comparisons are not yet finished. The screen identifies substantial existing work in coconut appearance classification, occlusion-aware fruit localization, quadruped traversability/fault diagnosis, privacy-aware occupancy/navigation, flood-depth estimation, sensor fusion and motorcycle state estimation. N01 has insufficient directly relevant academic evidence in the initial search; this is not proof of a literature gap. No novelty claim is cleared.
+
+
+## L. Fast-track publication execution artifacts
+
+- [Fast-Track 12-Topic Publication Strategy](PUI89_FAST_TRACK_12_TOPIC_PUBLICATION_STRATEGY_20261217.md) — staged portfolio plan, pilot selection, parallel workstreams, zero-cost constraints, venue strategy and stop/go rules.
+- [12-Topic Publication Execution Board](PUI89_12_TOPIC_PUBLICATION_EXECUTION_BOARD_20261217.csv) — machine-readable wave and next-action tracker for all topics.
+- [Manuscript Fast-Track Readiness Checklist](PUI89_MANUSCRIPT_FAST_TRACK_READINESS_CHECKLIST_20261217.md) — per-paper evidence, reproducibility, ethics and journal due-diligence checklist.
+
+**Important:** Wave 1 is provisional. N01 and H02 are proposed pilots, with S02 as challenger; this is not a novelty clearance or experimental result. All 12 G1 decisions remain HOLD pending full-text systematic review. No publication date or Q1 acceptance is guaranteed.
