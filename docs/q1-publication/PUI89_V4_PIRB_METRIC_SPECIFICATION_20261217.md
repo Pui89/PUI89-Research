@@ -92,3 +92,8 @@ Before opening the locked test set, every experiment must fill:
 - Threshold owner / approval record:
 
 No universal numerical threshold is imposed by this document. Thresholds must be justified from task risk, simulator validity, baseline performance and intended claim, then frozen before test evaluation.
+
+
+## 6. Topic-level alignment source
+
+Use [PUI89 12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) together with the [Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) and Version 1.1 [Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) to interpret topic-specific P1–P7 metrics. Metrics must be selected to match the defined target and GT; do not transfer a metric label to a different target merely because topic IDs are unchanged. This link does not set acceptance thresholds; thresholds must be justified and frozen before locked testing.
