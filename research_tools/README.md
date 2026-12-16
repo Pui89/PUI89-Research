@@ -68,7 +68,7 @@ It currently provides:
 - dimensional MAE/RMSE/bias and optional false-accept accounting;
 - conservative image metadata/scale evidence gate (does not inspect image pixels);\n- coplanar reference-scale calibration and in-plane span estimation with first-order uncertainty (not full camera calibration);
 - grouped split-leakage audit by CAD family, hash and source ID;
-- empirical predicted-error-bound coverage summary;
+- empirical predicted-error-bound coverage summary;\n- six-product research-scope policy that blocks safety-critical release and out-of-scope claims;
 - source-rights gate and inspection records that never promote predictions to ground truth.
 
 Run tests:
