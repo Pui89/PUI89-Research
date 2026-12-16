@@ -76,5 +76,14 @@ class SharedRuntimeTests(unittest.TestCase):
             emergency_stop=False,within_operating_limits=True,command_valid=True)
         self.assertEqual(ok.state,"PERMIT_REQUEST")
 
+
+    def test_evaluation_counts_abstentions_and_unknown_ground_truth(self):
+        from tools.shared_ai_core.shared_runtime import evaluate_classification
+        result=evaluate_classification(["a","b","UNKNOWN"],["a","UNKNOWN","a"])
+        self.assertEqual(result["status"],"COMPUTED")
+        self.assertEqual(result["coverage"],0.5)
+        self.assertEqual(result["accuracy_including_abstentions"],0.5)
+        self.assertFalse(result["independent_validation"])
+
 if __name__ == "__main__":
     unittest.main()
