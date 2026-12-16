@@ -53,3 +53,29 @@ Do not install globally. These commands are optional and require the user's expl
 | Third-party datasets rights approval | PENDING per dataset |
 | Physical/sim-to-real validation | NOT STARTED |
 | Product readiness | NOT CLAIMED |
+
+
+## Additional implementation — evaluation and robustness
+
+The branch now also includes:
+- Prediction-only evaluation with accuracy, per-class precision/recall/F1, macro-F1, confusion matrix, coverage and expected calibration error.
+- Fail-closed checks for duplicate/unknown prediction IDs and invalid confidence values.
+- Numeric counterfactual perturbation helpers that preserve the parent record and do not mutate the original.
+- Label-stability summaries for synthetic sensitivity analysis.
+- CLI batch generation across all 12 registered topics (`generate-all`) and prediction evaluation (`evaluate`).
+- Expanded tests for evaluation separation, invalid prediction records, counterfactual immutability and stability summaries.
+- Corrected the canonical JSONL SHA-256 test newline encoding.
+
+## Updated evidence status
+
+| Item | Status |
+|---|---|
+| Twelve-topic registry and deterministic generator | IMPLEMENTED |
+| Provenance and dataset validation | IMPLEMENTED |
+| Batch generation CLI | IMPLEMENTED |
+| Prediction evaluation and calibration metrics | IMPLEMENTED |
+| Counterfactual perturbation helpers | IMPLEMENTED |
+| Test suite authored/expanded | IMPLEMENTED |
+| Tests executed in a supported runtime | NOT YET VERIFIED |
+| Real model benchmark/training | NOT STARTED |
+| Simulation integration and physical validation | NOT STARTED |
