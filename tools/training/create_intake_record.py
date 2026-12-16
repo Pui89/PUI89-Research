@@ -14,7 +14,8 @@ PRODUCTS = {
     "coconut-harvest-ai", "sentinel", "ai-home", "ai-nomad",
     "global-suv", "step-through-scooter",
 }
-CANONICAL_TOPIC_IDS = {"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"}
+TOPIC_PRODUCTS = {"C01":"coconut-harvest-ai","C02":"coconut-harvest-ai","S01":"sentinel","S02":"sentinel","H01":"ai-home","H02":"ai-home","N01":"ai-nomad","N02":"ai-nomad","V01":"global-suv","V02":"global-suv","M01":"step-through-scooter","M02":"step-through-scooter"}
+CANONICAL_TOPIC_IDS = set(TOPIC_PRODUCTS)
 
 def is_http_url(value):
     try:
@@ -52,6 +53,8 @@ def main():
     for label, value in (("source-url", args.source_url), ("rights-evidence-url", args.rights_evidence_url)):
         if not is_http_url(value):
             parser.error(f"--{label} must be a valid HTTP(S) URL")
+    if args.product_id != TOPIC_PRODUCTS[args.workstream_id]:
+        parser.error(f"topic {args.workstream_id} belongs to product {TOPIC_PRODUCTS[args.workstream_id]}, not {args.product_id}")
     if args.output.exists():
         parser.error("output already exists; refusing to overwrite")
 
