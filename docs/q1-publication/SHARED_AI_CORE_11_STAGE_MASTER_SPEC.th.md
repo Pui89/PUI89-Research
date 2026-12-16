@@ -188,6 +188,15 @@ Default to zero-cost, local-first and CPU-capable development. Use free resource
 - [ ] Safety claims supported by independent controller and system-specific tests.
 - [ ] Independent test and validation evidence archived.
 
-## 11. Current implementation statement
+## 11. Current implementation statement — updated 16 December 2026
 
-This commit documents the unified methodology and its contracts. It does not itself implement generators, validators, model training, LoRA, sensor fusion, temporal inference, OOD detection, edge deployment or safety controllers. Those require separate code, tests, approved dependencies and evidence records.
+The repository now contains two complementary implementation slices:
+
+- Stages 01–03: the existing deterministic synthetic vertical-slice prototype.
+- Shared runtime tranche: `tools/shared_ai_core/shared_runtime.py` with reusable label-policy validation, training preflight, LoRA planning, timestamp alignment, temporal windowing, robust-distance OOD screening, edge-package preflight, fail-closed safety interlock decision logic and classification metrics with abstention accounting.
+- Portfolio registry: `tools/shared_ai_core/portfolio_12x6.json` records all 12 canonical topics and six products (72 portfolio workstreams).
+- Tests: `tools/shared_ai_core/test_shared_runtime.py` contains unit tests for the runtime contracts.
+
+**Implementation boundary:** Stage 04 is a gated training plan, not a training run. Stage 05 is a LoRA configuration plan, not an adapter. Stage 06 is timestamp-nearest alignment, not sensor calibration. Stage 07 is sequence windowing, not a temporal model. Stage 08 is a screening score, not calibrated OOD probability. Stage 09 is package preflight, not edge export/deployment. Stage 10 is a pure decision function, not a certified controller or actuator. Stage 11 computes basic metrics but does not constitute independent validation.
+
+The new runtime tests are committed but **NOT YET RUN in this GitHub change**. No training, fine-tuning, model download, edge deployment, hardware actuation, GitHub Actions, paid service or physical validation was performed. Rights/privacy/origin approvals remain file/model-level gates. See `tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md` for commands, usage and limitations.
