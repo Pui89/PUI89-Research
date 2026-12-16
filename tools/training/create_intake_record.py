@@ -14,7 +14,7 @@ PRODUCTS = {
     "coconut-harvest-ai", "sentinel", "ai-home", "ai-nomad",
     "global-suv", "step-through-scooter",
 }
-WORKSTREAMS = {f"P{i:02d}" for i in range(1, 13)}
+CANONICAL_TOPIC_IDS = {"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"}
 
 def is_http_url(value):
     try:
@@ -35,7 +35,7 @@ def main():
     parser.add_argument("asset", type=Path, help="Existing local file; never uploaded or copied")
     parser.add_argument("--sample-id", required=True)
     parser.add_argument("--product-id", required=True, choices=sorted(PRODUCTS))
-    parser.add_argument("--workstream-id", required=True, choices=sorted(WORKSTREAMS))
+    parser.add_argument("--topic-id", "--workstream-id", dest="workstream_id", required=True, choices=sorted(CANONICAL_TOPIC_IDS), help="Canonical research topic ID (e.g. C01); --workstream-id is a deprecated alias")
     parser.add_argument("--source-url", required=True)
     parser.add_argument("--source-owner", required=True)
     parser.add_argument("--licence-name", required=True)
