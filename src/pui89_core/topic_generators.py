@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random
 from typing import Any
-GENERATOR_VERSION="0.1.0"
+GENERATOR_VERSION="0.2.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -23,14 +23,31 @@ def _scenario(c,r):
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
   return {"person_present":present,"sensitive_action_visible":sensitive,"identity_features_required":False,"camera_in_private_zone":False},{"target":"privacy_preserving_processing_action","value":"mask_or_pause" if sensitive else "process_minimally","status":"KNOWN","source":"synthetic_scene_privacy_state","rule":"mask_sensitive_region_or_pause_capture_v1"}
  if c=="H02":
-  leak=bool(r.getrandbits(1)); smoke=r.uniform(0,.5); temp=r.uniform(15,80); current=r.uniform(0,25); hum=r.uniform(20,100); known=r.random()>.03; risk=leak or smoke>.2 or temp>55 or current>18
-  return {"water_leak_sensor":leak,"smoke_index":_r(smoke),"temperature_c":_r(temp,2),"current_a":_r(current,3),"humidity_pct":_r(hum,2),"sensor_health":"OK" if known else "UNKNOWN"},{"target":"identity_free_home_anomaly","value":("elevated_risk" if risk else "nominal") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_sensor_state_and_declared_thresholds","rule":"leak_or_smoke>0.2_or_temp>55C_or_current>18A"}
+  leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
+  quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
+  fault={name:(quality[name]<.18) for name in quality}
+  sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
+  latent={"water_leak":leak,"smoke_level":smoke,"temperature_c":temp,"electrical_current_a":current,"humidity_pct":humidity}
+  observed={"water":leak,"smoke":smoke>.25,"temperature":temp>55,"electrical":current>18,"humidity":humidity>85}
+  usable=[name for name in quality if not fault[name] and sensor_age[name]<=1000]
+  supported=[observed[name] for name in usable]
+  conflict=len(set(supported))>1 and any(supported)
+  enough=len(usable)>=3 and not conflict
+  hazard=any(observed[name] for name in usable)
+  value=("hazard_supported" if hazard else "no_hazard_supported") if enough else None
+  return {"simulator_hazard_state":latent,"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":conflict},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities_and_no_cross_sensor_conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
  if c=="N01":
-  wheel=r.uniform(0,2.5); body=r.uniform(0,2); radius=r.uniform(.07,.15); slip=abs(wheel*radius-body)/max(abs(wheel*radius),.1); load=r.uniform(5,35); mu=r.uniform(.1,.9)
-  return {"wheel_angular_speed_rad_s":_r(wheel),"wheel_radius_m":_r(radius,4),"body_speed_mps":_r(body),"estimated_slip_ratio":_r(slip),"payload_kg":_r(load,2),"surface_friction":_r(mu)},{"target":"wheel_terrain_interaction_state","value":"high_slip" if slip>.35 or mu<.2 else "normal_traction","status":"KNOWN","source":"simulated_wheel_kinematics_and_surface_parameters","rule":"slip_ratio>0.35_or_friction<0.2"}
+  event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
+  orientation=r.uniform(-90,90); ax=r.uniform(-3,3); ay=r.uniform(-3,3); az=r.uniform(-3,3)
+  impulse=r.uniform(0,18) if event in ("set_down","impact") else r.uniform(0,1.5)
+  contact=event in ("set_down","impact"); t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
+  peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
+  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":[_r(ax,4),_r(ay,4),_r(az,4)],"imu_angular_speed_rad_s":_r(r.uniform(0,8),4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4),"simulator_event_state":event,"peak_impact_exposure_index":_r(peak,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_state_contact_events_and_time_aligned_inertial_measurements","rule":"event label from simulator state; impact exposure from contact impulse and payload; impact is not proof of damage"}
  if c=="N02":
-  slope=r.uniform(0,40); sink=r.uniform(0,.16); clear=r.uniform(.02,.3); load=r.uniform(.2,1.3); mu=r.uniform(.1,.9); known=r.random()>.04; fail=slope>25 or sink>.08 or clear<.08 or load>1 or mu<.2
-  return {"slope_deg":_r(slope,3),"wheel_sinkage_m":_r(sink,4),"underbody_clearance_m":_r(clear,3),"payload_limit_ratio":_r(load),"surface_friction":_r(mu),"terrain_geometry_known":known},{"target":"mobility_failure_risk","value":("high_risk" if fail else "lower_risk") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_geometry_load_and_contact_physics","rule":"slope>25deg_or_sinkage>0.08m_or_clearance<0.08m_or_load_ratio>1_or_mu<0.2"}
+  free_area=r.uniform(.15,.95); camera_yaw=r.uniform(-1.2,1.2); camera_pitch=r.uniform(-.5,.5); occ=r.uniform(0,.85)
+  ox=r.uniform(-4,4); oy=r.uniform(1,12); vx=r.uniform(-1.5,1.5); vy=r.uniform(-.5,1.5); dynamic=r.random()<.65
+  privacy_region=r.random()<.35; confidence=r.uniform(.45,1); known=r.random()>.04
+  return {"free_space_fraction":_r(free_area),"camera_yaw_rad":_r(camera_yaw,4),"camera_pitch_rad":_r(camera_pitch,4),"occlusion_fraction":_r(occ),"obstacle_position_camera_m":[_r(ox,3),_r(oy,3)],"obstacle_velocity_camera_mps":[_r(vx,3),_r(vy,3)] if dynamic else [0.0,0.0],"obstacle_dynamic":dynamic,"sensitive_visual_region_present":privacy_region,"perception_confidence":_r(confidence),"scene_geometry_known":known,"identity_tracking_enabled":False},{"target":"privacy_preserving_travel_environment_perception","value":{"free_space_fraction":_r(free_area),"obstacle_position_camera_m":[_r(ox,3),_r(oy,3)],"obstacle_velocity_camera_mps":[_r(vx,3),_r(vy,3)] if dynamic else [0.0,0.0],"dynamic_obstacle":dynamic,"privacy_mask_required":privacy_region} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"simulator_free_space_geometry_obstacle_state_camera_pose_and_occlusion","rule":"geometry-derived free space and obstacle motion; no identity persistence, face recognition or re-identification"}
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); ttc=dist/max(speed,.1); water=r.uniform(0,900); mu=r.uniform(.1,.9); known=r.random()>.03; hazard=ttc<3 or water>300 or mu<.25
   return {"hazard_distance_m":_r(dist,3),"ego_speed_mps":_r(speed,3),"time_to_collision_s":_r(ttc,4),"water_depth_mm":_r(water,2),"road_friction":_r(mu),"track_sequence_known":known},{"target":"temporal_road_hazard_state","value":("hazard" if hazard else "no_declared_hazard") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_trajectory_road_and_water_geometry","rule":"ttc<3s_or_water_depth>300mm_or_friction<0.25"}
