@@ -1,6 +1,9 @@
 - [PUI89 12-Topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 # PUI89-Research
 
+**Canonical research scope:** The active 12-topic identity, product mapping and GT boundaries are governed by [Canonical 12-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). The [Research Alignment Matrix](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and [current protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) govern experiments. Older P01–P12 and pre-17-Dec topic documents are historical only; they must not override the current registry.
+
+
 **Independent research programme | English · ภาษาไทย**
 
 PUI89-Research develops evidence-based, resource-aware and reliable AI research across six product-oriented projects. The goal is to turn research questions into reproducible methods, measurable experiments and transparently reported evidence.
