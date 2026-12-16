@@ -83,3 +83,42 @@ def test_counterfactual_does_not_mutate_parent():
 def test_stability_summary():
     rows = generate_records("C01", 3, 9)
     assert summarize_label_stability(rows, rows)["stability"] == 1.0
+
+
+def test_timestamp_alignment_preserves_unknown_and_tolerance():
+    from pui89_core.sensor_fusion import align_nearest
+    aligned = align_nearest(
+        [{"timestamp_ms": 100, "value": "frame-a"}, {"timestamp_ms": 200, "value": "frame-b"}],
+        {"imu": [{"timestamp_ms": 98, "value": 1.2}, {"timestamp_ms": 205, "value": 1.5}]},
+        tolerance_ms=5,
+    )
+    assert aligned[0]["streams"]["imu"] == 1.2
+    assert aligned[1]["streams"]["imu"] == 1.5
+    missing = align_nearest([{"timestamp_ms": 100}], {"lidar": [{"timestamp_ms": 120, "value": 3}]}, 5)
+    assert missing[0]["alignment"]["lidar"]["status"] == "UNKNOWN"
+
+
+def test_timestamp_alignment_rejects_unsorted_stream():
+    from pui89_core.sensor_fusion import align_nearest
+    try:
+        align_nearest([{"timestamp_ms": 10}], {"imu": [{"timestamp_ms": 11}, {"timestamp_ms": 9}]}, 2)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unsorted timestamps must fail")
+
+
+def test_sensor_consistency_requires_multiple_sensors():
+    from pui89_core.sensor_fusion import sensor_consistency
+    assert sensor_consistency({"imu": 1.0}, 0.1)["status"] == "UNKNOWN"
+    assert sensor_consistency({"a": 1.0, "b": 1.05}, 0.1)["status"] == "CONSISTENT"
+    assert sensor_consistency({"a": 1.0, "b": 1.5}, 0.1)["status"] == "INCONSISTENT"
+
+
+def test_numeric_ood_reference_and_unknown_handling():
+    from pui89_core.ood import fit_numeric_reference, score_numeric_ood
+    rows = [{"inputs": {"x": 1.0}}, {"inputs": {"x": 2.0}}, {"inputs": {"x": 3.0}}]
+    reference = fit_numeric_reference(rows, ["x"])
+    assert score_numeric_ood({"inputs": {"x": 2.0}}, reference)["status"] == "IN_DISTRIBUTION"
+    assert score_numeric_ood({"inputs": {"x": 10.0}}, reference)["status"] == "OOD"
+    assert score_numeric_ood({"inputs": {}}, reference)["status"] == "UNKNOWN"
