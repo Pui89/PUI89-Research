@@ -56,3 +56,31 @@ python scripts/internal_media_intake.py --manifest datasets/sources/internal_med
 ```
 
 Do not add approval records or pass `--download-approved` until the Founder-authorized review is complete.
+
+
+## Single-image 3D engineering research baseline (synthetic-only)
+
+A dependency-free CPU-first prototype is available in `single_image_3d.py`.
+
+It currently provides:
+- deterministic analytic box-CAD ground truth (synthetic geometry only);
+- explicit visible/occluded-axis metadata and UNKNOWN handling;
+- dimensional MAE/RMSE/bias and optional false-accept accounting;
+- conservative image metadata/scale evidence gate (does not inspect image pixels);
+- grouped split-leakage audit by CAD family, hash and source ID;
+- empirical predicted-error-bound coverage summary;
+- source-rights gate and inspection records that never promote predictions to ground truth.
+
+Run tests:
+
+```bash
+python -m unittest discover -s research_tools -p 'test_single_image_3d.py' -v
+```
+
+Run the synthetic demonstration:
+
+```bash
+python research_tools/single_image_3d_demo.py
+```
+
+**Critical limitation:** this is not an Image-to-3D neural network, image parser, CAD importer, camera calibration system or certified measurement instrument. It does not download data, install dependencies, train weights, or infer hidden geometry. The image gate accepts caller-supplied metadata only. Thresholds are placeholders pending task-specific calibration. Physical accuracy remains unvalidated.
