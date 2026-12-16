@@ -17,7 +17,7 @@ def main() -> None:
     if args.command == "generate":
         rows = generate_records(args.topic, args.count, args.seed); out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
         data_path = out / f"{args.topic.upper()}_synthetic_seed{args.seed}.jsonl"
-        data_path.write_text("".join(json.dumps(x, sort_keys=True) + "\n" for x in rows), encoding="utf-8")
+        data_path.write_text("".join(json.dumps(x, sort_keys=True, separators=(",", ":")) + "\n" for x in rows), encoding="utf-8")
         m = manifest(rows); manifest_path = out / f"{args.topic.upper()}_manifest.json"; manifest_path.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"dataset": str(data_path), "manifest": str(manifest_path), "validation": validate_records(rows)}, indent=2)); return
     rows = [json.loads(line) for line in Path(args.input).read_text(encoding="utf-8").splitlines() if line.strip()]
