@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 pui89-core = "pui89_core.cli:main"
+pui89-visual-synthetic = "pui89_core.visual_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
