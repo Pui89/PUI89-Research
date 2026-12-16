@@ -192,3 +192,12 @@ For each topic, maintain one record with:
 **Topic assessments:** all 12 × 15 requirement cells and all 12 × 8 gate cells remain NOT_ASSESSED. No experimental result, training, dataset rights approval, independent validation or physical product validation is implied.
 
 **Next execution sequence:** (1) complete G1 evidence-backed literature review; (2) complete G2 topic-specific GT/metric protocol; (3) screen and approve data rights for G3; (4) implement a small deterministic synthetic fixture and run the local validator; (5) establish baseline and ablation execution under free/local compute.
+
+
+## K. G1 literature review execution artifacts
+
+- [G1 Literature Review Protocol](PUI89_G1_LITERATURE_REVIEW_PROTOCOL_20261217.md) — search, screening, full-text extraction, citation chaining, collision scoring and PASS/HOLD/REJECT criteria.
+- [G1 Preliminary Literature Screen — 12 Topics](PUI89_G1_PRELIMINARY_LITERATURE_SCREEN_12_TOPICS_20261217.md) — initial closest-work findings, candidate differentiation and source links.
+- [G1 Topic Status CSV](PUI89_G1_TOPIC_STATUS_20261217.csv) — machine-readable preliminary screen and gate decision for each topic.
+
+**G1 result:** PRELIMINARY SCREEN COMPLETED; G1 remains HOLD for all 12 topics because systematic searching, full-text appraisal and complete closest-work comparisons are not yet finished. The screen identifies substantial existing work in coconut appearance classification, occlusion-aware fruit localization, quadruped traversability/fault diagnosis, privacy-aware occupancy/navigation, flood-depth estimation, sensor fusion and motorcycle state estimation. N01 has insufficient directly relevant academic evidence in the initial search; this is not proof of a literature gap. No novelty claim is cleared.
