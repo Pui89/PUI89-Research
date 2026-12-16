@@ -26,7 +26,7 @@ python -m unittest discover -s research_tools -p 'test_single_image_3d.py' -v
 | Validation families | 4 |
 | Test families | 5 |
 | Random seed | 8901 |
-| Unit tests | 12/12 PASS |
+| Unit tests | 13/13 PASS |
 | Split leakage audit | PASS |
 | Cross-split CAD-family/hash/source conflicts | 0 |
 
