@@ -95,6 +95,8 @@ The draft visual-synthetic-scene branch `research/visual-synthetic-scenes-12topi
 - Scene geometry and regression tests were updated; generator version advanced to 0.2.0.
 - PR #162 remains DRAFT. Tests remain NOT YET EXECUTED; no training authorization or real-world validation is granted.
 
+- `datasets/intake-manifests/PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` — new active 12-row dataset needs matrix; replaces the archived P01–P12 matrix for all new intake.
+- `docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md` — corrected C01 appearance groups and H02 multimodal home-hazard GT semantics.
 ## 7. Public website synchronization
 
 Website changes are staged in the separate branch `feat/canonical-12-topic-alignment-20261217`; the website `main` branch remains unchanged. These changes are NOT YET PUBLISHED to the live website.
