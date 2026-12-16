@@ -100,6 +100,9 @@ The draft visual-synthetic-scene branch `research/visual-synthetic-scenes-12topi
 
 ### Canonical dataset intake migration
 
+- `tools/training/task_registry.py` — canonical C01–M02 task contracts; candidate baseline families and GT sources are documented, but all model adapters remain NOT_IMPLEMENTED and training_authorized=false.
+- `tools/training/run_canonical_task_contract_smoke.py` and `tools/training/test_all_workstream_smoke.py` — metadata-only contract smoke/tests; the former synthetic numeric P01–P12 smoke trainer has been retired as a compatibility wrapper. No model training or performance metrics are produced.
+
 - `datasets/intake-manifests/PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` — active 12-row modality, calibration, deterministic-GT, split-group and rights-gate matrix.
 - `schemas/dataset_manifest.schema.json` — upgraded to v2.0 canonical topic IDs and topic/product ownership constraints. The manifest now writes authoritative `topic_id` plus a matching deprecated `workstream_id` alias; the alias is not a 72-row product-topic workstream ID.
 - `tools/training/create_intake_record.py` — preferred `--topic-id` argument, with deprecated `--workstream-id` alias; rejects P01–P12 and topic/product mismatches.
