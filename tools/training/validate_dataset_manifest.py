@@ -13,7 +13,7 @@ REQUIRED = (
     "rights_review", "origin_country", "beneficial_owner_country",
     "processing_country", "china_control_review", "provenance_review",
     "group_id", "split", "label_status", "privacy_review",
-    "product_id", "workstream_id", "asset_sha256",
+    "product_id", "topic_id", "workstream_id", "asset_sha256",
 )
 PRODUCT_IDS = {"coconut-harvest-ai", "sentinel", "ai-home", "ai-nomad", "global-suv", "step-through-scooter"}
 TOPIC_PRODUCTS = {"C01":"coconut-harvest-ai","C02":"coconut-harvest-ai","S01":"sentinel","S02":"sentinel","H01":"ai-home","H02":"ai-home","N01":"ai-nomad","N02":"ai-nomad","V01":"global-suv","V02":"global-suv","M01":"step-through-scooter","M02":"step-through-scooter"}
@@ -70,10 +70,12 @@ def validate_record(record, line_no):
         errors.append(f"line {line_no}: split must be train, validation, or test")
     if record["product_id"] not in PRODUCT_IDS:
         errors.append(f"line {line_no}: product_id is not one of the six active products")
-    if record["workstream_id"] not in CANONICAL_TOPIC_IDS:
-        errors.append(f"line {line_no}: workstream_id must be one of the canonical topic IDs C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02")
-    elif record["product_id"] != TOPIC_PRODUCTS[record["workstream_id"]]:
-        errors.append(f"line {line_no}: topic/product ownership mismatch for {record['workstream_id']}")
+    if record["topic_id"] not in CANONICAL_TOPIC_IDS:
+        errors.append(f"line {line_no}: topic_id must be one of the canonical topic IDs C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02")
+    elif record["product_id"] != TOPIC_PRODUCTS[record["topic_id"]]:
+        errors.append(f"line {line_no}: topic/product ownership mismatch for {record['topic_id']}")
+    if record["workstream_id"] != record["topic_id"]:
+        errors.append(f"line {line_no}: legacy workstream_id must match canonical topic_id")
     if not re.fullmatch(r"[0-9a-fA-F]{64}", str(record["asset_sha256"])):
         errors.append(f"line {line_no}: asset_sha256 must be a 64-character SHA-256 hex digest")
     for key in ("source_url", "rights_evidence_url"):
