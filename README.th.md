@@ -8,6 +8,10 @@ PUI89-Research มุ่งศึกษาปัญญาประดิษฐ�
 
 > **หมายเหตุสถานะ:** เนื้อหานี้เป็นทิศทางการวิจัย ไม่ใช่การยืนยันว่าการทดลองเสร็จสิ้น ผ่านการทดสอบภาคสนาม มีความพร้อมเชิงพาณิชย์ หรือพิสูจน์ความใหม่ทางวิชาการแล้ว
 
+## ความสามารถ Shared AI Core — Single-Image 3D Engineering Intelligence
+
+- [ข้อกำหนดภาษาไทย](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.th.md) · [English specification](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.md) — การสร้าง 3 มิติจากภาพพร้อมประเมินความน่าเชื่อถือ Automatic Ground Truth จาก CAD การตรวจวัดมิติ ความไม่แน่นอน การเชื่อมโยงผลิตภัณฑ์ทั้ง 6 และด่านตรวจสอบ **DOCUMENTED / PROPOSED; ยังไม่ Implement หรือ Test**
+
 ## งานวิจัยทั้ง 6 โครงการ
 
 ### 01 — Coconut Harvest AI
