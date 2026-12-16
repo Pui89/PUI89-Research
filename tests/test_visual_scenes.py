@@ -34,9 +34,24 @@ def test_unknown_topic_and_count_rejected(tmp_path):
  with pytest.raises(ValueError): generate_visual_dataset("Z99",1,1,tmp_path)
  with pytest.raises(ValueError): generate_visual_dataset("C01",0,1,tmp_path)
 
-def test_H02_is_human_aware_navigation_safe_hold_not_home_anomaly():
+def test_H02_is_sensor_fault_aware_multimodal_home_hazard_assessment():
  rec=generate_topic_records("H02",1,89)[0]
- assert rec["ground_truth"]["target"]=="human_aware_navigation_safe_hold"
- assert "nearest_person_distance_m" in rec["inputs"]
- assert "sensor_age_ms" in rec["inputs"]
+ assert rec["ground_truth"]["target"]=="multimodal_home_hazard_evidence_state"
+ assert {"sensor_quality","sensor_fault","sensor_age_ms","observed_hazard_flags"} <= rec["inputs"].keys()
+ assert rec["ground_truth"]["status"] in {"KNOWN","UNKNOWN"}
  assert rec["ground_truth"]["ai_prediction_used_as_ground_truth"] is False
+ assert "human_aware_navigation" not in rec["ground_truth"]["target"]
+
+def test_N01_is_luggage_handling_event_reconstruction_not_wheel_terrain():
+ rec=generate_topic_records("N01",8,89)
+ assert all(x["ground_truth"]["target"]=="luggage_handling_event_reconstruction" for x in rec)
+ assert all({"simulator_event_state","contact_impulse_ns","imu_accel_xyz_mps2","sensor_timestamp_offset_s"} <= x["inputs"].keys() for x in rec)
+ assert all("wheel_angular_speed_rad_s" not in x["inputs"] for x in rec)
+ assert all("damage" not in str(x["ground_truth"]["value"]).lower() for x in rec)
+
+def test_N02_is_privacy_preserving_travel_environment_perception_not_terrain_risk():
+ rec=generate_topic_records("N02",8,89)
+ assert all(x["ground_truth"]["target"]=="privacy_preserving_travel_environment_perception" for x in rec)
+ assert all({"free_space_fraction","obstacle_position_camera_m","obstacle_velocity_camera_mps","camera_yaw_rad","occlusion_fraction"} <= x["inputs"].keys() for x in rec)
+ assert all(x["inputs"]["identity_tracking_enabled"] is False for x in rec)
+ assert all("mobility_failure" not in x["ground_truth"]["target"] for x in rec)
