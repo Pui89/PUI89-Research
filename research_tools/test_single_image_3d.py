@@ -3,6 +3,7 @@ from single_image_3d import (
     EvidenceError, assess_image_evidence, audit_split_leakage,
     build_inspection_record, evaluate_dimensions, generate_box_ground_truth,
     reliability_report, render_box_ppm, calibrate_planar_scale, measure_planar_span,
+    check_product_claim,
 )
 
 
@@ -79,6 +80,15 @@ class GovernanceTests(unittest.TestCase):
     def test_rights_gate_blocks_unapproved_source(self):
         with self.assertRaises(EvidenceError):
             build_inspection_record(sample_id="s", image_sha256="a" * 64, source_rights_status="PENDING", model_id="m", prediction_mm={}, calibrated_scale=False)
+
+    def test_product_scope_blocks_safety_release_claim(self):
+        result = check_product_claim("pui89_ai_global_suv", "safety_critical_part_release")
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["product_approval"])
+
+    def test_unknown_product_claim_is_held(self):
+        result = check_product_claim("unknown", "visible_component_inspection")
+        self.assertEqual(result["status"], "BLOCKED")
 
     def test_predictions_never_become_ground_truth(self):
         row = build_inspection_record(sample_id="s", image_sha256="a" * 64, source_rights_status="APPROVED", model_id="m", prediction_mm={"x": 1}, calibrated_scale=True)
