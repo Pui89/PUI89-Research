@@ -9,7 +9,10 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from .task_registry import TASKS
+try:
+    from tools.training.task_registry import TASKS
+except ModuleNotFoundError:
+    from task_registry import TASKS
 
 REQUIRED_FIELDS=("topic_id","product_id","canonical_title","task_type",
                  "required_modalities","primary_metrics","output_fields",
