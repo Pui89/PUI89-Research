@@ -55,11 +55,11 @@ Scores apply only to the declared task, data distribution, simulator assumptions
 
 
 ## Initial software implementation (v0.1.0)
-A dependency-free Python metrics calculator is available at `src/pui89_core/pirb.py`. It computes available classification metrics, IoU for supplied binary masks, numeric MAE, physical constraint violation summaries, counterfactual error/sensitivity/monotonicity, ECE/Brier where probabilities are supplied, injected-fault detection and performance degradation, per-domain accuracy, OOD AUROC, abstention/coverage, unsafe-decision rate and simulated recovery success.
+A dependency-free Python metrics calculator is available at `src/pui89_core/pirb.py`. It computes available classification metrics, IoU for supplied binary masks, numeric MAE, coordinate-vector Euclidean error (mean/median/max), physical constraint violation summaries, counterfactual error/sensitivity/monotonicity, ECE/Brier where probabilities are supplied, injected-fault detection, false alarms, performance degradation and measured fault-detection delay, per-domain accuracy, OOD AUROC, abstention/coverage, confidence-ranked risk–coverage curve/AURC, unsafe-decision rate and simulated recovery success.
 
 Run locally from the repository root:
 ```bash
 python -m pui89_core.pirb examples/pirb/c01_demo.json --output reports/pirb/c01_demo_report.json
 python -m unittest discover -s tests -p 'test_pirb*.py'
 ```
-The example is a software fixture, not scientific evidence. The engine always emits `METRICS_COMPUTED_NOT_VALIDATED` and `pass_declared=false`. It does not generate simulator data, train models, establish topic thresholds, calculate every possible metric (e.g. fault detection delay or confidence intervals), or certify physical safety.
+The example is a software fixture, not scientific evidence. The engine always emits `METRICS_COMPUTED_NOT_VALIDATED` and `pass_declared=false`. It does not generate simulator data, train models, establish topic thresholds, provide depth-specific metrics or production-grade confidence intervals, or certify physical safety. Unit tests are authored but remain NOT YET VERIFIED because they have not been executed in an accessible runtime.
