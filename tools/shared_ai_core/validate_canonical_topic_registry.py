@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""Validate the canonical 12-topic registry against Shared AI Core runtime indexes.
+"""Validate canonical topic metadata across registry, portfolio and runtime.
 
 Run from repository root:
     python tools/shared_ai_core/validate_canonical_topic_registry.py
-Uses only the Python standard library. This checks metadata consistency only;
-it does not validate scientific novelty, dataset rights, GT correctness or experiments.
+
+Standard-library metadata check only. It does not validate scientific novelty,
+rights, ground-truth physics, dataset acquisition, training or experiments.
 """
 from __future__ import annotations
 
 import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md"
 PORTFOLIO = ROOT / "tools/shared_ai_core/portfolio_12x6.json"
 RUNTIME = ROOT / "src/pui89_core/topics.py"
+PIPELINE = ROOT / "tools/shared_ai_core/pipeline_registry.py"
+ORCHESTRATOR = ROOT / "tools/shared_ai_core/portfolio_orchestrator.py"
 
 EXPECTED_PRODUCTS = {
     "C01": "Coconut Harvest AI", "C02": "Coconut Harvest AI",
@@ -38,7 +40,8 @@ def fail(message: str) -> None:
 
 
 def main() -> None:
-    for path in (REGISTRY, PORTFOLIO, RUNTIME):
+    required = (REGISTRY, PORTFOLIO, RUNTIME, PIPELINE, ORCHESTRATOR)
+    for path in required:
         if not path.is_file():
             fail(f"missing required file: {path.relative_to(ROOT)}")
 
@@ -87,18 +90,35 @@ def main() -> None:
 
     runtime_text = RUNTIME.read_text(encoding="utf-8")
     for topic_id, (product, title) in canonical.items():
-        escaped = re.escape(title)
-        if not re.search(rf'Topic\("{topic_id}",\s*"{re.escape(product)}",\s*"{escaped}"', runtime_text):
+        pattern = rf'Topic\("{topic_id}",\s*"{re.escape(product)}",\s*"{re.escape(title)}"'
+        if not re.search(pattern, runtime_text):
             fail(f"runtime registry mismatch: {topic_id}")
+
+    pipeline_text = PIPELINE.read_text(encoding="utf-8")
+    pipeline_ids = set(re.findall(
+        r'^    "(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)":',
+        pipeline_text, flags=re.MULTILINE
+    ))
+    if pipeline_ids != set(canonical):
+        fail(f"pipeline routing IDs differ from canonical registry: {sorted(pipeline_ids)}")
+
+    orchestrator_text = ORCHESTRATOR.read_text(encoding="utf-8")
+    orchestrator_ids = set(re.findall(
+        r'^ "(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)":',
+        orchestrator_text, flags=re.MULTILINE
+    ))
+    if orchestrator_ids != set(canonical):
+        fail(f"orchestrator metric contracts differ from canonical registry: {sorted(orchestrator_ids)}")
 
     for legacy in LEGACY_ACTIVE_TITLES:
         if legacy in registry_text or legacy in runtime_text:
             fail("deprecated AI NOMAD title appears in an active canonical source")
 
     print("PASS: 12 unique canonical topic IDs")
-    print("PASS: 6 products × 2 primary topics")
+    print("PASS: 6 products × 2 topics")
     print("PASS: portfolio JSON has 12 topic records and 72 aligned workstreams")
     print("PASS: runtime topic metadata matches canonical registry")
+    print("PASS: pipeline routing and orchestrator metric contracts cover all canonical topics")
     print("PASS: deprecated N01/N02 titles absent from active canonical sources")
     print("NOTE: metadata consistency only; no scientific, rights, dataset, training or validation claim")
 
