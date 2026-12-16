@@ -4,6 +4,8 @@
 **Purpose:** Bring the latest technology profiles recorded across the six product repositories and Shared AI Core into PUI89-Research so the Q1 study designs use the actual PUI89 engineering direction.  
 **Status:** Repository/document review only. This is not proof of model adoption, hardware selection, physical integration, benchmark results, field validation or publication readiness.
 
+> **TOPIC SCOPE PRECEDENCE (17 December 2026):** This technology baseline is a repository snapshot from 25 November 2026. Its older coconut maturity and product-task terminology is historical context only and must not override the [Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) or current [Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). C01 is observable external appearance-group classification only, not biological maturity or harvest readiness. AI NOMAD N01/N02 are luggage handling-event reconstruction and privacy-preserving travel environment perception. Model candidates in this snapshot are not approved by this notice.
+
 ## 1. How to read this baseline
 
 Every technology is labelled by evidence state:
@@ -76,7 +78,7 @@ Do not claim energy efficiency or real-time performance from theoretical specifi
 
 ### 3.1 Coconut Harvest AI
 
-**Research domain:** orchard perception, coconut bunch/fruit detection, four-class maturity assessment, spatial context and future supervised harvesting research.
+**Research domain:** orchard perception, coconut bunch/fruit detection, observable appearance-group classification, spatial context and future supervised harvesting research.
 
 **Latest repository-defined technology direction:**
 
@@ -93,7 +95,7 @@ Do not claim energy efficiency or real-time performance from theoretical specifi
 
 **Important status correction:** the current `config/ai_stack.yaml` marks the previous detector integration as permanently removed and says no replacement detector is selected. Do not present YOLO26 as the current active detector. Earlier YOLO26 adapter work is historical/retired unless a new explicit selection is made.
 
-**Research questions to evaluate:** four-class maturity classification; orchard-level generalisation; segmentation and tracking under occlusion; calibrated spatial estimation; uncertainty/abstention; CPU-first versus heterogeneous compute; simulation-to-real gap.
+**Research questions to evaluate:** appearance-group classification; orchard-level generalisation; segmentation and tracking under occlusion; calibrated spatial estimation; uncertainty/abstention; CPU-first versus heterogeneous compute; simulation-to-real gap.
 
 **Ground truth:** keep young green, mature green, yellow and brown as four distinct classes. Appearance labels require human review and a defensible agronomic reference. Tree height or metric distance requires measured ground truth; monocular relative depth is not a measurement.
 
@@ -278,7 +280,7 @@ The fusion layer must not infer a complete 360-degree view from partial sensors.
 
 | Project | 360-degree perception objective | Candidate sensor/view configuration (not a selected BOM) | Project-specific evaluation |
 |---|---|---|---|
-| Coconut Harvest AI | Surrounding orchard/harvesting-scene awareness: fruit bunches, branches, trunks, workers, animals, obstacles and reachable workspace | Multi-view RGB; RGB-D/stereo or LiDAR only if available and calibrated; IMU/robot pose if recorded | Angular coverage and occlusion by canopy; fruit/bunch duplicate handling; four maturity classes; per-view and fused metrics; spatial error against measured ground truth; worker/animal exclusion-zone recall |
+| Coconut Harvest AI | Surrounding orchard/harvesting-scene awareness: fruit bunches, branches, trunks, workers, animals, obstacles and reachable workspace | Multi-view RGB; RGB-D/stereo or LiDAR only if available and calibrated; IMU/robot pose if recorded | Angular coverage and occlusion by canopy; fruit/bunch duplicate handling; four observable appearance groups; per-view and fused metrics; spatial error against measured ground truth; worker/animal exclusion-zone recall |
 | PUI89 Sentinel | Privacy-constrained facility/environment event awareness across permitted camera zones and approved non-visual sensors | Fixed multi-camera views plus only authorised thermal, acoustic, vibration or environmental channels | Camera-zone coverage; event-level recall and false alarms per monitored hour; cross-camera duplicate events; missing-stream and clock-drift faults; privacy masking and evidence traceability. Narcotics/X-ray/forensic scope remains excluded |
 | AI HOME | Indoor assistant awareness around the mobile base, including people, furniture, doors, obstacles and drop-offs | Forward/rear/side or panoramic RGB as justified; depth/short-range sensors and IMU/odometry only when installed and calibrated | Blind-zone and near-field coverage; dynamic human/obstacle recall; doorway and drop-off cases; localisation/layout split; safe-stop/abstention and intervention rates |
 | AI NOMAD | Outdoor surround awareness for terrain, obstacles, people, animals, slopes and route boundaries | Multi-direction RGB; depth/LiDAR/IMU/odometry where actually available; environmental sensors only when recorded | Terrain/weather strata; ground-contact/near-field blind zones; false-safe versus false-hazard; route/site-held-out tests; vibration, mud, rain and sensor contamination |
