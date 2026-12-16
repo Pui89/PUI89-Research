@@ -56,12 +56,18 @@ def _derive_synthetic(topic_id: str, state: dict) -> dict:
         if not isinstance(sensor, dict) or not isinstance(health, dict) or not health:
             raise ValueError("H02 sensor_evidence and non-empty sensor_health objects are required")
         fresh = all(v == "healthy_fresh" for v in health.values())
-        evidence = bool(sensor) and all(v is not None for v in sensor.values())
-        result = ("SUPPORTED_HAZARD" if hazard == "hazard_present" else "SUPPORTED_NO_HAZARD") if fresh and evidence else "UNKNOWN"
+        allowed_evidence = {"hazard_present", "hazard_absent"}
+        if not sensor or any(v not in allowed_evidence for v in sensor.values()):
+            raise ValueError("H02 sensor_evidence values must be hazard_present or hazard_absent")
+        evidence_states = set(sensor.values())
+        simulator_state = "hazard_present" if hazard == "hazard_present" else "hazard_absent"
+        conflict = len(evidence_states) > 1 or simulator_state not in evidence_states
+        sufficient = fresh and not conflict
+        result = ("SUPPORTED_HAZARD" if hazard == "hazard_present" else "SUPPORTED_NO_HAZARD") if sufficient else "UNKNOWN"
         return {"hazard_evidence_state": result,
                 "sensor_faults": sorted(k for k, v in health.items() if v != "healthy_fresh"),
-                "conflict_state": "NOT_ASSESSED_BY_ADAPTER",
-                "unknown_reason": None if result != "UNKNOWN" else "sensor_fault_stale_or_incomplete_evidence"}
+                "conflict_state": "CONFLICT" if conflict else "NO_CONFLICT",
+                "unknown_reason": None if result != "UNKNOWN" else ("conflicting_sensor_or_simulator_evidence" if conflict else "sensor_fault_or_stale_evidence")}
     if topic_id == "N01":
         events = _need(state, "contact_events", "scene_state")
         if not isinstance(events, list):
