@@ -297,3 +297,12 @@ The following companion artifacts extend V4 beyond novelty into research complet
 - [G1 Topic Status CSV](PUI89_G1_TOPIC_STATUS_20261217.csv)
 
 The preliminary screen found close prior art across multiple topics. G1 remains HOLD for all 12 pending systematic/full-text review and closest-work comparison. No novelty claim is confirmed.
+
+
+## 12. Fast-track 12-topic publication strategy
+
+- [Fast-Track 12-Topic Publication Strategy](PUI89_FAST_TRACK_12_TOPIC_PUBLICATION_STRATEGY_20261217.md)
+- [12-Topic Publication Execution Board](PUI89_12_TOPIC_PUBLICATION_EXECUTION_BOARD_20261217.csv)
+- [Manuscript Fast-Track Readiness Checklist](PUI89_MANUSCRIPT_FAST_TRACK_READINESS_CHECKLIST_20261217.md)
+
+The strategy prioritizes defensible speed, independent topic claims, parallel workstreams, synthetic-first experiments with bounded claims, zero-cost execution and trusted journal selection. N01/H02 are provisional pilots and S02 a challenger, subject to G1 and G2. All 12 topics remain candidates; no topic is cleared for novelty and no publication outcome is guaranteed.
