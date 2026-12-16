@@ -48,7 +48,7 @@ A method in this document is a research plan, not evidence that code, training, 
 
 # 2. Coconut Harvest AI
 
-## C01 — Automatic Coconut Appearance-Stage Classification
+## C01 — Automatic Coconut Appearance-Group Classification under Visual Variations
 
 **Research question:** Can deterministic visual appearance descriptors and temporal evidence consistently assign coconuts to four explicitly defined external-appearance groups under changing imaging conditions?
 
@@ -88,7 +88,7 @@ Handcrafted vs embedding features; RGB vs HSV; with/without texture; frame-only 
 ### Main risks / controls
 Synthetic appearance may not represent real coconut variability. Do not call groups maturity stages. Test split must hold out generator parameter combinations and object identities. If the operational class boundaries cannot be defined without subjective annotation, mark the boundary `UNKNOWN` and revise the research question.
 
-## C02 — Coconut Detection, Range Estimation and Harvest-Target Localization
+## C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
 
 **Research question:** Can geometry-supervised perception localize visible coconut targets in 3D and quantify range/position uncertainty in orchard-like scenes?
 
@@ -127,7 +127,7 @@ Do not equate a localized target with a safe harvest action. Reachability, branc
 
 # 3. PUI89 Sentinel — Quadruped Robot
 
-## S01 — Terrain Perception and Uncertainty-Aware Traversability
+## S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
 
 **Research question:** Can visual and geometric terrain features estimate terrain class and robot-specific traversability while identifying uncertain or unsafe-to-infer regions?
 
@@ -161,45 +161,44 @@ RGB vs depth vs LiDAR; single sensor vs fusion; geometry-only vs learned; with/w
 ### Main risks / controls
 Traversability is robot- and gait-dependent. A synthetic physics label is only as valid as the simulator assumptions. Physical terrain validation remains separate.
 
-## S02 — Balance-Loss Prediction and Recovery-State Assessment
+## S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies
 
-**Research question:** Can simulator-derived body and contact dynamics provide early warning of balance-loss events and estimate recovery state without confusing prediction with physical safety certification?
+**Research question:** Can synchronized body, IMU, joint and contact signals distinguish terrain-induced vibration from robot/system anomalies across terrain, gait, payload and sensor-condition changes?
+
+**Hypothesis:** A physics-informed temporal model that conditions on terrain/contact excitation will reduce false robot-anomaly alarms and improve injected-fault detection versus vibration-only thresholds and an unconditioned temporal baseline, at a predeclared false-alarm budget.
 
 ### Method
-1. Simulate walking, turning, uneven contact, slipping, pushes/disturbances, loss of foot contact, payload shifts and centre-of-mass changes.
-2. Log body pose/velocity, angular velocity, joint positions/velocities/torques, foot-contact states, support polygon and centre-of-mass/momentum estimates.
-3. Define events deterministically from simulator state and pre-registered thresholds: stable, degraded balance, incipient loss, loss event, recovery attempt, recovered and safe-stop. Retain unknown transitions where rules cannot distinguish states.
-4. Create time-series windows with strict episode-level train/validation/test separation.
-5. Establish physics/rule and threshold baselines; compare temporal CNN/TCN, LSTM and GRU.
-6. Predict event probability/horizon and recovery state separately. Evaluate warning lead time at fixed false-alarm budgets.
-7. Inject sensor delay, noise, missing channels and actuator saturation.
-8. Keep recovery recommendation separate from actual motor control; hardware tests require independent safety supervision.
+1. Simulate nominal quadruped operation across controlled terrain profiles, gait, speed, payload and contact conditions.
+2. Record synchronized IMU, body motion, joint position/velocity/torque, foot contact/force, terrain profile and simulator fault state.
+3. Create separate deterministic event labels for external terrain excitation, normal robot response, injected robot/system anomaly, sensor fault and UNKNOWN.
+4. Inject bounded faults such as actuator degradation, joint friction/torque change, looseness-like parameter shift and sensor bias/dropout. Keep fault parameters distinct from terrain interventions.
+5. Establish vibration threshold, spectral-feature and physics-residual baselines before TCN/LSTM/GRU or hybrid models.
+6. Compare terrain-conditioned residuals with unconditioned anomaly detection. Preserve timestamps and sensor calibration metadata.
+7. Split by terrain layout, gait, payload and episode; hold out combinations for OOD evaluation.
+8. Evaluate source attribution, fault detection and anomaly onset separately. Do not claim physical fault diagnosis or autonomous recovery.
 
 ### Automatic ground truth
-Simulator body state, angular velocity, joint state, foot-contact state, support polygon, centre-of-mass relation and deterministic event definitions.
+Simulator terrain/contact excitation, body/joint dynamics, actuator/system parameters, injected fault schedule and sensor-fault schedule. Version deterministic rules that distinguish terrain event, robot anomaly, sensor fault and UNKNOWN. AI predictions are never labels.
 
 ### Model candidates
-Physics-based dynamics; threshold/rule baseline; TCN/temporal CNN; LSTM/GRU; sensor fusion; Kumo-Anomaly only as a candidate for anomaly-screening comparison after license/provenance review.
+Vibration/spectral thresholds; physics residuals; Random Forest/XGBoost; TCN/temporal CNN; LSTM/GRU; hybrid physics-plus-temporal residual models.
 
 ### Evaluation
-- Event precision/recall/F1 and PR-AUC.
-- Warning lead-time distribution (not just average).
-- Recovery-state macro-F1 and transition confusion matrix.
-- False alarms per simulated hour/episode.
-- Safe-stop request rate and missed-event rate.
-- Robustness under perturbation, payload and sensor faults.
+- Robot/system anomaly precision, recall, F1 and PR-AUC.
+- Terrain-vs-robot-vs-sensor source-attribution macro-F1.
+- Fault/anomaly onset delay and warning lead-time distribution.
+- False alarms per simulated operating hour.
+- Physics/dynamics residual and consistency under nominal terrain excitation.
+- Calibration, UNKNOWN coverage and risk-coverage.
+- Generalization to held-out terrain, gait, payload and fault parameters.
 
 ### Ablations
-IMU only vs IMU+joint vs all telemetry; physics thresholds vs learned temporal model; window length; sensor dropout; unseen gait and payload.
+IMU-only vs IMU+joint vs full contact telemetry; threshold vs physics residual vs learned temporal model; terrain-conditioned vs unconditioned model; nominal vs sensor-faulted streams; seen vs held-out gait/payload.
 
 ### Main risks / controls
-Simulator dynamics may not capture real contact, compliance or actuator behaviour. A recovery-state estimate is not proof of successful recovery. Real recovery must be tested under controlled, independently supervised hardware conditions.
+Simulator fault injection may not represent real mechanical failure signatures. Terrain excitation and faults can co-occur; preserve multi-cause/UNKNOWN labels rather than forcing a single cause. No physical diagnosis or safety certification from simulation alone.
 
----
-
-# 4. AI HOME — Safety Robot
-
-## H01 — Privacy-Preserving, Identity-Free Perception
+## H01 — Privacy-Preserving Identity-Free Occupancy Estimation
 
 **Research question:** Can a home robot perceive occupancy and obstacles while avoiding creation or retention of identity-bearing representations?
 
@@ -233,43 +232,42 @@ Occupancy-only vs detection+tracking; raw vs privacy-minimized input; with/witho
 ### Main risks / controls
 A detector can unintentionally encode identity even if no identity label is used. Audit model outputs, logs and storage. Synthetic privacy tests do not establish privacy compliance in real homes; obtain consent and conduct legal/privacy review before collection.
 
-## H02 — Human-Aware Indoor Navigation and Safe-Hold
+## H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment
 
-**Research question:** Can a mobile robot navigate around moving people and obstacles while reliably entering a safe-hold state when clearance, perception or prediction evidence is inadequate?
+**Research question:** Can multimodal home monitoring distinguish supported hazard, supported no-hazard and insufficient evidence while detecting sensor faults and contradictory evidence?
+
+**Hypothesis:** A fault-aware evidence-fusion method will reduce unsupported hazard alerts relative to ordinary score-level fusion while keeping missed-hazard rate below a predeclared bound across sensor dropout, delay, drift and contradiction scenarios.
 
 ### Method
-1. Simulate indoor maps, narrow corridors, doors, crossing agents, groups, static obstacles and blocked routes.
-2. Generate agent positions/velocities, robot pose, route geometry, swept-volume collision checks, minimum clearance and simulator collision state.
-3. Use A* and D* Lite as transparent path-planning baselines.
-4. Compare perception candidates (DETR/D-FINE, SAM 2.1) and ephemeral tracking (ByteTrack).
-5. Predict near-term occupancy/conflict with simple constant-velocity baselines before TCN/LSTM candidates.
-6. Compute clearance and collision risk from geometry; implement a separate fail-closed safe-hold rule when sensors are stale, tracks conflict, route clearance falls below a pre-set limit or uncertainty exceeds a validated bound.
-7. Test dead ends, occlusion, crossing traffic, sensor dropout, delayed observations and localization drift.
-8. Do not allow an AI model alone to release safe-hold or command actuators.
+1. Generate controlled indoor hazard scenarios: smoke/heat proxy, water leak, abnormal humidity/temperature, electrical-load anomaly, door/window state and proximity events. Treat each as a simulated research signal, not a certified detector.
+2. Emit physical-source state, sensor response, room/asset geometry and temporal event sequence from the simulator.
+3. Define deterministic hazard states and event precursors. Generate separate sensor fault labels for missing, delayed, stuck, drifting, noisy and contradictory channels.
+4. Establish per-sensor thresholds and simple rule/score-fusion baselines.
+5. Implement an explicit evidence-sufficiency layer with three outputs: `HAZARD_SUPPORTED`, `NO_HAZARD_SUPPORTED`, `INSUFFICIENT_EVIDENCE`.
+6. Compare early/late fusion and temporal models only after sensor timestamps, units and calibration are checked.
+7. Inject counterfactual lookalikes and faults; hold out room layouts, event combinations and sensor configurations.
+8. Keep alert recommendation separate from emergency response or control of electrical/gas systems.
 
 ### Automatic ground truth
-Simulator agent/person positions and velocities, route geometry, robot footprint, clearance, swept-volume collision and collision state. Rules and thresholds are versioned before evaluation.
+Simulator hazard/event source state, source intensity, sensor response models, event timing, injected fault schedule and versioned deterministic evidence rules. Unknown or unobservable hazard state remains UNKNOWN.
 
 ### Model candidates
-A*/D* Lite; DETR/D-FINE; SAM 2.1; ByteTrack; TCN/LSTM; calibrated uncertainty estimation.
+Deterministic sensor thresholds; Bayesian/rule fusion; Random Forest/XGBoost; TCN/LSTM; calibrated multimodal fusion; explicit fault-detection and abstention layer.
 
 ### Evaluation
-- Task completion and route efficiency.
-- Minimum clearance distribution.
-- Collision and near-miss rate.
-- Safe-hold trigger recall and false safe-go rate.
-- Intervention rate, unnecessary stop duration and recovery after hold.
-- Performance under occlusion, crowd density and sensor faults.
+- Hazard precision/recall, macro-F1 and PR-AUC by hazard type.
+- Missed-hazard rate and unsupported-alert rate reported together.
+- Hazard precursor warning lead time.
+- Sensor-fault detection recall and fault-type macro-F1.
+- Three-way decision accuracy and insufficient-evidence coverage.
+- ECE/Brier score and risk-coverage under faults.
+- Robustness to unseen room layouts, source intensity, sensor combinations and fault patterns.
 
 ### Ablations
-Classical planner vs learned risk; tracking vs no tracking; geometry-only vs temporal prediction; nominal vs faulty sensors.
+Single sensor vs fusion; ordinary score fusion vs fault-aware fusion; with/without evidence-sufficiency gate; calibrated vs uncalibrated scores; nominal vs faulty sensors.
 
 ### Main risks / controls
-A low simulated collision rate is not a safety guarantee. Safe-hold is the default on unknown or stale evidence. Validate braking distance, stopping time and hardware interlocks separately.
-
----
-
-# 5. AI NOMAD — Four-Wheel Mobile Assistant
+Synthetic sensor responses are assumptions, not certified physical detector behaviour. The system must not replace smoke, fire, gas, electrical or water-safety devices. Report false negatives and unsupported alerts separately; do not hide one to improve the other.
 
 ## N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
 
@@ -344,154 +342,151 @@ Privacy-preserving robot navigation already has relevant prior art; the contribu
 
 # 6. PUI89 AI Global SUV
 
-## V01 — Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence
+## V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions
 
-**Research question:** Can multimodal observations and physics-informed temporal prediction anticipate road hazards with useful warning lead time while exposing uncertainty and sensor disagreement?
+**Research question:** Can multimodal perception estimate road geometry, water extent/depth and road hazards under adverse weather while exposing unobservable or uncertain submerged regions?
 
-### Method
-1. Generate synthetic driving scenes with roads, vehicles, pedestrians, obstacles, rain, fog, glare, wet surfaces and occlusions.
-2. Emit synchronized camera, depth, LiDAR-like and vehicle telemetry streams with calibration, timing, noise and missing-data metadata.
-3. Derive object state, trajectories, relative velocity, time-to-collision (TTC) and hazard events from simulator state and pre-registered rules.
-4. Establish constant-velocity and physics-based TTC baselines.
-5. Compare DETR/D-FINE detection, SAM 2.1 segmentation, DINOv2 features and ByteTrack temporal association candidates.
-6. Compare single-sensor, early-fusion and late-fusion pipelines after calibration and timestamp checks.
-7. Compare TCN/LSTM/Transformer temporal predictors with physics-based predictions; test hybrid residual learning only after baselines.
-8. Evaluate sensor delays, dropout, disagreement, weather, rare hazards and domain shifts.
-9. Treat outputs as driver-assistance intelligence only; no autonomous steering/braking control claim.
-
-### Automatic ground truth
-Simulator object positions/velocities/trajectories, road geometry, ego vehicle state, TTC derived from declared equations, and simulator hazard-event state. Store coordinate frames and time conventions.
-
-### Model candidates
-DETR/D-FINE; SAM 2.1; DINOv2; ByteTrack; TCN/LSTM/Transformer; sensor fusion; physics-based world models.
-
-### Evaluation
-- Hazard event recall/precision and PR-AUC by hazard type.
-- Warning lead-time distribution.
-- TTC MAE/RMSE where TTC is defined.
-- False alerts per simulated hour/distance.
-- Calibration and risk-coverage.
-- Robustness under weather, occlusion, sensor delay/dropout and unseen scenarios.
-- Latency/resource profile on named hardware.
-
-### Ablations
-Camera only vs camera+depth vs multimodal; physics vs learned vs hybrid; frame vs temporal; with/without tracking; sensor fault stress.
-
-### Main risks / controls
-TTC is undefined or misleading for some trajectories; mark those cases unknown. Synthetic driving results do not establish roadworthiness or compliance. No dangerous real-road tests.
-
-## V02 — ECHO-Safe: Evidence-Conditioned Road-Hazard Warnings
-
-**Research question:** Does explicit evidence sufficiency checking reduce unsupported hazard alerts while retaining acceptable recall for known hazards?
+**Hypothesis:** A geometry-referenced multimodal method will reduce water-depth and road/water hazard error versus RGB-only classification under visibility and weather shifts when a valid road reference is observable.
 
 ### Method
-1. Create paired counterfactual scenes: true hazard vs visually similar non-hazard; vary geometry and context while controlling nuisance factors.
-2. Simulate sensor noise, missing streams, disagreement, delayed timestamps, occlusion and corrupted calibration.
-3. Generate labels for true hazard state, sensor availability, injected fault/noise and evidence sufficiency using pre-registered deterministic rules.
-4. Build a rule-based evidence verifier before learned components. Define minimum evidence by hazard class and sensor combination.
-5. Compare perception candidates (DINOv2, DETR/D-FINE, optional SAM 2.1) and temporal/fusion candidates.
-6. Add uncertainty calibration and an abstention state. Distinguish `HAZARD_SUPPORTED`, `NO_HAZARD_SUPPORTED` and `INSUFFICIENT_EVIDENCE`.
-7. Conduct ablations with and without evidence checking, calibration, sensor agreement and OOD screening.
-8. Audit unsupported alerts and missed events separately. Do not tune on the locked test set.
+1. Generate SUV-view driving scenes with road profiles, shoulders, curbs, water surfaces, puddles/flooding, debris, vehicles and weather/visibility variations.
+2. Render RGB, depth, LiDAR-like geometry and vehicle telemetry with known calibration, timestamps and noise.
+3. Derive road surface, water surface, road elevation, water depth at declared sampling points and hazard state from simulator geometry.
+4. Keep submerged or occluded road geometry UNKNOWN when it cannot be observed or reliably derived.
+5. Compare geometric/physics baselines, RGB-only perception and calibrated multimodal fusion.
+6. Evaluate segmentation, depth and hazard-state estimation as separate tasks; do not collapse them into one accuracy score.
+7. Use counterfactual flood progression, rainfall, visibility, road profile and sensor-fault interventions.
+8. Do not infer SUV wading capability, safe crossing depth or roadworthiness from perception results.
 
 ### Automatic ground truth
-Simulator hazard state; sensor availability; injected noise/fault; timestamp freshness; cross-sensor disagreement; deterministic evidence sufficiency rule. The evidence rule must be fixed before test evaluation.
+Simulator road elevation/profile, water-surface geometry, camera/vehicle pose, calibration, rendered depth, object geometry, weather state and deterministic hazard rules. Water depth is computed between water surface and road reference in a shared coordinate frame; unobservable geometry is UNKNOWN.
 
 ### Model candidates
-DINOv2; DETR/D-FINE; SAM 2.1; TCN/Transformer; sensor fusion; calibration methods; OOD screening; deterministic evidence verification.
+Geometry/physics rules; OpenCV calibration; DETR/D-FINE; SAM 2.1; DINOv2; depth/point-cloud processing; calibrated sensor fusion.
 
 ### Evaluation
-- Unsupported-alert rate (primary safety-oriented metric).
-- Missed-event rate / hazard recall.
-- Precision and PR-AUC by hazard class.
-- Calibration and risk-coverage.
-- Abstention coverage and reasons.
-- Robustness to sensor dropout, disagreement, delay and counterfactual lookalikes.
-- Compare ECHO-Safe vs identical system with evidence checks disabled.
-
-### Ablations
-Evidence rule on/off; one vs multiple sensors; with/without temporal context; calibrated vs raw scores; OOD gate on/off.
-
-### Main risks / controls
-An evidence rule can suppress real hazards if too strict. Report unsupported alerts and missed hazards together; do not optimize one while concealing the other. This is a warning-support research system, not a vehicle-control authority.
-
----
-
-# 7. AI Step-Through Scooter
-
-## M01 — Flood-Hazard Perception and Water-Depth Estimation
-
-**Research question:** Can a rider-view perception system identify flood-water regions and estimate water depth relative to the road using explicit geometric references and uncertainty?
-
-### Method
-1. Generate synthetic road/flood scenes with road profile, curb/edge geometry, water-surface height, turbidity, reflections, rain, illumination and camera pose.
-2. Render RGB, depth and semantic geometry with a known water-surface plane and road reference.
-3. Derive water depth from the difference between water-surface elevation and road elevation at the same location in a shared coordinate frame.
-4. Create masks/boxes from scene geometry. Keep reflective/transparent/occluded pixels unknown when the renderer cannot provide reliable labels.
-5. Compare DETR/D-FINE detection and SAM 2.1 segmentation candidates; DINOv2 features where useful.
-6. Compare geometry/calibration-based depth with Depth Pro/DPT RGB-only candidates. Monocular depth is not water depth ground truth.
-7. Estimate hazard state from depth, uncertainty and declared vehicle operating envelope; abstain when road reference or water surface cannot be reliably observed.
-8. Evaluate sensor faults and reflections. Never test by riding into dangerous floodwater.
-
-### Automatic ground truth
-Simulator water-surface level, road geometry/elevation, camera calibration and reference water depth computed geometrically. Record exact sampling location and coordinate frame.
-
-### Model candidates
-DETR/D-FINE; SAM 2.1; DINOv2; Depth Pro/DPT; sensor fusion; uncertainty and OOD methods.
-
-### Evaluation
-- Water-region segmentation IoU and hazard precision/recall.
+- Road/water segmentation IoU and per-class precision/recall.
 - Water-depth MAE/RMSE by depth range and visibility condition.
-- Warning lead time in simulation.
-- False-alert rate and missed-hazard rate.
-- Calibration, abstention and unknown coverage.
-- Robustness to reflections, turbidity, rain, night and missing road reference.
+- Road-water geometric consistency error.
+- Hazard precision/recall, PR-AUC and false-safe rate.
+- Depth interval coverage, calibration and UNKNOWN/abstention coverage.
+- Robustness by rainfall, visibility, reflection, road profile and sensor faults.
 
 ### Ablations
-RGB vs RGB+depth; segmentation vs geometry; monocular depth vs calibrated reference; clear vs turbid/reflected water; sensor faults.
+RGB vs RGB-D vs multimodal; geometry-only vs learned vs hybrid; with/without road reference; nominal vs degraded calibration; clear vs reflective/turbid water.
 
 ### Main risks / controls
-Water reflections, refraction and hidden road geometry make monocular depth unreliable. Do not infer safe wading depth without validated vehicle-specific limits. No hazardous floodwater riding tests.
+Flood-depth methods and reference-object approaches already exist; the contribution must be grounded in the precise SUV-view, road/water geometry and adverse-condition evaluation. No safe-wading or vehicle-capability claims.
 
-## M02 — Action-Conditioned Hybrid World Models
+## V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention
 
-**Research question:** Can a physics-based two-wheeler dynamics model combined with a learned temporal residual predict short-horizon vehicle state under varied actions and road conditions, while identifying OOD regimes?
+**Research question:** Can asynchronous vehicle sensors produce a calibrated environment/risk state that explicitly exposes timestamp uncertainty, modality contradiction and sensor faults rather than silently fusing unreliable evidence?
+
+**Hypothesis:** Time-aware fusion with freshness, contradiction and fault gates will reduce risk-estimation error and unsupported high-confidence hazard decisions versus naive synchronized-score fusion under controlled latency, dropout, drift and calibration faults.
 
 ### Method
-1. Build a documented two-wheeler dynamics simulator with explicit assumptions for mass, geometry, tyre/contact, suspension and rider input.
-2. Generate action sequences for speed, acceleration, braking, steering/lean input and road conditions within a bounded simulation envelope.
-3. Log pose, velocity, acceleration, yaw rate, angular velocity and dynamic state from the simulator.
-4. Establish physics-only and simple kinematic baselines.
-5. Train temporal candidates (TCN/LSTM/GRU/Transformer) to predict state or residuals. Compare physics-only, learned-only and hybrid physics+residual models.
-6. Add sensor fusion and realistic noise/delay after ideal-simulator performance is characterized.
-7. Evaluate counterfactual action sequences and unseen combinations of speed, curvature, friction and disturbance.
-8. Add OOD screening and uncertainty; abstain outside validated dynamics envelope.
-9. LoRA is optional only for an eligible pretrained encoder with adaptation rights, model hash, baseline and confirmed free compute. It is not presumed useful for small structured telemetry.
-10. Outputs are predictive estimates and warnings only; never command steering, throttle or brakes.
+1. Simulate vehicle and environment states with camera, depth/LiDAR-like, IMU, wheel and vehicle telemetry streams.
+2. Assign independent timestamps, sampling rates, clock offsets, latency, jitter, calibration and dropout to each modality.
+3. Derive world/vehicle state, hazard state and deterministic risk target from simulator state and predeclared rules.
+4. Establish single-modality and naive late-fusion baselines.
+5. Implement timestamp freshness/alignment checks and retain residual alignment error.
+6. Add explicit contradiction and sensor-health outputs before risk fusion. Missing or stale data must not be silently imputed as valid evidence.
+7. Propagate uncertainty from perception/state estimates to risk; add an `INSUFFICIENT_EVIDENCE` abstention state.
+8. Evaluate fault combinations and unseen weather/route/sensor configurations. Outputs are decision support, not vehicle-control authority.
 
 ### Automatic ground truth
-Physics simulator vehicle pose, velocity, acceleration, yaw rate and dynamic states, with units, coordinate frames, integrator/time-step and simulator version retained.
+Simulator world/vehicle states, sensor acquisition timestamps, clock offsets, injected latency/jitter/dropout/drift, calibration state, modality source states and deterministic risk rules.
 
 ### Model candidates
-Physics-based vehicle dynamics; TCN/LSTM/GRU; Transformer temporal models; hybrid neural-physics residual models; sensor fusion; OOD screening; optional LoRA for a justified encoder only.
+Timestamp-aware deterministic fusion; Kalman/robust filtering; Bayesian fusion; Random Forest/XGBoost; TCN/temporal fusion; calibrated uncertainty and fault-detection methods.
 
 ### Evaluation
-- State prediction MAE/RMSE by horizon.
-- Yaw-rate and lateral/longitudinal acceleration error.
-- Calibration and prediction-interval coverage.
-- OOD detection AUROC/AUPRC and false acceptance rate.
-- Performance under counterfactual actions and parameter shifts.
-- Stability/physical-constraint violations in simulation.
+- Risk-state macro-F1/MAE and hazard PR-AUC.
+- Temporal alignment residual and stale-data detection recall.
+- Modality contradiction detection precision/recall.
+- Sensor-fault detection recall by fault type.
+- ECE/Brier/NLL and risk-coverage/abstention.
+- Unsupported high-confidence risk rate and missed-hazard rate.
+- Robustness to asynchronous sampling, latency, jitter, dropout, drift and calibration error.
 
 ### Ablations
-Physics-only vs learned-only vs hybrid; short vs long horizon; ideal vs noisy sensors; with/without OOD gate; nominal vs shifted vehicle parameters.
+Naive vs timestamp-aware fusion; with/without freshness gate; with/without contradiction output; with/without sensor-health gate; calibrated vs uncalibrated risk; single vs multiple modalities.
 
 ### Main risks / controls
-A simplified simulator may omit tyre dynamics, rider behaviour and road interaction. State predictions are not control safety evidence. Do not connect outputs to vehicle actuators.
+V02 is an evidence-fusion/risk-state topic, not a second road/water perception topic. Keep V01 focused on road/water perception and geometry. No autonomous steering/braking authority or vehicle safety certification.
 
----
+## M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment
 
-# 8. Shared implementation order and deliverables
+**Research question:** Can rider-view perception estimate water depth relative to local road geometry and assess a two-wheel-specific mobility hazard envelope while abstaining when road or water references are unobservable?
+
+**Hypothesis:** Co-located road-reference geometry with explicit UNKNOWN handling will reduce overconfident water-depth errors and false-safe hazard decisions under reflections, turbidity and camera-pose changes versus RGB-only water classification/depth estimates.
+
+### Method
+1. Generate scooter/rider-view scenes with road cross-section, camber, curb/edge, water-surface height, turbidity, reflection, rain, lighting and camera pose.
+2. Render RGB, depth and geometric scene state with known road and water surfaces.
+3. Compute water depth at declared points from water-surface elevation minus local road elevation in a shared coordinate frame.
+4. Define two-wheel hazard-envelope outputs from declared vehicle geometry/clearance assumptions; keep the envelope as a simulation parameter, not a certified safe-riding threshold.
+5. Mark reflection/refraction/occlusion cases UNKNOWN when reliable geometry is unavailable.
+6. Compare geometry/physics baselines, RGB-only estimates and calibrated RGB-D/multimodal methods.
+7. Evaluate counterfactual water level, camber, turbidity, reflection, road profile and viewpoint changes.
+8. No dangerous floodwater riding tests and no safe-riding guarantee.
+
+### Automatic ground truth
+Simulator road profile/elevation, water-surface geometry, rider-view camera pose/calibration and geometrically computed local depth; declared scooter geometry/clearance parameters and deterministic hazard-envelope rules.
+
+### Model candidates
+Geometry/physics rules; OpenCV calibration; DETR/D-FINE; SAM 2.1; DINOv2; depth/point-cloud processing; uncertainty and OOD methods.
+
+### Evaluation
+- Water-region IoU and hazard precision/recall.
+- Local water-depth MAE/RMSE and road-water elevation consistency.
+- Two-wheel hazard-envelope classification macro-F1 and false-safe rate.
+- Error by camber, curb, turbidity, reflection, depth and camera pose.
+- Depth interval coverage, calibration and UNKNOWN/abstention coverage.
+- Robustness to night/rain/reflection and missing road reference.
+
+### Ablations
+RGB vs RGB-D; monocular estimate vs calibrated geometry; with/without road reference; geometry-only vs learned; clear vs turbid/reflected water; nominal vs perturbed camera pose.
+
+### Main risks / controls
+Generic flood-depth estimation is established prior work. The distinct task is rider-view depth relative to local road profile plus a two-wheel-specific hazard envelope. Do not recommend riding through floodwater or assert a safe crossing depth.
+
+## M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults
+
+**Research question:** Can physics-guided temporal residuals detect incipient two-wheel instability and distinguish physical disturbances from sensor faults within a declared vehicle/rider simulation envelope?
+
+**Hypothesis:** A hybrid physics-plus-temporal residual model will improve instability-event detection and reduce false alarms versus physics-only and learned-only baselines under parameter shifts, road disturbances and injected sensor faults.
+
+### Method
+1. Build a documented two-wheel dynamics simulator with explicit mass, geometry, tyre/contact, suspension and rider-input assumptions.
+2. Generate controlled speed, steering, braking, lean, road-profile, friction and payload conditions within a declared envelope.
+3. Record pose, velocity, acceleration, yaw rate, angular velocity, contact state, rider inputs and simulator stability indicators.
+4. Inject sensor bias, drift, delay, dropout and scale faults separately from physical disturbances such as road excitation, friction change and braking/steering transients.
+5. Define deterministic instability events from simulator state and pre-registered physical thresholds; keep uncertain transitions UNKNOWN.
+6. Compare physics residuals, threshold baselines, learned temporal models and hybrid physics-plus-temporal residuals.
+7. Evaluate multi-horizon warning, disturbance-vs-sensor-fault attribution and OOD rejection on held-out parameters/actions/roads.
+8. Keep all outputs as estimation/warning only; do not connect to steering, throttle or braking actuators.
+
+### Automatic ground truth
+Simulator pose/velocity/acceleration/yaw/roll states, contact state, rider inputs, vehicle parameters, physical disturbance schedule, injected sensor-fault schedule and deterministic instability rules.
+
+### Model candidates
+Two-wheel dynamics equations; Kalman/robust state estimators; physics residual thresholds; TCN/LSTM/GRU; hybrid neural-physics residual models; OOD and uncertainty estimation.
+
+### Evaluation
+- State MAE/RMSE by prediction horizon.
+- Instability event precision/recall/F1, PR-AUC and warning lead-time distribution.
+- Physical dynamics residual and constraint-violation rate.
+- Physical-disturbance vs sensor-fault attribution macro-F1.
+- False alarms per simulated hour and missed-instability rate.
+- Calibration, OOD detection and false acceptance outside the declared envelope.
+- Robustness by speed, steering/braking input, friction, payload, road and sensor fault.
+
+### Ablations
+Physics-only vs learned-only vs hybrid; IMU-only vs IMU+wheel vs full telemetry; with/without sensor-health gate; nominal vs shifted vehicle parameters; physical disturbance vs sensor fault.
+
+### Main risks / controls
+Motorcycle state estimation and roll-angle estimation have substantial prior art. Novelty cannot rest on generic state estimation; it must be demonstrated in the precise combination of physics residuals, instability events, disturbance/fault separation and declared OOD envelope. No riding safety certification.
 
 ## Fast-track order
 The order below maximizes reuse while preserving topic-specific validity.
