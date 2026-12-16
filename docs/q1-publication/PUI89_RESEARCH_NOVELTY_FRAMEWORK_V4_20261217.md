@@ -261,3 +261,19 @@ Each topic should have:
 Publication readiness requires a distinct falsifiable question, focused literature review, defensible novelty versus prior work, valid deterministic GT, strong baselines, pre-registered splits/thresholds, counterfactual/OOD/ablation results, PIRB metrics, failure analysis, reproducible artifacts and independent validation appropriate to the claim.
 
 **Portfolio conclusion:** V4 documents 12 distinct proposed research identities and a common seven-dimension evaluation framework. Novelty is provisional until literature review and experiments establish the claimed advantage. No topic is claimed implemented, trained, tested or validated by this document.
+
+
+---
+
+## 9. V4 execution-layer documents and tool
+
+The following companion artifacts operationalize this framework:
+
+- [PIRB Metric Specification](PUI89_V4_PIRB_METRIC_SPECIFICATION_20261217.md) — metric definitions, interpretation rules, topic-level metric priorities and threshold-setting template.
+- [Novelty Collision and Literature Gap Register](PUI89_V4_NOVELTY_COLLISION_REGISTER_20261217.md) — topic fingerprints, pairwise overlap screen, de-collision actions and literature-review requirements.
+- [Automatic Ground-Truth Validator Guide](PUI89_V4_AUTOMATIC_GT_VALIDATOR_GUIDE_20261217.md) — manifest schema, offline run instructions and validation limits.
+- [Offline GT Manifest Validator](../../tools/validate_gt_manifest.py) — standard-library Python tool for schema, SHA-256, UNKNOWN semantics and group-level split-leakage checks.
+
+These tools are DOCUMENTED/ADDED to the repository. The validator has not been executed against a real PUI89 dataset in this change. A schema/hash PASS is not proof of scientific ground-truth validity, dataset rights, simulator fidelity or physical safety.
+
+**Novelty status:** the V01/M01 pair is flagged HIGH overlap at design level and requires separate targets, viewpoints, GT and experiments. All other collision ratings are preliminary design screens, not literature-verified novelty findings.
