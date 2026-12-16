@@ -1,7 +1,7 @@
 # PUI89 Shared AI Core — Unified 11-Stage Research & Engineering Methodology
 
-**Document status:** DOCUMENTED / PROPOSED  
-**Implementation status:** NOT YET IMPLEMENTED unless supported by linked code and test evidence  
+**Document status:** DOCUMENTED / PARTIALLY IMPLEMENTED (Stages 01–03 prototype only)  
+**Implementation status:** Stages 01–03 prototype implemented; Stages 04–11 NOT YET IMPLEMENTED  
 **Scope:** Six products × twelve research topics  
 **Branch:** `research/shared-ai-core-11-stage-20261216`
 
@@ -30,6 +30,27 @@ Generate labels only from traceable deterministic sources: scene geometry, calib
 
 ### Stage 03 — Data Validation
 Validate schema, file integrity, SHA-256, provenance, rights, privacy, label validity, coordinate frames, units, timestamps, sensor calibration, duplicate content, missing values, class distribution and train/validation/test leakage. Rights approval is file-level and must explicitly cover commercial use and AI training. Quarantine unreviewed data; do not train on HOLD or REJECT assets.
+
+
+### Stage 01–03 prototype implementation record
+
+A standard-library-only prototype now exists at `tools/shared_ai_core/synthetic_vertical_slice.py`.
+
+Implemented capabilities:
+- Stage 01: seeded procedural scene sequence; PPM RGB frames, PGM depth maps, JSON 3D scene/simulator states, CSV geometry-sampled LiDAR-like points and JSONL idealized IMU signals.
+- Stage 02: JSONL labels derived directly from scene geometry and projection rules; records explicitly state `human_annotation: false` and `pseudo_label: false`.
+- Stage 03: manifest SHA-256 and byte-size verification, safe relative-path checks, modality presence, timestamp ordering and label-to-scene geometry consistency checks.
+- Five standard-library unit tests cover generation, reproducibility, tamper detection, pseudo-label policy and no-overwrite behavior.
+
+Run from repository root:
+
+```bash
+python -m tools.shared_ai_core.synthetic_vertical_slice generate --out ./artifacts/pui89_synth_demo --frames 5 --seed 89
+python -m tools.shared_ai_core.synthetic_vertical_slice validate --dataset ./artifacts/pui89_synth_demo
+python -m unittest tools.shared_ai_core.test_synthetic_vertical_slice -v
+```
+
+Prototype limitations: orthographic toy scene; no photorealism; LiDAR-like points and IMU are idealized deterministic data, not calibrated sensor simulation; frames are not encoded as MP4; no physical validity, sim-to-real transfer, model training or training authorization is claimed. A validation PASS is an internal consistency/integrity check against the manifest, not a signed authenticity proof or external rights approval.
 
 ### Stage 04 — AI Model Training
 Define a task-specific baseline before selecting a more complex model. Record model and weight provenance, exact version/hash, license, allowed use, training configuration, seed, environment, hardware, runtime, dataset split and logs. Use only models whose origin/control and usage rights pass PUI89 policy. Training is complete only when an actual run, checkpoint and logs exist.
