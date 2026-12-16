@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "scope": "12 Q1 research topics across six products; two topics per product",
-  "status": "PLANNING_TEMPLATE_NOT_FINAL_Q1_TITLE_MAPPING_OR_TRAINING_APPROVAL",
+  "status": "ARCHIVED_LEGACY_P01_P12_MAPPING_NOT_ACTIVE_TRAINING_OR_ANNOTATION_APPROVAL",
   "topic_register": [
     {
       "topic_id": "P01",
@@ -12,9 +12,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P02",
@@ -25,9 +25,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P03",
@@ -38,9 +38,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P04",
@@ -51,9 +51,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P05",
@@ -64,9 +64,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P06",
@@ -77,9 +77,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P07",
@@ -90,9 +90,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P08",
@@ -103,9 +103,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P09",
@@ -116,9 +116,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P10",
@@ -129,9 +129,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P11",
@@ -142,9 +142,9 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     },
     {
       "topic_id": "P12",
@@ -155,9 +155,11 @@
       "approved_q1_title": null,
       "approved_q1_title_status": "TITLE_NOT_RETRIEVED",
       "annotation_schema_ref": "docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json",
-      "annotation_status": "SCHEMA_PROPOSED_HUMAN_REVIEW_REQUIRED",
+      "annotation_status": "ARCHIVED_NOT_ACTIVE_TOPIC_REGISTER",
       "real_data_training_status": "NOT_RUN",
-      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication."
+      "notes": "Topic archetype recovered from PUI89 portfolio audit; do not present as exact submitted Q1 title. Verify exact title before publication. Archived legacy P01-P12 crosswalk; not an active topic ID or permission to perform human annotation. Use canonical C/S/H/N/V/M registry and deterministic GT policy."
     }
-  ]
+  ],
+  "canonical_topic_registry_ref": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md",
+  "migration_note": "This P01-P12 planning snapshot predates the canonical C01/C02/S01/S02/H01/H02/N01/N02/V01/V02/M01/M02 registry. Do not use its human-review-required annotation statuses or P01-P12 task archetypes as active research instructions. Current policy prohibits human annotation, manual correction and pseudo-labels. Active ground truth must follow the canonical registry and current topic protocols; unsupported targets are UNKNOWN."
 }
