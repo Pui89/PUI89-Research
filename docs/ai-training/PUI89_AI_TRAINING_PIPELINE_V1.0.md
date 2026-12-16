@@ -7,7 +7,7 @@ Provide one reusable, local-first, fail-closed preparation and evidence pipeline
 
 ## Non-negotiable gates
 1. **Rights:** written, attributable permission explicitly covers commercial ML training, validation/testing, fine-tuning, model deployment and any required derivative/redistribution rights.
-2. **Provenance:** identify original creator/source, data collection country, beneficial ownership/control, hosting and processing countries. Unknown is HOLD. China-origin, China-controlled or China-processed resources are excluded.
+2. **Provenance:** identify original creator/source, data collection country, beneficial ownership/control, hosting and processing countries. Unknown rights or provenance is HOLD. Lawful media/data from any country, including China, may be considered only after file-level commercial-use and AI-training rights pass. China-origin or China-controlled hardware, sensors, robotics, compute, components, AI models/weights, cloud/compute infrastructure and platform dependencies are excluded under PUI89 policy.
 3. **Privacy and safety:** consent, property permissions, personal-data minimisation, retention/deletion, sensitive-scene handling and product safety review must pass.
 4. **Data quality:** schema, corruption, duplicates, label quality, class coverage, capture conditions and leakage checks.
 5. **Reproducibility:** immutable dataset snapshot/hash, split manifest, code/config version, seed, environment and model checkpoint hash.
