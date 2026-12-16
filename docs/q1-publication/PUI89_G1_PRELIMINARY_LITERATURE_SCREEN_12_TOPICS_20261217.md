@@ -245,3 +245,13 @@ For each topic:
 - Do not use model predictions, pseudo-labels or human annotations as PUI89 ground truth.
 - Keep synthetic, simulated and physical evidence separate.
 - Record negative findings and contradictory results; do not cherry-pick supportive studies.
+
+
+## 8. Canonical scope alignment update — 17 December 2026
+
+The portfolio's authoritative topic identities, product mapping, research questions, hypotheses, automatic GT, primary outcomes and falsification conditions are now maintained in:
+- [Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md)
+- [12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md)
+- [12-Topic Research Protocols, Version 1.1](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md)
+
+The AI NOMAD N01/N02 scope correction and the tightened S02, H02, V01, V02, M01 and M02 definitions must be used for future closest-work screening. Earlier broad search notes remain useful as preliminary evidence, but do not by themselves establish that the corrected, narrower claim is novel. Re-run and document the closest-work comparison against the exact canonical RQ, context, GT, method and evaluation before any G1 PASS decision. All 12 G1 gates remain HOLD; no novelty claim is cleared by this alignment update.
