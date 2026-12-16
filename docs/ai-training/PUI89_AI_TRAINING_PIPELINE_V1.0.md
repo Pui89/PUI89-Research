@@ -13,18 +13,26 @@ Provide one reusable, local-first, fail-closed preparation and evidence pipeline
 5. **Reproducibility:** immutable dataset snapshot/hash, split manifest, code/config version, seed, environment and model checkpoint hash.
 6. **Compute/cost:** local/free resources only; no paid API, cloud GPU, subscription, purchase or Actions run without Founder approval. No Kaggle.
 
-## 6 products / 12 workstreams
-| Product | Workstreams | First model task family |
-|---|---|---|
-| Coconut Harvest AI | P01 maturity VLM; P02 fruit detection/counting and 3D target localisation | image classification, detection, localisation |
-| AI HOME | P03 privacy-preserving indoor hazard perception; P04 human-aware navigation and safe-hold | detection/segmentation, depth, navigation |
-| Sentinel | P05 terrain/obstacle/slip perception; P06 stability and balance-loss prediction | point-cloud/RGB-D perception, temporal prediction |
-| AI NOMAD | P07 free-space/traversability; P08 wheel-terrain interaction and mobility-failure prediction | segmentation/depth, temporal regression |
-| Global SUV | P09 multimodal temporal road-hazard world model; P10 ECHO-Safe evidence-conditioned risk | multimodal temporal prediction, calibration |
-| Step-Through Scooter | P11 flood-hazard/water-depth estimation; P12 action-conditioned two-wheeler world models | segmentation/depth, temporal dynamics |
+> **CANONICAL SCOPE UPDATE — 17 December 2026:** The P01–P12 product/topic table in this v1.0 document is superseded. Use [Canonical 12-Topic Registry](../q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](../q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md), and [Topic Migration Index](../q1-publication/PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md). Do not use legacy N01/N02 wheel–terrain scopes or coconut maturity labels. Current GT policy prohibits human annotation, manual correction and pseudo-labels; only deterministic geometry, physics, simulator state, direct sensor measurements and traceable metadata are permitted. Unsupported targets are UNKNOWN.
+
+## Canonical 6 products / 12 research topics
+| Product | Topic ID | Canonical research scope | Candidate task family |
+|---|---|---|---|
+| Coconut Harvest AI | C01 | Observable coconut appearance-group classification | image classification |
+| Coconut Harvest AI | C02 | Occlusion-aware 3D coconut localization and geometric reconstruction | detection / geometry |
+| PUI89 Sentinel | S01 | Robot-conditioned terrain traversability with uncertainty | geometry / segmentation |
+| PUI89 Sentinel | S02 | Separate terrain-induced vibration from robot anomalies | temporal / signal analysis |
+| AI HOME | H01 | Privacy-preserving identity-free occupancy estimation | occupancy / sensor fusion |
+| AI HOME | H02 | Sensor-fault-aware multimodal home hazard evidence assessment | multimodal event classification |
+| AI NOMAD | N01 | Luggage handling-event reconstruction | inertial / contact temporal analysis |
+| AI NOMAD | N02 | Privacy-preserving travel environment perception | scene / free-space perception |
+| PUI89 AI Global SUV | V01 | Vehicle-centric road and water-hazard perception | visual / geometric perception |
+| PUI89 AI Global SUV | V02 | Asynchronous multimodal risk estimation with fault-aware abstention | temporal sensor fusion |
+| PUI89 AI Step-Through Scooter | M01 | Rider-view floodwater depth and two-wheel hazard assessment | geometry / depth estimation |
+| PUI89 AI Step-Through Scooter | M02 | Physics-guided two-wheel stability anomaly detection under sensor faults | dynamics / temporal anomaly |
 
 ## Pipeline stages
-DISCOVER -> RIGHTS_HOLD/PASS -> INGEST -> PROFILE -> LABEL_QA -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
+DISCOVER -> RIGHTS_HOLD/PASS -> INGEST -> PROFILE -> AUTO_GT_GENERATION -> GT_VALIDATION -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
 
 - No sample enters training unless its manifest row passes the metadata gate.
 - Split by capture session/site/vehicle/person/orchard/sequence group_id, never randomly across near-duplicate frames.
@@ -52,6 +60,6 @@ Exit codes: 0=PASS, 1=HOLD (one or more records fail), 2=missing manifest. This 
 
 ## Next execution sequence
 1. Resolve primary-source licensing for DOA coconut records 2359/2361 and KU project leads; no transfer or ingestion before written authority.
-2. In parallel, prepare product-specific annotation schemas and evaluation protocols for all P01–P12.
+2. Prepare deterministic automatic-GT generators and evaluation protocols for canonical C01/C02/S01/S02/H01/H02/N01/N02/V01/V02/M01/M02; no human annotation or pseudo-labels.
 3. Select the first task only when at least one lawful dataset passes the rights gate; run a small local baseline, record compute constraints, then expand.
 4. Add trainer adapters only after the model family, dataset schema and permitted compute are known.
