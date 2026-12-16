@@ -218,3 +218,11 @@ For each topic, maintain one record with:
 - AI NOMAD N01 is **Luggage Handling-Event Reconstruction from Multimodal Sensor Data**; N02 is **Privacy-Preserving Context-Aware Travel Environment Perception**.
 - The former AI NOMAD wheel–terrain scopes (legacy N01 Adaptive Wheel–Terrain Interaction; legacy N02 Traversability and Mobility-Failure Prediction) are deprecated under those IDs and must not be used in active AI NOMAD research planning.
 - This taxonomy correction does not change evidence states: all 12 G1 gates remain HOLD and the 180 requirement / 96 gate cells remain NOT_ASSESSED unless separately updated with evidence.
+
+
+## N. Research-question, hypothesis, GT and metric alignment
+
+- [12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) defines the falsifiable RQ, directional hypothesis, independent interventions, automatic GT, primary outcomes and stop/falsification conditions for all 12 topics.
+- [Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) remains the source of truth for IDs, product mapping and scope boundaries.
+- [12-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) Version 1.1 is aligned to the registry for all 12 topic headings and methods.
+- This is design documentation. The 180 requirement cells and 96 gate cells remain NOT_ASSESSED; no implementation, experiment or validation status is advanced.
