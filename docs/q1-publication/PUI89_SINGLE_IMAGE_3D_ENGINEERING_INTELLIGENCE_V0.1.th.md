@@ -160,7 +160,7 @@ Baseline ที่ต้องมี:
 - `research_tools/test_single_image_3d.py` — Unit Tests ด้วย Python Standard Library จำนวน 11 รายการ
 - `research_tools/single_image_3d_demo.py` — ตัวอย่างทำซ้ำได้จากข้อมูลสังเคราะห์เท่านั้น
 
-**หลักฐานการทดสอบในเครื่อง:** ทดสอบ 12/12 ผ่านใน Python runtime แยก เมื่อ 17 ธันวาคม 2026 และสร้างชุด Smoke Test จาก CAD Parametric 30 Family × 3 มุม (ภาพ ASCII PPM 90 ภาพและ JSON Label 90 รายการ) ในโฟลเดอร์ชั่วคราว โดย Grouped Manifest Audit ผ่านและไม่พบ CAD Family/Hash/Source ข้าม Split ดู [บันทึกผลทดสอบ](PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md) ทั้งหมดเป็นหลักฐานซอฟต์แวร์สังเคราะห์ ไม่ใช่ผล GitHub Actions/CI, Benchmark โมเดลที่ฝึกแล้ว, การสร้าง 3 มิติจากภาพจริง หรือการตรวจวัดชิ้นงานจริง
+**หลักฐานการทดสอบในเครื่อง:** ทดสอบ 13/13 ผ่านใน Python runtime แยก เมื่อ 17 ธันวาคม 2026 และสร้างชุด Smoke Test จาก CAD Parametric 30 Family × 3 มุม (ภาพ ASCII PPM 90 ภาพและ JSON Label 90 รายการ) ในโฟลเดอร์ชั่วคราว โดย Grouped Manifest Audit ผ่านและไม่พบ CAD Family/Hash/Source ข้าม Split ดู [บันทึกผลทดสอบ](PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md) ทั้งหมดเป็นหลักฐานซอฟต์แวร์สังเคราะห์ ไม่ใช่ผล GitHub Actions/CI, Benchmark โมเดลที่ฝึกแล้ว, การสร้าง 3 มิติจากภาพจริง หรือการตรวจวัดชิ้นงานจริง
 
 **สิ่งที่ยังไม่ Implement/Verify:** การอ่านภาพและวัดคุณภาพ Pixel จริง, Camera Calibration, CAD Import/Mesh Rendering, Learned Depth/Normal, Image-to-3D Reconstruction, Learned Reliability Prediction, การอนุมัติ/ดาวน์โหลด Dataset, การใช้ Pretrained Model, Model Training, การวัดอ้างอิงชิ้นงานจริง และ Product Integration
 
