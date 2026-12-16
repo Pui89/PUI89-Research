@@ -277,3 +277,14 @@ The following companion artifacts operationalize this framework:
 These tools are DOCUMENTED/ADDED to the repository. The validator has not been executed against a real PUI89 dataset in this change. A schema/hash PASS is not proof of scientific ground-truth validity, dataset rights, simulator fidelity or physical safety.
 
 **Novelty status:** the V01/M01 pair is flagged HIGH overlap at design level and requires separate targets, viewpoints, GT and experiments. All other collision ratings are preliminary design screens, not literature-verified novelty findings.
+
+
+## 10. Portfolio completeness, gates, dependencies and risks
+
+The following companion artifacts extend V4 beyond novelty into research completeness and product-engineering readiness:
+
+- [Master Research Completeness Matrix](PUI89_MASTER_RESEARCH_COMPLETENESS_MATRIX_20261217.md) — 15 common requirements, 8 sequential gates, topic-specific acceptance focus, 12 × 15 assessment grid, 12 × 8 gate grid, evidence rules and portfolio status.
+- [12-Topic Completeness Status CSV](PUI89_12_TOPIC_COMPLETENESS_STATUS_20261217.csv) — machine-readable status grid for tracking all 180 topic-requirement cells.
+- [Topic Dependency and Risk Register](PUI89_TOPIC_DEPENDENCY_AND_RISK_REGISTER_20261217.md) — shared infrastructure dependencies, topic collision controls and risk-record requirements.
+
+**Initial status:** these portfolio-control documents are DOCUMENTED/ADDED. All 180 requirement cells and 96 gate cells intentionally start as NOT_ASSESSED. The commit does not claim literature review completion, dataset rights approval, training, experiment execution, independent validation or physical product validation.
