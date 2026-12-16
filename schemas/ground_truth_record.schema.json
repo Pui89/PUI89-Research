@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pui89.example/schemas/ground-truth-record-v1.0.json",
+  "title": "PUI89 Ground Truth Record v1.0",
+  "description": "Synthetic/real-separated deterministic ground-truth record. Schema conformance does not approve rights or authorize training.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_version","record_type","sample_id","topic_id","product_id","data_origin","evidence_stratum","asset_path","asset_sha256","group_id","split","labels","ground_truth_provenance","rights","human_annotation_used","pseudo_label_used","ai_prediction_used_as_ground_truth","training_gate"],
+  "properties": {
+    "record_version": {"const":"1.0"},
+    "record_type": {"const":"PUI89_GROUND_TRUTH"},
+    "sample_id": {"type":"string","minLength":1},
+    "topic_id": {"enum":["C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"]},
+    "product_id": {"enum":["coconut-harvest-ai","sentinel","ai-home","ai-nomad","global-suv","step-through-scooter"]},
+    "data_origin": {"enum":["SYNTHETIC","REAL"]},
+    "evidence_stratum": {"enum":["SYNTHETIC_ONLY","REAL_ONLY"]},
+    "asset_path": {"type":"string","minLength":1},
+    "asset_sha256": {"type":"string","pattern":"^[a-fA-F0-9]{64}$"},
+    "group_id": {"type":"string","minLength":1},
+    "split": {"enum":["train","validation","test"]},
+    "labels": {"type":"object"},
+    "ground_truth_provenance": {"type":"object"},
+    "rights": {"type":"object"},
+    "human_annotation_used": {"const":false},
+    "pseudo_label_used": {"const":false},
+    "ai_prediction_used_as_ground_truth": {"const":false},
+    "training_gate": {"const":"CLOSED"}
+  },
+  "allOf": [
+    {"if":{"properties":{"data_origin":{"const":"SYNTHETIC"}},"required":["data_origin"]},"then":{"properties":{"evidence_stratum":{"const":"SYNTHETIC_ONLY"}}}},
+    {"if":{"properties":{"data_origin":{"const":"REAL"}},"required":["data_origin"]},"then":{"properties":{"evidence_stratum":{"const":"REAL_ONLY"}}}}
+  ]
+}
