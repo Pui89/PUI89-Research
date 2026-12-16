@@ -318,3 +318,52 @@ def render_box_ppm(
     lines = ["P3", f"{width} {height}", "255"]
     lines.extend(" ".join(str(channel) for rgb in row for channel in rgb) for row in pixels)
     return "\n".join(lines) + "\n"
+
+
+
+def calibrate_planar_scale(
+    *, known_length_mm: float, measured_pixels: float,
+    known_length_uncertainty_mm: float = 0.0, pixel_uncertainty: float = 0.5,
+) -> Dict[str, Any]:
+    """Estimate mm/pixel from a traceable coplanar reference length.
+
+    Assumes the reference and measured feature lie on the same plane and that
+    lens distortion/perspective effects have already been controlled. This is
+    not full intrinsic/extrinsic camera calibration.
+    """
+    length = _positive_number(known_length_mm, "known_length_mm")
+    pixels = _positive_number(measured_pixels, "measured_pixels")
+    length_u = _finite_number(known_length_uncertainty_mm, "known_length_uncertainty_mm", allow_zero=True)
+    pixel_u = _finite_number(pixel_uncertainty, "pixel_uncertainty", allow_zero=True)
+    scale = length / pixels
+    relative_variance = (length_u / length) ** 2 + (pixel_u / pixels) ** 2
+    uncertainty = scale * math.sqrt(relative_variance)
+    return {
+        "mm_per_pixel": scale,
+        "standard_uncertainty_mm_per_pixel": uncertainty,
+        "reference_length_mm": length,
+        "reference_length_pixels": pixels,
+        "assumption": "reference_and_target_are_coplanar_and_distortion_is_controlled",
+        "status": "CALIBRATED_PLANAR_SCALE" if uncertainty > 0 else "SCALE_ESTIMATE_WITH_UNCERTAINTY_NOT_SPECIFIED",
+        "not_full_camera_calibration": True,
+    }
+
+
+def measure_planar_span(
+    *, measured_pixels: float, mm_per_pixel: float,
+    scale_uncertainty_mm_per_pixel: float = 0.0, pixel_uncertainty: float = 0.5,
+) -> Dict[str, Any]:
+    """Convert an in-plane pixel span to a length with first-order uncertainty."""
+    pixels = _positive_number(measured_pixels, "measured_pixels")
+    scale = _positive_number(mm_per_pixel, "mm_per_pixel")
+    scale_u = _finite_number(scale_uncertainty_mm_per_pixel, "scale_uncertainty_mm_per_pixel", allow_zero=True)
+    pixel_u = _finite_number(pixel_uncertainty, "pixel_uncertainty", allow_zero=True)
+    length = pixels * scale
+    uncertainty = math.sqrt((pixels * scale_u) ** 2 + (scale * pixel_u) ** 2)
+    return {
+        "length_mm": length,
+        "standard_uncertainty_mm": uncertainty,
+        "approx_95pct_interval_mm": [max(0.0, length - 1.96 * uncertainty), length + 1.96 * uncertainty],
+        "measurement_scope": "planar_in_image_only",
+        "hidden_or_depth_axis": "UNKNOWN",
+    }
