@@ -152,4 +152,15 @@ Physical acceptance requires a predeclared tolerance, calibrated reference instr
 - Kabir, H. et al. (2026). “Deep learning enables 3D manufacturing inspection from a single image.” *npj Advanced Manufacturing*. https://doi.org/10.1038/s44334-026-00123-7
 - University of Illinois Grainger College of Engineering (8 December 2026). “A pocket-sized paradigm: AI model generates 3D measurements with smartphone camera...” https://mechse.illinois.edu/news/stories/pocket-sized-paradigm
 
-**Current PUI89 status:** this specification and source review are documented. No dataset has been approved or downloaded, no software installed, no model trained, no benchmark run, and no physical/product validation performed.
+## 13. Implementation status — 17 December 2026
+
+A dependency-free synthetic-first prototype has now been added:
+- `research_tools/single_image_3d.py` — analytic box-CAD ground truth, visible/occluded-axis handling, dimensional metrics, conservative metadata/scale gate, grouped leakage audit, empirical error-bound coverage and rights-gated evidence records.
+- `research_tools/test_single_image_3d.py` — 11 standard-library unit tests.
+- `research_tools/single_image_3d_demo.py` — reproducible synthetic-only demonstration.
+
+**Local test evidence:** 11/11 tests passed in an isolated Python runtime on 17 December 2026. This is source-level utility evidence only; it is not a GitHub Actions/CI result, trained-model benchmark, image reconstruction result or physical metrology validation.
+
+**Still not implemented/verified:** actual image decoding and pixel-quality measurement; camera calibration; CAD import/mesh rendering; learned depth/normal estimation; image-to-3D reconstruction; learned reliability prediction; dataset approval/download; pretrained model adoption; model training; physical reference measurements; product integration.
+
+No third-party packages were installed, no paid service was used, and no dataset or model weights were downloaded. The prototype is synthetic-only and must not be used for manufacturing release or safety-critical decisions.
