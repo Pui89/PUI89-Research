@@ -16,7 +16,7 @@ REQUIRED = (
     "product_id", "workstream_id", "asset_sha256",
 )
 PRODUCT_IDS = {"coconut-harvest-ai", "sentinel", "ai-home", "ai-nomad", "global-suv", "step-through-scooter"}
-WORKSTREAM_IDS = {f"P{i:02d}" for i in range(1, 13)}
+CANONICAL_TOPIC_IDS = {"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"}
 BLOCKED_COUNTRY_TOKENS = {"china", "prc", "people's republic of china", "mainland china"}
 UNKNOWN_VALUES = {"unknown", "not disclosed", "n/a", "tbd"}
 VALID_SPLITS = {"train", "validation", "test"}
@@ -69,8 +69,8 @@ def validate_record(record, line_no):
         errors.append(f"line {line_no}: split must be train, validation, or test")
     if record["product_id"] not in PRODUCT_IDS:
         errors.append(f"line {line_no}: product_id is not one of the six active products")
-    if record["workstream_id"] not in WORKSTREAM_IDS:
-        errors.append(f"line {line_no}: workstream_id must be P01 through P12")
+    if record["workstream_id"] not in CANONICAL_TOPIC_IDS:
+        errors.append(f"line {line_no}: workstream_id must be one of the canonical topic IDs C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02")
     if not re.fullmatch(r"[0-9a-fA-F]{64}", str(record["asset_sha256"])):
         errors.append(f"line {line_no}: asset_sha256 must be a 64-character SHA-256 hex digest")
     for key in ("source_url", "rights_evidence_url"):
