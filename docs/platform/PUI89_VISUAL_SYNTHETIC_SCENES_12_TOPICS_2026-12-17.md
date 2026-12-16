@@ -12,8 +12,8 @@ This layer converts each topic's deterministic scenario record into a small alig
 |---|---|
 | C01/C02 | Coconut appearance/target and projected target center |
 | S01/S02 | Terrain/rocks and quadruped body/foot contacts |
-| H01/H02 | Anonymous person/sensitive region; indoor robot/person/obstacle/route |
-| N01/N02 | NOMAD chassis/wheels, terrain and mobility obstacles |
+| H01/H02 | Anonymous occupancy/sensitive region; home water, smoke, temperature, electrical and humidity hazard evidence |
+| N01/N02 | Smart-suitcase handling/contact/inertial evidence; privacy-preserving travel free-space and dynamic obstacles |
 | V01/V02 | Road/ego vehicle/hazard, sensor evidence objects |
 | M01/M02 | Scooter, flood-water band, road/friction surface |
 
@@ -28,6 +28,10 @@ Each sample contains four aligned files and a manifest entry with SHA-256 and by
 
 These are 96×72 schematic orthographic/top-down fixtures, not photorealistic camera images. Depth values are declared layer depths, not calibrated depth-camera output. No ROS bag, LiDAR point cloud, IMU waveform, physically validated dynamics, real sensor noise model or real-world validation is included. This stage is useful for pipeline wiring, mask/depth alignment, reproducibility and software tests only. It is not evidence of model accuracy or product safety.
 
-## H02 correction
+## Canonical scope alignment
 
-The topic-specific H02 structured target is aligned to **Human-Aware Indoor Navigation and Safe-Hold**: robot pose, route clearance, nearest person/obstacle, sensor age, track conflict and collision state. The rule is a synthetic test oracle only, never a real robot safety authorization.
+- **H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment:** simulator physical hazard states, sensor responses, injected faults, freshness and cross-sensor evidence sufficiency. Unsupported or contradictory evidence is UNKNOWN.
+- **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data:** rigid-body simulator event state, contact impulses, time-aligned IMU measurements, payload and orientation. Impact exposure is not proof of physical damage.
+- **N02 — Privacy-Preserving Context-Aware Travel Environment Perception:** simulator free-space geometry, dynamic-obstacle position/velocity, camera pose and occlusion. No identity persistence, face recognition or re-identification.
+
+The canonical definitions are maintained in the PUI89 Canonical 12-Topic Registry. These schematic scenes remain software fixtures only; they are not calibrated sensor data, a physical simulator or real-world safety evidence.
