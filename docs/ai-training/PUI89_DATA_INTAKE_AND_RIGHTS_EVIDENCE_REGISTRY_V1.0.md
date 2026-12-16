@@ -28,7 +28,7 @@ Create one auditable intake path for six products and twelve workstreams. Each a
 python tools/training/create_intake_record.py ./local_asset.jpg \
   --sample-id asset-0001 \
   --product-id coconut-harvest-ai \
-  --workstream-id C01 \
+  --topic-id C01 \
   --source-url https://source.example/item \
   --source-owner "Legal source owner" \
   --licence-name "Licence title and version" \
