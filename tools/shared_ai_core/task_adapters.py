@@ -48,10 +48,10 @@ def _need(batch, key):
         raise TrainerContractError(f"batch missing required key: {key}")
     return batch[key]
 
-def task_loss(task_type_id: str, outputs: dict, batch: dict):
+def task_loss(topic_id: str, outputs: dict, batch: dict):
     """Return a generic task-archetype loss, not a canonical topic loss.
 
-    task_type_id accepts legacy P01-P12 keys only. Canonical C/S/H/N/V/M
+    The topic_id argument accepts legacy P01-P12 task-archetype keys only. Canonical C/S/H/N/V/M
     research IDs are unsupported until topic-specific adapters and GT contracts
     are explicitly mapped and tested.
     """
