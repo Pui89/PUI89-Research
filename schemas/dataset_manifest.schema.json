@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pui89.example/schemas/dataset-manifest-v1.0.json",
-  "title": "PUI89 Dataset Manifest Record",
-  "description": "Metadata contract only. A schema-valid record is not legal approval or dataset acceptance.",
+  "$id": "https://pui89.example/schemas/dataset-manifest-v2.0.json",
+  "title": "PUI89 Dataset Manifest Record v2.0",
+  "description": "Canonical C01-M02 topic-ID contract. The legacy workstream_id key is retained as a compatibility field whose value must be a canonical topic ID; schema validity is not legal approval or dataset acceptance.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -163,7 +163,10 @@
               "C02"
             ]
           }
-        }
+        },
+        "required": [
+          "workstream_id"
+        ]
       },
       "then": {
         "properties": {
@@ -182,7 +185,10 @@
               "S02"
             ]
           }
-        }
+        },
+        "required": [
+          "workstream_id"
+        ]
       },
       "then": {
         "properties": {
@@ -201,7 +207,10 @@
               "H02"
             ]
           }
-        }
+        },
+        "required": [
+          "workstream_id"
+        ]
       },
       "then": {
         "properties": {
@@ -220,7 +229,10 @@
               "N02"
             ]
           }
-        }
+        },
+        "required": [
+          "workstream_id"
+        ]
       },
       "then": {
         "properties": {
@@ -239,7 +251,10 @@
               "V02"
             ]
           }
-        }
+        },
+        "required": [
+          "workstream_id"
+        ]
       },
       "then": {
         "properties": {
@@ -258,7 +273,10 @@
               "M02"
             ]
           }
-        }
+        },
+        "required": [
+          "workstream_id"
+        ]
       },
       "then": {
         "properties": {
