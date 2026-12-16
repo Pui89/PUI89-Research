@@ -306,3 +306,11 @@ The preliminary screen found close prior art across multiple topics. G1 remains 
 - [Manuscript Fast-Track Readiness Checklist](PUI89_MANUSCRIPT_FAST_TRACK_READINESS_CHECKLIST_20261217.md)
 
 The strategy prioritizes defensible speed, independent topic claims, parallel workstreams, synthetic-first experiments with bounded claims, zero-cost execution and trusted journal selection. N01/H02 are provisional pilots and S02 a challenger, subject to G1 and G2. All 12 topics remain candidates; no topic is cleared for novelty and no publication outcome is guaranteed.
+
+
+## 13. Canonical topic identity and AI NOMAD scope correction
+
+- [Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) is the authoritative source for product mapping, topic IDs, working titles and scope boundaries.
+- Corrected AI NOMAD mapping: N01 = luggage handling-event reconstruction; N02 = privacy-preserving context-aware travel perception.
+- Legacy AI NOMAD wheel–terrain definitions previously assigned to N01/N02 are deprecated and must not be used as current AI NOMAD research topics.
+- This is a documentation/taxonomy correction only. G1 remains HOLD for all 12 topics; no novelty, implementation, training, testing, independent validation or physical validation is claimed.
