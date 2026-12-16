@@ -73,6 +73,14 @@ The checker verifies the registry, the 12 topic records, 72 portfolio workstream
 - `tools/shared_ai_core/task_adapters.py` — legacy P01–P12 are explicitly generic task-archetype IDs, not canonical research topics; topic-to-trainer mapping is NOT YET IMPLEMENTED.
 - Pipeline/orchestrator tests updated to expect canonical topic IDs; tests have not yet been executed in this change.
 
+
+- `docs/q1-publication/end-to-end/01-coconut-harvest-ai.md` — marked superseded because its biological maturity and human-annotation protocol conflicts with C01.
+- `docs/q1-publication/end-to-end/04-ai-nomad.md` — rewritten as current N01 luggage-event and N02 privacy-preserving travel-perception plan.
+- `docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md` — marked legacy; its older C01 and NOMAD study assumptions do not define current scope.
+- `docs/q1-publication/TECHNOLOGY_BASELINE_AND_MODEL_MAP.md` — retained as a dated technology snapshot with canonical scope precedence and corrected C01 language.
+- `docs/q1-publication/PIRB_6_PRODUCT_PROFILES.md` — updated NOMAD evaluation to handling-event and impact-exposure metrics, not damage inference.
+- `docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md` — human annotation removed as an admissible Observation/GT source; canonical research-scope precedence added.
+
 ## 7. Public website synchronization
 
 The public website repository `Pui89/pui89.github.io` is protected on `main`; direct updates were rejected by repository rules. Changes were therefore committed to branch `feat/canonical-12-topic-alignment-20261217` and are NOT YET PUBLISHED to the live website.
