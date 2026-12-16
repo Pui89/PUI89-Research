@@ -24,7 +24,7 @@ def valid_record(sample_id="sample-001", split="train"):
         "processing_country":"Thailand", "china_control_review":"pass",
         "provenance_review":"verified", "group_id":"site-01-session-01",
         "split":split, "label_status":"approved", "privacy_review":"pass",
-        "product_id":"coconut-harvest-ai", "workstream_id":"C01",
+        "product_id":"coconut-harvest-ai", "topic_id":"C01", "workstream_id":"C01",
         "asset_sha256":"a"*64
     }
 
@@ -67,8 +67,12 @@ class ManifestGateTests(unittest.TestCase):
     def test_invalid_product_or_topic_fails(self):
         record = valid_record(); record["product_id"] = "inactive-product"
         self.assertTrue(any("product_id" in e for e in validator.validate_record(record, 1)))
-        record = valid_record(); record["workstream_id"] = "P01"
-        self.assertTrue(any("canonical topic IDs" in e for e in validator.validate_record(record, 1)))
+        record = valid_record(); record["topic_id"] = "P01"; record["workstream_id"] = "P01"
+        self.assertTrue(any("topic_id must be one of the canonical topic IDs" in e for e in validator.validate_record(record, 1)))
+
+    def test_legacy_workstream_alias_must_match_topic_id(self):
+        record = valid_record(); record["workstream_id"] = "C02"
+        self.assertTrue(any("legacy workstream_id must match canonical topic_id" in e for e in validator.validate_record(record, 1)))
 
     def test_topic_product_ownership_mismatch_fails(self):
         record = valid_record(); record["product_id"] = "global-suv"
