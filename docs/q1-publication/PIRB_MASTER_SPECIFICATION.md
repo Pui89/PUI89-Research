@@ -4,7 +4,7 @@
 ## Purpose and scope
 PIRB is the shared reliability-evaluation framework for six PUI89 products and twelve research topics. It is Shared AI Core evaluation infrastructure, not a seventh product or thirteenth topic.
 
-**Status:** DOCUMENTED / PROPOSED; dependency-free metrics engine IMPLEMENTED (initial scope). Full scenario/simulator harness, execution evidence and independent validation are NOT YET VERIFIED. Unit tests have been authored but were not executed in this environment. No PASS may be declared without executed tests and traceable evidence.
+**Status:** DOCUMENTED / PROPOSED; dependency-free metrics engine IMPLEMENTED (initial scope). Deterministic analytical fixture generator for all 12 topics IMPLEMENTED; physically faithful scenario/simulator harness, execution evidence and independent validation are NOT YET VERIFIED. Unit tests have been authored but were not executed in this environment. No PASS may be declared without executed tests and traceable evidence.
 
 ## Seven reliability dimensions
 | Dimension | Metric families |
@@ -62,4 +62,4 @@ Run locally from the repository root:
 python -m pui89_core.pirb examples/pirb/c01_demo.json --output reports/pirb/c01_demo_report.json
 python -m unittest discover -s tests -p 'test_pirb*.py'
 ```
-The example is a software fixture, not scientific evidence. The engine always emits `METRICS_COMPUTED_NOT_VALIDATED` and `pass_declared=false`. It does not generate simulator data, train models, establish topic thresholds, provide depth-specific metrics or production-grade confidence intervals, or certify physical safety. Unit tests are authored but remain NOT YET VERIFIED because they have not been executed in an accessible runtime.
+The example and outputs from `pui89_core.pirb_scenarios` are software fixtures, not scientific evidence. The generator is deterministic and synthetic-only; its prediction field is a toy baseline, not a trained AI model. The engine always emits `METRICS_COMPUTED_NOT_VALIDATED` and `pass_declared=false`. It does not run a physics simulator, train models, establish topic thresholds, provide depth-specific metrics or production-grade confidence intervals, or certify physical safety. The analytical generator does not establish physical validity. Unit tests are authored but remain NOT YET VERIFIED because they have not been executed in an accessible runtime.
