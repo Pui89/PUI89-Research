@@ -1,3 +1,6 @@
+- [Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) — authoritative topic IDs, product mapping and scope.
+- [Topic Migration and Legacy Archive Index](PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md) — identifies superseded documents and cross-repository synchronization status.
+
 # PUI89-Research — Q1 Publication Engineering Programme
 
 > **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across all 12 canonical topics, with independent paper release gates. See [PUI89 Q1 Maximum-Speed Execution Plan — All 12 Topics](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
