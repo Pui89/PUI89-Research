@@ -167,10 +167,7 @@
         ],
         "properties": {
           "topic_id": {
-            "enum": [
-              "C01",
-              "C02"
-            ]
+            "const": "C01"
           }
         }
       },
@@ -192,10 +189,29 @@
         ],
         "properties": {
           "topic_id": {
-            "enum": [
-              "S01",
-              "S02"
-            ]
+            "const": "C02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "const": "coconut-harvest-ai"
+          },
+          "workstream_id": {
+            "const": "C02"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "topic_id"
+        ],
+        "properties": {
+          "topic_id": {
+            "const": "S01"
           }
         }
       },
@@ -217,10 +233,29 @@
         ],
         "properties": {
           "topic_id": {
-            "enum": [
-              "H01",
-              "H02"
-            ]
+            "const": "S02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "const": "sentinel"
+          },
+          "workstream_id": {
+            "const": "S02"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "topic_id"
+        ],
+        "properties": {
+          "topic_id": {
+            "const": "H01"
           }
         }
       },
@@ -242,10 +277,29 @@
         ],
         "properties": {
           "topic_id": {
-            "enum": [
-              "N01",
-              "N02"
-            ]
+            "const": "H02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "const": "ai-home"
+          },
+          "workstream_id": {
+            "const": "H02"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "topic_id"
+        ],
+        "properties": {
+          "topic_id": {
+            "const": "N01"
           }
         }
       },
@@ -267,10 +321,29 @@
         ],
         "properties": {
           "topic_id": {
-            "enum": [
-              "V01",
-              "V02"
-            ]
+            "const": "N02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "const": "ai-nomad"
+          },
+          "workstream_id": {
+            "const": "N02"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "topic_id"
+        ],
+        "properties": {
+          "topic_id": {
+            "const": "V01"
           }
         }
       },
@@ -292,10 +365,29 @@
         ],
         "properties": {
           "topic_id": {
-            "enum": [
-              "M01",
-              "M02"
-            ]
+            "const": "V02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "const": "global-suv"
+          },
+          "workstream_id": {
+            "const": "V02"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "topic_id"
+        ],
+        "properties": {
+          "topic_id": {
+            "const": "M01"
           }
         }
       },
@@ -306,6 +398,28 @@
           },
           "workstream_id": {
             "const": "M01"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "topic_id"
+        ],
+        "properties": {
+          "topic_id": {
+            "const": "M02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "const": "step-through-scooter"
+          },
+          "workstream_id": {
+            "const": "M02"
           }
         }
       }
