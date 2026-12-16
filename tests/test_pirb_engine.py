@@ -56,6 +56,24 @@ class TestPIRBEngine(unittest.TestCase):
             evaluate_pirb({"records": [{"record_id": "x", "ground_truth": "a",
                                         "prediction": "a", "confidence": 1.2}]})
 
+
+    def test_iou_fault_degradation_and_domain_metrics(self):
+        payload = {
+            "records": [
+                {"record_id": "r1", "ground_truth": "x", "prediction": "x", "domain": "indoor"},
+                {"record_id": "r2", "ground_truth": "y", "prediction": "x", "domain": "outdoor"}
+            ],
+            "segmentation_pairs": [
+                {"ground_truth_mask": [1, 1, 0, 0], "prediction_mask": [1, 0, 1, 0]}
+            ],
+            "fault_performance": {"nominal_metric": 0.9, "faulty_metric": 0.6, "direction": "higher"}
+        }
+        result = evaluate_pirb(payload)
+        self.assertAlmostEqual(result["dimensions"]["P1"]["segmentation"]["iou"], 1 / 3)
+        self.assertAlmostEqual(result["dimensions"]["P5"]["performance_degradation"], 1 / 3)
+        self.assertEqual(result["dimensions"]["P6"]["cross_domain_accuracy"],
+                         {"indoor": 1.0, "outdoor": 0.0})
+
     def test_ood_auc_needs_both_classes(self):
         result = evaluate_pirb({"records": [{"record_id": "x", "is_ood": True, "ood_score": 0.8}]})
         self.assertIsNone(result["dimensions"]["P6"]["ood_auroc"])
