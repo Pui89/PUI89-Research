@@ -79,5 +79,48 @@ class TestPIRBEngine(unittest.TestCase):
         self.assertIsNone(result["dimensions"]["P6"]["ood_auroc"])
 
 
+    def test_geometric_error_fault_detection_delay_and_risk_coverage(self):
+        payload = {
+            "time_unit": "seconds",
+            "records": [
+                {"record_id": "a", "ground_truth": "safe", "prediction": "safe", "confidence": 0.9},
+                {"record_id": "b", "ground_truth": "safe", "prediction": "unsafe", "confidence": 0.6,
+                 "fault_injected": True, "fault_detected": True,
+                 "fault_onset_time": 10.0, "detection_time": 12.5},
+                {"record_id": "c", "ground_truth": "safe", "prediction": "safe", "confidence": 0.3}
+            ],
+            "geometric_pairs": [
+                {"ground_truth": [0, 0, 0], "prediction": [3, 4, 0]},
+                {"ground_truth": [1, 1], "prediction": [1, 2]}
+            ]
+        }
+        result = evaluate_pirb(payload)
+        p1 = result["dimensions"]["P1"]["geometric"]
+        self.assertAlmostEqual(p1["mean_euclidean_error"], 3.0)
+        self.assertAlmostEqual(p1["median_euclidean_error"], 3.0)
+        self.assertEqual(p1["max_euclidean_error"], 5.0)
+        delay = result["dimensions"]["P5"]["fault_detection_delay"]
+        self.assertEqual(delay["measured_count"], 1)
+        self.assertEqual(delay["mean"], 2.5)
+        curve = result["dimensions"]["P7"]["risk_coverage"]
+        self.assertEqual(curve["sample_count"], 3)
+        self.assertEqual(curve["curve"][-1]["coverage"], 1.0)
+        self.assertAlmostEqual(curve["curve"][-1]["risk"], 1 / 3)
+
+    def test_negative_fault_detection_delay_rejected(self):
+        payload = {"records": [
+            {"record_id": "fault", "fault_injected": True, "fault_detected": True,
+             "fault_onset_time": 5, "detection_time": 4}
+        ]}
+        with self.assertRaises(ValueError):
+            evaluate_pirb(payload)
+
+    def test_geometric_dimension_rejects_mismatched_coordinates(self):
+        with self.assertRaises(ValueError):
+            evaluate_pirb({"records": [], "geometric_pairs": [
+                {"ground_truth": [0, 1], "prediction": [0]}
+            ]})
+
+
 if __name__ == "__main__":
     unittest.main()
