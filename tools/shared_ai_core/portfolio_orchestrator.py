@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed portfolio planner and evaluation utility for PUI89 Shared AI Core.
 
-This creates a 6 x 12 execution plan. It never downloads data, fetches weights,
+This creates a 6 x 12 execution plan keyed by canonical C/S/H/N/V/M topic IDs. It never downloads data, fetches weights,
 starts training, or treats a candidate as approved. Real execution requires
 explicit per-workstream D7 approval and locally verified D2-D6 asset manifests.
 """
@@ -12,18 +12,18 @@ from pathlib import Path
 from tools.shared_ai_core.asset_intake import validate_training_asset
 
 TOPIC_CONTRACTS = {
- "P01": {"family":"detection", "metrics":["precision","recall","f1","map50"], "unit":"object/frame"},
- "P02": {"family":"segmentation", "metrics":["mean_iou","dice","boundary_f1"], "unit":"pixel/instance"},
- "P03": {"family":"metric_3d", "metrics":["mae_m","rmse_m","abs_rel"], "unit":"metres"},
- "P04": {"family":"localization", "metrics":["translation_error_m","rotation_error_deg","success_rate"], "unit":"pose/trajectory"},
- "P05": {"family":"temporal_tracking", "metrics":["idf1","hota","id_switches"], "unit":"track/sequence"},
- "P06": {"family":"sensor_fusion", "metrics":["fusion_f1","timestamp_skew_ms","calibration_error"], "unit":"synchronized sensor event"},
- "P07": {"family":"uncertainty_ood", "metrics":["ece","ood_auroc","selective_risk"], "unit":"prediction/confidence"},
- "P08": {"family":"robustness", "metrics":["worst_group_score","relative_corruption_drop","failure_rate"], "unit":"condition/domain"},
- "P09": {"family":"physical_interaction", "metrics":["action_f1","contact_precision","unsafe_action_rate"], "unit":"action/event"},
- "P10": {"family":"safety_privacy", "metrics":["policy_violation_rate","privacy_leak_rate","safe_abstention_rate"], "unit":"policy event"},
- "P11": {"family":"data_integrity", "metrics":["provenance_completeness","duplicate_leakage_rate","split_leakage_rate"], "unit":"asset/sequence"},
- "P12": {"family":"system_outcomes", "metrics":["task_success_rate","latency_ms","failure_to_recover_rate"], "unit":"end-to-end task"},
+ "C01": {"family":"appearance_classification", "metrics":["macro_f1","balanced_accuracy","classwise_ece","abstention_coverage"], "unit":"appearance_group"},
+ "C02": {"family":"3d_localization", "metrics":["translation_error_m","reprojection_error_px","geometric_consistency","uncertainty_coverage"], "unit":"3d_position"},
+ "S01": {"family":"robot_conditioned_traversability", "metrics":["traversability_pr_auc","false_safe_rate","physics_violation_rate","risk_calibration_error"], "unit":"terrain_cell_or_path"},
+ "S02": {"family":"vibration_anomaly_attribution", "metrics":["event_f1","detection_delay_ms","cause_attribution_accuracy","anomaly_ece"], "unit":"event_or_sequence"},
+ "H01": {"family":"identity_free_occupancy", "metrics":["occupancy_f1","occupancy_mae","privacy_leak_rate","calibration_error"], "unit":"room_or_time_window"},
+ "H02": {"family":"sensor_fault_aware_hazard_evidence", "metrics":["hazard_precision","hazard_recall","lead_time_s","false_alert_rate","safe_abstention_rate"], "unit":"hazard_event"},
+ "N01": {"family":"luggage_handling_event_reconstruction", "metrics":["event_f1","event_time_error_ms","impact_exposure_mae","unknown_rate"], "unit":"handling_event"},
+ "N02": {"family":"privacy_preserving_travel_perception", "metrics":["free_space_iou","obstacle_ap","identity_leakage_rate","risk_coverage"], "unit":"scene_or_sequence"},
+ "V01": {"family":"vehicle_road_water_perception", "metrics":["hazard_f1","water_depth_mae","road_water_geometry_error","abstention_rate"], "unit":"road_scene_or_hazard"},
+ "V02": {"family":"asynchronous_fault_aware_vehicle_risk", "metrics":["risk_state_mae","timestamp_skew_ms","calibration_error","fault_detection_rate"], "unit":"time_aligned_vehicle_state"},
+ "M01": {"family":"rider_view_flood_depth_hazard", "metrics":["water_iou","depth_mae","road_profile_error","two_wheel_hazard_f1"], "unit":"rider_view_road_segment"},
+ "M02": {"family":"physics_guided_two_wheel_stability_anomaly", "metrics":["state_mae","anomaly_f1","detection_delay_ms","sensor_fault_misclassification_rate"], "unit":"vehicle_state_or_event"},
 }
 REQUIRED = ("d2_rights","d3_privacy","d4_integrity","d5_annotation","d6_split")
 def read_json(path):
