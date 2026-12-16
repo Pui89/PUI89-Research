@@ -204,3 +204,10 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English standard and topic matrix](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
 
 ใช้กับทั้ง 12 หัวข้อ: สร้าง label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction หรือ Pseudo-Labels ใช้เฉพาะค่าจากเซนเซอร์ เรขาคณิตที่สอบเทียบ กฎ deterministic สมการฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้ หากหลักฐานไม่พอให้เป็น UNKNOWN ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง label
+
+## ทะเบียนช่องว่างหลักและตัวติดตามการดำเนินงาน
+
+- [ตัวติดตามการดำเนินงานภาษาไทย](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.th.md) — ทะเบียนงานตามลำดับความสำคัญ สถานะหลักฐาน dependency เกณฑ์วิศวกรรมของผลิตภัณฑ์ทั้ง 6 และลำดับดำเนินการแบบไม่มีค่าใช้จ่าย
+- [English execution tracker](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.md).
+
+เอกสารนี้ต่อยอดจาก Six-Product Gap & Upgrade Register v1.0 ไม่ได้กล่าวอ้างว่างานที่วางแผนไว้ การทดสอบ การฝึกโมเดล prototype หรือการตรวจสอบผลิตภัณฑ์เสร็จสมบูรณ์แล้ว

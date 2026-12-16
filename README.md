@@ -222,3 +222,11 @@ All 12 topics use automatic labels only: no human annotation, manual correction 
 - [ภาษาไทย — มาตรฐานคุณภาพงานวิจัย Q1 ทั้ง 12 หัวข้อ](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.th.md)
 
 Defines ten publication-quality dimensions, topic-specific novelty/evaluation targets, leakage-resistant experiments, independent validation, R0–R4 maturity gates and the Founder-approved zero-human-labeling / zero-pseudo-label policy.
+
+
+## Master Gap Register — Execution Tracker
+
+- [English execution tracker](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.md) — evidence-based backlog, current status baseline, dependencies, product engineering gates and zero-cost next actions.
+- [ตัวติดตามการดำเนินงานภาษาไทย](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.th.md).
+
+This tracker supplements the existing Six-Product Gap & Upgrade Register v1.0. It does not claim that planned work, tests, training, physical prototypes or product validation are complete.
