@@ -17,7 +17,7 @@ Create one auditable intake path for six products and twelve workstreams. Each a
 1. Identify the exact asset, source owner and legal licensor; do not assume the uploader, researcher, repository or PI owns licensing authority.
 2. Preserve the original source URL, licence text/version, written permission and evidence that the licensor can grant the requested rights.
 3. Record separate permission for commercial training, fine-tuning, evaluation, deployment, derived models, redistribution and sublicensing. Unclear or silent terms are HOLD.
-4. Record asset origin, beneficial ownership/control chain, hosting and processing countries. Any unresolved China-origin/control/processing concern is HOLD under PUI89 policy.
+4. Record asset origin, beneficial ownership/control chain, hosting and processing countries. Lawful images, videos and raw datasets from any country, including China, may be considered when exact file-level commercial-use and AI-training rights pass. The China-origin/control exclusion applies to hardware, sensors, robotics, compute/components, AI models/weights, cloud/compute infrastructure and platform dependencies, not automatically to media origin.
 5. Review third-party rights, people/property releases, privacy, sensitive locations and data minimisation.
 6. Assign immutable asset hash and capture/session group. Keep all related frames from a capture group in one split.
 7. Only an authorized reviewer may change evidence status to PASS. Keep reviewer, date, evidence URI and limitations.
