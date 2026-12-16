@@ -1,8 +1,15 @@
-"""Task-specific CPU/GPU-agnostic PyTorch trainer adapters for PUI89.
+"""Legacy generic task-archetype adapters for PUI89 (not research topic IDs).
 
-The adapters define real losses and tensor contracts for P01-P10 and P12.
-P11 is intentionally a deterministic data-integrity audit, not a neural task.
-No model, weights, dataset, or third-party dependency is downloaded here.
+P01-P12 in this module are generic tensor/task archetype keys retained for
+backward-compatible adapter experiments. They are NOT the canonical research
+topic IDs C01/C02/S01/S02/H01/H02/N01/N02/V01/V02/M01/M02 and must never be
+used as topic identifiers or to infer a topic ground-truth contract. A
+verified topic-to-task adapter map is not yet implemented; canonical topics
+remain blocked from gradient training until target-specific adapters are
+explicitly mapped and tested.
+
+P11 is a deterministic data-integrity audit, not a neural task. No model,
+weights, dataset, or third-party dependency is downloaded here.
 """
 from __future__ import annotations
 from typing import Any
@@ -41,8 +48,13 @@ def _need(batch, key):
         raise TrainerContractError(f"batch missing required key: {key}")
     return batch[key]
 
-def task_loss(topic_id: str, outputs: dict, batch: dict):
-    """Return a scalar task-specific loss; model forward is performed by caller."""
+def task_loss(task_type_id: str, outputs: dict, batch: dict):
+    """Return a generic task-archetype loss, not a canonical topic loss.
+
+    task_type_id accepts legacy P01-P12 keys only. Canonical C/S/H/N/V/M
+    research IDs are unsupported until topic-specific adapters and GT contracts
+    are explicitly mapped and tested.
+    """
     torch, F = _torch()
     if topic_id == "P01":
         logits=_need(outputs,"class_logits"); boxes=_need(outputs,"boxes")
