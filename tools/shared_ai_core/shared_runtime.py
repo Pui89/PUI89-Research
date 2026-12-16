@@ -203,3 +203,36 @@ def safety_interlock(*, sensors_healthy: bool, watchdog_healthy: bool,
     if not command_valid:
         return SafetyDecision("SAFE_HOLD", False, "invalid_or_unverified_command", False)
     return SafetyDecision("PERMIT_REQUEST", True, "interlocks_clear_request_still_requires_hardware_authority", False)
+
+
+def evaluate_classification(y_true: Sequence[str], y_pred: Sequence[str],
+                            *, abstain_label: str = UNKNOWN) -> dict[str, Any]:
+    """Deterministic metrics for supplied ground truth; abstentions count against coverage."""
+    if len(y_true) != len(y_pred) or not y_true:
+        return {"status": "BLOCKED", "reason": "empty_or_length_mismatch"}
+    known = [(a, b) for a, b in zip(y_true, y_pred) if a != UNKNOWN]
+    if not known:
+        return {"status": "BLOCKED", "reason": "no_known_ground_truth"}
+    correct = sum(a == b for a, b in known)
+    answered = [(a, b) for a, b in known if b != abstain_label]
+    classes = sorted({a for a, _ in known} | {b for _, b in answered})
+    confusion = {a: {b: 0 for b in classes} for a in classes}
+    for a, b in known:
+        confusion.setdefault(a, {}).setdefault(b, 0)
+        confusion[a][b] += 1
+    per_class = {}
+    for c in classes:
+        tp = confusion.get(c, {}).get(c, 0)
+        fp = sum(confusion.get(other, {}).get(c, 0) for other in classes if other != c)
+        fn = sum(v for k, v in confusion.get(c, {}).items() if k != c)
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        per_class[c] = {"precision": precision, "recall": recall,
+                        "f1": 2*precision*recall/(precision+recall) if precision+recall else 0.0}
+    return {"status": "COMPUTED", "known_ground_truth_count": len(known),
+            "unknown_ground_truth_count": len(y_true)-len(known),
+            "coverage": len(answered)/len(known),
+            "accuracy_including_abstentions": correct/len(known),
+            "selective_accuracy": (sum(a == b for a,b in answered)/len(answered)) if answered else None,
+            "per_class": per_class, "confusion_matrix": confusion,
+            "independent_validation": False, "acceptance_criteria": "NOT_SET"}
