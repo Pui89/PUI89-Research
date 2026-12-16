@@ -25,7 +25,7 @@
     "label_status": {"enum":["pass","approved","verified"]},
     "privacy_review": {"enum":["pass","approved","verified"]},
     "product_id": {"enum":["coconut-harvest-ai","sentinel","ai-home","ai-nomad","global-suv","step-through-scooter"]},
-    "workstream_id": {"type":"string","pattern":"^P(0[1-9]|1[0-2])$"},
+    "workstream_id": {"type":"string","pattern":"^(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)$","description":"Canonical research topic ID. The legacy field name is retained for schema compatibility; it is not a 72-row product-topic workstream ID."},
     "asset_sha256": {"type":"string","pattern":"^[a-fA-F0-9]{64}$"},
     "capture_date": {"type":["string","null"],"format":"date"},
     "annotation_version": {"type":["string","null"]},
