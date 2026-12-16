@@ -525,3 +525,14 @@ All 12 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean 
 - [ ] Locked evaluation and ablations completed.
 - [ ] Failure analysis and limitations documented.
 - [ ] Independent validation and acceptance criteria passed.
+
+
+## PIRB — mandatory reliability evaluation for all 12 topics
+
+PUI89 adopts the Physical Intelligence Reliability Benchmark (PIRB) as the shared evaluation protocol for all six products and twelve research topics. PIRB is not a new product or research topic. Every topic must consider P1 perception accuracy, P2 physical consistency, P3 counterfactual consistency, P4 uncertainty calibration, P5 fault tolerance, P6 generalization and P7 recovery/abstention. Applicability exclusions require written justification.
+
+The companion specifications define metric formulas and topic-specific test mappings. Thresholds must be pre-registered per task; there is no universal cross-topic score. Synthetic GT must remain separate from physical evidence. No human annotation or pseudo-labels are allowed. UNKNOWN must be retained when evidence is insufficient. No PASS may be declared without executed tests and independent review.
+
+**PIRB status:** DOCUMENTED / PROPOSED. Benchmark implementation, test execution and independent validation are NOT YET VERIFIED.
+
+See the eight PIRB documents linked in the repository README under “Physical Intelligence Reliability Benchmark (PIRB)”.

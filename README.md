@@ -234,3 +234,17 @@ Defines ten publication-quality dimensions, topic-specific novelty/evaluation ta
 - [ตัวติดตามการดำเนินงานภาษาไทย](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.th.md).
 
 This tracker supplements the existing Six-Product Gap & Upgrade Register v1.0. It does not claim that planned work, tests, training, physical prototypes or product validation are complete.
+
+
+## Physical Intelligence Reliability Benchmark (PIRB)
+
+PIRB is the shared reliability-evaluation standard for all six products and twelve research topics; it is not a seventh product or a thirteenth topic. The documents below define seven reliability dimensions, topic/product mappings, metric rules, synthetic scenarios, fault/abstention tests and reproducibility requirements. **Status: DOCUMENTED / PROPOSED; benchmark implementation, experiments and independent validation are NOT YET VERIFIED. No PASS is claimed.**
+
+- [PIRB Master Specification](docs/q1-publication/PIRB_MASTER_SPECIFICATION.md)
+- [PIRB Seven-Dimension Test Protocol](docs/q1-publication/PIRB_7_DIMENSION_PROTOCOL.md)
+- [PIRB Mapping — 12 Topics](docs/q1-publication/PIRB_12_TOPIC_MAPPING.md)
+- [PIRB Profiles — 6 Products](docs/q1-publication/PIRB_6_PRODUCT_PROFILES.md)
+- [PIRB Metrics and Scoring](docs/q1-publication/PIRB_METRICS_AND_SCORING.md)
+- [PIRB Synthetic Test Scenarios](docs/q1-publication/PIRB_SYNTHETIC_TEST_SCENARIOS.md)
+- [PIRB Failure, Recovery and Abstention](docs/q1-publication/PIRB_FAILURE_AND_ABSTENTION.md)
+- [PIRB Reproducibility and Independent Validation](docs/q1-publication/PIRB_REPRODUCIBILITY_PROTOCOL.md)
