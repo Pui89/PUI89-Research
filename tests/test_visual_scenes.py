@@ -55,3 +55,29 @@ def test_N02_is_privacy_preserving_travel_environment_perception_not_terrain_ris
  assert all({"free_space_fraction","obstacle_position_camera_m","obstacle_velocity_camera_mps","camera_yaw_rad","occlusion_fraction"} <= x["inputs"].keys() for x in rec)
  assert all(x["inputs"]["identity_tracking_enabled"] is False for x in rec)
  assert all("mobility_failure" not in x["ground_truth"]["target"] for x in rec)
+
+
+def test_H02_visual_scene_contains_home_hazard_evidence_not_robot_navigation():
+ rec=generate_topic_records("H02",1,89)[0]
+ geo=json.loads(render_scene("H02",rec)["geometry.json"])
+ names={x["object_name"] for x in geo["objects"]}
+ assert "home_floor" in names
+ assert not any("planned_route" in x for x in names)
+ assert any("sensor" in x or "hazard" in x for x in names)
+
+def test_N01_visual_scene_represents_smart_luggage_and_contact_event():
+ rec=generate_topic_records("N01",1,89)[0]
+ geo=json.loads(render_scene("N01",rec)["geometry.json"])
+ names={x["object_name"] for x in geo["objects"]}
+ assert any(x.startswith("smart_suitcase_body_") for x in names)
+ assert "inertial_sensor_module" in names
+ if rec["inputs"]["contact_event"]:
+  assert "simulated_contact_impact_marker" in names
+
+def test_N02_visual_scene_uses_free_space_and_obstacle_geometry():
+ rec=generate_topic_records("N02",1,89)[0]
+ geo=json.loads(render_scene("N02",rec)["geometry.json"])
+ names={x["object_name"] for x in geo["objects"]}
+ assert "geometry_derived_free_space_region" in names
+ assert "travel_observer_platform" in names
+ assert "dynamic_obstacle" in names or "static_obstacle" in names
