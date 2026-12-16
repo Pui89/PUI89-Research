@@ -34,7 +34,8 @@ class IntakeHelperTests(unittest.TestCase):
         args.update(overrides)
         cmd=[sys.executable,str(SCRIPT),str(self.asset)]
         for key,value in args.items():
-            cmd.extend(["--"+key.replace("_","-"),str(value)])
+            flag="--topic-id" if key=="workstream_id" else "--"+key.replace("_","-")
+            cmd.extend([flag,str(value)])
         return subprocess.run(cmd,capture_output=True,text=True)
 
     def test_creates_record_with_hash_and_default_hold(self):
@@ -66,6 +67,11 @@ class IntakeHelperTests(unittest.TestCase):
         cmd_args=cmd.args
         cmd_args[1]=str(missing)
         result=subprocess.run(cmd_args,capture_output=True,text=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_product_topic_mismatch(self):
+        result=self.command(product_id="global-suv")
         self.assertNotEqual(result.returncode,0)
         self.assertFalse(self.output.exists())
 
