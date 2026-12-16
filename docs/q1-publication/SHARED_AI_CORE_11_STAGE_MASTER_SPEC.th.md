@@ -93,18 +93,21 @@ The following topic identities and titles are taken from the current 12-topic re
 
 | ID | Canonical research topic | Product |
 |---|---|---|
-| C01 | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features | Coconut Harvest AI |
-| C02 | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization | Coconut Harvest AI |
-| S01 | Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots | PUI89 Sentinel |
-| S02 | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection | PUI89 Sentinel |
-| H01 | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas | AI HOME |
-| H02 | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions | AI HOME |
-| N01 | Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant | AI NOMAD |
-| N02 | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots | AI NOMAD |
-| V01 | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence | PUI89 AI Global SUV |
-| V02 | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings | PUI89 AI Global SUV |
-| M01 | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment | AI Step-Through Scooter |
-| M02 | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers | AI Step-Through Scooter |
+| C01 | Automatic Coconut Appearance-Group Classification under Visual Variations | Coconut Harvest AI |
+| C02 | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | Coconut Harvest AI |
+| S01 | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | PUI89 Sentinel |
+| S02 | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | PUI89 Sentinel |
+| H01 | Privacy-Preserving Identity-Free Occupancy Estimation | AI HOME |
+| H02 | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment | AI HOME |
+| N01 | Luggage Handling-Event Reconstruction from Multimodal Sensor Data | AI NOMAD |
+| N02 | Privacy-Preserving Context-Aware Travel Environment Perception | AI NOMAD |
+| V01 | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | PUI89 AI Global SUV |
+| V02 | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | PUI89 AI Global SUV |
+| M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | AI Step-Through Scooter |
+| M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | AI Step-Through Scooter |
+
+
+**Canonical identity control (17 December 2026):** This mapping is governed by `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`. Topic IDs, product ownership, canonical titles and scientific scope must match that registry. Earlier N01/N02 wheel–terrain definitions (compact four-wheel mobile assistant / four-wheel outdoor robot) are **DEPRECATED LEGACY SCOPE** and are not active AI NOMAD topics. Active AI NOMAD scope is luggage handling-event reconstruction (N01) and privacy-preserving travel environment perception (N02). Do not reuse legacy wheel–terrain datasets, labels, hypotheses or metrics for N01/N02 without a separately approved scope change.
 
 ## 5. Stage applicability matrix
 
