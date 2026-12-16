@@ -57,6 +57,8 @@ class Config:
     max_delay_seconds: float = 8.0
     stale_threshold_seconds: float = 5.0
     clock_skew_seconds: float = 1.5
+    timestamp_fault_rate: float = 0.02
+    packet_interval_seconds: float = 1.0
     retry_attempts: int = 1
     retry_success_rate: float = 0.50
     seed: int = 89
@@ -68,12 +70,12 @@ class Config:
             raise ValueError("retry_attempts must be >= 0")
         for name in ("packet_loss_rate", "outage_rate", "duplicate_rate",
                      "corruption_rate", "missing_field_rate",
-                     "out_of_range_rate", "retry_success_rate"):
+                     "out_of_range_rate", "retry_success_rate", "timestamp_fault_rate"):
             value = getattr(self, name)
             if not 0 <= value <= 1:
                 raise ValueError(f"{name} must be between 0 and 1")
         for name in ("max_delay_seconds", "stale_threshold_seconds",
-                     "clock_skew_seconds"):
+                     "clock_skew_seconds", "packet_interval_seconds"):
             if getattr(self, name) < 0:
                 raise ValueError(f"{name} must be >= 0")
 
@@ -124,7 +126,7 @@ def simulate_project(project: str, config: Config) -> tuple[list[dict[str, Any]]
 
     for sequence in range(config.packets_per_project):
         counters["sent"] += 1
-        event_time = start + timedelta(seconds=sequence * 60)
+        event_time = start + timedelta(seconds=sequence * config.packet_interval_seconds)
         if rng.random() < config.outage_rate:
             counters["outage_drops"] += 1
             delivered = False
@@ -141,7 +143,7 @@ def simulate_project(project: str, config: Config) -> tuple[list[dict[str, Any]]
         if not delivered:
             counters["lost"] += 1
             events.append({
-                "project": project, "sequence": sequence, "event": "LOST",
+                "project": project, "sequence": sequence, "event": "LOST", "out_of_order": False,
                 "event_timestamp": event_time.isoformat(), "arrival_delay_seconds": "",
                 "duplicate": False, "timestamp_valid": True, "payload_hash_valid": "",
                 "missing_fields": "", "invalid_fields": "", "stale": "",
@@ -151,10 +153,11 @@ def simulate_project(project: str, config: Config) -> tuple[list[dict[str, Any]]
 
         delay = round(rng.uniform(0, config.max_delay_seconds), 3)
         delays.append(delay)
-        received_timestamp = event_time + timedelta(
-            seconds=rng.uniform(-config.clock_skew_seconds, config.clock_skew_seconds)
-        )
-        timestamp_valid = abs((received_timestamp - event_time).total_seconds()) <= config.clock_skew_seconds
+        skew = rng.uniform(-config.clock_skew_seconds, config.clock_skew_seconds)
+        if rng.random() < config.timestamp_fault_rate:
+            skew += rng.choice((-1, 1)) * (config.clock_skew_seconds + 2.0)
+        received_timestamp = event_time + timedelta(seconds=skew)
+        timestamp_valid = abs(skew) <= config.clock_skew_seconds
         payload = make_payload(project, rng)
 
         if rng.random() < config.missing_field_rate:
@@ -165,10 +168,9 @@ def simulate_project(project: str, config: Config) -> tuple[list[dict[str, Any]]
             payload[field] = round(high + max(1.0, abs(high) * 0.25), 3)
 
         expected_hash = payload_hash(payload)
-        hash_valid = True
         if rng.random() < config.corruption_rate:
             payload["__simulated_corruption__"] = True
-            hash_valid = payload_hash(payload) == expected_hash
+        hash_valid = payload_hash(payload) == expected_hash
 
         missing, invalid = validate_payload(project, payload)
         stale = delay > config.stale_threshold_seconds
@@ -184,7 +186,7 @@ def simulate_project(project: str, config: Config) -> tuple[list[dict[str, Any]]
         counters["invalid_timestamps"] += int(not timestamp_valid)
 
         record = {
-            "project": project, "sequence": sequence, "event": "RECEIVED",
+            "project": project, "sequence": sequence, "event": "RECEIVED", "out_of_order": False,
             "event_timestamp": received_timestamp.isoformat(),
             "arrival_delay_seconds": delay, "duplicate": duplicate,
             "timestamp_valid": timestamp_valid, "payload_hash_valid": hash_valid,
@@ -196,6 +198,18 @@ def simulate_project(project: str, config: Config) -> tuple[list[dict[str, Any]]
             duplicate_record = dict(record)
             duplicate_record["event"] = "DUPLICATE"
             events.append(duplicate_record)
+
+    delivered = [event for event in events if event["event"] in {"RECEIVED", "DUPLICATE"}]
+    delivered.sort(key=lambda event: (
+        datetime.fromisoformat(event["event_timestamp"]).timestamp()
+        + float(event["arrival_delay_seconds"])
+    ))
+    highest_sequence = -1
+    for event in delivered:
+        if event["sequence"] < highest_sequence:
+            event["out_of_order"] = True
+        highest_sequence = max(highest_sequence, event["sequence"])
+    counters["out_of_order_events"] = sum(int(event["out_of_order"]) for event in delivered)
 
     sent = counters["sent"]
     summary = {
@@ -260,6 +274,7 @@ def main() -> None:
     parser.add_argument("--max-delay", type=float, default=8.0)
     parser.add_argument("--stale-after", type=float, default=5.0)
     parser.add_argument("--clock-skew", type=float, default=1.5)
+    parser.add_argument("--timestamp-fault", type=float, default=0.02)
     parser.add_argument("--retries", type=int, default=1)
     parser.add_argument("--retry-success", type=float, default=0.50)
     parser.add_argument("--output", default="reports/pui89_lorawan_v3")
@@ -271,13 +286,14 @@ def main() -> None:
         out_of_range_rate=args.out_of_range, max_delay_seconds=args.max_delay,
         stale_threshold_seconds=args.stale_after, clock_skew_seconds=args.clock_skew,
         retry_attempts=args.retries, retry_success_rate=args.retry_success,
-        seed=args.seed,
+        timestamp_fault_rate=args.timestamp_fault, seed=args.seed,
     )
     result = run(config, args.output)
     for row in result["summaries"]:
         print(f"{row['project']}: delivery={row['delivery_rate_pct']}%, "
               f"lost={row['lost']}, stale={row['stale_packets']}, "
-              f"missing={row['missing_field_packets']}, invalid={row['out_of_range_packets']}")
+              f"missing={row['missing_field_packets']}, invalid={row['out_of_range_packets']}, "
+              f"out_of_order={row['out_of_order_events']}")
     print("Reports written:", result["packets_csv"], result["summary_csv"], result["summary_json"])
     print("Evidence status: SIMULATED_NOT_HARDWARE_TEST")
 
