@@ -34,6 +34,11 @@ Every generated record must retain: source scene/sequence ID, seed, generator ve
 - Model names below are candidates for study, not approved dependencies or proof of suitability. Verify each model's current license, commercial-use rights, AI-training/adaptation terms, provenance, origin/control and hardware requirements before use.
 - No paid API, paid cloud/GPU, paid service, purchase or Kaggle dependency. Prefer deterministic Python/OpenCV/scikit-learn and local simulation first.
 
+
+
+## 1.4 Topic identity correction and source of truth
+The canonical 12-topic product mapping is 2 topics per product. For AI NOMAD, the active identities are **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** and **N02 — Privacy-Preserving Context-Aware Travel Environment Perception**. The former wheel–terrain interaction and traversability/mobility-failure definitions previously present under N01/N02 are **deprecated legacy scope**, not active AI NOMAD topics. They must not be used to select AI NOMAD datasets, ground truth, models, metrics or manuscripts. This correction changes topic identity/scope only; it does not imply implementation, training, testing, novelty clearance or validation. See `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` for the portfolio-wide source of truth.
+
 ### 1.3 Evidence states
 `PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
 
@@ -266,72 +271,74 @@ A low simulated collision rate is not a safety guarantee. Safe-hold is the defau
 
 # 5. AI NOMAD — Four-Wheel Mobile Assistant
 
-## N01 — Adaptive Wheel–Terrain Interaction
+## N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
 
-**Research question:** Can wheel/motor/IMU signals and terrain context estimate wheel slip and mobility changes under varying surface and payload conditions?
-
-### Method
-1. Simulate smooth, grass, gravel, soil, wet and deformable surfaces with controlled slope and payload.
-2. Log wheel angular speed, wheel radius, body linear velocity, motor current/torque, IMU and optional RGB/depth.
-3. Define slip ratio using a documented convention, e.g. longitudinal slip based on wheel peripheral speed and ground-relative body speed. Handle near-zero denominator and reverse motion explicitly; mark undefined cases `UNKNOWN`.
-4. Derive ground-relative velocity from simulator state as GT; do not substitute wheel odometry for true body velocity.
-5. Establish physics formula and threshold baselines; compare regression/classification models and TCN/LSTM/GRU.
-6. Fuse wheel speed, motor current and IMU first; add visual features only if they improve generalization.
-7. Evaluate unseen terrain, payload, tyre radius and sensor calibration shifts.
-8. Keep slip estimation separate from traction-control actuation.
-
-### Automatic ground truth
-Simulator wheel angular velocity, effective wheel radius, body velocity and declared slip-ratio equation; retain surface and payload parameters.
-
-### Model candidates
-Physics-based wheel dynamics; TCN/LSTM/GRU; sensor fusion; DINOv2; Depth Pro/DPT for optional terrain context; Random Forest/XGBoost baselines; Kumo-Anomaly as an optional anomaly baseline after rights review.
-
-### Evaluation
-- Slip MAE/RMSE and thresholded slip F1.
-- Error by terrain, slope and payload.
-- Odometry drift relative to simulator ground truth.
-- Route completion and mobility interruptions in simulation.
-- Calibration/abstention under unknown terrain and sensor faults.
-
-### Ablations
-Wheel speed only; wheel+IMU; wheel+motor current; full telemetry; with/without vision; known vs unseen payload/terrain.
-
-### Main risks / controls
-Slip equations differ by wheel configuration and operating regime. Publish the exact convention. Simulator contact/friction assumptions must be stress-tested. Do not claim real-world traction performance from simulation.
-
-## N02 — Traversability and Mobility-Failure Prediction
-
-**Research question:** Can terrain geometry, friction assumptions and vehicle state predict traversability and mobility failure while separating safe, risky and unknown terrain?
+**Research question:** Can time-aligned inertial and handling telemetry reconstruct luggage handling events and quantify impact exposure across orientation, payload and transport conditions, without treating impact as proof of physical damage?
 
 ### Method
-1. Generate procedural terrain with slopes, loose gravel, grass, mud-like surfaces, wet patches, steps, edges, ruts and gaps.
-2. Vary friction, compliance, wheel radius, ground clearance, payload, centre of mass and drive limits.
-3. Generate terrain maps, slope, roughness, clearance and simulator mobility/failure states.
-4. Define failure events deterministically: wheel stall, sustained excessive slip, chassis contact, inability to progress or simulator-defined immobilization. Version the thresholds.
-5. Compare geometry/physics rules, Random Forest/XGBoost and temporal models.
-6. Use DINOv2/DETR and depth/point-cloud processing only where visual terrain cues add value beyond geometry.
-7. Produce safe/risky/unknown states with calibrated abstention; false-safe errors receive priority.
-8. Benchmark target edge hardware only after software accuracy and package reproducibility are established.
+1. Build a procedural rigid-body luggage model with declared dimensions, mass distribution, payload, wheel/contact configuration and sensor mounting.
+2. Simulate controlled handling sequences: rolling, lifting, set-down, tilt, drop-like contact events, vibration, stacking/contact and transport transitions. Keep event classes operationally defined and physically bounded.
+3. Log simulator pose, linear/angular velocity, acceleration, contact state/impulse, wheel state where applicable, payload and synthetic IMU streams with timestamps, noise, bias, dropout and mounting transforms.
+4. Derive event GT directly from simulator contact/state transitions and deterministic event rules. Derive impact exposure descriptors (time, direction, impulse/acceleration bands) from source state; undefined or ambiguous cases are `UNKNOWN`.
+5. Compare threshold/rule baselines and classical models before TCN/LSTM/GRU temporal models. Split by episode, payload configuration and handling sequence to prevent leakage.
+6. Evaluate event segmentation/reconstruction and exposure estimation separately. Do not infer confirmed damage from impact telemetry.
+7. Test counterfactual changes in payload, orientation, impact direction/magnitude, sensor location and missing/delayed samples.
+8. Treat any physical damage endpoint as out of scope until independently measured physical damage GT and an approved test protocol exist.
 
 ### Automatic ground truth
-Terrain geometry, slope, friction parameters, clearance and simulator mobility/failure state. Friction is known simulator configuration, not directly observable truth in real images.
+Simulator rigid-body state, contact events/impulses, acceleration and angular velocity, payload/configuration metadata, sensor transforms and versioned deterministic handling-event rules. An impact event or exposure score is not a damage label.
 
 ### Model candidates
-DINOv2; DETR/D-FINE; Depth Pro/DPT; TCN/LSTM; XGBoost/Random Forest; physics-based mobility model; point-cloud processing.
+Physics/rule event detector; threshold baselines; Random Forest/XGBoost; TCN/temporal CNN; LSTM/GRU; time-series change-point methods.
 
 ### Evaluation
-- Traversability macro-F1/AP and per-condition metrics.
-- False-safe rate.
-- Stuck-event precision/recall/F1 and detection lead time.
-- Calibration and unknown coverage.
-- Robustness to unseen terrain, payload and friction.
-- Edge latency, memory and power only on named target hardware.
+- Event macro-F1, precision/recall and event-boundary timing error.
+- Impact-event onset/duration error and impulse/exposure MAE/RMSE where defined.
+- Event reconstruction error by orientation, payload and sensor placement.
+- Calibration, UNKNOWN coverage and selective risk.
+- Robustness to sensor bias, dropout, delay and unseen handling sequences.
+- Episode-level reproducibility and deterministic replay.
 
 ### Ablations
-Geometry-only vs visual vs fused; physics-only vs learned; temporal vs static; nominal vs perturbed friction and payload.
+IMU-only vs IMU+wheel/contact telemetry; threshold vs learned temporal model; single-axis vs full inertial signals; nominal vs shifted sensor placement; known vs held-out payload/orientation; clean vs faulty streams.
 
 ### Main risks / controls
-Mobility failure is configuration-dependent. No single traversability label applies to every robot. Simulated friction is not a measured real-world coefficient.
+Simulated impact exposure does not establish actual luggage damage, durability or airline handling outcomes. Keep event detection, exposure quantification and physical damage assessment as three separate concepts. No damage claims without independent physical measurements.
+
+## N02 — Privacy-Preserving Context-Aware Travel Environment Perception
+
+**Research question:** Can a mobile luggage assistant estimate free space and dynamic-obstacle motion in travel environments while minimizing identity-bearing information and exposing uncertainty under crowding, occlusion and context shifts?
+
+### Method
+1. Generate travel scenes such as terminals, stations, corridors, lifts, sidewalks and boarding/queue areas with static obstacles, moving agents, luggage, signs and varied lighting/crowd density.
+2. Emit scene geometry, camera pose, obstacle positions/velocities, free-space maps, visibility/occlusion and synchronized optional depth/range sensor states.
+3. Define task outputs as free space, obstacle geometry and short-horizon motion/conflict estimates. Exclude face recognition, identity classification, demographic inference, persistent person IDs and re-identification.
+4. Derive labels from simulator geometry and agent states. Use episode-local simulator identity only to calculate motion continuity GT; never expose persistent identity as a model target.
+5. Establish geometry/occupancy and constant-velocity prediction baselines before detector/segmentation and temporal models. Compare privacy-minimized representations against task-appropriate baselines.
+6. Evaluate privacy-utility trade-offs using a declared threat model and measurable leakage probes; do not equate absence of an identity head with zero leakage.
+7. Inject occlusion, crowd-density changes, camera motion, lighting shifts, sensor dropout and asynchronous timestamps.
+8. Include UNKNOWN/abstention when free space or obstacle motion is not sufficiently observable. Keep perception outputs separate from actuator control and safety certification.
+
+### Automatic ground truth
+Simulator free-space geometry, obstacle positions/velocities, camera pose, visibility/occlusion and sensor states. Episode-local IDs are retained only in the evaluator's GT process and are not training targets.
+
+### Model candidates
+Geometry/occupancy baselines; OpenCV and point-cloud processing; DETR/D-FINE; SAM 2.1; DINOv2; ByteTrack only as an optional within-episode anonymous tracking baseline; constant-velocity, TCN/LSTM motion prediction.
+
+### Evaluation
+- Free-space IoU and obstacle precision/recall/AP.
+- Dynamic-obstacle velocity/trajectory error and prediction horizon coverage.
+- Collision/near-miss proxy metrics in simulation, reported separately from physical safety.
+- Privacy leakage under the declared attacker/threat model and representation-retention audit.
+- Calibration, UNKNOWN/abstention coverage and selective risk.
+- Robustness by crowd density, occlusion, lighting, layout and sensor faults.
+
+### Ablations
+Raw vs privacy-minimized inputs; geometry-only vs visual vs fused; static vs temporal prediction; anonymous within-episode tracking vs no tracking; nominal vs crowded/occluded scenes; synchronized vs delayed sensors.
+
+### Main risks / controls
+Privacy-preserving robot navigation already has relevant prior art; the contribution must be specific to the mobile luggage-assistant travel context and measured jointly across free-space/dynamic-obstacle utility, uncertainty and identity leakage. Do not claim zero privacy risk or general novelty in privacy-preserving navigation.
+
 
 ---
 
@@ -490,7 +497,7 @@ A simplified simulator may omit tyre dynamics, rider behaviour and road interact
 The order below maximizes reuse while preserving topic-specific validity.
 
 1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
-2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01/N02 wheel-terrain; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
+2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage handling-event reconstruction; N02 privacy-preserving travel perception; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
 3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
 4. **Classical/physics baselines:** run before pretrained model candidates.
 5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
