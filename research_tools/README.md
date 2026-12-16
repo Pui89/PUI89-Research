@@ -66,7 +66,7 @@ It currently provides:
 - deterministic analytic box-CAD ground truth (synthetic geometry only);
 - explicit visible/occluded-axis metadata and UNKNOWN handling;
 - dimensional MAE/RMSE/bias and optional false-accept accounting;
-- conservative image metadata/scale evidence gate (does not inspect image pixels);
+- conservative image metadata/scale evidence gate (does not inspect image pixels);\n- coplanar reference-scale calibration and in-plane span estimation with first-order uncertainty (not full camera calibration);
 - grouped split-leakage audit by CAD family, hash and source ID;
 - empirical predicted-error-bound coverage summary;
 - source-rights gate and inspection records that never promote predictions to ground truth.
