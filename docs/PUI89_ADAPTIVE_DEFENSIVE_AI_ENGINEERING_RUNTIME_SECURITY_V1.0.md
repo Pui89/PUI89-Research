@@ -155,11 +155,13 @@ Use the labels **PROPOSED → DISCOVERED → SCREENED → APPROVED → IMPLEMENT
 ## 13. Current implementation status
 
 - Architecture and policy: **DOCUMENTED** by this change.
-- Runtime adapters: **NOT IMPLEMENTED**.
-- Model router and model registry integration: **NOT IMPLEMENTED**.
-- Asset allowlist and approval service: **NOT IMPLEMENTED**.
-- Synthetic security fixtures and automated tests: **NOT IMPLEMENTED**.
-- Live telemetry, patch verification and product integration: **NOT TESTED / NOT YET VERIFIED**.
+- Offline defensive runtime validator (caller-supplied telemetry only): **IMPLEMENTED** in `tools/security/defensive_runtime.py`.
+- Authorization helper: **IMPLEMENTED**; default-deny, expiry, asset match and read-only operation checks.
+- Observation integrity/provenance/time validation, conflict reporting and secret redaction: **IMPLEMENTED**.
+- Advisory-only remediation proposal type and evidence SHA-256 helper: **IMPLEMENTED**.
+- Unit-test suite (synthetic fixtures): **IMPLEMENTED; NOT YET EXECUTED**.
+- Model router, live telemetry adapters, persistent asset registry and automated patch verification: **NOT IMPLEMENTED**.
+- Test execution, live telemetry, patch verification and product integration: **NOT TESTED / NOT YET VERIFIED**.
 - Security effectiveness, physical safety and certification: **NOT CLAIMED**.
 
 ## 14. References
