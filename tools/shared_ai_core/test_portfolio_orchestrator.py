@@ -3,19 +3,26 @@ import json
 from tools.shared_ai_core.portfolio_orchestrator import build_plan, evaluate_scalar_records, asset_ready, d7_ready
 
 class PortfolioOrchestratorTests(unittest.TestCase):
+    def test_canonical_topic_contracts_are_complete(self):
+        from tools.shared_ai_core.portfolio_orchestrator import TOPIC_CONTRACTS
+        expected={"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"}
+        self.assertEqual(set(TOPIC_CONTRACTS), expected)
+        self.assertTrue(all(item["metrics"] for item in TOPIC_CONTRACTS.values()))
+
     def test_fail_closed_without_assets_or_approval(self):
-        registry={"workstreams":[{"workstream_id":"PR01-P01","product_id":"PR01","topic_id":"P01",
+        registry={"workstreams":[{"workstream_id":"WS-01-C01","product_id":"Coconut Harvest AI","topic_id":"C01",
           "model_adapter_status":"REGISTERED","trainer_status":"IMPLEMENTED","model_candidate_status":"APPROVED"}]}
         plan=build_plan(registry)
         self.assertEqual(plan["workstreams"],1)
         self.assertEqual(plan["trainable_workstreams"],0)
         self.assertEqual(plan["rows"][0]["training_status"],"BLOCKED")
+        self.assertEqual(plan["rows"][0]["pipeline_family"],"appearance_classification")
 
     def test_d7_is_scoped_to_workstream(self):
         approval={"approval_id":"D7-1","approver":"Founder","approved_at_utc":"2026-12-13T00:00:00Z",
-                  "approved_workstreams":["PR01-P01"]}
+                  "approved_workstreams":["WS-01-C01"]}
         self.assertTrue(d7_ready(approval,"PR01-P01")[0])
-        self.assertFalse(d7_ready(approval,"PR01-P02")[0])
+        self.assertFalse(d7_ready(approval,"WS-01-C02")[0])
 
     def test_scalar_regression_metrics(self):
         result=evaluate_scalar_records([{"y_true":1,"y_pred":2},{"y_true":3,"y_pred":3}],"regression")
