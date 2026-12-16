@@ -2,7 +2,7 @@ import unittest
 from single_image_3d import (
     EvidenceError, assess_image_evidence, audit_split_leakage,
     build_inspection_record, evaluate_dimensions, generate_box_ground_truth,
-    reliability_report,
+    reliability_report, render_box_ppm, calibrate_planar_scale, measure_planar_span,
 )
 
 
@@ -18,6 +18,13 @@ class GroundTruthTests(unittest.TestCase):
     def test_hidden_axis_is_not_claimed_observable(self):
         row = generate_box_ground_truth(cad_id="c", family_id="f", dimensions_mm={"x": 1, "y": 2, "z": 3}, visible_axes=("x", "y"))
         self.assertEqual(row["occluded_axes"], ["z"])
+
+    def test_synthetic_ppm_render_is_deterministic(self):
+        dims = {"x": 30, "y": 20, "z": 10}
+        a = render_box_ppm(dims, width=64, height=64)
+        b = render_box_ppm(dims, width=64, height=64)
+        self.assertEqual(a, b)
+        self.assertTrue(a.startswith("P3\n64 64\n255\n"))
 
     def test_invalid_camera_elevation_rejected(self):
         with self.assertRaises(EvidenceError):
@@ -47,6 +54,13 @@ class MetricsTests(unittest.TestCase):
         result = assess_image_evidence(blur_score=2, clipping_fraction=0, occlusion_fraction=0, calibrated_scale_mm_per_pixel=None, image_width_px=640, image_height_px=480)
         self.assertFalse(result["absolute_dimensions_supported"])
         self.assertTrue(result["relative_geometry_only"])
+
+    def test_planar_scale_calibration_and_measurement(self):
+        calibration = calibrate_planar_scale(known_length_mm=20, measured_pixels=100)
+        measured = measure_planar_span(measured_pixels=50, mm_per_pixel=calibration["mm_per_pixel"], scale_uncertainty_mm_per_pixel=calibration["standard_uncertainty_mm_per_pixel"])
+        self.assertAlmostEqual(measured["length_mm"], 10.0)
+        self.assertEqual(measured["measurement_scope"], "planar_in_image_only")
+        self.assertEqual(measured["hidden_or_depth_axis"], "UNKNOWN")
 
     def test_reliability_coverage(self):
         result = reliability_report([0.2, 0.1], [0.0, 0.3])
