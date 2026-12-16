@@ -6,6 +6,8 @@ See the [Six-Project Technology Baseline & Model Map](TECHNOLOGY_BASELINE_AND_MO
 
 Each study must first establish that its question is genuinely unresolved in the current literature. The candidate titles below are working titles only.
 
+> **LEGACY STUDY BLUEPRINTS — SUPERSEDED (17 December 2026):** Several working titles and data/annotation assumptions in this file predate the canonical 12-topic registry. Do not use these blueprints to define active research questions, GT, datasets or experiments. Use [Canonical Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md), and current [Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). In particular, C01 is appearance-group classification only; AI NOMAD N01/N02 are luggage handling-event reconstruction and privacy-preserving travel perception. Human annotation, manual correction and pseudo-labels are prohibited.
+
 ## 01 — Coconut Harvest AI
 
 **Working title:** Leakage-resistant, uncertainty-aware coconut maturity assessment from orchard imagery under field variation.
