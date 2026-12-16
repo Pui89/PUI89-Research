@@ -85,6 +85,16 @@ The checker verifies the registry, the 12 topic records, 72 portfolio workstream
 - Legacy founder D7 approval IDs such as `PR01-P01` are not automatically mapped to current canonical workstream IDs. A scope migration does not carry training authorization forward; new D7 approval must explicitly name the canonical workstream after D2–D6 and model readiness gates pass.
 - Legacy asset schema keys `d5_annotation` and `annotation_version` are retained for compatibility only; their active meaning must be deterministic Ground Truth provenance/validation, never human annotation or pseudo-label approval.
 
+
+### Synthetic visual-scene scope correction (PR #162)
+
+The draft visual-synthetic-scene branch `research/visual-synthetic-scenes-12topics-clean-20261217` was checked against this Registry. Its original H02 and N01/N02 definitions were inconsistent with the canonical scope. The branch has now been corrected:
+- H02 uses sensor-fault-aware multimodal home-hazard evidence, not indoor robot navigation.
+- N01 uses smart-luggage handling events, contact impulses and time-aligned inertial measurements; impact is not damage proof.
+- N02 uses privacy-preserving travel free-space and dynamic-obstacle geometry; identity persistence is disabled.
+- Scene geometry and regression tests were updated; generator version advanced to 0.2.0.
+- PR #162 remains DRAFT. Tests remain NOT YET EXECUTED; no training authorization or real-world validation is granted.
+
 ## 7. Public website synchronization
 
 Website changes are staged in the separate branch `feat/canonical-12-topic-alignment-20261217`; the website `main` branch remains unchanged. These changes are NOT YET PUBLISHED to the live website.
