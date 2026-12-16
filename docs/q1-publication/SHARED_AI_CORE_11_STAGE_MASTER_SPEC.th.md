@@ -106,8 +106,7 @@ The following topic identities and titles are taken from the current 12-topic re
 | M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | AI Step-Through Scooter |
 | M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | AI Step-Through Scooter |
 
-
-**Canonical identity control (17 December 2026):** This mapping is governed by `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`. Topic IDs, product ownership, canonical titles and scientific scope must match that registry. Earlier N01/N02 wheel–terrain definitions (compact four-wheel mobile assistant / four-wheel outdoor robot) are **DEPRECATED LEGACY SCOPE** and are not active AI NOMAD topics. Active AI NOMAD scope is luggage handling-event reconstruction (N01) and privacy-preserving travel environment perception (N02). Do not reuse legacy wheel–terrain datasets, labels, hypotheses or metrics for N01/N02 without a separately approved scope change.
+**Canonical identity control (17 December 2026):** The topic table above is synchronized to `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`. The previous N01/N02 wheel–terrain definitions and older topic titles are superseded and must not be used for active dataset, GT, experiment or publication planning. See the registry's AI NOMAD correction/migration record. Research questions and experiment-level definitions are governed by `PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md` and the Version 1.1 topic protocols.
 
 ## 5. Stage applicability matrix
 
