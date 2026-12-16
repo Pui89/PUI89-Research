@@ -21,7 +21,7 @@ class PortfolioOrchestratorTests(unittest.TestCase):
     def test_d7_is_scoped_to_workstream(self):
         approval={"approval_id":"D7-1","approver":"Founder","approved_at_utc":"2026-12-13T00:00:00Z",
                   "approved_workstreams":["WS-01-C01"]}
-        self.assertTrue(d7_ready(approval,"PR01-P01")[0])
+        self.assertTrue(d7_ready(approval,"WS-01-C01")[0])
         self.assertFalse(d7_ready(approval,"WS-01-C02")[0])
 
     def test_scalar_regression_metrics(self):
@@ -50,7 +50,7 @@ class PortfolioOrchestratorTests(unittest.TestCase):
         self.assertIn("quarantine_root_missing",reason)
 
     def test_plan_records_no_execution_when_no_approved_assets_or_weights(self):
-        registry={"workstreams":[{"workstream_id":"PR01-P01","product_id":"PR01","topic_id":"P01",
+        registry={"workstreams":[{"workstream_id":"WS-01-C01","product_id":"Coconut Harvest AI","topic_id":"C01",
           "model_adapter_status":"IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED",
           "trainer_status":"IMPLEMENTED_SOURCE_NOT_RUNTIME_VERIFIED","weights_status":"NONE_APPROVED",
           "model_candidate_status":"CONDITIONAL_NOT_APPROVED"}]}
@@ -60,7 +60,7 @@ class PortfolioOrchestratorTests(unittest.TestCase):
         self.assertFalse(plan["real_evaluation_started"])
 
     def test_weights_must_be_approved_before_training(self):
-        registry={"workstreams":[{"workstream_id":"PR01-P01","product_id":"PR01","topic_id":"P01",
+        registry={"workstreams":[{"workstream_id":"WS-01-C01","product_id":"Coconut Harvest AI","topic_id":"C01",
           "model_adapter_status":"REGISTERED","weights_status":"NONE_APPROVED","trainer_status":"IMPLEMENTED",
           "model_candidate_status":"APPROVED"}]}
         plan=build_plan(registry)
@@ -81,7 +81,7 @@ class PortfolioOrchestratorTests(unittest.TestCase):
           "approved_at_utc":"2026-12-13","workstreams":[
             {"workstream_id":"PR01-P01","approval":"D7_APPROVED_CONDITIONAL_ON_D2_D6_AND_MODEL_READINESS"}]}
         self.assertTrue(d7_ready(approval,"PR01-P01")[0])
-        self.assertFalse(d7_ready(approval,"PR01-P02")[0])
+        self.assertFalse(d7_ready(approval,"WS-01-C01")[0])
 
 if __name__=="__main__": unittest.main()
 
