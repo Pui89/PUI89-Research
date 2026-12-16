@@ -48,18 +48,27 @@ def _objects(code, inputs, seed):
   a=[_rect(0,0,96,72,3,2,"room_plane"),_circle(48,35,12,2,4,"anonymous_person"),
      _rect(41,24,14,13,1.9,10,"synthetic_sensitive_action_region")]
  elif code=="H02":
-  a=[_rect(0,0,96,72,5,2,"indoor_floor"),
-     _rect(42,48,12,12,1.0,3,"mobile_robot_footprint"),
-     _circle(48,22,8,2.0,4,"moving_person"),
-     _rect(8,28,18,10,2.5,5,"static_obstacle"),
-     _rect(27,8,42,3,3,8,"planned_route_segment")]
+  a=[_rect(0,0,96,72,5,2,"home_floor"),
+     _rect(8,10,22,12,1.4,5,"water_leak_region"),
+     _circle(72,18,8,1.8,4,"smoke_or_air_hazard_region"),
+     _rect(58,45,18,12,1.2,7,"electrical_sensor_evidence"),
+     _rect(36,8,10,8,1.5,7,"temperature_sensor_evidence"),
+     _rect(14,48,12,8,1.6,7,"humidity_sensor_evidence")]
  elif code=="N01":
-  a=[_rect(0,0,96,72,3,2,"terrain_surface"),_rect(35,25,26,22,1.1,3,"nomad_chassis"),
-     _circle(34,27,7,1.3,1,"left_wheel"),_circle(62,27,7,1.3,1,"right_wheel"),
-     _circle(34,47,7,1.3,1,"rear_left_wheel"),_circle(62,47,7,1.3,1,"rear_right_wheel")]
+  a=[_rect(0,0,96,72,4,2,"travel_surface"),
+     _rect(30,24,36,26,1.2,1,"smart_suitcase_body"),
+     _circle(33,51,4,1.3,3,"suitcase_wheel_left"),
+     _circle(63,51,4,1.3,3,"suitcase_wheel_right"),
+     _rect(44,12,8,12,1.1,7,"inertial_sensor_module"),
+     _rect(27,21,5,8,1.4,5,"contact_sensor_left"),
+     _rect(64,21,5,8,1.4,5,"contact_sensor_right")]
  elif code=="N02":
-  a=[_rect(0,0,96,72,4,2,"terrain_surface"),_rect(35,28,26,18,1.2,3,"nomad_chassis"),
-     _circle(20,20,9,2,5,"terrain_obstacle"),_rect(68,8,12,48,2.2,5,"narrow_clearance_obstacle")]
+  a=[_rect(0,0,96,72,8,2,"travel_environment_floor"),
+     _rect(0,0,96,12,5,8,"visible_free_space_region"),
+     _rect(38,30,20,18,2.0,3,"travel_observer_platform"),
+     _circle(18,28,8,3.2,5,"dynamic_obstacle_a"),
+     _circle(76,20,7,3.8,5,"dynamic_obstacle_b"),
+     _rect(5,56,24,8,2.8,10,"privacy_sensitive_visual_region")]
  elif code=="V01":
   a=[_rect(0,0,96,72,15,2,"road_surface"),_rect(42,48,14,17,1.2,3,"ego_vehicle"),
      _rect(40,8,16,12,12,4,"tracked_road_hazard"),_rect(0,33,96,7,13,6,"water_or_low_friction_band")]
