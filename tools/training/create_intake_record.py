@@ -36,7 +36,7 @@ def main():
     parser.add_argument("asset", type=Path, help="Existing local file; never uploaded or copied")
     parser.add_argument("--sample-id", required=True)
     parser.add_argument("--product-id", required=True, choices=sorted(PRODUCTS))
-    parser.add_argument("--topic-id", "--workstream-id", dest="workstream_id", required=True, choices=sorted(CANONICAL_TOPIC_IDS), help="Canonical research topic ID (e.g. C01); --workstream-id is a deprecated alias")
+    parser.add_argument("--topic-id", "--workstream-id", dest="topic_id", required=True, choices=sorted(CANONICAL_TOPIC_IDS), help="Canonical research topic ID (e.g. C01); --workstream-id is a deprecated alias")
     parser.add_argument("--source-url", required=True)
     parser.add_argument("--source-owner", required=True)
     parser.add_argument("--licence-name", required=True)
@@ -53,7 +53,7 @@ def main():
     for label, value in (("source-url", args.source_url), ("rights-evidence-url", args.rights_evidence_url)):
         if not is_http_url(value):
             parser.error(f"--{label} must be a valid HTTP(S) URL")
-    if args.product_id != TOPIC_PRODUCTS[args.workstream_id]:
+    if args.product_id != TOPIC_PRODUCTS[args.topic_id]:
         parser.error(f"topic {args.workstream_id} belongs to product {TOPIC_PRODUCTS[args.workstream_id]}, not {args.product_id}")
     if args.output.exists():
         parser.error("output already exists; refusing to overwrite")
