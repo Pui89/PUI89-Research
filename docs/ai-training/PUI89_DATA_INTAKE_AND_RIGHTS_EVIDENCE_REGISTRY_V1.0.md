@@ -2,7 +2,7 @@
 
 **Status: IMPLEMENTED INTAKE SCAFFOLD / NO DATA APPROVED**
 
-> **CANONICAL SCOPE UPDATE — 17 December 2026:** This v1.0 intake document contains legacy P01–P12 routing. Active topic IDs and product scopes are governed by [Canonical 12-Topic Registry](../q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). Historical P01–P12 identifiers are not aliases for current C/S/H/N/V/M IDs. Use the topic IDs below for new intake records. Current policy prohibits human annotation, manual correction and pseudo-labels.
+> **CANONICAL SCOPE UPDATE — 17 December 2026:** This v1.0 intake document contains legacy P01–P12 routing. Active topic IDs and product scopes are governed by [Canonical 12-Topic Registry](../q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). Historical P01–P12 identifiers are not aliases for current C/S/H/N/V/M IDs. Use the topic IDs below for new intake records. Current policy prohibits human annotation, manual correction and pseudo-labels. Legacy schema fields such as d5_annotation and annotation_version mean deterministic Ground Truth provenance/generator validation only; they do not authorize human annotation.
 
 ## Objective
 Create one auditable intake path for six products and twelve workstreams. Each asset remains HOLD until written commercial rights, provenance, privacy/consent, ownership/control and processing-location evidence is reviewed. Approval of media rights is separate from approval to derive deterministic ground truth.
