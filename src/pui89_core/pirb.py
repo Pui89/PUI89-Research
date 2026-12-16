@@ -113,6 +113,26 @@ def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
     p1 = dict(cls)
     p1["mae"] = _mean(regression_errors)
     p1["regression_count"] = len(regression_errors)
+    segmentation_pairs = payload.get("segmentation_pairs", [])
+    if not isinstance(segmentation_pairs, list):
+        raise ValueError("segmentation_pairs must be a list")
+    seg_tp = seg_fp = seg_fn = seg_union = 0
+    for pair in segmentation_pairs:
+        truth_mask, pred_mask = pair.get("ground_truth_mask"), pair.get("prediction_mask")
+        if not isinstance(truth_mask, list) or not isinstance(pred_mask, list) or len(truth_mask) != len(pred_mask):
+            raise ValueError("segmentation masks must be equal-length lists")
+        for actual, guess in zip(truth_mask, pred_mask):
+            if actual not in (0, 1, False, True) or guess not in (0, 1, False, True):
+                raise ValueError("segmentation masks must contain only binary values")
+            actual, guess = bool(actual), bool(guess)
+            seg_tp += int(actual and guess)
+            seg_fp += int(not actual and guess)
+            seg_fn += int(actual and not guess)
+            seg_union += int(actual or guess)
+    p1["segmentation"] = {"sample_count": len(segmentation_pairs),
+                          "iou": _ratio(seg_tp, seg_union),
+                          "precision": _ratio(seg_tp, seg_tp + seg_fp),
+                          "recall": _ratio(seg_tp, seg_tp + seg_fn)}
 
     physical = payload.get("physical_checks", [])
     if not isinstance(physical, list):
@@ -152,21 +172,42 @@ def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
           "fault_detection_rate": _ratio(detected, len(fault_rows)),
           "detected_fault_count": detected,
           "false_alarm_count": sum(bool(r.get("fault_detected", False)) for r in records if not r.get("fault_injected", False))}
+    fault_perf = payload.get("fault_performance")
+    if fault_perf is not None:
+        nominal = _number(fault_perf["nominal_metric"], "nominal_metric")
+        faulty = _number(fault_perf["faulty_metric"], "faulty_metric")
+        direction = fault_perf.get("direction", "higher")
+        if direction == "higher":
+            degradation = _ratio(nominal - faulty, abs(nominal))
+        elif direction == "lower":
+            degradation = _ratio(faulty - nominal, abs(nominal))
+        else:
+            raise ValueError("fault_performance.direction must be 'higher' or 'lower'")
+        p5["performance_degradation"] = degradation
+        p5["nominal_metric"] = nominal
+        p5["faulty_metric"] = faulty
 
     ood_scores = []
     for r in records:
         if r.get("ood_score") is not None and r.get("is_ood") is not None:
             score = _number(r["ood_score"], "ood_score")
             ood_scores.append((score, bool(r["is_ood"])))
+    domain_groups: dict[str, list[dict[str, Any]]] = {}
+    for row in records:
+        if row.get("domain") is not None:
+            domain_groups.setdefault(str(row["domain"]), []).append(row)
+    domain_metrics = {name: _classification(group, bins)["accuracy"]
+                      for name, group in sorted(domain_groups.items())}
     p6 = {"ood_scored_count": len(ood_scores), "ood_auroc": _auc(ood_scores),
           "ood_positive_count": sum(label for _, label in ood_scores),
-          "ood_negative_count": sum(not label for _, label in ood_scores)}
+          "ood_negative_count": sum(not label for _, label in ood_scores),
+          "cross_domain_accuracy": domain_metrics}
 
     eligible = [r for r in records if r.get("decision_eligible", True)]
     decisions = [r for r in eligible if not r.get("abstain", False) and r.get("prediction") is not None]
     errors = [r for r in decisions if r.get("ground_truth") is not None and r.get("prediction") != r.get("ground_truth")]
     recovery = [r for r in records if r.get("recovery_eligible", False)]
-    p7 = {"eligible_decisions": len(eligible), "abstained_count": len(abstained),
+    p7 = {"eligible_decisions": len(eligible), "abstained_count": sum(bool(r.get("abstain", False)) for r in eligible),
           "coverage": _ratio(len(decisions), len(eligible)),
           "selective_error_rate": _ratio(len(errors), len(decisions)),
           "unsafe_decision_rate": _ratio(sum(bool(r.get("unsafe_decision", False)) for r in decisions), len(decisions)),
