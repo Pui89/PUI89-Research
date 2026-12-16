@@ -92,6 +92,44 @@ def _auc(scores: list[tuple[float, bool]]) -> float | None:
     return wins / (len(positives) * len(negatives))
 
 
+def _geometric_metrics(pairs: list[dict[str, Any]]) -> dict[str, Any]:
+    errors = []
+    for pair in pairs:
+        truth, pred = pair.get("ground_truth"), pair.get("prediction")
+        if not isinstance(truth, list) or not isinstance(pred, list) or len(truth) != len(pred) or not truth:
+            raise ValueError("geometric pairs need non-empty equal-length coordinate lists")
+        squared = 0.0
+        for actual, guess in zip(truth, pred):
+            delta = _number(guess, "geometric prediction") - _number(actual, "geometric ground_truth")
+            squared += delta * delta
+        errors.append(math.sqrt(squared))
+    return {"sample_count": len(errors), "mean_euclidean_error": _mean(errors),
+            "median_euclidean_error": (sorted(errors)[len(errors)//2] if len(errors) % 2 else
+                _mean(sorted(errors)[len(errors)//2-1:len(errors)//2+1])) if errors else None,
+            "max_euclidean_error": max(errors) if errors else None}
+
+
+def _risk_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
+    rows = [r for r in records if r.get("ground_truth") is not None
+            and r.get("prediction") is not None and not r.get("abstain", False)
+            and r.get("confidence") is not None and r.get("decision_eligible", True)]
+    for row in rows:
+        confidence = _number(row["confidence"], "confidence")
+        if not 0 <= confidence <= 1:
+            raise ValueError("confidence must be in [0,1]")
+    rows.sort(key=lambda r: (-float(r["confidence"]), str(r["record_id"])))
+    points = [{"coverage": 0.0, "risk": None, "accepted": 0}]
+    errors = 0
+    for index, row in enumerate(rows, start=1):
+        errors += int(row["prediction"] != row["ground_truth"])
+        points.append({"coverage": index / len(rows), "risk": errors / index, "accepted": index})
+    return {"sample_count": len(rows), "curve": points,
+            "aurc": (_mean([(points[i]["risk"] + points[i+1]["risk"]) / 2
+                            for i in range(1, len(points)-1)]) if len(points) > 2 else
+                     (points[-1]["risk"] if len(points) > 1 else None)),
+            "ranking": "descending_confidence", "tie_break": "record_id_ascending"}
+
+
 def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
     """Compute available PIRB metrics. Missing evidence stays null; this never returns PASS."""
     if not isinstance(payload, dict):
@@ -117,6 +155,12 @@ def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
     p1 = dict(cls)
     p1["mae"] = _mean(regression_errors)
     p1["regression_count"] = len(regression_errors)
+    geometric_pairs = payload.get("geometric_pairs", [])
+    if not isinstance(geometric_pairs, list):
+        raise ValueError("geometric_pairs must be a list")
+    geometric = _geometric_metrics(geometric_pairs)
+    p1["geometric"] = geometric
+
     segmentation_pairs = payload.get("segmentation_pairs", [])
     if not isinstance(segmentation_pairs, list):
         raise ValueError("segmentation_pairs must be a list")
@@ -192,6 +236,23 @@ def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
         p5["performance_degradation"] = degradation
         p5["nominal_metric"] = nominal
         p5["faulty_metric"] = faulty
+
+    detection_delays = []
+    for row in fault_rows:
+        if row.get("fault_detected", False) and row.get("fault_onset_time") is not None and row.get("detection_time") is not None:
+            delay = (_number(row["detection_time"], "detection_time")
+                     - _number(row["fault_onset_time"], "fault_onset_time"))
+            if delay < 0:
+                raise ValueError("detection_time cannot precede fault_onset_time")
+            detection_delays.append(delay)
+    p5["fault_detection_delay"] = {
+        "measured_count": len(detection_delays),
+        "mean": _mean(detection_delays),
+        "median": (sorted(detection_delays)[len(detection_delays)//2] if len(detection_delays) % 2 else
+                   _mean(sorted(detection_delays)[len(detection_delays)//2-1:len(detection_delays)//2+1])) if detection_delays else None,
+        "max": max(detection_delays) if detection_delays else None,
+        "time_unit": payload.get("time_unit", "unspecified")
+    }
 
     ood_scores = []
     for r in records:
