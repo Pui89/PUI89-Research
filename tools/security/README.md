@@ -36,3 +36,23 @@ from defensive_runtime import assess_observations, AssetAuthorization
 Code and tests are added, but execution in the repository's CI or a maintainer's
 local environment is not claimed by this commit. The module is a first offline
 foundation, not a complete monitoring product or security certification.
+
+## Deterministic detection policy
+
+`detection_policy.py` evaluates caller-supplied event records against declarative,
+exact-match rules. A match produces a finding marked `REVIEW_REQUIRED` with
+`automated_action=NONE`. Unmatched or malformed events remain `INCOMPLETE`;
+they are never interpreted as proof that an asset is safe.
+
+The rule format contains exactly `rule_id`, `event_type`, `expected_value`,
+`severity`, and `description`. It does not accept shell commands, expressions,
+scripts, remediation instructions, or arbitrary executable content.
+
+Run both test modules from this directory:
+
+```bash
+python -m unittest -v
+```
+
+The detection policy and its tests are committed as source only. They have not
+been executed in CI or claimed as passing.
