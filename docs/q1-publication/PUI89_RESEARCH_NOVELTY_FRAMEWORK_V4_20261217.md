@@ -314,3 +314,12 @@ The strategy prioritizes defensible speed, independent topic claims, parallel wo
 - Corrected AI NOMAD mapping: N01 = luggage handling-event reconstruction; N02 = privacy-preserving context-aware travel perception.
 - Legacy AI NOMAD wheel–terrain definitions previously assigned to N01/N02 are deprecated and must not be used as current AI NOMAD research topics.
 - This is a documentation/taxonomy correction only. G1 remains HOLD for all 12 topics; no novelty, implementation, training, testing, independent validation or physical validation is claimed.
+
+
+## 14. Authoritative research alignment and supersession note
+
+- [Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) controls product ownership, topic IDs, titles and scope boundaries.
+- [12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) controls the current RQ, hypothesis, independent interventions, automatic GT, primary metrics and falsification criteria.
+- [12-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) Version 1.1 contains the current operational methods for all 12 topics.
+- Any older V4 topic wording that implies AI NOMAD wheel–terrain topics, quadruped recovery-state prediction as S02's primary target, indoor navigation/safe-hold as H02's primary target, road-hazard warning-only as V02's target, or generic two-wheel world-model prediction as M02's target is superseded by the registry, alignment matrix and Version 1.1 protocol.
+- This supersession is a scope correction only. It does not clear novelty or mark G1–G8 complete. G1 remains HOLD for all 12.
