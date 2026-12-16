@@ -33,6 +33,12 @@ Never infer a one-to-one mapping between legacy P01–P12 values and the active 
 - Synthetic, third-party real data and future PUI89 physical sensor data must remain separate evidence classes.
 - Dataset discovery, file download, rights approval, GT approval, training approval and model validation are separate gates.
 
+## Canonical topic-level dataset requirements
+
+Use `PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` for active topic-level modality, calibration, deterministic-GT, grouping/split and rights-gate requirements. It contains one row per canonical topic. The older P01–P12 matrix remains archived and must not be used for new intake.
+
+All 12 current synthetic visual prototypes are schematic fixtures only, not training-ready data. Real-data intake remains NOT DISCOVERED OR RIGHTS APPROVED until individual assets pass the file-level rights, provenance, privacy and SHA-256 gates.
+
 ## Current machine-readable source
 
 `tools/shared_ai_core/portfolio_12x6.json` is the current 12-topic / 72-workstream portfolio index. Validate its identity consistency with:
