@@ -2,6 +2,8 @@
 **Version:** 1.0 | **Date:** 2026-12-09  
 **Status:** IMPLEMENTED — planning and evidence architecture; NOT training or product validation
 
+> **ARCHIVED / SUPERSEDED FOR ACTIVE RESEARCH SCOPE (17 December 2026):** This 9 December P01–P12 portfolio snapshot is retained for historical traceability only. Its topic titles, N01/N02 wheel–terrain direction, maturity/annotation assumptions and product-topic mapping are not the current canonical 12-topic framework. Do not use it to define active datasets, GT, experiments or manuscripts. Use [Canonical 12-Topic Registry](../q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](../q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and current [Research Protocols](../q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). Historical P01–P12 IDs must not be silently equated with current C/S/H/N/V/M IDs.
+
 ## 1. Executive scope
 This document consolidates the six authoritative products and the twelve canonical research directions P01–P12 recovered from the existing PUI89 Twelve-Workstream Research Execution Blueprint. The attached 72-cell CSV records each product against every research topic. It is an applicability matrix, **not** a claim that PUI89 has 72 papers or 72 trained models.
 
