@@ -367,3 +367,44 @@ def measure_planar_span(
         "measurement_scope": "planar_in_image_only",
         "hidden_or_depth_axis": "UNKNOWN",
     }
+
+
+
+PRODUCT_POLICIES = {
+    "coconut_harvest_ai": {
+        "allowed": {"synthetic_geometry", "visible_size_shape", "gripper_cutter_component_inspection"},
+        "blocked": {"biological_maturity", "harvest_readiness", "cultivar_identity", "hidden_defect_confirmation"},
+    },
+    "pui89_sentinel": {
+        "allowed": {"visible_robot_component_inspection", "synthetic_terrain_geometry"},
+        "blocked": {"traversability_proof_from_single_image", "structural_integrity_confirmation", "hidden_terrain_geometry"},
+    },
+    "ai_home": {
+        "allowed": {"identity_free_object_geometry", "visual_change_geometry"},
+        "blocked": {"resident_identification", "sensitive_profiling", "safety_decision_from_reconstruction"},
+    },
+    "ai_nomad": {
+        "allowed": {"visible_chassis_wheel_inspection", "synthetic_obstacle_geometry"},
+        "blocked": {"autonomous_motion_authorization", "wheel_terrain_dynamics_proof"},
+    },
+    "pui89_ai_global_suv": {
+        "allowed": {"visible_vehicle_component_inspection", "cad_deviation_research"},
+        "blocked": {"safety_critical_part_release", "autonomous_vehicle_control"},
+    },
+    "ai_step_through_scooter": {
+        "allowed": {"visible_scooter_component_inspection", "cad_deviation_research"},
+        "blocked": {"safety_critical_part_release", "autonomous_vehicle_control"},
+    },
+}
+
+
+def check_product_claim(product_id: str, claim_type: str) -> Dict[str, Any]:
+    """Apply the six-product research boundary; never grants product approval."""
+    policy = PRODUCT_POLICIES.get(product_id)
+    if policy is None:
+        return {"status": "BLOCKED", "reason": "unknown_product_id", "product_approval": False}
+    if claim_type in policy["blocked"]:
+        return {"status": "BLOCKED", "reason": "explicitly_out_of_scope_or_unsafe_claim", "product_approval": False}
+    if claim_type in policy["allowed"]:
+        return {"status": "RESEARCH_SCOPE_ALLOWED", "reason": "research_only_not_product_release", "product_approval": False}
+    return {"status": "HOLD", "reason": "claim_type_not_in_allowlist", "product_approval": False}
