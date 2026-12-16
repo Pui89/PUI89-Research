@@ -7,7 +7,7 @@ from __future__ import annotations
 import hashlib, json, random
 from pathlib import Path
 from typing import Any
-from .topic_generators import TOPIC_PRODUCTS, generate_topic_records, canonical_jsonl
+from .topic_generators import TOPIC_PRODUCTS, generate_topic_records
 
 WIDTH, HEIGHT = 96, 72
 PALETTE = {
