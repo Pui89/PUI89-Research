@@ -20,6 +20,23 @@ For tests:
 python -m unittest discover -s tests -p 'test_pirb*.py'
 ```
 
+## Generate deterministic synthetic fixtures
+
+Generate all 12 topic bundles (default 120 cases per topic):
+
+```bash
+python -m pui89_core.pirb_scenarios --topic all --samples 120 --seed 89 --output reports/pirb_synthetic
+```
+
+Generate one topic and compute its metrics:
+
+```bash
+python -m pui89_core.pirb_scenarios --topic S01 --samples 120 --seed 89 --output reports/pirb_synthetic/s01.json
+python -m pui89_core.pirb reports/pirb_synthetic/s01.json --output reports/pirb_synthetic/s01_metrics.json
+```
+
+A fixed seed produces reproducible fixtures. Ground truth comes from an explicit synthetic class schedule and generated coordinate geometry. Predictions are a deliberately simple toy baseline, not an AI model. The generator is not a physics simulator; generated files are not research evidence.
+
 ## Evidence input
 The JSON bundle contains:
 - `records`: unique `record_id`, independent `ground_truth`, model `prediction`, optional `confidence` and class `probabilities`; optional fault, OOD, abstention, unsafe-decision and recovery fields.
