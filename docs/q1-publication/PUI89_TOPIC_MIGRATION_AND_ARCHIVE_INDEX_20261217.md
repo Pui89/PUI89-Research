@@ -93,4 +93,14 @@ Updated website files on that branch:
 - `PUI89_AI_CORE_LEVEL_12_CONFORMANCE.md` — corrected rollout scope from seven to six active products and updated domain evidence boundaries.
 - `data/product-details-v2/coconut.json` — replaced maturity claims with observable appearance-group language.
 
+
+Additional public product pages and assets synchronized on website branch `feat/canonical-12-topic-alignment-20261217`:
+- `coconut.html` / `coconut-th.html` — corrected C01 to observable appearance groups; removed pseudo-label/human-annotation instructions; clarified that appearance is not biological maturity or harvest readiness.
+- `nomad.html` / `nomad-th.html` — added N01/N02 canonical research scope; clarified wheel/chassis mobility is product engineering, not the active N01/N02 paper scope.
+- `sentinel.html` / `sentinel-th.html` — added S01/S02 canonical scope and corrected NOMAD product identity references.
+- `home.html` / `home-th.html` — added H01/H02 canonical scope.
+- `ai-global-suv.html` / `ai-global-suv-th.html` — added V01/V02 canonical scope.
+- `ai-robot-motorcycle.html` / `ai-robot-motorcycle-th.html` — added M01/M02 canonical scope and replaced the superseded M02 working title.
+- Coconut SVG workflow/assessment assets and `data/product-details-v2/coconut.json` — changed maturity/annotation language to appearance-group and deterministic-GT language.
+
 The website branch requires review and a pull request before any change reaches `main` or the published website. No PR, merge or deployment was performed.
