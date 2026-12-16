@@ -1,31 +1,29 @@
-"""Tests for the 12-route synthetic-only smoke benchmark."""
+"""Tests for the canonical task-contract smoke check; no model training is run."""
 import unittest
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_all_synthetic_smoke import run_smoke
+from .run_canonical_task_contract_smoke import run_smoke
 
-class AllWorkstreamSmokeTests(unittest.TestCase):
+class CanonicalTaskContractSmokeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = run_smoke()
+        cls.report=run_smoke()
 
-    def test_registry_has_twelve_routes(self):
-        self.assertEqual(self.report["registry_workstreams"], 12)
+    def test_registry_has_twelve_canonical_topics(self):
+        self.assertEqual(self.report["registry_topics"],12)
+        self.assertEqual(self.report["topics_passed"],12)
+        self.assertEqual(self.report["topics_failed"],0,self.report["failures"])
 
-    def test_all_routes_complete(self):
-        self.assertEqual(self.report["routes_passed"], 12, self.report["failures"])
-        self.assertEqual(self.report["routes_failed"], 0)
-
-    def test_every_route_has_test_metrics(self):
+    def test_every_topic_has_a_contract(self):
+        self.assertEqual(len(self.report["results"]),12)
         for result in self.report["results"]:
-            self.assertIn("test", result["metrics"])
-            self.assertGreaterEqual(result["samples"]["test"], 2)
-            self.assertEqual(result["status"], "SYNTHETIC_SMOKE_PASS")
+            self.assertEqual(result["status"],"CONTRACT_PRESENT")
+            self.assertTrue(result["required_modalities"])
+            self.assertTrue(result["ground_truth_source"])
 
-    def test_report_disclaims_product_validation(self):
-        self.assertEqual(self.report["report_type"], "SYNTHETIC_ONLY_NOT_PRODUCT_VALIDATION")
-        self.assertTrue(self.report["limitations"])
+    def test_smoke_check_never_trains_or_authorizes(self):
+        self.assertEqual(self.report["report_type"],"CANONICAL_TASK_CONTRACT_SMOKE_NOT_TRAINING")
+        self.assertFalse(self.report["training_started"])
+        self.assertFalse(self.report["training_authorized"])
+        self.assertTrue(all(x["adapter_status"]=="NOT_IMPLEMENTED" for x in self.report["results"]))
 
-if __name__ == "__main__":
+if __name__=="__main__":
     unittest.main()
