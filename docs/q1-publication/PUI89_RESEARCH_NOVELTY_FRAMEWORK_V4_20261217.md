@@ -288,3 +288,12 @@ The following companion artifacts extend V4 beyond novelty into research complet
 - [Topic Dependency and Risk Register](PUI89_TOPIC_DEPENDENCY_AND_RISK_REGISTER_20261217.md) — shared infrastructure dependencies, topic collision controls and risk-record requirements.
 
 **Initial status:** these portfolio-control documents are DOCUMENTED/ADDED. All 180 requirement cells and 96 gate cells intentionally start as NOT_ASSESSED. The commit does not claim literature review completion, dataset rights approval, training, experiment execution, independent validation or physical product validation.
+
+
+## 11. G1 literature review artifacts
+
+- [G1 Literature Review Protocol](PUI89_G1_LITERATURE_REVIEW_PROTOCOL_20261217.md)
+- [G1 Preliminary Literature Screen — 12 Topics](PUI89_G1_PRELIMINARY_LITERATURE_SCREEN_12_TOPICS_20261217.md)
+- [G1 Topic Status CSV](PUI89_G1_TOPIC_STATUS_20261217.csv)
+
+The preliminary screen found close prior art across multiple topics. G1 remains HOLD for all 12 pending systematic/full-text review and closest-work comparison. No novelty claim is confirmed.
