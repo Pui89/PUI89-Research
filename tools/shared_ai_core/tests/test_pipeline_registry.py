@@ -6,6 +6,7 @@ from tools.shared_ai_core.pipeline_registry import (
 
 class PipelineRegistryTests(unittest.TestCase):
     def test_scope_is_72(self):
+        self.assertEqual(TOPICS, ("C01", "C02", "S01", "S02", "H01", "H02", "N01", "N02", "V01", "V02", "M01", "M02"))
         self.assertEqual(workstream_count(), 72)
         self.assertEqual(len(list(iter_workstreams())), 72)
 
@@ -32,7 +33,9 @@ class PipelineRegistryTests(unittest.TestCase):
     def test_all_topics_have_valid_family_routes(self):
         for topic in TOPICS:
             self.assertTrue(families_for_topic(topic))
-        self.assertIn("PF-01", families_for_topic("P05"))
+        self.assertIn("PF-01", families_for_topic("C01"))
+        self.assertIn("PF-04", families_for_topic("C02"))
+        self.assertIn("PF-06", families_for_topic("N01"))
         with self.assertRaises(KeyError):
             families_for_topic("P13")
 
