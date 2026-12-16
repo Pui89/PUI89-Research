@@ -281,6 +281,8 @@ def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
           "recovery_eligible_count": len(recovery),
           "recovery_success_rate": _ratio(sum(bool(r.get("recovery_success", False)) for r in recovery), len(recovery))}
 
+    p7["risk_coverage"] = _risk_coverage(records)
+
     return {
         "benchmark": "PUI89-PIRB",
         "benchmark_version": "0.1.0",
