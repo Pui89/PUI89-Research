@@ -12,7 +12,7 @@ class PipelineFamily:
 
 FAMILIES: Tuple[PipelineFamily, ...] = (
     PipelineFamily("PF-01", "video", 1, ("video", "timestamps", "metadata"), ("verified_frames", "clip_index", "decode_report")),
-    PipelineFamily("PF-02", "segmentation", 1, ("image_or_frame", "ontology", "annotation"), ("mask", "polygon", "boundary_metrics")),
+    PipelineFamily("PF-02", "segmentation", 1, ("image_or_frame", "ontology", "deterministic_gt_contract"), ("mask", "polygon", "boundary_metrics")),
     PipelineFamily("PF-03", "temporal", 1, ("ordered_frames", "timestamps", "detections"), ("tracks", "events", "temporal_metrics")),
     PipelineFamily("PF-04", "depth", 2, ("depth_map_or_stereo", "intrinsics", "extrinsics"), ("metric_depth", "point_projection", "geometry_metrics")),
     PipelineFamily("PF-05", "lidar", 2, ("point_cloud", "timestamps", "calibration"), ("validated_cloud", "registration", "3d_metrics")),
