@@ -6,6 +6,10 @@
 
 ## 1. Executive decision
 
+**Canonical topic authority:** [PUI89 Canonical 12-Topic Research Registry](q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) and [Topic Migration and Legacy Archive Index](q1-publication/PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md) supersede all earlier title and topic mappings in this planning register.
+
+
+
 Preserve the six-product portfolio and twelve research-topic allocation. Do not create a seventh product or additional research slots to accommodate platform capabilities. Build reusable foundations once, then specialize by product. The principal bottlenecks are evidence quality, rights-cleared data, research reproducibility, product acceptance criteria, physical test readiness and traceability between research outputs and product requirements.
 
 ## 2. Existing work inventory — avoid duplication
