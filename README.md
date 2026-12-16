@@ -96,6 +96,7 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Global Real-World Media Intake & AI Training Policy v2.0](docs/GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md) — corrected quarantine-first intake, commercial training-rights gates, zero-China-origin/control screening, privacy, real-media verification and train eligibility.
 - [Global Real-World Dataset Candidate Register — Wave 01](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md) — global leads and explicit PASS/HOLD/REJECT decisions; not an acquired-data inventory. — worldwide source discovery, image rights, annotation, leakage-resistant splits and train/test gates.
 - [Monthly & Annual Research Status](docs/q1-publication/RESEARCH_STATUS_AND_MONTHLY_LOG.md) — dated portfolio snapshot, evidence status and reporting templates.
+- [Shared AI Core — Unified 11-Stage Research & Engineering Methodology (Thai)](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md) — canonical 11-stage workflow, 12-topic mapping, rights/safety gates, registries and evidence requirements.
 - [Shared AI Core Integration](docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md) — pinned contract snapshots, PUI89 model governance and Thai-language evaluation requirements.
 - [Experiment Record Template](docs/q1-publication/EXPERIMENT_RECORD_TEMPLATE.md) — versioned record for every experiment.
 - [Research Experiment JSON Schema](schemas/research-experiment.schema.json) — machine-readable experiment record.
