@@ -19,6 +19,7 @@ Active IDs: C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02.
 | `PUI89_6_PRODUCT_12_TOPIC_DATA_NEEDS_MATRIX_V1.0.csv` | ARCHIVED | Old P01–P12 product-topic map. Every row is marked archived and points to the canonical registry. Do not use for new intake. |
 | `PUI89_72_WORKSTREAM_INTAKE_MATRIX_v1.0.csv` | LEGACY GENERIC CAPABILITY MATRIX | Its P01–P12 values mean generic pipeline capability dimensions (detection, segmentation, geometry, temporal, etc.), not the current research-topic IDs. Extra columns explicitly mark this distinction. |
 | `PUI89_72_WORKSTREAM_INTAKE_MATRIX_v1.0.csv` workstream IDs | LEGACY | WS-xx-Pxx rows describe generic product/capability intake slots; they are not canonical 72 research workstreams. Use `tools/shared_ai_core/portfolio_12x6.json` for the current 72 product-topic workstreams. |
+| `schemas/PUI89_ASSET_INTAKE_v1.0.schema.json` and `tools/intake/validate_asset_manifest.py` | ARCHIVED LEGACY | Accept P01–P12 only. Do not use for active intake; use `schemas/dataset_manifest.schema.json` and `tools/training/validate_dataset_manifest.py`, which enforce canonical topic IDs and product ownership. |
 
 Never infer a one-to-one mapping between legacy P01–P12 values and the active C/S/H/N/V/M IDs. A valid mapping must be derived from each canonical topic's input/output contract, GT source, dataset needs and evaluation protocol.
 
