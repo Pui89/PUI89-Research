@@ -54,7 +54,7 @@ def main():
         if not is_http_url(value):
             parser.error(f"--{label} must be a valid HTTP(S) URL")
     if args.product_id != TOPIC_PRODUCTS[args.topic_id]:
-        parser.error(f"topic {args.workstream_id} belongs to product {TOPIC_PRODUCTS[args.workstream_id]}, not {args.product_id}")
+        parser.error(f"topic {args.topic_id} belongs to product {TOPIC_PRODUCTS[args.topic_id]}, not {args.product_id}")
     if args.output.exists():
         parser.error("output already exists; refusing to overwrite")
 
@@ -77,7 +77,8 @@ def main():
         "label_status": "hold",
         "privacy_review": "hold",
         "product_id": args.product_id,
-        "workstream_id": args.workstream_id,
+        "topic_id": args.topic_id,
+        "workstream_id": args.topic_id,
         "asset_sha256": sha256_file(args.asset)
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
