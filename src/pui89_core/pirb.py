@@ -1,0 +1,210 @@
+"""Dependency-free PIRB metrics engine. Computes metrics; never certifies a system PASS."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+
+def _number(value: Any, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{name} must be a finite number")
+    return float(value)
+
+
+def _ratio(numerator: float, denominator: float) -> float | None:
+    return numerator / denominator if denominator else None
+
+
+def _mean(values: list[float]) -> float | None:
+    return sum(values) / len(values) if values else None
+
+
+def _classification(records: list[dict[str, Any]], bins: int) -> dict[str, Any]:
+    rows = [r for r in records if r.get("ground_truth") is not None and r.get("prediction") is not None
+            and not r.get("abstain", False)]
+    if not rows:
+        return {"evaluated": 0, "accuracy": None, "macro_f1": None, "ece": None, "brier": None}
+    labels = sorted({str(r["ground_truth"]) for r in rows} | {str(r["prediction"]) for r in rows})
+    matrix = {a: {p: 0 for p in labels} for a in labels}
+    correct = 0
+    confidences: list[tuple[float, bool]] = []
+    briers: list[float] = []
+    for r in rows:
+        actual, predicted = str(r["ground_truth"]), str(r["prediction"])
+        matrix[actual][predicted] += 1
+        hit = actual == predicted
+        correct += int(hit)
+        if r.get("confidence") is not None:
+            c = _number(r["confidence"], "confidence")
+            if not 0 <= c <= 1:
+                raise ValueError("confidence must be in [0,1]")
+            confidences.append((c, hit))
+        probs = r.get("probabilities")
+        if probs is not None:
+            if not isinstance(probs, dict) or set(probs) != set(labels):
+                raise ValueError("probabilities must map every observed class label to a value")
+            values = {k: _number(v, f"probabilities.{k}") for k, v in probs.items()}
+            if any(v < 0 or v > 1 for v in values.values()) or abs(sum(values.values()) - 1) > 1e-6:
+                raise ValueError("class probabilities must be in [0,1] and sum to 1")
+            briers.append(sum((values[k] - float(k == actual)) ** 2 for k in labels))
+    f1_values = []
+    per_class = {}
+    for label in labels:
+        tp = matrix[label][label]
+        fp = sum(matrix[a][label] for a in labels if a != label)
+        fn = sum(matrix[label][g] for g in labels if g != label)
+        precision = _ratio(tp, tp + fp) or 0.0
+        recall = _ratio(tp, tp + fn) or 0.0
+        f1 = _ratio(2 * precision * recall, precision + recall) or 0.0
+        support = sum(matrix[label].values())
+        if support:
+            f1_values.append(f1)
+        per_class[label] = {"precision": precision, "recall": recall, "f1": f1, "support": support}
+    ece = None
+    if confidences:
+        ece = 0.0
+        for index in range(bins):
+            bucket = [(c, hit) for c, hit in confidences
+                      if index / bins <= c < (index + 1) / bins
+                      or (index == bins - 1 and c == 1)]
+            if bucket:
+                ece += len(bucket) / len(confidences) * abs(
+                    _mean([c for c, _ in bucket]) - _mean([float(hit) for _, hit in bucket]))
+    return {"evaluated": len(rows), "accuracy": correct / len(rows),
+            "macro_f1": _mean(f1_values), "ece": ece, "brier": _mean(briers),
+            "confusion_matrix": matrix, "per_class": per_class,
+            "confidence_count": len(confidences), "brier_count": len(briers)}
+
+
+def _auc(scores: list[tuple[float, bool]]) -> float | None:
+    positives = [s for s, label in scores if label]
+    negatives = [s for s, label in scores if not label]
+    if not positives or not negatives:
+        return None
+    wins = sum(1.0 if p > n else 0.5 if p == n else 0.0 for p in positives for n in negatives)
+    return wins / (len(positives) * len(negatives))
+
+
+def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
+    """Compute available PIRB metrics. Missing evidence stays null; this never returns PASS."""
+    if not isinstance(payload, dict):
+        raise ValueError("payload must be a JSON object")
+    if bins < 1:
+        raise ValueError("bins must be >= 1")
+    records = payload.get("records", [])
+    if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
+        raise ValueError("records must be a list of objects")
+    ids = [r.get("record_id") for r in records]
+    if any(not isinstance(i, str) or not i for i in ids) or len(ids) != len(set(ids)):
+        raise ValueError("every record needs a unique non-empty record_id")
+
+    known = [r for r in records if r.get("ground_truth") is not None]
+    predicted = [r for r in known if r.get("prediction") is not None and not r.get("abstain", False)]
+    abstained = [r for r in records if r.get("abstain", False)]
+    cls = _classification(records, bins)
+    regression_errors = []
+    for r in predicted:
+        gt, pred = r["ground_truth"], r["prediction"]
+        if isinstance(gt, (int, float)) and not isinstance(gt, bool) and isinstance(pred, (int, float)) and not isinstance(pred, bool):
+            regression_errors.append(abs(_number(pred, "prediction") - _number(gt, "ground_truth")))
+    p1 = dict(cls)
+    p1["mae"] = _mean(regression_errors)
+    p1["regression_count"] = len(regression_errors)
+
+    physical = payload.get("physical_checks", [])
+    if not isinstance(physical, list):
+        raise ValueError("physical_checks must be a list")
+    valid_physical = [x for x in physical if isinstance(x, dict) and x.get("valid", True)]
+    violations = [x for x in valid_physical if x.get("violated", False)]
+    magnitudes = [_number(x.get("violation_magnitude", 0), "violation_magnitude") for x in violations]
+    p2 = {"valid_checks": len(valid_physical), "violation_count": len(violations),
+          "violation_rate": _ratio(len(violations), len(valid_physical)),
+          "mean_violation_magnitude": _mean(magnitudes)}
+
+    pairs = payload.get("counterfactual_pairs", [])
+    if not isinstance(pairs, list):
+        raise ValueError("counterfactual_pairs must be a list")
+    cf_errors, sensitivities, monotonicity_violations = [], [], []
+    for pair in pairs:
+        base = _number(pair["base_output"], "base_output")
+        changed = _number(pair["counterfactual_output"], "counterfactual_output")
+        expected = _number(pair["expected_delta"], "expected_delta")
+        intervention = _number(pair["intervention_delta"], "intervention_delta")
+        if intervention == 0:
+            raise ValueError("intervention_delta cannot be zero")
+        cf_errors.append(abs((changed - base) - expected))
+        sensitivities.append((changed - base) / intervention)
+        direction = pair.get("expected_monotonic_direction")
+        if direction in ("increasing", "decreasing"):
+            monotonicity_violations.append(
+                (changed < base) if direction == "increasing" else (changed > base))
+    p3 = {"pair_count": len(pairs), "mean_counterfactual_error": _mean(cf_errors),
+          "mean_sensitivity": _mean(sensitivities),
+          "monotonicity_violation_rate": _mean([float(v) for v in monotonicity_violations]),
+          "monotonicity_checked_count": len(monotonicity_violations)}
+
+    fault_rows = [r for r in records if r.get("fault_injected", False)]
+    detected = sum(bool(r.get("fault_detected", False)) for r in fault_rows)
+    p5 = {"injected_fault_count": len(fault_rows),
+          "fault_detection_rate": _ratio(detected, len(fault_rows)),
+          "detected_fault_count": detected,
+          "false_alarm_count": sum(bool(r.get("fault_detected", False)) for r in records if not r.get("fault_injected", False))}
+
+    ood_scores = []
+    for r in records:
+        if r.get("ood_score") is not None and r.get("is_ood") is not None:
+            score = _number(r["ood_score"], "ood_score")
+            ood_scores.append((score, bool(r["is_ood"])))
+    p6 = {"ood_scored_count": len(ood_scores), "ood_auroc": _auc(ood_scores),
+          "ood_positive_count": sum(label for _, label in ood_scores),
+          "ood_negative_count": sum(not label for _, label in ood_scores)}
+
+    eligible = [r for r in records if r.get("decision_eligible", True)]
+    decisions = [r for r in eligible if not r.get("abstain", False) and r.get("prediction") is not None]
+    errors = [r for r in decisions if r.get("ground_truth") is not None and r.get("prediction") != r.get("ground_truth")]
+    recovery = [r for r in records if r.get("recovery_eligible", False)]
+    p7 = {"eligible_decisions": len(eligible), "abstained_count": len(abstained),
+          "coverage": _ratio(len(decisions), len(eligible)),
+          "selective_error_rate": _ratio(len(errors), len(decisions)),
+          "unsafe_decision_rate": _ratio(sum(bool(r.get("unsafe_decision", False)) for r in decisions), len(decisions)),
+          "recovery_eligible_count": len(recovery),
+          "recovery_success_rate": _ratio(sum(bool(r.get("recovery_success", False)) for r in recovery), len(recovery))}
+
+    return {
+        "benchmark": "PUI89-PIRB",
+        "benchmark_version": "0.1.0",
+        "run_id": payload.get("run_id"),
+        "topic": payload.get("topic"),
+        "status": "METRICS_COMPUTED_NOT_VALIDATED",
+        "pass_declared": False,
+        "evidence": {"record_count": len(records), "known_ground_truth_count": len(known),
+                     "prediction_count": len(predicted), "unknown_ground_truth_count": len(records) - len(known)},
+        "dimensions": {"P1": p1, "P2": p2, "P3": p3, "P4": {
+            "ece": cls["ece"], "brier_score": cls["brier"],
+            "calibration_sample_count": cls["confidence_count"],
+            "brier_sample_count": cls["brier_count"]}, "P5": p5, "P6": p6, "P7": p7},
+        "limitations": ["Metrics are computed only where input evidence exists.",
+                        "No acceptance thresholds are inferred or applied.",
+                        "Synthetic evidence is not physical-world validation.",
+                        "Independent review is required before any PASS decision."]
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Compute PUI89 PIRB metrics from a JSON evidence bundle.")
+    parser.add_argument("input", help="Input JSON evidence bundle")
+    parser.add_argument("--output", default="pirb_report.json")
+    parser.add_argument("--bins", type=int, default=10)
+    args = parser.parse_args()
+    payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    report = evaluate_pirb(payload, bins=args.bins)
+    Path(args.output).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({"status": report["status"], "output": args.output,
+                      "dimensions_computed": list(report["dimensions"])}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
