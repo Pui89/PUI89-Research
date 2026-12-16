@@ -155,12 +155,12 @@ Physical acceptance requires a predeclared tolerance, calibrated reference instr
 ## 13. Implementation status — 17 December 2026
 
 A dependency-free synthetic-first prototype has now been added:
-- `research_tools/single_image_3d.py` — analytic box-CAD ground truth, deterministic orthographic PPM renderer, visible/occluded-axis handling, dimensional metrics, conservative metadata/scale gate, grouped leakage audit, empirical error-bound coverage and rights-gated evidence records.
+- `research_tools/single_image_3d.py` — analytic box-CAD ground truth, deterministic orthographic PPM renderer, visible/occluded-axis handling, dimensional metrics, coplanar reference-scale estimation, conservative metadata/scale gate, grouped leakage audit, empirical error-bound coverage and rights-gated evidence records.
 - `research_tools/generate_synthetic_box_dataset.py` — deterministic synthetic dataset generator with family-level train/validation/test splits and SHA-256 manifests.
 - `research_tools/test_single_image_3d.py` — 11 standard-library unit tests.
 - `research_tools/single_image_3d_demo.py` — reproducible synthetic-only demonstration.
 
-**Local test evidence:** 13/13 tests passed in an isolated Python runtime on 17 December 2026. A smoke dataset of 30 parametric CAD families × 3 orthographic views (90 ASCII PPM images and 90 JSON labels) was generated in a temporary directory. The grouped manifest audit passed with zero detected cross-split CAD-family/hash/source conflicts. See [the run record](PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md). This is synthetic software evidence only; it is not a GitHub Actions/CI result, trained-model benchmark, real-image reconstruction result or physical metrology validation.
+**Local test evidence:** 14/14 tests passed in an isolated Python runtime on 17 December 2026. A smoke dataset of 30 parametric CAD families × 3 orthographic views (90 ASCII PPM images and 90 JSON labels) was generated in a temporary directory. The grouped manifest audit passed with zero detected cross-split CAD-family/hash/source conflicts. See [the run record](PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md). This is synthetic software evidence only; it is not a GitHub Actions/CI result, trained-model benchmark, real-image reconstruction result or physical metrology validation.
 
 **Still not implemented/verified:** actual image decoding and pixel-quality measurement; camera calibration; CAD import/mesh rendering; learned depth/normal estimation; image-to-3D reconstruction; learned reliability prediction; dataset approval/download; pretrained model adoption; model training; physical reference measurements; product integration.
 
