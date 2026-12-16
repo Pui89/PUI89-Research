@@ -25,7 +25,7 @@ This register is a companion to [PUI89 Master Research Completeness Matrix](PUI8
 - **H01 vs H02:** identity-free occupancy/environment state versus hazard evidence and sensor-integrity reasoning.
 - **H01 vs N02:** room occupancy/privacy utility versus mobile travel free-space/dynamic obstacles.
 - **H02 vs V02:** home hazard state versus asynchronous vehicle sensor fusion and risk uncertainty.
-- **N01 vs N02:** luggage impact/condition evidence versus external travel scene perception.
+- **N01 vs N02:** luggage handling-event and impact-exposure reconstruction versus privacy-preserving travel-scene perception.
 
 ## Risk scoring convention
 
