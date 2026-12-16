@@ -1,6 +1,6 @@
 # PUI89 — 12-Topic Research Protocols
-**Version:** 1.0  
-**Date:** 16 December 2026  
+**Version:** 1.1  
+**Date:** 17 December 2026  
 **Portfolio:** 6 products × 2 primary topics = 12 research topics  
 **Research mode:** synthetic-first, zero-cost/local-first, evidence-gated
 
@@ -36,10 +36,10 @@ Every generated record must retain: source scene/sequence ID, seed, generator ve
 
 
 
-## 1.4 Topic identity correction and source of truth
+## 1.3 Topic identity correction and source of truth
 The canonical 12-topic product mapping is 2 topics per product. For AI NOMAD, the active identities are **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** and **N02 — Privacy-Preserving Context-Aware Travel Environment Perception**. The former wheel–terrain interaction and traversability/mobility-failure definitions previously present under N01/N02 are **deprecated legacy scope**, not active AI NOMAD topics. They must not be used to select AI NOMAD datasets, ground truth, models, metrics or manuscripts. This correction changes topic identity/scope only; it does not imply implementation, training, testing, novelty clearance or validation. See `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` for the portfolio-wide source of truth.
 
-### 1.3 Evidence states
+### 1.4 Evidence states
 `PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
 
 A method in this document is a research plan, not evidence that code, training, tests or validation have been completed. Never advance a status without logs, hashes, artifacts and reproducible commands.
