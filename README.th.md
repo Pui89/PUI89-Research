@@ -1,5 +1,8 @@
 # PUI89-Research
 
+
+**ขอบเขตหัวข้อวิจัยปัจจุบัน:** ให้ยึด [Canonical 12-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) เป็นแหล่งข้อมูลหลักสำหรับรหัสหัวข้อ ผลิตภัณฑ์ และขอบเขต Ground Truth โดยใช้ [Research Alignment Matrix](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) และ [Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) สำหรับการทดลอง เอกสาร P01–P12 และเอกสารก่อนวันที่ 17 ธันวาคม 2026 เป็นข้อมูลประวัติ ไม่ใช่ขอบเขตวิจัยปัจจุบัน
+
 **โครงการวิจัยอิสระ | English · ภาษาไทย**
 
 PUI89-Research มุ่งศึกษาปัญญาประดิษฐ์ที่อาศัยหลักฐาน ใช้ทรัพยากรอย่างเหมาะสม และมีความน่าเชื่อถือ ครอบคลุมงานวิจัยที่เชื่อมโยงกับผลิตภัณฑ์ทั้ง 6 โครงการ เป้าหมายคือพัฒนาคำถามวิจัยให้เป็นระเบียบวิธีที่ทำซ้ำได้ การทดลองที่วัดผลได้ และการรายงานหลักฐานอย่างโปร่งใส
