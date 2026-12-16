@@ -48,7 +48,7 @@ PIRB reporting rules:
 
 ## Product 1 — Coconut Harvest AI
 
-### C01 — Automatic Coconut Appearance-Stage Classification
+### C01 — Automatic Coconut Appearance-Group Classification under Visual Variations
 **Research question:** Can four explicitly operational external-appearance groups be classified consistently across lighting, camera angle, surface appearance and viewpoint, while recognizing ambiguous and out-of-distribution cases?
 
 **Novelty:** (1) Counterfactual disentanglement of illumination, angle, shadow, blur and occlusion from appearance state; (2) multi-view/temporal appearance consistency; (3) open-set boundary recognition; (4) calibrated abstention; (5) a synthetic-to-real gap protocol with physical observations reported separately.
@@ -61,7 +61,7 @@ PIRB reporting rules:
 
 **PIRB:** P1 Macro-F1/per-class precision-recall; P2 appearance-parameter and multi-view consistency; P3 paired nuisance-factor counterfactual error; P4 ECE/Brier/risk-coverage/UNKNOWN; P5 worst-condition score across lighting, angle, blur and occlusion; P6 forced-class error on ambiguous/OOD cases; P7 label-rule validation, object-disjoint splits, seed repeatability and hashes.
 
-### C02 — Multi-View Coconut Localization and Geometric Reconstruction
+### C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
 **Research question:** Can geometry-supervised multi-view perception localize visible coconut targets in 3D with calibrated position/range uncertainty under partial occlusion and camera-pose perturbation?
 
 **Novelty:** (1) Occlusion-conditioned 3D localization with explicit visibility states; (2) multi-view geometric reconciliation; (3) uncertainty propagation from detection, depth and calibration; (4) counterfactual occlusion/calibration benchmark; (5) geometry-derived automatic GT.
@@ -76,7 +76,7 @@ PIRB reporting rules:
 
 ## Product 2 — PUI89 Sentinel
 
-### S01 — Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment
+### S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
 **Research question:** Can terrain perception estimate robot-configuration-specific traversability using geometry and physical constraints while identifying terrain outside the validated operating envelope?
 
 **Novelty:** (1) Robot/gait-conditioned traversability rather than universal safe/unsafe labels; (2) counterfactual terrain generation varying slope, roughness, step, gap, friction and compliance independently; (3) terrain-to-motion consistency; (4) open-set terrain/UNKNOWN handling; (5) fault-aware multimodal perception.
@@ -89,7 +89,7 @@ PIRB reporting rules:
 
 **PIRB:** P1 terrain Macro-F1/traversability AUROC-AUPRC; P2 slope/roughness/clearance error and physics violations; P3 controlled terrain/configuration interventions; P4 ECE/Brier/risk-coverage/UNKNOWN; P5 worst-terrain and held-out-layout performance; P6 false-safe and missed-unsafe rates; P7 geometry/physics GT validation and episode-level reproducibility.
 
-### S02 — Physics-Guided Vibration and Motion Anomaly Detection for All-Terrain Robots
+### S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies
 **Research question:** Can a physics-guided temporal model distinguish terrain-induced vibration from robot-system anomalies and estimate event severity/recovery state under sensor faults?
 
 **Novelty:** (1) Separation of expected terrain excitation from anomalous body/joint/contact response; (2) causal intervention matrix for terrain, payload, gait, actuator and sensor faults; (3) temporal onset/warning horizon; (4) sensor-reliability-aware inference; (5) recovery-state assessment independent of anomaly detection.
@@ -104,7 +104,7 @@ PIRB reporting rules:
 
 ## Product 3 — AI HOME
 
-### H01 — Privacy-Preserving Environmental and Occupancy State Estimation
+### H01 — Privacy-Preserving Identity-Free Occupancy Estimation
 **Research question:** Can occupancy and environmental state be estimated without identity recognition, persistent person identifiers or cross-session tracking, while quantifying privacy–utility trade-offs?
 
 **Novelty:** (1) Identity-free occupancy representation; (2) privacy-utility frontier under controlled transformations/sensor minimization; (3) cross-modal consistency without identity inference; (4) session-bounded ephemeral tracking only when required for immediate obstacle handling; (5) privacy leakage and retention audit.
@@ -117,7 +117,7 @@ PIRB reporting rules:
 
 **PIRB:** P1 occupancy precision/recall/IoU and obstacle recall; P2 occupancy geometry/sensor alignment; P3 privacy, occupant-count and environment interventions; P4 occupancy calibration/abstention; P5 lighting, occlusion and room-layout shifts; P6 identity leakage audit, prohibited-output checks and missed obstacles; P7 session-isolated splits, retention/deletion tests and reproducible privacy audit.
 
-### H02 — Multimodal Home Hazard Detection and Sensor-Failure-Aware Monitoring
+### H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment
 **Research question:** Can home monitoring identify supported hazard states and distinguish them from sensor faults or contradictory evidence, abstaining when evidence is insufficient?
 
 **Novelty:** (1) Causal hazard-state graph; (2) cross-sensor contradiction and fault-aware fusion; (3) temporal precursor assessment; (4) three-way decision: supported hazard, supported no-hazard, insufficient evidence; (5) fault injection for missing, delayed, stuck and drifting sensors.
@@ -132,7 +132,7 @@ PIRB reporting rules:
 
 ## Product 4 — AI NOMAD
 
-### N01 — Intelligent Luggage Condition and Handling-Anomaly Detection
+### N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
 **Research question:** Can luggage handling events and potential damage indicators be inferred from motion/impact telemetry without treating an impact as proof of physical damage?
 
 **Novelty:** (1) Separate impact exposure from inferred damage likelihood; (2) temporal impact reconstruction; (3) physics-grounded indicators normalized for orientation/payload/configuration; (4) open-set handling anomalies; (5) explicit distinction between impact event, risk indicator and confirmed damage.
@@ -160,7 +160,7 @@ PIRB reporting rules:
 
 ## Product 5 — PUI89 AI Global SUV
 
-### V01 — All-Weather Road and Water-Hazard Perception for Intelligent SUVs
+### V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions
 **Research question:** Can multimodal perception estimate road and water-related hazards under changing weather while grounding water/road geometry and temporal predictions in simulator state?
 
 **Novelty:** (1) Separate road surface, water surface and uncertain submerged geometry; (2) counterfactual flood/weather progression; (3) physics-informed water/road depth estimation; (4) temporal hazard prediction with warning lead time; (5) open-set road hazard recognition.
@@ -173,7 +173,7 @@ PIRB reporting rules:
 
 **PIRB:** P1 road/water IoU, hazard precision/recall, depth MAE/RMSE; P2 water-depth geometric error; P3 water-level/rainfall/visibility/road-profile interventions; P4 depth interval coverage and abstention; P5 worst-weather and held-out-road performance; P6 missed hazard/false-safe/abstention correctness; P7 physics GT, calibration records and scenario-disjoint splits.
 
-### V02 — Uncertainty-Aware Multimodal Vehicle Environment and Risk-State Estimation
+### V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention
 **Research question:** Can asynchronous multimodal vehicle sensors produce a calibrated risk state that exposes timestamp misalignment, sensor disagreement and sensor failure rather than silently fusing unreliable evidence?
 
 **Novelty:** (1) Time-aware fusion with timestamp uncertainty/freshness; (2) cross-modal contradiction output; (3) uncertainty propagation from perception to risk; (4) fault-conditioned estimation under dropout/drift/delay/calibration error; (5) risk-aware abstention with evidence provenance.
@@ -188,7 +188,7 @@ PIRB reporting rules:
 
 ## Product 6 — AI Step-Through Scooter
 
-### M01 — Flooded-Road Depth and Two-Wheel Mobility Hazard Estimation
+### M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment
 **Research question:** Can rider-view perception estimate water depth relative to road geometry and assess two-wheel mobility hazards while abstaining when the road reference or water surface is not observable?
 
 **Novelty:** (1) Water depth tied to a co-located road reference in a shared coordinate frame; (2) counterfactual flood progression varying water, camber, curb, turbidity, reflection and camera pose; (3) two-wheel-specific hazard envelope with explicit assumptions; (4) reflection/refraction-aware UNKNOWN regions; (5) uncertainty propagation from segmentation/geometry to hazard state.
@@ -201,7 +201,7 @@ PIRB reporting rules:
 
 **PIRB:** P1 water IoU/hazard precision-recall/depth MAE; P2 road-water elevation consistency; P3 water/camber/reflection/turbidity interventions; P4 depth coverage/calibration/UNKNOWN; P5 night/rain/reflection/turbidity shifts; P6 missed hazard/false-safe/abstention; P7 geometry validator, sampling units/location and scenario hashes.
 
-### M02 — Physics-Guided Two-Wheel Vehicle Stability and Anomaly Assessment
+### M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults
 **Research question:** Can a physics-based two-wheeler dynamics model and temporal estimator identify incipient instability and distinguish road disturbances from sensor faults within a declared simulation envelope?
 
 **Novelty:** (1) Action-conditioned dynamics with explicit mass/geometry/tyre/contact/suspension/rider assumptions; (2) causal disturbance decomposition for road, friction, braking/steering and payload; (3) multi-horizon instability prediction; (4) sensor-fault-aware state estimation and physical residual monitoring; (5) simulator recovery/safe-state assessment separate from control.
@@ -226,7 +226,7 @@ PIRB reporting rules:
 | S02 | Disturbance causality | Separate terrain excitation from robot-system anomalies |
 | H01 | Privacy–utility | Identity-free occupancy with measurable leakage |
 | H02 | Evidence-conditioned hazards | Contradiction/fault-aware decisions and abstention |
-| N01 | Impact-to-condition | Separate impact exposure from inferred damage risk |
+| N01 | Handling-event reconstruction | Reconstruct handling events and quantify impact exposure without claiming confirmed damage |
 | N02 | Privacy-aware travel context | Task-limited dynamic scene perception |
 | V01 | Road-water geometry | Water/road interaction and weather counterfactuals |
 | V02 | Asynchronous evidence fusion | Time alignment, contradiction and propagated risk uncertainty |
