@@ -54,7 +54,7 @@ class ManifestGateTests(unittest.TestCase):
 
     def test_china_processing_is_blocked(self):
         record = valid_record(); record["processing_country"] = "China"
-        self.assertTrue(any("China-based data processing" in e for e in validator.validate_record(record, 1)))
+        self.assertTrue(any("China-based processing is prohibited" in e for e in validator.validate_record(record, 1)))
 
     def test_unreviewed_privacy_fails(self):
         record = valid_record(); record["privacy_review"] = "pending"
