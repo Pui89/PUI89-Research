@@ -30,10 +30,19 @@ class GroundTruthEngineTests(unittest.TestCase):
 
     def test_h02_insufficient_sensor_health_becomes_unknown(self):
         record = process_sample(self.sample("H02", {
-            "physical_hazard_state":"hazard_present", "sensor_evidence":{"leak":1},
+            "physical_hazard_state":"hazard_present", "sensor_evidence":{"leak":"hazard_present"},
             "sensor_health":{"leak":"fault"}
         }), self.base)
         self.assertEqual(record["labels"]["hazard_evidence_state"], "UNKNOWN")
+
+    def test_h02_conflicting_sensor_evidence_becomes_unknown(self):
+        record = process_sample(self.sample("H02", {
+            "physical_hazard_state":"hazard_present",
+            "sensor_evidence":{"leak":"hazard_present","smoke":"hazard_absent"},
+            "sensor_health":{"leak":"healthy_fresh","smoke":"healthy_fresh"}
+        }), self.base)
+        self.assertEqual(record["labels"]["hazard_evidence_state"], "UNKNOWN")
+        self.assertEqual(record["labels"]["conflict_state"], "CONFLICT")
 
     def test_n01_orders_events_and_sums_impulses(self):
         record = process_sample(self.sample("N01", {"contact_events":[
