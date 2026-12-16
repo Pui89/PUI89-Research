@@ -12,7 +12,7 @@ The upstream repository is private. Keeping the exact schemas and their source S
 
 | Shared contract | Research function | Minimum retained evidence |
 |---|---|---|
-| Observation | Record source observations from dataset, human annotation, sensor, simulation or software | Source ID/type, modality, timestamp, quality, uncertainty, provenance |
+| Observation | Record source observations from dataset metadata, direct sensor measurements, deterministic simulation or software; human feedback is not ground truth | Source ID/type, modality, timestamp, quality, uncertainty, provenance |
 | WorldState | Preserve time-bounded scientific/environment estimates | Evidence references, entities, unknowns and conflicts |
 | ActionProposal | Represent advisory-only recommendations or next-step proposals | Objective, preconditions, risk, evidence references, human approval required, execution false |
 | FailureReport | Preserve negative results, anomalies, near misses and protocol failures | Severity, expected/observed result, evidence references, response and verification |
@@ -100,3 +100,8 @@ The adapter must not claim conformance until its fixtures have been executed aga
 - PUI89-owned trained model artefacts: not yet claimed by this research record.
 - Thai-language model evaluation: planned; no Thai model benchmark results claimed.
 - Q1 manuscripts, experiments and journal quartile verification: not yet completed.
+
+
+## Canonical research scope
+
+Active research topic IDs and scope boundaries are governed by [PUI89 Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). Shared AI Core is infrastructure, not a seventh product. No human annotation, manual correction or pseudo-labels are admissible as GT. AI predictions are never GT. The common contracts preserve evidence and review context; they do not change topic-specific target definitions.
