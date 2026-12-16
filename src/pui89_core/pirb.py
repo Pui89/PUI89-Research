@@ -27,7 +27,11 @@ def _classification(records: list[dict[str, Any]], bins: int) -> dict[str, Any]:
             and not r.get("abstain", False)]
     if not rows:
         return {"evaluated": 0, "accuracy": None, "macro_f1": None, "ece": None, "brier": None}
-    labels = sorted({str(r["ground_truth"]) for r in rows} | {str(r["prediction"]) for r in rows})
+    label_set = {str(r["ground_truth"]) for r in rows} | {str(r["prediction"]) for r in rows}
+    for row in rows:
+        if isinstance(row.get("probabilities"), dict):
+            label_set.update(str(k) for k in row["probabilities"])
+    labels = sorted(label_set)
     matrix = {a: {p: 0 for p in labels} for a in labels}
     correct = 0
     confidences: list[tuple[float, bool]] = []
@@ -159,8 +163,10 @@ def evaluate_pirb(payload: dict[str, Any], bins: int = 10) -> dict[str, Any]:
         sensitivities.append((changed - base) / intervention)
         direction = pair.get("expected_monotonic_direction")
         if direction in ("increasing", "decreasing"):
+            output_should_increase = ((direction == "increasing" and intervention > 0)
+                                      or (direction == "decreasing" and intervention < 0))
             monotonicity_violations.append(
-                (changed < base) if direction == "increasing" else (changed > base))
+                (changed < base) if output_should_increase else (changed > base))
     p3 = {"pair_count": len(pairs), "mean_counterfactual_error": _mean(cf_errors),
           "mean_sensitivity": _mean(sensitivities),
           "monotonicity_violation_rate": _mean([float(v) for v in monotonicity_violations]),
