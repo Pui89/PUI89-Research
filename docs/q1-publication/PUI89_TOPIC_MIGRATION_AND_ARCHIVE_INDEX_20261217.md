@@ -87,7 +87,7 @@ The checker verifies the registry, the 12 topic records, 72 portfolio workstream
 
 ## 7. Public website synchronization
 
-The public website repository `Pui89/pui89.github.io` is protected on `main`; direct updates were rejected by repository rules. Changes were therefore committed to branch `feat/canonical-12-topic-alignment-20261217` and are NOT YET PUBLISHED to the live website.
+Website changes are staged in the separate branch `feat/canonical-12-topic-alignment-20261217`; the website `main` branch remains unchanged. These changes are NOT YET PUBLISHED to the live website.
 
 Updated website files on that branch:
 - `ai-core.html` and `ai-core-th.html` — added the 12-topic canonical portfolio and corrected Coconut C01 and NOMAD N01/N02 descriptions.
