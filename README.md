@@ -8,6 +8,10 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 
 > **Status notice:** These are research directions, not claims of completed experiments, validated field performance, commercial readiness or confirmed novelty.
 
+## Shared AI Core capability — Single-Image 3D Engineering Intelligence
+
+- [English specification](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.md) · [ข้อกำหนดภาษาไทย](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.th.md) — reliability-aware 2D-to-3D reconstruction, CAD-derived automatic ground truth, dimensional metrology, uncertainty, six-product mapping and validation gates. **DOCUMENTED + SYNTHETIC PROTOTYPE IMPLEMENTED.** [Dependency-free prototype](research_tools/single_image_3d.py), [11 unit tests](research_tools/test_single_image_3d.py), [demo](research_tools/single_image_3d_demo.py). Local unit-test run: 16/16 passed. A 90-image synthetic CAD-box smoke dataset was generated; grouped leakage audit passed. [Run record](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md). No learned image reconstruction model, training, physical validation or CI run is claimed.
+
 ## Six research projects
 
 ### 01 — Coconut Harvest AI
