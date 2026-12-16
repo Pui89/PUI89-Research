@@ -113,7 +113,7 @@ This document records an initial targeted web-literature screen to identify clos
 
 **Stop condition:** do not use "novel", "first", "state-of-the-art" or "unexplored" in the paper until a full-text closest-work comparison supports the exact claim and experiments establish the contribution.
 
-### N01 — Luggage condition and handling-anomaly detection
+### N01 — Luggage handling-event reconstruction
 
 **What prior work indicates:** Baggage computer-vision work detects visible bag-component damage, while commercial shock loggers record impact magnitude/time/axis. Academic evidence directly linking inertial impact histories to luggage condition remains insufficient in this initial search.
 
