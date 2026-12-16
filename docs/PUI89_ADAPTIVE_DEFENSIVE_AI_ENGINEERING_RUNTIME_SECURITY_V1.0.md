@@ -161,7 +161,7 @@ Use the labels **PROPOSED → DISCOVERED → SCREENED → APPROVED → IMPLEMENT
 - Advisory-only remediation proposal type and evidence SHA-256 helper: **IMPLEMENTED**.
 - Declarative deterministic detection policy (exact-match rules; advisory-only findings; unknowns preserved): **IMPLEMENTED** in `tools/security/detection_policy.py`.
 - Synthetic unit-test suites for runtime validator and detection policy: **IMPLEMENTED; NOT YET EXECUTED**.
-- Model router, live telemetry adapters, persistent asset registry and automated patch verification: **NOT IMPLEMENTED**.
+- Durable audit storage, digital signatures, trusted timestamping, model router, live telemetry adapters, persistent asset registry and automated patch verification: **NOT IMPLEMENTED**.
 - Test execution, live telemetry, patch verification and product integration: **NOT TESTED / NOT YET VERIFIED**.
 - Security effectiveness, physical safety and certification: **NOT CLAIMED**.
 
