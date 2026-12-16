@@ -40,6 +40,19 @@ Use `PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` for active topic-level mo
 
 All 12 current synthetic visual prototypes are schematic fixtures only, not training-ready data. Real-data intake remains NOT DISCOVERED OR RIGHTS APPROVED until individual assets pass the file-level rights, provenance, privacy and SHA-256 gates.
 
+
+## Canonical task-adapter boundary
+
+`tools/training/task_registry.py` now defines the 12 active topic-specific task contracts, required modalities, primary metrics, deterministic-GT sources and candidate baseline families. All adapters remain `NOT_IMPLEMENTED`; every contract keeps training authorization, human annotation and pseudo-labels disabled.
+
+Run the metadata-only contract smoke check with:
+
+```bash
+python -m tools.training.run_canonical_task_contract_smoke
+```
+
+This check verifies contract presence only. It does not generate training data, train a model, compute accuracy or validate research performance. The old P01–P12 numeric smoke-trainer is retired and its compatibility entry point now delegates to this contract-only check.
+
 ## Current machine-readable source
 
 `tools/shared_ai_core/portfolio_12x6.json` is the current 12-topic / 72-workstream portfolio index. Validate its identity consistency with:
