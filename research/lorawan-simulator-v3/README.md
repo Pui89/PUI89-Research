@@ -15,7 +15,8 @@ A local, deterministic-by-seed, six-product telemetry scenario simulator for PUI
 - Packet loss, temporary outage, simplified retries
 - Variable arrival delay and stale-message threshold
 - Duplicate-message events
-- Timestamp clock-skew checks
+- Timestamp clock-skew and injected timestamp-fault checks
+- Out-of-order arrival detection
 - Missing sensor-field detection
 - Out-of-range and unexpected-field detection
 - Synthetic payload-integrity fault injection
@@ -30,7 +31,9 @@ A local, deterministic-by-seed, six-product telemetry scenario simulator for PUI
 - No GPU, cloud, paid API, or hardware required
 
 ## Run on Windows PowerShell
+From the repository root:
 ```powershell
+cd research/lorawan-simulator-v3
 python --version
 python simulator.py --packets 200
 ```
@@ -52,6 +55,9 @@ python simulator.py --packets 500 --missing 0.10 --out-of-range 0.08 --corruptio
 
 # Retry sensitivity
 python simulator.py --packets 500 --retries 3 --retry-success 0.70
+
+# Timestamp fault injection
+python simulator.py --packets 500 --timestamp-fault 0.15
 ```
 
 ## Important technical limits
