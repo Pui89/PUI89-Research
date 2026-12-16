@@ -36,6 +36,11 @@ These two wheel/terrain scopes are **DEPRECATED under AI NOMAD**. They are not a
 
 The change is a topic taxonomy/scope correction, not a claim that the legacy research is invalid in general. If PUI89 later wishes to study wheel–terrain interaction, it must be proposed as a separately reviewed research topic with an available product owner and without reusing N01/N02 identifiers.
 
+## Research-question and experiment alignment
+
+- [12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) is the authoritative companion for each topic's falsifiable research question, hypothesis, independent variables, automatic GT, primary outcomes and falsification criteria.
+- [12-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) contains the operational methods and evaluation procedures. Where older V4 text differs, use the current registry, alignment matrix and Version 1.1 protocols.
+
 ## Naming and change-control rules
 
 1. Topic IDs are stable identifiers; do not silently reassign an ID to a different product or research question.
