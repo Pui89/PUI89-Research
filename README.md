@@ -12,6 +12,8 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 
 > **Status notice:** These are research directions, not claims of completed experiments, validated field performance, commercial readiness or confirmed novelty.
 
+- [Topic Migration and Legacy Archive Index](docs/q1-publication/PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md) — identifies superseded P01–P12 artifacts and current topic authority.
+
 ## Six research projects
 
 ### 01 — Coconut Harvest AI
