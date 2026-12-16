@@ -69,10 +69,10 @@ class IntakeHelperTests(unittest.TestCase):
         self.assertNotEqual(result.returncode,0)
         self.assertFalse(self.output.exists())
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_rejects_legacy_p01_topic_identifier(self):
         result=self.command(workstream_id="P01")
         self.assertNotEqual(result.returncode,0)
         self.assertFalse(self.output.exists())
+
+if __name__ == "__main__":
+    unittest.main()
