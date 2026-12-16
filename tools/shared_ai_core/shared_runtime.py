@@ -40,9 +40,15 @@ def portfolio_matrix() -> dict[str, Any]:
     return {
         "schema_version": 1, "products": list(PRODUCTS),
         "topic_count": len(TOPICS), "workstream_count": len(TOPICS) * len(PRODUCTS),
-        "topics": [{"topic_id": k, "product": v[0], "title": v[1],
+        "topics": [{"topic_id": k, "primary_product": v[0], "title": v[1],
                     "status": "PROPOSED", "evidence_status": "NOT_YET_VERIFIED"}
                    for k, v in TOPICS.items()],
+        "workstreams": [
+            {"product": product, "topic_id": topic_id, "title": title,
+             "applicability": "PRIMARY" if product == primary else "ADAPTATION_REVIEW_REQUIRED",
+             "status": "PROPOSED", "evidence_status": "NOT_YET_VERIFIED"}
+            for product in PRODUCTS for topic_id, (primary, title) in TOPICS.items()
+        ],
         "policy": {"human_annotation": False, "pseudo_labels": False,
                    "ai_predictions_are_ground_truth": False, "unsupported_target": UNKNOWN,
                    "zero_cost_local_first": True},
@@ -202,7 +208,7 @@ def safety_interlock(*, sensors_healthy: bool, watchdog_healthy: bool,
         return SafetyDecision("SAFE_STOP", False, "operating_limit_exceeded", True)
     if not command_valid:
         return SafetyDecision("SAFE_HOLD", False, "invalid_or_unverified_command", False)
-    return SafetyDecision("PERMIT_REQUEST", True, "interlocks_clear_request_still_requires_hardware_authority", False)
+    return SafetyDecision("PERMIT_REQUEST", False, "interlocks_clear_no_actuation_authorized", False)
 
 
 def evaluate_classification(y_true: Sequence[str], y_pred: Sequence[str],
