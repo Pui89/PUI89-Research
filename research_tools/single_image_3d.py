@@ -256,9 +256,11 @@ def render_box_ppm(
             or not isinstance(width, int) or not isinstance(height, int)
             or width < 32 or height < 32):
         raise EvidenceError("render width and height must be integers >= 32")
-    az = math.radians(float(azimuth_degrees))
-    el = math.radians(float(elevation_degrees))
-    if not math.isfinite(az) or not math.isfinite(el) or abs(elevation_degrees) >= 89:
+    azimuth = float(azimuth_degrees)
+    elevation = float(elevation_degrees)
+    az = math.radians(azimuth)
+    el = math.radians(elevation)
+    if not math.isfinite(az) or not math.isfinite(el) or abs(elevation) >= 89:
         raise EvidenceError("camera angles must be finite and elevation magnitude < 89 degrees")
     vertices = [
         (-x, -y, -z), (x, -y, -z), (x, y, -z), (-x, y, -z),
