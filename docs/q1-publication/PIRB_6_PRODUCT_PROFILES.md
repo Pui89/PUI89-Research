@@ -3,6 +3,8 @@
 
 These are research evaluation profiles, not claims of built products, physical integration, field performance, safety certification or commercial readiness.
 
+**Canonical scope authority:** topic IDs and active scope follow [Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). Historical P01–P12 definitions do not override it.
+
 ## 1. Coconut Harvest AI — C01/C02
 P1 appearance Macro-F1 and 3D localization/reprojection error. P2 appearance/metadata and 3D geometric consistency. P3 lighting, viewpoint, occlusion and camera-pose interventions. P4 classwise and position calibration. P5 camera/depth/pose dropout, blur and calibration drift. P6 held-out orchards, tree geometry and camera setups. P7 abstain on ambiguous appearance or insufficient multi-view evidence. Appearance groups are visual categories, not biological maturity or harvest readiness.
 
@@ -13,7 +15,7 @@ P1 terrain segmentation/traversability and vibration anomaly metrics. P2 slope, 
 P1 occupancy/environment state and hazard precision/recall/lead time. P2 physical-event/sensor-state consistency. P3 occupancy, leak, humidity and electrical-hazard scenarios. P4 occupancy and hazard calibration. P5 water/electricity/humidity/motion sensor faults and conflicts. P6 held-out room layouts and homes. P7 UNKNOWN/uncertain alerts and human handoff. Privacy leakage and data-minimization audit are mandatory for H01 and relevant H02 paths; identity recognition is not required.
 
 ## 4. AI NOMAD — N01/N02
-P1 luggage event/condition and travel-scene/obstacle metrics. P2 impact, motion and geometric/temporal consistency. P3 impact severity, payload, handling and context interventions. P4 damage/anomaly and obstacle calibration. P5 camera and motion-sensor faults. P6 held-out luggage, routes and terminals. P7 abstain when damage evidence is insufficient; do not infer damage from unverified impact. Minimize identity recognition and continuous tracking.
+P1 luggage handling-event and travel-scene/obstacle metrics. P2 rigid-body/contact, motion and geometric/temporal consistency. P3 payload, handling, impact and context interventions. P4 event-time, impact-exposure and obstacle uncertainty calibration. P5 IMU/contact/camera faults. P6 held-out luggage, handling regimes, routes and terminals. P7 UNKNOWN when event evidence is insufficient; impact is not proof of damage. Minimize identity recognition and continuous tracking.
 
 ## 5. PUI89 AI Global SUV — V01/V02
 P1 road/water hazards, depth and multimodal risk-state error. P2 road geometry, water depth, timestamps, transforms and vehicle-state consistency. P3 rain, water level, visibility, sensor availability and hazard interventions. P4 depth/risk calibration. P5 camera/depth/IMU delay, dropout, calibration error and conflict. P6 held-out roads, weather and sensor configurations. P7 conservative abstention; no actuator authority. Perception research does not imply autonomous steering, throttle or braking.
