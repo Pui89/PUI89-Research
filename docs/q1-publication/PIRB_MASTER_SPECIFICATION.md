@@ -4,7 +4,7 @@
 ## Purpose and scope
 PIRB is the shared reliability-evaluation framework for six PUI89 products and twelve research topics. It is Shared AI Core evaluation infrastructure, not a seventh product or thirteenth topic.
 
-**Status:** DOCUMENTED / PROPOSED. Benchmark implementation, experiments and independent validation are NOT YET VERIFIED. No PASS may be declared without executed tests and traceable evidence.
+**Status:** DOCUMENTED / PROPOSED; dependency-free metrics engine IMPLEMENTED (initial scope). Full scenario/simulator harness, execution evidence and independent validation are NOT YET VERIFIED. Unit tests have been authored but were not executed in this environment. No PASS may be declared without executed tests and traceable evidence.
 
 ## Seven reliability dimensions
 | Dimension | Metric families |
@@ -52,3 +52,14 @@ No universal weighted score or cross-topic thresholds are prescribed. Pre-regist
 
 ## Limitations
 Scores apply only to the declared task, data distribution, simulator assumptions and ODD. Synthetic performance is not real-world validation. Physical testing requires separate risk assessment and product-specific approval.
+
+
+## Initial software implementation (v0.1.0)
+A dependency-free Python metrics calculator is available at `src/pui89_core/pirb.py`. It computes available classification metrics, IoU for supplied binary masks, numeric MAE, physical constraint violation summaries, counterfactual error/sensitivity/monotonicity, ECE/Brier where probabilities are supplied, injected-fault detection and performance degradation, per-domain accuracy, OOD AUROC, abstention/coverage, unsafe-decision rate and simulated recovery success.
+
+Run locally from the repository root:
+```bash
+python -m pui89_core.pirb examples/pirb/c01_demo.json --output reports/pirb/c01_demo_report.json
+python -m unittest discover -s tests -p 'test_pirb*.py'
+```
+The example is a software fixture, not scientific evidence. The engine always emits `METRICS_COMPUTED_NOT_VALIDATED` and `pass_declared=false`. It does not generate simulator data, train models, establish topic thresholds, calculate every possible metric (e.g. fault detection delay or confidence intervals), or certify physical safety.
