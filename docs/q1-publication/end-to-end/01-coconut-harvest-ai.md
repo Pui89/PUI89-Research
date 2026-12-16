@@ -1,4 +1,8 @@
-# 01 — Coconut Harvest AI: End-to-End Research Plan
+# 01 — Coconut Harvest AI: Legacy End-to-End Research Plan
+
+> **SUPERSEDED FOR ACTIVE RESEARCH (17 December 2026):** This end-to-end plan uses biological maturity classes, expert annotation and manual adjudication, which are not permitted in the current C01 scope. Retain this file for history only. Active C01 is observable external appearance-group classification, not biological maturity or harvest readiness. Use [Canonical Registry](../PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [current Research Protocols](../PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) and [Automatic GT Standard](../PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md). No human annotation, manual correction or pseudo-labels.
+
+
 
 **Working study title:** Leakage-resistant, uncertainty-aware coconut maturity assessment from orchard imagery under field variation.  
 **Status:** Proposed protocol; literature gap, ground truth, data rights and experiments require approval.
