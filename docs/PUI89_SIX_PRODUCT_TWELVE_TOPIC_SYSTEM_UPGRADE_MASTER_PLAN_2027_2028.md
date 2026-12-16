@@ -1,5 +1,8 @@
 # PUI89 Six-Product × Twelve-Research-Topic System Upgrade Master Plan (2027–2028)
 
+**CANONICAL SCOPE UPDATE (17 December 2026):** This plan's older recovered-title register and AI NOMAD Paper 2 gap are superseded for current research identity. Use the [Canonical 12-Topic Registry](../q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](../q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and current protocols. Keep this plan for engineering-system strategy only; do not derive current topic IDs, titles, datasets or GT from its historical wording.
+
+
 **Status:** PROPOSED / founder review required. This plan is not evidence of implementation, a working prototype, completed experiments, product validation, certification or customer acceptance.
 
 ## 1. Programme architecture
