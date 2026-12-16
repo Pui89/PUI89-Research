@@ -159,7 +159,8 @@ Use the labels **PROPOSED → DISCOVERED → SCREENED → APPROVED → IMPLEMENT
 - Authorization helper: **IMPLEMENTED**; default-deny, expiry, asset match and read-only operation checks.
 - Observation integrity/provenance/time validation, conflict reporting and secret redaction: **IMPLEMENTED**.
 - Advisory-only remediation proposal type and evidence SHA-256 helper: **IMPLEMENTED**.
-- Unit-test suite (synthetic fixtures): **IMPLEMENTED; NOT YET EXECUTED**.
+- Declarative deterministic detection policy (exact-match rules; advisory-only findings; unknowns preserved): **IMPLEMENTED** in `tools/security/detection_policy.py`.
+- Synthetic unit-test suites for runtime validator and detection policy: **IMPLEMENTED; NOT YET EXECUTED**.
 - Model router, live telemetry adapters, persistent asset registry and automated patch verification: **NOT IMPLEMENTED**.
 - Test execution, live telemetry, patch verification and product integration: **NOT TESTED / NOT YET VERIFIED**.
 - Security effectiveness, physical safety and certification: **NOT CLAIMED**.
