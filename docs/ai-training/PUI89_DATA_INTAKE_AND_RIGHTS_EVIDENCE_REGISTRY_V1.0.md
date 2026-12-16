@@ -58,7 +58,7 @@ The command refuses to overwrite an existing output. It reads the local file onl
 | PUI89 AI Step-Through Scooter | M01–M02 | Rider-view calibrated road/water geometry; vehicle/rider dynamics, IMU and sensor-fault scenarios |
 
 ## Hard prohibitions
-No Kaggle. No paid APIs, subscriptions, purchases, cloud GPUs or external compute without approval. No China-origin/control datasets, providers, models, tools, hardware or processing. No scraping behind authentication or bypassing terms. Do not use government systems, data, equipment, work time or authority for PUI89 without formal permission and conflict/IP review.
+No Kaggle. No paid APIs, subscriptions, purchases, cloud GPUs or external compute without approval. Media/datasets worldwide, including China-origin media, are eligible for discovery only when file-level commercial-use and AI-training rights, provenance and privacy pass. Exclude China-origin/controlled hardware, sensors, robotics, compute/components, AI models/weights, cloud/compute infrastructure and platform dependencies. No scraping behind authentication or bypassing terms. Do not use government systems, data, equipment, work time or authority for PUI89 without formal permission and conflict/IP review.
 
 ## Current evidence status
 No dataset is approved by this scaffold. No data ingestion, model training, evaluation, deployment, outreach or purchase is performed by these files.
