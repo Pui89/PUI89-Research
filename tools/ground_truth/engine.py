@@ -136,8 +136,20 @@ def process_sample(sample: dict, base_dir: Path) -> dict:
         rights_in = _need(sample, "rights", "sample")
         required = ("commercial_training", "commercial_deployment", "rights_review",
                     "provenance_review", "privacy_review", "china_control_review")
+        evidence_fields = ("source_url", "rights_evidence_url", "source_owner", "licence_name",
+                           "origin_country", "beneficial_owner_country", "processing_country")
         if not isinstance(rights_in, dict) or any(rights_in.get(k) is not True and rights_in.get(k) != "PASS" for k in required):
             raise ValueError("REAL data rights/provenance/privacy/China-control checks must all explicitly PASS")
+        if any(not rights_in.get(k) for k in evidence_fields):
+            raise ValueError("REAL data requires source, licence, rights evidence, origin and processing provenance fields")
+        for key in ("source_url", "rights_evidence_url"):
+            if not str(rights_in[key]).startswith(("https://", "http://")):
+                raise ValueError(f"REAL rights field {key} must be an HTTP(S) URL")
+        blocked = ("china", "prc", "people's republic of china", "mainland china")
+        if any(token in str(rights_in["processing_country"]).lower() for token in blocked):
+            raise ValueError("China-based processing is prohibited by PUI89 policy")
+        if str(rights_in["processing_country"]).strip().lower() in {"unknown", "tbd", "not disclosed"}:
+            raise ValueError("REAL processing_country must be resolved")
         labels = _derive_real(topic, sample)
         rights = {"status": "PASS_RECORDED_NOT_LEGALLY_VERIFIED", "training_eligible": False}
         provenance = {"reference_type": sample["independent_reference"]["reference_type"],
@@ -165,6 +177,12 @@ def validate_records(records: list[dict]) -> list[str]:
                 errors.append(f"record {i}: missing {key}")
         if rec.get("data_origin") not in {"SYNTHETIC", "REAL"}:
             errors.append(f"record {i}: invalid data_origin")
+        if rec.get("topic_id") in TOPIC_PRODUCTS and rec.get("product_id") != TOPIC_PRODUCTS[rec["topic_id"]]:
+            errors.append(f"record {i}: topic/product ownership mismatch")
+        if rec.get("split") not in SPLITS:
+            errors.append(f"record {i}: invalid split")
+        if not isinstance(rec.get("asset_sha256"), str) or len(rec["asset_sha256"]) != 64 or any(c not in "0123456789abcdefABCDEF" for c in rec["asset_sha256"]):
+            errors.append(f"record {i}: invalid asset SHA-256")
         expected = "SYNTHETIC_ONLY" if rec.get("data_origin") == "SYNTHETIC" else "REAL_ONLY"
         if rec.get("evidence_stratum") != expected:
             errors.append(f"record {i}: synthetic/real evidence stratum mismatch")
