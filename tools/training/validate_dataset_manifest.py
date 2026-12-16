@@ -16,7 +16,8 @@ REQUIRED = (
     "product_id", "workstream_id", "asset_sha256",
 )
 PRODUCT_IDS = {"coconut-harvest-ai", "sentinel", "ai-home", "ai-nomad", "global-suv", "step-through-scooter"}
-CANONICAL_TOPIC_IDS = {"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"}
+TOPIC_PRODUCTS = {"C01":"coconut-harvest-ai","C02":"coconut-harvest-ai","S01":"sentinel","S02":"sentinel","H01":"ai-home","H02":"ai-home","N01":"ai-nomad","N02":"ai-nomad","V01":"global-suv","V02":"global-suv","M01":"step-through-scooter","M02":"step-through-scooter"}
+CANONICAL_TOPIC_IDS = set(TOPIC_PRODUCTS)
 BLOCKED_COUNTRY_TOKENS = {"china", "prc", "people's republic of china", "mainland china"}
 UNKNOWN_VALUES = {"unknown", "not disclosed", "n/a", "tbd"}
 VALID_SPLITS = {"train", "validation", "test"}
@@ -71,6 +72,8 @@ def validate_record(record, line_no):
         errors.append(f"line {line_no}: product_id is not one of the six active products")
     if record["workstream_id"] not in CANONICAL_TOPIC_IDS:
         errors.append(f"line {line_no}: workstream_id must be one of the canonical topic IDs C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02")
+    elif record["product_id"] != TOPIC_PRODUCTS[record["workstream_id"]]:
+        errors.append(f"line {line_no}: topic/product ownership mismatch for {record['workstream_id']}")
     if not re.fullmatch(r"[0-9a-fA-F]{64}", str(record["asset_sha256"])):
         errors.append(f"line {line_no}: asset_sha256 must be a 64-character SHA-256 hex digest")
     for key in ("source_url", "rights_evidence_url"):
