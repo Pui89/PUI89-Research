@@ -37,6 +37,11 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 
 The register defines the six active product identities, shared platform boundaries, retired historical scope and evidence-status rules. It does not claim that any product is built or validated.
 
+## Shared AI Core implementation
+
+- [Unified 11-Stage Master Specification](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md)
+- [Synthetic Vertical Slice — Stages 01–03](tools/shared_ai_core/SYNTHETIC_VERTICAL_SLICE_README.md) — offline procedural RGB/depth frame sequence, scene geometry, LiDAR-like points, idealized IMU signals, deterministic geometry-derived ground truth and manifest validation.
+
 ## Shared research method
 
 Each project is expected to document:
