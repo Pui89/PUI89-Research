@@ -81,6 +81,10 @@ The checker verifies the registry, the 12 topic records, 72 portfolio workstream
 - `docs/q1-publication/PIRB_6_PRODUCT_PROFILES.md` — updated NOMAD evaluation to handling-event and impact-exposure metrics, not damage inference.
 - `docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md` — human annotation removed as an admissible Observation/GT source; canonical research-scope precedence added.
 
+
+- Legacy founder D7 approval IDs such as `PR01-P01` are not automatically mapped to current canonical workstream IDs. A scope migration does not carry training authorization forward; new D7 approval must explicitly name the canonical workstream after D2–D6 and model readiness gates pass.
+- Legacy asset schema keys `d5_annotation` and `annotation_version` are retained for compatibility only; their active meaning must be deterministic Ground Truth provenance/validation, never human annotation or pseudo-label approval.
+
 ## 7. Public website synchronization
 
 The public website repository `Pui89/pui89.github.io` is protected on `main`; direct updates were rejected by repository rules. Changes were therefore committed to branch `feat/canonical-12-topic-alignment-20261217` and are NOT YET PUBLISHED to the live website.
