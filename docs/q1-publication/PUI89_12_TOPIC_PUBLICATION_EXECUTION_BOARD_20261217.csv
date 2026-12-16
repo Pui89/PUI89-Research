@@ -1,0 +1,13 @@
+topic_id,product,wave,priority_role,primary_contribution_candidate,current_g1,current_g2_g8,next_decisive_action,publication_claim_status
+C01,Coconut Harvest AI,2,parallel,"Observable appearance-group robustness and open-set rejection",HOLD,NOT_ASSESSED,"Full-text review; distinguish from maturity classification",NOT_CLEARED
+C02,Coconut Harvest AI,2,parallel,"Occlusion-aware multi-view geometric localization with uncertainty",HOLD,NOT_ASSESSED,"Full-text review; quantify overlap with dual-view fruit localization",NOT_CLEARED
+S01,PUI89 Sentinel,2,parallel,"Robot/gait-conditioned physics-grounded traversability",HOLD,NOT_ASSESSED,"Compare with quadruped multi-cost traversability literature",NOT_CLEARED
+S02,PUI89 Sentinel,1,challenger,"Terrain excitation vs system anomaly separation",HOLD,NOT_ASSESSED,"Resolve close physics-informed fault diagnosis work",NOT_CLEARED
+H01,AI HOME,2,parallel,"Identity-free occupancy with measured privacy leakage/utility",HOLD,NOT_ASSESSED,"Define threat model and review occupancy-sensing prior art",NOT_CLEARED
+H02,AI HOME,1,pilot,"Fault-aware three-state home hazard evidence",HOLD,NOT_ASSESSED,"Define hazard GT, fault matrix and safety envelope",NOT_CLEARED
+N01,AI NOMAD,1,pilot,"Temporal luggage handling-event reconstruction/exposure",HOLD,NOT_ASSESSED,"Full review; synthetic GT and measurable event target",NOT_CLEARED
+N02,AI NOMAD,2,parallel,"Privacy-aware travel free-space and dynamic obstacle perception",HOLD,NOT_ASSESSED,"Differentiate from privacy-preserving robot navigation",NOT_CLEARED
+V01,PUI89 AI Global SUV,3,parallel,"Vehicle-centric road/water hazard state",HOLD,NOT_ASSESSED,"Separate generic flood-depth estimation and M01",NOT_CLEARED
+V02,PUI89 AI Global SUV,3,parallel,"Asynchronous fault-aware multimodal risk with abstention",HOLD,NOT_ASSESSED,"Define timing/fault model and compare fusion baselines",NOT_CLEARED
+M01,AI Step-Through Scooter,3,parallel,"Rider-view local water depth and two-wheel hazard envelope",HOLD,NOT_ASSESSED,"Resolve V01 collision with distinct GT and viewpoint",NOT_CLEARED
+M02,AI Step-Through Scooter,3,parallel,"Two-wheel stability anomaly/fault under dynamic shifts",HOLD,NOT_ASSESSED,"Differentiate from established roll-angle/state estimation",NOT_CLEARED
