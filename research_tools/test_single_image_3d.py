@@ -19,6 +19,10 @@ class GroundTruthTests(unittest.TestCase):
         row = generate_box_ground_truth(cad_id="c", family_id="f", dimensions_mm={"x": 1, "y": 2, "z": 3}, visible_axes=("x", "y"))
         self.assertEqual(row["occluded_axes"], ["z"])
 
+    def test_invalid_camera_elevation_rejected(self):
+        with self.assertRaises(EvidenceError):
+            render_box_ppm({"x": 1, "y": 2, "z": 3}, elevation_degrees=90)
+
     def test_invalid_dimension_rejected(self):
         with self.assertRaises(EvidenceError):
             generate_box_ground_truth(cad_id="c", family_id="f", dimensions_mm={"x": 1, "y": 0, "z": 3})
