@@ -236,3 +236,83 @@ def build_inspection_record(
         "human_annotation_used": False, "pseudo_labels_used": False,
         "safety_release_authorized": False,
     }
+
+
+
+def render_box_ppm(
+    dimensions_mm: Mapping[str, float], *, width: int = 256, height: int = 256,
+    azimuth_degrees: float = 35.0, elevation_degrees: float = 25.0,
+) -> str:
+    """Render a deterministic orthographic CAD box as an ASCII PPM image.
+
+    This creates synthetic benchmark pixels only. It is not photorealistic and
+    does not model lens distortion, material response, shadows or camera noise.
+    """
+    axes = ("x", "y", "z")
+    if set(dimensions_mm) != set(axes):
+        raise EvidenceError("dimensions_mm must contain exactly x, y, z")
+    x, y, z = (_positive_number(dimensions_mm[a], f"dimension {a}") / 2.0 for a in axes)
+    if (isinstance(width, bool) or isinstance(height, bool)
+            or not isinstance(width, int) or not isinstance(height, int)
+            or width < 32 or height < 32):
+        raise EvidenceError("render width and height must be integers >= 32")
+    az = math.radians(float(azimuth_degrees))
+    el = math.radians(float(elevation_degrees))
+    if not math.isfinite(az) or not math.isfinite(el) or abs(elevation_degrees) >= 89:
+        raise EvidenceError("camera angles must be finite and elevation magnitude < 89 degrees")
+    vertices = [
+        (-x, -y, -z), (x, -y, -z), (x, y, -z), (-x, y, -z),
+        (-x, -y, z), (x, -y, z), (x, y, z), (-x, y, z),
+    ]
+    faces = [
+        ((4, 5, 6, 7), (205, 205, 215), (0, 0, 1)),
+        ((0, 1, 5, 4), (105, 145, 205), (0, -1, 0)),
+        ((1, 2, 6, 5), (75, 110, 175), (1, 0, 0)),
+        ((3, 7, 6, 2), (80, 120, 180), (0, 1, 0)),
+        ((0, 4, 7, 3), (95, 130, 190), (-1, 0, 0)),
+        ((0, 3, 2, 1), (65, 90, 145), (0, 0, -1)),
+    ]
+    camera_dir = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
+    right = (-math.sin(az), math.cos(az), 0.0)
+    up = (-math.sin(el) * math.cos(az), -math.sin(el) * math.sin(az), math.cos(el))
+
+    def dot(a: Sequence[float], b: Sequence[float]) -> float:
+        return sum(i * j for i, j in zip(a, b))
+
+    projected = [(dot(v, right), dot(v, up)) for v in vertices]
+    min_u, max_u = min(p[0] for p in projected), max(p[0] for p in projected)
+    min_v, max_v = min(p[1] for p in projected), max(p[1] for p in projected)
+    span_u, span_v = max(max_u - min_u, 1e-9), max(max_v - min_v, 1e-9)
+    scale = min((width - 24) / span_u, (height - 24) / span_v)
+    offset_x = (width - span_u * scale) / 2.0
+    offset_y = (height - span_v * scale) / 2.0
+    pixels = [[(248, 249, 251) for _ in range(width)] for _ in range(height)]
+    visible_faces = []
+    for indices, color, normal in faces:
+        if dot(normal, camera_dir) > 1e-9:
+            centroid = tuple(sum(vertices[i][j] for i in indices) / 4.0 for j in range(3))
+            depth = dot(centroid, camera_dir)
+            polygon = []
+            for i in indices:
+                u, v = projected[i]
+                px = int(round(offset_x + (u - min_u) * scale))
+                py = int(round(height - 1 - (offset_y + (v - min_v) * scale)))
+                polygon.append((px, py))
+            visible_faces.append((depth, polygon, color))
+    for _, polygon, color in sorted(visible_faces, key=lambda item: item[0]):
+        x0, x1 = max(0, min(p[0] for p in polygon)), min(width - 1, max(p[0] for p in polygon))
+        y0, y1 = max(0, min(p[1] for p in polygon)), min(height - 1, max(p[1] for p in polygon))
+        for py in range(y0, y1 + 1):
+            for px in range(x0, x1 + 1):
+                inside, j = False, len(polygon) - 1
+                for i in range(len(polygon)):
+                    xi, yi = polygon[i]
+                    xj, yj = polygon[j]
+                    if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) or 1e-12) + xi):
+                        inside = not inside
+                    j = i
+                if inside:
+                    pixels[py][px] = color
+    lines = ["P3", f"{width} {height}", "255"]
+    lines.extend(" ".join(str(channel) for rgb in row for channel in rgb) for row in pixels)
+    return "\n".join(lines) + "\n"
