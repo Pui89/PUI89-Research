@@ -152,4 +152,15 @@ Baseline ที่ต้องมี:
 - Kabir, H. et al. (2026). “Deep learning enables 3D manufacturing inspection from a single image.” *npj Advanced Manufacturing*. https://doi.org/10.1038/s44334-026-00123-7
 - University of Illinois Grainger College of Engineering (8 ธันวาคม 2026). “A pocket-sized paradigm: AI model generates 3D measurements with smartphone camera...” https://mechse.illinois.edu/news/stories/pocket-sized-paradigm
 
-**สถานะ PUI89 ปัจจุบัน:** จัดทำข้อกำหนดและบันทึกแหล่งอ้างอิงแล้ว ยังไม่มี Dataset ที่อนุมัติหรือดาวน์โหลด ไม่มีการติดตั้งซอฟต์แวร์ ไม่มีการฝึกโมเดล ไม่มีการรัน Benchmark และไม่มีการตรวจสอบชิ้นงานจริง/ผลิตภัณฑ์
+## 13. สถานะการ Implement — 17 ธันวาคม 2026
+
+เพิ่ม Synthetic-first Prototype ที่ไม่ต้องติดตั้งไลบรารีภายนอกแล้ว:
+- `research_tools/single_image_3d.py` — สร้าง Ground Truth จาก CAD กล่องแบบ analytic จัดการแกนที่มองเห็น/ถูกบัง คำนวณมิติ ตรวจ Metadata/Scale ตรวจ Data Leakage แบบ Grouped และบันทึกหลักฐานโดยมี Rights Gate
+- `research_tools/test_single_image_3d.py` — Unit Tests ด้วย Python Standard Library จำนวน 11 รายการ
+- `research_tools/single_image_3d_demo.py` — ตัวอย่างทำซ้ำได้จากข้อมูลสังเคราะห์เท่านั้น
+
+**หลักฐานการทดสอบในเครื่อง:** ทดสอบ 11/11 ผ่านใน Python runtime แยก เมื่อ 17 ธันวาคม 2026 เป็นหลักฐานระดับ Utility เท่านั้น ไม่ใช่ผล GitHub Actions/CI, Benchmark โมเดลที่ฝึกแล้ว, ผลสร้าง 3 มิติจากภาพจริง หรือการตรวจวัดชิ้นงานจริง
+
+**สิ่งที่ยังไม่ Implement/Verify:** การอ่านภาพและวัดคุณภาพ Pixel จริง, Camera Calibration, CAD Import/Mesh Rendering, Learned Depth/Normal, Image-to-3D Reconstruction, Learned Reliability Prediction, การอนุมัติ/ดาวน์โหลด Dataset, การใช้ Pretrained Model, Model Training, การวัดอ้างอิงชิ้นงานจริง และ Product Integration
+
+ไม่มีการติดตั้งแพ็กเกจภายนอก ไม่มีบริการเสียเงิน และไม่มีการดาวน์โหลด Dataset หรือ Model Weights Prototype นี้ใช้ข้อมูลสังเคราะห์เท่านั้น ห้ามใช้ตัดสินการปล่อยผ่านชิ้นงานผลิตหรือการตัดสินใจที่มีผลต่อความปลอดภัย
