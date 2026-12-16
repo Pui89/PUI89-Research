@@ -1,0 +1,44 @@
+# PUI89 Dataset Intake Manifests — Scope and ID Rules
+
+**Updated:** 17 December 2026
+
+## Canonical research identity
+
+All active research dataset intake must use the 12 canonical topic IDs and product ownership in:
+
+- [Canonical 12-Topic Registry](../../docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md)
+- [Research Alignment Matrix](../../docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md)
+- [Topic Migration and Archive Index](../../docs/q1-publication/PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md)
+
+Active IDs: C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02.
+
+## Legacy files and identifier semantics
+
+| File | Status | Meaning |
+|---|---|---|
+| `PUI89_6_PRODUCT_12_TOPIC_DATA_NEEDS_MATRIX_V1.0.csv` | ARCHIVED | Old P01–P12 product-topic map. Every row is marked archived and points to the canonical registry. Do not use for new intake. |
+| `PUI89_72_WORKSTREAM_INTAKE_MATRIX_v1.0.csv` | LEGACY GENERIC CAPABILITY MATRIX | Its P01–P12 values mean generic pipeline capability dimensions (detection, segmentation, geometry, temporal, etc.), not the current research-topic IDs. Extra columns explicitly mark this distinction. |
+| `PUI89_72_WORKSTREAM_INTAKE_MATRIX_v1.0.csv` workstream IDs | LEGACY | WS-xx-Pxx rows describe generic product/capability intake slots; they are not canonical 72 research workstreams. Use `tools/shared_ai_core/portfolio_12x6.json` for the current 72 product-topic workstreams. |
+
+Never infer a one-to-one mapping between legacy P01–P12 values and the active C/S/H/N/V/M IDs. A valid mapping must be derived from each canonical topic's input/output contract, GT source, dataset needs and evaluation protocol.
+
+## Current intake rules
+
+- Use exact file-level commercial-use and AI-training rights, provenance, privacy and SHA-256 evidence.
+- Media/dataset origin is assessed separately from restricted technology/model/compute dependencies under the current PUI89 policy.
+- No Kaggle, paid resources, unapproved cloud/GPU/API or GitHub Actions.
+- No human annotation, manual label correction, expert-created labels or pseudo-labels.
+- Permitted GT: deterministic geometry, physics, simulator state, direct sensor measurements and traceable metadata.
+- Unsupported targets are UNKNOWN; AI predictions are never ground truth.
+- Synthetic, third-party real data and future PUI89 physical sensor data must remain separate evidence classes.
+- Dataset discovery, file download, rights approval, GT approval, training approval and model validation are separate gates.
+
+## Current machine-readable source
+
+`tools/shared_ai_core/portfolio_12x6.json` is the current 12-topic / 72-workstream portfolio index. Validate its identity consistency with:
+
+```bash
+python tools/shared_ai_core/validate_canonical_topic_registry.py
+```
+
+This is a metadata consistency check only. It does not approve data rights, validate GT physics, run training or establish research novelty.
