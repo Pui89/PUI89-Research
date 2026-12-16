@@ -1,3 +1,4 @@
+- [PUI89 12-Topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 # PUI89-Research
 
 **Independent research programme | English · ภาษาไทย**
