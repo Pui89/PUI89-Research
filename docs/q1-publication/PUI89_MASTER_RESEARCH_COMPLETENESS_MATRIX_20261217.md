@@ -210,3 +210,11 @@ For each topic, maintain one record with:
 - [Manuscript Fast-Track Readiness Checklist](PUI89_MANUSCRIPT_FAST_TRACK_READINESS_CHECKLIST_20261217.md) — per-paper evidence, reproducibility, ethics and journal due-diligence checklist.
 
 **Important:** Wave 1 is provisional. N01 and H02 are proposed pilots, with S02 as challenger; this is not a novelty clearance or experimental result. All 12 G1 decisions remain HOLD pending full-text systematic review. No publication date or Q1 acceptance is guaranteed.
+
+
+## M. Canonical 12-topic registry and scope correction
+
+- [Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) is the source of truth for topic IDs, product ownership, canonical working titles and scope boundaries.
+- AI NOMAD N01 is **Luggage Handling-Event Reconstruction from Multimodal Sensor Data**; N02 is **Privacy-Preserving Context-Aware Travel Environment Perception**.
+- The former AI NOMAD wheel–terrain scopes (legacy N01 Adaptive Wheel–Terrain Interaction; legacy N02 Traversability and Mobility-Failure Prediction) are deprecated under those IDs and must not be used in active AI NOMAD research planning.
+- This taxonomy correction does not change evidence states: all 12 G1 gates remain HOLD and the 180 requirement / 96 gate cells remain NOT_ASSESSED unless separately updated with evidence.
