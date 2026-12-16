@@ -79,3 +79,12 @@ The branch now also includes:
 | Tests executed in a supported runtime | NOT YET VERIFIED |
 | Real model benchmark/training | NOT STARTED |
 | Simulation integration and physical validation | NOT STARTED |
+
+
+## Further extension — temporal, sensor-fusion and OOD baselines
+
+- Added timestamp-based nearest-neighbour alignment with explicit tolerance, one-use source samples and UNKNOWN for unmatched observations.
+- Added consistency checks for multiple already-calibrated scalar sensor readings.
+- Added transparent numeric reference-range/z-score OOD screening.
+- Added tests for matched/missing timestamps, unsorted streams, sensor-count requirements, OOD and UNKNOWN handling.
+- These are offline utilities; they do not replace hardware clock synchronization, sensor calibration, ROS drivers, safety controllers or field validation.
