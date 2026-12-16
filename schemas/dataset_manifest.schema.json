@@ -24,6 +24,7 @@
     "label_status",
     "privacy_review",
     "product_id",
+    "topic_id",
     "workstream_id",
     "asset_sha256"
   ],
@@ -127,7 +128,7 @@
     "workstream_id": {
       "type": "string",
       "pattern": "^(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)$",
-      "description": "Canonical research topic ID. The legacy field name is retained for schema compatibility; it is not a 72-row product-topic workstream ID."
+      "description": "Deprecated compatibility alias; must exactly equal topic_id. It is not a 72-row product-topic workstream ID."
     },
     "asset_sha256": {
       "type": "string",
@@ -151,137 +152,160 @@
         "string",
         "null"
       ]
+    },
+    "topic_id": {
+      "type": "string",
+      "pattern": "^(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)$",
+      "description": "Canonical research topic ID; authoritative for product ownership and dataset routing."
     }
   },
   "allOf": [
     {
       "if": {
+        "required": [
+          "topic_id"
+        ],
         "properties": {
-          "workstream_id": {
+          "topic_id": {
             "enum": [
               "C01",
               "C02"
             ]
           }
-        },
-        "required": [
-          "workstream_id"
-        ]
+        }
       },
       "then": {
         "properties": {
           "product_id": {
             "const": "coconut-harvest-ai"
+          },
+          "workstream_id": {
+            "const": "C01"
           }
         }
       }
     },
     {
       "if": {
+        "required": [
+          "topic_id"
+        ],
         "properties": {
-          "workstream_id": {
+          "topic_id": {
             "enum": [
               "S01",
               "S02"
             ]
           }
-        },
-        "required": [
-          "workstream_id"
-        ]
+        }
       },
       "then": {
         "properties": {
           "product_id": {
             "const": "sentinel"
+          },
+          "workstream_id": {
+            "const": "S01"
           }
         }
       }
     },
     {
       "if": {
+        "required": [
+          "topic_id"
+        ],
         "properties": {
-          "workstream_id": {
+          "topic_id": {
             "enum": [
               "H01",
               "H02"
             ]
           }
-        },
-        "required": [
-          "workstream_id"
-        ]
+        }
       },
       "then": {
         "properties": {
           "product_id": {
             "const": "ai-home"
+          },
+          "workstream_id": {
+            "const": "H01"
           }
         }
       }
     },
     {
       "if": {
+        "required": [
+          "topic_id"
+        ],
         "properties": {
-          "workstream_id": {
+          "topic_id": {
             "enum": [
               "N01",
               "N02"
             ]
           }
-        },
-        "required": [
-          "workstream_id"
-        ]
+        }
       },
       "then": {
         "properties": {
           "product_id": {
             "const": "ai-nomad"
+          },
+          "workstream_id": {
+            "const": "N01"
           }
         }
       }
     },
     {
       "if": {
+        "required": [
+          "topic_id"
+        ],
         "properties": {
-          "workstream_id": {
+          "topic_id": {
             "enum": [
               "V01",
               "V02"
             ]
           }
-        },
-        "required": [
-          "workstream_id"
-        ]
+        }
       },
       "then": {
         "properties": {
           "product_id": {
             "const": "global-suv"
+          },
+          "workstream_id": {
+            "const": "V01"
           }
         }
       }
     },
     {
       "if": {
+        "required": [
+          "topic_id"
+        ],
         "properties": {
-          "workstream_id": {
+          "topic_id": {
             "enum": [
               "M01",
               "M02"
             ]
           }
-        },
-        "required": [
-          "workstream_id"
-        ]
+        }
       },
       "then": {
         "properties": {
           "product_id": {
             "const": "step-through-scooter"
+          },
+          "workstream_id": {
+            "const": "M01"
           }
         }
       }
