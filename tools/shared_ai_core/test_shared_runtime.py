@@ -15,6 +15,7 @@ class SharedRuntimeTests(unittest.TestCase):
         self.assertEqual(m["topic_count"], 12)
         self.assertEqual(len(m["products"]), 6)
         self.assertEqual(m["workstream_count"], 72)
+        self.assertEqual(len(m["workstreams"]), 72)
         self.assertEqual(set(TOPICS), {"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"})
 
     def test_label_policy_accepts_deterministic_and_rejects_pseudo(self):
@@ -75,6 +76,7 @@ class SharedRuntimeTests(unittest.TestCase):
         ok=safety_interlock(sensors_healthy=True,watchdog_healthy=True,
             emergency_stop=False,within_operating_limits=True,command_valid=True)
         self.assertEqual(ok.state,"PERMIT_REQUEST")
+        self.assertFalse(ok.permit_motion)
 
 
     def test_evaluation_counts_abstentions_and_unknown_ground_truth(self):
