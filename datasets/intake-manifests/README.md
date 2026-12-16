@@ -51,7 +51,7 @@ python tools/shared_ai_core/validate_canonical_topic_registry.py
 This is a metadata consistency check only. It does not approve data rights, validate GT physics, run training or establish research novelty.
 
 
-The intake helper now accepts canonical topic IDs only (`C01`, `C02`, `S01`, `S02`, `H01`, `H02`, `N01`, `N02`, `V01`, `V02`, `M01`, `M02`). Its output retains the legacy JSON key `workstream_id` for compatibility, but the value is a canonical topic ID; `--workstream-id` is a deprecated CLI alias. P01–P12 are rejected by the active helper and validator.
+The intake helper now accepts canonical topic IDs only (`C01`, `C02`, `S01`, `S02`, `H01`, `H02`, `N01`, `N02`, `V01`, `V02`, `M01`, `M02`). Its output writes canonical `topic_id` and a matching deprecated `workstream_id` compatibility alias; the validator rejects mismatches. `--workstream-id` is a deprecated CLI alias. P01–P12 are rejected by the active helper and validator.
 
 ## Approval and legacy schema migration
 
