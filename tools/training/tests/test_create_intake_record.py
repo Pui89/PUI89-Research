@@ -24,7 +24,7 @@ class IntakeHelperTests(unittest.TestCase):
     def command(self, **overrides):
         args = {
             "sample_id":"sample-01", "product_id":"coconut-harvest-ai",
-            "workstream_id":"P01", "source_url":"https://example.org/source",
+            "workstream_id":"C01", "source_url":"https://example.org/source",
             "source_owner":"Example legal owner", "licence_name":"Example licence",
             "rights_evidence_url":"https://example.org/licence",
             "origin_country":"Thailand", "beneficial_owner_country":"Thailand",
@@ -42,6 +42,7 @@ class IntakeHelperTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         record=json.loads(self.output.read_text(encoding="utf-8").strip())
         self.assertEqual(record["asset_sha256"],hashlib.sha256(self.asset.read_bytes()).hexdigest())
+        self.assertEqual(record["workstream_id"],"C01")
         self.assertIs(record["commercial_training"],False)
         self.assertIs(record["commercial_deployment"],False)
         self.assertEqual(record["rights_review"],"hold")
@@ -70,3 +71,8 @@ class IntakeHelperTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_rejects_legacy_p01_topic_identifier(self):
+        result=self.command(workstream_id="P01")
+        self.assertNotEqual(result.returncode,0)
+        self.assertFalse(self.output.exists())
