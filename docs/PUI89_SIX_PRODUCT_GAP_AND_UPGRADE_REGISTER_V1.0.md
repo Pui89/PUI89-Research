@@ -32,26 +32,28 @@ These are proposals under review, not proof that the capabilities are implemente
 
 All entries describe gaps to close, not confirmed absence of every artifact in every product repository. Verify repository evidence before changing a maturity status.
 
-## 4. Twelve research-topic quality contracts
+## 4. Twelve research-topic quality contracts — canonical update 2026-12-17
 
-Keep the two-topic allocation per product. Preserve official/recovered title wording in the canonical title register; do not invent or replace titles to make this table look complete. In particular, AI NOMAD Paper 2 remains **NOT RECOVERED** until its original source is found.
+The older v1.0 topic contracts below are superseded. Use the Canonical 12-Topic Research Registry as the source of truth for topic identity, product ownership, scope, primary automatic GT and exclusions. Use the Research Alignment Matrix for hypotheses, variables, primary outcomes and falsification criteria.
 
-| Topic ID | Product | Research-quality contract |
+| Topic ID | Product | Current research-quality contract |
 |---|---|---|
-| C01 | Coconut | Four-stage maturity labels require expert adjudication, multi-cue evidence and unseen-orchard evaluation |
-| C02 | Coconut | Fruit/bunch detection, counting, composition and 3D localisation require visibility-aware labels and calibrated ground truth |
-| S01 | Sentinel | Open-set anomaly/inspection claims require defined anomaly taxonomy, open-set protocol and field-relevant false-alarm analysis |
-| S02 | Sentinel | Outdoor multimodal perception requires cross-site/weather generalization, sensor-health and uncertainty evaluation |
-| H01 | AI HOME | Privacy-aware indoor perception requires identity-free labels, privacy threat analysis and bystander protection |
-| H02 | AI HOME | Edge intelligence requires measured latency, memory, power and graceful degradation on approved local hardware |
-| N01 | AI NOMAD | Human-aware navigation requires safe-distance, obstacle, ramp and threshold scenarios with repeatable mobility metrics |
-| N02 | AI NOMAD | Topic direction only until title recovery: wheel–terrain interaction and predictive mobility under payload/terrain uncertainty; no official title invented |
-| V01 | Global SUV | Temporal road-hazard modelling requires sequence-level leakage control, calibrated risk and warning lead-time evaluation |
-| V02 | Global SUV | ECHO-Safe requires a formal definition of self-challenge, evidence contradiction tests, ablations and bounded advisory outputs |
-| M01 | Scooter | Flood/water-depth perception requires calibrated depth ground truth, uncertainty bounds and wet-road/flood scenario coverage |
-| M02 | Scooter | Action-conditioned world models require validated vehicle dynamics, prediction horizons and offline replay before any physical integration |
+| C01 | Coconut Harvest AI | Four observable external-appearance groups; deterministic synthetic appearance GT; no biological maturity, harvest-readiness or expert annotation claims. |
+| C02 | Coconut Harvest AI | Occlusion-aware 3D localization and geometric reconstruction; GT from known geometry, transforms, calibration and rendered depth; no manipulation-safety claim. |
+| S01 | Sentinel | Robot/gait-conditioned traversability; declare robot geometry and operating envelope; geometry/contact GT; no universal safe-terrain claim. |
+| S02 | Sentinel | Separate terrain-induced vibration from robot/system anomalies; inject physical disturbances and sensor/system faults independently. |
+| H01 | AI HOME | Identity-free occupancy estimation; measure privacy leakage and utility; no identity recognition or persistent cross-session identifiers. |
+| H02 | AI HOME | Multimodal hazard/no-hazard/insufficient-evidence assessment under sensor faults; no replacement for certified detectors. |
+| N01 | AI NOMAD | Reconstruct luggage handling events and quantify impact exposure from inertial/contact telemetry; impact is not proof of damage. |
+| N02 | AI NOMAD | Privacy-preserving travel free-space and dynamic-obstacle perception; measure identity leakage and uncertainty; no persistent identity or re-identification. |
+| V01 | Global SUV | Vehicle-view road/water geometry and hazard perception under adverse conditions; no safe-wading or vehicle-capability claim. |
+| V02 | Global SUV | Asynchronous multimodal risk estimation with explicit timing, contradiction, sensor-fault and abstention outputs; no actuator authority. |
+| M01 | Scooter | Rider-view local water depth relative to road profile and two-wheel hazard envelope; no safe-riding threshold or dangerous floodwater tests. |
+| M02 | Scooter | Physics-guided two-wheel instability anomaly detection and disturbance/fault separation within a declared simulation envelope; no riding safety certification. |
 
-Every paper must independently establish a literature gap, a falsifiable research question, a method contribution, rights-cleared data, strong baselines, ablations, statistical analysis, limitations and a reproducibility package. Q1 publication is an ambition, never a guarantee.
+**Migration note:** The earlier AI NOMAD wheel–terrain and mobility-failure definitions are deprecated for N01/N02. They must not drive current NOMAD data, GT, experiments or manuscripts. Historical P01–P12 and older product planning documents are not authoritative topic identifiers. Preserve them as archive/history, not as active research scope.
+
+All twelve topics remain candidates subject to G1/G2 gates. This table does not assert novelty clearance, rights approval, dataset acquisition, implementation, training, testing or validation.
 
 ## 5. Five platform-wide engineering advantages
 
