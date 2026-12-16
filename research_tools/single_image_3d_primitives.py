@@ -84,6 +84,10 @@ def generate_stepped_prism_ground_truth(
         (base_x_mm, "base_x_mm"), (base_y_mm, "base_y_mm"), (base_height_mm, "base_height_mm")))
     ux, uy, uh = (_positive(v, n) for v, n in (
         (upper_x_mm, "upper_x_mm"), (upper_y_mm, "upper_y_mm"), (upper_height_mm, "upper_height_mm")))
+    if isinstance(upper_offset_x_mm, bool) or isinstance(upper_offset_y_mm, bool):
+        raise EvidenceError("upper offsets must be numeric, not boolean")
+    if not isinstance(upper_offset_x_mm, (int, float)) or not isinstance(upper_offset_y_mm, (int, float)):
+        raise EvidenceError("upper offsets must be numeric")
     ox, oy = float(upper_offset_x_mm), float(upper_offset_y_mm)
     if not math.isfinite(ox) or not math.isfinite(oy) or ox < 0 or oy < 0:
         raise EvidenceError("upper offsets must be finite and non-negative")
