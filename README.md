@@ -65,6 +65,10 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 
 - [ภาษาไทย — ภาพรวม 6 โครงการ](README.th.md)
 
+## Adaptive defensive AI engineering
+
+- [PUI89 Adaptive Defensive AI Engineering & Runtime Security Architecture v1.0](docs/PUI89_ADAPTIVE_DEFENSIVE_AI_ENGINEERING_RUNTIME_SECURITY_V1.0.md) — defensive runtime reasoning, asset authorization, model governance, isolated verification, six-product boundaries, 12-topic integration and evidence gates. Architecture documented; runtime implementation and tests not yet verified.
+
 ## Research publication programme
 
 - [End-to-End Research Plans — All Six Projects](docs/q1-publication/end-to-end/README.md) — six project-specific workflows from literature review and global data rights through train/test design, baselines, statistics, Shared AI Core, Thai edition and manuscript gates.
