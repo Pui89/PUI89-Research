@@ -63,6 +63,13 @@ class SteppedPrismGroundTruthTests(unittest.TestCase):
                 base_height_mm=5, upper_x_mm=10, upper_y_mm=10,
                 upper_height_mm=5, upper_offset_x_mm=-1)
 
+    def test_boolean_offset_is_rejected(self):
+        with self.assertRaises(EvidenceError):
+            generate_stepped_prism_ground_truth(
+                cad_id="s", family_id="f", base_x_mm=20, base_y_mm=20,
+                base_height_mm=5, upper_x_mm=10, upper_y_mm=10,
+                upper_height_mm=5, upper_offset_x_mm=True)
+
     def test_invalid_split_is_rejected(self):
         with self.assertRaises(EvidenceError):
             generate_stepped_prism_ground_truth(
