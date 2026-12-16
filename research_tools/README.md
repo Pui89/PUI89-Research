@@ -56,3 +56,42 @@ python scripts/internal_media_intake.py --manifest datasets/sources/internal_med
 ```
 
 Do not add approval records or pass `--download-approved` until the Founder-authorized review is complete.
+
+
+## C01 deterministic coconut appearance colourimetry
+
+A dependency-light, CPU-only measurement baseline is available in `coconut_colorimetry.py`. It:
+- fits a per-camera RGB affine correction from fixed-layout colour-card patch ROIs with traceable reference RGB values;
+- converts corrected sRGB pixels to CIE L*a*b*;
+- reports robust pixel-distribution summaries and the input SHA-256;
+- emits one of four operational appearance bands only when calibration and all four non-overlapping Lab bands are explicitly approved; otherwise it emits `UNKNOWN`.
+
+This utility performs no training, no manual image annotation, no pseudo-label generation and no biological-maturity or harvest-readiness inference. The calibration-fit command marks its output `PENDING_VALIDATION`; independent reference validation and approval are required before it can classify.
+
+Fit a calibration candidate from a colour-card image and a fixed normalized patch-layout JSON:
+
+```bash
+python research_tools/coconut_colorimetry.py \
+  --fit-calibration-image path/to/chart_capture.png \
+  --patch-layout path/to/fixed_patch_layout.json \
+  --out calibration_candidate.json
+```
+
+Measure an image (without approved calibration the stage remains UNKNOWN):
+
+```bash
+python research_tools/coconut_colorimetry.py \
+  --image path/to/coconut.png \
+  --calibration calibration_approved.json \
+  --roi 0.20 0.20 0.80 0.80
+```
+
+The normalized ROI must be fixed by the capture fixture/protocol, not drawn manually for individual samples. Do not invent colour-chart reference values or Lab stage bands. Keep fit patches separate from independent calibration validation captures. The current C01 asset register has no approved real coconut assets; these commands must not be represented as real-data results.
+
+Run C01 software unit tests:
+
+```bash
+python -m unittest discover -s research_tools -p 'test_coconut_colorimetry.py' -v
+```
+
+The checked local synthetic-fixture run on 14 December 2026 passed 9 tests. This is software-unit-test evidence only, not real-media validation, calibration validation or a research experiment.
