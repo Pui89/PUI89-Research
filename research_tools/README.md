@@ -84,3 +84,15 @@ python research_tools/single_image_3d_demo.py
 ```
 
 **Critical limitation:** this is not an Image-to-3D neural network, image parser, CAD importer, camera calibration system or certified measurement instrument. It does not download data, install dependencies, train weights, or infer hidden geometry. The image gate accepts caller-supplied metadata only. Thresholds are placeholders pending task-specific calibration. Physical accuracy remains unvalidated.
+
+
+## Synthetic CAD image benchmark generator
+
+The prototype now includes a deterministic orthographic box renderer and a dataset generator. It writes PPM images, CAD-derived JSON labels, SHA-256 hashes, and a JSONL manifest. Multiple views from one CAD family stay in one split.
+
+```bash
+python research_tools/generate_synthetic_box_dataset.py --out /tmp/pui89_box_data --families 30 --views-per-family 3 --seed 8901
+python -m unittest discover -s research_tools -p 'test_single_image_3d.py' -v
+```
+
+The generator uses only the Python standard library. It creates simple box primitives, not arbitrary CAD parts or photorealistic smartphone imagery. Run the split-leakage audit on the resulting manifest before any model experiment. Do not treat synthetic results as physical metrology evidence.
