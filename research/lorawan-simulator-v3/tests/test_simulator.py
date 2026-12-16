@@ -29,6 +29,23 @@ class SimulatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Config(packet_loss_rate=1.5).validate()
 
+    def test_injected_corruption_and_clock_faults_are_detected(self):
+        config = Config(
+            packets_per_project=10, packet_loss_rate=0, outage_rate=0,
+            corruption_rate=1, timestamp_fault_rate=1, seed=89,
+        )
+        events, summary = simulate_project("AI HOME", config)
+        received = [event for event in events if event["event"] == "RECEIVED"]
+        self.assertTrue(received)
+        self.assertTrue(all(event["payload_hash_valid"] is False for event in received))
+        self.assertTrue(all(event["timestamp_valid"] is False for event in received))
+        self.assertEqual(summary["corrupt_payloads"], len(received))
+        self.assertEqual(summary["invalid_timestamps"], len(received))
+
+    def test_out_of_order_field_is_recorded(self):
+        events, _ = simulate_project("AI NOMAD", Config(packets_per_project=20))
+        self.assertTrue(all("out_of_order" in event for event in events))
+
     def test_run_writes_three_reports(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = run(Config(packets_per_project=5), str(Path(tmp) / "run"))
