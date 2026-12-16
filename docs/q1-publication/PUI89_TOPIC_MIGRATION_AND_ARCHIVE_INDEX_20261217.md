@@ -101,7 +101,7 @@ The draft visual-synthetic-scene branch `research/visual-synthetic-scenes-12topi
 ### Canonical dataset intake migration
 
 - `datasets/intake-manifests/PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` — active 12-row modality, calibration, deterministic-GT, split-group and rights-gate matrix.
-- `schemas/dataset_manifest.schema.json` — upgraded to v2.0 canonical topic IDs and topic/product ownership constraints. The legacy JSON key `workstream_id` is retained for compatibility; its value is a canonical topic ID, not a 72-row product-topic workstream ID.
+- `schemas/dataset_manifest.schema.json` — upgraded to v2.0 canonical topic IDs and topic/product ownership constraints. The manifest now writes authoritative `topic_id` plus a matching deprecated `workstream_id` alias; the alias is not a 72-row product-topic workstream ID.
 - `tools/training/create_intake_record.py` — preferred `--topic-id` argument, with deprecated `--workstream-id` alias; rejects P01–P12 and topic/product mismatches.
 - `tools/training/validate_dataset_manifest.py` — validates canonical topic IDs and exact product ownership.
 - `tools/training/tests/test_create_intake_record.py` and `test_manifest_validator.py` — regression tests authored for legacy-ID rejection and topic/product mismatch. NOT YET EXECUTED.
