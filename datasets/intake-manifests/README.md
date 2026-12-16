@@ -42,3 +42,8 @@ python tools/shared_ai_core/validate_canonical_topic_registry.py
 ```
 
 This is a metadata consistency check only. It does not approve data rights, validate GT physics, run training or establish research novelty.
+
+## Approval and legacy schema migration
+
+- Historical founder D7 approvals using IDs such as `PR01-P01` do not automatically authorize a migrated canonical topic workstream. A new approval must explicitly identify the current canonical workstream after D2–D6 and model-readiness checks.
+- Legacy manifest fields `d5_annotation` and `annotation_version` are retained for compatibility. They may only represent deterministic Ground Truth provenance/generator validation under current policy; they do not authorize human annotation, manual label correction or pseudo-labels.
