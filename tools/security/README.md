@@ -56,3 +56,30 @@ python -m unittest -v
 
 The detection policy and its tests are committed as source only. They have not
 been executed in CI or claimed as passing.
+
+## Evidence & audit engine
+
+`audit_ledger.py` provides an append-only in-memory SHA-256 hash chain, strict
+event schemas for human approvals and test results, detached JSON export/import
+with chain verification, and a conservative Evidence Passport builder.
+
+Important limits:
+- The ledger is in-memory; it does not write files or provide durable storage.
+- Hash chaining is tamper-evident only when compared with a trusted prior digest.
+  It is not a digital signature, trusted timestamp, or legal non-repudiation.
+- Human approval events must be attributed to a HUMAN actor; a MODEL actor is
+  rejected for approval events.
+- A passport remains `NOT_VERIFIED` unless human approval, a passing test,
+  independent review and complete provenance are all explicitly supplied.
+- `VERIFIED` is an evidence-gate label, not a security certification.
+- Callers remain responsible for sanitizing event values; obvious sensitive
+  field names are rejected before recording.
+
+Run all synthetic test modules from this directory:
+
+```bash
+python -m unittest -v
+```
+
+The audit engine and tests are committed as source only; test execution is not
+claimed by this change.
