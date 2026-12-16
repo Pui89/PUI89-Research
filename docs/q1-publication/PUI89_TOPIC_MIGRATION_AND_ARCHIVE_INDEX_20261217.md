@@ -134,3 +134,12 @@ Additional public product pages and assets synchronized on website branch `feat/
 - Coconut SVG workflow/assessment assets and `data/product-details-v2/coconut.json` — changed maturity/annotation language to appearance-group and deterministic-GT language.
 
 The website branch requires review and a pull request before any change reaches `main` or the published website. No PR, merge or deployment was performed.
+
+## 2026-12-17 — Automatic Ground Truth Engine pilot
+- Added `tools/ground_truth/engine.py`, a standard-library-only metadata pipeline for C01, H02 and N01: generator/simulator state → deterministic topic adapter → SHA-256 ground-truth manifest → invariant validation → quality metadata report.
+- Added `schemas/ground_truth_record.schema.json` and focused unit tests at `tools/ground_truth/tests/test_engine.py`.
+- Synthetic and real evidence are stored in separate strata. Real records require explicit rights/provenance/privacy/China-control evidence fields and an independent non-AI reference; this is recorded evidence, not independent legal verification.
+- UNKNOWN is retained for insufficient C01 visibility, H02 sensor evidence, and N01 missing contact events. Human annotation, pseudo-labels and AI predictions as GT are prohibited.
+- The training gate is hard-coded CLOSED for every record. The pilot does not download data, generate visual scenes, train models, compute performance metrics, approve rights or run GitHub Actions.
+- C01/H02/N01 registry adapter status is now `IMPLEMENTED_METADATA_PILOT_NOT_RUNTIME_VERIFIED`; the other nine topic adapters remain `NOT_IMPLEMENTED`.
+- Evidence state: files committed and read-back pending; runtime tests NOT YET RUN; generated dataset NOT YET CREATED; training NOT AUTHORIZED.
