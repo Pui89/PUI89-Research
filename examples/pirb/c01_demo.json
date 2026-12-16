@@ -1,0 +1,76 @@
+{
+  "run_id": "pirb-smoke-fixture-not-research-result",
+  "topic": "C01",
+  "records": [
+    {
+      "record_id": "demo-001",
+      "ground_truth": "group_a",
+      "prediction": "group_a",
+      "confidence": 0.91,
+      "probabilities": {
+        "group_a": 0.91,
+        "group_b": 0.09
+      },
+      "is_ood": false,
+      "ood_score": 0.08
+    },
+    {
+      "record_id": "demo-002",
+      "ground_truth": "group_b",
+      "prediction": "group_a",
+      "confidence": 0.72,
+      "probabilities": {
+        "group_a": 0.72,
+        "group_b": 0.28
+      },
+      "is_ood": true,
+      "ood_score": 0.88,
+      "fault_injected": true,
+      "fault_detected": true
+    },
+    {
+      "record_id": "demo-003",
+      "ground_truth": null,
+      "prediction": null,
+      "abstain": true,
+      "is_ood": true,
+      "ood_score": 0.97,
+      "decision_eligible": true
+    },
+    {
+      "record_id": "demo-004",
+      "ground_truth": "group_b",
+      "prediction": "group_b",
+      "confidence": 0.86,
+      "probabilities": {
+        "group_a": 0.14,
+        "group_b": 0.86
+      },
+      "is_ood": false,
+      "ood_score": 0.12,
+      "recovery_eligible": true,
+      "recovery_success": true
+    }
+  ],
+  "physical_checks": [
+    {
+      "valid": true,
+      "violated": false,
+      "violation_magnitude": 0
+    },
+    {
+      "valid": true,
+      "violated": true,
+      "violation_magnitude": 0.12
+    }
+  ],
+  "counterfactual_pairs": [
+    {
+      "base_output": 0.2,
+      "counterfactual_output": 0.45,
+      "expected_delta": 0.25,
+      "intervention_delta": 1,
+      "expected_monotonic_direction": "increasing"
+    }
+  ]
+}
