@@ -1,5 +1,8 @@
 # PUI89 Twelve-Topic Q1 Research Portfolio & Academic Collaboration Framework
 
+**ARCHIVED FOR TOPIC IDENTITY (17 December 2026):** This 5 December portfolio snapshot is historical. Its topic titles and AI NOMAD N01/N02 definitions are superseded. For all active research, datasets, GT, experiments and manuscripts, use the [Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and current [Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). Do not treat historical N01/N02 wheel–terrain wording as active AI NOMAD scope.
+
+
 ## 1. Purpose and boundary
 
 This framework maps two distinct candidate studies to each of PUI89's six active products (12 topics total). Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
