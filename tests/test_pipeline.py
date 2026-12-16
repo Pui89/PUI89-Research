@@ -29,3 +29,9 @@ def test_unknown_topic_rejected():
     try: get_topic("X99")
     except ValueError: pass
     else: raise AssertionError("unknown topic should fail")
+
+def test_manifest_hash_matches_canonical_jsonl_bytes():
+    import hashlib, json
+    rows = generate_records("C02", 7, 42)
+    payload = "".join(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\\n" for row in rows)
+    assert manifest(rows)["sha256_jsonl"] == hashlib.sha256(payload.encode("utf-8")).hexdigest()
