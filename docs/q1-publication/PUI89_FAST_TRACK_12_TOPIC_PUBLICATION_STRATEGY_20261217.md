@@ -217,3 +217,17 @@ A successful portfolio is not "12 papers submitted quickly." It is:
 - Think. Check. Submit. journal trust checklist: https://thinkchecksubmit.org/journals/
 - BMJ author guidance on journal fit, credentials, review quality and turnaround: https://authors.bmj.com/before-you-submit/how-to-choose-a-journal/
 - Cambridge publishing ethics policy on authorship and redundant publication: https://www.cambridge.org/core/journals/data-and-policy/information/journal-policies/publishing-ethics
+
+
+## 13. Canonical research-design alignment
+
+The canonical topic IDs/titles are controlled by [PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). The current falsifiable RQ, hypothesis, interventions, automatic GT, primary outcomes and stop conditions for every topic are controlled by [PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md), with operational methods in Protocol Version 1.1.
+
+Use these current scope distinctions in all fast-track work:
+- S02: terrain-induced vibration vs robot/system anomaly attribution (not balance-loss/recovery-state prediction as its primary target).
+- H02: multimodal home hazard evidence under sensor faults (not indoor navigation/safe-hold as its primary target).
+- V01: road/water perception and geometry; V02: asynchronous sensor integrity and risk fusion.
+- M01: rider-view local flood depth and two-wheel hazard envelope; M02: two-wheel instability/anomaly and sensor-fault separation (not generic action-conditioned world modelling).
+- AI NOMAD N01/N02 use luggage handling telemetry and privacy-aware travel perception, respectively; legacy wheel–terrain topics are deprecated under these IDs.
+
+Wave assignments remain provisional planning choices. G1 remains HOLD for all 12, and the corrected scopes require exact closest-work re-screening before experiments or novelty claims.
