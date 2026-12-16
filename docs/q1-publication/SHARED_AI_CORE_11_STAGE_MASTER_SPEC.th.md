@@ -1,0 +1,172 @@
+# PUI89 Shared AI Core — Unified 11-Stage Research & Engineering Methodology
+
+**Document status:** DOCUMENTED / PROPOSED  
+**Implementation status:** NOT YET IMPLEMENTED unless supported by linked code and test evidence  
+**Scope:** Six products × twelve research topics  
+**Branch:** `research/shared-ai-core-11-stage-20261216`
+
+> This specification defines a reusable research and engineering workflow. It does not claim that datasets have been acquired, models trained, hardware deployed, or physical systems validated.
+
+## 1. Purpose and architecture
+
+PUI89 Shared AI Core is common research infrastructure for the six PUI89 products. It is not a seventh product. Each research topic retains its own research question, data rights review, dataset, ground-truth definition, model configuration, metrics, experiments and validation evidence.
+
+The core provides reusable contracts and tools for:
+- synthetic data and deterministic ground-truth generation;
+- data provenance, rights and quality validation;
+- model registry, training and optional adaptation;
+- multimodal and temporal processing where justified;
+- uncertainty and out-of-distribution (OOD) assessment;
+- edge inference and independent safety control;
+- reproducible evaluation and evidence records.
+
+## 2. Unified 11-stage workflow
+
+### Stage 01 — Synthetic Data Generation
+Generate images, video, 3D scenes, geometry, trajectories and sensor signals using documented procedural generators, simulators and physics models. Record generator version, configuration, random seed, coordinate frame, units, simulator version and source assets. Synthetic samples must be distinguishable from physical observations.
+
+### Stage 02 — Automatic Ground-Truth Generation
+Generate labels only from traceable deterministic sources: scene geometry, calibrated measurements, simulator states, physics, sensor states, metadata and explicitly versioned deterministic rules. Human annotation and pseudo-labels are prohibited under the current PUI89 research policy. Model predictions must never be treated as ground truth. Unsupported or ambiguous targets must be `UNKNOWN` / abstained, not guessed. Preserve synthetic GT and physical GT as separate evidence classes.
+
+### Stage 03 — Data Validation
+Validate schema, file integrity, SHA-256, provenance, rights, privacy, label validity, coordinate frames, units, timestamps, sensor calibration, duplicate content, missing values, class distribution and train/validation/test leakage. Rights approval is file-level and must explicitly cover commercial use and AI training. Quarantine unreviewed data; do not train on HOLD or REJECT assets.
+
+### Stage 04 — AI Model Training
+Define a task-specific baseline before selecting a more complex model. Record model and weight provenance, exact version/hash, license, allowed use, training configuration, seed, environment, hardware, runtime, dataset split and logs. Use only models whose origin/control and usage rights pass PUI89 policy. Training is complete only when an actual run, checkpoint and logs exist.
+
+### Stage 05 — LoRA / Fine-tuning
+Optional, not mandatory. Apply only when the base model supports the method, rights permit adaptation, a baseline exists, and available compute is sufficient. Record adapter configuration (including rank/alpha/target modules where applicable), trainable parameter count, checkpoint hash, training cost/runtime and comparison against the unadapted baseline. Do not fine-tune merely to claim LoRA usage.
+
+### Stage 06 — Multimodal Sensor Fusion
+Fuse only modalities required by the research question, such as RGB, video, depth, LiDAR, IMU, joint/force sensors, audio or vehicle telemetry. Before fusion, validate timestamps, calibration, coordinate transforms, units, synchronization, missing-sensor behavior and uncertainty. Establish single-modality baselines before multimodal claims. Sensor fusion is conditional by topic, not mandatory for every model.
+
+### Stage 07 — Temporal AI
+For sequence tasks, define sampling rate, time window, sequence boundaries, temporal labels, synchronization and event definitions. Prevent leakage across adjacent frames, repeated scenes, routes, subjects or sessions. Compare temporal models against appropriate frame-wise or non-temporal baselines. Temporal AI is conditional on the research question.
+
+### Stage 08 — Uncertainty & OOD Detection
+Measure predictive uncertainty and detect inputs outside the validated training distribution. Evaluate calibration, risk–coverage, abstention, OOD detection and failure cases using independent splits and controlled distribution shifts. Preserve `UNKNOWN` / abstain behavior. Confidence scores are not proof of correctness or safety.
+
+### Stage 09 — Edge AI Deployment
+Optimize for the intended target only after model quality is established. Candidate methods include ONNX export, quantization, pruning, distillation and runtime-specific optimization. Measure target-device latency, throughput, peak memory, power/energy where measurable, thermal behavior and accuracy degradation. Exporting a model is not evidence of deployment; deployment requires a real target runtime and recorded tests. Do not assume cloud or wireless connectivity is available.
+
+### Stage 10 — Safety-Critical Control
+Keep safety enforcement independent of cloud services and wireless networks. AI may provide perception or proposals, but a separately specified local controller must enforce limits, interlocks, safe-stop and emergency-stop behavior. Define hazard analysis, operating limits, fault detection, watchdogs, degraded modes, manual override and recovery behavior. Test controller faults and sensor/network loss. Simulation-only results must not be represented as physical safety validation. No autonomous actuation claim is allowed without system-specific hazard analysis and hardware evidence.
+
+### Stage 11 — Evaluation & Validation
+Use predeclared metrics, baselines, independent test sets, repeated trials where appropriate, confidence intervals/statistical analysis, ablations, robustness tests, OOD tests and documented failure analysis. Separate synthetic evaluation, permitted real-data evaluation, hardware-in-the-loop tests and physical field validation. A result is VALIDATED only against explicit acceptance criteria with reproducible evidence and independent review where required.
+
+## 3. Cross-cutting gates
+
+These gates apply throughout the pipeline, not only at one stage:
+
+1. **Rights and origin gate:** lawful access; commercial-use and AI-training rights; provenance; privacy; PUI89 origin/control restrictions; no paid resources or Kaggle under current policy.
+2. **No-human-label / no-pseudo-label gate:** deterministic, measured or simulator-derived GT only; unsupported values become `UNKNOWN`.
+3. **Reproducibility gate:** immutable data/model hashes, versioned code/configuration, seeds, environment and logs.
+4. **Data separation gate:** leakage-resistant train/validation/test splits; preserve independent external/physical evaluation.
+5. **Safety gate:** AI output is not a safety controller; local safety mechanisms must work without wireless/cloud dependencies.
+6. **Evidence gate:** never promote a planned activity to implemented, trained, tested or validated without actual evidence.
+
+## 4. Twelve-topic portfolio mapping
+
+The following topic identities and titles are taken from the current 12-topic research framework. Stage applicability is task-dependent; the table does not imply that every topic requires every modality.
+
+| ID | Canonical research topic | Product |
+|---|---|---|
+| C01 | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features | Coconut Harvest AI |
+| C02 | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization | Coconut Harvest AI |
+| S01 | Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots | PUI89 Sentinel |
+| S02 | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection | PUI89 Sentinel |
+| H01 | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas | AI HOME |
+| H02 | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions | AI HOME |
+| N01 | Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant | AI NOMAD |
+| N02 | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots | AI NOMAD |
+| V01 | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence | PUI89 AI Global SUV |
+| V02 | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings | PUI89 AI Global SUV |
+| M01 | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment | AI Step-Through Scooter |
+| M02 | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers | AI Step-Through Scooter |
+
+## 5. Stage applicability matrix
+
+Legend: **R** = required as a documented gate; **C** = conditional on task and available evidence; **—** = not presumed necessary.
+
+| Topic | 01 Synthetic | 02 Auto GT | 03 Validate | 04 Train | 05 LoRA | 06 Fusion | 07 Temporal | 08 UQ/OOD | 09 Edge | 10 Safety | 11 Eval |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | R | R | R | R | C | C | R | R | C | C | R |
+| C02 | R | R | R | R | C | C | C | R | C | C | R |
+| S01 | R | R | R | R | C | C | C | R | C | C | R |
+| S02 | R | R | R | R | C | C | R | R | C | R | R |
+| H01 | R | R | R | R | C | C | C | R | C | C | R |
+| H02 | R | R | R | R | C | C | C | R | C | R | R |
+| N01 | R | R | R | R | C | C | R | R | C | C | R |
+| N02 | R | R | R | R | C | C | C | R | C | R | R |
+| V01 | R | R | R | R | C | R | R | R | C | C | R |
+| V02 | R | R | R | R | C | R | C | R | C | C | R |
+| M01 | R | R | R | R | C | C | C | R | C | C | R |
+| M02 | R | R | R | R | C | C | R | R | C | C | R |
+
+The matrix is a planning baseline. Each topic protocol must justify conditional stages and may mark a stage not applicable with a documented rationale.
+
+## 6. Shared registries and evidence contracts
+
+### Dataset Registry
+Required fields: dataset ID, source/owner, source URL or acquisition record, file-level provenance, license, commercial-use permission, AI-training permission, privacy review, origin/control screening, SHA-256, modality, split, status (DISCOVERED / SCREENED / APPROVED / HOLD / REJECT), and restrictions.
+
+### Ground-Truth Registry
+Required fields: label schema/version, source type, deterministic rule or simulator version, input hashes, coordinate frame, units, timestamp, generation code version, validation checks, synthetic/physical GT flag, and UNKNOWN/abstention reason.
+
+### Model Registry
+Required fields: model ID, developer, origin/control review, version, weights hash, license, permitted commercial/training/adaptation/deployment use, architecture, input/output schema, dependencies, hardware requirements, benchmark results and known limitations.
+
+### Experiment Evidence Passport
+Required fields: topic ID, experiment ID, protocol version, dataset/model/code/config hashes, seed, environment, hardware, training/runtime logs, metrics, uncertainty, failure cases, reviewer, acceptance criteria and status.
+
+## 7. Status vocabulary and promotion rules
+
+Use the portfolio lifecycle:
+`PROPOSED → DISCOVERED → SCREENED → APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
+
+Use separate document/evidence labels where needed:
+- `DOCUMENTED`: specification exists.
+- `IMPLEMENTED`: code/system exists and is inspectable.
+- `TRAINED`: an actual training run and checkpoint exist.
+- `TESTED`: test protocol ran and results/logs exist.
+- `VALIDATED`: predeclared criteria passed with reproducible evidence.
+
+A stage can be documented while its execution status remains NOT YET IMPLEMENTED. Do not infer downstream completion from upstream completion.
+
+## 8. Resource and dependency policy
+
+Default to zero-cost, local-first and CPU-capable development. Use free resources only where available and permitted. Do not assume free-tier GPU availability, quota, uptime or suitability. No paid APIs, paid cloud/GPU, paid services, purchases or Kaggle unless the founder explicitly changes the policy. Check licenses and origin/control of every model, simulator, runtime, library and hardware dependency before adoption.
+
+## 9. Recommended implementation order
+
+1. Establish common schemas and registries (dataset, GT, model, experiment).
+2. Implement file integrity, provenance, rights-state and leakage checks.
+3. Build one deterministic synthetic-to-GT vertical slice for a pilot topic.
+4. Add baseline training and reproducible evaluation.
+5. Add uncertainty/OOD tests.
+6. Add optional LoRA only if justified by baseline results and resources.
+7. Add sensor fusion and temporal modules where the topic requires them.
+8. Add edge benchmarks on available, approved hardware.
+9. Specify and test independent local safety controls for relevant physical systems.
+10. Replicate the validated workflow across remaining topics.
+
+## 10. Acceptance checklist for each topic
+
+- [ ] Research question, scope and measurable hypotheses approved.
+- [ ] Literature review and novelty gap documented; novelty not assumed.
+- [ ] Dataset and model rights/origin/privacy screening passed.
+- [ ] Synthetic/physical data provenance recorded and separated.
+- [ ] Deterministic GT rules and UNKNOWN behavior documented.
+- [ ] Data validation and leakage-resistant splits passed.
+- [ ] Baselines, metrics and acceptance criteria predeclared.
+- [ ] Training and optional adaptation have reproducible logs/checkpoints.
+- [ ] Fusion/temporal applicability justified and synchronized where used.
+- [ ] Uncertainty/OOD and failure cases evaluated.
+- [ ] Edge claims supported by target-device measurements.
+- [ ] Safety claims supported by independent controller and system-specific tests.
+- [ ] Independent test and validation evidence archived.
+
+## 11. Current implementation statement
+
+This commit documents the unified methodology and its contracts. It does not itself implement generators, validators, model training, LoRA, sensor fusion, temporal inference, OOD detection, edge deployment or safety controllers. Those require separate code, tests, approved dependencies and evidence records.
