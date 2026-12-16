@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "status": "PROPOSED_SCHEMA_NOT_DATASET_APPROVAL",
+  "status": "ARCHIVED_LEGACY_P01_P12_SCHEMA_NOT_ACTIVE",
   "common": {
     "sample_id": "string_unique",
     "product_id": "one_of_six_product_ids",
@@ -331,5 +331,7 @@
         "OOD_abstention"
       ]
     }
-  }
+  },
+  "canonical_topic_registry_ref": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md",
+  "migration_note": "Legacy P01-P12 schema snapshot only. Not an active annotation instruction or training approval. PUI89 current policy prohibits human annotation, manual label correction, expert-created labels and pseudo-labels. Active topic GT must be generated only from deterministic geometry, physics, simulator state, direct sensor measurements or traceable metadata; unsupported targets are UNKNOWN. Do not map P01-P12 IDs directly to current C/S/H/N/V/M IDs."
 }
