@@ -2,8 +2,10 @@
 
 **Status: IMPLEMENTED INTAKE SCAFFOLD / NO DATA APPROVED**
 
+> **CANONICAL SCOPE UPDATE — 17 December 2026:** This v1.0 intake document contains legacy P01–P12 routing. Active topic IDs and product scopes are governed by [Canonical 12-Topic Registry](../q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). Historical P01–P12 identifiers are not aliases for current C/S/H/N/V/M IDs. Use the topic IDs below for new intake records. Current policy prohibits human annotation, manual correction and pseudo-labels.
+
 ## Objective
-Create one auditable intake path for six products and twelve workstreams. Each asset remains HOLD until written commercial rights, provenance, privacy/consent, ownership/control and processing-location evidence is reviewed.
+Create one auditable intake path for six products and twelve workstreams. Each asset remains HOLD until written commercial rights, provenance, privacy/consent, ownership/control and processing-location evidence is reviewed. Approval of media rights is separate from approval to derive deterministic ground truth.
 
 ## Files
 - `schemas/rights_evidence_registry.schema.json`: evidence record contract.
@@ -26,7 +28,7 @@ Create one auditable intake path for six products and twelve workstreams. Each a
 python tools/training/create_intake_record.py ./local_asset.jpg \
   --sample-id asset-0001 \
   --product-id coconut-harvest-ai \
-  --workstream-id P01 \
+  --workstream-id C01 \
   --source-url https://source.example/item \
   --source-owner "Legal source owner" \
   --licence-name "Licence title and version" \
@@ -44,15 +46,16 @@ The command refuses to overwrite an existing output. It reads the local file onl
 - **HOLD**: missing, ambiguous, conflicting, unverified or undisclosed evidence. No training.
 - **REJECT**: explicit non-commercial restriction, absent authority, prohibited origin/control/processing, invalid consent, or incompatible rights.
 
-## Product intake routing
-| Product | Workstreams | Priority asset evidence |
+## Canonical product intake routing
+
+| Product | Topic IDs | Priority asset evidence |
 |---|---|---|
-| Coconut Harvest AI | P01–P02 | Orchard RGB/video, four-stage expert labels, bunch instances, depth/3D calibration |
-| Sentinel | P05–P06 | Quadruped RGB-D/LiDAR, terrain, IMU/joint/contact and slip/stability events |
-| AI HOME | P03–P04 | Consented indoor RGB-D/LiDAR, corridor/door/obstacle and privacy-safe navigation |
-| AI NOMAD | P07–P08 | Four-wheel RGB-D/LiDAR, floor/ramp/threshold, wheel odometry and terrain events |
-| Global SUV | P09–P10 | Vehicle-mounted road/rain/night/flood footage, vehicle state, hazard timelines and evidence records |
-| Step-Through Scooter | P11–P12 | Rider POV road/wet/flood footage, calibrated water-depth references and vehicle/road state |
+| Coconut Harvest AI | C01–C02 | RGB/video appearance variations; calibrated camera/depth and 3D geometry; synthetic scene parameters |
+| PUI89 Sentinel | S01–S02 | Terrain geometry/contact state; IMU/vibration sequences; simulator dynamics and injected faults |
+| AI HOME | H01–H02 | Privacy-minimised occupancy signals; simulator occupancy/hazard states; sensor response and injected faults |
+| AI NOMAD | N01–N02 | IMU/contact/impact telemetry; travel-scene geometry, free-space and dynamic-obstacle state |
+| PUI89 AI Global SUV | V01–V02 | Road/water geometry; synchronized and asynchronous sensor streams; vehicle state and injected sensor faults |
+| PUI89 AI Step-Through Scooter | M01–M02 | Rider-view calibrated road/water geometry; vehicle/rider dynamics, IMU and sensor-fault scenarios |
 
 ## Hard prohibitions
 No Kaggle. No paid APIs, subscriptions, purchases, cloud GPUs or external compute without approval. No China-origin/control datasets, providers, models, tools, hardware or processing. No scraping behind authentication or bypassing terms. Do not use government systems, data, equipment, work time or authority for PUI89 without formal permission and conflict/IP review.
