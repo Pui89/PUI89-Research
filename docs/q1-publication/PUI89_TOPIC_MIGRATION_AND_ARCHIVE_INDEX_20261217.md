@@ -58,3 +58,31 @@ python tools/shared_ai_core/validate_canonical_topic_registry.py
 ```
 
 The checker verifies the registry, the 12 topic records, 72 portfolio workstream title references and the Python runtime index. It does not validate archived documents, scientific validity, data rights, GT physics, novelty or experiment results.
+
+## 6. Dataset, training and runtime migration
+
+- `docs/ai-training/PUI89_AI_TRAINING_PIPELINE_V1.0.md` — updated canonical C/S/H/N/V/M topic table and automatic-GT stages; prior P01–P12 table is superseded.
+- `docs/ai-training/PUI89_DATA_INTAKE_AND_RIGHTS_EVIDENCE_REGISTRY_V1.0.md` — intake routing now uses canonical topic IDs; legacy workstream IDs must not be reused.
+- `datasets/intake-manifests/PUI89_6_PRODUCT_12_TOPIC_DATA_NEEDS_MATRIX_V1.0.csv` — all 12 old P01–P12 rows explicitly marked ARCHIVED with a superseding registry link.
+- `datasets/intake-manifests/PUI89_72_WORKSTREAM_INTAKE_MATRIX_v1.0.csv` — 72 legacy generic capability rows explicitly marked as generic pipeline dimensions, not research topic IDs.
+- `datasets/intake-manifests/README.md` — explains the identifier distinction and current intake policy.
+- `docs/q1-publication/PIRB_12_TOPIC_MAPPING.md` — updated topic labels and N01 event/impact metrics; impact is not damage truth.
+- `docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md` and Thai edition — corrected N01/N02 GT targets and sources.
+- `tools/shared_ai_core/pipeline_registry.py` — pipeline routing now keys the canonical C/S/H/N/V/M topic IDs.
+- `tools/shared_ai_core/portfolio_orchestrator.py` — evaluation contracts now define metrics for all 12 canonical topic IDs.
+- `tools/shared_ai_core/task_adapters.py` — legacy P01–P12 are explicitly generic task-archetype IDs, not canonical research topics; topic-to-trainer mapping is NOT YET IMPLEMENTED.
+- Pipeline/orchestrator tests updated to expect canonical topic IDs; tests have not yet been executed in this change.
+
+## 7. Public website synchronization
+
+The public website repository `Pui89/pui89.github.io` is protected on `main`; direct updates were rejected by repository rules. Changes were therefore committed to branch `feat/canonical-12-topic-alignment-20261217` and are NOT YET PUBLISHED to the live website.
+
+Updated website files on that branch:
+- `ai-core.html` and `ai-core-th.html` — added the 12-topic canonical portfolio and corrected Coconut C01 and NOMAD N01/N02 descriptions.
+- `index.html` — replaced all six product research cards with current canonical topic names and linked the canonical registry.
+- `RESEARCH_PORTFOLIO.md` — added all 12 canonical topics and current GT boundaries.
+- `PRODUCT_STATUS.md` — corrected Coconut appearance-group scope, NOMAD product form and no-human-annotation policy.
+- `PUI89_AI_CORE_LEVEL_12_CONFORMANCE.md` — corrected rollout scope from seven to six active products and updated domain evidence boundaries.
+- `data/product-details-v2/coconut.json` — replaced maturity claims with observable appearance-group language.
+
+The website branch requires review and a pull request before any change reaches `main` or the published website. No PR, merge or deployment was performed.
