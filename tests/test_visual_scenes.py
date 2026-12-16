@@ -33,3 +33,10 @@ def test_visual_seed_is_deterministic(tmp_path):
 def test_unknown_topic_and_count_rejected(tmp_path):
  with pytest.raises(ValueError): generate_visual_dataset("Z99",1,1,tmp_path)
  with pytest.raises(ValueError): generate_visual_dataset("C01",0,1,tmp_path)
+
+def test_H02_is_human_aware_navigation_safe_hold_not_home_anomaly():
+ rec=generate_topic_records("H02",1,89)[0]
+ assert rec["ground_truth"]["target"]=="human_aware_navigation_safe_hold"
+ assert "nearest_person_distance_m" in rec["inputs"]
+ assert "sensor_age_ms" in rec["inputs"]
+ assert rec["ground_truth"]["ai_prediction_used_as_ground_truth"] is False
