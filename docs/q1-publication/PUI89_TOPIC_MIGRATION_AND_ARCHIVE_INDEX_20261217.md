@@ -97,6 +97,17 @@ The draft visual-synthetic-scene branch `research/visual-synthetic-scenes-12topi
 
 - `datasets/intake-manifests/PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` — new active 12-row dataset needs matrix; replaces the archived P01–P12 matrix for all new intake.
 - `docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md` — corrected C01 appearance groups and H02 multimodal home-hazard GT semantics.
+
+### Canonical dataset intake migration
+
+- `datasets/intake-manifests/PUI89_CANONICAL_12_TOPIC_DATA_NEEDS_20261217.csv` — active 12-row modality, calibration, deterministic-GT, split-group and rights-gate matrix.
+- `schemas/dataset_manifest.schema.json` — upgraded to v2.0 canonical topic IDs and topic/product ownership constraints. The legacy JSON key `workstream_id` is retained for compatibility; its value is a canonical topic ID, not a 72-row product-topic workstream ID.
+- `tools/training/create_intake_record.py` — preferred `--topic-id` argument, with deprecated `--workstream-id` alias; rejects P01–P12 and topic/product mismatches.
+- `tools/training/validate_dataset_manifest.py` — validates canonical topic IDs and exact product ownership.
+- `tools/training/tests/test_create_intake_record.py` and `test_manifest_validator.py` — regression tests authored for legacy-ID rejection and topic/product mismatch. NOT YET EXECUTED.
+- `schemas/PUI89_ASSET_INTAKE_v1.0.schema.json` and `tools/intake/validate_asset_manifest.py` explicitly marked legacy P01–P12; do not use for active C01–M02 intake.
+- All 12 topics remain NOT DISCOVERED OR RIGHTS APPROVED; the new matrix does not approve datasets or authorize training.
+
 ## 7. Public website synchronization
 
 Website changes are staged in the separate branch `feat/canonical-12-topic-alignment-20261217`; the website `main` branch remains unchanged. These changes are NOT YET PUBLISHED to the live website.
