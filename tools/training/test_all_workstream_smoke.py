@@ -1,6 +1,6 @@
 """Tests for the canonical task-contract smoke check; no model training is run."""
 import unittest
-from .run_canonical_task_contract_smoke import run_smoke
+from tools.training.run_canonical_task_contract_smoke import run_smoke
 
 class CanonicalTaskContractSmokeTests(unittest.TestCase):
     @classmethod
