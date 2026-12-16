@@ -70,6 +70,10 @@ class ManifestGateTests(unittest.TestCase):
         record = valid_record(); record["workstream_id"] = "P01"
         self.assertTrue(any("canonical topic IDs" in e for e in validator.validate_record(record, 1)))
 
+    def test_topic_product_ownership_mismatch_fails(self):
+        record = valid_record(); record["product_id"] = "global-suv"
+        self.assertTrue(any("topic/product ownership mismatch" in e for e in validator.validate_record(record, 1)))
+
     def test_bad_asset_hash_fails(self):
         record = valid_record(); record["asset_sha256"] = "not-a-hash"
         self.assertTrue(any("asset_sha256" in e for e in validator.validate_record(record, 1)))
