@@ -89,3 +89,47 @@ Synthetic scenes do not establish real terminal performance, accessibility compl
 - No data/model is approved by this document.
 - No training or field trial is claimed.
 - Zero-cost/local-first constraints, model/data origin restrictions and file-level commercial AI-training rights remain mandatory.
+
+
+---
+
+## ฉบับภาษาไทย (Thai Edition — Canonical N01/N02)
+
+**อัตลักษณ์ผลิตภัณฑ์:** AI NOMAD เป็นกระเป๋าเดินทางอัจฉริยะแบบตั้งตรง มีล้อ 4 ล้อและการจัดการโดยผู้ใช้ ไม่ใช่หุ่นยนต์สี่ขา  
+**สถานะ:** Proposed research plan — ยังไม่มีการยืนยันโมเดล luggage-event, travel-perception, สมรรถนะการเคลื่อนที่จริง หรือ field validation
+
+**การแก้ไขขอบเขต 17 ธันวาคม 2026:** ไฟล์นี้แทนที่แผน N01/N02 รุ่นเดิมที่เน้น wheel-terrain/slip และ outdoor traversability ให้ยึด [Canonical Registry](../PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Alignment Matrix](../PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) และ [Automatic GT Standard](../PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
+
+### N01 — การสร้างเหตุการณ์การจัดการสัมภาระกลับคืนจากข้อมูลเซนเซอร์หลายรูปแบบ
+
+**คำถามวิจัย:** ข้อมูล inertial, contact และ luggage-state ที่ซิงโครไนซ์กัน สามารถใช้สร้างชนิดและเวลาของเหตุการณ์การจัดการสัมภาระกลับคืน และประเมิน impact exposure ภายใต้ payload/handling conditions ต่างกัน พร้อม uncertainty ที่ calibrated และสถานะ UNKNOWN ได้หรือไม่
+
+**ขอบเขต:** เหตุการณ์ lift, set-down, tilt, roll, collision/contact และ abnormal handling ที่นิยามเชิงปฏิบัติการได้ ประเมิน event timing, orientation change และ impact exposure เฉพาะเมื่อ sensor/simulator reference รองรับ การวัดแรงกระแทกไม่ใช่หลักฐานว่าสัมภาระหรือโครงสร้างเสียหาย ห้ามอ้าง damage diagnosis หากไม่มี independent physical damage reference และการศึกษาแยกต่างหาก ห้ามนำ wheel slip, traction, wheel-terrain interaction หรือ mobility-failure prediction กลับมาเป็น N01
+
+**แหล่ง Automatic GT ที่อนุญาต:**
+- rigid-body simulator states และ known object/load parameters
+- deterministic contact-event timestamps และ impulse/force outputs
+- direct IMU measurements และ calibrated sensor transforms
+- deterministic event rules และ traceable luggage/load metadata
+
+ห้าม human annotation, manual correction, expert-created event labels, VLM labels และ pseudo-labels เหตุการณ์ที่กำกวมหรือไม่มีหลักฐานให้ UNKNOWN แยก synthetic กับ physical sensor evidence
+
+**การทดลอง:** กำหนด event ontology, coordinate frames, units, sensor rates และ timing tolerance ก่อนสร้างข้อมูล; สร้าง synthetic luggage scenes โดยเปลี่ยน payload, orientation, handling speed, contact surface และ sensor placement แบบ counterfactual; เปรียบเทียบ deterministic threshold/event, signal-feature baseline และ temporal model ขนาดเล็กเมื่อ GT/rights ผ่าน; ประเมิน event F1, event-time error, impact-exposure MAE เมื่อมีนิยามทางฟิสิกส์, calibration, abstention coverage, fault robustness และ grouped generalisation; split ตาม luggage instance, payload configuration, simulator seed/scene และ handling sequence; inject sensor dropout, drift, timestamp jitter, clipping และ contradictory signals; บันทึก negative results, UNKNOWN coverage และ generator/config hashes
+
+**ความปลอดภัยและหลักฐาน:** ไม่จำเป็นต้องทดสอบกระแทกแบบทำลายหรือจัดการสัมภาระอย่างไม่ปลอดภัย Simulation ให้หลักฐานเฉพาะขอบเขต simulator เท่านั้น หากอนุมัติ real sensor trials ภายหลัง ต้องเป็น non-destructive, instrumented และผ่าน review แยกต่างหาก ห้ามอนุมานความเสียหาย airline compliance หรือ durability จาก event reconstruction เพียงอย่างเดียว
+
+### N02 — การรับรู้สภาพแวดล้อมการเดินทางตามบริบทโดยคุ้มครองความเป็นส่วนตัว
+
+**คำถามวิจัย:** ระบบช่วยเดินทางสามารถประมาณ free space และ dynamic obstacles จาก visual/depth observations ที่ลดข้อมูลส่วนบุคคลได้หรือไม่ พร้อมลด identity leakage และ abstain เมื่อ occlusion, motion หรือ sensor faults ทำให้ฉากไม่แน่นอน
+
+**ขอบเขต:** ประมาณ free-space geometry, obstacle position/velocity, occlusion และ travel context ระดับฉาก ประเมิน privacy leakage และ trade-off ระหว่าง privacy กับ utility ห้าม face recognition, identity classification, persistent re-identification หรือ continuous person tracking ห้ามเปลี่ยน N02 เป็น four-wheel traversability หรือ outdoor terrain-failure prediction ผลลัพธ์เป็นคำแนะนำ perception ไม่ใช่อำนาจควบคุมการเคลื่อนที่อัตโนมัติ
+
+**แหล่ง Automatic GT ที่อนุญาต:** simulator scene geometry, camera pose/calibration, obstacle geometry/position/velocity, rendered depth, deterministic free-space/occlusion rules, sensor timestamps, modality health และ traceable scene metadata AI/VLM predictions ไม่ใช่ GT ห้าม human annotation, manual mask correction และ pseudo-labels geometry หรือ motion ที่ไม่รองรับให้ UNKNOWN
+
+**การทดลอง:** กำหนด privacy threat model, data minimisation, free-space/obstacle ontology, coordinate frames และ uncertainty units; สร้าง synthetic terminal/station/hotel/public-building scenes ที่มี density, lighting, occlusion, dynamic obstacles และ viewpoints หลากหลาย; เปรียบเทียบ geometry-only กับ visual baselines ก่อน fusion; ประเมิน free-space IoU, obstacle detection/localisation, velocity error เมื่อวัดได้, identity-leakage rate, privacy-utility trade-off, calibration และ risk-coverage; split ตาม scene/route/seed และ hold out layouts; inject blur, exposure change, depth holes, motion blur, timestamp delay, dropout และ adversarial occlusion; บันทึก privacy failures และ UNKNOWN/abstention coverage
+
+**ความปลอดภัยและหลักฐาน:** synthetic scenes ไม่พิสูจน์ performance ใน terminal จริง การเข้าถึงสำหรับผู้พิการ หรือ safe autonomous navigation การประเมิน real scenes ต้องมีสิทธิ์และ privacy review พร้อม data minimisation โมเดลเป็น advisory perception; ต้องมี safety controls แยกและผู้ใช้กำกับดูแล
+
+### ขอบเขต implementation ร่วมของ NOMAD
+
+N01 และ N02 ต้องมี input/output contracts, GT generators, datasets, metrics และ evidence packages แยกกัน Shared AI Core ใช้ร่วมได้เฉพาะ interfaces เช่น timestamp, provenance, uncertainty, sensor health, evaluation และ evidence ห้ามถ่ายโอน labels หรือ validation status ข้าม topic เอกสารนี้ไม่อนุมัติ data/model และไม่ได้อ้างว่ามี training หรือ field trial แล้ว ข้อกำหนด zero-cost/local-first, origin restrictions และ file-level commercial AI-training rights ยังคงบังคับใช้
