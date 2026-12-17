@@ -107,3 +107,11 @@ The standard enforces the Founder-approved five permitted automatic-label source
 - [Fail-closed dossier validator](../../tools/validate_q1_submission_dossiers.py)
 
 These dossiers specify research plans and publication gates; they do not claim completed experiments, proven novelty, journal quartile or acceptance.
+
+
+## Initial literature and novelty collision audit — all 12 topics
+
+- [English Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.md)
+- [Thai Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.th.md)
+
+This is an initial targeted scan, not a completed systematic review. It records closest-work collisions, DOI/publisher links, preliminary novelty risks and narrowing requirements. No topic is declared novel; full-text screening, exhaustive search, rights review and experiments remain outstanding.
