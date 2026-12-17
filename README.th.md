@@ -228,3 +228,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English execution focus and work order](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.md)
 
 เอกสารนี้ตรึงขอบเขตพอร์ตโฟลิโอเดิม จัดลำดับ N01/H02/C01 เป็น Vertical Slice ชุดแรก และกำหนด Gate สำหรับการทดสอบ Local/Offline และหลักฐาน โดยไม่กล่าวอ้างว่ารันทดสอบ ฝึกโมเดล หรือ Validate แล้ว
+
+## นโยบายภาษาไทย–อังกฤษและการใช้ Token อย่างมีประสิทธิภาพ
+
+- [PUI89 Thai–English Language and Token-Efficiency Policy v1.0](docs/PUI89_THAI_ENGLISH_LANGUAGE_AND_TOKEN_EFFICIENCY_POLICY_V1.0.md) — กำหนดภาษาอังกฤษเป็นแหล่งอ้างอิงทางเทคนิคหลัก รองรับภาษาไทยเป็นภาษาหลักสำหรับคำอธิบายและส่วนติดต่อผู้ใช้ ใช้คลังคำศัพท์ร่วม ตรวจสอบความถูกต้องของคำแปล และวัดการใช้ Token ด้วยหลักฐาน ทั้งนี้ การเชื่อมต่อระบบจริงและการประหยัด Token ยังไม่ได้รับการทดสอบยืนยัน
