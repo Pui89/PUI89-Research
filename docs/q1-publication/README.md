@@ -98,3 +98,12 @@ All 12 topics follow the [PUI89 Automatic Label Generation Standard](PUI89_AUTOM
 Apply the [PUI89 Q1 Research Quality Standard v1.0](PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.md) and [Thai edition](PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.th.md) to every topic. It defines ten mandatory quality dimensions, topic-specific contribution and evaluation criteria, leakage-resistant experimental design, independent validation, manuscript requirements and R0–R4 maturity gates.
 
 The standard enforces the Founder-approved five permitted automatic-label sources only: direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Human annotation and pseudo-labels are prohibited; insufficient evidence must produce UNKNOWN / ABSTAIN. Operational labels must remain separate from independent evaluation references.
+
+## Q1 maximum-speed submission engineering pack (all 12 topics)
+
+- [English submission engineering pack](PUI89_Q1_MAXIMUM_SPEED_SUBMISSION_ENGINE_ALL12_V1.0.md)
+- [Thai submission engineering pack](PUI89_Q1_MAXIMUM_SPEED_SUBMISSION_ENGINE_ALL12_V1.0.th.md)
+- [Machine-readable topic dossiers](../../config/q1_topic_submission_dossiers.v1.json)
+- [Fail-closed dossier validator](../../tools/validate_q1_submission_dossiers.py)
+
+These dossiers specify research plans and publication gates; they do not claim completed experiments, proven novelty, journal quartile or acceptance.
