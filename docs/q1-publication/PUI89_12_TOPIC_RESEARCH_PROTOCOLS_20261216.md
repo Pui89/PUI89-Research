@@ -4,6 +4,8 @@
 **Portfolio:** 6 products × 2 primary topics = 12 research topics  
 **Research mode:** synthetic-first, zero-cost/local-first, evidence-gated
 
+**ภาษา:** [ฉบับภาษาไทย (Thai version)](./PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.th.md) | [English](./PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md)
+
 ## 1. Shared research rules
 
 ### 1.1 Ground-truth policy
