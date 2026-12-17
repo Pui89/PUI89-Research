@@ -1,0 +1,126 @@
+# PUI89 Literature & Novelty Collision Audit — ทั้ง 12 Topics
+
+วันที่: 18 ธันวาคม 2026 | เวอร์ชัน: 0.1.0  
+**สถานะ: สแกนวรรณกรรมเบื้องต้นแล้ว ยังไม่ใช่ Systematic Review และยังยืนยัน Novelty ไม่ได้**
+
+## วัตถุประสงค์
+
+เอกสารนี้เป็นการคัดกรองงานที่ใกล้เคียงจากการค้นหาเฉพาะหัวข้อ ไม่ใช่การอ่านฉบับเต็มทั้งหมด การพบ DOI หรือ Abstract ไม่ถือว่าได้ตรวจสอบวิธีวิจัยอย่างครบถ้วน ต้องตรวจ Version of Record และอ่านงานใกล้เคียงก่อนนำไปอ้างในต้นฉบับ
+
+การรวมวิธีเดิมหลายวิธี เพิ่ม Uncertainty ใช้ Synthetic Data หรือเปลี่ยนไปใช้กับผลิตภัณฑ์ใหม่ ไม่ได้ทำให้งานใหม่โดยอัตโนมัติ ต้องพิสูจน์ความแตกต่างที่วัดผลได้และเปรียบเทียบกับงานเดิมที่ใกล้ที่สุด
+
+บทความจากทุกประเทศสามารถใช้เป็นแหล่งอ้างอิงได้ แต่ไม่ได้อนุญาตให้ใช้ Dataset/Model/Hardware/Infrastructure จากแหล่งที่ PUI89 จำกัดไว้ การใช้ข้อมูลและซอฟต์แวร์ต้องตรวจสิทธิ์แยกเป็นรายไฟล์
+
+## ตารางคัดกรองทั้ง 12 หัวข้อ
+
+| Topic | งานเดิมที่ใกล้เคียง | ความเสี่ยง | แนวทางปรับ Novelty |
+|---|---|---:|---|
+| C01 | Coconut Maturity Classification: [2024](https://doi.org/10.1016/j.matpr.2023.09.071), [2024](https://doi.org/10.14569/IJACSA.2024.0151175) | สูง | จำแนก 4 กลุ่มรูปลักษณ์ภายนอกที่สังเกตได้เท่านั้น ไม่อ้าง Biological Maturity/Harvest Readiness; ทดสอบแสง มุม สิ่งบดบัง และ Abstention |
+| C02 | Multi-view RGB-D 3D Fruit Localization: [2026](https://doi.org/10.1016/j.compag.2025.111221), [2026](https://doi.org/10.3390/robotics15020047) | สูง | ส่งผ่าน Uncertainty จาก Detection, Depth, Calibration ไปยัง 3D Pose และ Reachability พร้อม Geometric Reference อิสระ |
+| S01 | Quadruped Traversability แบบ Real-world/Policy-dependent: [IEEE TRO](https://doi.org/10.1109/TRO.2025.3645885), [IEEE TASE](https://doi.org/10.1109/TASE.2026.3696520) | สูงมาก | Generic Terrain Perception ไม่ใช่ Novelty; วัด False-safe Risk เมื่อเซนเซอร์เสื่อมคุณภาพหรือเจอพื้นผิวใหม่ |
+| S02 | Quadruped Fall Prediction/Recovery: [2024](https://doi.org/10.1016/j.isatra.2024.05.039), [2025](https://doi.org/10.6041/j.issn.1000-1298.2025.02.017) | สูงมาก | แยกการเตือนก่อนเสียสมดุลออกจากการฟื้นตัวหลังล้ม และกำหนด Time-to-Balance-Loss ที่สอบเทียบได้ |
+| H01 | Privacy-preserving ToF Occupancy: [2025](https://doi.org/10.4218/etrij.2025-0022), [2024](https://doi.org/10.1016/j.buildenv.2024.111382) | สูง | นิยาม Threat Model และวัด Identity/Linkability Leakage พร้อม Privacy–Utility Frontier |
+| H02 | Uncertainty-aware Social Navigation: [2026](https://doi.org/10.1016/j.neucom.2026.132702), [2025](https://doi.org/10.1109/TCSS.2025.3627386) | สูง | เน้น Evidence-gated Safe-hold เมื่อหลักฐานไม่พอ วัด False-safe-go, Hold Rate และ Latency |
+| N01 | Wheel Slip จาก IMU+Encoder: [2023](https://doi.org/10.1002/rob.22141), [2024](https://doi.org/10.1016/j.isatra.2024.02.008) | สูงมาก | อย่าอ้าง Slip Estimation เป็นความใหม่ ต้องทดสอบ Payload/Wheel/Surface Shift และ Independent Reference |
+| N02 | Slip-dependent และ Robot-dependent Traversability: [2024](https://doi.org/10.3389/frobt.2024.1320261), [ICRA 2024](https://doi.org/10.1109/ICRA57147.2024.10609988) | สูง | นิยาม Mobility Failure ระดับ Route Segment และพิสูจน์ประโยชน์เพิ่มจาก N01 |
+| V01 | Multimodal Hazard Prediction/Video Crash Prediction: [2025](https://doi.org/10.1109/TIV.2024.3417353), [2024](https://doi.org/10.1016/j.trc.2024.104794) | สูงมาก | กำหนด World-state ที่วัดได้ ช่วงเวลาพยากรณ์ และ Sensor Evidence เปรียบเทียบกับ Event/Trajectory Baselines |
+| V02 | Uncertainty/OOD/Conformal/Abstention: [2024 review](https://doi.org/10.3390/e26080634), [IEEE COINS 2025](https://ieeexplore.ieee.org/abstract/document/11125785) | สูงมาก | Abstention อย่างเดียวไม่ใหม่ ต้องทดสอบ Evidence Sufficiency ก่อนออกคำเตือนด้วย Counterfactual Challenge |
+| M01 | Road Flood Depth Estimation: [2026](https://doi.org/10.1016/j.rsase.2025.101827), [2024](https://doi.org/10.1117/12.3028126), [2024](https://doi.org/10.1007/s43762-024-00123-3) | สูงมาก | จำกัดเป็น Rider-view + Local Road Reference + Metric Depth Uncertainty ไม่ใช่แค่ Water-level Classification |
+| M02 | Grey-box Motorcycle NMPC/Digital Twin: [2024](https://doi.org/10.1016/j.conengprac.2023.105837), [2024](https://doi.org/10.1016/j.trc.2024.104569), [2024](https://doi.org/10.1299/mej.24-00297) | สูงมาก | Hybrid Model ไม่ใช่ความใหม่ ต้องกำหนด Action-conditioned Prediction, Physics Residual และ OOD Validation |
+
+ระดับความเสี่ยงสะท้อนความซ้ำซ้อนที่พบในรอบค้นหา ไม่ได้แปลว่าหัวข้อไม่มีโอกาสตีพิมพ์
+
+## งานใกล้เคียงรายหัวข้อและช่องว่างที่ต้องพิสูจน์
+
+### C01
+งานเดิม: [Mandava et al. 2024](https://doi.org/10.1016/j.matpr.2023.09.071), [IJACSA 2024](https://doi.org/10.14569/IJACSA.2024.0151175), [Sattar 2024](https://doi.org/10.3390/IOCAG2023-16880)  
+แนวทาง: 4 กลุ่มลักษณะภายนอกที่นิยามซ้ำได้ สร้าง Synthetic Scene และ Deterministic GT ทดสอบแสง/มุม/สิ่งบดบังและ Abstention ห้ามสรุปเป็น Biological Maturity หรือ Harvest Readiness หากไม่มีข้อมูลชีวภาพอิสระ
+
+### C02
+งานเดิม: [Hu et al. 2026](https://doi.org/10.1016/j.compag.2025.111221), [Hossain et al. 2026](https://doi.org/10.3390/robotics15020047)  
+แนวทาง: วัดการส่งผ่าน Uncertainty จาก Detection/Depth/Camera Extrinsics ไปยัง 3D Pose และ Reachability ตรวจสอบกับ Geometric Reference อิสระ
+
+### S01
+งานเดิม: [IEEE TRO](https://doi.org/10.1109/TRO.2025.3645885), [IEEE TASE](https://doi.org/10.1109/TASE.2026.3696520), [Xie et al.](https://doi.org/10.1109/LRA.2024.3486211), [Vecchio et al.](https://doi.org/10.1007/s10514-024-10158-4)  
+แนวทาง: Generic Traversability มีงานเดิมแล้ว อาจเหลือช่องว่างเฉพาะ False-safe Risk ภายใต้ Sensor Degradation/Unseen Terrain ที่สอบเทียบและตรวจสอบอิสระได้
+
+### S02
+งานเดิม: [Sun et al.](https://doi.org/10.1016/j.isatra.2024.05.039), [Field fall prediction 2025](https://doi.org/10.6041/j.issn.1000-1298.2025.02.017), [RL fall recovery](https://pubmed.ncbi.nlm.nih.gov/38667204/)  
+แนวทาง: กำหนด Time-to-Balance-Loss ภายใต้แรงรบกวนที่ระบุ แยกจาก Recovery Controller และรายงาน Lead-time/False-alarm
+
+### H01
+งานเดิม: [Jeong & Park](https://doi.org/10.4218/etrij.2025-0022), [Occupancy modelling](https://doi.org/10.1016/j.buildenv.2024.111382), [Privacy-preserving building framework](https://doi.org/10.1016/j.enbuild.2026.117817)  
+แนวทาง: กำหนด Threat Model สำหรับพื้นที่ส่วนกลาง วัด Identity/Linkability Leakage จริง และวัด Privacy–Utility Frontier
+
+### H02
+งานเดิม: [Uncertainty-aware social navigation 2026](https://doi.org/10.1016/j.neucom.2026.132702), [Human-aware navigation 2025](https://doi.org/10.1109/TCSS.2025.3627386), [Safe/social multi-agent navigation 2022](https://doi.org/10.1016/j.robot.2021.103979)  
+แนวทาง: Safe-hold Gate ที่บล็อกการเคลื่อนที่เมื่อหลักฐานไม่เพียงพอ วัด False-safe-go, Hold Coverage และ Latency
+
+### N01
+งานเดิม: [Nourizadeh et al.](https://doi.org/10.1002/rob.22141), [Korayem et al.](https://doi.org/10.1016/j.isatra.2024.02.008), [Sakayori & Ishigami](https://doi.org/10.3389/frobt.2024.1320261)  
+แนวทาง: ทดสอบ Transfer เมื่อเปลี่ยนน้ำหนักบรรทุก สภาพล้อ และพื้นผิว พร้อม Independent Reference และ Calibrated Uncertainty
+
+### N02
+งานเดิม: [Slip-dependent traversability](https://doi.org/10.3389/frobt.2024.1320261), [Robot-dependent traversability](https://doi.org/10.1109/ICRA57147.2024.10609988), [Quadruped trafficability anticipation](https://doi.org/10.1002/rob.22292)  
+แนวทาง: นิยามเหตุการณ์ Mobility Failure ที่ตรวจสอบได้จริงในระดับช่วงเส้นทาง และพิสูจน์ว่ามีประโยชน์เพิ่มจาก N01 และ Geometry
+
+### V01
+งานเดิม: [Multimodal hazard prediction](https://doi.org/10.1109/TIV.2024.3417353), [Video crash prediction](https://doi.org/10.1016/j.trc.2024.104794), [Driving risk assessment](https://doi.org/10.1016/j.tre.2024.103678)  
+แนวทาง: กำหนด Temporal World-state ที่วัดจาก Sensor/Physics/Deterministic Rule ไม่ใช้คำบรรยายจากมนุษย์เป็น Ground Truth
+
+### V02
+งานเดิม: [UQ/OOD review](https://doi.org/10.3390/e26080634), [Conformal abstention](https://ieeexplore.ieee.org/abstract/document/11125785), [Calibrated safety prediction](https://proceedings.mlr.press/v242/mao24c.html), [Latent safety filters](https://proceedings.mlr.press/v305/seo25a.html)  
+แนวทาง: สร้าง Protocol ตรวจความเพียงพอของหลักฐานก่อนออกคำเตือน ท้าทายด้วย Sensor Disagreement, Missing/Stale Evidence และ Cue ที่ดูสมเหตุผลแต่ไม่มีหลักฐาน
+
+### M01
+งานเดิม: [Roadway flood depth 2026](https://doi.org/10.1016/j.rsase.2025.101827), [Ampofo et al.](https://doi.org/10.1117/12.3028126), [Akinboyewa et al.](https://doi.org/10.1007/s43762-024-00123-3)  
+แนวทาง: Rider-view และ Local Road Reference พร้อม Metric Depth Uncertainty ห้ามอนุมานว่าขับผ่านได้ปลอดภัยจากภาพเพียงอย่างเดียว
+
+### M02
+งานเดิม: [Grey-box GP motorcycle NMPC](https://doi.org/10.1016/j.conengprac.2023.105837), [Motorcycle digital twin](https://doi.org/10.1016/j.trc.2024.104569), [Motorcycle NMPC simulation](https://doi.org/10.1299/mej.24-00297), [2025 steering-input study](https://doi.org/10.1299/mej.25-00135)  
+แนวทาง: กำหนด Action-conditioned Prediction ให้ชัด มี Physics Residual, Multi-horizon Error และ OOD Envelope เปรียบเทียบ Physics-only กับ Learned-only
+
+## การป้องกันหัวข้อทับซ้อนกัน
+
+- C01 = รูปลักษณ์ภายนอก; C02 = ตำแหน่ง 3D/Reachability
+- S01 = Terrain/Gait Traversability; S02 = Balance-loss/Recovery
+- N01 = Slip/Traction ต่อเนื่อง; N02 = Mobility Failure ระดับเส้นทาง
+- V01 = พยากรณ์ Hazard/World-state; V02 = ตรวจหลักฐานก่อนออกคำเตือน
+- M01 = ความลึกน้ำเทียบกับระดับถนน; V01 = Hazard บนถนนทั่วไป
+- H01 = Privacy/Identity Leakage; H02 = Safe-hold ระหว่าง Navigation
+
+## งานที่ต้องทำให้ครบก่อนเรียกว่า Systematic Review
+
+1. ค้นฐานข้อมูลที่เข้าถึงได้จริง เช่น Scopus/Web of Science หากมีสิทธิ์ หรือ OpenAlex, Crossref, PubMed, IEEE Xplore, ACM DL และสำนักพิมพ์
+2. เก็บ Search String, ฐานข้อมูล, วันที่ค้น และจำนวนผลลัพธ์
+3. กำหนด Inclusion/Exclusion Criteria และบันทึกเหตุผลการคัดออก
+4. อ่าน Full-text ของงานใกล้เคียง ไม่สรุปจาก Abstract อย่างเดียว
+5. เก็บ DOI, Venue, วิธีวิจัย, Dataset, Ground Truth, Baseline, Metrics, Validation Domain, Limitations และ Rights
+6. ตรวจ References และ Citing Papers
+7. เปรียบเทียบ Claim-by-Claim อย่างน้อย 5–10 งานต่อ Topic
+8. ใช้ PRISMA 2020 เฉพาะเมื่อรูปแบบการทบทวนเข้าเกณฑ์และมี Flow Counts/Screening Records จริง
+
+## ลำดับดำเนินการต่อ
+
+1. ขยายการค้นและอ่านฉบับเต็ม H01, H02, V02
+2. ปรับ C01 เป็น Observable Appearance ไม่ใช่ Biological Maturity
+3. แยก S01/S02 และ N01/N02 ด้วยเป้าหมายและ Reference ที่ไม่ซ้ำกัน
+4. คง V01/M01/M02 เป็น HOLD ด้าน Novelty จนตรวจงานใกล้เคียงเพิ่ม
+5. เลือกบทความแรกหลังตรวจสิทธิ์ข้อมูล Ground Truth และความเป็นไปได้ในการทดลอง
+
+## สถานะจริง
+
+| รายการ | สถานะ |
+|---|---|
+| Initial Targeted Scan | IMPLEMENTED |
+| Collision Register ครบ 12 Topics | IMPLEMENTED |
+| DOI/Publisher Links | DOCUMENTED — ตรวจ Version of Record ก่อนอ้าง |
+| อ่าน Full-text งานใกล้เคียงทั้งหมด | NOT YET DONE |
+| Systematic Search / PRISMA Flow | NOT YET DONE |
+| ยืนยัน Novelty | ยังไม่ได้ยืนยัน |
+| Dataset Rights/Provenance | ไม่ได้ยืนยันในเอกสารนี้ |
+| Training/Experiments | ยังไม่ได้ทำ |
+| Quartile/Scope/Fees | ยังไม่ได้ตรวจ |
+| Q1 Acceptance | ไม่รับประกัน |
+
+ไม่มีการอ้างผลทดลอง จำนวนตัวอย่าง ประสิทธิภาพ หรือการตรวจสอบทางวิทยาศาสตร์จากเอกสารนี้
