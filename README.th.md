@@ -220,3 +220,11 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English execution tracker](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.md).
 
 เอกสารนี้ต่อยอดจาก Six-Product Gap & Upgrade Register v1.0 ไม่ได้กล่าวอ้างว่างานที่วางแผนไว้ การทดสอบ การฝึกโมเดล prototype หรือการตรวจสอบผลิตภัณฑ์เสร็จสมบูรณ์แล้ว
+
+
+## จุดโฟกัสการดำเนินงานปัจจุบัน — 6 ผลิตภัณฑ์ × 12 หัวข้อ
+
+- [แผนโฟกัสการดำเนินงานภาษาไทย](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.th.md)
+- [English execution focus and work order](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.md)
+
+เอกสารนี้ตรึงขอบเขตพอร์ตโฟลิโอเดิม จัดลำดับ N01/H02/C01 เป็น Vertical Slice ชุดแรก และกำหนด Gate สำหรับการทดสอบ Local/Offline และหลักฐาน โดยไม่กล่าวอ้างว่ารันทดสอบ ฝึกโมเดล หรือ Validate แล้ว
