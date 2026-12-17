@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "generated_date": "2026-12-13",
+  "pipeline": [
+    "DISCOVER",
+    "PREVIEW",
+    "RIGHTS_GATE",
+    "INTAKE",
+    "ANNOTATION",
+    "TRAIN",
+    "INFERENCE",
+    "EVALUATION"
+  ],
+  "policy": {
+    "zero_cost_only": true,
+    "china_origin_real_media_asset_review_exception": true,
+    "prohibited_technology_control_ownership_processing": [
+      "China",
+      "CN",
+      "PRC"
+    ],
+    "quarantine_private": true,
+    "fail_closed": true,
+    "no_unapproved_github_actions": true,
+    "no_paid_cloud_or_gpu": true
+  },
+  "workstreams": [
+    {
+      "workstream_id": "T01",
+      "product_id": "COCONUT_HARVEST_AI",
+      "product": "Coconut Harvest AI",
+      "focus": "coconut maturity classification",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T02",
+      "product_id": "COCONUT_HARVEST_AI",
+      "product": "Coconut Harvest AI",
+      "focus": "fruit localization and RGB-D geometry",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T03",
+      "product_id": "PUI89_SENTINEL",
+      "product": "PUI89 Sentinel",
+      "focus": "terrain and obstacle perception",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T04",
+      "product_id": "PUI89_SENTINEL",
+      "product": "PUI89 Sentinel",
+      "focus": "traversability and sensor fusion",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T05",
+      "product_id": "AI_HOME",
+      "product": "AI HOME",
+      "focus": "common-area objects and scenes",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T06",
+      "product_id": "AI_HOME",
+      "product": "AI HOME",
+      "focus": "safe activity/event recognition",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T07",
+      "product_id": "AI_NOMAD",
+      "product": "AI NOMAD",
+      "focus": "near-field obstacle perception",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T08",
+      "product_id": "AI_NOMAD",
+      "product": "AI NOMAD",
+      "focus": "navigation and personal-safety cues",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T09",
+      "product_id": "PUI89_AI_GLOBAL_SUV",
+      "product": "PUI89 AI Global SUV",
+      "focus": "road-scene and obstacle perception",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T10",
+      "product_id": "PUI89_AI_GLOBAL_SUV",
+      "product": "PUI89 AI Global SUV",
+      "focus": "low-visibility/flood perception",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T11",
+      "product_id": "PUI89_AI_STEP_THROUGH_SCOOTER",
+      "product": "PUI89 AI Step-Through Scooter",
+      "focus": "road/vehicle/obstacle perception",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    },
+    {
+      "workstream_id": "T12",
+      "product_id": "PUI89_AI_STEP_THROUGH_SCOOTER",
+      "product": "PUI89 AI Step-Through Scooter",
+      "focus": "shallow-flood and surface perception",
+      "stages": {
+        "DISCOVER": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "PREVIEW": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "RIGHTS_GATE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INTAKE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "ANNOTATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "TRAIN": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "INFERENCE": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        },
+        "EVALUATION": {
+          "status": "NOT_STARTED",
+          "evidence_refs": []
+        }
+      }
+    }
+  ],
+  "totals": {
+    "products": 6,
+    "workstreams": 12,
+    "real_assets_downloaded_verified": 0,
+    "rights_gate_passed": 0,
+    "gate_b_approved": 0,
+    "real_training_runs": 0,
+    "real_evaluations": 0
+  }
+}
