@@ -228,3 +228,11 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English execution focus and work order](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.md)
 
 เอกสารนี้ตรึงขอบเขตพอร์ตโฟลิโอเดิม จัดลำดับ N01/H02/C01 เป็น Vertical Slice ชุดแรก และกำหนด Gate สำหรับการทดสอบ Local/Offline และหลักฐาน โดยไม่กล่าวอ้างว่ารันทดสอบ ฝึกโมเดล หรือ Validate แล้ว
+
+
+## AI Global SUV — กรอบเปรียบเทียบกระบวนการผลิต
+
+- [Toyota San Antonio Manufacturing Benchmark — English](docs/engineering/PUI89_AI_GLOBAL_SUV_TOYOTA_SAN_ANTONIO_MANUFACTURING_BENCHMARK_V1.0.md)
+- [กรอบเปรียบเทียบกระบวนการผลิต Toyota San Antonio — ภาษาไทย](docs/engineering/PUI89_AI_GLOBAL_SUV_TOYOTA_SAN_ANTONIO_MANUFACTURING_BENCHMARK_V1.0.th.md)
+
+กรอบศึกษาเรื่องการตรวจสอบย้อนกลับวัสดุถึงรถยนต์ การจำลองการไหลการผลิต Digital Twin/Virtual Assembly การติดตามหุ่นยนต์ การตรวจคุณภาพ และธรรมาภิบาล AI ตัวเลข 67 วินาทีและประมาณสองวันเป็นข้อมูลจากคำบรรยายรายการที่ผู้ใช้ส่งมา ยังไม่ได้ตรวจสอบโดยอิสระ เอกสารนี้เป็นข้อเสนอที่จัดทำแล้ว ยังไม่มีการเชื่อมต่อโรงงาน รัน simulator ฝึกโมเดล ทดสอบทางกายภาพ หรือความร่วมมือกับ Toyota
