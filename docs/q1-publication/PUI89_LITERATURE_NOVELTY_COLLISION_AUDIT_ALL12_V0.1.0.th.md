@@ -124,3 +124,29 @@
 | Q1 Acceptance | ไม่รับประกัน |
 
 ไม่มีการอ้างผลทดลอง จำนวนตัวอย่าง ประสิทธิภาพ หรือการตรวจสอบทางวิทยาศาสตร์จากเอกสารนี้
+
+
+## การแก้ไขให้ตรงกับทะเบียนหัวข้อวิจัยฉบับหลัก — 18 ธันวาคม 2026
+
+**แหล่งอ้างอิงชื่อหัวข้อที่มีอำนาจสูงสุด:** `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` บน branch `feat/master-gap-execution-control-20261216` ให้ยึดทะเบียนนี้เป็นหลักสำหรับรหัสหัวข้อ ผลิตภัณฑ์ และชื่อหัวข้อ หัวข้อหรือชื่อเก่าในเอกสารนี้เป็นเพียงคำอธิบาย/คำค้น ไม่สามารถใช้แทนทะเบียนหลักได้
+
+โดยเฉพาะเนื้อหา N01/N02 เดิมที่กล่าวถึง Wheel–Terrain **ถูกยกเลิกสำหรับรหัสหัวข้อ AI NOMAD ปัจจุบัน** ห้ามนำไปใช้เป็นนิยาม N01/N02 ชุดข้อมูล Ground Truth การทดลอง หรือข้อกล่าวอ้างในบทความ นิยามปัจจุบันคือ N01 การสร้างเหตุการณ์การจัดการสัมภาระจากข้อมูลเซนเซอร์หลายชนิด และ N02 การรับรู้สภาพแวดล้อมการเดินทางโดยคุ้มครองความเป็นส่วนตัว ส่วนงาน Wheel–Terrain อาจเป็นเพียงวรรณกรรมพื้นหลัง หากอนาคตมีการอนุมัติหัวข้อใหม่แยกต่างหาก
+
+ให้ใช้ชื่อมาตรฐานต่อไปนี้ในเอกสารใหม่ ชื่อเก่าในส่วนอื่นของเอกสารนี้เป็นเพียงคำย่อสำหรับการค้นวรรณกรรมเท่านั้น
+
+| ID | ชื่อหัวข้อมาตรฐาน |
+|---|---|
+| C01 | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | Privacy-Preserving Context-Aware Travel Environment Perception |
+| V01 | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+การแก้ไขนี้เป็นการปรับ taxonomy ให้ตรงกันเท่านั้น ไม่ได้ยืนยัน Novelty การอนุมัติสิทธิ์ข้อมูล การทดลองที่เสร็จสิ้น การตรวจสอบความถูกต้อง หรือการตอบรับจากวารสาร Q1
