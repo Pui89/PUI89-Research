@@ -63,3 +63,78 @@ For every project record: reporting month; gate; research question version; lite
 ## Current portfolio-wide status (2026-11-25)
 
 These plans have been authored as research specifications. Project-specific approved protocols, rights-cleared image inventories, completed annotations, frozen splits, measured experiments, validated PUI89-owned weights and accepted manuscripts are **not established by this planning change**. Populate status only from project records and reproducible evidence.
+
+
+---
+
+## ฉบับภาษาไทย (Thai Edition)
+
+**วันที่ snapshot:** 25 พฤศจิกายน 2026  
+**สถานะ:** เอกสารแผนวิจัยและ workflow เท่านั้น ไม่ใช่หลักฐานว่าดำเนินการเก็บข้อมูล ทดลอง ตรวจสอบผลิตภัณฑ์ หรือเผยแพร่แล้ว
+
+โฟลเดอร์นี้รวบรวมแผนวิจัยแบบ end-to-end ของโครงการทั้งหก โดยใช้วงจรที่ตรวจสอบย้อนกลับได้:
+
+1. กำหนดปัญหาทางวิทยาศาสตร์ ผลงานที่คาดหวัง และขอบเขต
+2. ทบทวนวรรณกรรมและตรวจสอบ research gap ก่อนกล่าวอ้าง novelty
+3. ขอความเห็นผู้เชี่ยวชาญ/อาจารย์และอนุมัติ protocol
+4. ค้นหา dataset และภาพจริงจากทั่วโลก พร้อมตรวจ source, license, privacy และสิทธิ์เป็นราย asset
+5. คัดกรองและจัดการข้อมูลตามนโยบาย Ground Truth และ freeze dataset version
+6. แบ่ง train/validation/test โดยคำนึงถึงกลุ่มข้อมูล และกัน external test ไว้เมื่อทำได้
+7. สร้าง baseline ที่ทำซ้ำได้และเลือกโมเดลตามข้อจำกัดทรัพยากร
+8. ทดลองตามแผน รวม ablation, robustness และ failure analysis
+9. ประเมินสถิติ uncertainty, domain shift และข้อจำกัด deployment
+10. จัดทำ evidence records, model cards, reproducibility package และ manuscript
+11. ทบทวนโดยอิสระ ตรวจ quartile ของวารสาร ณ วันที่ยื่น และส่งเมื่อหลักฐานรองรับ
+12. อัปเดตสถานะรายเดือน/รายปี พร้อมวันที่ หลักฐาน และ blockers
+
+### แผนรายโครงการ
+
+| โครงการในเอกสารชุดนี้ | แผน | ขอบเขตคำถาม |
+|---|---|---|
+| Coconut Harvest AI | [01 — Coconut](01-coconut-harvest-ai.md) | แผนเดิมเรื่อง maturity ถูก supersede; C01 ปัจจุบันจำแนกกลุ่มลักษณะภายนอกที่สังเกตได้เท่านั้น |
+| PUI89 Sentinel | [02 — Sentinel](02-pui89-sentinel.md) | การตรวจจับเหตุการณ์/ความผิดปกติในสถานที่โดยรักษาที่มาหลักฐานและ uncertainty |
+| AI HOME | [03 — HOME](03-ai-home.md) | ความน่าเชื่อถือของ perception และ navigation ในพื้นที่ภายในอาคารที่มีคนและ layout เปลี่ยนแปลง |
+| AI NOMAD | [04 — NOMAD](04-ai-nomad.md) | N01 การสร้างเหตุการณ์การจัดการสัมภาระ และ N02 การรับรู้สภาพแวดล้อมการเดินทางแบบคุ้มครอง privacy |
+| AI Robot Car (เอกสารแผน SUV/รถยนต์) | [05 — Robot Car](05-ai-robot-car.md) | การรับรู้ road hazards และการแจ้งเตือนผู้ขับขี่ภายใต้สภาพอากาศ/ถนนที่ยาก |
+| EasyRide AI Step-Through Scooter | [06 — Scooter](06-easyride-scooter.md) | การรับรู้ road hazards จากมุมมองผู้ขับขี่รถสองล้อ |
+
+ชื่อ “AI Robot Car” และ “EasyRide” เป็นชื่อในเอกสารแผนเดิม ให้เชื่อมโยงกับผลิตภัณฑ์ปัจจุบัน PUI89 AI Global SUV และ AI Step-Through Scooter ตาม registry ล่าสุด ไม่ถือเป็นผลิตภัณฑ์เพิ่ม
+
+### การควบคุมร่วม
+
+- **Shared AI Core:** ทุก adapter ใช้สัญญา Observation, WorldState, ActionProposal, FailureReport และ Evidence Passport ที่ระบุเวอร์ชัน การเชื่อมต่อเพื่อวิจัยเป็นแบบ advisory และแผนนี้ไม่อนุญาต direct actuation
+- **ความเป็นเจ้าของโมเดล PUI89:** เรียกว่า PUI89-owned ได้เมื่อมีหลักฐาน ownership, training contribution, data rights, code, weights, lineage, license และ evaluation ครบ การมีชื่อใน registry ไม่ได้แปลว่าเป็นเจ้าของ
+- **ภาษาไทย:** จัดทำคำอธิบาย protocol คู่มือและเอกสารผู้เข้าร่วมภาษาไทย หากโมเดลรองรับภาษา ให้ทดสอบภาษาไทยแยกและรายงาน metrics แยก การแปลเอกสารไม่ใช่การ validate โมเดล
+- **ข้อมูลทั่วโลก:** global เป็นเป้าหมายด้าน coverage ไม่ใช่ข้อกล่าวอ้าง ต้องรายงานประเทศ สถานที่ ฤดูกาล สภาพแวดล้อม มุมกล้อง และ strata ที่ขาดจริง ห้าม scrape หรือเผยแพร่ภาพโดยไม่มีสิทธิ์
+- **ห้ามสร้างผลลัพธ์:** planned/not recorded ไม่เท่ากับศูนย์ สำเร็จ หรือไม่ผ่าน ห้ามกล่าวอ้าง performance, Q1 acceptance, novelty หรือ field safety หากไม่มีหลักฐานทำซ้ำได้
+- **ทรัพยากร:** ให้ความสำคัญกับเครื่องมือ open-source ที่ตรวจ provenance ได้ ไม่ใช่แหล่งกำเนิด/ควบคุมจากจีน และมีน้ำหนักเบา; เริ่ม CPU-first ห้ามใช้ paid API/cloud GPU/subscription หรือค่าใช้จ่ายตามการใช้งาน และห้ามดาวน์โหลด/ติดตั้งเครื่องมือหรือโมเดลโดยไม่มีการอนุมัติ
+- **ความปลอดภัย:** simulation, offline dataset และ physical test เป็นหลักฐานคนละประเภท การทดสอบจริงต้องมี risk assessment, supervision และ permission ที่เกี่ยวข้อง
+
+### Research Gates
+
+| Gate | หลักฐานที่ต้องมีเพื่อผ่าน |
+|---|---|
+| G0 Scope | คำถามวิจัย วัตถุประสงค์ ข้อยกเว้น และขอบเขตความเสี่ยงที่อนุมัติ |
+| G1 Literature | กลยุทธ์ค้นหา evidence map ที่ลงวันที่ gap statement และความไม่แน่นอนด้าน novelty |
+| G2 Protocol | การทบทวนโดยผู้เชี่ยวชาญ สมมติฐาน endpoints แผน power/precision และ analysis |
+| G3 Data rights | asset manifest, license/permission, privacy/ethics และ permitted-use decision |
+| G4 Dataset | dataset version, quality review, group IDs และ frozen split manifests |
+| G5 Baseline | baseline ที่ทำซ้ำได้ environment ที่ pin version และ experiment record |
+| G6 Evaluation | locked test, uncertainty intervals, subgroup/shift analysis และ failure cases |
+| G7 Core/model | model card, provenance, weights hash, Thai/target-domain evaluation และ conformance |
+| G8 Manuscript | paper สมบูรณ์ claims เชื่อม evidence และผ่าน independent technical/statistical review |
+| G9 Submission | ตรวจ scope และ quartile ปัจจุบัน ณ วันส่ง พร้อมการอนุมัติจากผู้เขียนทุกคน |
+
+การมีเอกสารไม่ทำให้ gate ผ่าน ต้องแนบและทบทวนหลักฐานที่กำหนดจริง
+
+### Dashboard รายเดือน
+
+บันทึก reporting month, gate, research question version, literature ที่คัดกรอง/รวม, lecturer feedback, data sources และประเทศที่ตรวจแล้ว, asset rights, annotation/quality, dataset version, split hashes, experiments, model revision, primary metric พร้อม confidence interval, robustness/failure, compute/hardware, Thai evaluation, blockers, next actions, evidence links, reviewer และวันที่ review
+
+### สถานะพอร์ตโฟลิโอ (25 พฤศจิกายน 2026)
+
+เอกสารเหล่านี้เป็น research specifications เท่านั้น การอนุมัติ protocol รายโครงการ, inventory ภาพที่ผ่านสิทธิ์, annotation ที่เสร็จ, frozen splits, measured experiments, validated PUI89-owned weights และ accepted manuscripts ยังไม่ได้รับการยืนยันจากการเปลี่ยนแปลงเอกสารนี้ ต้องอัปเดตจาก project records และหลักฐานที่ทำซ้ำได้เท่านั้น
+
+### หมายเหตุการใช้ร่วมกับนโยบายล่าสุด
+
+ข้อกำหนดเดิมในแผนบางไฟล์ที่ให้มนุษย์ทำ annotation, adjudication หรือ manual correction ไม่สอดคล้องกับนโยบาย PUI89 ปัจจุบันที่ห้าม human annotation และ pseudo-labels ให้ยึด Automatic Ground Truth จาก geometry, simulator states, physics, sensor measurements, metadata และ deterministic rules; สิ่งที่ไม่มีหลักฐานให้เป็น UNKNOWN แยก Synthetic GT ออกจาก Physical GT เสมอ รายละเอียด C01 รุ่นปัจจุบันต้องยึด Canonical Registry และ Automatic GT Standard ไม่ใช้ legacy maturity workflow
