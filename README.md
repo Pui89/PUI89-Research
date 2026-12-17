@@ -260,3 +260,7 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [แผนโฟกัสการดำเนินงานภาษาไทย](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.th.md)
 
 This work order freezes the existing portfolio, sequences N01/H02/C01 as the first executable vertical slices, and defines local/offline test and evidence gates. It does not claim that tests, training or validation have run.
+
+## Thai–English language and token efficiency
+
+- [PUI89 Thai–English Language and Token-Efficiency Policy v1.0](docs/PUI89_THAI_ENGLISH_LANGUAGE_AND_TOKEN_EFFICIENCY_POLICY_V1.0.md) — English-canonical technical knowledge, Thai-first explanations and interfaces, shared terminology, translation integrity and evidence-based token measurement. Runtime adoption and savings are not yet verified.
