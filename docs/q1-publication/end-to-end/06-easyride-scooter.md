@@ -62,3 +62,71 @@ No data collection by an operator while actively riding and interacting with equ
 ## 12. Deliverables
 
 Literature map; lecturer-approved protocol; data-rights and safety register; bilingual rider-view taxonomy; anonymised manifest; rider/route-held-out splits; baseline and ablation results; warning usability evidence; statistical/edge reports; model card; Evidence Passports; manuscript and reproducibility materials. No vehicle safety certification or autonomous-driving claim is implied.
+
+
+---
+
+## ฉบับภาษาไทย (Thai Edition)
+
+**ชื่อการศึกษา:** การรับรู้ road hazards จากมุมมองผู้ขับขี่และความน่าเชื่อถือของคำเตือนสำหรับการเดินทางสองล้อ ภายใต้สภาพจราจรจริงที่หลากหลาย  
+**สถานะ:** Proposed research — ยังไม่มีการยืนยัน road validation หรือความสามารถควบคุมรถ
+
+### 1. คำถามวิจัยและขอบเขต
+
+ศึกษาว่าอันตรายบนถนนและบริบทจราจรใดตรวจจับได้จากมุมมองผู้ขับขี่รถสองล้อ และตำแหน่งกล้อง การสั่นสะเทือน อากาศ และการจราจรส่งผลต่อคุณภาพการเตือนอย่างไร ทิศทางผลิตภัณฑ์คือ step-through scooter การวิจัยเป็น advisory เท่านั้น ไม่มี autonomous throttle, steering หรือ braking
+
+**การเปรียบเทียบหลัก:** การฝึกและประเมินที่ออกแบบสำหรับ rider-view ให้ผลดีกว่าการถ่ายโอนจาก generic/car-view data บนเส้นทาง rider-view ที่เป็นอิสระจริงหรือไม่
+
+### 2. วรรณกรรมและผู้เชี่ยวชาญ
+
+ทบทวน motorcycle/scooter rider-view datasets, road hazard detection, two-wheel camera vibration, helmet/handlebar mounting, road-surface defects, vulnerable road users, warning usability, adverse-weather vision และ edge inference ขอความเห็น transport safety, motorcycle human factors, computer vision, privacy และ vehicle engineering
+
+### 3. การได้มาซึ่งข้อมูลจริง
+
+ให้ความสำคัญกับ rider-view datasets ที่มี license และ controlled collection ที่ได้รับอนุญาต ครอบคลุมชนิดถนน ความหนาแน่นจราจร ภูมิภาค พื้นเปียก/แห้ง ฝน กลางคืน glare potholes debris lane markings ยานพาหนะ คนเดินเท้า และตำแหน่งกล้อง helmet/handlebar/vehicle-fixed บันทึกชนิดรถ mount, field of view, vibration, speed เมื่อชอบด้วยกฎหมาย, route/session, weather, license, consent และ privacy processing ข้อมูล car dashcam ใช้เป็น comparison domain ได้ แต่แทนการ validate rider-view ไม่ได้
+
+### 4. Taxonomy และ Ground Truth
+
+กำหนด taxonomy สองภาษา สำหรับ road users, obstacles, surface defects และ warning-worthy events ภายใต้นโยบายปัจจุบันห้าม human annotation, manual correction และ pseudo-labels สร้าง GT จาก simulator geometry/states, calibrated measurements, sensor signals และ deterministic rules เท่านั้น กำหนด event intervals, bounding geometry, distance เมื่อ calibrated และ warning lead time เมื่อมี temporal GT ที่ถูกต้อง กรณีไม่แน่นอนให้ UNKNOWN หลีกเลี่ยง severity labels ที่ไม่มี rubric ผ่านการตรวจสอบ
+
+### 5. การแบ่งชุดข้อมูล
+
+group ตาม rider, vehicle, camera mount, route, recording session และ date hold out ทั้ง rider/routes/mount types เพื่อทดสอบ generalisation ห้ามแยกเฟรมจาก ride เดียวกันข้าม train/test เก็บ test data แบบ sealed พร้อม manifest hashes และเปรียบเทียบ car-view กับ rider-view domains อย่างชัดเจน
+
+### 6. Baselines และวิธีการ
+
+เปรียบเทียบ generic detector, car-view pretrained detector เมื่อ rights ผ่าน, rider-view fine-tuned detector และ context/uncertainty-aware warning method การทำ camera-motion stabilisation เป็นปัจจัยแยกที่ต้องประเมิน tracking ทำเฉพาะเมื่อมี continuous video และ valid reference ตรวจ model lineage, license, non-Chinese provenance policy และ edge compatibility ก่อนใช้
+
+### 7. การทดลอง
+
+- E1 ตรวจ rider-view dataset และ GT integrity
+- E2 generic/car-view transfer baseline
+- E3 เปรียบเทียบ rider-view adaptation/fine-tuning เมื่อมีสิทธิ์และ baseline
+- E4 robustness ตาม mounting position, vibration, lighting และ weather
+- E5 warning threshold, calibration และ abstention
+- E6 external test บน rider/route ที่ไม่เคยเห็น
+- E7 simulator/usability test ในสภาพควบคุมและมี ethics approval
+- E8 วัด edge latency, memory และ power บน hardware จริง
+- E9 sensor failure และ degraded-camera tests
+
+กำหนด primary endpoint ล่วงหน้า เช่น event-level hazard recall ที่ nuisance-warning rate ที่กำหนด หรือ warning lead-time ภายใต้ protocol ที่มี GT ถูกต้อง ผลรอง: precision, false alerts ต่อ riding hour, missed-event rate, calibration, per-hazard performance, edge latency และ reviewer workload
+
+### 8. แผนสถิติ
+
+คำนึงถึง cluster ตาม rider, ride, route และ camera mount รายงาน confidence intervals, per-condition results และ uncertainty ของ rare events เปรียบเทียบ car-view/rider-view บน event categories ที่ matched กัน ห้ามกล่าวอ้างประโยชน์จาก fine-tuning หาก routes/riders ใน test ซ้ำกับ training
+
+### 9. Shared AI Core
+
+Observation เก็บ rider-view sensor evidence, mount metadata, timestamp และ uncertainty; WorldState แสดง road context/hazards และ unknowns; ActionProposal เป็น warning-only advisory ไม่มี actuation; FailureReport บันทึก missed hazards, false warnings, camera vibration, occlusion และ sensor faults; Evidence Passport เชื่อม claims กับ ride/event records โมเดล PUI89-owned ต้องมี data rights, provenance, training recipe, hash, license และ held-out rider-view evaluation
+
+### 10. ภาษาไทย
+
+จัดทำศัพท์ road hazards ภาษาไทย คู่มือสองภาษา ข้อความเตือนผู้ขับขี่ เอกสารผู้เข้าร่วม และ lecturer notes รวมสภาพถนนไทยและบริบทท้องถิ่นเฉพาะเมื่อสิทธิ์และคุณภาพข้อมูลรองรับ หากมี speech/language ให้ทดสอบ Thai ASR/NLU แยก รวม dialect และ code-switching และรายงานผลแยก
+
+### 11. ความปลอดภัยและจริยธรรม
+
+ห้ามผู้เก็บข้อมูลใช้อุปกรณ์โต้ตอบขณะกำลังขับขี่ ให้ใช้การบันทึกแบบ passive ที่ยึดติดแน่นตาม safety protocol ที่อนุมัติ หรือ closed-course testing ที่มีบุคลากรผ่านการฝึกและอุปกรณ์ป้องกัน ปฏิบัติตามกฎหมายจราจร consent และ privacy rules การศึกษาผู้เข้าร่วมต้องมี ethics approval ห้ามทดสอบ autonomous actuation บนถนนสาธารณะ
+
+### 12. Deliverables
+
+literature map, lecturer-reviewed protocol, data-rights/safety register, bilingual rider-view taxonomy, anonymised manifest, rider/route-held-out splits, baselines/ablations, warning usability evidence, statistical/edge reports, model card, Evidence Passports, manuscript และ reproducibility materials ไม่มีการรับรองความปลอดภัยยานยนต์หรือ autonomous driving จากงานนี้
