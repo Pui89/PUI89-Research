@@ -74,3 +74,37 @@ Risks: uncertain maturity ground truth; cultivar/season confounding; orchard lea
 Deliverables: literature evidence map; protocol; bilingual annotation manual; rights-cleared manifest; versioned dataset and split hashes; baseline code/config; experiment records; statistical report; model card; Evidence Passports; manuscript and reproducibility package.
 
 **Exit criteria:** each G0–G9 gate in the [portfolio workflow](README.md) is evidence-backed. Until then, status remains planned/in progress/not recorded, not “validated”.
+
+
+---
+
+## ฉบับภาษาไทย (Thai Edition — เอกสารประวัติ/Legacy)
+
+<badge>SUPERSEDED — ห้ามใช้เป็น active C01 protocol</badge>
+
+เอกสารฉบับนี้เป็นแผนเดิมที่ใช้ biological maturity classes, expert annotation และ manual adjudication ซึ่งไม่อนุญาตภายใต้ขอบเขต C01 ปัจจุบัน เก็บไว้เพื่อประวัติเท่านั้น
+
+**C01 ปัจจุบัน:** การจำแนกกลุ่มลักษณะภายนอกของมะพร้าวที่สังเกตได้จากภาพ ไม่ใช่การวินิจฉัย biological maturity หรือความพร้อมเก็บเกี่ยว ให้ยึด [Canonical Registry](../PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md), [Research Protocols](../PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) และ [Automatic GT Standard](../PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md) ห้าม human annotation, manual correction และ pseudo-labels
+
+### สาระของแผนเดิม (เพื่ออ้างอิงประวัติ)
+
+แผนเดิมตั้งคำถามว่าระบบ vision จะแยกกลุ่มผลมะพร้าว 4 กลุ่ม (young green, mature green, yellow, brown) ได้เพียงใด เมื่อเปลี่ยนสวน ต้น ฤดูกาล กล้อง และสภาพแสง โดยใช้ orchard-aware splits, uncertainty และ abstention เปรียบเทียบกับ baseline ที่โปร่งใส อย่างไรก็ตาม appearance เพียงอย่างเดียวไม่ยืนยัน biological maturity ได้
+
+แผนเดิมเสนอให้:
+1. ทบทวนงานวิจัยด้าน coconut maturity, fruit classification, orchard detection, illumination robustness, calibration และ edge inference พร้อมบันทึกฐานข้อมูล คำค้น วันที่ DOI และเกณฑ์คัดเลือก
+2. ค้นหาภาพจากสวน/สถาบัน/ผู้ให้ข้อมูลที่มี permission ตรวจ license และสิทธิ์การใช้วิจัย เผยแพร่ และ redistributing เป็นรายไฟล์ บันทึก hash, source, วันที่ ประเทศ/สถานที่แบบไม่ระบุตัวตน และ session metadata
+3. ออกแบบ dataset split โดย group ตามสวน ต้น bunch และ capture session ห้าม near-duplicates หรือเฟรมจากวิดีโอเดียวกันข้ามชุด และควรมี orchard-held-out test
+4. เปรียบเทียบ majority baseline, colour/texture classifier, small CNN และ compact pretrained model ที่ผ่านการตรวจ provenance/license/resource
+5. ทดลอง subgroup ตามแสง อากาศ กล้อง และสวน; calibration/abstention; ablation; external orchard test และ CPU/edge benchmark
+6. รายงาน confidence intervals โดยคำนึงถึง cluster ระดับสวน/ต้น ไม่ถือว่าภาพจากต้นเดียวกันเป็น independent samples
+7. เชื่อม Observation, WorldState, advisory-only ActionProposal, FailureReport และ Evidence Passport ใน Shared AI Core
+
+### การแทนที่ด้วยนโยบายปัจจุบัน
+
+ห้ามนำ maturity classes หรือ annotation workflow ข้างต้นไปใช้สร้าง C01 dataset/GT ปัจจุบัน ให้กำหนด observable appearance groups ตาม canonical protocol และสร้าง GT จาก deterministic synthetic geometry, simulator/physics หรือ sensor/metadata ที่ตรวจสอบย้อนกลับได้เท่านั้น ข้อมูลกำกวมต้องเป็น UNKNOWN ต้องแยก Synthetic GT และ Physical GT และไม่กล่าวอ้าง harvest readiness, cultivar หรือ biological maturity หากไม่มีหลักฐานอิสระที่เหมาะสม
+
+### ขอบเขตความปลอดภัยและหลักฐาน
+
+งานจำแนกภาพไม่พิสูจน์สมรรถนะเครื่องเก็บเกี่ยว การเอื้อม 0–30 เมตร หรือความปลอดภัยในการตัด/เก็บผลจริง การทดสอบภาคสนามและกลไกกายภาพต้องมี protocol, risk assessment และหลักฐานแยกต่างหาก
+
+**สถานะ:** LEGACY DOCUMENT / NOT ACTIVE C01 PROTOCOL. การแปลส่วนนี้ไม่เปลี่ยนสถานะหรืออนุมัติ dataset, model, training หรือ field test
