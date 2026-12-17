@@ -46,8 +46,7 @@ from tools.shared_ai_core.shared_runtime import (
 
 print(portfolio_matrix()["workstream_count"])  # 72
 
-# อนุญาตเฉพาะ Label ที่ได้จากกฎกำหนดแน่นอน/การวัด/S
-# imulator เท่านั้น
+# อนุญาตเฉพาะ Label ที่ได้จากกฎกำหนดแน่นอน/การวัด/Simulator เท่านั้น
 label_check = validate_labels(label_rows)
 
 # ต้องมีการอนุมัติอย่างชัดเจน ฟังก์ชันนี้คืนแผน ไม่ได้ฝึกโมเดล
