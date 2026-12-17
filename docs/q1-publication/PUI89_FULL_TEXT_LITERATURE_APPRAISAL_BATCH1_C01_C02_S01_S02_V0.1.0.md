@@ -283,3 +283,29 @@ Each state must have deterministic, versioned thresholds or physics-derived crit
 | Q1 quartile / journal fit verification | NOT PERFORMED |
 
 **Bottom line:** Four topic-level collision appraisals have been implemented. Two especially close overlaps are confirmed at the full-text level: synthetic traversability ground truth (S01) and quadruped balance control (S02). C01/C02 also face established coconut maturity/occlusion detection and 3-D fruit localization prior art. Keep all four topics on HOLD until the narrower hypotheses survive further literature comparison and experimental falsification.
+
+
+## Canonical topic registry correction — 18 December 2026
+
+**Naming authority:** `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` on branch `feat/master-gap-execution-control-20261216`. The registry, not legacy headings or older protocol drafts, controls all topic IDs, product ownership and working titles. This audit's earlier topic labels are descriptive/legacy labels only and must not override that registry.
+
+In particular, the earlier N01/N02 wheel–terrain discussion in this initial scan is **deprecated for the current AI NOMAD topic IDs**. It must not be cited as the current N01/N02 research definition or used to define their datasets, ground truth, experiments or manuscript claims. Current AI NOMAD topics are N01 luggage handling-event reconstruction and N02 privacy-preserving travel-environment perception. The wheel–terrain literature may remain background literature only if a separately approved topic later adopts that scope.
+
+Use the canonical titles below in all new material. Any older title in this document is a search shorthand, not a replacement for the canonical title.
+
+| ID | Canonical working title |
+|---|---|
+| C01 | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | Privacy-Preserving Context-Aware Travel Environment Perception |
+| V01 | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+This correction changes taxonomy alignment only. It does not establish novelty, rights clearance, completed experiments, validation or Q1 acceptance.
