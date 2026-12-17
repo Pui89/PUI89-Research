@@ -264,3 +264,10 @@ This work order freezes the existing portfolio, sequences N01/H02/C01 as the fir
 ## Thai–English language and token efficiency
 
 - [PUI89 Thai–English Language and Token-Efficiency Policy v1.0](docs/PUI89_THAI_ENGLISH_LANGUAGE_AND_TOKEN_EFFICIENCY_POLICY_V1.0.md) — English-canonical technical knowledge, Thai-first explanations and interfaces, shared terminology, translation integrity and evidence-based token measurement. Runtime adoption and savings are not yet verified.
+
+### Bilingual terminology and integrity checks
+
+- [Shared Thai–English Glossary v1.0](docs/PUI89_BILINGUAL_GLOSSARY_V1.0.json) — stable term IDs and working translations; entries require contextual review.
+- [Translation integrity checker](research_tools/translation_integrity.py) and [unit tests](research_tools/test_translation_integrity.py) — dependency-free checks for preservation of technical identifiers, inline code, URLs, numeric values and units. These checks do not establish semantic translation quality.
+
+Run tests: `python -m unittest discover -s research_tools -p 'test_translation_integrity.py'`.
