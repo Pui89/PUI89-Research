@@ -12,12 +12,12 @@ A Q1 journal target is an ambition, not a guarantee. Journal quartiles change by
 
 | ID | Project | Research domain | Research boundary |
 |---|---|---|---|
-| `coconut-harvest-ai` | Coconut Harvest AI | Agricultural computer vision; coconut maturity assessment | Four defined maturity classes; ground truth and orchard-level generalisation must be established |
-| `sentinel` | PUI89 Sentinel | General security monitoring; multimodal event/anomaly evidence | No narcotics screening, related datasets, X-ray screening or forensic spectra |
-| `ai-home` | AI HOME | Indoor mobile robotics; human-aware navigation and assistance | Simulation and real-world evidence reported separately; no unsupported safety claims |
-| `ai-nomad` | AI NOMAD | Outdoor mobile robotics; terrain-robust perception and navigation | Distinct from AI HOME; terrain, weather and lighting conditions explicitly stratified |
-| `ai-robot-car` | AI Robot Car | Road-scene perception and hazard-awareness | Driver-assistance research only; no autonomous steering, throttle or braking claim |
-| `easyrider-ai-scooter` | EasyRide AI Step-Through Scooter | Two-wheel rider-view perception and road-safety warnings | Scooter/motorcycle evidence must be distinguished from car-only evidence; no autonomous control claim |
+| `coconut-harvest-ai` | Coconut Harvest AI | Coconut appearance and 3D coconut localization | C01/C02 use the canonical registry scopes |
+| `sentinel` | PUI89 Sentinel | Quadruped terrain/anomaly perception | S01/S02 use the canonical registry scopes |
+| `ai-home` | AI HOME | Privacy-preserving occupancy and sensor-fault-aware home hazard evidence | H01/H02 use the canonical registry scopes |
+| `ai-nomad` | AI NOMAD | Luggage handling-event reconstruction and privacy-preserving travel perception | N01/N02; wheel–terrain scopes are deprecated for these IDs |
+| `ai-global-suv` | PUI89 AI Global SUV | Adverse-condition road/water hazards and asynchronous vehicle risk | V01/V02 use the canonical registry scopes |
+| `ai-step-through-scooter` | PUI89 AI Step-Through Scooter | Rider-view floodwater and two-wheel stability | M01/M02 use the canonical registry scopes |
 
 Each project must have its own protocol, dataset manifest, experiment records, analysis, failure register and manuscript. A shared method does not make the six studies one pooled experiment.
 
@@ -107,3 +107,32 @@ The standard enforces the Founder-approved five permitted automatic-label source
 - [Fail-closed dossier validator](../../tools/validate_q1_submission_dossiers.py)
 
 These dossiers specify research plans and publication gates; they do not claim completed experiments, proven novelty, journal quartile or acceptance.
+
+
+## Initial literature and novelty collision audit — all 12 topics
+
+- [English Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.md)
+- [Thai Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.th.md)
+
+This is an initial targeted scan, not a completed systematic review. It records closest-work collisions, DOI/publisher links, preliminary novelty risks and narrowing requirements. No topic is declared novel; full-text screening, exhaustive search, rights review and experiments remain outstanding.
+
+
+## Focused collision audit — H01, H02 and V02
+
+- [English focused audit](PUI89_H01_H02_V02_FOCUSED_COLLISION_AUDIT_V0.1.0.md)
+- [Thai focused audit](PUI89_H01_H02_V02_FOCUSED_COLLISION_AUDIT_V0.1.0.th.md)
+
+This addendum inspects additional primary/publisher records for privacy leakage in residential sensing, uncertainty-aware social navigation and OOD/conformal safety filters. All three topics remain on novelty HOLD; full-text appraisal and claim-by-claim comparisons remain required.
+
+
+## Full-text literature appraisal — Batch 1 (C01, C02, S01, S02)
+
+- [English full-text appraisal](PUI89_FULL_TEXT_LITERATURE_APPRAISAL_BATCH1_C01_C02_S01_S02_V0.1.0.md)
+- [Thai full-text appraisal](PUI89_FULL_TEXT_LITERATURE_APPRAISAL_BATCH1_C01_C02_S01_S02_V0.1.0.th.md)
+
+This focused batch appraises accessible publisher full texts for coconut appearance/detection/localization and quadruped traversability/balance. It explicitly distinguishes full-text appraisal from abstract/metadata-only records. C01, C02, S01 and S02 remain on novelty HOLD; the review is not systematic, and no experiment, rights clearance or validation is claimed.
+
+
+## Canonical topic naming authority
+
+All 12 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 12-Topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) (version dated 17 December 2026; canonical source branch: `feat/master-gap-execution-control-20261216`). Do not use legacy AI NOMAD N01/N02 wheel–terrain titles or scopes; current N01 is luggage handling-event reconstruction and current N02 is privacy-preserving travel-environment perception. This repository README is being synchronized to that registry.
