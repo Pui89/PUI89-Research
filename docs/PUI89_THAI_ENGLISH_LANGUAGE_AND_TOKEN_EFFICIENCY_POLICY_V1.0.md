@@ -110,3 +110,23 @@ Current state for this policy: **DOCUMENTED**. Runtime bilingual support, portfo
 ## 10. Acceptance criteria
 
 The policy can be marked implemented only when the glossary and language metadata convention are committed, representative examples pass integrity checks, and affected documentation links are verified. Token optimization can be marked validated only after repeatable target-tokenizer measurements and quality checks.
+
+
+## 11. Initial repository implementation tranche
+
+The following reusable assets have been added on the feature branch:
+- `docs/PUI89_BILINGUAL_GLOSSARY_V1.0.json` — shared term IDs and English/Thai working definitions.
+- `research_tools/translation_integrity.py` — dependency-free protected-span integrity checker.
+- `research_tools/test_translation_integrity.py` — unit tests for identifiers, numeric values, units, code spans, URLs, explicit protected phrases and empty translations.
+
+Run the focused test suite from the repository root:
+
+```bash
+python -m unittest discover -s research_tools -p 'test_translation_integrity.py'
+```
+
+The six focused tests were executed in a local Python environment and passed. This is a local test result for the checker logic; it is not a GitHub Actions result, a semantic translation assessment, a complete portfolio integration test or a token-savings benchmark. Glossary entries remain working translations pending contextual review.
+
+The checker deliberately validates only protected technical spans. It cannot detect every mistranslation, dropped negation or changed legal/safety meaning. Use `--protect` for exact critical phrases and require contextual review for safety-critical, rights-related and publication text.
+
+**Updated evidence state:** glossary and checker files are committed on this feature branch; focused local tests PASS (6/6). Six-product/twelve-topic runtime integration, semantic translation validation and measured token reduction remain NOT YET VERIFIED.
