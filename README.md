@@ -252,3 +252,11 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [PIRB Synthetic Test Scenarios](docs/q1-publication/PIRB_SYNTHETIC_TEST_SCENARIOS.md)
 - [PIRB Failure, Recovery and Abstention](docs/q1-publication/PIRB_FAILURE_AND_ABSTENTION.md)
 - [PIRB Reproducibility and Independent Validation](docs/q1-publication/PIRB_REPRODUCIBILITY_PROTOCOL.md)
+
+
+## Current Execution Focus — 6 Products × 12 Topics
+
+- [English execution focus and work order](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.md)
+- [แผนโฟกัสการดำเนินงานภาษาไทย](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.th.md)
+
+This work order freezes the existing portfolio, sequences N01/H02/C01 as the first executable vertical slices, and defines local/offline test and evidence gates. It does not claim that tests, training or validation have run.
