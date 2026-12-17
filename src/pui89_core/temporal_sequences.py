@@ -46,14 +46,14 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
     records=generate_topic_records(code,count,seed)
     rng=random.Random(seed ^ 0x89A5)
     offsets={name:[rng.uniform(-0.02,0.02) for _ in records] for name in SENSOR_NAMES}
-    sync_rows=[]; topic_rows=[]; point_rows=[]; file_entries=[]
+    sync_rows=[]; point_rows=[]; file_entries=[]; frame_file_entries=[]
     for i,record in enumerate(records):
-        base_t=round(i*frame_period_s,9); sample_dir=root/f"sample_{i:06d}"; sample_dir.mkdir(parents=True,exist_ok=True)
+        base_t=round(0.02+i*frame_period_s,9); sample_dir=root/f"sample_{i:06d}"; sample_dir.mkdir(parents=True,exist_ok=True)
         rendered=render_scene(code,record); geometry=json.loads(rendered["geometry.json"]); payloads=_sensor_payload(record,geometry)
         sample_files={}
         for filename,data in rendered.items():
             path=sample_dir/filename; path.write_bytes(data)
-            sample_files[filename]={"path":str(path),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}
+            sample_files[filename]={"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}\n            frame_file_entries.append({"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
         times={name:round(base_t+offsets[name][i],9) for name in SENSOR_NAMES}
         deltas={name:round(times[name]-base_t,9) for name in SENSOR_NAMES}
         max_delta=max(abs(v) for v in deltas.values())
@@ -74,8 +74,8 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
         i=row["sample_index"]; rec=records[i]; folder=root/f"sample_{i:06d}"
         geom=json.loads((folder/"geometry.json").read_text()); proxy=_sensor_payload(rec,geom)
         for sensor in SENSOR_NAMES:
-            if sensor=="camera": payload={"file":str(folder/"rgb.ppm"),"encoding":"PPM_P6"}
-            elif sensor=="depth": payload={"file":str(folder/"depth.pgm"),"encoding":"PGM_P5_16BIT","calibrated":False}
+            if sensor=="camera": payload={"file":str((folder/"rgb.ppm").relative_to(root)),"encoding":"PPM_P6"}
+            elif sensor=="depth": payload={"file":str((folder/"depth.pgm").relative_to(root)),"encoding":"PGM_P5_16BIT","calibrated":False}
             elif sensor=="lidar_proxy": payload=proxy["lidar_proxy"]
             else: payload=proxy["imu_proxy"]
             t=row[f"{sensor}_timestamp_s"]
@@ -96,7 +96,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
         "pseudo_labels":False,"ai_predictions_are_ground_truth":False,"training_authorized":False,
         "sequence_boundary_rule":"sequence_id changes every 10 records; do not build windows across boundaries",
         "sync_pass_count":sum(x["within_tolerance"] for x in sync_rows),
-        "sync_fail_count":sum(not x["within_tolerance"] for x in sync_rows),"files":file_entries,
+        "sync_fail_count":sum(not x["within_tolerance"] for x in sync_rows),"files":file_entries,"frame_files":frame_file_entries,
         "evidence_status":"TEMPORAL_SYNTHETIC_EXPORT_NOT_CALIBRATED_NOT_PHYSICALLY_VALIDATED"}
     raw=(json.dumps(manifest,sort_keys=True,indent=2)+"\n").encode(); (root/"manifest.json").write_bytes(raw)
     return {"topic_code":code,"record_count":count,"output_dir":str(root),
