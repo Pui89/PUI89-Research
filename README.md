@@ -260,3 +260,11 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [แผนโฟกัสการดำเนินงานภาษาไทย](docs/execution/PUI89_CURRENT_EXECUTION_FOCUS_6_PRODUCTS_12_TOPICS_2026-12-17.th.md)
 
 This work order freezes the existing portfolio, sequences N01/H02/C01 as the first executable vertical slices, and defines local/offline test and evidence gates. It does not claim that tests, training or validation have run.
+
+
+## AI Global SUV — Manufacturing Benchmark
+
+- [Toyota San Antonio Manufacturing Benchmark — English](docs/engineering/PUI89_AI_GLOBAL_SUV_TOYOTA_SAN_ANTONIO_MANUFACTURING_BENCHMARK_V1.0.md)
+- [กรอบเปรียบเทียบกระบวนการผลิต Toyota San Antonio — ภาษาไทย](docs/engineering/PUI89_AI_GLOBAL_SUV_TOYOTA_SAN_ANTONIO_MANUFACTURING_BENCHMARK_V1.0.th.md)
+
+Qualitative learning reference for material-to-vehicle traceability, production-flow simulation, digital twin/virtual assembly, robotic-process monitoring, in-line quality and AI governance. The 67-second cadence and roughly two-day transformation are reported by the user-provided episode description and are **not independently verified**. This is a documented proposal; no factory integration, simulator execution, training, physical validation or Toyota partnership is claimed.
