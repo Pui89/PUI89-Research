@@ -12,7 +12,7 @@ from collections import Counter
 PATTERNS = (
     re.compile(r"`[^`]*`"),
     re.compile(r"https?://[^\s)]+"),
-    re.compile(r"\b[A-Za-z][A-Za-z0-9_.:/-]*\b"),
+    re.compile(r"\b(?:[A-Z][A-Z0-9_]{1,}|[A-Za-z]+[0-9]+[A-Za-z0-9_]*|[a-z]+_[a-z0-9_]+)\b"),
     re.compile(r"(?<!\w)[+-]?\d+(?:[.,]\d+)?\s?(?:%|°[CF]|mm|cm|m|km|mg|g|kg|ms|s|Hz|kHz|MHz|GHz|V|kV|A|mA|W|kW|Wh|kWh|GB|MB|FPS|rpm)?\b"),
 )
 
