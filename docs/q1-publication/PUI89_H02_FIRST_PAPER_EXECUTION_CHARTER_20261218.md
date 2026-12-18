@@ -245,7 +245,7 @@ A HOLD or REJECT decision is a valid research outcome. Do not preserve the topic
 | Stage | Required artifact | Current status |
 |---|---|---|
 | A — Scope selection | This H02 charter; canonical scope preserved | **DOCUMENTED** |
-| B — G1 literature audit | Search log, full-text appraisal, citation chain, comparison matrix | **NOT YET COMPLETED — HOLD** |
+| B — G1 literature audit | Search log, full-text appraisal, citation chain, comparison matrix | **IN PROGRESS — INTERIM AUDIT RECORDED; HOLD** |
 | C — G2 rights audit | Dataset/model/source rights register | **NOT YET COMPLETED — HOLD** |
 | D — G3 simulator/GT design | Simulator specification, label rules, independent evaluator schema | **PROPOSED** |
 | E — G4 protocol freeze | Baselines, splits, endpoints, thresholds, statistical plan | **NOT YET FROZEN** |
@@ -254,7 +254,7 @@ A HOLD or REJECT decision is a valid research outcome. Do not preserve the topic
 | H — Independent validation | Independent replay/review and claim-to-evidence matrix | **NOT RUN** |
 | I — Journal fit | Verified Q1 category/year/scope/APC policy | **NOT ASSESSED** |
 
-**Immediate next action:** complete the G1 literature audit for H02 before model implementation or training. The first deliverable is the search log and closest-work comparison matrix, not a trained model or manuscript.
+**Immediate next action:** continue the G1 literature audit using [H02 G1 Interim Full-Text Audit (19 Dec 2026)](PUI89_H02_G1_FULLTEXT_AUDIT_INTERIM_20261219.md). The interim audit records full-text appraisal of SAFIRE and partial/publisher-record appraisal of other closest works. It is not a completed systematic review. Do not implement a bespoke model or train until the remaining full-text and citation-chain review is complete.
 
 ## 14. Decision record
 
