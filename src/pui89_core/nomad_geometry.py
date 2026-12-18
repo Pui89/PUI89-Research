@@ -1,0 +1,267 @@
+"""Deterministic 2D geometry-only observability simulator for AI NOMAD N02.
+
+This is a synthetic research fixture, not a validated sensing model or safety system.
+No ML inference, human labels, pseudo-labels, or external dependencies are used.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+SCHEMA_VERSION = 1
+SECTORS = {
+    "FRONT": (-45.0, 45.0),
+    "LEFT": (45.0, 135.0),
+    "REAR": (135.0, 225.0),
+    "RIGHT": (225.0, 315.0),
+}
+SCENARIOS = (
+    "healthy",
+    "camera_shutter_closed",
+    "camera_power_cut",
+    "proximity_sensor_failed",
+    "correlated_power_failure",
+    "occluded_front",
+)
+DEFAULT_RADIUS_M = 4.0
+
+
+def _angle_delta(a: float, b: float) -> float:
+    return (a - b + 180.0) % 360.0 - 180.0
+
+
+def _distance(a: tuple[float, float], b: tuple[float, float]) -> float:
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def _ray_circle_blocked(
+    origin: tuple[float, float],
+    target: tuple[float, float],
+    circle: dict[str, float],
+) -> bool:
+    """Return whether a circular obstacle intersects the open origin-target segment."""
+    dx, dy = target[0] - origin[0], target[1] - origin[1]
+    denom = dx * dx + dy * dy
+    if denom <= 1e-15:
+        return False
+    cx, cy = circle["x_m"] - origin[0], circle["y_m"] - origin[1]
+    t = (cx * dx + cy * dy) / denom
+    if not 0.0 < t < 1.0:
+        return False
+    px, py = origin[0] + t * dx, origin[1] + t * dy
+    return math.hypot(px - circle["x_m"], py - circle["y_m"]) < circle["radius_m"]
+
+
+def _sensor_templates() -> list[dict[str, Any]]:
+    return [
+        {"sensor_id": "CAM_FRONT", "kind": "camera", "x_m": 0.0, "y_m": 0.0,
+         "bearing_deg": 0.0, "fov_deg": 110.0, "range_m": 4.0, "healthy": True},
+        {"sensor_id": "CAM_REAR", "kind": "camera", "x_m": 0.0, "y_m": 0.0,
+         "bearing_deg": 180.0, "fov_deg": 110.0, "range_m": 4.0, "healthy": True},
+        {"sensor_id": "PROX_RING", "kind": "proximity", "x_m": 0.0, "y_m": 0.0,
+         "bearing_deg": 0.0, "fov_deg": 360.0, "range_m": 1.5, "healthy": True},
+    ]
+
+
+def build_scenario(name: str) -> dict[str, Any]:
+    if name not in SCENARIOS:
+        raise ValueError(f"unknown scenario {name!r}; choose from {', '.join(SCENARIOS)}")
+    sensors = _sensor_templates()
+    privacy = {"shutter": "OPEN", "camera_power": "ON"}
+    obstacles: list[dict[str, float]] = []
+    hazards = [
+        {"object_id": "HAZARD_FRONT_01", "x_m": 2.5, "y_m": 0.0, "radius_m": 0.2},
+        {"object_id": "HAZARD_LEFT_01", "x_m": -1.5, "y_m": 2.0, "radius_m": 0.2},
+    ]
+    if name == "camera_shutter_closed":
+        privacy["shutter"] = "CLOSED"
+    elif name == "camera_power_cut":
+        privacy["camera_power"] = "CUT"
+    elif name == "proximity_sensor_failed":
+        sensors[2]["healthy"] = False
+    elif name == "correlated_power_failure":
+        privacy["camera_power"] = "CUT"
+        sensors[2]["healthy"] = False
+    elif name == "occluded_front":
+        obstacles.append({"x_m": 1.1, "y_m": 0.0, "radius_m": 0.45})
+    return {
+        "scenario_id": name,
+        "wearer_frame": {"origin": [0.0, 0.0], "x_axis": "forward", "y_axis": "left",
+                         "angle_convention": "0deg=front; positive=left; degrees"},
+        "privacy_state": privacy,
+        "sensors": sensors,
+        "occluders": obstacles,
+        "hazards": hazards,
+    }
+
+
+def _sensor_available(sensor: dict[str, Any], privacy: dict[str, str]) -> bool:
+    if not sensor["healthy"]:
+        return False
+    if sensor["kind"] == "camera":
+        return privacy["shutter"] == "OPEN" and privacy["camera_power"] == "ON"
+    return True
+
+
+def _sample_sector(sector: str, radius_m: float, radial_steps: int, angular_steps: int):
+    lo, hi = SECTORS[sector]
+    for ri in range(1, radial_steps + 1):
+        radius = radius_m * ri / radial_steps
+        for ai in range(angular_steps):
+            angle = lo + (hi - lo) * (ai + 0.5) / angular_steps
+            rad = math.radians(angle)
+            yield (radius * math.cos(rad), radius * math.sin(rad))
+
+
+def _covers(sensor: dict[str, Any], point: tuple[float, float],
+            occluders: list[dict[str, float]]) -> bool:
+    dx, dy = point[0] - sensor["x_m"], point[1] - sensor["y_m"]
+    distance = math.hypot(dx, dy)
+    if distance > sensor["range_m"] or distance <= 1e-12:
+        return False
+    bearing = math.degrees(math.atan2(dy, dx)) % 360.0
+    delta = abs(_angle_delta(bearing, sensor["bearing_deg"] % 360.0))
+    if delta > sensor["fov_deg"] / 2.0:
+        return False
+    return not any(_ray_circle_blocked((sensor["x_m"], sensor["y_m"]), point, c)
+                   for c in occluders)
+
+
+def simulate_scenario(
+    scenario: str,
+    radius_m: float = DEFAULT_RADIUS_M,
+    radial_steps: int = 8,
+    angular_steps: int = 36,
+    coverage_threshold: float = 0.95,
+) -> dict[str, Any]:
+    """Compute deterministic sector coverage and geometry-only hazard truth."""
+    if not math.isfinite(radius_m) or radius_m <= 0:
+        raise ValueError("radius_m must be finite and > 0")
+    if not 1 <= radial_steps <= 100 or not 4 <= angular_steps <= 360:
+        raise ValueError("radial_steps must be 1..100 and angular_steps 4..360")
+    if not 0.0 < coverage_threshold <= 1.0:
+        raise ValueError("coverage_threshold must be in (0, 1]")
+    scene = build_scenario(scenario)
+    available = [s for s in scene["sensors"] if _sensor_available(s, scene["privacy_state"])]
+    sectors: dict[str, Any] = {}
+    for sector in SECTORS:
+        points = list(_sample_sector(sector, radius_m, radial_steps, angular_steps))
+        covered = 0
+        contributors: set[str] = set()
+        for point in points:
+            covering = [s for s in available if _covers(s, point, scene["occluders"])]
+            if covering:
+                covered += 1
+                contributors.update(s["sensor_id"] for s in covering)
+        fraction = covered / len(points)
+        if fraction >= coverage_threshold:
+            state = "OBSERVABLE"
+        elif fraction > 0.0:
+            state = "PARTIALLY_OBSERVABLE"
+        else:
+            state = "NOT_OBSERVABLE"
+        hazard_ids = []
+        for hazard in scene["hazards"]:
+            angle = math.degrees(math.atan2(hazard["y_m"], hazard["x_m"])) % 360.0
+            lo, hi = SECTORS[sector]
+            in_sector = lo <= angle < hi
+            if in_sector and _distance((0.0, 0.0), (hazard["x_m"], hazard["y_m"])) <= radius_m:
+                hazard_ids.append(hazard["object_id"])
+        # This geometry-only fixture has no perception model. Never infer a model decision.
+        sectors[sector] = {
+            "observability": state,
+            "coverage_fraction": round(fraction, 6),
+            "sample_count": len(points),
+            "covered_sample_count": covered,
+            "contributing_sensor_ids": sorted(contributors),
+            "hazard_ground_truth": {
+                "source": "deterministic_scene_geometry",
+                "present": bool(hazard_ids),
+                "object_ids": hazard_ids,
+            },
+            "hazard_decision": "UNKNOWN",
+            "decision_reason": "NO_PERCEPTION_MODEL_EVALUATED",
+        }
+    result = {
+        "schema_version": SCHEMA_VERSION,
+        "data_class": "SYNTHETIC",
+        "scenario_id": scenario,
+        "radius_m": radius_m,
+        "coverage_threshold": coverage_threshold,
+        "privacy_state": scene["privacy_state"],
+        "sensor_states": [
+            {**s, "available": _sensor_available(s, scene["privacy_state"])}
+            for s in scene["sensors"]
+        ],
+        "sectors": sectors,
+        "ground_truth_policy": {
+            "source": "deterministic_geometry_and_declared_sensor_configuration",
+            "human_annotation": False,
+            "manual_label_correction": False,
+            "pseudo_labels": False,
+            "ai_predictions_used_as_ground_truth": False,
+            "hazard_decisions_generated_by_ai": False,
+        },
+        "limitations": [
+            "2D geometric sampling only; not a physical sensor model.",
+            "Coverage means modeled observation opportunity, not detection probability or safety.",
+            "Proximity ring is idealized as a 360-degree disk with a hard range cutoff.",
+            "Camera FOV/range and mounting are illustrative assumptions, not measured hardware specifications.",
+            "Hazard decisions remain UNKNOWN because no perception model is evaluated.",
+        ],
+    }
+    canonical = json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    result["scenario_sha256"] = hashlib.sha256(canonical).hexdigest()
+    return result
+
+
+def generate_dataset(
+    out_dir: str | Path,
+    scenarios: tuple[str, ...] = SCENARIOS,
+    radius_m: float = DEFAULT_RADIUS_M,
+) -> dict[str, Any]:
+    """Write JSONL records and a manifest with content hashes."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [simulate_scenario(name, radius_m=radius_m) for name in scenarios]
+    payload = "".join(json.dumps(row, sort_keys=True, allow_nan=False) + "\n" for row in rows).encode()
+    data_path = out / "nomad_n02_geometry.jsonl"
+    data_path.write_bytes(payload)
+    manifest = {
+        "manifest_version": 1,
+        "generator": "pui89_core.nomad_geometry",
+        "schema_version": SCHEMA_VERSION,
+        "scenario_ids": list(scenarios),
+        "record_count": len(rows),
+        "radius_m": radius_m,
+        "data_file": data_path.name,
+        "data_sha256": hashlib.sha256(payload).hexdigest(),
+        "data_bytes": len(payload),
+        "data_class": "SYNTHETIC",
+        "training_authorized": False,
+        "model_approved": False,
+        "physical_validation": False,
+        "evidence_status": "IMPLEMENTED_SYNTHETIC_FIXTURE_NOT_PHYSICALLY_VALIDATED",
+    }
+    manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+    (out / "manifest.json").write_bytes(manifest_bytes)
+    return {**manifest, "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+            "output_dir": str(out)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", default="artifacts/nomad_n02_geometry")
+    parser.add_argument("--radius-m", type=float, default=DEFAULT_RADIUS_M)
+    parser.add_argument("--scenario", choices=SCENARIOS, action="append")
+    args = parser.parse_args()
+    result = generate_dataset(args.out, tuple(args.scenario or SCENARIOS), args.radius_m)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
