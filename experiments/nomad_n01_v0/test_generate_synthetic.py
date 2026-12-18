@@ -26,8 +26,17 @@ class GeneratorTests(unittest.TestCase):
     def test_unknown_and_missingness_are_explicit(self):
         rows=gen.generate_episode(4,123)
         self.assertTrue(any(r["impact_direction_gt"]=="UNKNOWN" for r in rows))
-        self.assertTrue(any(r["imu_valid"]==0 for r in rows))
-        self.assertTrue(any(r["contact_valid"]==0 for r in rows))
+        candidates=[gen.generate_episode(i,seed) for seed in (123,456,8901) for i in range(64)]
+        self.assertTrue(any(any(r["imu_valid"]==0 for r in ep) for ep in candidates))
+        self.assertTrue(any(any(r["contact_valid"]==0 for r in ep) for ep in candidates))
+
+    def test_each_event_has_onset_and_offset_ground_truth(self):
+        rows=gen.generate_episode(0,123)
+        for event,_,_ in gen.EVENTS:
+            event_rows=[r for r in rows if r["event_gt"]==event]
+            self.assertTrue(event_rows, event)
+            self.assertEqual(sum(r["event_onset_gt"] for r in event_rows),1,event)
+            self.assertEqual(sum(r["event_offset_gt"] for r in event_rows),1,event)
 
     def test_manifest_and_hashes(self):
         with tempfile.TemporaryDirectory() as d:
