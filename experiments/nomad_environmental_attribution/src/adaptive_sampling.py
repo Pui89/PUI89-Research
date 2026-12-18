@@ -71,16 +71,7 @@ def score_episode(rows, sampled_indices):
     }
 
 
-def evaluate(path: Path, budget_fraction: float = 0.35):
-    if not 0 < budget_fraction <= 1:
-        raise ValueError("budget_fraction must be in (0, 1]")
-    episodes = defaultdict(list)
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            row = json.loads(line)
-            episodes[str(row["episode_id"])].append(row)
-    if not episodes:
-        raise ValueError("no temporal episodes found")
+def _summarize(episodes, budget_fraction):
     results = {}
     for name in ("fixed_rate", "adaptive"):
         scores = []
@@ -111,20 +102,59 @@ def evaluate(path: Path, budget_fraction: float = 0.35):
             "sample_fraction": round(total_samples / total_steps, 4),
             "max_samples_per_episode": max(s["samples"] for s in scores),
         }
-    return {
+    return results
+
+
+def evaluate(path: Path, budget_fraction: float = 0.35, split_manifest_path: Path | None = None):
+    if not 0 < budget_fraction <= 1:
+        raise ValueError("budget_fraction must be in (0, 1]")
+    raw = path.read_bytes()
+    episodes = defaultdict(list)
+    for line in raw.decode("utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            episodes[str(row["episode_id"])].append(row)
+    if not episodes:
+        raise ValueError("no temporal episodes found")
+    result = {
         "status": "SYNTHETIC_TEMPORAL_SIMULATION_ONLY",
         "budget_fraction_cap": budget_fraction,
-        "methods": results,
+        "methods": _summarize(episodes, budget_fraction),
         "warning": "Sample count is a compute/energy proxy only; no measured electrical energy or physical sensor performance is claimed.",
     }
-
+    if split_manifest_path is not None:
+        import hashlib
+        manifest = json.loads(split_manifest_path.read_text(encoding="utf-8"))
+        if hashlib.sha256(raw).hexdigest() != manifest.get("dataset_sha256"):
+            raise ValueError("temporal dataset SHA-256 does not match frozen split manifest")
+        assignment = manifest["episode_to_split"]
+        unknown = set(episodes) - set(assignment)
+        if unknown:
+            raise ValueError(f"episodes missing from frozen split manifest: {sorted(unknown)[:3]}")
+        partitions = defaultdict(dict)
+        for episode_id, rows in episodes.items():
+            partitions[assignment[episode_id]][episode_id] = rows
+        if set(partitions) != {"train", "validation", "test"}:
+            raise ValueError("all temporal train/validation/test partitions must contain episodes")
+        result["split_manifest"] = {
+            "seed": manifest["seed"],
+            "strategy": manifest["strategy"],
+            "episode_counts": manifest["episode_counts"],
+            "dataset_sha256": manifest["dataset_sha256"],
+        }
+        result["splits"] = {
+            split_name: _summarize(split_episodes, budget_fraction)
+            for split_name, split_episodes in sorted(partitions.items())
+        }
+    return result
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("input", type=Path)
     parser.add_argument("--budget-fraction", type=float, default=0.35)
+    parser.add_argument("--split-manifest", type=Path, default=None)
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.input, args.budget_fraction), indent=2, sort_keys=True))
+    print(json.dumps(evaluate(args.input, args.budget_fraction, args.split_manifest), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
