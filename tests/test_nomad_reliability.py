@@ -19,7 +19,7 @@ class N02EvidenceReliabilityTests(unittest.TestCase):
                                   "PROX_RING": "HEALTHY"},
             cross_sensor_positions_m={"CAM_FRONT": [2.0, 0.0],
                                       "CAM_REAR": [4.0, 0.0],
-                                      "PROX_RING": [2.1, 0.0]},
+                                      "PROX_RING": [3.0, 0.0]},
             disagreement_threshold_m=0.5,
             moving_occluders=() if False else None,
         )
