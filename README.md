@@ -268,3 +268,12 @@ This work order freezes the existing portfolio, sequences N01/H02/C01 as the fir
 - [กรอบเปรียบเทียบกระบวนการผลิต Toyota San Antonio — ภาษาไทย](docs/engineering/PUI89_AI_GLOBAL_SUV_TOYOTA_SAN_ANTONIO_MANUFACTURING_BENCHMARK_V1.0.th.md)
 
 Qualitative learning reference for material-to-vehicle traceability, production-flow simulation, digital twin/virtual assembly, robotic-process monitoring, in-line quality and AI governance. The 67-second cadence and roughly two-day transformation are reported by the user-provided episode description and are **not independently verified**. This is a documented proposal; no factory integration, simulator execution, training, physical validation or Toyota partnership is claimed.
+
+
+## PUI89 Daily Model Discovery & Novelty Watch
+
+- [Topic-mapped Hugging Face discovery watcher](research_tools/novelty_watch.py)
+- [Windows daily scheduler installer and runner](research_tools/windows/)
+- [Installation, monitoring and removal guide](docs/q1-publication/PUI89_LOCAL_DAILY_NOVELTY_WATCH_SCHEDULER.md)
+
+The watcher scans all 11 active research topics and creates a claim-collision review queue. The Windows Task Scheduler setup is zero-cost and local; default time is 08:00 local Windows time. It is **not active until installed on the user's PC**. No GitHub Actions, hosted scheduler, model-weight download or third-party code execution is used. Novelty and rights decisions remain manual, evidence-based review gates.
