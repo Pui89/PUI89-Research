@@ -297,3 +297,8 @@ Run the expanded scan with:
 `python research_tools/novelty_watch.py --mode all --out artifacts/novelty-watch`
 
 Tiny-model flags are heuristic, not a verified deployment-size assessment. The watcher records parameter-count metadata when available. Search results are not exhaustive, and all novelty/rights decisions remain NOT_ASSESSED until claim-level review. The daily Windows runner now uses `--mode all`.
+
+
+## Research design approval gate
+
+- [PUI89 G2 Research Design Approval Gate](docs/q1-publication/PUI89_G2_RESEARCH_DESIGN_APPROVAL_GATE_20261219.md) — fail-closed, machine-readable design approval for all 11 active topics; G1 PASS and explicit evidence-backed human approval are required before research-scale synthetic generation or training. The checker is read-only.
