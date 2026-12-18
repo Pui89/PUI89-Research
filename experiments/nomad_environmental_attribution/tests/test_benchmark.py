@@ -48,3 +48,51 @@ class BenchmarkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from baselines import BASELINES
+from compare import compare
+from split import build_manifest
+
+
+class ExtendedBenchmarkTests(unittest.TestCase):
+    def test_four_baselines_are_registered(self):
+        self.assertEqual(set(BASELINES), {
+            "B0_raw_threshold", "B1_paired_channel",
+            "B2_motion_conditioned", "B3_fault_aware"
+        })
+
+    def test_episode_split_is_deterministic_and_disjoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data.jsonl"
+            write_jsonl(generate(4000, 89), data)
+            first = build_manifest(data, 89)
+            second = build_manifest(data, 89)
+            self.assertEqual(first, second)
+            self.assertEqual(set(first["episode_counts"]), {"train", "validation", "test"})
+            self.assertEqual(len(first["episode_to_split"]), len(set(first["episode_to_split"])))
+
+    def test_comparison_uses_frozen_episode_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data.jsonl"
+            manifest_path = Path(tmp) / "split.json"
+            write_jsonl(generate(4000, 89), data)
+            import json
+            manifest = build_manifest(data, 89)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            result = compare(data, manifest_path)
+            self.assertEqual(set(result["baselines"]), set(BASELINES))
+            self.assertIn("test", result["baselines"]["B3_fault_aware"])
+            self.assertIn("macro_recall", result["baselines"]["B0_raw_threshold"]["test"])
+
+    def test_unknown_episode_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data.jsonl"
+            manifest_path = Path(tmp) / "split.json"
+            write_jsonl(generate(4000, 89), data)
+            import json
+            manifest = build_manifest(data, 89)
+            manifest["episode_to_split"].pop(next(iter(manifest["episode_to_split"])))
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                compare(data, manifest_path)
