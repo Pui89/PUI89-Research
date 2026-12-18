@@ -5,9 +5,12 @@
 **Related canonical topic:** N02 — Privacy-Preserving Context-Aware Travel Environment Perception  
 **Status:** PROPOSED — requirements documented in a draft; implementation and verification remain outstanding.
 
-## 1. Owner-controlled physical camera disable
+## 1. Owner-controlled physical camera disable and opaque sliding lens covers
 
-- Provide a clearly identifiable, manually operated physical camera privacy switch or shutter.
+- Fit every camera module with its own manually operated, opaque physical sliding lens cover; a cover on only one camera is insufficient for a multi-camera 360° system.
+- The cover must have mechanically stable OPEN/CLOSED positions, resist unintended movement during drops and vibration, and make its physical state obvious to the owner.
+- The cover must block the optical path when CLOSED. A software overlay, electronic blur, or disabled preview is not a physical privacy cover.
+- Provide a clearly identifiable, manually operated physical camera-power switch in addition to the lens covers.
 - The OFF position must electrically disconnect power from every camera sensor module, not merely hide the video preview or send a software command.
 - The switch must be designed so software, firmware, remote commands, and network access cannot override the OFF state.
 - Use a mechanically visible state indicator. The indicator must reflect the actual hardware power state, not only a software-reported state.
