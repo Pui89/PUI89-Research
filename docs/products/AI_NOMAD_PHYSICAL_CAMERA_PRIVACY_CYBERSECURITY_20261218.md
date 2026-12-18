@@ -89,3 +89,36 @@ Do not claim that AI NOMAD is “unhackable,” “impossible to penetrate,” o
 - N02 research novelty and Q1 suitability: **HOLD**.
 
 This document does not authorize hardware purchases, cloud services, data collection, deployment, or any claim of tested security.
+
+
+## 7. Impact resistance and post-impact sensor integrity
+
+### 7.1 Mechanical protection requirements
+- Establish a product-level hazard analysis for foreseeable transport events: drops, corner/edge impacts, rolling vibration, compression, rough handling, wheel and handle loads, and environmental exposure.
+- Design shell, frame, corners, wheel/handle mounts and closures as a coordinated load path. Consider replaceable corner guards and energy-absorbing internal mounts for cameras, compute, storage and sensor modules.
+- Prevent battery puncture/crushing, connector disengagement, cable pinching, enclosure ingress and unintended activation of controls during impact. Battery safety requires a separate applicable-standard review before hardware selection.
+- Protect sensor optical/acoustic paths from obstruction or displacement. Mechanical protection must not create untested camera blind spots or defeat physical privacy covers.
+- Do not claim indestructibility, ballistic resistance, or guaranteed protection of the owner. Ordinary luggage impact resistance is a separate property from certified protective equipment.
+
+### 7.2 Post-impact sensor-health gate
+- Detect candidate impact events using available direct measurements (for example, accelerometer/gyroscope signals); define thresholds only after sensor characterization and hazard analysis.
+- Following a qualifying impact, perform health checks for sensor power, communication, timestamp continuity, saturation/stuck values, calibration drift indicators, mounting displacement where measurable, and cross-sensor consistency.
+- Track sensor-health state separately from the inferred environment/event state. A model prediction is not proof that a sensor remains calibrated or physically intact.
+- If a sensor fails or confidence in its integrity is insufficient, mark its output **SENSOR_UNTRUSTED / UNKNOWN**, prevent it from silently contributing as trusted evidence, notify the owner, and require an appropriate inspection or recalibration before restoring affected functions.
+- Preserve a minimal local diagnostic record (impact event, affected module, health-check result and time) without silently attaching image/audio data. Apply the existing privacy, retention and access-control requirements.
+- Safety functions must enter a defined degraded mode when required sensing is unavailable; clearly communicate which alerts/perception capabilities are unavailable. Do not promise equivalent safety after camera/sensor disablement or damage.
+
+### 7.3 Verification plan — not yet executed
+- Define and justify test levels, payloads, orientations, impact surfaces, repetitions and environmental conditions from the product hazard analysis and applicable luggage/electrical/battery standards.
+- Test representative face, edge and corner drops; rolling vibration; compression; wheel/handle loads; temperature and water/dust exposure as applicable.
+- Before and after each test, inspect shell cracks, seams, closures, wheel/handle mounts, battery enclosure, wiring, connectors, camera alignment, privacy shutters and sensor mounts.
+- Compare sensor calibration and measurements against traceable references before and after impact; verify fault detection, **SENSOR_UNTRUSTED / UNKNOWN** behavior, owner notification and safe degraded mode.
+- Verify that a damaged or displaced camera cannot bypass its physical shutter or hardware power cutoff, and that impact does not cause unintended wheel locking.
+- Record raw test data, equipment calibration, test configuration, failures and repairs. A test is PASS only against predeclared acceptance criteria; absent evidence remains NOT YET TESTED.
+
+### 7.4 Evidence status
+- Mechanical design and materials: **PROPOSED / NOT YET SELECTED**.
+- Sensor isolation and mounting: **PROPOSED / NOT YET IMPLEMENTED**.
+- Post-impact diagnostics and degraded-mode firmware: **NOT YET IMPLEMENTED**.
+- Drop, vibration, compression and environmental tests: **NOT YET TESTED**.
+- Independent durability or safety certification: **NOT YET VERIFIED**.
