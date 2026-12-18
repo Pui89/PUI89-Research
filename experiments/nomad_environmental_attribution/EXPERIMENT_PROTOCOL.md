@@ -88,7 +88,7 @@ Stop or redesign if:
 | Unit tests | IMPLEMENTED (code committed; not run) |
 | Episode-level split utility | IMPLEMENTED (deterministic scenario_id manifest; runtime not yet verified) |
 | B0/B1/B2 separate baselines | IMPLEMENTED (transparent hand-authored rules; runtime not yet verified) |
-| B4 adaptive sampling simulation | IMPLEMENTED (temporal toy simulator; runtime not yet verified) |\n| Measured electrical energy / hardware power profile | NOT IMPLEMENTED |
+| B4 adaptive sampling simulation | IMPLEMENTED (temporal toy simulator; runtime not yet verified) |\n| Temporal episode split manifest | IMPLEMENTED (SHA-256-bound 70/15/15; runtime not yet verified) |\n| Temporal held-out split reporting | IMPLEMENTED (train/validation/test summaries; runtime not yet verified) |\n| Measured electrical energy / hardware power profile | NOT IMPLEMENTED |
 | Physical sensor model calibration | NOT IMPLEMENTED |
 | Real-world data collection | NOT APPROVED / NOT IMPLEMENTED |
 | Training | NOT IMPLEMENTED |
@@ -116,9 +116,9 @@ Stop or redesign if:
 
 ## 12. Temporal and B4 implementation (code state only)
 
-- Added `src/temporal.py`: deterministic episode generator with event onset/offset, motion bursts, paired observable channels, missing readings and injected sensor-fault episodes. Labels and event timing are audit-only.
+- Added `src/temporal.py`: deterministic episode generator with event onset/offset, motion bursts, paired observable channels, missing readings and injected sensor-fault episodes. Labels and event timing are audit-only.\n- Added `src/temporal_split.py`: frozen episode-level 70/15/15 split manifest bound to the source temporal dataset SHA-256.\n- Extended `src/adaptive_sampling.py` to report fixed/adaptive metrics separately on train, validation and test when given the frozen manifest; it rejects modified data bytes and unlisted episodes.
 - Added `src/adaptive_sampling.py`: fixed-rate comparator and online adaptive sampler. The adaptive policy selects the next interval using only the current sampled motion and channel values; it does not read latent labels, onset/offset, or future rows.
 - Added event-window scoring, false-positive episode rate, pre-event false-alarm rate, mean detection delay and sample-count fraction.
 - Added tests for deterministic temporal generation, complete time steps, invalid short sequences, sample-budget caps and required metrics.
-- No runtime verification has been performed. The adaptive sampler may use fewer than the cap; therefore compare both actual sample fraction and performance, not just the nominal budget.
+- The initial B4 diagnostic result in the verification report predates the new temporal split integration and is aggregate-only. The new split-aware reporting code is committed but has not been run. The adaptive sampler may use fewer than the cap; therefore compare both actual sample fraction and performance, not just the nominal budget.
 - The sample count is only a compute/energy proxy. No watts, joules, battery life, thermal behavior, sensor response or physical product performance are established.
