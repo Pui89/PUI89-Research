@@ -311,3 +311,80 @@ Report at minimum: hazard recall / missed-hazard rate, false-alert rate, precisi
 | Edge deployment / physical safety validation | NOT RUN |
 
 **Gate control:** G1 remains HIGH COLLISION RISK / HOLD and G2 remains HOLD. This technology proposal does not change either gate and does not resolve the outstanding novelty question. No bespoke H02 model implementation, training, paid service, dataset download, GitHub Actions run, merge or deployment is authorized by this documentation change. Reconsider implementation only after the required novelty and rights gates have passed.
+
+
+## 13. Action models, robotics models and TinyML / compact edge models (19 Dec 2026)
+
+**Change type:** DOCUMENTED — PROPOSED EXTENSION ONLY. These categories expand the technology map; they do not change H02's research scope or authorize physical actuation.
+
+### 13.1 Distinguish three different meanings of “action model”
+
+| Category | What it predicts or does | H02 relevance | Status |
+|---|---|---|---|
+| Human / environmental action recognition | Recognizes activities or event sequences from video, audio or sensors (e.g., fall-like motion, door movement, alarm event). | Potential input to hazard-context assessment; recognition is not proof of intent or danger. | PROPOSED |
+| Action / response policy | Selects a permitted response from a finite set (e.g., notify resident, turn on a light, close a water valve where explicitly authorized). | Relevant to a future AI HOME response layer, after evidence and authorization gates. | PROPOSED — deterministic policy preferred initially |
+| Robot action / embodied policy | Maps perception and task context to robot motion or manipulation commands. | Not part of H02's current home-hazard detection contribution. Could be a separate future robotics integration only. | OUT OF CURRENT H02 SCOPE |
+
+Do not conflate action recognition with action generation. A model that recognizes a fall or an alarm must not directly issue actuator commands.
+
+### 13.2 Candidate action-recognition models
+
+- **Temporal Convolutional Network (TCN):** compact baseline for ordered sensor/event sequences.
+- **ST-GCN-family models:** candidate for skeleton / pose-sequence action recognition if suitable pose inputs and rights-cleared data exist.
+- **MobileNet-family video/image encoders plus a temporal head:** candidate compact visual baseline.
+- **Audio event classifier:** candidate for alarm and abnormal-sound events.
+- **Deterministic event logic:** required baseline for simple events and safety-critical thresholds.
+
+Exact architecture, checkpoint, input modality, dataset compatibility, license and commercial-use rights must be screened before selection. Do not assume a model's published research code or pretrained weights permit commercial reuse.
+
+### 13.3 Candidate robot / embodied-AI model families — future integration research only
+
+Examples to investigate if a separately approved PUI89 robotics workstream requires learned robot policies:
+
+- **OpenVLA:** vision-language-action research model family.
+- **Octo:** generalist robot-policy research model.
+- **π0 / pi-zero family:** vision-language-action / flow-based robot policy research.
+
+These are discovery candidates, not recommendations for immediate deployment. Their exact model versions, weight and code licenses, training-data provenance, commercial-use permissions, hardware compatibility, control interfaces, compute requirements and safety evidence have not been screened here. No robot policy should be connected directly to a real actuator on the basis of model output alone.
+
+For any later robot integration, require a deterministic safety supervisor between the learned policy and actuators: command limits, speed/force/position bounds, collision and workspace constraints, emergency stop, watchdog, communication-loss behavior, manual override and a verified safe state. Test in simulation and hardware-in-the-loop before controlled physical trials. This is a proposed safety architecture, not a certification claim.
+
+### 13.4 Tiny models / TinyML / edge deployment candidates
+
+| Candidate | Possible role | Important limitation |
+|---|---|---|
+| MobileNetV3-Small | Compact image classification / visual feature baseline | Not a complete hazard reasoning system; verify exact weights and license. |
+| EfficientNet-Lite family | Compact image classification | Verify target-runtime support, exact variant and license. |
+| YAMNet | Compact audio event classification baseline | Class taxonomy may not match required home hazards; validate false negatives and exact artifact rights. |
+| TCN with a small channel width | Compact multivariate sensor time-series model | Must compare with deterministic and statistical baselines. |
+| Quantized / pruned versions of an approved model | Reduce memory, latency and energy | Quantization can change calibration and hazard recall; re-evaluate after conversion. |
+| TensorFlow Lite / LiteRT or ONNX Runtime | Candidate inference runtimes | Runtime choice depends on target device, dependency license, operator support and measured performance. |
+
+“Tiny” must be defined by measured limits, not by model name. Record parameter count, model file size, peak RAM, CPU/NPU/GPU use, average and worst-case latency, energy per inference, thermal behavior and performance under missing/degraded inputs. Do not assume quantization or pruning preserves safety performance.
+
+### 13.5 Proposed layered AI HOME response architecture
+
+Sensors → compact perception models → temporal/action recognition → sensor-health estimation → hazard/health evidence assessment → deterministic authorization and safety supervisor → notification or explicitly permitted actuator
+
+Control rules:
+1. The perception/action model may propose an event or response; it cannot authorize a safety-critical action.
+2. UNKNOWN / INSUFFICIENT EVIDENCE, stale data, sensor faults or model/runtime faults must block automatic hazardous actuation and trigger the predeclared safe fallback.
+3. Low-risk actions (such as a local notification) may be considered separately from high-impact actions (such as unlocking a door, disabling an alarm, energizing equipment or operating a valve).
+4. Require explicit user authorization, audit logs, manual override and a tested emergency-stop path for any actuator integration.
+5. Keep hazard detection and response-policy evaluation separate; a correct event classification does not prove that the chosen action is safe.
+
+### 13.6 Updated implementation status
+
+| Work item | Status |
+|---|---|
+| Action-recognition category documented | DOCUMENTED — PROPOSED |
+| Response-policy category documented | DOCUMENTED — PROPOSED |
+| Robot / embodied model category documented | DOCUMENTED — FUTURE / OUT OF H02 SCOPE |
+| TinyML / compact model category documented | DOCUMENTED — PROPOSED |
+| Exact model artifacts and versions selected | NOT YET VERIFIED |
+| Code / weight licenses and commercial rights | NOT YET VERIFIED |
+| Runtime and target hardware benchmarks | NOT RUN |
+| Actuator safety supervisor implemented and tested | NOT IMPLEMENTED |
+| Physical robot / home-actuator validation | NOT RUN |
+
+**Gate control unchanged:** H02 G1 remains HIGH COLLISION RISK / HOLD; G2 remains HOLD. This section is a technology taxonomy and architecture proposal only. It does not approve a new research claim, a new H02 topic, model implementation, model/weight downloads, training, robot control, actuator integration, paid compute, GitHub Actions, merge or deployment.
