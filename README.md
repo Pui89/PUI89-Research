@@ -1,3 +1,4 @@
+- [N01 Novelty Gate & Q1 Fast-Track Charter](docs/q1-publication/PUI89_NOMAD_N01_NOVELTY_GATE_AND_Q1_FASTTRACK_CHARTER_20261219.md) — preliminary prior-art collision screen, proposed research gap, AI-first implementation architecture, synthetic GT requirements, experiments and Q1 publication gates. **Novelty HOLD; no Q1 readiness claimed.**
 - [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
 # PUI89-Research
 
