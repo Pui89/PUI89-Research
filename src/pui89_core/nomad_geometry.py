@@ -40,6 +40,20 @@ MOTION_PRESETS = {
     "approaching_from_rear": {"object_id": "MOVING_REAR_01", "x_m": -3.5, "y_m": 0.0, "vx_mps": 0.5, "vy_mps": 0.0},
 }
 
+MULTI_OBJECT_SCENARIOS = ("mixed_multi_object", "multi_object_crossing")
+MULTI_OBJECT_PRESETS = {
+    "mixed_multi_object": [
+        {"object_id":"OBJ_FRONT_01","x_m":3.6,"y_m":0.0,"vx_mps":-0.55,"vy_mps":0.0,"radius_m":0.25},
+        {"object_id":"OBJ_REAR_01","x_m":-3.4,"y_m":0.0,"vx_mps":0.45,"vy_mps":0.0,"radius_m":0.25},
+        {"object_id":"OBJ_LEFT_01","x_m":0.0,"y_m":3.2,"vx_mps":0.0,"vy_mps":-0.2,"radius_m":0.2},
+    ],
+    "multi_object_crossing": [
+        {"object_id":"OBJ_CROSS_01","x_m":2.8,"y_m":-1.2,"vx_mps":-0.35,"vy_mps":0.55,"radius_m":0.25},
+        {"object_id":"OBJ_RIGHT_01","x_m":-2.8,"y_m":-1.4,"vx_mps":0.3,"vy_mps":0.35,"radius_m":0.25},
+        {"object_id":"OBJ_FRONT_02","x_m":4.2,"y_m":0.6,"vx_mps":-0.4,"vy_mps":-0.05,"radius_m":0.3},
+    ],
+}
+
 
 def _angle_delta(a: float, b: float) -> float:
     return (a - b + 180.0) % 360.0 - 180.0
@@ -374,6 +388,120 @@ def generate_motion_dataset(
     return {**manifest, "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
             "output_dir": str(out)}
 
+
+def _time_to_circular_contact(x_m: float, y_m: float, vx_mps: float, vy_mps: float,
+                              contact_radius_m: float, horizon_s: float) -> float | None:
+    """Solve constant-velocity circle-contact time within the prediction horizon."""
+    c = x_m*x_m + y_m*y_m - contact_radius_m*contact_radius_m
+    if c <= 0:
+        return 0.0
+    a = vx_mps*vx_mps + vy_mps*vy_mps
+    if a <= 1e-15:
+        return None
+    b = 2*(x_m*vx_mps + y_m*vy_mps)
+    disc = b*b - 4*a*c
+    if disc < 0:
+        return None
+    root = math.sqrt(disc)
+    candidates = [t for t in ((-b-root)/(2*a),(-b+root)/(2*a)) if t >= 0]
+    if not candidates:
+        return None
+    ttc = min(candidates)
+    return ttc if ttc <= horizon_s else None
+
+
+def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
+                                   duration_s: float = 4.0, time_step_s: float = 0.5,
+                                   contact_radius_m: float = 0.55) -> dict[str, Any]:
+    """Simulate several moving points and geometric contact proxies; never infer real-world risk."""
+    if scenario not in MULTI_OBJECT_PRESETS:
+        raise ValueError(f"unknown multi-object scenario {scenario!r}; choose from {', '.join(MULTI_OBJECT_SCENARIOS)}")
+    if not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("duration_s must be finite and > 0")
+    if not math.isfinite(time_step_s) or time_step_s <= 0 or time_step_s > duration_s:
+        raise ValueError("time_step_s must be finite, > 0, and <= duration_s")
+    if not math.isfinite(contact_radius_m) or contact_radius_m <= 0:
+        raise ValueError("contact_radius_m must be finite and > 0")
+    steps = int(math.floor(duration_s/time_step_s + 1e-9))
+    times = [round(i*time_step_s, 9) for i in range(steps+1)]
+    if times[-1] < duration_s-1e-9:
+        times.append(round(duration_s, 9))
+    frames = []
+    for t in times:
+        objects = []
+        counts = {sector: 0 for sector in SECTORS}
+        for obj in MULTI_OBJECT_PRESETS[scenario]:
+            x = obj["x_m"] + obj["vx_mps"]*t
+            y = obj["y_m"] + obj["vy_mps"]*t
+            distance = math.hypot(x,y)
+            bearing = math.degrees(math.atan2(y,x)) % 360
+            sector = _sector_for_bearing(bearing)
+            radial = ((x*obj["vx_mps"]+y*obj["vy_mps"])/distance if distance > 1e-12 else None)
+            speed2 = obj["vx_mps"]**2 + obj["vy_mps"]**2
+            cpa_t = (-(x*obj["vx_mps"]+y*obj["vy_mps"])/speed2 if speed2 > 1e-15 else 0.0)
+            cpa_t = min(max(cpa_t,0.0),duration_s-t)
+            cpa_d = math.hypot(x+obj["vx_mps"]*cpa_t,y+obj["vy_mps"]*cpa_t)
+            combined = contact_radius_m + obj["radius_m"]
+            ttc = _time_to_circular_contact(x,y,obj["vx_mps"],obj["vy_mps"],combined,duration_s-t)
+            counts[sector] += 1
+            objects.append({
+                "object_id":obj["object_id"],"position_m":[round(x,6),round(y,6)],
+                "velocity_mps":[obj["vx_mps"],obj["vy_mps"]],"object_radius_m":obj["radius_m"],
+                "distance_m":round(distance,6),"bearing_deg":round(bearing,6),
+                "wearer_relative_sector":sector,
+                "radial_velocity_mps":round(radial,6) if radial is not None else None,
+                "approaching":radial is not None and radial < -1e-9,
+                "closest_approach_within_horizon":{"time_from_frame_s":round(cpa_t,6),"separation_m":round(cpa_d,6)},
+                "geometric_contact_proxy":{
+                    "assumed_combined_radius_m":round(combined,6),
+                    "time_to_contact_s":round(ttc,6) if ttc is not None else None,
+                    "state":"CONTACT_PREDICTED_WITHIN_HORIZON" if ttc is not None else "NO_CONTACT_PREDICTED_WITHIN_HORIZON"},
+                "risk_assessment":"UNKNOWN","detection_decision":"UNKNOWN"})
+        ordered=sorted(objects,key=lambda o:(
+            o["geometric_contact_proxy"]["time_to_contact_s"] is None,
+            o["geometric_contact_proxy"]["time_to_contact_s"] if o["geometric_contact_proxy"]["time_to_contact_s"] is not None else math.inf,
+            o["distance_m"],o["object_id"]))
+        for rank,obj in enumerate(ordered,1): obj["kinematic_review_order"]=rank
+        frames.append({"time_s":t,"objects":sorted(objects,key=lambda o:o["object_id"]),
+                       "sector_object_counts":counts,
+                       "review_order_object_ids":[o["object_id"] for o in ordered],
+                       "scene_risk_assessment":"UNKNOWN",
+                       "decision_reason":"NO_PERCEPTION_MODEL_OR_VALIDATED_RISK_THRESHOLDS"})
+    result={"schema_version":SCHEMA_VERSION,"data_class":"SYNTHETIC","scenario_id":scenario,
+            "coordinate_frame":"wearer_relative_x_forward_y_left","duration_s":duration_s,
+            "time_step_s":time_step_s,"assumed_wearer_contact_radius_m":contact_radius_m,
+            "frames":frames,
+            "ground_truth_policy":{"source":"deterministic_initial_positions_constant_velocities_and_declared_radii",
+                "human_annotation":False,"manual_label_correction":False,"pseudo_labels":False,
+                "ai_predictions_used_as_ground_truth":False},
+            "limitations":[
+                "2D constant-velocity point-object kinematics only; no acceleration, articulated body shape, or collision physics.",
+                "Combined contact radius is illustrative, not a validated human injury or safety threshold.",
+                "Kinematic review order is not a calibrated risk score and must not be displayed as safe/unsafe.",
+                "No sensor sampling, occlusion, detection probability, or physical calibration is modeled.",
+                "All detection and risk assessments remain UNKNOWN; no perception model is evaluated."]}
+    canonical=json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+    result["scenario_sha256"]=hashlib.sha256(canonical).hexdigest()
+    return result
+
+
+def generate_multi_object_dataset(out_dir: str | Path, scenarios: tuple[str,...]=MULTI_OBJECT_SCENARIOS,
+                                  duration_s: float=4.0,time_step_s: float=0.5,
+                                  contact_radius_m: float=0.55) -> dict[str,Any]:
+    out=Path(out_dir); out.mkdir(parents=True,exist_ok=True)
+    rows=[simulate_multi_object_scenario(n,duration_s,time_step_s,contact_radius_m) for n in scenarios]
+    payload="".join(json.dumps(row,sort_keys=True,allow_nan=False)+"\\n" for row in rows).encode()
+    data_path=out/"nomad_n02_multi_object_geometry.jsonl"; data_path.write_bytes(payload)
+    manifest={"manifest_version":1,"generator":"pui89_core.nomad_geometry.simulate_multi_object_scenario",
+        "scenario_ids":list(scenarios),"record_count":len(rows),"duration_s":duration_s,
+        "time_step_s":time_step_s,"assumed_wearer_contact_radius_m":contact_radius_m,
+        "data_file":data_path.name,"data_sha256":hashlib.sha256(payload).hexdigest(),
+        "data_bytes":len(payload),"data_class":"SYNTHETIC","training_authorized":False,
+        "physical_validation":False}
+    raw=(json.dumps(manifest,sort_keys=True,indent=2)+"\\n").encode()
+    (out/"multi_object_manifest.json").write_bytes(raw)
+    return {**manifest,"manifest_sha256":hashlib.sha256(raw).hexdigest(),"output_dir":str(out)}
+
 def generate_dataset(
     out_dir: str | Path,
     scenarios: tuple[str, ...] = SCENARIOS,
@@ -416,12 +544,16 @@ def main() -> None:
     parser.add_argument("--motion-scenario", choices=MOTION_SCENARIOS, action="append")
     parser.add_argument("--motion-duration-s", type=float, default=4.0)
     parser.add_argument("--motion-time-step-s", type=float, default=0.5)
+    parser.add_argument("--multi-object-scenario", choices=MULTI_OBJECT_SCENARIOS, action="append")
+    parser.add_argument("--multi-object-contact-radius-m", type=float, default=0.55)
     args = parser.parse_args()
     result = generate_dataset(args.out, tuple(args.scenario or SCENARIOS), args.radius_m)
     if args.motion_scenario:
         result["motion"] = generate_motion_dataset(
             args.out, tuple(args.motion_scenario), args.motion_duration_s, args.motion_time_step_s, args.radius_m
         )
+    if args.multi_object_scenario:
+        result["multi_object"] = generate_multi_object_dataset(args.out, tuple(args.multi_object_scenario), args.motion_duration_s, args.motion_time_step_s, args.multi_object_contact_radius_m)
     print(json.dumps(result, indent=2))
 
 
