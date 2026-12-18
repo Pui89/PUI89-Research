@@ -68,10 +68,11 @@ Generate temporal episodes and compare fixed-rate sampling with a causal, observ
 
 ```bash
 python experiments/nomad_environmental_attribution/src/temporal.py --episodes 200 --steps 120 --seed 89 --out /tmp/nomad_temporal.jsonl
-python experiments/nomad_environmental_attribution/src/adaptive_sampling.py /tmp/nomad_temporal.jsonl --budget-fraction 0.35
+python experiments/nomad_environmental_attribution/src/temporal_split.py /tmp/nomad_temporal.jsonl --seed 89 --out /tmp/nomad_temporal_split.json
+python experiments/nomad_environmental_attribution/src/adaptive_sampling.py /tmp/nomad_temporal.jsonl --budget-fraction 0.35 --split-manifest /tmp/nomad_temporal_split.json
 ```
 
-The adaptive schedule uses only the current sampled motion and channel evidence to choose the next sampling interval. It never reads event onset, event labels, fault labels, or future rows. The fixed-rate comparator uses evenly spaced samples under the same per-episode maximum sample cap.
+The adaptive schedule uses only the current sampled motion and channel evidence to choose the next sampling interval. It never reads event onset, event labels, fault labels, or future rows. The fixed-rate comparator uses evenly spaced samples under the same per-episode maximum sample cap. The temporal split utility freezes train/validation/test membership by complete episode and binds the manifest to the exact dataset SHA-256; the evaluator reports each split separately.
 
 Reported metrics:
 - Event-episode recall (detections inside the generated event window).
