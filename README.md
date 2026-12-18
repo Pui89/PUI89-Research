@@ -26,7 +26,7 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 **Scope exclusion:** Narcotics detection and screening, related datasets, X-ray screening and associated forensic spectral research are outside the active scope of this programme.
 
 ### 03 — PUI89 AI HOME — Indoor Assistance Robot
-**Indoor assistive robotics and reliable embodied AI.** Studies indoor perception, environmental understanding, human-aware assistance, safe action proposals and dependable operation for a compact mobile assistant.
+**H01 — Adaptive Household Activity and Appliance-State Estimation.** Studies predefined household task/activity states and appliance operating states from temporally aligned observations, with uncertainty under occlusion and sensor faults. H02 remains focused on multimodal household hazard detection and evidence assessment.
 
 ### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
 **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.** This is the sole active AI NOMAD research topic in the canonical 11-topic portfolio; the former second NOMAD topic is retired and has no replacement.
