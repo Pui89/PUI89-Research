@@ -61,3 +61,23 @@ python experiments/nomad_environmental_attribution/src/compare.py /tmp/nomad_att
 - Metrics include macro recall, false environmental attribution on motion-artifact cases, missed supported environmental-event rate, and confusion matrices per split.
 
 These are hand-authored rules, not trained models. The split is for leakage-aware evaluation scaffolding; it does not imply model fitting or generalization evidence. Run unit tests separately.
+
+## Temporal benchmark and B4 adaptive sampling simulation
+
+Generate temporal episodes and compare fixed-rate sampling with a causal, observable-only adaptive schedule:
+
+```bash
+python experiments/nomad_environmental_attribution/src/temporal.py --episodes 200 --steps 120 --seed 89 --out /tmp/nomad_temporal.jsonl
+python experiments/nomad_environmental_attribution/src/adaptive_sampling.py /tmp/nomad_temporal.jsonl --budget-fraction 0.35
+```
+
+The adaptive schedule uses only the current sampled motion and channel evidence to choose the next sampling interval. It never reads event onset, event labels, fault labels, or future rows. The fixed-rate comparator uses evenly spaced samples under the same per-episode maximum sample cap.
+
+Reported metrics:
+- Event-episode recall (detections inside the generated event window).
+- False-positive episode rate on episodes without an event.
+- Pre-event false-alarm rate.
+- Mean detection delay among detected event episodes.
+- Actual samples used and sample fraction.
+
+This is a synthetic sampling/compute-budget proxy, **not measured electrical energy**. The temporal generator's response equations are toy assumptions and do not model validated sensor physics. Do not use the results to claim hazard detection, product safety, or real-world power savings.
