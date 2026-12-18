@@ -1,4 +1,4 @@
-# PUI89 — 12-Topic Research Alignment Matrix
+# PUI89 — 11-Topic Research Alignment Matrix
 
 **Version:** 1.0  
 **Date:** 17 December 2026  
@@ -82,14 +82,6 @@ A hypothesis is not supported merely because a model obtains high accuracy on sy
 - **Falsification / stop:** Stop if the method does not beat threshold/rule baselines for event reconstruction, or if labels cannot distinguish ordinary handling from defined impact events.
 - **Boundary:** Impact exposure is not confirmed damage. Damage diagnosis requires independent physical damage GT and a separate approved protocol.
 
-### N02 — Privacy-Preserving Context-Aware Travel Environment Perception
-- **Research question:** Can a mobile luggage assistant estimate free space and dynamic-obstacle motion in travel environments while minimizing identity-bearing information and exposing uncertainty under crowding, occlusion and context shifts?
-- **Hypothesis:** A task-limited privacy-minimized representation will preserve free-space/obstacle performance while reducing identity leakage versus unrestricted scene representations.
-- **Independent variables / interventions:** Travel layout, crowd density, obstacle speed/direction, occlusion, camera motion, lighting, sensor modality, privacy transformation and sensor delay.
-- **Automatic GT:** Simulator free-space geometry, obstacle positions/velocities, camera pose, visibility/occlusion and sensor state; episode-local IDs evaluator-only.
-- **Primary outcomes:** Free-space IoU; obstacle AP/recall; velocity/trajectory error; prediction coverage; privacy leakage; calibration/abstention; collision/near-miss simulation proxies.
-- **Falsification / stop:** Stop if privacy minimization materially degrades task utility without reducing measured leakage, or if the travel-context task cannot be distinguished from broad privacy-preserving navigation prior art.
-- **Boundary:** No face recognition, persistent identity, re-identification or zero-privacy-risk claim.
 
 ### V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions
 - **Research question:** Can multimodal perception estimate road geometry, water extent/depth and road hazards under adverse weather while exposing unobservable or uncertain submerged regions?
@@ -134,8 +126,8 @@ A hypothesis is not supported merely because a model obtains high accuracy on sy
 | C01 / C02 | Appearance-group classification vs 3D target localization and geometry. |
 | S01 / S02 | Terrain traversability conditional on robot/gait vs temporal attribution of terrain excitation and robot/system anomaly. |
 | H01 / H02 | Identity-free occupancy/privacy utility vs multimodal hazard state and sensor-fault evidence. |
-| H01 / N02 | Static/home occupancy context vs mobile travel free-space and dynamic obstacles; distinct environments and outputs. |
-| N01 / N02 | Luggage inertial/contact handling telemetry vs camera/geometry-based travel scene perception. |
+| H01 / retired topic | Static/home occupancy context vs mobile travel free-space and dynamic obstacles; distinct environments and outputs. |
+| N01 / retired topic | Luggage inertial/contact handling telemetry vs camera/geometry-based travel scene perception. |
 | V01 / M01 | SUV-view all-weather road/water perception vs rider-view local water depth and two-wheel hazard envelope; distinct viewpoint, GT sampling and primary outcome. |
 | V01 / V02 | Road/water perception and geometry vs asynchronous sensor integrity and risk fusion. |
 | M01 / M02 | Floodwater/road geometry and mobility hazard vs dynamic stability/anomaly under disturbances and sensor faults. |
@@ -156,4 +148,4 @@ A hypothesis is not supported merely because a model obtains high accuracy on sy
 
 ## 5. Status
 
-All 12 entries are research-design proposals aligned to the canonical registry. This matrix does not show that generators, datasets, experiments, training or validations have been completed. G1 remains HOLD for all 12 until systematic/full-text closest-work review is complete. G2–G8 remain evidence-gated and must not be marked PASS without artifacts.
+All 12 entries are research-design proposals aligned to the canonical registry. This matrix does not show that generators, datasets, experiments, training or validations have been completed. G1 remains HOLD for all 11 until systematic/full-text closest-work review is complete. G2–G8 remain evidence-gated and must not be marked PASS without artifacts.
