@@ -75,7 +75,7 @@ def build_scenario(name: str) -> dict[str, Any]:
     obstacles: list[dict[str, float]] = []
     hazards = [
         {"object_id": "HAZARD_FRONT_01", "x_m": 2.5, "y_m": 0.0, "radius_m": 0.2},
-        {"object_id": "HAZARD_LEFT_01", "x_m": -2.0, "y_m": 2.0, "radius_m": 0.2},
+        {"object_id": "HAZARD_LEFT_01", "x_m": -1.5, "y_m": 2.0, "radius_m": 0.2},
     ]
     if name == "camera_shutter_closed":
         privacy["shutter"] = "CLOSED"
