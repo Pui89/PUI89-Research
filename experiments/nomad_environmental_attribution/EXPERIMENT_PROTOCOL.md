@@ -1,6 +1,6 @@
 # Candidate Experiment Protocol — Motion/Environment/Fault Attribution
 
-**Protocol version:** 0.1.0  
+**Protocol version:** 0.2.0  
 **Status:** PROPOSED; not executed; synthetic-only  
 **G1:** HOLD / HIGH COLLISION RISK  
 **Canonical topic status:** not a canonical AI NOMAD topic; do not call this N02.
@@ -40,7 +40,7 @@ Do not interpret these toy levels as calibrated physical units.
 4. **B3 — fault-aware abstention:** add missing/contradictory evidence and UNKNOWN.
 5. **B4 — adaptive sensing:** future implementation; compare equal energy/sample budgets against fixed-rate sensing.
 
-The current prototype implements a simple B3-style transparent rule only. B0–B2 need separate implementations before comparative claims.
+The prototype now contains four hand-authored transparent rules (B0–B3). They are comparison baselines, not trained models.
 
 ## 5. Ground-truth integrity
 
@@ -53,7 +53,7 @@ The current prototype implements a simple B3-style transparent rule only. B0–B
 
 ## 6. Split strategy
 
-Split by complete episode and generator seed, not random rows or adjacent windows. Hold out combinations of motion trajectory, environmental magnitude, response coefficients and fault schedule. Freeze train/validation/test membership before tuning. The current starter generator is not yet split-aware; this is a required next implementation task.
+Split by complete `scenario_id` episode, never random rows or adjacent windows. The implemented utility assigns each episode deterministically to 70/15/15 train/validation/test buckets using SHA-256 and a fixed seed. The manifest records the source dataset SHA-256; comparison fails if the dataset bytes differ or a row references an episode absent from the manifest. This is a reproducibility scaffold only: it does not yet hold out independently parameterized trajectories, response coefficients or fault schedules.
 
 ## 7. Primary metrics
 
@@ -107,8 +107,8 @@ Stop or redesign if:
 ## 11. Added comparison implementation (code state only)
 
 - Added `src/baselines.py` with B0 raw threshold, B1 paired-channel, B2 motion-conditioned, and B3 fault-aware rules.
-- Added `src/split.py` with deterministic SHA-256 episode assignment (70/15/15 buckets), a frozen JSON manifest, and a fail-closed check that all three partitions exist.
-- Added `src/compare.py` to evaluate every baseline on train, validation and test partitions using macro recall, false environmental attribution on motion-artifact episodes, missed supported environmental-event rate, and confusion matrices.
-- Extended unit tests for deterministic split generation, registered baselines, frozen-manifest comparison, and rejection of an unlisted episode.
+- Added `src/split.py` with deterministic SHA-256 episode assignment (70/15/15 buckets), a frozen JSON manifest containing the dataset SHA-256, and a fail-closed check that all three partitions exist.
+- Added `src/compare.py` to verify the dataset SHA-256 and evaluate every baseline on train, validation and test partitions using macro recall, false environmental attribution on motion-artifact episodes, missed supported environmental-event rate, and confusion matrices.
+- Extended unit tests for deterministic split generation, registered baselines, frozen-manifest comparison, and rejection of an unlisted episode, and rejection of modified dataset bytes.
 - Important: all four baselines are manually authored rules; no training or tuning procedure is implemented. The split utility is a reproducibility/leakage-control scaffold, not evidence of model generalization.
 - Runtime execution, test results, independent review, physical calibration and novelty clearance remain NOT YET VERIFIED.
