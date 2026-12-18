@@ -1,3 +1,5 @@
+> **H01 SCOPE UPDATE (19 December 2026):** The former H01 privacy/occupancy novelty framing is superseded. The active H01 scope is `Adaptive Household Activity and Appliance-State Estimation`. Its novelty status is HOLD / NOT YET SCREENED; this framework does not establish novelty.
+
 # PUI89 Research Novelty Framework V4
 **Date:** 17 December 2026  
 **Portfolio:** 6 products × 2 topics = 12 research topics  
@@ -104,18 +106,21 @@ PIRB reporting rules:
 
 ## Product 3 — AI HOME
 
-### H01 — Privacy-Preserving Environmental and Occupancy State Estimation
-**Research question:** Can occupancy and environmental state be estimated without identity recognition, persistent person identifiers or cross-session tracking, while quantifying privacy–utility trade-offs?
+### H01 — Adaptive Household Activity and Appliance-State Estimation
 
-**Novelty:** (1) Identity-free occupancy representation; (2) privacy-utility frontier under controlled transformations/sensor minimization; (3) cross-modal consistency without identity inference; (4) session-bounded ephemeral tracking only when required for immediate obstacle handling; (5) privacy leakage and retention audit.
+**Research question:** Can a finite, operationally defined set of household task/activity states and appliance operating states be estimated from temporally aligned observations under occlusion, changing conditions and sensor faults?
 
-**Hypothesis:** Task-specific occupancy representations retain useful occupancy performance while reducing identity leakage versus unrestricted person representations.
+**Novelty:** NOT ESTABLISHED. The new scope has not yet undergone claim-level literature and patent screening. Do not claim novelty from multimodal fusion, temporal modelling, appliance classification or uncertainty estimation alone.
 
-**Contribution:** An auditable identity-free home-state estimation protocol. This is not a claim of legal compliance or zero privacy risk.
+**Hypothesis (to be tested):** Combining deterministic appliance-state transitions with time-aligned visual/ambient observations may improve state and transition estimation over single-modality and frame-independent baselines under controlled nuisance and sensor-fault conditions.
 
-**Automatic GT:** Simulator occupancy cells, agent geometry/position, obstacles, visibility and environmental sensor state. Simulator identity is used only to derive episode-local GT, never as a model target.
+**Candidate contribution (not established):** A reproducible, simulator-grounded benchmark and evaluation protocol for joint household task/activity-state and appliance-state estimation, with explicit UNKNOWN handling and transition-level metrics. This remains a hypothesis pending comparison with the closest prior work.
 
-**PIRB:** P1 occupancy precision/recall/IoU and obstacle recall; P2 occupancy geometry/sensor alignment; P3 privacy, occupant-count and environment interventions; P4 occupancy calibration/abstention; P5 lighting, occlusion and room-layout shifts; P6 identity leakage audit, prohibited-output checks and missed obstacles; P7 session-isolated splits, retention/deletion tests and reproducible privacy audit.
+**Automatic GT:** Scripted simulator task/activity states and transition timestamps; appliance finite-state-machine states and transition timestamps; known scene geometry/object-appliance poses; deterministic sensor outputs and injected fault states. No human annotation, manual correction or pseudo-labels.
+
+**PIRB:** P1 activity/appliance macro-F1 and per-class recall; P2 temporal transition F1, latency and state-duration error; P3 controlled task-state, appliance-load and environment interventions; P4 calibration, coverage and UNKNOWN/abstention; P5 room-layout, lighting, occlusion, appliance mode/load and sensor-dropout shifts; P6 unsupported-state and false-transition analysis; P7 episode-disjoint splits, deterministic generator/version records and reproducibility checks.
+
+**Decision:** HOLD / NOT YET SCREENED. A new claim-level comparison is required before novelty approval.
 
 ### H02 — Multimodal Home Hazard Detection and Sensor-Failure-Aware Monitoring
 **Research question:** Can home monitoring identify supported hazard states and distinguish them from sensor faults or contradictory evidence, abstaining when evidence is insufficient?
@@ -224,7 +229,7 @@ PIRB reporting rules:
 | C02 | Multi-view geometry | Occlusion-aware 3D localization and uncertainty propagation |
 | S01 | Robot-conditioned physics | Traversability depends on robot/gait configuration |
 | S02 | Disturbance causality | Separate terrain excitation from robot-system anomalies |
-| H01 | Privacy–utility | Identity-free occupancy with measurable leakage |
+| H01 | Temporal household state estimation | Joint activity/task and appliance-state estimation with transition-level uncertainty |
 | H02 | Evidence-conditioned hazards | Contradiction/fault-aware decisions and abstention |
 | N01 | Impact-to-condition | Separate impact exposure from inferred damage risk |
 | N02 | Privacy-aware travel context | Task-limited dynamic scene perception |
