@@ -1,79 +1,74 @@
-# PUI89 Daily Model Discovery & Novelty Watcher v0.1
+# PUI89 Topic-Mapped Daily Model Discovery & Novelty Watcher v0.2
 
-**Status: IMPLEMENTED (code/docs/tests authored); NOT YET EXECUTED or independently verified.**
-**Operating mode: manual on-demand run. No scheduled job, GitHub Actions workflow, model download, or training is enabled.**
+**Status: IMPLEMENTED (code/docs/tests authored); execution and live API results NOT YET VERIFIED.**
+**Scope: all 11 canonical active topics.**
+**Operating mode: manual on-demand. No scheduler, GitHub Actions, model download or training is enabled.**
 
 ## Purpose
 
-Reduce avoidable research duplication by discovering relevant Hugging Face model repositories, recording their revisions and metadata, and routing them into a human-reviewed novelty and rights assessment before they influence a PUI89 paper.
+Discover relevant, recently updated Hugging Face model repositories separately for each canonical PUI89 research topic. Route each result into a claim-level collision and rights-review queue so relevant prior methods are found before PUI89 commits to a research design.
 
-This is a discovery aid, not an automated novelty judge. A model repository's update date does not establish when a model was first released, whether its underlying paper is new, or whether a research contribution is novel.
+The exact topic IDs, product mappings and titles are mirrored from the canonical registry dated 2026-12-17. The registry remains the naming authority. AI NOMAD N01 is the sole active NOMAD topic; no N02 is included.
 
-## Current coverage
+## Run
 
-The default query set spans multimodal sensor fusion, sensor faults, anomaly detection, audio-visual hazards, smart homes, indoor robotics, terrain and depth perception, LiDAR, action recognition, time series, road hazards, agriculture, vehicle perception, wearables and edge AI. Run separate focused searches for each canonical research topic when conducting a paper-specific review. The canonical 11-topic registry remains the authority for topic identities.
-
-## Run locally
-
-Requires Python 3.9+ and network access to the public Hugging Face API. No third-party Python package is required.
+Scan all 11 topics:
 
 ```bash
-python research_tools/novelty_watch.py --out artifacts/novelty-watch
+python research_tools/novelty_watch.py --all-topics --out artifacts/novelty-watch
 ```
 
-Optional focused query:
+Scan selected topics:
 
 ```bash
-python research_tools/novelty_watch.py --query "multimodal sensor fault detection" --query "robot terrain perception"
+python research_tools/novelty_watch.py --topic H02 --topic N01 --out artifacts/novelty-watch
 ```
 
-The script writes:
-- timestamped JSON discovery report;
-- `latest.json` for the most recent run;
-- `model_first_seen.json` to distinguish first observation by this local watcher from later observations.
+Python 3.9+; standard library only; network access to the public Hugging Face Models API required. The default all-topic scan runs three targeted searches per topic. Use `--limit` to set the maximum result count per query (1–100).
 
-Keep generated snapshots local or in a separately approved evidence archive; do not commit large or user-specific run artifacts by default.
+## Outputs
 
-## Required review before research use
+- Timestamped JSON discovery report.
+- `latest.json` with topic-grouped results and review queue.
+- `model_first_seen.json` recording first observation by this local watcher.
+- `claim_collision_review_queue.csv`, a human-editable queue with fields for source paper/patent, evidence location, method/GT/evaluation overlap, rights, provenance and reviewer decision.
 
-For every shortlisted model, inspect and record:
-1. Model card and exact repository revision/commit.
-2. Associated paper, technical report and publication date.
-3. Architecture, task, inputs/outputs, training data and benchmark protocol.
-4. Code and weights licences separately; commercial use, modification, redistribution and AI-training/reuse rights.
-5. Provenance and PUI89 origin/control restrictions for non-media technology dependencies.
-6. Claim-level collision against prior literature and patents: problem, method, assumptions, ground truth, dataset, evaluation, results and claimed contribution.
-7. Reproducible baseline comparison under the same splits, metrics and compute constraints.
+Each model starts with `collision_status=NOT_ASSESSED` and `rights_status=NOT_ASSESSED`. The script never assigns a novelty PASS or approves a model.
 
-A newly discovered model can expose prior work that makes a proposed paper less novel. Conversely, a new model does not itself make a paper novel. If a collision is found, mark the affected claim DUPLICATE or HIGH COLLISION and revise the research question before proceeding.
+## Required claim-level review
 
-## Status vocabulary
+For each result:
+1. Pin the model repository revision and inspect its model card.
+2. Locate the associated paper, preprint, technical report or cited method.
+3. Compare the research question, task definition, method, assumptions, sensor/fault model, automatic ground truth, data, baselines, metrics and claimed contribution.
+4. Record direct evidence and exact paper sections/pages or patent claims.
+5. Check code and weights licences separately, including commercial use, modification, redistribution and training/reuse permissions.
+6. Verify provenance and PUI89 restrictions on non-media technology origin/control.
+7. Decide DUPLICATE, HIGH_COLLISION, DISTINCT_CANDIDATE or HOLD with a written rationale. DISTINCT_CANDIDATE is not a novelty guarantee and requires broader literature/patent review.
 
-- `NEW_TO_PUI89_WATCH`: first seen by this local history; not proof of a newly released model.
-- `DISCOVERED`: public model metadata found.
-- `REVIEW_REQUIRED`: model card, associated paper, licence, provenance and novelty not yet cleared.
-- `DISTINCT_CANDIDATE`: only after documented claim-level review; not a novelty guarantee.
-- `HOLD`: insufficient rights, provenance, evidence or unresolved collision.
-- `DUPLICATE` / `HIGH_COLLISION`: a material overlap is found and documented.
+A model update is not necessarily a new model release; a new model is not necessarily a new research contribution. Hugging Face search is not a substitute for systematic literature databases or patent review.
 
-The watcher does not automatically assign DISTINCT_CANDIDATE, PASS, or Novelty Approved.
+## Manual daily operation
 
-## Limitations
+This version is not running continuously. To check daily, run the command once per day on a computer with internet access and preserve the same output directory so first-seen history persists. Do not reset `model_first_seen.json` between runs.
 
-- Hugging Face model search is not a complete literature or patent database.
-- Search results depend on query wording, tags, metadata quality and API ranking.
-- `lastModified` may reflect a README, tag or metadata edit rather than a new model release.
-- First-seen history is local to this machine/output directory; lost history resets first-seen dates.
-- Model cards can be missing or incomplete.
-- No model weights, datasets or third-party code are downloaded or executed.
-- No continuous monitoring occurs unless an independently approved scheduler is later configured.
-- This tool does not replace a systematic literature review, patent-family/claim review or legal advice.
+No GitHub Actions workflow or cloud scheduler is configured, consistent with PUI89's current zero-cost and Actions-quota constraints. OS-level scheduling can be documented separately if explicitly approved.
 
-## Current execution record
+## Safeguards and limits
 
-- Source code: `research_tools/novelty_watch.py`
+- Metadata-only: no weights, datasets or third-party code downloaded or executed.
+- Search results depend on terms, API ranking, tags and model-card completeness.
+- `lastModified` can represent a documentation edit, not model publication.
+- First-seen means first observed by this local watcher, not global release date.
+- A model can reveal prior art, but novelty must be judged at the research-claim level.
+- No automated legal opinion, patentability finding, rights approval or novelty clearance.
+- All 11 topics remain subject to their existing G1 HOLD status until systematic, evidence-backed review.
+
+## Verification record
+
+- Source: `research_tools/novelty_watch.py`
 - Tests: `tests/test_novelty_watch.py`
-- Test execution: NOT YET VERIFIED.
-- Live API run: NOT YET VERIFIED.
-- Scheduled daily execution: NOT CONFIGURED.
-- Model downloads/training: NOT PERFORMED.
+- Tests executed: NOT YET VERIFIED.
+- Live Hugging Face API scan: NOT YET VERIFIED.
+- Daily scheduler: NOT CONFIGURED.
+- Downloads/training: NOT PERFORMED.
