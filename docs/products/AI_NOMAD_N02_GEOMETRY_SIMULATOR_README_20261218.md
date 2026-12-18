@@ -4,7 +4,13 @@ This module is a deterministic, dependency-free 2D geometry simulator for the fi
 
 ## Run locally
 
-From the repository root:
+From the repository root, run the standard-library test suite:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -p "test_nomad_geometry.py" -v
+```
+
+Generate the synthetic fixture:
 
 ```bash
 PYTHONPATH=src python -m pui89_core.nomad_geometry --out artifacts/nomad_n02_geometry
