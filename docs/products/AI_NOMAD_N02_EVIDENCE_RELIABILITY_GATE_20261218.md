@@ -16,6 +16,8 @@ result = assess_n02_evidence_reliability(
         "PROX_RING": [2.1, 0.0],
     },
     disagreement_threshold_m=0.5,
+    objects=({"object_id": "EXAMPLE_TARGET", "x_m": 1.0, "y_m": 0.0,
+              "vx_mps": 0.0, "vy_mps": 0.0},),
 )
 ```
 
