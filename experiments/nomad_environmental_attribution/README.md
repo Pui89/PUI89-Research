@@ -57,7 +57,7 @@ python experiments/nomad_environmental_attribution/src/compare.py /tmp/nomad_att
 - B1: paired-channel rule without motion.
 - B2: motion-conditioned paired-channel rule.
 - B3: fault-aware abstention (the existing evaluator rule).
-- Split assignment is deterministic by `scenario_id` (70/15/15 hash buckets); the comparison rejects data episodes absent from the frozen manifest.
+- Split assignment is deterministic by `scenario_id` (70/15/15 hash buckets); the manifest records the input file SHA-256, and comparison rejects changed data bytes or episodes absent from the frozen manifest.
 - Metrics include macro recall, false environmental attribution on motion-artifact cases, missed supported environmental-event rate, and confusion matrices per split.
 
 These are hand-authored rules, not trained models. The split is for leakage-aware evaluation scaffolding; it does not imply model fitting or generalization evidence. Run unit tests separately.
