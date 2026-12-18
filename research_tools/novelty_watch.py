@@ -14,7 +14,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 API = "https://huggingface.co/api/models"
 
@@ -70,7 +70,7 @@ MODES: dict[str, list[str]] = {
     ],
 }
 
-def fetch_models(query: str | None, limit: int, timeout: int = 20) -> list[dict[str, Any]]:
+def fetch_models(query: Optional[str], limit: int, timeout: int = 20) -> list[dict[str, Any]]:
     params: dict[str, str] = {
         "sort": "lastModified", "direction": "-1", "limit": str(limit), "full": "false",
     }
