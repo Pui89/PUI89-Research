@@ -87,14 +87,14 @@ For both topics: search scholarly databases and preprints; record date, database
 ## 6. Evidence seen in this preliminary update
 
 - REASSEMBLE (RSS 2025) is adjacent prior work in multimodal human-object interaction/event reconstruction and must be compared against N01: https://www.roboticsproceedings.org/rss21/p055.html
-- Airport turnaround monitoring work reports video-based baggage handling event monitoring; it is adjacent but not automatically equivalent to N01 inertial/contact telemetry: https://arxiv.org/abs/2605.XXXX (bibliographic identifier and full text must be verified before citation).
+- Airport turnaround baggage monitoring was identified in the earlier preliminary screen as adjacent work; its exact bibliographic record must be verified from the original source before citation. It is not automatically equivalent to N01 inertial/contact telemetry.
 - A 2026 degradation-aware multimodal hazard-detection study reports evaluation under physical sensor degradation; this increases H02 collision risk: https://doi.org/10.3390/s26237472
 - Multi-sensor fault detection for building monitoring is established prior work: https://doi.org/10.1016/j.jobe.2024.110573
 - Privacy-preserving occupancy has broad and recent coverage, including a 2026 systematic review: https://doi.org/10.1109/ACCESS.2026.3741999
 - Multi-view 3D reconstruction with uncertainty is established prior work: https://openaccess.thecvf.com/content/WACV2024/papers/Liao_Multi-View_3D_Object_Reconstruction_and_Uncertainty_Modelling_With_Neural_Shape_WACV_2024_paper.pdf
 - Recent 2026 autonomous-vehicle perception sensitivity work further crowds broad adverse-condition perception claims: https://doi.org/10.1145/3847141
 
-**Source-integrity note:** Search-result discovery is not full-text appraisal. The airport turnaround arXiv identifier above is a placeholder pending bibliographic verification and MUST NOT be cited in a manuscript or treated as verified evidence. Replace it with a verified record or remove it before publication. Do not cite this internal screen as proof of novelty.
+**Source-integrity note:** Search-result discovery is not full-text appraisal. The airport-turnaround item remains an unverified lead from the prior preliminary screen and must not be cited until its bibliographic record and full text are independently verified. Do not cite this internal screen as proof of novelty.
 
 ## 7. Gate decision and status
 
