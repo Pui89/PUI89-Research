@@ -12,7 +12,7 @@ import math
 from typing import Any
 
 from .nomad_faults import simulate_fault_aware_temporal_observability
-from .nomad_temporal import DEFAULT_OBJECTS
+from .nomad_temporal import DEFAULT_OBJECTS\nfrom .nomad_common_cause import assess_common_cause_faults
 
 HEALTH_STATES = {"HEALTHY", "DEGRADED", "FAILED", "UNKNOWN"}
 
@@ -66,6 +66,9 @@ def assess_n02_evidence_reliability(
     cross_sensor_positions_m: dict[str, list[float] | tuple[float, float]] | None = None,
     disagreement_threshold_m: float = 0.5,
     objects: tuple[dict[str, Any], ...] = DEFAULT_OBJECTS,
+    dependency_domains: dict[str, tuple[str, ...] | list[str]] | None = None,
+    sensor_fault_samples: list[dict[str, Any]] | None = None,
+    common_cause_events: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Build a conservative evidence gate for each synthetic frame/object.
 
@@ -159,6 +162,15 @@ def assess_n02_evidence_reliability(
             obj["detection_decision"] = "UNKNOWN"
             obj["risk_assessment"] = "UNKNOWN"
         frame["scene_risk_assessment"] = "UNKNOWN"
+
+    if (dependency_domains is None) != (sensor_fault_samples is None):
+        raise ValueError("dependency_domains and sensor_fault_samples must be supplied together")
+    if dependency_domains is not None and sensor_fault_samples is not None:
+        result["common_cause_fault_assessment"] = assess_common_cause_faults(
+            sensor_fault_samples=sensor_fault_samples,
+            dependency_domains=dependency_domains,
+            common_cause_events=common_cause_events,
+        )
 
     result["evidence_reliability_policy"] = {
         "sensor_health_states": {sid: health.get(sid, "UNKNOWN") for sid in sorted(sensor_ids)},
