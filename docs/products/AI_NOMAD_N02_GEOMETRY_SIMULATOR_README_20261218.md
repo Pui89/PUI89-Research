@@ -83,3 +83,24 @@ PYTHONPATH=src python -m unittest discover -s tests -p "test_nomad_geometry.py" 
 ```
 
 This remains a synthetic 2D kinematic fixture. No perception, calibrated risk assessment, sensor reliability, or physical validation is implemented.
+
+
+## Multi-object scenes under camera privacy and sensor faults
+
+Multi-object kinematics can now be paired with a static sensor-geometry mode using `--multi-object-sensor-mode`:
+
+- `healthy`: illustrative front/rear cameras and proximity ring available.
+- `camera_shutter_closed`: camera observations are removed while the proximity ring remains eligible.
+- `camera_power_cut`: same modeled camera unavailability, with camera power explicitly cut.
+- `proximity_sensor_failed`: proximity ring is unavailable while cameras remain eligible.
+- `correlated_power_failure`: camera power is cut and the proximity sensor is failed, leaving no eligible sensors.
+
+The simulator attaches a four-sector observability summary to each frame and each object. The object's sector is assigned from kinematic ground truth; its observability label is looked up from the selected static sensor-mode geometry. Detection and risk decisions remain `UNKNOWN` in every mode.
+
+Example:
+
+```bash
+PYTHONPATH=src python -m pui89_core.nomad_geometry --out artifacts/nomad_n02_camera_off --multi-object-scenario mixed_multi_object --multi-object-scenario multi_object_crossing --multi-object-sensor-mode camera_shutter_closed
+```
+
+**Interpretation limit:** this joins a static 2D coverage map to moving-object sector assignments. It does not simulate per-object sensor returns, timestamps, occlusion changes over time, detection, sensor noise, or dynamic sensor faults. `OBSERVABLE` means only that the configured geometric sampling model reaches the selected sector at the configured coverage threshold; it is not proof that a moving object can be detected or that the sector is safe. Synthetic records remain training-unapproved and physically unvalidated.

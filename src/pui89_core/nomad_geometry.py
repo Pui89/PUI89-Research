@@ -412,10 +412,13 @@ def _time_to_circular_contact(x_m: float, y_m: float, vx_mps: float, vy_mps: flo
 
 def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
                                    duration_s: float = 4.0, time_step_s: float = 0.5,
-                                   contact_radius_m: float = 0.55) -> dict[str, Any]:
+                                   contact_radius_m: float = 0.55,
+                                   sensor_mode: str = "healthy") -> dict[str, Any]:
     """Simulate several moving points and geometric contact proxies; never infer real-world risk."""
     if scenario not in MULTI_OBJECT_PRESETS:
         raise ValueError(f"unknown multi-object scenario {scenario!r}; choose from {', '.join(MULTI_OBJECT_SCENARIOS)}")
+    if sensor_mode not in SCENARIOS:
+        raise ValueError(f"unknown sensor_mode {sensor_mode!r}; choose from {', '.join(SCENARIOS)}")
     if not math.isfinite(duration_s) or duration_s <= 0:
         raise ValueError("duration_s must be finite and > 0")
     if not math.isfinite(time_step_s) or time_step_s <= 0 or time_step_s > duration_s:
@@ -426,6 +429,15 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
     times = [round(i*time_step_s, 9) for i in range(steps+1)]
     if times[-1] < duration_s-1e-9:
         times.append(round(duration_s, 9))
+    sensor_geometry = simulate_scenario(sensor_mode)
+    sector_observability = {
+        name: {
+            "state": values["observability"],
+            "coverage_fraction": values["coverage_fraction"],
+            "contributing_sensor_ids": values["contributing_sensor_ids"],
+        }
+        for name, values in sensor_geometry["sectors"].items()
+    }
     frames = []
     for t in times:
         objects = []
@@ -449,6 +461,7 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
                 "velocity_mps":[obj["vx_mps"],obj["vy_mps"]],"object_radius_m":obj["radius_m"],
                 "distance_m":round(distance,6),"bearing_deg":round(bearing,6),
                 "wearer_relative_sector":sector,
+                "sector_observability":sector_observability[sector]["state"],
                 "radial_velocity_mps":round(radial,6) if radial is not None else None,
                 "approaching":radial is not None and radial < -1e-9,
                 "closest_approach_within_horizon":{"time_from_frame_s":round(cpa_t,6),"separation_m":round(cpa_d,6)},
@@ -463,11 +476,15 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
             o["distance_m"],o["object_id"]))
         for rank,obj in enumerate(ordered,1): obj["kinematic_review_order"]=rank
         frames.append({"time_s":t,"objects":sorted(objects,key=lambda o:o["object_id"]),
+                       "sector_observability":sector_observability,
                        "sector_object_counts":counts,
                        "review_order_object_ids":[o["object_id"] for o in ordered],
                        "scene_risk_assessment":"UNKNOWN",
                        "decision_reason":"NO_PERCEPTION_MODEL_OR_VALIDATED_RISK_THRESHOLDS"})
     result={"schema_version":SCHEMA_VERSION,"data_class":"SYNTHETIC","scenario_id":scenario,
+            "sensor_mode":sensor_mode,"privacy_state":sensor_geometry["privacy_state"],
+            "sensor_states":sensor_geometry["sensor_states"],
+            "sector_observability":sector_observability,
             "coordinate_frame":"wearer_relative_x_forward_y_left","duration_s":duration_s,
             "time_step_s":time_step_s,"assumed_wearer_contact_radius_m":contact_radius_m,
             "frames":frames,
@@ -478,7 +495,8 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
                 "2D constant-velocity point-object kinematics only; no acceleration, articulated body shape, or collision physics.",
                 "Combined contact radius is illustrative, not a validated human injury or safety threshold.",
                 "Kinematic review order is not a calibrated risk score and must not be displayed as safe/unsafe.",
-                "No sensor sampling, occlusion, detection probability, or physical calibration is modeled.",
+                "Moving-object positions are not tested against individual sensor fields of view at each timestamp; sector observability is a static geometric summary for the selected sensor mode.",
+                "No detection probability or physical calibration is modeled.",
                 "All detection and risk assessments remain UNKNOWN; no perception model is evaluated."]}
     canonical=json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
     result["scenario_sha256"]=hashlib.sha256(canonical).hexdigest()
@@ -487,14 +505,16 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
 
 def generate_multi_object_dataset(out_dir: str | Path, scenarios: tuple[str,...]=MULTI_OBJECT_SCENARIOS,
                                   duration_s: float=4.0,time_step_s: float=0.5,
-                                  contact_radius_m: float=0.55) -> dict[str,Any]:
+                                  contact_radius_m: float=0.55,
+                                  sensor_mode: str="healthy") -> dict[str,Any]:
     out=Path(out_dir); out.mkdir(parents=True,exist_ok=True)
-    rows=[simulate_multi_object_scenario(n,duration_s,time_step_s,contact_radius_m) for n in scenarios]
+    rows=[simulate_multi_object_scenario(n,duration_s,time_step_s,contact_radius_m,sensor_mode) for n in scenarios]
     payload="".join(json.dumps(row,sort_keys=True,allow_nan=False)+"\n" for row in rows).encode()
     data_path=out/"nomad_n02_multi_object_geometry.jsonl"; data_path.write_bytes(payload)
     manifest={"manifest_version":1,"generator":"pui89_core.nomad_geometry.simulate_multi_object_scenario",
         "scenario_ids":list(scenarios),"record_count":len(rows),"duration_s":duration_s,
         "time_step_s":time_step_s,"assumed_wearer_contact_radius_m":contact_radius_m,
+        "sensor_mode":sensor_mode,
         "data_file":data_path.name,"data_sha256":hashlib.sha256(payload).hexdigest(),
         "data_bytes":len(payload),"data_class":"SYNTHETIC","training_authorized":False,
         "physical_validation":False}
@@ -546,6 +566,7 @@ def main() -> None:
     parser.add_argument("--motion-time-step-s", type=float, default=0.5)
     parser.add_argument("--multi-object-scenario", choices=MULTI_OBJECT_SCENARIOS, action="append")
     parser.add_argument("--multi-object-contact-radius-m", type=float, default=0.55)
+    parser.add_argument("--multi-object-sensor-mode", choices=SCENARIOS, default="healthy")
     args = parser.parse_args()
     result = generate_dataset(args.out, tuple(args.scenario or SCENARIOS), args.radius_m)
     if args.motion_scenario:
@@ -553,7 +574,7 @@ def main() -> None:
             args.out, tuple(args.motion_scenario), args.motion_duration_s, args.motion_time_step_s, args.radius_m
         )
     if args.multi_object_scenario:
-        result["multi_object"] = generate_multi_object_dataset(args.out, tuple(args.multi_object_scenario), args.motion_duration_s, args.motion_time_step_s, args.multi_object_contact_radius_m)
+        result["multi_object"] = generate_multi_object_dataset(args.out, tuple(args.multi_object_scenario), args.motion_duration_s, args.motion_time_step_s, args.multi_object_contact_radius_m, args.multi_object_sensor_mode)
     print(json.dumps(result, indent=2))
 
 
