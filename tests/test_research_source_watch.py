@@ -1,6 +1,7 @@
 import importlib.util
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -67,13 +68,31 @@ class ResearchSourceWatchTests(unittest.TestCase):
         paper = [{"source": "OpenAlex", "record_id": "W1", "title": "Paper",
                   "date": "2026-01-01", "doi": None, "url": "W1", "venue": None,
                   "license": None, "license_status": "NOT_ASSESSED", "topic_match_query": "q"}]
-        with tempfile.TemporaryDirectory() as tmp, \
-             patch.object(watch, "search_openalex", return_value=paper), \
-             patch.object(watch.time, "sleep"):
-            result = watch.run(Path(tmp), limit=1, source="papers", selected_topics=["C01"])
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            stack.enter_context(patch.object(watch, "search_openalex", return_value=paper))
+            stack.enter_context(patch.object(watch, "search_crossref", return_value=[]))
+            result = watch.run(Path(tmp), limit=1, source="papers", selected_topics=["C01"], workers=2)
             self.assertEqual(result["records_returned"], 1)
+            self.assertEqual(result["requests_attempted"], 4)
+            self.assertEqual(result["workers"], 2)
             self.assertTrue((Path(tmp) / "latest.json").exists())
             self.assertTrue((Path(tmp) / "research_source_review_queue.csv").exists())
+
+    def test_all_topic_job_plan_is_bounded_and_complete(self):
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            for name in ("search_openalex", "search_crossref", "search_hf_datasets",
+                         "search_datacite", "search_zenodo"):
+                stack.enter_context(patch.object(watch, name, return_value=[]))
+            result = watch.run(Path(tmp), limit=1, source="all", workers=3)
+        self.assertEqual(result["requests_attempted"], 110)
+        self.assertEqual(result["workers"], 3)
+        self.assertEqual(result["errors"], 0)
+        self.assertEqual(len(watch.TOPICS), 11)
+
+    def test_rejects_excessive_worker_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                watch.run(Path(tmp), workers=9)
 
 
 if __name__ == "__main__":
