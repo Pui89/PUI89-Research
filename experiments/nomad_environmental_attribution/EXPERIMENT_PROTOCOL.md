@@ -1,6 +1,6 @@
 # Candidate Experiment Protocol — Motion/Environment/Fault Attribution
 
-**Protocol version:** 0.2.0  
+**Protocol version:** 0.3.0  
 **Status:** PROPOSED; not executed; synthetic-only  
 **G1:** HOLD / HIGH COLLISION RISK  
 **Canonical topic status:** not a canonical AI NOMAD topic; do not call this N02.
@@ -15,7 +15,7 @@ This question is deliberately limited to a synthetic benchmark. It does not clai
 
 - H1: A motion-conditioned baseline reduces false environmental-event attribution on motion-artifact episodes compared with a raw threshold baseline.
 - H2: A disagreement/fault-aware abstention rule reduces confident misattribution on injected sensor-fault episodes compared with a fusion-only baseline.
-- H3: Under a fixed sampling/compute budget, adaptive sampling retains attribution performance within a predeclared tolerance of fixed-rate sampling. This hypothesis is NOT yet implemented in the current prototype.
+- H3: Under the same maximum sample budget, observable-only adaptive sampling retains event recall and detection delay relative to fixed-rate sampling. The synthetic schedule is implemented, but no execution results exist and no tolerance has yet been pre-registered.
 - H0: The proposed method does not improve the corresponding primary outcome over the simpler baseline.
 
 ## 3. Controlled factors
@@ -38,7 +38,7 @@ Do not interpret these toy levels as calibrated physical units.
 2. **B1 — paired-channel rule:** use channel disagreement and channel magnitude, no motion.
 3. **B2 — motion-conditioned rule:** use motion and paired-channel evidence.
 4. **B3 — fault-aware abstention:** add missing/contradictory evidence and UNKNOWN.
-5. **B4 — adaptive sensing:** future implementation; compare equal energy/sample budgets against fixed-rate sensing.
+5. **B4 — adaptive sensing:** implemented as a temporal toy simulation; compare fixed-rate and observable-only adaptive sampling under the same maximum sample cap. This is a sample-count proxy, not measured energy.
 
 The prototype now contains four hand-authored transparent rules (B0–B3). They are comparison baselines, not trained models.
 
@@ -88,7 +88,7 @@ Stop or redesign if:
 | Unit tests | IMPLEMENTED (code committed; not run) |
 | Episode-level split utility | IMPLEMENTED (deterministic scenario_id manifest; runtime not yet verified) |
 | B0/B1/B2 separate baselines | IMPLEMENTED (transparent hand-authored rules; runtime not yet verified) |
-| Adaptive sampling / energy budget | NOT IMPLEMENTED |
+| B4 adaptive sampling simulation | IMPLEMENTED (temporal toy simulator; runtime not yet verified) |\n| Measured electrical energy / hardware power profile | NOT IMPLEMENTED |
 | Physical sensor model calibration | NOT IMPLEMENTED |
 | Real-world data collection | NOT APPROVED / NOT IMPLEMENTED |
 | Training | NOT IMPLEMENTED |
@@ -99,7 +99,7 @@ Stop or redesign if:
 1. Run unit tests locally without enabling GitHub Actions.
 2. Execute the implemented split and comparison tools; inspect held-out per-class errors and verify the frozen dataset hash.
 3. Add temporal sequences with explicit event onset/offset and episode-level temporal integrity checks.
-4. Implement B4 adaptive sampling simulation with an explicit sample/compute budget; do not claim measured energy.
+4. Execute the temporal B4 simulation; compare event recall, false alarms, delay and actual sample count under the fixed maximum sample cap.
 5. Revisit held-out scenario design so motion trajectories, response coefficients and fault schedules are independently varied.
 6. Reassess G1 against the closest gas-in-motion publication and baggage patent claims before expanding the scientific claim.
 
@@ -112,3 +112,13 @@ Stop or redesign if:
 - Extended unit tests for deterministic split generation, registered baselines, frozen-manifest comparison, and rejection of an unlisted episode, and rejection of modified dataset bytes.
 - Important: all four baselines are manually authored rules; no training or tuning procedure is implemented. The split utility is a reproducibility/leakage-control scaffold, not evidence of model generalization.
 - Runtime execution, test results, independent review, physical calibration and novelty clearance remain NOT YET VERIFIED.
+
+
+## 12. Temporal and B4 implementation (code state only)
+
+- Added `src/temporal.py`: deterministic episode generator with event onset/offset, motion bursts, paired observable channels, missing readings and injected sensor-fault episodes. Labels and event timing are audit-only.
+- Added `src/adaptive_sampling.py`: fixed-rate comparator and online adaptive sampler. The adaptive policy selects the next interval using only the current sampled motion and channel values; it does not read latent labels, onset/offset, or future rows.
+- Added event-window scoring, false-positive episode rate, pre-event false-alarm rate, mean detection delay and sample-count fraction.
+- Added tests for deterministic temporal generation, complete time steps, invalid short sequences, sample-budget caps and required metrics.
+- No runtime verification has been performed. The adaptive sampler may use fewer than the cap; therefore compare both actual sample fraction and performance, not just the nominal budget.
+- The sample count is only a compute/energy proxy. No watts, joules, battery life, thermal behavior, sensor response or physical product performance are established.
