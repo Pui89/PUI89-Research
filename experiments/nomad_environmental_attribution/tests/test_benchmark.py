@@ -1,6 +1,11 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+HERE = Path(__file__).resolve()
+SRC = HERE.parents[1] / "src"
+sys.path.insert(0, str(SRC))
 
 from benchmark import generate, write_jsonl
 from evaluate import evaluate, predict
