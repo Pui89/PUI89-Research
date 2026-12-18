@@ -46,9 +46,6 @@ class BenchmarkTests(unittest.TestCase):
             self.assertIn("confusion_matrix", result)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 from baselines import BASELINES
 from compare import compare
@@ -96,3 +93,19 @@ class ExtendedBenchmarkTests(unittest.TestCase):
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
             with self.assertRaises(ValueError):
                 compare(data, manifest_path)
+
+    def test_manifest_rejects_changed_dataset_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data.jsonl"
+            manifest_path = Path(tmp) / "split.json"
+            write_jsonl(generate(4000, 89), data)
+            import json
+            manifest = build_manifest(data, 89)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            data.write_text(data.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                compare(data, manifest_path)
+
+
+if __name__ == "__main__":
+    unittest.main()
