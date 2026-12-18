@@ -97,10 +97,10 @@ Stop or redesign if:
 ## 10. Next maximum-speed tasks
 
 1. Run unit tests locally without enabling GitHub Actions.
-2. Add deterministic episode-level split manifests and leakage checks.
-3. Implement B0/B1/B2 and a comparison report.
-4. Add temporal sequences and explicit event onset/offset.
-5. Add adaptive sampling simulation with an explicit sample/compute budget; do not claim measured energy.
+2. Execute the implemented split and comparison tools; inspect held-out per-class errors and verify the frozen dataset hash.
+3. Add temporal sequences with explicit event onset/offset and episode-level temporal integrity checks.
+4. Implement B4 adaptive sampling simulation with an explicit sample/compute budget; do not claim measured energy.
+5. Revisit held-out scenario design so motion trajectories, response coefficients and fault schedules are independently varied.
 6. Reassess G1 against the closest gas-in-motion publication and baggage patent claims before expanding the scientific claim.
 
 
