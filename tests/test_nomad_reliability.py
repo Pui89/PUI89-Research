@@ -2,6 +2,14 @@ import unittest
 
 from pui89_core.nomad_reliability import assess_n02_evidence_reliability
 
+TEST_OBJECT = ({
+    "object_id": "TEST_TARGET",
+    "x_m": 1.0,
+    "y_m": 0.0,
+    "vx_mps": 0.0,
+    "vy_mps": 0.0,
+},)
+
 
 class N02EvidenceReliabilityTests(unittest.TestCase):
     def test_health_defaults_to_unknown_and_no_measurements_means_not_assessed(self):
@@ -21,22 +29,21 @@ class N02EvidenceReliabilityTests(unittest.TestCase):
                                       "CAM_REAR": [4.0, 0.0],
                                       "PROX_RING": [3.0, 0.0]},
             disagreement_threshold_m=0.5,
-            moving_occluders=() if False else None,
+            objects=TEST_OBJECT,
         )
-        # Only sensors whose geometry covers this point can contribute. The
-        # default target is front-facing, so the rear camera is excluded.
         for frame in result["frames"]:
             obj = frame["objects"][0]
+            self.assertEqual(obj["sensor_evidence_reliability"]["state"],
+                             "SENSOR_EVIDENCE_CONFLICT")
             self.assertEqual(obj["detection_decision"], "UNKNOWN")
             self.assertEqual(obj["risk_assessment"], "UNKNOWN")
-            self.assertNotEqual(obj["sensor_evidence_reliability"]["state"],
-                                "MULTI_SENSOR_EVIDENCE_WITHIN_CONFIGURED_TOLERANCE")
 
     def test_two_eligible_sensors_with_conflicting_positions_raise_conflict(self):
         result = assess_n02_evidence_reliability(
             sensor_health_states={"CAM_FRONT": "HEALTHY", "PROX_RING": "HEALTHY"},
             cross_sensor_positions_m={"CAM_FRONT": [2.0, 0.0], "PROX_RING": [3.0, 0.0]},
             disagreement_threshold_m=0.25,
+            objects=TEST_OBJECT,
         )
         obj = result["frames"][0]["objects"][0]
         self.assertEqual(obj["sensor_evidence_reliability"]["state"], "SENSOR_EVIDENCE_CONFLICT")
@@ -49,6 +56,7 @@ class N02EvidenceReliabilityTests(unittest.TestCase):
             sensor_health_states={"CAM_FRONT": "HEALTHY", "PROX_RING": "HEALTHY"},
             cross_sensor_positions_m={"CAM_FRONT": [2.0, 0.0], "PROX_RING": [2.1, 0.0]},
             disagreement_threshold_m=0.25,
+            objects=TEST_OBJECT,
         )
         obj = result["frames"][0]["objects"][0]
         self.assertEqual(obj["sensor_evidence_reliability"]["state"],
@@ -67,6 +75,7 @@ class N02EvidenceReliabilityTests(unittest.TestCase):
             cross_sensor_positions_m={"CAM_FRONT": [2.0, 0.0],
                                       "CAM_REAR": [2.0, 0.0],
                                       "PROX_RING": [2.0, 0.0]},
+            objects=TEST_OBJECT,
         )
         obj = result["frames"][1]["objects"][0]
         self.assertFalse(obj["sensor_evidence_reliability"]["per_sensor"]["CAM_FRONT"]
@@ -86,6 +95,7 @@ class N02EvidenceReliabilityTests(unittest.TestCase):
         args = {
             "sensor_health_states": {"CAM_FRONT": "HEALTHY", "PROX_RING": "HEALTHY"},
             "cross_sensor_positions_m": {"CAM_FRONT": [2.0, 0.0], "PROX_RING": [2.1, 0.0]},
+            "objects": TEST_OBJECT,
         }
         a = assess_n02_evidence_reliability(**args)
         b = assess_n02_evidence_reliability(**args)
