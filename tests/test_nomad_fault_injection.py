@@ -8,6 +8,9 @@ class N02FaultInjectionBenchmarkTests(unittest.TestCase):
         second = run_n02_fault_injection_benchmark()
         self.assertEqual(first["benchmark_sha256"], second["benchmark_sha256"])
         self.assertEqual(first["scenario_count"], 10)
+        self.assertEqual(first["overall_status"], "PASS")
+        self.assertEqual(first["passed_scenarios"], 10)
+        self.assertEqual(first["failed_scenarios"], 0)
 
     def test_benchmark_cases_cover_fault_and_recovery_dimensions(self):
         result = run_n02_fault_injection_benchmark()
