@@ -136,3 +136,18 @@ For both topics: search scholarly databases and preprints; record date, database
 
 Implementation plan: [H02 First-Paper Execution Charter](PUI89_H02_FIRST_PAPER_EXECUTION_CHARTER_20261218.md).
 
+
+
+### H02 G1 discovery correction — 18 December 2026
+
+A further targeted discovery search materially increases H02 collision risk. Newly identified close work includes:
+- SAFIRE (Fire Technology, published 15 Dec 2026): smart-home fire detection using smoke, temperature and humidity event correlation plus simulated nuisance/fire scenarios: https://doi.org/10.1007/s10694-026-02038-3
+- SAFE (IEEE/ACM CHASE 2026): sensor-aware fusion for in-home activity recognition under single- and dual-sensor faults: https://doi.org/10.1109/CHASE69719.2026.00018
+- Conformal prediction-based multi-sensor classification (Neurocomputing, 2026): dependent sensor p-value fusion and missing-view handling: https://doi.org/10.1016/j.neucom.2026.133182
+- Class-conditional conformal prediction for open-set fault diagnosis (Journal of Process Control, 2026): prediction sets and rejection of unknown faults: https://doi.org/10.1016/j.jprocont.2026.103701
+- A 2026 systematic review covers 87 smart-home AI/security studies: https://doi.org/10.1007/s44163-026-02157-4
+- A 2026 hazard-detection review examines 89 publications, including 39 original hazard-detection studies: https://doi.org/10.1007/s44443-026-01269-2
+
+**Updated decision:** H02 remains the current workstream for G1 audit because it was selected for investigation, but its collision risk is now **HIGH / HOLD**. The proposed contribution must not be framed as generic multimodal hazard detection, sensor-fault-aware fusion, correlated-sensor fusion, conformal prediction or abstention. Only a rigorously differentiated hazard-evidence decision policy under explicit common-cause faults remains to be tested. Full-text appraisal and citation chaining are incomplete; no novelty clearance is granted.
+
+See the [H02 First-Paper Execution Charter](PUI89_H02_FIRST_PAPER_EXECUTION_CHARTER_20261218.md) for the detailed evidence register and stop rules.
