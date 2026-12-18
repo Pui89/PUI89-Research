@@ -93,7 +93,11 @@ The next decisive action is a full-text closest-work review for luggage handling
 
 No human annotation, manual label correction or pseudo-labels. No paid API, paid cloud/GPU, paid dataset, purchase, Kaggle or unapproved GitHub Actions. Keep raw generated outputs, failed runs, configuration files, software versions and hashes. AI agents may draft code and critique methods; they cannot supply experimental results or replace independent verification.
 
-## 11. Transparent rule-baseline implementation
+## 11. Generator review correction
+
+A source review found that event-offset flags were not assigned to the final active sample because the original comparison checked the exclusive event end against the preceding sample. The generator now marks the last active sample by comparing its next sample time to the event end. A regression test requires exactly one onset and one offset marker per scripted event. This is a code-level correction; the test suite still requires execution in a permitted local environment.
+
+## 12. Transparent rule-baseline implementation
 
 The file experiments/nomad_n01_v0/baseline_rules.py adds a deterministic, per-sample threshold baseline. It reads sensor fields only; it does not read event_gt, timestamps or event schedule to produce predictions. The ordered rules distinguish impact, stacking contact, set-down, lifting, vibration, rolling and idle, and emit UNKNOWN when both sensor modalities are invalid.
 
@@ -115,3 +119,8 @@ The file test_baseline_rules.py checks abstention, rule precedence, wheel-based 
 ```bash
 python -m unittest discover -s experiments/nomad_n01_v0 -p 'test_*.py' -v
 ```
+
+
+## 13. Current implementation boundary
+
+Code has been committed to the research branch only. No GitHub Actions workflow was created or run. The connected GitHub interface did not provide a permitted local execution session, so tests are recorded as implemented but NOT YET VERIFIED. Do not treat the baseline metrics as results until the reproduction commands have been executed and raw outputs plus manifests retained.
