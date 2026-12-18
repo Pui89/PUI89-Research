@@ -15,9 +15,9 @@ from typing import Any
 SCHEMA_VERSION = 1
 SECTORS = {
     "FRONT": (-45.0, 45.0),
-    "RIGHT": (45.0, 135.0),
+    "LEFT": (45.0, 135.0),
     "REAR": (135.0, 225.0),
-    "LEFT": (225.0, 315.0),
+    "RIGHT": (225.0, 315.0),
 }
 SCENARIOS = (
     "healthy",
