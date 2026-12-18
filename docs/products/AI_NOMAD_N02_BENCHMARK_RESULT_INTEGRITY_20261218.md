@@ -7,7 +7,7 @@ Provide a validator independent of the benchmark scenario runner. It checks repo
 From the repository root:
 
 ```bash
-python -m unittest tests.test_nomad_benchmark_integrity
+python -m unittest discover -s tests -p 'test_nomad_benchmark_integrity.py'
 ```
 
 Example:
