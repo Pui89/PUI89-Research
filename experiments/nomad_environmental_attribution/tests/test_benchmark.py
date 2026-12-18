@@ -185,5 +185,23 @@ class ExtendedBenchmarkTests(unittest.TestCase):
                 evaluate_sampling(data, 0.35, manifest_path)
 
 
+    def test_baseline_comparison_reports_episode_bootstrap_intervals(self):
+        from compare import score_with_episode_bootstrap
+        from baselines import b3_fault_aware
+        rows = list(generate(4000, 89))
+        result = score_with_episode_bootstrap(rows, b3_fault_aware, replicates=100, seed=89)
+        self.assertEqual(result["method"], "episode_cluster_percentile_bootstrap")
+        self.assertEqual(result["confidence_level"], 0.95)
+        interval = result["intervals"]["macro_recall"]
+        self.assertEqual(len(interval), 2)
+        self.assertLessEqual(interval[0], interval[1])
+
+    def test_bootstrap_rejects_too_few_replicates(self):
+        from compare import score_with_episode_bootstrap
+        from baselines import b3_fault_aware
+        with self.assertRaises(ValueError):
+            score_with_episode_bootstrap(list(generate(4000, 89)), b3_fault_aware, replicates=20)
+
+
 if __name__ == "__main__":
     unittest.main()
