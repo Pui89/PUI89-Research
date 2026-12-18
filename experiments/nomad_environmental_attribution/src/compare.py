@@ -38,6 +38,46 @@ def score(rows, predictor):
     }
 
 
+def score_with_episode_bootstrap(rows, predictor, replicates=500, seed=89):
+    """Percentile 95% CIs by resampling complete episodes, never individual rows."""
+    import random
+
+    if replicates < 100:
+        raise ValueError("replicates must be >= 100 for a minimally stable interval")
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[str(row["scenario_id"])].append(row)
+    episode_ids = sorted(grouped)
+    if len(episode_ids) < 2:
+        raise ValueError("at least two independent episodes are required for bootstrap CIs")
+    rng = random.Random(seed)
+    metrics = {
+        "macro_recall": [],
+        "false_environment_attribution_on_motion_artifact": [],
+        "missed_supported_environment_event_rate": [],
+    }
+    for _ in range(replicates):
+        sampled_rows = []
+        for _ in episode_ids:
+            sampled_rows.extend(grouped[rng.choice(episode_ids)])
+        result = score(sampled_rows, predictor)
+        for key in metrics:
+            value = result[key]
+            if value is not None:
+                metrics[key].append(float(value))
+    intervals = {}
+    for key, values in metrics.items():
+        values.sort()
+        if not values:
+            intervals[key] = None
+            continue
+        low = values[int(0.025 * (len(values) - 1))]
+        high = values[int(0.975 * (len(values) - 1))]
+        intervals[key] = [round(low, 4), round(high, 4)]
+    return {"method": "episode_cluster_percentile_bootstrap", "replicates": replicates,
+            "confidence_level": 0.95, "intervals": intervals}
+
+
 def compare(data_path: Path, manifest_path: Path):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     actual_digest = hashlib.sha256(data_path.read_bytes()).hexdigest()
@@ -63,7 +103,10 @@ def compare(data_path: Path, manifest_path: Path):
     }
     for name, predictor in BASELINES.items():
         result["baselines"][name] = {
-            split_name: score(rows, predictor)
+            split_name: {
+                **score(rows, predictor),
+                "confidence_intervals_95": score_with_episode_bootstrap(rows, predictor),
+            }
             for split_name, rows in sorted(rows_by_split.items())
         }
     return result
