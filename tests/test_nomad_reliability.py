@@ -102,5 +102,21 @@ class N02EvidenceReliabilityTests(unittest.TestCase):
         self.assertEqual(a["scenario_sha256"], b["scenario_sha256"])
 
 
+    def test_common_cause_assessment_is_integrated_without_changing_unknown_risk(self):
+        result = assess_n02_evidence_reliability(
+            dependency_domains={"POWER_ASSUMED": ["CAM_FRONT", "CAM_REAR", "PROX_RING"]},
+            sensor_fault_samples=[{"time_s": 1.0, "sensor_states": {
+                "CAM_FRONT": "FAILED", "CAM_REAR": "FAILED", "PROX_RING": "HEALTHY"}}],
+            common_cause_events=[{"event_id": "PWR1", "domain": "POWER_ASSUMED",
+                                  "start_s": 0.5, "end_s": 1.5}],
+        )
+        self.assertEqual(
+            result["common_cause_fault_assessment"]["frames"][0]["dependency_domains"]["POWER_ASSUMED"]["state"],
+            "DECLARED_COMMON_CAUSE_EVENT_ACTIVE",
+        )
+        self.assertTrue(all(obj["risk_assessment"] == "UNKNOWN"
+                            for frame in result["frames"] for obj in frame["objects"]))
+
+
 if __name__ == "__main__":
     unittest.main()
