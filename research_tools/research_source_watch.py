@@ -11,6 +11,7 @@ import csv
 import datetime as dt
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -173,61 +174,88 @@ def search_hf_datasets(query: str, limit: int) -> list[dict[str, Any]]:
 
 
 def run(output_dir: Path, limit: int = 10, source: str = "all",
-        selected_topics: list[str] | None = None) -> dict[str, Any]:
+        selected_topics: list[str] | None = None, workers: int = 3) -> dict[str, Any]:
     if not 1 <= limit <= 100:
         raise ValueError("limit must be between 1 and 100")
+    if not 1 <= workers <= 8:
+        raise ValueError("workers must be between 1 and 8")
+    if source not in ("all", "papers", "datasets"):
+        raise ValueError("source must be all, papers, or datasets")
     topics = selected_topics or list(TOPICS)
+    unknown = sorted(set(topics) - set(TOPICS))
+    if unknown:
+        raise ValueError(f"unknown topic IDs: {', '.join(unknown)}")
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Each task is one topic-query-catalog request. map() preserves input order,
+    # so merging and output remain deterministic despite concurrent requests.
+    source_jobs = [
+        ("papers", "OpenAlex", search_openalex),
+        ("papers", "Crossref", search_crossref),
+        ("datasets", "Hugging Face Datasets", search_hf_datasets),
+        ("datasets", "DataCite", search_datacite),
+        ("datasets", "Zenodo", search_zenodo),
+    ]
+    tasks = [
+        (topic_id, query, kind, catalog, fn)
+        for topic_id in topics
+        for query in TOPICS[topic_id]["queries"]
+        for kind, catalog, fn in source_jobs
+        if source == "all" or source == kind
+    ]
+
+    def fetch(task: tuple[str, str, str, str, Any]) -> tuple[str, str, str, list[dict[str, Any]] | None, str | None]:
+        topic_id, query, kind, catalog, fn = task
+        try:
+            return topic_id, query, catalog, fn(query, limit), None
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+            return topic_id, query, catalog, None, f"{type(exc).__name__}: {exc}"
+
     found: dict[tuple[str, str], dict[str, Any]] = {}
     errors: list[dict[str, str]] = []
-    jobs = [(topic_id, query) for topic_id in topics for query in TOPICS[topic_id]["queries"]]
-    for topic_id, query in jobs:
-        source_jobs = [
-            ("papers", search_openalex), ("papers", search_crossref),
-            ("datasets", search_hf_datasets), ("datasets", search_datacite),
-            ("datasets", search_zenodo),
-        ]
-        for kind, fn in source_jobs:
-            if source not in ("all", kind):
+    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="pui89-source") as pool:
+        for topic_id, query, catalog, rows, error in pool.map(fetch, tasks):
+            if error is not None:
+                errors.append({"topic_id": topic_id, "source": catalog,
+                               "query": query, "error": error})
                 continue
-            try:
-                for row in fn(query, limit):
-                    key = (row["source"], row["record_id"] or row["title"] or "")
-                    if key not in found:
-                        row.update({
-                            "related_topic_ids": [topic_id],
-                            "topic_titles": [TOPICS[topic_id]["title"]],
-                            "discovery_status": "DISCOVERED",
-                            "review_status": "REVIEW_REQUIRED",
-                            "collision_status": "NOT_ASSESSED",
-                            "rights_status": "NOT_ASSESSED",
-                            "provenance_status": "NOT_ASSESSED",
-                        })
-                        found[key] = row
-                    elif topic_id not in found[key]["related_topic_ids"]:
-                        found[key]["related_topic_ids"].append(topic_id)
-                        found[key]["topic_titles"].append(TOPICS[topic_id]["title"])
-            except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-                errors.append({"topic_id": topic_id, "source": kind, "query": query, "error": str(exc)})
-            time.sleep(0.15)
+            for row in rows or []:
+                key = (row["source"], row["record_id"] or row["title"] or "")
+                if key not in found:
+                    row.update({
+                        "related_topic_ids": [topic_id],
+                        "topic_titles": [TOPICS[topic_id]["title"]],
+                        "discovery_status": "DISCOVERED",
+                        "review_status": "REVIEW_REQUIRED",
+                        "collision_status": "NOT_ASSESSED",
+                        "rights_status": "NOT_ASSESSED",
+                        "provenance_status": "NOT_ASSESSED",
+                    })
+                    found[key] = row
+                elif topic_id not in found[key]["related_topic_ids"]:
+                    found[key]["related_topic_ids"].append(topic_id)
+                    found[key]["topic_titles"].append(TOPICS[topic_id]["title"])
 
     records = sorted(found.values(), key=lambda r: (r.get("date") or ""), reverse=True)
     generated = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     report = {
-        "schema_version": "1.1", "generated_at_utc": generated,\n        "source_catalog": ["OpenAlex", "Crossref", "Hugging Face Datasets", "DataCite", "Zenodo"],
+        "schema_version": "1.2", "generated_at_utc": generated,
+        "source_catalog": ["OpenAlex", "Crossref", "Hugging Face Datasets", "DataCite", "Zenodo"],
         "source_mode": source, "topic_ids": topics,
+        "workers": workers, "requests_attempted": len(tasks),
         "records_returned": len(records), "records": records, "errors": errors,
         "interpretation": {
             "scope": "Search-based metadata discovery across five public catalogs; not exhaustive. Aggregators may index overlapping records.",
             "rights": "A missing or displayed licence is not legal approval. Verify dataset files, terms, commercial use, AI-training rights, privacy and provenance independently.",
             "novelty": "Search results are prior-art leads only. No automatic novelty or non-duplication decision.",
             "downloads": "No dataset files, model weights, papers or third-party code are downloaded.",
+            "concurrency": "Bounded concurrent metadata requests; retry and Retry-After handling are applied per request.",
         },
     }
     stamp = generated.replace(":", "").replace("-", "")
     (output_dir / f"research_source_discovery_{stamp}.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (output_dir / "latest.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    (output_dir / "latest.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     csv_path = output_dir / "research_source_review_queue.csv"
     fields = ["related_topic_ids", "source", "record_id", "title", "date", "doi", "url",
               "venue", "license", "license_status", "collision_status", "rights_status",
@@ -237,8 +265,9 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
         writer.writeheader()
         for row in records:
             writer.writerow({**row, "related_topic_ids": ";".join(row["related_topic_ids"])})
-    return {"records_returned": len(records), "jobs_attempted": len(jobs),
-            "errors": len(errors), "latest_path": str(output_dir / "latest.json"),
+    return {"records_returned": len(records), "requests_attempted": len(tasks),
+            "errors": len(errors), "workers": workers,
+            "latest_path": str(output_dir / "latest.json"),
             "review_queue_path": str(csv_path), "source_mode": source}
 
 
@@ -248,8 +277,9 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--source", choices=["all", "papers", "datasets"], default="all",\n                        help="Search OpenAlex + Crossref for papers; Hugging Face Datasets + DataCite + Zenodo for dataset records.")
     parser.add_argument("--topic", action="append", choices=sorted(TOPICS))
+    parser.add_argument("--workers", type=int, default=3, help="Concurrent requests (1-8; default: 3).")
     args = parser.parse_args()
-    result = run(Path(args.out), args.limit, args.source, args.topic)
+    result = run(Path(args.out), args.limit, args.source, args.topic, args.workers)
     print(json.dumps(result, indent=2))
     return 0 if not result["errors"] else 2
 
