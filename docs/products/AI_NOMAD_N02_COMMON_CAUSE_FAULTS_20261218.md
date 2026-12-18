@@ -49,6 +49,10 @@ Missing sensor telemetry defaults to `UNKNOWN`. The analysis never infers a root
 
 The module includes synthetic fixtures for shared power loss, a thermal cluster, independent sensor faults, and unknown telemetry. Domain membership is explicitly labeled as assumed. These scenarios are useful for exercising logic, not for asserting the actual AI NOMAD wiring or hardware behavior.
 
+## Integration with the N02 evidence gate
+
+`assess_n02_evidence_reliability` accepts the optional paired arguments `dependency_domains` and `sensor_fault_samples`, plus optional `common_cause_events`. When supplied together, the common-cause assessment is attached under `common_cause_fault_assessment`. Supplying only one of the required pair is rejected. The base per-object detection and risk outputs remain UNKNOWN.
+
 ## Evidence and safety boundary
 
 - Root cause, detection decision and risk assessment remain `UNKNOWN`.
