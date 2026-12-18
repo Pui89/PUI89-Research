@@ -30,7 +30,7 @@ This candidate does not imply that every listed sensor is selected, that all haz
 | JP2024103297A, *Package and transportation method thereof* | Luggage/container sensors record environmental information with time and/or position; listed measurements include temperature, pressure, vibration, motion, gas and others. | Time/position-associated environmental monitoring in luggage is already disclosed. |
 | EP2830027A1 / US20150029026A1, *Methods and devices for supervising baggage items* | Baggage monitoring uses acceleration, position, vibration, air pressure, humidity and temperature sensors; movement/tilt/jolt can trigger status changes. | Generic motion sensing and multimodal baggage monitoring are already disclosed. |
 | US20170109987A1, *Monitoring for safety in moving environments* | Environmental-factor monitoring in an enclosed environment capable of motion, including temperature-based alerts. | Moving-environment hazard monitoring is already disclosed in a broader setting. |
-| Multi-sensor fusion for real-time multi-object tracking (Processes, 2023) | Includes movement compensation, sensor failure tolerance and sensor malfunction concepts in environmental perception. | Generic movement compensation and fault-tolerant fusion are established methods outside luggage. |
+| Gas classification in motion (Sensors and Actuators B: Chemical, 2017) | Directly studies gas classification by a sensor carried on a moving platform; reports motion-speed-dependent transient response and classification degradation. | This is a very close collision with the broad gas-sensor motion-compensation premise. A candidate must go beyond classifying gas while moving and establish a distinct luggage-specific causal attribution/evidence decision contribution. |\n| Multi-sensor fusion for real-time multi-object tracking (Processes, 2023) | Includes movement compensation, sensor failure tolerance and sensor malfunction concepts in environmental perception. | Generic movement compensation and fault-tolerant fusion are established methods outside luggage. |
 | Adaptive compensation of measurement delays in multi-sensor fusion for inertial motion tracking (2026 search result) | Addresses measurement timing and delay compensation in moving inertial sensor fusion. | Time alignment/delay compensation alone is not a defensible novelty claim. |
 
 ## 3. Preliminary claim-level collision assessment
@@ -80,9 +80,9 @@ This was a targeted web search, not a systematic review. It did not include exha
 
 ## 7. Gate decision and next actions
 
-**Preliminary result: CONDITIONAL / HOLD. No Novelty PASS.**
+**Preliminary result: HIGH COLLISION RISK / HOLD. No Novelty PASS.**
 
-The broad idea collides with existing smart-luggage environmental sensing, baggage motion monitoring, moving-environment safety monitoring and established motion-compensated sensor fusion. A narrower evidence-attribution contribution may be worth further screening, but the current evidence is insufficient to assert novelty or patentability.
+The broad idea collides with existing smart-luggage environmental sensing, baggage motion monitoring, moving-environment safety monitoring and established motion-compensated sensor fusion. The 2017 gas-classification-in-motion study is a particularly close collision with the central premise that motion changes gas-sensor response. A narrower luggage-specific causal evidence-attribution protocol may still be investigable, but the current evidence is insufficient to assert novelty or patentability. The candidate may need to exclude gas classification as its claimed contribution or demonstrate a materially different, falsifiable mechanism.
 
 Next actions, in order:
 1. Build claim charts for the independent claims and relevant dependent claims of the closest patent families above; verify family members, priority dates, legal status and prosecution history.
