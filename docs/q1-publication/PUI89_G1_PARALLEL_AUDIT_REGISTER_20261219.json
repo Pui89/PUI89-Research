@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0",
+  "authority": "PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md",
+  "policy": "No automated novelty decision. Missing evidence remains HOLD. G1 PASS requires complete documented evidence and explicit human approval.",
+  "required_fields": [
+    "search_log_refs",
+    "source_coverage",
+    "closest_work_full_text_reviews",
+    "patent_family_search",
+    "claim_to_source_matrix_ref",
+    "differentiation_and_falsification",
+    "independent_review"
+  ],
+  "minimum_source_types": [
+    "scholarly_metadata",
+    "publisher_or_full_text",
+    "patent_search"
+  ],
+  "source_candidates": [
+    "OpenAlex",
+    "Crossref",
+    "publisher full text / institutional repository",
+    "IEEE Xplore where relevant and accessible",
+    "Google Patents",
+    "WIPO PATENTSCOPE",
+    "Espacenet"
+  ],
+  "topics": [
+    {
+      "topic_id": "C01",
+      "product": "Coconut Harvest AI",
+      "canonical_title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "search_queries": [
+        "coconut fruit appearance classification lighting viewpoint occlusion",
+        "fruit appearance grouping colour texture classification dataset",
+        "procedural fruit rendering domain randomization appearance classification"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "C02",
+      "product": "Coconut Harvest AI",
+      "canonical_title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "search_queries": [
+        "occlusion aware 3D object localization fruit multi view",
+        "fruit 3D reconstruction pose estimation occlusion depth",
+        "multi view geometry object localization uncertainty calibration"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "S01",
+      "product": "PUI89 Sentinel",
+      "canonical_title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+      "search_queries": [
+        "quadruped robot terrain traversability estimation uncertainty",
+        "robot conditioned terrain classification gait contact geometry",
+        "legged robot traversability learning simulation generalization"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "S02",
+      "product": "PUI89 Sentinel",
+      "canonical_title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+      "search_queries": [
+        "robot terrain induced vibration anomaly separation IMU",
+        "legged robot fault diagnosis vibration contact dynamics",
+        "physics informed vibration anomaly detection sensor faults robotics"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "H01",
+      "product": "AI HOME",
+      "canonical_title": "Privacy-Preserving Identity-Free Occupancy Estimation",
+      "search_queries": [
+        "privacy preserving identity free indoor occupancy estimation",
+        "device free occupancy detection sensor fusion privacy leakage",
+        "indoor occupancy estimation privacy preserving representation"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "H02",
+      "product": "AI HOME",
+      "canonical_title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+      "search_queries": [
+        "smart home hazard detection sensor fault multimodal evidence",
+        "sensor fault aware hazard monitoring common cause failures",
+        "home hazard evidence assessment sensor health abstention"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "N01",
+      "product": "AI NOMAD",
+      "canonical_title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+      "search_queries": [
+        "luggage handling event recognition inertial sensor contact",
+        "suitcase baggage impact event reconstruction IMU multimodal",
+        "rigid body contact event reconstruction sensor fusion luggage"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "V01",
+      "product": "PUI89 AI Global SUV",
+      "canonical_title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+      "search_queries": [
+        "vehicle road water hazard perception adverse weather",
+        "road surface water depth estimation vehicle camera geometry",
+        "vehicle centric flood road scene perception uncertainty"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "V02",
+      "product": "PUI89 AI Global SUV",
+      "canonical_title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+      "search_queries": [
+        "asynchronous multimodal sensor fusion vehicle risk estimation",
+        "time misalignment sensor fault vehicle perception uncertainty",
+        "fault aware risk estimation selective prediction autonomous driving"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "M01",
+      "product": "AI Step-Through Scooter",
+      "canonical_title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+      "search_queries": [
+        "rider view floodwater depth estimation two wheeler",
+        "motorcycle scooter flood road water depth perception",
+        "two wheel mobility hazard assessment water road geometry"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    },
+    {
+      "topic_id": "M02",
+      "product": "AI Step-Through Scooter",
+      "canonical_title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
+      "search_queries": [
+        "two wheeler motorcycle stability anomaly detection IMU",
+        "motorcycle dynamics sensor fault diagnosis stability",
+        "physics guided vehicle stability anomaly detection sensor dropout"
+      ],
+      "decision": "HOLD",
+      "evidence": {
+        "search_log_refs": [],
+        "source_coverage": [],
+        "closest_work_full_text_reviews": [],
+        "patent_family_search": [],
+        "claim_to_source_matrix_ref": null,
+        "differentiation_and_falsification": null,
+        "independent_review": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "decision_note": null,
+        "evidence_refs": []
+      }
+    }
+  ]
+}
