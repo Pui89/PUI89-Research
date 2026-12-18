@@ -14,7 +14,7 @@ try {
     try {
         $pyLauncher = Get-Command "py.exe" -ErrorAction SilentlyContinue
         if ($pyLauncher) {
-            & $pyLauncher.Source -3 $pythonScript --all-topics --out $outputDir 2>&1 | Tee-Object -FilePath $logPath
+            & $pyLauncher.Source -3 $pythonScript --mode all --out $outputDir 2>&1 | Tee-Object -FilePath $logPath
             $runExit = $LASTEXITCODE
         } else {
             $python = Get-Command "python.exe" -ErrorAction Stop
