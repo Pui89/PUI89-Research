@@ -35,7 +35,7 @@ Use only a topic dataset whose file-level rights, privacy, provenance, origin/co
 
 ## Topic coverage and current blockers
 
-The code contains task adapters for the 11 canonical IDs. An adapter is not proof that a valid aligned dataset exists. The existing `src/pui89_core/topics.py` and `topic_generators.py` on main still describe a stale 12-topic taxonomy and old topic semantics, including the retired N02 and outdated N01/M01 scopes. They must not be treated as the current canonical source.
+The runner recognizes all 11 canonical IDs. Seven have explicitly provisional scalar-classification adapters (C01, C02, S01, H02, N01, V01, M02); four are deliberately blocked until their canonical task outputs are implemented (S02 source attribution, H01 occupancy, V02 asynchronous risk, M01 continuous depth regression). A provisional adapter is not a complete topic implementation. The existing `src/pui89_core/topics.py` and `topic_generators.py` on main still describe a stale 12-topic taxonomy and old topic semantics, including the retired N02 and outdated N01/M01 scopes. They must not be treated as the current canonical source.
 
 Before running experiments:
 - reconcile legacy generators against `PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md`;
