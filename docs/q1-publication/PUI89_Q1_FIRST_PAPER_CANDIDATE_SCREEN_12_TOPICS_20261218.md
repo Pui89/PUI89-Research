@@ -120,3 +120,19 @@ For both topics: search scholarly databases and preprints; record date, database
 - Zero-cost/local-first; no paid APIs, paid cloud/GPU, paid services, purchases or Kaggle.
 - Synthetic ground truth and physical measured ground truth remain separate.
 - No unrun tests, training, validation, product capability or Q1 readiness may be claimed.
+
+
+## 8. Founder decision update — 18 December 2026
+
+**Current first-paper workstream: H02 — AI HOME.** This update supersedes the earlier N01 lead-candidate ranking for the next execution cycle. N01 returns to the candidate pool; it is not rejected as a research topic.
+
+- Canonical topic: **H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment**.
+- Provisional research direction: **Evidence Sufficiency under Correlated Sensor Failures for Multimodal Home Hazard Detection**.
+- The direction remains inside the existing H02 scope and does not create a new topic ID or change the canonical title.
+- Reason for selection: the existing H02 ontology already defines `HAZARD_SUPPORTED`, `NO_HAZARD_SUPPORTED` and `INSUFFICIENT_EVIDENCE`; deterministic simulator hazard/fault state may support zero-human-label experiments; correlated failures and contradiction provide a testable stress axis.
+- Important collision: degradation-aware multimodal hazard detection (Sensors, 2026; https://doi.org/10.3390/s26237472) and building multi-sensor fault detection (2024; https://doi.org/10.1016/j.jobe.2024.110573) are mandatory closest-work comparisons. Selective prediction, correlated/common-cause failures, contradiction-aware fusion and missing-modality literature also require review.
+
+**This is a workstream selection, not a novelty clearance or final manuscript approval.** G1 remains HOLD until reproducible searches, full-text appraisal, citation chaining and a task/inputs/GT/method/evaluation comparison are complete. G2 rights, G3 ground-truth implementation, G4 protocol freeze, G5 experiments, G6 independent validation and G7 journal fit remain pending.
+
+Implementation plan: [H02 First-Paper Execution Charter](PUI89_H02_FIRST_PAPER_EXECUTION_CHARTER_20261218.md).
+
