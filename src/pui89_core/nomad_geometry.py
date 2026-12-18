@@ -28,6 +28,17 @@ SCENARIOS = (
     "occluded_front",
 )
 DEFAULT_RADIUS_M = 4.0
+MOTION_SCENARIOS = (
+    "approaching_front",
+    "crossing_front_to_left",
+    "approaching_from_rear",
+)
+MOTION_PRESETS = {
+    # Positions are metres in the wearer frame; velocities are metres/second.
+    "approaching_front": {"object_id": "MOVING_FRONT_01", "x_m": 3.5, "y_m": 0.0, "vx_mps": -0.5, "vy_mps": 0.0},
+    "crossing_front_to_left": {"object_id": "MOVING_CROSS_01", "x_m": 2.8, "y_m": -1.2, "vx_mps": -0.35, "vy_mps": 0.55},
+    "approaching_from_rear": {"object_id": "MOVING_REAR_01", "x_m": -3.5, "y_m": 0.0, "vx_mps": 0.5, "vy_mps": 0.0},
+}
 
 
 def _angle_delta(a: float, b: float) -> float:
@@ -236,6 +247,133 @@ def simulate_scenario(
     return result
 
 
+
+def _sector_for_bearing(bearing_deg: float) -> str:
+    """Map clockwise-normalized bearing to the wearer's four cardinal sectors."""
+    angle = bearing_deg % 360.0
+    if angle >= 315.0 or angle < 45.0:
+        return "FRONT"
+    if angle < 135.0:
+        return "LEFT"
+    if angle < 225.0:
+        return "REAR"
+    return "RIGHT"
+
+
+def simulate_motion_scenario(
+    scenario: str,
+    duration_s: float = 4.0,
+    time_step_s: float = 0.5,
+    radius_m: float = DEFAULT_RADIUS_M,
+) -> dict[str, Any]:
+    """Generate deterministic moving-object geometry; this does not simulate detection."""
+    if scenario not in MOTION_PRESETS:
+        raise ValueError(f"unknown motion scenario {scenario!r}; choose from {', '.join(MOTION_SCENARIOS)}")
+    if not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("duration_s must be finite and > 0")
+    if not math.isfinite(time_step_s) or time_step_s <= 0 or time_step_s > duration_s:
+        raise ValueError("time_step_s must be finite, > 0, and <= duration_s")
+    if not math.isfinite(radius_m) or radius_m <= 0:
+        raise ValueError("radius_m must be finite and > 0")
+    preset = MOTION_PRESETS[scenario]
+    steps = int(math.floor(duration_s / time_step_s + 1e-9))
+    times = [round(i * time_step_s, 9) for i in range(steps + 1)]
+    if times[-1] < duration_s - 1e-9:
+        times.append(round(duration_s, 9))
+    frames = []
+    previous_sector = None
+    transitions = []
+    for t in times:
+        x = preset["x_m"] + preset["vx_mps"] * t
+        y = preset["y_m"] + preset["vy_mps"] * t
+        distance = math.hypot(x, y)
+        bearing = math.degrees(math.atan2(y, x)) % 360.0
+        sector = _sector_for_bearing(bearing)
+        radial_velocity = ((x * preset["vx_mps"] + y * preset["vy_mps"]) / distance
+                           if distance > 1e-12 else None)
+        inside_radius = distance <= radius_m
+        if previous_sector is not None and sector != previous_sector:
+            transitions.append({"time_s": t, "from_sector": previous_sector, "to_sector": sector})
+        previous_sector = sector
+        frames.append({
+            "time_s": t,
+            "object": {
+                "object_id": preset["object_id"],
+                "position_m": [round(x, 6), round(y, 6)],
+                "velocity_mps": [preset["vx_mps"], preset["vy_mps"]],
+                "distance_m": round(distance, 6),
+                "bearing_deg": round(bearing, 6),
+                "wearer_relative_sector": sector,
+                "radial_velocity_mps": round(radial_velocity, 6) if radial_velocity is not None else None,
+                "approaching": radial_velocity is not None and radial_velocity < -1e-9,
+                "inside_analysis_radius": inside_radius,
+                "geometry_ground_truth": "PRESENT" if inside_radius else "OUTSIDE_ANALYSIS_RADIUS",
+            },
+            "detection_decision": "UNKNOWN",
+            "decision_reason": "NO_PERCEPTION_MODEL_EVALUATED",
+        })
+    result = {
+        "schema_version": SCHEMA_VERSION,
+        "data_class": "SYNTHETIC",
+        "scenario_id": scenario,
+        "coordinate_frame": "wearer_relative_x_forward_y_left",
+        "duration_s": duration_s,
+        "time_step_s": time_step_s,
+        "radius_m": radius_m,
+        "frames": frames,
+        "sector_transitions": transitions,
+        "ground_truth_policy": {
+            "source": "deterministic_initial_position_and_constant_velocity",
+            "human_annotation": False,
+            "manual_label_correction": False,
+            "pseudo_labels": False,
+            "ai_predictions_used_as_ground_truth": False,
+        },
+        "limitations": [
+            "Constant-velocity point-object kinematics only; no acceleration, body shape, collision physics, or sensor sampling.",
+            "Sector assignment is geometric ground truth, not evidence that a sensor detected the object.",
+            "Detection decisions remain UNKNOWN; no perception model is evaluated.",
+            "Synthetic records are not automatically approved for model training or Q1 novelty.",
+        ],
+    }
+    canonical = json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    result["scenario_sha256"] = hashlib.sha256(canonical).hexdigest()
+    return result
+
+
+def generate_motion_dataset(
+    out_dir: str | Path,
+    scenarios: tuple[str, ...] = MOTION_SCENARIOS,
+    duration_s: float = 4.0,
+    time_step_s: float = 0.5,
+    radius_m: float = DEFAULT_RADIUS_M,
+) -> dict[str, Any]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [simulate_motion_scenario(name, duration_s, time_step_s, radius_m) for name in scenarios]
+    payload = "".join(json.dumps(row, sort_keys=True, allow_nan=False) + "\n" for row in rows).encode()
+    data_path = out / "nomad_n02_motion_geometry.jsonl"
+    data_path.write_bytes(payload)
+    manifest = {
+        "manifest_version": 1,
+        "generator": "pui89_core.nomad_geometry.simulate_motion_scenario",
+        "scenario_ids": list(scenarios),
+        "record_count": len(rows),
+        "duration_s": duration_s,
+        "time_step_s": time_step_s,
+        "radius_m": radius_m,
+        "data_file": data_path.name,
+        "data_sha256": hashlib.sha256(payload).hexdigest(),
+        "data_bytes": len(payload),
+        "data_class": "SYNTHETIC",
+        "training_authorized": False,
+        "physical_validation": False,
+    }
+    manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+    (out / "motion_manifest.json").write_bytes(manifest_bytes)
+    return {**manifest, "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+            "output_dir": str(out)}
+
 def generate_dataset(
     out_dir: str | Path,
     scenarios: tuple[str, ...] = SCENARIOS,
@@ -275,8 +413,15 @@ def main() -> None:
     parser.add_argument("--out", default="artifacts/nomad_n02_geometry")
     parser.add_argument("--radius-m", type=float, default=DEFAULT_RADIUS_M)
     parser.add_argument("--scenario", choices=SCENARIOS, action="append")
+    parser.add_argument("--motion-scenario", choices=MOTION_SCENARIOS, action="append")
+    parser.add_argument("--motion-duration-s", type=float, default=4.0)
+    parser.add_argument("--motion-time-step-s", type=float, default=0.5)
     args = parser.parse_args()
     result = generate_dataset(args.out, tuple(args.scenario or SCENARIOS), args.radius_m)
+    if args.motion_scenario:
+        result["motion"] = generate_motion_dataset(
+            args.out, tuple(args.motion_scenario), args.motion_duration_s, args.motion_time_step_s, args.radius_m
+        )
     print(json.dumps(result, indent=2))
 
 

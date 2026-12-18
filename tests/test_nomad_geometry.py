@@ -8,7 +8,10 @@ from pui89_core.nomad_geometry import (
     SCENARIOS,
     build_scenario,
     generate_dataset,
+    generate_motion_dataset,
+    simulate_motion_scenario,
     simulate_scenario,
+    MOTION_SCENARIOS,
 )
 
 
@@ -123,6 +126,48 @@ class TestNomadGeometry(unittest.TestCase):
             with self.subTest(kwargs=kwargs):
                 with self.assertRaises(ValueError):
                     simulate_scenario("healthy", **kwargs)
+
+    def test_motion_scenarios_are_deterministic_and_keep_detection_unknown(self):
+        for scenario in MOTION_SCENARIOS:
+            with self.subTest(scenario=scenario):
+                first = simulate_motion_scenario(scenario)
+                second = simulate_motion_scenario(scenario)
+                self.assertEqual(first["scenario_sha256"], second["scenario_sha256"])
+                self.assertGreater(len(first["frames"]), 1)
+                self.assertTrue(all(frame["detection_decision"] == "UNKNOWN" for frame in first["frames"]))
+                self.assertTrue(all(frame["object"]["geometry_ground_truth"] in
+                                    ("PRESENT", "OUTSIDE_ANALYSIS_RADIUS") for frame in first["frames"]))
+
+    def test_front_and_rear_approach_have_negative_radial_velocity(self):
+        front = simulate_motion_scenario("approaching_front")
+        rear = simulate_motion_scenario("approaching_from_rear")
+        self.assertTrue(all(frame["object"]["approaching"] for frame in front["frames"]))
+        self.assertTrue(all(frame["object"]["approaching"] for frame in rear["frames"]))
+        self.assertEqual(front["frames"][0]["object"]["wearer_relative_sector"], "FRONT")
+        self.assertEqual(rear["frames"][0]["object"]["wearer_relative_sector"], "REAR")
+
+    def test_crossing_object_records_sector_transition(self):
+        result = simulate_motion_scenario("crossing_front_to_left", duration_s=6.0, time_step_s=0.25)
+        self.assertTrue(result["sector_transitions"])
+        self.assertEqual(result["sector_transitions"][0]["from_sector"], "FRONT")
+        self.assertEqual(result["sector_transitions"][0]["to_sector"], "LEFT")
+
+    def test_motion_dataset_manifest_hash_and_record_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = generate_motion_dataset(tmp)
+            path = Path(tmp) / "nomad_n02_motion_geometry.jsonl"
+            manifest = json.loads((Path(tmp) / "motion_manifest.json").read_text(encoding="utf-8"))
+            payload = path.read_bytes()
+            self.assertEqual(result["record_count"], len(MOTION_SCENARIOS))
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), manifest["data_sha256"])
+            self.assertFalse(manifest["training_authorized"])
+
+    def test_invalid_motion_configuration_is_rejected(self):
+        for kwargs in ({"duration_s": 0}, {"time_step_s": 0}, {"duration_s": 1, "time_step_s": 2},
+                       {"radius_m": -1}):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    simulate_motion_scenario("approaching_front", **kwargs)
 
     def test_unknown_scenario_is_rejected(self):
         with self.assertRaises(ValueError):

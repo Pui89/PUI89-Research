@@ -32,3 +32,28 @@ PYTHONPATH=src python -m pui89_core.nomad_geometry --scenario camera_shutter_clo
 - No human annotations, manual corrections, pseudo-labels, model predictions as ground truth, or external dependencies.
 - Generated records are synthetic and are not automatically approved for model training.
 - No physical validation or Q1 novelty is established by this implementation.
+
+
+## Deterministic moving-object scenarios
+
+The motion extension adds three reproducible constant-velocity scenarios:
+
+- `approaching_front`: an object approaches from the front.
+- `crossing_front_to_left`: an object crosses the front/left sector boundary.
+- `approaching_from_rear`: an object approaches from behind.
+
+Each frame records time, wearer-relative position, velocity, range, bearing, sector assignment, radial velocity, and whether the object is inside the configured analysis radius. Sector transitions are emitted as geometry-derived events. This is kinematic ground truth only: it does not claim that any sensor detects the object. Every detection decision remains `UNKNOWN`.
+
+Generate both the static coverage fixture and selected motion records:
+
+```bash
+PYTHONPATH=src python -m pui89_core.nomad_geometry --out artifacts/nomad_n02_geometry --motion-scenario approaching_front --motion-scenario crossing_front_to_left --motion-scenario approaching_from_rear
+```
+
+Run the standard-library tests:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -p "test_nomad_geometry.py" -v
+```
+
+Motion assumptions are deliberately limited to point objects with constant velocity. Acceleration, collision dynamics, body dimensions, real sensor timing, detection probability, and physical calibration are not modeled. The generated synthetic data is not automatically training-approved.
