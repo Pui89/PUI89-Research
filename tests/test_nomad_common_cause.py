@@ -38,13 +38,15 @@ class N02CommonCauseTests(unittest.TestCase):
     def test_independent_faults_do_not_form_shared_domain_pattern(self):
         result = assess_common_cause_faults(
             [{"time_s": 1.0, "sensor_states": {
-                "CAM_FRONT": "FAILED", "CAM_REAR": "HEALTHY", "PROX_RING": "FAILED"}}],
-            DOMAINS,
+                "CAM_FRONT": "FAILED", "CAM_REAR": "HEALTHY",
+                "PROX_RING": "FAILED", "AUX_SENSOR": "HEALTHY"}}],
+            {"CAMERA_COMPUTE_ASSUMED": ["CAM_FRONT", "CAM_REAR"],
+             "PROX_AUX_ASSUMED": ["PROX_RING", "AUX_SENSOR"]},
         )
-        self.assertEqual(result["frames"][0]["dependency_domains"]["COMPUTE_ASSUMED"]["state"],
+        self.assertEqual(result["frames"][0]["dependency_domains"]["CAMERA_COMPUTE_ASSUMED"]["state"],
                          "SINGLE_SENSOR_FAULT_IN_SHARED_DOMAIN")
-        self.assertEqual(result["frames"][0]["dependency_domains"]["POWER_ASSUMED"]["state"],
-                         "CORRELATED_FAILURE_PATTERN_CAUSE_UNCONFIRMED")
+        self.assertEqual(result["frames"][0]["dependency_domains"]["PROX_AUX_ASSUMED"]["state"],
+                         "SINGLE_SENSOR_FAULT_IN_SHARED_DOMAIN")
 
     def test_unknown_telemetry_prevents_conclusion(self):
         result = assess_common_cause_faults(
