@@ -8,7 +8,10 @@ from pui89_core.nomad_geometry import (
     SCENARIOS,
     build_scenario,
     generate_dataset,
+    generate_motion_dataset,
+    simulate_motion_scenario,
     simulate_scenario,
+    MOTION_SCENARIOS,
 )
 
 
