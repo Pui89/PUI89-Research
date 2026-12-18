@@ -48,16 +48,16 @@ Run the existing metadata-only watcher to create candidate evidence queues (not 
 
 ```bash
 # Broad paper discovery across all 11 topics
-python research_tools/research_source_watch.py --source papers --limit 20 --workers 3
+python research_tools/research_source_watch.py --source papers --limit 20 --workers 5
 
 # Dataset/research-output metadata discovery across all 11 topics
-python research_tools/research_source_watch.py --source datasets --limit 10 --workers 3
+python research_tools/research_source_watch.py --source datasets --limit 10 --workers 5
 
 # Full five-catalog discovery (higher request volume; run after the paper and dataset passes)
-python research_tools/research_source_watch.py --source all --limit 10 --workers 3
+python research_tools/research_source_watch.py --source all --limit 10 --workers 5
 
 # Focus a single topic; repeat with each canonical ID when triaging
-python research_tools/research_source_watch.py --topic N01 --source papers --limit 20 --workers 3
+python research_tools/research_source_watch.py --topic N01 --source papers --limit 20 --workers 5
 ```
 
-The watcher now uses bounded concurrent requests (default 3; configurable from 1 to 8) and per-request retry handling for HTTP 429/5xx and transient network errors. `--workers 3` is the recommended conservative setting; higher values can increase rate-limit risk. A full `--source all` run schedules 110 metadata requests (11 topics × 2 queries × 5 catalogs), before retries. Each run now writes a per-request `search_log` into `latest.json`, including topic ID, catalog, exact query, endpoint, requested limit, UTC start time, sort/filter description, success/error status and result count. Results are merged deterministically and deduplicated by catalog and record ID. The log supports traceability but does not replace full search exports, inclusion/exclusion rationale, publisher/full-text appraisal, patent-family review or independent challenge. A discovered record is not a reviewed source. No live scan was executed as part of this code change.
+The watcher now uses bounded concurrent requests (default 5; configurable from 1 to 8) and per-request retry handling for HTTP 429/5xx and transient network errors. `--workers 5` is the recommended conservative setting; higher values can increase rate-limit risk. A full `--source all` run schedules 110 metadata requests (11 topics × 2 queries × 5 catalogs), before retries. Each run now writes a per-request `search_log` into `latest.json`, including topic ID, catalog, exact query, endpoint, requested limit, UTC start time, sort/filter description, success/error status and result count. Results are merged deterministically and deduplicated by catalog and record ID. The log supports traceability but does not replace full search exports, inclusion/exclusion rationale, publisher/full-text appraisal, patent-family review or independent challenge. A discovered record is not a reviewed source. No live scan was executed as part of this code change.
