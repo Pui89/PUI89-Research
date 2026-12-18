@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "policy": "G2 design approval only; this register never launches generation, training, or deployment.",
+  "approval_rule": "G2 PASS requires G1 PASS, every required design field completed, and explicit human approval with reviewer, date, and evidence references.",
+  "required_fields": [
+    "research_question",
+    "falsifiable_hypothesis",
+    "novelty_boundary_and_claims",
+    "simulation_environment_and_toolchain",
+    "independent_variables_and_ranges",
+    "scenario_matrix_and_coverage",
+    "automatic_ground_truth_definition",
+    "baselines_and_comparators",
+    "primary_metrics_and_success_thresholds",
+    "data_splits_and_leakage_controls",
+    "reproducibility_configuration",
+    "resource_and_cost_budget",
+    "risks_limitations_and_falsification"
+  ],
+  "topics": [
+    {
+      "topic_id": "C01",
+      "product": "Coconut Harvest AI",
+      "canonical_title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "automatic_ground_truth_boundary": "Synthetic material/appearance parameters and deterministic appearance-group rules.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "C02",
+      "product": "Coconut Harvest AI",
+      "canonical_title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "automatic_ground_truth_boundary": "Known 3D object geometry/transforms, camera calibration and rendered depth.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "S01",
+      "product": "PUI89 Sentinel",
+      "canonical_title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+      "automatic_ground_truth_boundary": "Terrain mesh/height map, contact/support state and declared robot configuration.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "S02",
+      "product": "PUI89 Sentinel",
+      "canonical_title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+      "automatic_ground_truth_boundary": "Simulator dynamics, contact forces, injected faults and deterministic event rules.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "H01",
+      "product": "AI HOME",
+      "canonical_title": "Privacy-Preserving Identity-Free Occupancy Estimation",
+      "automatic_ground_truth_boundary": "Simulator occupancy geometry, agent position, obstacle geometry and sensor state.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "H02",
+      "product": "AI HOME",
+      "canonical_title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+      "automatic_ground_truth_boundary": "Simulator hazard/event state, physical-source parameters, sensor response and injected faults.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "N01",
+      "product": "AI NOMAD",
+      "canonical_title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+      "automatic_ground_truth_boundary": "Rigid-body simulator state, contact events/impulses, sensor transforms and deterministic event rules.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "V01",
+      "product": "PUI89 AI Global SUV",
+      "canonical_title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+      "automatic_ground_truth_boundary": "Road elevation, water-surface geometry, camera calibration and simulator hazard state.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "V02",
+      "product": "PUI89 AI Global SUV",
+      "canonical_title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+      "automatic_ground_truth_boundary": "Simulator world/vehicle state, timestamps, calibration state and injected sensor faults.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "M01",
+      "product": "AI Step-Through Scooter",
+      "canonical_title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+      "automatic_ground_truth_boundary": "Road profile/elevation, water-surface geometry and calibrated rider-view camera pose.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    },
+    {
+      "topic_id": "M02",
+      "product": "AI Step-Through Scooter",
+      "canonical_title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
+      "automatic_ground_truth_boundary": "Simulator vehicle/rider state, contact state, inputs, parameters and deterministic instability rules.",
+      "g1_decision": "HOLD",
+      "g1_evidence_refs": [],
+      "g2_decision": "HOLD",
+      "design": {
+        "research_question": null,
+        "falsifiable_hypothesis": null,
+        "novelty_boundary_and_claims": null,
+        "simulation_environment_and_toolchain": null,
+        "independent_variables_and_ranges": null,
+        "scenario_matrix_and_coverage": null,
+        "automatic_ground_truth_definition": null,
+        "baselines_and_comparators": null,
+        "primary_metrics_and_success_thresholds": null,
+        "data_splits_and_leakage_controls": null,
+        "reproducibility_configuration": null,
+        "resource_and_cost_budget": null,
+        "risks_limitations_and_falsification": null
+      },
+      "approval": {
+        "reviewer": null,
+        "approval_date": null,
+        "evidence_refs": [],
+        "decision_note": null
+      }
+    }
+  ]
+}
