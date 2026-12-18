@@ -80,6 +80,8 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Unit tests](tools/security/test_defensive_runtime.py) and [usage guide](tools/security/README.md).
 - Status: code and tests committed; execution of the test suite is **NOT YET VERIFIED**.
 
+- [Zero-Cost Robot Simulation & Agentic Engineering Integration v0.1](docs/q1-publication/PUI89_ZERO_COST_ROBOT_SIMULATION_AGENTIC_ENGINEERING_INTEGRATION_V0.1.md) — Genesis World, MuJoCo/MuJoCo Playground and Robotics Antigravity Plugin screening; simulator-neutral scenario contract; deterministic synthetic labels; zero-cost and evidence gates. No simulator installation or execution is claimed.
+
 ## Research publication programme
 
 - [End-to-End Research Plans — All Six Projects](docs/q1-publication/end-to-end/README.md) — six project-specific workflows from literature review and global data rights through train/test design, baselines, statistics, Shared AI Core, Thai edition and manuscript gates.
