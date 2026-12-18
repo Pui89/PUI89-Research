@@ -79,6 +79,79 @@ def search_openalex(query: str, limit: int) -> list[dict[str, Any]]:
     return rows
 
 
+
+def search_crossref(query: str, limit: int) -> list[dict[str, Any]]:
+    params = urllib.parse.urlencode({"query.bibliographic": query, "rows": limit,
+                                     "sort": "published", "order": "desc"})
+    payload = get_json(f"https://api.crossref.org/works?{params}")
+    items = (payload.get("message") or {}).get("items", []) if isinstance(payload, dict) else []
+    rows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        titles = item.get("title") or []
+        doi = item.get("DOI")
+        rows.append({
+            "source": "Crossref", "record_id": doi or item.get("URL"),
+            "title": titles[0] if titles else None,
+            "date": "-".join(str(x) for x in (item.get("published", {}).get("date-parts", [[]])[0] or [])),
+            "doi": f"https://doi.org/{doi}" if doi else None,
+            "url": f"https://doi.org/{doi}" if doi else item.get("URL"),
+            "venue": (item.get("container-title") or [None])[0],
+            "license": None, "license_status": "NOT_ASSESSED",
+            "topic_match_query": query,
+        })
+    return rows
+
+
+def search_datacite(query: str, limit: int) -> list[dict[str, Any]]:
+    params = urllib.parse.urlencode({"query": query, "page[size]": limit, "sort": "-published"})
+    payload = get_json(f"https://api.datacite.org/dois?{params}")
+    items = payload.get("data", []) if isinstance(payload, dict) else []
+    rows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        attrs = item.get("attributes") or {}
+        doi = attrs.get("doi")
+        types = attrs.get("types") or {}
+        rows.append({
+            "source": "DataCite", "record_id": doi or item.get("id"),
+            "title": (attrs.get("titles") or [{}])[0].get("title"),
+            "date": attrs.get("publicationYear") or attrs.get("created"),
+            "doi": f"https://doi.org/{doi}" if doi else None,
+            "url": f"https://doi.org/{doi}" if doi else None,
+            "venue": types.get("resourceTypeGeneral") or types.get("resourceType"),
+            "license": (attrs.get("rightsList") or [{}])[0].get("rights"),
+            "license_status": "NOT_ASSESSED",
+            "topic_match_query": query,
+        })
+    return rows
+
+
+def search_zenodo(query: str, limit: int) -> list[dict[str, Any]]:
+    params = urllib.parse.urlencode({"q": query, "size": limit, "sort": "mostrecent"})
+    payload = get_json(f"https://zenodo.org/api/records/?{params}")
+    hits = (payload.get("hits") or {}).get("hits", []) if isinstance(payload, dict) else []
+    rows = []
+    for item in hits:
+        if not isinstance(item, dict):
+            continue
+        metadata = item.get("metadata") or {}
+        doi = metadata.get("doi") or item.get("doi")
+        rows.append({
+            "source": "Zenodo", "record_id": str(item.get("id") or doi or ""),
+            "title": metadata.get("title"), "date": metadata.get("publication_date") or item.get("created"),
+            "doi": f"https://doi.org/{doi}" if doi else None,
+            "url": item.get("links", {}).get("html") or item.get("doi_url"),
+            "venue": metadata.get("resource_type", {}).get("title"),
+            "license": (metadata.get("license") or {}).get("id"),
+            "license_status": "NOT_ASSESSED",
+            "topic_match_query": query,
+        })
+    return rows
+
+
 def search_hf_datasets(query: str, limit: int) -> list[dict[str, Any]]:
     params = urllib.parse.urlencode({"search": query, "sort": "lastModified", "direction": "-1", "limit": limit})
     payload = get_json(f"{HF_DATASETS}?{params}")
@@ -109,7 +182,12 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
     errors: list[dict[str, str]] = []
     jobs = [(topic_id, query) for topic_id in topics for query in TOPICS[topic_id]["queries"]]
     for topic_id, query in jobs:
-        for kind, fn in (("papers", search_openalex), ("datasets", search_hf_datasets)):
+        source_jobs = [
+            ("papers", search_openalex), ("papers", search_crossref),
+            ("datasets", search_hf_datasets), ("datasets", search_datacite),
+            ("datasets", search_zenodo),
+        ]
+        for kind, fn in source_jobs:
             if source not in ("all", kind):
                 continue
             try:
@@ -136,11 +214,11 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
     records = sorted(found.values(), key=lambda r: (r.get("date") or ""), reverse=True)
     generated = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     report = {
-        "schema_version": "1.0", "generated_at_utc": generated,
+        "schema_version": "1.1", "generated_at_utc": generated,\n        "source_catalog": ["OpenAlex", "Crossref", "Hugging Face Datasets", "DataCite", "Zenodo"],
         "source_mode": source, "topic_ids": topics,
         "records_returned": len(records), "records": records, "errors": errors,
         "interpretation": {
-            "scope": "Search-based metadata discovery; not exhaustive.",
+            "scope": "Search-based metadata discovery across five public catalogs; not exhaustive. Aggregators may index overlapping records.",
             "rights": "A missing or displayed licence is not legal approval. Verify dataset files, terms, commercial use, AI-training rights, privacy and provenance independently.",
             "novelty": "Search results are prior-art leads only. No automatic novelty or non-duplication decision.",
             "downloads": "No dataset files, model weights, papers or third-party code are downloaded.",
@@ -168,7 +246,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="artifacts/research-source-watch")
     parser.add_argument("--limit", type=int, default=10)
-    parser.add_argument("--source", choices=["all", "papers", "datasets"], default="all")
+    parser.add_argument("--source", choices=["all", "papers", "datasets"], default="all",\n                        help="Search OpenAlex + Crossref for papers; Hugging Face Datasets + DataCite + Zenodo for dataset records.")
     parser.add_argument("--topic", action="append", choices=sorted(TOPICS))
     args = parser.parse_args()
     result = run(Path(args.out), args.limit, args.source, args.topic)
