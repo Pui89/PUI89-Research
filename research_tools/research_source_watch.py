@@ -204,17 +204,49 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
         if source == "all" or source == kind
     ]
 
-    def fetch(task: tuple[str, str, str, str, Any]) -> tuple[str, str, str, list[dict[str, Any]] | None, str | None]:
+    endpoint_by_catalog = {
+        "OpenAlex": OPENALEX,
+        "Crossref": "https://api.crossref.org/works",
+        "Hugging Face Datasets": HF_DATASETS,
+        "DataCite": "https://api.datacite.org/dois",
+        "Zenodo": "https://zenodo.org/api/records/",
+    }
+
+    def fetch(task: tuple[str, str, str, str, Any]) -> tuple[str, str, str, list[dict[str, Any]] | None, str | None, dict[str, Any]]:
         topic_id, query, kind, catalog, fn = task
+        started = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
         try:
-            return topic_id, query, catalog, fn(query, limit), None
-        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-            return topic_id, query, catalog, None, f"{type(exc).__name__}: {exc}"
+            rows = fn(query, limit)
+            log = {
+                "topic_id": topic_id, "catalog": catalog, "query": query,
+                "endpoint": endpoint_by_catalog[catalog], "requested_limit": limit,
+                "search_started_at_utc": started, "status": "SUCCESS",
+                "result_count": len(rows), "error": None,
+                "filters_and_sort": {
+                    "OpenAlex": "sort=publication_date:desc",
+                    "Crossref": "sort=published;order=desc",
+                    "Hugging Face Datasets": "sort=lastModified;direction=-1",
+                    "DataCite": "sort=-published",
+                    "Zenodo": "sort=mostrecent",
+                }[catalog],
+            }
+            return topic_id, query, catalog, rows, None, log
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
+            log = {
+                "topic_id": topic_id, "catalog": catalog, "query": query,
+                "endpoint": endpoint_by_catalog[catalog], "requested_limit": limit,
+                "search_started_at_utc": started, "status": "ERROR",
+                "result_count": 0, "error": error, "filters_and_sort": None,
+            }
+            return topic_id, query, catalog, None, error, log
 
     found: dict[tuple[str, str], dict[str, Any]] = {}
     errors: list[dict[str, str]] = []
+    search_log: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="pui89-source") as pool:
-        for topic_id, query, catalog, rows, error in pool.map(fetch, tasks):
+        for topic_id, query, catalog, rows, error, log_entry in pool.map(fetch, tasks):
+            search_log.append(log_entry)
             if error is not None:
                 errors.append({"topic_id": topic_id, "source": catalog,
                                "query": query, "error": error})
@@ -244,6 +276,7 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
         "source_mode": source, "topic_ids": topics,
         "workers": workers, "requests_attempted": len(tasks),
         "records_returned": len(records), "records": records, "errors": errors,
+        "search_log": search_log, "successful_searches": sum(1 for x in search_log if x["status"] == "SUCCESS"),
         "interpretation": {
             "scope": "Search-based metadata discovery across five public catalogs; not exhaustive. Aggregators may index overlapping records.",
             "rights": "A missing or displayed licence is not legal approval. Verify dataset files, terms, commercial use, AI-training rights, privacy and provenance independently.",
