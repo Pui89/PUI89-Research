@@ -351,7 +351,7 @@ def generate_motion_dataset(
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     rows = [simulate_motion_scenario(name, duration_s, time_step_s, radius_m) for name in scenarios]
-    payload = "".join(json.dumps(row, sort_keys=True, allow_nan=False) + "\\n" for row in rows).encode()
+    payload = "".join(json.dumps(row, sort_keys=True, allow_nan=False) + "\n" for row in rows).encode()
     data_path = out / "nomad_n02_motion_geometry.jsonl"
     data_path.write_bytes(payload)
     manifest = {
@@ -369,7 +369,7 @@ def generate_motion_dataset(
         "training_authorized": False,
         "physical_validation": False,
     }
-    manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + "\\n").encode()
+    manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
     (out / "motion_manifest.json").write_bytes(manifest_bytes)
     return {**manifest, "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
             "output_dir": str(out)}
