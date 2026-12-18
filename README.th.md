@@ -152,11 +152,9 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
 
-## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 12 เรื่อง (6 ผลิตภัณฑ์ × 2 เรื่อง)
+## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 11 เรื่อง (6 ผลิตภัณฑ์)
 
-ทะเบียนนี้ยึดรหัสและชื่อหัวข้อภาษาอังกฤษตาม [กรอบหัวข้อวิจัย Q1 จำนวน 11 หัวข้อ (ภาษาไทย)](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.th.md) เป็นชื่ออ้างอิงร่วม เพื่อให้ README และกรอบภาษาไทยใช้ชื่อเดียวกัน ส่วน [กรอบภาษาอังกฤษ](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) เป็นเอกสารคู่ภาษาอังกฤษที่ต้องรักษารหัสหัวข้อให้ตรงกัน
-
-| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
+ทะเบียนนี้ยึด [Canonical 11-Topic Registry](docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) เป็นแหล่งข้อมูลหลัก โดย AI NOMAD มีหัวข้อที่ใช้งานอยู่เพียง N01\n\n| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
 |---|---|---|
 | C01 | Coconut Harvest AI | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features |
 | C02 | Coconut Harvest AI | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization |
@@ -171,7 +169,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
 | M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
 
-**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน N02 ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษได้รับการปรับให้ตรงกันแล้ว
+**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ AI NOMAD มี N01 เป็นหัวข้อวิจัยที่ใช้งานอยู่เพียงหัวข้อเดียว
 
 ชื่อหัวข้อเป็นชื่ออ้างอิงของ candidate studies ไม่ใช่หลักฐานว่ามีการส่งหัวข้อทั้งหมดให้นักวิชาการแล้ว และไม่ใช่การยืนยันความใหม่ ผลทดลอง หรือความพร้อมตีพิมพ์ Q1
 
