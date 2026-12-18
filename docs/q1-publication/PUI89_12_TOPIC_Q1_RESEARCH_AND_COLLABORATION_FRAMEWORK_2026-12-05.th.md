@@ -1,3 +1,5 @@
+> **ประกาศปรับขอบเขต H01 (19 ธันวาคม 2026):** เอกสารนี้เป็นเอกสารวางแผนรุ่นเก่า ส่วน H01 ที่กล่าวถึงการประเมิน Occupancy/Identity-free/Privacy ไม่ใช่ขอบเขตวิจัยปัจจุบันแล้ว ให้ใช้ H01 `Adaptive Household Activity and Appliance-State Estimation` ตามทะเบียน Canonical 11 หัวข้อและบันทึกเปลี่ยนขอบเขตฉบับใหม่ ส่วนเก่าในเอกสารนี้เป็นข้อมูลย้อนหลังเท่านั้น ห้ามใช้เป็นข้อกำหนดการทดลองหรือ Ground Truth ปัจจุบัน
+
 > **CANONICAL SCOPE NOTICE — 19 December 2026:** This document was created under an earlier 12-topic portfolio and is retained as a historical planning artifact. The current portfolio is **11 active research topics across six products**. **N02 is RETIRED, has no replacement, and must not be included in current planning, labels, experiments or manuscripts.** Shared AI Core is infrastructure, not a research topic. If any ID, title, product mapping, scope, ground-truth rule or count here conflicts with the [Canonical 11-Topic Registry](PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md), the registry takes precedence. This notice does not establish implementation, testing, novelty clearance or validation.
 
 ---
