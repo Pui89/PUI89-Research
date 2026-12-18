@@ -109,11 +109,11 @@ The implementation uses only the Python standard library. It is a research proto
 
 | Metric | Raw sensor baseline | Compensated candidate |
 |---|---:|---:|
-| Ambient-temperature MAE | 0.2641 °C | 0.2342 °C |
-| External warm-event F1 | 0.9923 | 1.0000 |
+| Ambient-temperature MAE | 1.7931 °C | 0.2342 °C |
+| External warm-event F1 | 0.6940 | 1.0000 |
 | Coverage | 98.33% | 98.11% |
 
-These numbers are a smoke-test result from a deliberately simple synthetic generator. The generator and estimator share the same assumed response equations and parameters, so the result is optimistic and does not establish real-world accuracy, robustness, novelty or product safety. It is not a publication result.
+The synthetic self-heating proxy uses a deliberately selected coefficient of 0.45 °C/W; it is not a measured component parameter. These numbers are a smoke-test result from a deliberately simple synthetic generator. The generator and estimator share the same assumed response equations and parameters, so the result is optimistic and does not establish real-world accuracy, robustness, novelty or product safety. It is not a publication result.
 
 ## 8. Required next experiments
 
