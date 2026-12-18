@@ -302,3 +302,9 @@ Tiny-model flags are heuristic, not a verified deployment-size assessment. The w
 ## Research design approval gate
 
 - [PUI89 G2 Research Design Approval Gate](docs/q1-publication/PUI89_G2_RESEARCH_DESIGN_APPROVAL_GATE_20261219.md) — fail-closed, machine-readable design approval for all 11 active topics; G1 PASS and explicit evidence-backed human approval are required before research-scale synthetic generation or training. The checker is read-only.
+
+## Q1 novelty and design gates
+
+- [PUI89 G1 Parallel Novelty Audit](docs/q1-publication/PUI89_G1_PARALLEL_NOVELTY_AUDIT_20261219.md) — evidence checklist and parallel audit process for all 11 canonical topics; no automatic novelty PASS.
+- [PUI89 G1 Audit Register](docs/q1-publication/PUI89_G1_PARALLEL_AUDIT_REGISTER_20261219.json) — per-topic search, closest-work, patent, claim-mapping and independent-review evidence slots.
+- [PUI89 G2 Research Design Approval Gate](docs/q1-publication/PUI89_G2_RESEARCH_DESIGN_APPROVAL_GATE_20261219.md) — design approval after G1 PASS; synthetic research-scale generation and training remain blocked until explicit approval.
