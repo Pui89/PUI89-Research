@@ -22,6 +22,7 @@ def simulate_fault_aware_temporal_observability(
     dropout_intervals: dict[str, tuple[dict[str, float], ...]] | None = None,
     clock_models: dict[str, dict[str, float]] | None = None,
     future_timestamp_tolerance_s: float = 0.02,
+    objects: tuple[dict[str, Any], ...] = DEFAULT_OBJECTS,
 ) -> dict[str, Any]:
     """Add deterministic dropout and affine clock offset/drift to N02 temporal geometry.
 
@@ -40,6 +41,7 @@ def simulate_fault_aware_temporal_observability(
         sensor_latency_s=sensor_latency_s,
         max_latency_s=max_latency_s,
         moving_occluders=(),
+        objects=objects,
     )
     dropouts = dropout_intervals or {}
     clocks = clock_models or {}
