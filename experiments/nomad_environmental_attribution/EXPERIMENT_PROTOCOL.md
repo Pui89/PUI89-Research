@@ -86,8 +86,8 @@ Stop or redesign if:
 | Transparent rule baseline | IMPLEMENTED (code committed; execution not yet verified) |
 | JSONL output and metrics | IMPLEMENTED (code committed; execution not yet verified) |
 | Unit tests | IMPLEMENTED (code committed; not run) |
-| Episode-level split utility | NOT IMPLEMENTED |
-| B0/B1/B2 separate baselines | NOT IMPLEMENTED |
+| Episode-level split utility | IMPLEMENTED (deterministic scenario_id manifest; runtime not yet verified) |
+| B0/B1/B2 separate baselines | IMPLEMENTED (transparent hand-authored rules; runtime not yet verified) |
 | Adaptive sampling / energy budget | NOT IMPLEMENTED |
 | Physical sensor model calibration | NOT IMPLEMENTED |
 | Real-world data collection | NOT APPROVED / NOT IMPLEMENTED |
@@ -102,3 +102,13 @@ Stop or redesign if:
 4. Add temporal sequences and explicit event onset/offset.
 5. Add adaptive sampling simulation with an explicit sample/compute budget; do not claim measured energy.
 6. Reassess G1 against the closest gas-in-motion publication and baggage patent claims before expanding the scientific claim.
+
+
+## 11. Added comparison implementation (code state only)
+
+- Added `src/baselines.py` with B0 raw threshold, B1 paired-channel, B2 motion-conditioned, and B3 fault-aware rules.
+- Added `src/split.py` with deterministic SHA-256 episode assignment (70/15/15 buckets), a frozen JSON manifest, and a fail-closed check that all three partitions exist.
+- Added `src/compare.py` to evaluate every baseline on train, validation and test partitions using macro recall, false environmental attribution on motion-artifact episodes, missed supported environmental-event rate, and confusion matrices.
+- Extended unit tests for deterministic split generation, registered baselines, frozen-manifest comparison, and rejection of an unlisted episode.
+- Important: all four baselines are manually authored rules; no training or tuning procedure is implemented. The split utility is a reproducibility/leakage-control scaffold, not evidence of model generalization.
+- Runtime execution, test results, independent review, physical calibration and novelty clearance remain NOT YET VERIFIED.
