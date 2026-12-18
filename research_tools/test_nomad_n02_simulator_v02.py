@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from nomad_n02_simulator_v02 import (
-    DEFAULT_SCENARIOS, generate_dataset, simulate_scenario,
+    DEFAULT_SCENARIOS, generate_dataset, simulate_scenario, _inside_sensor_fov,
 )
 
 
@@ -31,6 +31,39 @@ class N02SimulatorV02Tests(unittest.TestCase):
             self.assertLessEqual(
                 result["energy_model"]["modeled_cost_mj_per_frame"], budget + 1e-9
             )
+
+    def test_front_camera_uses_actual_120_degree_fov(self):
+        self.assertTrue(_inside_sensor_fov("CAM_FRONT", 0.0))
+        self.assertTrue(_inside_sensor_fov("CAM_FRONT", 60.0))
+        self.assertFalse(_inside_sensor_fov("CAM_FRONT", 60.1))
+        self.assertFalse(_inside_sensor_fov("CAM_FRONT", 90.0))
+        self.assertFalse(_inside_sensor_fov("CAM_FRONT", -90.0))
+
+    def test_zero_energy_budget_produces_unknown_attribution(self):
+        result = simulate_scenario(
+            "moving_luggage", energy_budget_mj_per_frame=0.0
+        )
+        self.assertEqual(result["energy_model"]["selected_sensors"], [])
+        self.assertEqual(result["energy_model"]["modeled_cost_mj_per_frame"], 0.0)
+        self.assertTrue(all(
+            frame["attribution"]["state"] == "UNKNOWN"
+            and frame["sensor_evidence"] == []
+            for frame in result["frames"]
+        ))
+
+    def test_timestamp_interval_records_full_interval_sampling(self):
+        result = simulate_scenario(
+            "clock_uncertainty", timestamp_uncertainty_s=0.18
+        )
+        entries = [
+            evidence
+            for frame in result["frames"]
+            for evidence in frame["sensor_evidence"]
+            if "interval_sample_count" in evidence
+        ]
+        self.assertTrue(entries)
+        self.assertTrue(all(e["interval_sample_count"] > 1 for e in entries))
+        self.assertTrue(all(e["interval_max_step_s"] == 0.01 for e in entries))
 
     def test_camera_dropout_is_explicit_unknown_evidence(self):
         result = simulate_scenario("camera_dropout")
