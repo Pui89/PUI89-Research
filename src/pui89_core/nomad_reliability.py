@@ -11,7 +11,7 @@ import json
 import math
 from typing import Any
 
-from .nomad_faults import simulate_fault_aware_temporal_observability
+from .nomad_faults import simulate_fault_aware_temporal_observability\nfrom .nomad_temporal import DEFAULT_OBJECTS
 
 HEALTH_STATES = {"HEALTHY", "DEGRADED", "FAILED", "UNKNOWN"}
 
