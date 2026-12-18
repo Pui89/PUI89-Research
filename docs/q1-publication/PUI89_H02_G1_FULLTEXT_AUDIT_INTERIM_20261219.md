@@ -140,3 +140,37 @@ The publisher article page exposes the problem formulation and method descriptio
 - SAFE bibliographic record (secondary; not a replacement for publisher full text): https://eurekamag.com/research/110/873/110873776.php
 - CLF author code repository: https://github.com/Farbod-Siahkali/Conformal-prediction-based-multi-sensor-classification
 - CLF publisher article: https://www.sciencedirect.com/science/article/abs/pii/S0925231226005795
+
+
+## 10. Follow-up license and source-access audit (19 Dec 2026)
+
+### CLF repository license check
+
+The author repository README was fetched directly from GitHub. It identifies the project and paper, describes the experiment folders (synthetic correlated views, CIFAR-10, CIFAR-100 and MELD), and lists Python/PyTorch plus NumPy, SciPy, pandas, scikit-learn and matplotlib as typical requirements.
+
+A direct GitHub contents lookup returned **404 / not found** for each conventional root license filename checked: `LICENSE`, `LICENSE.md`, `LICENSE.txt` and `COPYING`. This establishes only that no license file was found at those root paths; it does not prove that no license exists elsewhere or that the repository is legally unusable. However, no explicit open-source license or permission for commercial use, modification, redistribution or AI-training reuse has been established.
+
+**Reuse decision: HOLD / DO NOT COPY OR ADAPT CODE.** Public visibility is not a reuse license. No code was downloaded, executed, trained, or incorporated into PUI89. No exact source commit, dependency lockfile, transitive dependency provenance, runtime or compute budget has been verified. README requirements indicate a PyTorch-based experiment stack, but do not establish that the experiments can run within PUI89's zero-cost constraints.
+
+### SAFE full-text access check
+
+Additional searches using the exact DOI/title, conference program and author publication listings found the official IEEE Xplore abstract record and conference-program confirmation of the paper and author list, but no openly accessible author manuscript or supplementary PDF. SAFE therefore remains **ABSTRACT-LEVEL ONLY** in this audit. No full-text methodological claims are added.
+
+### Updated reproducibility and rights status
+
+| Item | Result | Evidence boundary |
+|---|---|---|
+| CLF README | FETCHED | Repository description and declared typical dependencies reviewed. |
+| CLF license | NOT ESTABLISHED | Four conventional root license paths returned 404; no reuse permission inferred. |
+| CLF code | NOT REVIEWED / NOT DOWNLOADED / NOT EXECUTED | No source files or commit-level review. |
+| CLF zero-cost feasibility | NOT VERIFIED | Requirements list is not a runtime or resource measurement. |
+| SAFE full text | NOT ACCESSIBLE | IEEE record and conference program found; no full paper inspected. |
+
+### Gate decision
+
+- G1 novelty: **HIGH COLLISION RISK / HOLD — IN PROGRESS**.
+- G2 rights: **HOLD** for any CLF code reuse; no dataset/model rights review has been approved.
+- Model implementation/training: **BLOCKED**.
+- Q1 readiness: **NOT APPROVED**.
+
+The narrow joint hazard-source / sensor-health decision hypothesis remains unproven. The next defensible step is to complete a claim-level comparison from accessible primary sources and patent records, and seek a lawful copy of SAFE through an openly posted author manuscript or institutional repository. Do not treat a repository's public visibility, or an unavailable paper, as permission or as evidence of novelty.
