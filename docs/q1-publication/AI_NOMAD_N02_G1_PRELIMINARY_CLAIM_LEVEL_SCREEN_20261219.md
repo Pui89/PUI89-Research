@@ -121,3 +121,114 @@ Even this narrowed version remains **HOLD** pending a broader, claim-level revie
 - Patent status and legal effect require official-register verification and qualified patent counsel.
 - This document is not legal advice and makes no freedom-to-operate determination.
 - No source reviewed here proves that N02 is novel or non-novel in the legal sense; the supported conclusion is that the broad proposed framing has substantial prior-art collision and must remain on HOLD.
+
+
+---
+
+# 8. Expanded screening pass — 19 December 2026
+
+**Screening sample:** 30 distinct public documents / literature records, grouped below by patent families where appropriate. This is an expanded discovery and abstract/claim-level triage, not a completed systematic review. Several documents are recent applications and their claim scope/status must be checked in official registers. Search-result records can contain translation, indexing and family-duplication errors.
+
+## 8.1 Patent and technical-disclosure sample (20 records)
+
+| # | Document | Relevant disclosure observed in public record | Collision relevance |
+|---:|---|---|---|
+| 1 | US20260010185A1 — Device and method for sensing and processing land transport environment of vehicle | Inertial cargo-impact sensing; temperature-change cause analysis including external environment vs transporter intervention | VERY HIGH |
+| 2 | WO2026215760A1 / WO2026215760A4 — Cargo asset tracking and management system (same family; count once) | Cargo temperature, humidity, pressure, vibration; cross-sensor compensation / drift correction; adaptive duty cycling and power states | VERY HIGH |
+| 3 | CN110367665A / CN110367665B — Intelligent luggage case with environment sensing function (same family; count once) | Smart suitcase with temperature, humidity, VOC, pressure/noise/PM sensing, battery and threshold alerts | HIGH |
+| 4 | US20250049327A1 — Electronic device and temperature measurement method using the same | IMU motion conditions temperature-sensor activation / measurement | MEDIUM |
+| 5 | US20200025788A1 / US11156630B2 — Integrated tamper detection system and methods (same family; count once) | Consumer article including luggage; IMU, low-power accelerometer and environmental temperature/pressure/humidity sensors | HIGH |
+| 6 | CN204836239U — Smart suitcase with environmental sensors | Luggage-mounted environmental sensor and user-terminal reporting | HIGH |
+| 7 | EP2737820B1 — Luggage article with display and communication system | Luggage records temperature, acceleration, gyration, pressure and humidity to review unusual occurrences; powered system | HIGH |
+| 8 | JP2024103297A — Package and transportation method thereof | Luggage/container sensor records environmental information with time and/or position; includes temperature, angle, acceleration, humidity, pressure, vibration and motion | HIGH |
+| 9 | CN112684730A — Intelligent monitoring system for storage, transportation and packaging box environment | Low-power controller; periodic temperature/humidity capture; vibration-triggered sensing; time-sharing power to storage | HIGH |
+| 10 | CN104406630A — Real-time state monitoring and tracking device for articles transportation | Temperature, humidity, GPS and acceleration; derives movement state and records/transmits transport measurements | HIGH |
+| 11 | CN112762991A — Cargo transportation process state monitoring equipment and method | Inertial acceleration + temperature/humidity sensors for cargo-transport anomaly and vibration/temperature alerts | HIGH |
+| 12 | US20080129490A1 — Apparatus and method for real-time validation of cargo quality for logistics applications | Cargo-in-transit condition monitoring with shock/vibration, temperature, humidity and other sensors | MEDIUM-HIGH |
+| 13 | WO2024014193A1 — Mobile terminal | Baggage-management device includes acceleration, pressure, temperature, humidity and illuminance sensing | HIGH |
+| 14 | US20240427029A1 — Position estimation device, cargo management device, and cargo monitoring system | Cargo motion/vibration sensing combined with temperature, humidity, pressure and illuminance for transport status | HIGH |
+| 15 | CN120447650A / CN120447650B — Sensor data processing method, robot control method and device (same family; count once) | Environmental compensation and motion/time compensation of sensor data; vibration and speed-related timing errors | HIGH for generic compensation |
+| 16 | CN122288550A — Cargo track anomaly processing method based on IoT | GNSS, multi-axis IMU, temperature/humidity/pressure, vehicle state, timestamp alignment and Kalman filtering | HIGH |
+| 17 | CN121980360B — Method for monitoring container transportation status based on multi-parameter sensing | Unified time reference, asynchronous sensor resampling, IMU and temperature/humidity, sensor response time constants, resource control | VERY HIGH for time/response/energy framing |
+| 18 | CN119398645A — Transportation agent intelligent cargo tracking method, device and equipment | Timestamp synchronization, interpolation, GPS/IMU alignment, Kalman fusion with temperature/humidity/acceleration/pressure | HIGH |
+| 19 | CN119918563A — Multi-airport luggage full-process tracking method and system | Luggage environmental prediction using temperature, humidity and vibration; adjusts sensor collection frequency | HIGH |
+| 20 | CN121329261A — Multifunctional goods tracking method based on RFID | Synchronous temperature/humidity/three-axis vibration acquisition, time-stamped fusion, interference suppression and dynamic query intervals | VERY HIGH |
+
+## 8.2 Additional patent records screened for adjacent claim elements
+
+These records were included in the 30-record discovery sample but are not counted as additional unique families where a family relationship or overlapping disclosure is apparent.
+
+| # | Document | Relevant disclosure observed | Relevance |
+|---:|---|---|---|
+| 21 | CN123175337A — Multi-modal sensor-based global robustness monitoring device for special goods | Cargo-mounted inertial sensing, vibration damping, repeatable mounting posture and cross-transport robustness | HIGH |
+| 22 | US12728968B2 / US20260008526A1 — Device and method for sensing/correcting marine transportation environment (same family; count once) | Ship inertial roll plus verification/correction of cargo temperature/humidity against route/location/ETA | HIGH |
+| 23 | US20170061710A1 — Motion compensation for on-board vehicle sensors | Estimates carrier motion and corrects sensor data based on motion | MEDIUM-HIGH for generic motion compensation |
+| 24 | CN120036572A — Intelligent sensing system and equipment for luggage case | Luggage temperature, humidity, weight and position sensing with connected management | HIGH |
+| 25 | CN118894213A — Monitoring system | Cargo-compartment monitoring with IMU-derived measurements | MEDIUM |
+
+## 8.3 Research, standards-adjacent and technical literature sample (10 records)
+
+| # | Record | Relevant disclosure / result | Relevance |
+|---:|---|---|---|
+| 26 | Smidla & Simon (2013), “Accelerometer-Based Event Detector for Low-Power Applications,” Sensors, DOI 10.3390/s131013978 | Low-complexity accelerometer event detection and low-power operation | HIGH for low-power event detection |
+| 27 | “Low Power Operation of Temperature-Modulated Metal Oxide Semiconductor Gas Sensors” (2018), PMC5855511 | Continuous vs duty-cycled/on-demand sensor operation; power vs measurement-stability trade-off | MEDIUM-HIGH |
+| 28 | “Scheduling Sensor Duty Cycling Based on Event Detection Using Bi-Directional LSTM and Reinforcement Learning” (2020), PMC7583935 | Event-aware duty cycling in battery-powered sensor networks; missed-event risk during sleep | HIGH |
+| 29 | “Two-to-One Trigger Mechanism for Event-Based Environmental Sensing” (2025), PMC12251847 | Event-triggered environmental sampling and data reduction | MEDIUM-HIGH |
+| 30 | Ratti et al. (2026), “Towards reliable long-term environmental odour monitoring with electronic noses: compensation of humidity and sensor drift effects,” DOI 10.1016/j.jenvman.2026.130512 | Long-term environmental sensor humidity-interference and drift compensation | HIGH for drift compensation |
+| 31 | Reis (2026), “Low-Power Embedded Sensor Node for Real-Time Environmental Monitoring with On-Board Machine-Learning Inference,” Sensors 26(2), 703, DOI 10.3390/s26020703 | Low-power environmental monitoring with adaptive duty cycling and edge anomaly inference | HIGH |
+| 32 | “Physics-Referenced and Domain-Decoupled Monitoring of Chronic Temperature–Humidity Sensor Drift in Grain Storage” (2026), Sensors 26(22), 7111, DOI 10.3390/s26227111 | Physics-referenced drift monitoring; separates true environmental changes from sensor deviations | VERY HIGH for causal/physics-based drift separation |
+| 33 | “Environmental Monitoring for Smart Logistics: A Hybrid Mobile–Fixed Sensor Fusion Framework” (2026), Applied Sciences 16(15), 7524 | Mobile/fixed sensor fusion requires temporal alignment, spatial association, calibration and independent validation | HIGH |
+| 34 | “Multisource Port Inspection Sensor Fusion with Causal Representation Learning for Cross-Border Anomaly Monitoring” (2026), Sensors 26(13), 4142 | Causal representation learning for transport/port anomaly monitoring using temperature, humidity, vibration and event labels | HIGH |
+| 35 | “Uncertainty-Aware Online Extrinsic Calibration: A Conformal Prediction Approach” (WACV 2025) | Conformal uncertainty intervals for online sensor calibration | MEDIUM-HIGH for uncertainty/calibration methods |
+
+**Counting correction:** The table above contains 35 listed entries when adjacent records and literature are included. The minimum 20–30 discovery target is exceeded. Entries 2, 3, 5 and 22 each group related publication numbers as one family. This count is a discovery inventory, not 35 independently verified patent families.
+
+## 8.4 Revised claim-element collision matrix
+
+| Proposed differentiator | Expanded evidence | Result |
+|---|---|---|
+| Smart luggage environmental sensing | #3, #6–8, #24 | REJECT as novelty basis |
+| IMU / acceleration plus environmental channels in luggage/cargo | #1–3, #5, #10–14, #16–20 | REJECT as novelty basis |
+| Motion-based correction of sensor data | #1, #4, #15, #22–23 | REJECT as standalone novelty basis |
+| Temperature/humidity/vibration cross-sensor compensation | #2, #15, #30, #32 | REJECT as standalone novelty basis |
+| Low-power / adaptive duty-cycled environmental sensing | #2, #9, #27–29, #31 | REJECT as standalone novelty basis |
+| Asynchronous timestamp alignment / resampling in cargo sensor fusion | #16–17, #19–20, #33 | REJECT as standalone novelty basis |
+| Sensor lag / response-time modelling | #17, #27, #30 | CROWDED; no novelty established |
+| Distinguishing genuine exposure from motion artefacts and sensor faults under counterfactual interventions | Related pieces appear in #1, #15, #17, #22, #32–34 | OPEN BUT HIGH RISK; requires full-text and claim review |
+| Held-out joint shifts in payload × orientation × motion × exposure × sensor fault, with calibrated abstention and explicit energy frontier | No exact single disclosure established in this discovery pass | OPEN QUESTION ONLY; absence in search results is not evidence of novelty |
+
+## 8.5 Revised G1 decision
+
+**G1 = HOLD / HIGH COLLISION RISK.**
+
+The expanded discovery sample makes the broad N02 framing less defensible, not more. The combination of luggage/cargo environmental monitoring, inertial sensing, motion-aware interpretation, sensor compensation, asynchronous fusion and energy-aware sampling is already heavily represented.
+
+Do not approve a novelty claim based on:
+- a new combination of IMU and temperature/humidity sensors;
+- applying a generic Kalman filter or sensor-fusion model;
+- generic motion compensation;
+- threshold alarms or event-triggered duty cycling;
+- luggage-specific packaging of known cargo-monitoring techniques.
+
+A possible narrower research hypothesis remains to be investigated, not claimed as novel:
+
+> **Counterfactual identification of true environmental exposure versus motion- and response-dynamics-induced sensor artefacts under joint distribution shifts, with pre-registered selective prediction and a measured accuracy–latency–energy frontier.**
+
+For this to survive G1, a full review must establish that the claimed causal intervention design, event-level ground truth, joint-shift protocol and selective-risk/energy evaluation are not already disclosed in combination. If the full claim matrix shows that they are, reject N02 or redesign the research question materially.
+
+## 8.6 Next execution gate
+
+Before any full model implementation:
+1. Obtain and compare the full independent claims and relevant dependent claims for the closest patent families (#1–5, #15–20, #22).
+2. Verify family members, priority dates, publication dates and current legal status using official patent registers (USPTO, WIPO PATENTSCOPE, EPO Espacenet, CNIPA/J-PlatPat as applicable).
+3. Inspect full text and methods for the closest papers (#26–35); add DOI, dataset, experimental design and exact limitation/claim comparison.
+4. Search for prior work on causal sensor fault isolation, thermal/humidity response dynamics, selective classification under asynchronous sensor streams, and counterfactual domain generalization.
+5. Build a 20–30 **closest-document** claim chart with exact claim/paragraph/page references; this current 35-entry inventory is broad discovery, not yet a closest-document chart.
+6. Reassess G1 as PASS / CONDITIONAL-HOLD / REJECT. Only then freeze the revised title, contribution and implementation plan.
+
+## 8.7 Evidence limitations and origin policy
+
+- Patent search engines are discovery tools; verify authoritative text and legal status in official registers. This screen is not a legal opinion or freedom-to-operate analysis.
+- Some recent documents are application publications and may be pending, amended, or inaccurately indexed. Do not infer enforceable scope from a search snippet.
+- Chinese-origin documents are included as prior-art evidence only. This does not approve China-origin hardware, sensors, models, compute, cloud or platform dependencies for PUI89.
+- No source in this inventory proves novelty. No systematic review, independent legal review, or experimental validation has been completed.
