@@ -2,9 +2,9 @@
 
 ## 1. Purpose and boundary
 
-This framework maps two distinct candidate studies to each of PUI89's six active products (12 topics total). Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
+This framework maps 11 active research topics across PUI89's six products; topic allocation is product-specific. Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
 
-These are candidates, not 12 simultaneous experiments. Review literature and data feasibility across all topics in parallel, then advance a lead study when its evidence is ready. PUI89 may discover and lawfully intake genuine media from any country, including China, subject to privacy, provenance and explicit commercial AI-training rights. This media-origin neutrality does not change the separate exclusion on China-origin/China-controlled models, weights, software, tools, cloud, hardware, suppliers or technology partners. No paid services/purchases, Kaggle, or training on unclear/unapproved material. Follow the [PUI89 Q1 Research Quality and Publication Standard](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_Q1_RESEARCH_QUALITY_AND_PUBLICATION_STANDARD_V1.0.md); Q1 acceptance is never guaranteed.
+These are research candidates, not completed experiments. Review literature and data feasibility across all topics in parallel, then advance a lead study when its evidence is ready. PUI89 may discover and lawfully intake genuine media from any country, including China, subject to privacy, provenance and explicit commercial AI-training rights. This media-origin neutrality does not change the separate exclusion on China-origin/China-controlled models, weights, software, tools, cloud, hardware, suppliers or technology partners. No paid services/purchases, Kaggle, or training on unclear/unapproved material. Follow the [PUI89 Q1 Research Quality and Publication Standard](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_Q1_RESEARCH_QUALITY_AND_PUBLICATION_STANDARD_V1.0.md); Q1 acceptance is never guaranteed.
 
 ## 2. Twelve candidate topics
 
@@ -57,21 +57,15 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 - **Evaluation:** Geometric-navigation and fixed-threshold baselines; task completion, intervention, minimum clearance, near-miss/contact events, false safe-go decisions and recovery.
 - **Validation:** Separate simulation from physical results; independent layouts; human-factors/safety review. No enforcement or identity-recognition claims.
 
-### Product 4 — AI NOMAD (vertical four-wheel mobile assistant)
+### Product 4 — AI NOMAD (compact four-wheel mobile assistant)
 
-**N01 — Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant**
-- **Question:** Can wheel-terrain interaction models predict slip, traction loss and mobility degradation across surfaces, slopes and payloads?
-- **Candidate contribution:** Learn relationships between wheel/IMU/visual observations, terrain state and wheel response for a compact four-wheel platform.
-- **Evidence:** Rights-cleared or owner-generated synchronized wheel speed/current, IMU, visual/depth, payload, surface and route records; calibration and ground-truth protocol.
-- **Evaluation:** Kinematic/physics and conventional slip-estimator baselines; slip MAE/F1, odometry drift, traction-state classification, route completion and energy per distance.
-- **Validation:** Hold out routes, surfaces and payloads. Preserve the four-wheel architecture.
+**N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data**
+- **Question:** Can synchronized inertial and contact-sensor signals reconstruct luggage handling events and quantify impact exposure across payload, orientation and handling conditions?
+- **Candidate contribution:** A reproducible temporal event-reconstruction method with physics-derived labels and explicit uncertainty/UNKNOWN handling.
+- **Evidence:** Synthetic rigid-body simulator state, contact events/impulses, IMU signals, sensor transforms and deterministic event rules. Physical measurements remain separate.
+- **Evaluation:** Event Macro-F1, event boundary error, impact impulse error, calibration, UNKNOWN coverage, held-out payload/surface robustness and fault-injection results.
+- **Validation:** Episode- and configuration-disjoint tests, independent physical reference only if later collected. Impact exposure is not damage diagnosis.
 
-**N02 — Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots**
-- **Question:** Can a compact four-wheel robot identify unsafe or low-confidence terrain before committing to a route segment?
-- **Candidate contribution:** Joint traversability, obstacle and failure-risk estimation with calibrated abstention and safe-stop/human-review output.
-- **Evidence:** Stratified trails, grass, gravel, soil, slopes, wet/dry surfaces and route/session metadata; visual/depth and odometry where available; documented geometry and payload.
-- **Evaluation:** Visual-only, geometric/depth and conventional traversability baselines; traversability F1/AP, false-safe rate, stuck/slip events, route completion and edge latency.
-- **Validation:** Independent routes/sites and repeated controlled trials. Simulation is not field validation.
 
 ### Product 5 — PUI89 AI Global SUV (driver-assistance research only)
 
@@ -112,11 +106,10 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 | Coconut | C01 maturity assessment | C02 target localization/range | Independent measured references and calibrated depth/pose ground truth |
 | Sentinel | S01 terrain/slip | S02 balance/recovery | Instrumented quadruped trials and safety protocol |
 | AI HOME | H01 identity-free perception | H02 human-aware navigation | Privacy-reviewed common-area data and controlled trials |
-| NOMAD | N01 wheel-terrain interaction | N02 traversability/failure prediction | Four-wheel telemetry and route trials |
 | SUV | V01 temporal hazard world model | V02 evidence-conditioned self-challenge | Route-separated multimodal data and event labels |
 | Scooter | M01 flood hazard/depth | M02 action-conditioned hybrid world model | Safe rider-view data, measured depth and vehicle-state telemetry |
 
-The first topic in each pair is the recommended initial candidate. Do not run all 12 in parallel. Screen literature and feasibility across all candidates, then select one lead study with a genuine gap, lawful data access, measurable ground truth, a cost-free implementation path and feasible validation.
+The first topic in each pair is the recommended initial candidate. Do not run all 11 in parallel. Screen literature and feasibility across all candidates, then select one lead study with a genuine gap, lawful data access, measurable ground truth, a cost-free implementation path and feasible validation.
 
 ## 4. Academic collaboration and authorship
 
@@ -145,7 +138,7 @@ He should not be expected to acquire all data, run all experiments or guarantee 
 - Never list a person or institution as collaborator, supervisor or author without consent.
 
 ### First collaboration milestone
-Offer one bounded task, not all 12 topics at once: ask for review of a one-page brief on the strongest candidate, focusing on (a) research gap, (b) novelty against recent work, (c) methodology and (d) publication suitability. If interested, agree the next contribution and authorship expectations in writing.
+Offer one bounded task, not all 11 active topics at once: ask for review of a one-page brief on the strongest candidate, focusing on (a) research gap, (b) novelty against recent work, (c) methodology and (d) publication suitability. If interested, agree the next contribution and authorship expectations in writing.
 
 ## 5. Mandatory evidence gates for every topic
 
@@ -164,7 +157,7 @@ A Q1 target is not a guarantee. Never invent results, sample counts, novelty, ci
 | Workstream | Status |
 |---|---|
 | Twelve candidate topics mapped to six products | DOCUMENTED — PROPOSED |
-| Literature-gap confirmation for all 12 | NOT YET VERIFIED |
+| Literature-gap confirmation for all 11 | NOT YET VERIFIED |
 | Asset-level commercial + ML rights clearance | NOT YET VERIFIED |
 | Dataset acquisition and automatic label generation | NOT STARTED / NOT EVIDENCED |
 | Frozen train/validation/test splits | NOT STARTED |
@@ -174,15 +167,15 @@ A Q1 target is not a guarantee. Never invent results, sample counts, novelty, ci
 | Author order | NOT AGREED |
 | Q1 readiness or acceptance | NOT ESTABLISHED |
 
-**Next sequence:** literature screen all 12 → score feasibility/rights → choose one lead study → prepare one-page academic review brief → clear its data and freeze protocol → run a reproducible pilot only after all gates pass.
+**Next sequence:** literature screen all 11 → score feasibility/rights → choose one lead study → prepare one-page academic review brief → clear its data and freeze protocol → run a reproducible pilot only after all gates pass.
 
 ## 7. Governance and non-actions
 
 This framework does not download or approve datasets, grant licences, authorise paid services, purchase hardware, run training, claim physical validation, contact academics, send email, appoint co-authors, merge code or publish product claims. Continue to use feature branches and Draft PRs for review. Do not merge or deploy without explicit founder approval.
 
 
-## 7. PUI89 Automatic Label Generation Standard — all 12 topics
+## 7. PUI89 Automatic Label Generation Standard — all 11 active topics
 
 Mandatory across C01–M02: automatic labels only; no human annotation, manual correction, expert-created labels, model-generated pseudo-labels, clustering-derived pseudo-labels or invented ground truth. Use only (1) direct sensor measurements, (2) calibrated geometry, (3) deterministic rules, (4) physics-based constraints/models, and (5) traceable metadata/reference records. Record provenance, calibration, synchronization, formula/rule version, timestamp, uncertainty and eligibility for every label. Assign UNKNOWN/abstain when evidence is insufficient.
 
-Independent ground truth must come from a separately measured reference, traceable physical outcome or independently governed reference record. If absent, report repeatability/consistency only; do not claim accuracy or physical validity. See [PUI89 Automatic Label Generation Matrix — 12 Topics](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md).
+Independent ground truth must come from a separately measured reference, traceable physical outcome or independently governed reference record. If absent, report repeatability/consistency only; do not claim accuracy or physical validity. See [PUI89 Automatic Label Generation Matrix — 11 active topics](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md).

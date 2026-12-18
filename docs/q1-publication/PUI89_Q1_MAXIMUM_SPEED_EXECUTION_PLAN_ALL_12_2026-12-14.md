@@ -1,4 +1,4 @@
-# PUI89 Q1 Maximum-Speed Execution Plan — All 12 Topics
+# PUI89 Q1 Maximum-Speed Execution Plan — All 11 active topics
 
 **Decision:** Founder-approved Strategy A — MAXIMUM Q1 SPEED  
 **Approval date:** 2026-12-14  
@@ -7,12 +7,12 @@
 
 ## 1. Founder directive
 
-Execute all 12 canonical research topics in parallel. Preserve the approved research questions, product boundaries, evidence requirements and publication-integrity rules in the canonical [12-topic framework](PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md).
+Execute all 11 canonical research topics in parallel. Preserve the approved research questions, product boundaries, evidence requirements and publication-integrity rules in the canonical [11-topic framework](PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md).
 
 Strategy A changes the **work scheduling policy**, not the scientific scope or evidence standard:
 
-- Run independent literature, method-design, data-rights, baseline-engineering and manuscript-structure tasks concurrently across all 12 topics.
-- Do not wait for all 12 studies to finish before submitting a paper.
+- Run independent literature, method-design, data-rights, baseline-engineering and manuscript-structure tasks concurrently across all 11 active topics.
+- Do not wait for all 11 studies to finish before submitting a paper.
 - Advance and submit each paper independently as soon as that paper passes every applicable publication gate.
 - Reuse Shared AI Core infrastructure without pooling product-specific evidence or erasing topic-specific validation.
 - Keep blocked data, models and hardware isolated; continue unaffected work.
@@ -20,7 +20,7 @@ Strategy A changes the **work scheduling policy**, not the scientific scope or e
 
 **No guarantee:** Q1 acceptance cannot be guaranteed. Editorial fit, novelty, evidence quality, reviewer assessment and the journal's current category all affect the outcome.
 
-## 2. Canonical 12-topic execution matrix
+## 2. Canonical 11-topic execution matrix
 
 The IDs and approved study boundaries below follow the canonical topic framework. Proposed method upgrades are hypotheses to screen against current literature; they are not claims of novelty or adopted model choices.
 
@@ -33,7 +33,6 @@ The IDs and approved study boundaries below follow the canonical topic framework
 | H01 | AI HOME — privacy-preserving identity-free common-area perception | Identity-minimised representations; task-specific occupancy/obstacle perception; privacy leakage testing | Lawful, privacy-reviewed common-area evidence; documented legal basis/consent, minimisation, retention and access controls |
 | H02 | AI HOME — uncertainty-aware human-aware indoor navigation and safe-hold | Dynamic occupancy/free-space estimation; uncertainty-aware risk policy; safe-hold under ambiguity | Repeatable simulation and separately reported controlled physical trials; layout and sensor-dropout records; clearance and intervention evidence |
 | N01 | AI NOMAD — adaptive wheel–terrain interaction | Physics-informed slip/traction estimation; wheel–IMU–visual fusion; payload-conditioned models | Synchronized wheel speed/current, IMU, visual/depth, payload and surface measurements; calibration |
-| N02 | AI NOMAD — traversability and mobility-failure prediction | Predictive route-segment risk; geometric traversability; calibrated abstention and safe-stop | Stratified route/surface/payload records; independently recorded stuck/slip outcomes; held-out routes/sites |
 | V01 | AI Global SUV — multimodal temporal road-hazard world modelling | Temporal sensor fusion; evidence provenance; short-horizon hazard forecasting; uncertainty calibration | Rights-cleared route/drive-separated data; sensor metadata; independently recorded hazard events and measured water depth where claimed |
 | V02 | AI Global SUV — ECHO-Safe evidence-conditioned hazard warnings | Evidence consistency challenges; sensor-conflict detection; OOD detection; calibrated abstention | Predefined challenge cases, hard negatives, sensor dropouts and route-separated hazard evidence |
 | M01 | Step-Through Scooter — multimodal flood-hazard perception and water-depth estimation | Rider-view geometry; calibrated depth estimation only when observable; uncertainty-aware UNKNOWN | Safe rider-view evidence; independent measured depth references; road/weather metadata; no dangerous flood riding |
@@ -45,7 +44,7 @@ The IDs and approved study boundaries below follow the canonical topic framework
 - **C02:** Non-climbing crane-like harvest-target localization; no physical harvesting-performance claim from offline perception alone.
 - **S01/S02:** General all-terrain inspection and quadruped stability only. No narcotics, X-ray or forensic-spectral scope.
 - **H01/H02:** Shared residential common areas; no face identification, resident profiling, enforcement or private-room surveillance.
-- **N01/N02:** Compact four-wheel mobile assistant; preserve the four-wheel architecture and distinguish it from AI HOME.
+- **N01:** Compact four-wheel mobile assistant; preserve the four-wheel architecture and distinguish it from AI HOME.
 - **V01/V02:** Driver-assistance/advisory research only; no autonomous steering, throttle or braking claims.
 - **M01/M02:** Petrol-primary, non-plug-in mild-hybrid scooter and advisory AI only; no autonomous steering, throttle or braking claims. The proposed 20 cm flood target is not validated evidence.
 
@@ -67,7 +66,7 @@ Each topic receives its own work record. The following packages run concurrently
 
 ## 4. Automatic-label and evidence rules
 
-These rules apply to all 12 topics and supersede any generic workflow that would rely on manual annotation or pseudo-labels:
+These rules apply to all 11 active topics and supersede any generic workflow that would rely on manual annotation or pseudo-labels:
 
 1. **Zero human annotation:** no manual boxes, masks, frame-by-frame classifications or hand-labelled training targets.
 2. **Zero pseudo-label ground truth:** model predictions, clustering outputs, teacher outputs and self-training predictions are not ground truth.
@@ -119,7 +118,7 @@ Q1 is a target classification, not a promise of acceptance. Quartiles are catego
 
 ## 7. Parallel scheduling and submission policy
 
-- All 12 topics enter WP1–WP5 concurrently.
+- All 11 active topics enter WP1–WP5 concurrently.
 - WP6–WP8 begin as soon as each topic has a lawful, technically feasible path; blocked data must not stop unrelated topics.
 - A topic may submit as soon as it passes G1–G12. It does not wait for the other 11.
 - Prioritise the next task by expected evidence gain, unblock value and reproducibility—not by ease of producing a positive result.
@@ -139,7 +138,6 @@ All topic-level tasks start as **NOT ASSESSED** until repository evidence is ins
 | H01 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |
 | H02 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |
 | N01 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |
-| N02 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |
 | V01 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |
 | V02 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |
 | M01 | NOT ASSESSED | NOT ASSESSED | NOT ASSESSED | SPECIFIED | NOT RUN | NOT READY |

@@ -80,7 +80,6 @@ The selection is provisional. Each lead paper must pass four initial tests befor
 | Coconut | **C02 — Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization** | Follow-on after maturity perception; needs calibrated depth/pose ground truth and arm/camera calibration |
 | Sentinel | **S02 — Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection** | Follow-on after terrain/slip state estimation; needs safe controlled perturbation trials and recovery-state labels |
 | AI HOME | **H02 — Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions** | Follow-on after identity-free perception; needs controlled navigation trials and human-factors review |
-| NOMAD | **N02 — Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots** | Follow-on after wheel-terrain modelling; needs stratified route data and mobility-failure labels |
 | SUV | **V02 — ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings** | Follow-on after temporal hazard modelling; needs predeclared evidence-conflict and hard-negative test cases |
 | Scooter | **M02 — Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers** | Follow-on after flood-hazard perception; needs synchronized rider input, vehicle-state telemetry and safe closed-course protocol |
 

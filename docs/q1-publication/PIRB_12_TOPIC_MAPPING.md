@@ -1,4 +1,4 @@
-# PIRB Mapping — All 12 Research Topics
+# PIRB Mapping — all 11 Research Topics
 **Version 0.1 | Proposed**
 
 PIRB is shared evaluation infrastructure, not another research topic. Every topic considers P1–P7. This mapping defines expected evidence, not completed tests or PASS results.
@@ -12,7 +12,6 @@ PIRB is shared evaluation infrastructure, not another research topic. Every topi
 | H01 Occupancy/environment | state F1/MAE | occupancy/sensor consistency | occupancy/nuisance changes | state calibration | motion/environment sensor faults | unseen room layouts | UNKNOWN; privacy audit |
 | H02 Home hazard | hazard precision/recall, lead time | event/physical-state consistency | leak/humidity/electrical scenarios | hazard calibration | sensor dropout/drift/conflict | unseen homes/events | uncertain alert/human handoff |
 | N01 Luggage condition | event F1/anomaly metrics | impact/motion consistency | impact/payload/handling | damage calibration | IMU/camera faults | unseen luggage/handling | abstain without damage evidence |
-| N02 Travel perception | scene/obstacle metrics | geometric/temporal consistency | context/occlusion/obstacle changes | confidence calibration | camera/motion faults | unseen terminals/routes | abstain; privacy audit |
 | V01 SUV road/water | hazard F1, depth MAE | road/water geometry | water/rain/visibility | depth/risk calibration | camera/depth/telemetry | unseen roads/weather | unknown hazard; advisory only |
 | V02 SUV multimodal risk | state/risk error | timing/transform/kinematics | sensor availability/environment | propagated uncertainty | delay/dropout/misalignment | unseen routes/weather/sensors | fail-closed abstention |
 | M01 Scooter flood | water IoU, depth MAE | road/water geometry | water/visibility/road | depth/risk calibration | camera/depth faults | unseen road/water | abstain if reference unobservable |

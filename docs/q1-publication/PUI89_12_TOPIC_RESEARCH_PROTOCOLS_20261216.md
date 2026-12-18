@@ -1,7 +1,7 @@
-# PUI89 — 12-Topic Research Protocols
+# PUI89 — 11-topic Research Protocols
 **Version:** 1.0  
 **Date:** 16 December 2026  
-**Portfolio:** 6 products × 2 primary topics = 12 research topics  
+**Portfolio:** 11 active research topics across six products; topic allocation is product-specific  
 **Research mode:** synthetic-first, zero-cost/local-first, evidence-gated
 
 ## 1. Shared research rules
@@ -299,7 +299,6 @@ Wheel speed only; wheel+IMU; wheel+motor current; full telemetry; with/without v
 ### Main risks / controls
 Slip equations differ by wheel configuration and operating regime. Publish the exact convention. Simulator contact/friction assumptions must be stress-tested. Do not claim real-world traction performance from simulation.
 
-## N02 — Traversability and Mobility-Failure Prediction
 
 **Research question:** Can terrain geometry, friction assumptions and vehicle state predict traversability and mobility failure while separating safe, risky and unknown terrain?
 
@@ -490,7 +489,7 @@ A simplified simulator may omit tyre dynamics, rider behaviour and road interact
 The order below maximizes reuse while preserving topic-specific validity.
 
 1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
-2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01/N02 wheel-terrain; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
+2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 wheel-terrain; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
 3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
 4. **Classical/physics baselines:** run before pretrained model candidates.
 5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
@@ -511,7 +510,7 @@ Each topic generator should emit:
 - `metrics.json` and `failure_cases/` for evaluation.
 
 ## Portfolio status at document creation
-All 12 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 12 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
+all 11 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 11 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
 
 ## Publication readiness checklist (per topic)
 - [ ] Research question and operational target fixed.
@@ -527,7 +526,7 @@ All 12 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean 
 - [ ] Independent validation and acceptance criteria passed.
 
 
-## PIRB — mandatory reliability evaluation for all 12 topics
+## PIRB — mandatory reliability evaluation for all 11 active topics
 
 PUI89 adopts the Physical Intelligence Reliability Benchmark (PIRB) as the shared evaluation protocol for all six products and twelve research topics. PIRB is not a new product or research topic. Every topic must consider P1 perception accuracy, P2 physical consistency, P3 counterfactual consistency, P4 uncertainty calibration, P5 fault tolerance, P6 generalization and P7 recovery/abstention. Applicability exclusions require written justification.
 
