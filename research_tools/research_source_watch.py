@@ -94,7 +94,7 @@ def search_crossref(query: str, limit: int) -> list[dict[str, Any]]:
         rows.append({
             "source": "Crossref", "record_id": doi or item.get("URL"),
             "title": titles[0] if titles else None,
-            "date": "-".join(str(x) for x in (item.get("published", {}).get("date-parts", [[]])[0] or [])),
+            "date": "-".join(str(x) for x in (((item.get("published") or {}).get("date-parts") or [[]])[0] or [])),
             "doi": f"https://doi.org/{doi}" if doi else None,
             "url": f"https://doi.org/{doi}" if doi else item.get("URL"),
             "venue": (item.get("container-title") or [None])[0],
@@ -143,7 +143,7 @@ def search_zenodo(query: str, limit: int) -> list[dict[str, Any]]:
             "source": "Zenodo", "record_id": str(item.get("id") or doi or ""),
             "title": metadata.get("title"), "date": metadata.get("publication_date") or item.get("created"),
             "doi": f"https://doi.org/{doi}" if doi else None,
-            "url": item.get("links", {}).get("html") or item.get("doi_url"),
+            "url": (item.get("links") or {}).get("html") or item.get("doi_url"),
             "venue": metadata.get("resource_type", {}).get("title"),
             "license": (metadata.get("license") or {}).get("id"),
             "license_status": "NOT_ASSESSED",
