@@ -156,7 +156,7 @@ Even this narrowed version remains **HOLD** pending a broader, claim-level revie
 
 ## 8.2 Additional patent records screened for adjacent claim elements
 
-These records were included in the 30-record discovery sample but are not counted as additional unique families where a family relationship or overlapping disclosure is apparent.
+These records extend the discovery inventory; they are listed separately from the 20 primary patent/technical disclosures above. Do not count related publication numbers as independent families.
 
 | # | Document | Relevant disclosure observed | Relevance |
 |---:|---|---|---|
