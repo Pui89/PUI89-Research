@@ -283,8 +283,6 @@ def simulate_motion_scenario(
     """Generate deterministic moving-object geometry; this does not simulate detection."""
     if scenario not in MOTION_PRESETS:
         raise ValueError(f"unknown motion scenario {scenario!r}; choose from {', '.join(MOTION_SCENARIOS)}")
-    if sensor_mode not in SCENARIOS:
-        raise ValueError(f"unknown sensor_mode {sensor_mode!r}; choose from {', '.join(SCENARIOS)}")
     if not math.isfinite(duration_s) or duration_s <= 0:
         raise ValueError("duration_s must be finite and > 0")
     if not math.isfinite(time_step_s) or time_step_s <= 0 or time_step_s > duration_s:
@@ -419,6 +417,8 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
     """Simulate several moving points and geometric contact proxies; never infer real-world risk."""
     if scenario not in MULTI_OBJECT_PRESETS:
         raise ValueError(f"unknown multi-object scenario {scenario!r}; choose from {', '.join(MULTI_OBJECT_SCENARIOS)}")
+    if sensor_mode not in SCENARIOS:
+        raise ValueError(f"unknown sensor_mode {sensor_mode!r}; choose from {', '.join(SCENARIOS)}")
     if not math.isfinite(duration_s) or duration_s <= 0:
         raise ValueError("duration_s must be finite and > 0")
     if not math.isfinite(time_step_s) or time_step_s <= 0 or time_step_s > duration_s:
