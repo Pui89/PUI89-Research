@@ -78,6 +78,9 @@ class ResearchSourceWatchTests(unittest.TestCase):
             self.assertEqual(result["successful_searches"], 4)
             import json
             report = json.loads((Path(tmp) / "latest.json").read_text(encoding="utf-8"))
+            latest_text = (Path(tmp) / "latest.json").read_text(encoding="utf-8")
+            self.assertTrue(latest_text.endswith("\n"))
+            self.assertFalse(latest_text.endswith("\\n"))
             self.assertEqual(len(report["search_log"]), 4)
             self.assertTrue(all(item["query"] for item in report["search_log"]))
             self.assertTrue(all(item["endpoint"] for item in report["search_log"]))
