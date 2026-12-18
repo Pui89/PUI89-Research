@@ -2,12 +2,12 @@
 
 
 
-**ประกาศขอบเขตหัวข้อวิจัย:** เอกสาร P01–P12 และขอบเขต N01/N02 แบบ Wheel–Terrain ที่ปรากฏในเอกสารเก่าเป็นข้อมูลประวัติ/ถูกยกเลิกสำหรับการวิจัย AI NOMAD ปัจจุบัน ให้ยึด [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) และ [Topic Migration and Legacy Archive Index](docs/q1-publication/PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md) เป็นแหล่งอ้างอิงหลัก
+**ประกาศขอบเขตหัวข้อวิจัย:** เอกสาร P01–P12 และขอบเขต N01 แบบ Wheel–Terrain ที่ปรากฏในเอกสารเก่าเป็นข้อมูลประวัติ/ถูกยกเลิกสำหรับการวิจัย AI NOMAD ปัจจุบัน ให้ยึด [Canonical 11-Topic Registry](docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) และ [Topic Migration and Legacy Archive Index](docs/q1-publication/PUI89_TOPIC_MIGRATION_AND_ARCHIVE_INDEX_20261217.md) เป็นแหล่งอ้างอิงหลัก
 
 
 
 
-**ขอบเขตหัวข้อวิจัยปัจจุบัน:** ให้ยึด [Canonical 12-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) เป็นแหล่งข้อมูลหลักสำหรับรหัสหัวข้อ ผลิตภัณฑ์ และขอบเขต Ground Truth โดยใช้ [Research Alignment Matrix](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) และ [Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) สำหรับการทดลอง เอกสาร P01–P12 และเอกสารก่อนวันที่ 17 ธันวาคม 2026 เป็นข้อมูลประวัติ ไม่ใช่ขอบเขตวิจัยปัจจุบัน
+**ขอบเขตหัวข้อวิจัยปัจจุบัน:** ให้ยึด [Canonical 11-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) เป็นแหล่งข้อมูลหลักสำหรับรหัสหัวข้อ ผลิตภัณฑ์ และขอบเขต Ground Truth โดยใช้ [Research Alignment Matrix](docs/q1-publication/PUI89_11_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) และ [Research Protocols](docs/q1-publication/PUI89_11_TOPIC_RESEARCH_PROTOCOLS_20261216.md) สำหรับการทดลอง เอกสาร P01–P12 และเอกสารก่อนวันที่ 17 ธันวาคม 2026 เป็นข้อมูลประวัติ ไม่ใช่ขอบเขตวิจัยปัจจุบัน
 
 **โครงการวิจัยอิสระ | English · ภาษาไทย**
 
@@ -170,13 +170,13 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
 | H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
 | N01 | AI NOMAD | Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant |
-| N02 | AI NOMAD | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots |
+| retired topic | AI NOMAD | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots |
 | V01 | PUI89 AI Global SUV | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
 | V02 | PUI89 AI Global SUV | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings |
 | M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
 | M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
 
-**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน N02 ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษได้รับการปรับให้ตรงกันแล้ว
+**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ ส่วน retired topic ใช้ชื่อที่ระบุไว้ในกรอบภาษาไทย; กรอบภาษาอังกฤษได้รับการปรับให้ตรงกันแล้ว
 
 ชื่อหัวข้อเป็นชื่ออ้างอิงของ candidate studies ไม่ใช่หลักฐานว่ามีการส่งหัวข้อทั้งหมดให้นักวิชาการแล้ว และไม่ใช่การยืนยันความใหม่ ผลทดลอง หรือความพร้อมตีพิมพ์ Q1
 
