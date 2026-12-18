@@ -55,7 +55,7 @@ def generate_synthetic_sequence(
     sensor: List[Optional[float]] = []
 
     tau_heat_s = 90.0
-    heat_gain_c_per_w = 0.055
+    heat_gain_c_per_w = 0.45
     heat_state = 0.0
     sensor_state = 22.0
     tau_sensor_s = 8.0
@@ -94,7 +94,7 @@ def attribute_environment(
     tau_sensor_s: float = 8.0,
     airflow_gain: float = 1.4,
     tau_heat_s: float = 90.0,
-    heat_gain_c_per_w: float = 0.055,
+    heat_gain_c_per_w: float = 0.45,
     baseline_temp_c: float = 22.0,
     event_threshold_c: float = 2.0,
     min_alpha: float = 0.06,
