@@ -23,8 +23,7 @@
 - **H02 — Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions:** ทดสอบการนำทางใกล้คน ประตู และสิ่งกีดขวาง พร้อม safe-hold เมื่อข้อมูลไม่ชัด ต้องแยก simulation จากการทดลองจริง ประเมิน task completion, intervention, minimum clearance, near-miss และ false safe-go
 
 ### 4) AI NOMAD — ผู้ช่วยเคลื่อนที่แนวตั้ง 4 ล้อ
-- **N01 — Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant:** เรียนรู้ปฏิสัมพันธ์ระหว่างล้อกับพื้นเพื่อทำนายการลื่นและแรงยึดเกาะ ต้องมี wheel speed/current, IMU, ภาพ/depth, น้ำหนักบรรทุกและข้อมูลพื้นผิว ประเมิน slip MAE/F1, odometry drift และ route completion
-- **N02 — Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots:** ประเมิน traversability และความเสี่ยงติดขัดก่อนเข้าสู่เส้นทาง ต้องมีข้อมูลหญ้า กรวด ดิน ทางลาด พื้นเปียก/แห้ง และ route metadata ประเมิน traversability F1/AP, false-safe rate, stuck/slip events และ edge latency รักษาสถาปัตยกรรมสี่ล้อ
+- **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data:** สร้างลำดับเหตุการณ์การยก เอียง ลาก วาง และกระแทกกระเป๋าจากข้อมูล IMU และเซนเซอร์สัมผัสที่ซิงโครไนซ์ โดยใช้สถานะ rigid-body simulator และ contact/impulse rules เป็น Automatic Ground Truth
 
 ### 5) PUI89 AI Global SUV — ระบบช่วยผู้ขับขี่
 - **V01 — Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence:** รวมข้อมูลถนนตามเวลาเพื่อคาดการณ์อันตรายและแจ้งเตือนผู้ขับขี่ ต้องมีข้อมูลหลายโมดัลที่มีสิทธิ์และแบ่งตามเส้นทาง/การขับ ประเมิน event recall, warning lead time, calibration และ false alerts ต่อชั่วโมง เป็นระบบเตือนเท่านั้น เป้าหมายลุยน้ำ 700 มม. ยังไม่ผ่านการยืนยัน
@@ -41,7 +40,7 @@
 | Coconut | C01 ลักษณะภายนอก/ข้อมูลตามเวลา | C02 ตำแหน่ง/ระยะ | ภาพจริง + measured visual features/rules; ไม่ใช้ human annotation หรือ pseudo-labels |
 | Sentinel | S01 terrain perception/traversability | S02 สมดุล/ฟื้นตัว | telemetry หุ่นยนต์สี่ขา |
 | AI HOME | H01 privacy perception | H02 indoor navigation | ข้อมูลพื้นที่ส่วนกลางที่ผ่านการตรวจ |
-| NOMAD | N01 wheel-terrain | N02 traversability | telemetry สี่ล้อและเส้นทาง |
+| NOMAD | N01 handling-event reconstruction | — | IMU/contact telemetry and simulator event states |
 | SUV | V01 temporal hazard | V02 ECHO-Safe | ข้อมูลหลายโมดัลแบ่งตามเส้นทาง |
 | Scooter | M01 flood perception | M02 hybrid world model | rider-view, ระดับน้ำจริง, vehicle-state |
 
@@ -139,8 +138,7 @@ The original execution rule remains: screen literature, feasibility, and rights,
 | S02 | simulator body state, angular velocity, joint state, foot-contact state และเหตุการณ์เสียสมดุลที่กำหนดจาก physics |
 | H01 | object/occupancy location, bounding geometry และ occlusion state จาก simulator; ห้าม identity labels |
 | H02 | agent/person positions, route geometry, clearance, collision และ safe-hold state จาก simulator |
-| N01 | wheel angular speed, body velocity, wheel radius และ slip ratio ที่คำนวณจาก simulator state |
-| N02 | terrain geometry, slope, friction/soil parameters และ mobility/failure state จาก physics constraints |
+| N01 | rigid-body state, contact events/impulses, orientation, acceleration/angular velocity และ deterministic handling-event rules |
 | V01 | object states, trajectories, time-to-collision และ hazard events จาก simulator state ที่กำหนดไว้ |
 | V02 | sensor availability, sensor noise/disagreement และ hazard state ที่รู้ค่าจากฉากจำลอง; label ความเพียงพอของหลักฐานต้องมาจากกฎที่ประกาศล่วงหน้า |
 | M01 | water-surface level, road geometry และ reference water depth จาก simulator |
@@ -174,8 +172,7 @@ The original execution rule remains: screen literature, feasibility, and rights,
 | S02 | temporal IMU/joint/contact encoder หรือ event predictor | event F1, warning lead time, recovery-state error |
 | H01 | identity-free detection/occupancy feature encoder | occupancy/obstacle metrics, privacy leakage |
 | H02 | perception encoder หรือ navigation/safe-hold policy component | task completion, minimum clearance, near-miss, false safe-go |
-| N01 | wheel/IMU time-series encoder หรือ slip estimator | slip MAE/F1, odometry drift |
-| N02 | terrain encoder หรือ mobility-risk predictor | traversability F1/AP, false-safe rate, stuck-event detection |
+| N01 | IMU/contact temporal event-reconstruction model | event Macro-F1, onset/boundary error, impact impulse error and UNKNOWN coverage |
 | V01 | multimodal temporal encoder หรือ hazard-event predictor | event recall, warning lead time, calibration, false alerts/hour |
 | V02 | evidence-fusion encoder หรือ abstention/decision component | unsupported-alert rate, missed-event rate, abstention coverage |
 | M01 | image/depth encoder, segmentation หรือ water-depth estimator | hazard precision/recall, depth MAE/RMSE, warning lead time |
@@ -213,8 +210,7 @@ LoRaWAN เป็นชั้นสื่อสาร IoT เสริม ไม
 | Sentinel | S02 | ส่ง event summary และ health alert หลัง local detection | Balance/recovery labels มาจาก synchronized simulator/hardware state; safety control ต้อง local real-time |
 | AI HOME | H01 | ส่ง occupancy/environment summaries และ sensor health โดยไม่ส่ง identity | ใช้ identity-free labels จาก geometry/occupancy state; ห้ามส่งภาพหรือข้อมูลระบุตัวบุคคล |
 | AI HOME | H02 | ส่ง device status และ non-sensitive navigation alerts | Navigation/safe-hold labels มาจาก simulator geometry/state; collision avoidance ต้อง local |
-| AI NOMAD | N01 | ส่ง wheel/IMU summary, battery และ mobility telemetry | Slip labels มาจาก wheel speed + body velocity + calibrated wheel radius หรือ simulator state |
-| AI NOMAD | N02 | ส่ง mobility-risk summary และสถานะติดขัด | Failure labels มาจาก physics/contact state และเหตุการณ์ที่วัดได้ |
+| AI NOMAD | N01 | ส่ง luggage handling-event sequence และ impact exposure summary | Labels มาจาก rigid-body simulator state, contact events/impulses และ deterministic event rules |
 | AI Global SUV | V01 | รับ/ส่ง road-infrastructure hazard alerts แบบข้อความสั้น | Vehicle perception ใช้ onboard sensors; LoRaWAN เป็นข้อมูลเสริม ไม่ใช่ ADAS safety channel |
 | AI Global SUV | V02 | รับ hazard evidence metadata และสถานะความพร้อมของ roadside sensors | Evidence sufficiency labels มาจากกฎล่วงหน้าและ known simulator hazard state |
 | Step-Through Scooter | M01 | รับระดับน้ำ/สถานะสถานีตรวจวัดจากจุดตรวจน้ำท่วม | Water-depth reference มาจาก calibrated gauge/simulator; ตรวจอายุข้อมูลและตำแหน่งสถานี |
