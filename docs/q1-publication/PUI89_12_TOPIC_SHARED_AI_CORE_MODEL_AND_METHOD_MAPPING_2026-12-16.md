@@ -17,7 +17,6 @@ PUI89 has six planned products and twelve research topics. Shared AI Core is com
 | AI HOME | H01 | Identity-free perception in common residential areas |
 | AI HOME | H02 | Uncertainty-aware human-aware indoor navigation and safe-hold |
 | AI NOMAD | N01 | Wheel-terrain interaction and slip estimation |
-| AI NOMAD | N02 | Traversability and mobility-failure prediction |
 | PUI89 AI Global SUV | V01 | Evidence-grounded uncertainty-aware multimodal temporal world modelling for road hazards |
 | PUI89 AI Global SUV | V02 | ECHO-Safe: evidence-conditioned self-challenging intelligence for reliable road-hazard warnings |
 | PUI89 AI Step-Through Scooter | M01 | Uncertainty-aware multimodal flood-hazard perception and water-depth estimation |
@@ -255,7 +254,6 @@ Model approval requires an exact model and checkpoint identifier, publisher and 
 
 **Novelty candidate:** physics-grounded slip estimation with explicit uncertainty under friction and payload domain shifts.
 
-### N02 — Traversability and Mobility-Failure Prediction
 
 **Research question:** Can terrain geometry and vehicle state predict whether a compact four-wheel platform will pass, slip, stall or become immobilized?
 
@@ -401,7 +399,6 @@ LoRA is a parameter-efficient model-adaptation technique, not a standalone AI mo
 7. Record exact base-model/checkpoint hash, license, adapter target modules, rank, alpha, dropout, quantization, seed, optimizer, steps, software versions, compute, RAM/VRAM, latency and output hashes.
 8. Keep adapters topic-specific unless a controlled multi-task experiment demonstrates transfer without leakage or negative transfer.
 
-Potential adaptation targets: image encoder/classifier for C01; detector/depth/feature backbone for C02; terrain encoder for S01; temporal sensor encoder for S02; identity-free detector for H01; perception/temporal encoder for H02; wheel/IMU temporal encoder for N01; terrain/mobility encoder for N02; multimodal temporal encoder for V01; evidence fusion/reasoning component for V02; image/depth component for M01; temporal dynamics/residual model for M02.
 
 Do not claim LoRA training until a real run, adapter artifact, configuration, logs and independent evaluation exist.
 
