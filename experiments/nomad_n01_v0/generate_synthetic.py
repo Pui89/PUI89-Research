@@ -41,7 +41,7 @@ def split_for(payload, orientation):
 def event_at(t):
     for name, start, end in EVENTS:
         if start <= t < end:
-            return name, abs(t-start) < DT/2, abs(t-end) < DT/2
+            return name, abs(t-start) < DT/2, abs((t+DT)-end) < DT/2
     return "IDLE", False, False
 
 def gaussian_area(times, center, sigma, area):
