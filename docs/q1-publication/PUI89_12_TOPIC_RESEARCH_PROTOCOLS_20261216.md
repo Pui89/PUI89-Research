@@ -1,7 +1,7 @@
 # PUI89 — 11-Topic Research Protocols
 **Version:** 1.1  
 **Date:** 17 December 2026  
-**Portfolio:** 6 products × 2 primary topics = 12 research topics  
+**Portfolio:** 6 products × 11 active research topics; topic allocation is product-specific  
 **Research mode:** synthetic-first, zero-cost/local-first, evidence-gated
 
 **ภาษา:** [ฉบับภาษาไทย (Thai version)](./PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.th.md) | [English](./PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md)
@@ -39,7 +39,7 @@ Every generated record must retain: source scene/sequence ID, seed, generator ve
 
 
 ## 1.3 Topic identity correction and source of truth
-The canonical 11-topic product mapping is 2 topics per product. For AI NOMAD, the active identities are **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** and **retired topic — Privacy-Preserving Context-Aware Travel Environment Perception**. The former wheel–terrain interaction and traversability/mobility-failure definitions previously present under N01 are **deprecated legacy scope**, not active AI NOMAD topics. They must not be used to select AI NOMAD datasets, ground truth, models, metrics or manuscripts. This correction changes topic identity/scope only; it does not imply implementation, training, testing, novelty clearance or validation. See `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` for the portfolio-wide source of truth.
+AI NOMAD has one active research topic: N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data. The former second NOMAD topic is retired and excluded from this portfolio.
 
 ### 1.4 Evidence states
 `PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
@@ -456,7 +456,7 @@ Motorcycle state estimation and roll-angle estimation have substantial prior art
 The order below maximizes reuse while preserving topic-specific validity.
 
 1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
-2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage handling-event reconstruction; retired topic privacy-preserving travel perception; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
+2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage handling-event reconstruction; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
 3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
 4. **Classical/physics baselines:** run before pretrained model candidates.
 5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
@@ -477,7 +477,7 @@ Each topic generator should emit:
 - `metrics.json` and `failure_cases/` for evaluation.
 
 ## Portfolio status at document creation
-All 12 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 12 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
+All 11 active topic protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 11 active generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
 
 ## Publication readiness checklist (per topic)
 - [ ] Research question and operational target fixed.
