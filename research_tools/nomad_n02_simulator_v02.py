@@ -48,14 +48,36 @@ def _object_world(t: float, scenario: str) -> tuple[float, float]:
     return 4.0, 0.8
 
 
-def _relative_sector(t: float, scenario: str, speed: float, yaw_rate: float) -> tuple[str, float]:
+def _relative_geometry(t: float, scenario: str, speed: float,
+                       yaw_rate: float) -> tuple[str, float, float]:
+    """Return sector, range and signed body-relative bearing in degrees."""
     lx, ly, yaw = _pose(t, speed, yaw_rate)
     ox, oy = _object_world(t, scenario)
     dx, dy = ox - lx, oy - ly
-    c, s = math.cos(yaw), math.sin(yaw)
-    # Rotate world displacement into luggage-body coordinates.
-    bx, by = c * dx + s * dy, -s * dx + c * dy
-    return _sector(bx, by), math.hypot(bx, by)
+    c, sn = math.cos(yaw), math.sin(yaw)
+    bx, by = c * dx + sn * dy, -sn * dx + c * dy
+    return _sector(bx, by), math.hypot(bx, by), math.degrees(math.atan2(by, bx))
+
+
+def _relative_sector(t: float, scenario: str, speed: float, yaw_rate: float) -> tuple[str, float]:
+    sector, distance, _ = _relative_geometry(t, scenario, speed, yaw_rate)
+    return sector, distance
+
+
+def _inside_sensor_fov(sensor_id: str, bearing_deg: float) -> bool:
+    """Check angular FOV, not coarse sector membership."""
+    fov = SENSOR_CONFIG[sensor_id]["fov_deg"]
+    wrapped = (bearing_deg + 180.0) % 360.0 - 180.0
+    return abs(wrapped) <= fov / 2.0 + 1e-9
+
+
+def _interval_samples(low_s: float, high_s: float,
+                      max_step_s: float = 0.01) -> list[float]:
+    """Deterministic bounded-step coverage of the complete time interval."""
+    if high_s <= low_s:
+        return [low_s]
+    count = max(1, math.ceil((high_s - low_s) / max_step_s))
+    return [low_s + (high_s - low_s) * i / count for i in range(count + 1)]
 
 
 def _select_sensors(budget_mj: float) -> tuple[list[str], float]:
@@ -122,12 +144,31 @@ def simulate_scenario(
                 uncertainty = timestamp_uncertainty_s
             else:
                 uncertainty = timestamp_uncertainty_s
-            # Point-estimate baseline uses the reported time without an uncertainty interval.
-            point_sector, point_distance = _relative_sector(
+            # Check the complete bounded time interval at <=10 ms deterministic steps.
+            # This is conservative numerical sampling, not a continuous-time proof.
+            low_t = max(0.0, reported - uncertainty)
+            high_t = max(low_t, reported + uncertainty)
+            point_sector, point_distance, point_bearing = _relative_geometry(
                 reported, scenario, speed_mps, yaw_rate)
-            bearing_sector, distance = _relative_sector(t, scenario, speed_mps, yaw_rate)
-            if distance > cfg["range_m"]:
+            samples = _interval_samples(low_t, high_t)
+            geometries = [
+                _relative_geometry(sample_t, scenario, speed_mps, yaw_rate)
+                for sample_t in samples
+            ]
+            covered = [
+                distance <= cfg["range_m"] + 1e-9
+                and (sid != "CAM_FRONT" or _inside_sensor_fov(sid, bearing))
+                for _, distance, bearing in geometries
+            ]
+            if not any(covered):
                 sensor_evidence.append({"sensor_id": sid, "state": "NOT_COVERED",
+                                        "point_sector": point_sector})
+                continue
+            possible = sorted({sector for (sector, _, _), is_covered
+                               in zip(geometries, covered) if is_covered})
+            interval_state = ("OBSERVED" if all(covered) and len(possible) == 1
+                              else "DEGRADED")
+            sensor_evidence.append({"sensor_id": sid, "state": "NOT_COVERED",
                                         "point_sector": point_sector})
                 continue
             if sid == "CAM_FRONT" and point_sector not in ("FRONT", "LEFT", "RIGHT"):
@@ -144,7 +185,10 @@ def simulate_scenario(
                 "sensor_id": sid,
                 "state": interval_state,
                 "point_estimate_sector": point_sector,
+                "point_estimate_bearing_deg": round(point_bearing, 6),
                 "possible_sectors": possible,
+                "interval_sample_count": len(samples),
+                "interval_max_step_s": 0.01,
                 "timestamp_reported_s": round(reported, 6),
                 "timestamp_uncertainty_s": timestamp_uncertainty_s,
                 "synthetic_capture_sector": bearing_sector,
@@ -202,7 +246,8 @@ def simulate_scenario(
         "limitations": [
             "2D analytic kinematics only; not a calibrated physical sensor simulator.",
             "Sensor fields of view, ranges and costs are illustrative assumptions.",
-            "Timestamp uncertainty is a bounded synthetic interval, not measured clock behavior.",
+            "Timestamp uncertainty is checked at <=10 ms deterministic steps; this is not a formal continuous-time proof or measured clock behavior.",
+            "Front-camera FOV uses angular bearing (120 degrees total), not coarse sector membership.",
             "Energy is modeled, not measured on hardware.",
             "No perception model is evaluated; hazard detection remains UNKNOWN.",
             "This fixture does not establish novelty, product safety or Q1 readiness."
