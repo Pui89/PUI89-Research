@@ -1,3 +1,5 @@
+> **Canonical portfolio update (19 December 2026):** PUI89 has **11 active research topics across six products**. AI NOMAD has **N01 only**; its former second topic (N02) is **RETIRED and has no replacement**. Shared AI Core is common infrastructure, not another research topic. The canonical IDs, titles and scope boundaries are controlled by the [Canonical 11-Topic Registry](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md). Legacy files with “12-topic” in their filenames are historical artifacts unless explicitly migrated; do not treat them as current scope authority.
+
 - [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
 # PUI89-Research
 
