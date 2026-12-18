@@ -94,10 +94,15 @@ def _evaluate_expected(spec: dict[str, Any], result: dict[str, Any]) -> dict[str
     if expected == "NOMINAL_HEALTHY_INPUTS":
         return {"all_frames_have_healthy_inputs": all(state == "HEALTHY_INPUTS_GEOMETRY_ONLY_NOT_SAFETY" for state in states)}
     if expected == "CAMERA_GEOMETRY_UNAVAILABLE":
-        return {"camera_geometry_not_claimed": all(
-            rows[sid]["geometry_at_capture"] != "GEOMETRICALLY_COVERS_POINT"
-            for rows in all_rows for sid in ("CAM_FRONT", "CAM_REAR")
-        )}
+        return {
+            "camera_geometry_not_claimed": all(
+                rows[sid]["geometry_at_capture"] != "GEOMETRICALLY_COVERS_POINT"
+                for rows in all_rows for sid in ("CAM_FRONT", "CAM_REAR")
+            ),
+            "overall_observability_not_established": all(
+                state == "GEOMETRIC_OBSERVABILITY_NOT_ESTABLISHED" for state in states
+            ),
+        }
     if expected == "DROPOUT_SURFACED":
         return {
             "dropout_status_present": any(row["sensor_availability"] == "DROPPED_OUT" for row in all_sensor_rows),
@@ -174,6 +179,23 @@ def run_n02_fault_injection_benchmark(
             "status": "PASS" if passed else "FAIL",
             "checks": checks,
             "frame_states": [frame["unified_reliability"]["state"] for frame in result["frames"]],
+            "frame_evidence": [{
+                "time_s": frame["time_s"],
+                "unified_state": frame["unified_reliability"]["state"],
+                "geometric_observability": frame["unified_reliability"]["geometric_observability"],
+                "per_sensor": {
+                    sid: {
+                        "health": item["reported_health"],
+                        "recovery_state": item["recovery_state"],
+                        "temporal_state": item["temporal_state"],
+                        "availability": _first_sensor_rows(frame)[sid]["sensor_availability"],
+                        "timestamp_integrity": _first_sensor_rows(frame)[sid]["timestamp_integrity"],
+                        "geometry_at_capture": _first_sensor_rows(frame)[sid]["geometry_at_capture"],
+                    }
+                    for sid, item in frame["unified_reliability"]["per_sensor"].items()
+                },
+                "scene_risk": frame["scene_risk_assessment"],
+            } for frame in result["frames"]],
             "risk_and_detection_policy": "UNKNOWN",
             "scenario_sha256": result["scenario_sha256"],
         })
