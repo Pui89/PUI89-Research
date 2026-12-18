@@ -1,0 +1,95 @@
+# H02 G1 Literature Audit — Interim Full-Text and Closest-Work Review
+
+**Audit date:** 19 December 2026  
+**Topic:** H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment  
+**Product:** AI HOME  
+**Canonical authority:** `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`  
+**Status:** IN PROGRESS — HIGH COLLISION RISK / HOLD  
+**Purpose:** Record traceable discovery and appraisal evidence. This is not a systematic review, novelty clearance, legal opinion, or publication-readiness decision.
+
+## 1. Decision snapshot
+
+H02 remains an audit workstream only. The broad contribution claims are already occupied:
+
+- multimodal smart-home fire/hazard detection and temporal sensor corroboration;
+- reliability-aware in-home multimodal fusion under single and dual sensor faults;
+- sensor fault detection in smart-building environmental monitoring;
+- dependency-aware conformal fusion of multiple sensors;
+- uncertainty sets, rejection, and open-set fault diagnosis.
+
+The only still-testable distinction is narrower: a formally specified **joint decision policy** that separately reasons about hazard-source evidence and sensor-health evidence, and evaluates hazard-supported / no-hazard-supported / insufficient-evidence decisions under explicit shared-cause faults against strong reliability-aware and set-valued baselines. This is a hypothesis, not a novelty finding.
+
+**Current G1 decision: HOLD. Do not implement a bespoke model, train, or claim novelty.**
+
+## 2. Search log (discovery stage)
+
+Search date: 19 December 2026. Searches used web-indexed publisher records and full-text publisher pages. This log records the exact query families actually used in this audit cycle; it does not claim exhaustive coverage of Scopus, Web of Science, IEEE Xplore, Engineering Village, Google Scholar, Crossref or OpenAlex.
+
+| Search ID | Exact query | Purpose | Result / limitation |
+|---|---|---|---|
+| Q01 | `"Sensor-Aware Fusion Engine" "CHASE" 2026 full text correlated sensor faults` | In-home sensor fusion under dual faults | IEEE Xplore record found; abstract/record only, full paper not retrieved. |
+| Q02 | `"Conformal prediction-based multi-sensor classification" 2026` | Correlated sensor evidence and uncertainty | Publisher article page and abstract/problem/contribution description inspected; full methods/results appraisal remains incomplete. |
+| Q03 | `"SAFIRE" "smart homes" fire detection 2026 Fire Technology` | Direct smart-home hazard correlation | Open-access full article opened; abstract, introduction, architecture, evaluation and limitations inspected. |
+| Q04 | `"multi-sensor fault detection and correction" IAQ smart buildings 2024 110573` | Building sensor fault detection | Publisher abstract/highlights inspected; full text not retrieved. |
+| Q05 | `"correlated sensor failures" multimodal hazard detection home monitoring fault-aware evidence fusion paper` | Correlated failures + hazard task | Discovery returned methodological and application-adjacent work; requires citation chaining. |
+| Q06 | `"conformal prediction" sensor fusion correlated sensors selective classification fault diagnosis building monitoring` | Abstention / conformal / correlated fusion | Discovery returned correlated conformal fusion and uncertainty-aware fault diagnosis; not exhaustive. |
+
+**Next required search sources:** Crossref and OpenAlex bibliographic exports; IEEE Xplore; Scopus or Web of Science if legitimately accessible; publisher full text; backward/forward citation chaining from the closest papers; patent databases (Google Patents, WIPO PATENTSCOPE, Espacenet). Record date, query, filters, result count, duplicate handling and inclusion/exclusion reasons for each database. No subscription or paid access is authorized.
+
+## 3. Closest-work comparison
+
+| Work | Evidence actually inspected | Task / method / overlap | Implication for H02 | Remaining gap |
+|---|---|---|---|---|
+| Boubeta-Puig et al., **SAFIRE: An Advanced Platform for Early Fire Detection and Automated Response in Smart Homes**, Fire Technology, online 15 Dec 2026. DOI: [10.1007/s10694-026-02038-3](https://doi.org/10.1007/s10694-026-02038-3) | Open-access full article opened; abstract, introduction, system architecture, evaluation and limitations inspected. | Smart-home smoke, temperature and humidity correlation; explicit static/temporal CEP rules; simulated fire and nuisance scenarios; edge deployment. | Directly occupies smart-home multimodal hazard correlation, nuisance-vs-fire corroboration, temporal rules and simulation evaluation. H02 cannot claim these generally. | SAFIRE is rule/CEP oriented; inspected sections do not establish a joint hazard-source/sensor-health decision under mathematically specified common-cause sensor faults with tri-state evidence outputs. Full claim-by-claim comparison and cited-work extraction still required. |
+| SAFE, **Sensor-Aware Fusion Engine for Fault-resilient In-home Health Activity Monitoring**, IEEE/ACM CHASE 2026. DOI: [10.1109/CHASE69719.2026.00018](https://doi.org/10.1109/CHASE69719.2026.00018) | IEEE Xplore abstract/record only; publisher full text inaccessible in this audit. | In-home environmental-sensor activity recognition; self-reconstruction reliability signals; five fault types including single- and dual-sensor faults; data-sufficient and data-insufficient settings. | Very strong method/context collision for reliability-aware in-home multimodal fusion under multiple sensor faults. | Different target task (activity recognition, not hazard evidence assessment). Must obtain and appraise full text, exact fault dependency model, labels, baselines, calibration and outputs before asserting a gap. |
+| **Conformal prediction-based multi-sensor classification**, Neurocomputing 678 (2026), 133182. DOI: [10.1016/j.neucom.2026.133182](https://doi.org/10.1016/j.neucom.2026.133182) | Publisher article page; abstract, problem formulation and contribution description inspected. | Multi-view sensor classification; conformal late fusion explicitly accounts for dependencies among sensor p-values; finite-sample marginal coverage; synthetic and three real datasets. | Direct collision with generic claims about correlated sensor fusion, uncertainty-aware multi-sensor decisions or conformal evidence aggregation. | Need full methods, assumptions, guarantees, baselines and experiments. H02 would need a genuinely different decision problem, not a new home application of correlated conformal fusion. |
+| Tariq et al., **Multi-sensor fault detection and correction for automated IAQ monitoring in smart buildings through attention-aware autoencoders with spatial prediction module**, Journal of Building Engineering (2024). DOI: [10.1016/j.jobe.2024.110573](https://doi.org/10.1016/j.jobe.2024.110573) | Publisher abstract and highlights inspected; full text not retrieved. | Attention-based denoising model for multi-sensor IAQ fault detection/correction; highlights report multi-sensor faults and reduced false alarms. | Sensor-fault detection in smart-building environmental telemetry is established. | Need full text to determine multi-fault dependency, task boundary and whether hazard-source reasoning is addressed. |
+| Feng et al., **Optimal sensor placement based on multiattribute decision-making considering the common cause failure**, Proc IMechE Part O (2019). DOI: [10.1177/0954406219864982](https://doi.org/10.1177/0954406219864982) | Publisher abstract inspected. | Sensor placement and fault diagnosis reliability with a beta-factor common-cause-failure model and dynamic fault trees. | Common-cause sensor failure modelling is established; H02 cannot present shared-cause modelling itself as novel. | Adjacent reliability/sensor-placement task; detailed methods and application scope need review. |
+| **Uncertainty-Aware Fault Diagnosis with Conformal Prediction**, IFAC-PapersOnLine (2025). DOI: [10.1016/j.ifacol.2025.09.092](https://doi.org/10.1016/j.ifacol.2025.09.092) | Publisher abstract inspected. | Conformal uncertainty sets for fault diagnosis; compares classical and conformal classifiers on TEP and CSTR. | Generic uncertainty-aware fault diagnosis and conformal coverage are established. | Industrial process task; full text and exact rejection semantics need appraisal. |
+
+## 4. Claim-level collision map
+
+| Proposed H02 claim | Preliminary decision | Reason |
+|---|---|---|
+| Multimodal home hazard detection | REJECT as novelty claim | SAFIRE and broader smart-home hazard literature directly cover it. |
+| Temporal smoke/temperature/humidity corroboration | REJECT as novelty claim | SAFIRE explicitly implements it. |
+| Sensor-fault-aware multimodal fusion in general | REJECT as novelty claim | SAFE and building IAQ fault literature cover adjacent/general mechanisms. |
+| Dual-/multi-sensor fault handling in general | REJECT as novelty claim | SAFE evaluates dual-sensor faults; building fault diagnosis also covers multiple faults. |
+| Correlated sensor evidence fusion in general | REJECT as novelty claim | 2026 conformal multi-sensor fusion explicitly models dependent sensor p-values. |
+| UNKNOWN / abstention / conformal rejection in general | REJECT as novelty claim | Established in conformal and open-set fault-diagnosis literature; more sources must be added. |
+| Common-cause failure modelling in general | REJECT as novelty claim | Established reliability literature includes beta-factor and dynamic fault-tree approaches. |
+| Joint hazard-source vs sensor-health evidence decision under explicit common-cause faults, evaluated jointly on missed hazards, unsupported alerts and abstention coverage | UNRESOLVED — HOLD | Potentially narrower task distinction, but no claim-level full-text/citation-chain clearance yet. |
+
+## 5. Required next actions before G1 can pass
+
+1. Retrieve and fully appraise SAFE (CHASE 2026), including its supplementary material if any.
+2. Fully appraise the 2026 conformal multi-sensor classification paper, especially dependence assumptions, calibration, prediction-set semantics and limitations.
+3. Extract SAFIRE's complete related-work references and run backward/forward citation chaining for smart-home hazard fusion and sensor degradation.
+4. Retrieve full text for Tariq et al. (2024) and the other multi-sensor building fault papers already listed in the H02 charter.
+5. Search primary studies on selective classification, conformal prediction, evidence theory, common-cause failures, multi-sensor reliability and safety monitoring; include patents.
+6. Build a claim-to-source matrix with exact page/section evidence for task, modalities, fault model, outputs, GT, baselines, evaluation and limitations.
+7. Define a precise shared-cause mechanism and prove that the proposed experiment differs from independent dual faults and ordinary reliability-weighted fusion.
+8. Have a reviewer independently challenge the remaining distinction before G1 is considered for PASS.
+
+## 6. Gate and portfolio status
+
+| Gate | Status | Evidence |
+|---|---|---|
+| G1 novelty | **HIGH RISK / HOLD — IN PROGRESS** | This interim audit; full-text/citation-chain work incomplete. |
+| G2 rights | HOLD | No dataset/model rights review or approval recorded. |
+| G3 automatic GT | PROPOSED | No simulator implementation or GT validation. |
+| G4 protocol | NOT FROZEN | Thresholds and statistical acceptance bounds not set. |
+| G5 experiments | NOT RUN | No model or controlled experiment results. |
+| G6 independent validation | NOT RUN | No independent replay/review. |
+| Q1 journal fit | NOT ASSESSED | No target journal/category/year/APC check. |
+
+**Portfolio controls:** H02 retains its canonical ID, title and scope. N01 remains an active topic in the candidate pool, not the current first-paper workstream. N02 remains retired with no approved replacement. This audit does not authorize training, dataset downloads, paid services, GitHub Actions, merging or deployment.
+
+## 7. Source links
+
+- SAFIRE full text: https://link.springer.com/article/10.1007/s10694-026-02038-3
+- SAFE publisher record: https://ieeexplore.ieee.org/document/11668067
+- Correlated conformal multi-sensor fusion: https://www.sciencedirect.com/science/article/pii/S0925231226005795
+- Building IAQ multi-sensor fault detection: https://www.sciencedirect.com/science/article/pii/S2352710224021417
+- Common-cause sensor placement/fault reliability: https://journals.sagepub.com/doi/10.1177/0954406219864982
+- Conformal uncertainty-aware fault diagnosis: https://www.sciencedirect.com/science/article/pii/S2405896325008535
