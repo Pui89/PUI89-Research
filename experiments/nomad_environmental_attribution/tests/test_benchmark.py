@@ -106,6 +106,49 @@ class ExtendedBenchmarkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare(data, manifest_path)
 
+    def test_temporal_generator_is_deterministic(self):
+        from temporal import generate_episodes
+        self.assertEqual(list(generate_episodes(8, 60, 89)),
+                         list(generate_episodes(8, 60, 89)))
+
+    def test_temporal_generator_has_complete_episode_lengths(self):
+        from temporal import generate_episodes
+        rows = list(generate_episodes(5, 60, 89))
+        self.assertEqual(len(rows), 300)
+        for episode_index in range(5):
+            episode = [r for r in rows if r["episode_id"] == f"episode-{episode_index:05d}"]
+            self.assertEqual([r["step"] for r in episode], list(range(60)))
+
+    def test_temporal_generator_rejects_too_short_sequences(self):
+        from temporal import generate_episodes
+        with self.assertRaises(ValueError):
+            list(generate_episodes(2, 20, 89))
+
+    def test_adaptive_sampler_obeys_per_episode_budget(self):
+        from adaptive_sampling import adaptive_indices, fixed_indices
+        from temporal import generate_episodes
+        rows = list(generate_episodes(1, 120, 89))
+        budget = int(len(rows) * 0.35)
+        adaptive = adaptive_indices(rows, budget)
+        fixed = fixed_indices(len(rows), budget)
+        self.assertLessEqual(len(adaptive), budget)
+        self.assertEqual(len(fixed), budget)
+        self.assertEqual(adaptive, sorted(set(adaptive)))
+
+    def test_temporal_evaluator_reports_sampling_metrics(self):
+        from adaptive_sampling import evaluate as evaluate_sampling
+        from temporal import generate_episodes, write_jsonl as write_temporal
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "temporal.jsonl"
+            write_temporal(generate_episodes(30, 120, 89), path)
+            result = evaluate_sampling(path, 0.35)
+            self.assertEqual(result["status"], "SYNTHETIC_TEMPORAL_SIMULATION_ONLY")
+            for method in ("fixed_rate", "adaptive"):
+                self.assertIn("event_episode_recall", result["methods"][method])
+                self.assertIn("sample_fraction", result["methods"][method])
+                self.assertIn("mean_detection_delay_steps", result["methods"][method])
+                self.assertIn("pre_event_false_alarm_rate", result["methods"][method])
+
 
 if __name__ == "__main__":
     unittest.main()
