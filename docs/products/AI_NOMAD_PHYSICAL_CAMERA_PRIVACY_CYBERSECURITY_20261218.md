@@ -18,6 +18,26 @@
 - Re-enabling camera power must require deliberate physical action by the owner.
 - Test for residual capture paths, including secondary cameras and any camera-equipped accessory.
 
+
+## 2A. Owner-controlled wheel parking lock and anti-theft immobilization
+
+- Provide a dedicated wheel-lock / parking-lock function to help prevent unauthorized rolling or removal while AI NOMAD is parked.
+- Engage the mechanical wheel lock only after independent signals confirm the unit is stationary. A single possibly faulty speed estimate must not be sufficient; define a stationary-confirmation window and sensor-fault handling in the design specification.
+- Add an independent movement interlock that prevents lock engagement or release while the unit is moving. Remote commands must never abruptly immobilize a moving unit.
+- Require deliberate owner authorization for locking and unlocking. Provide a local physical release and a documented manual recovery method for battery depletion, controller failure, lost connectivity or emergency evacuation.
+- Power loss or a controller crash must not cause an unexpected wheel lock while moving. Define and test safe state transitions for power loss in both moving and parked states.
+- Detect and report attempted forced movement while parked, but distinguish a wheel-lock event from a verified theft event; avoid claiming theft prevention is guaranteed.
+- Keep wheel-lock control isolated from camera privacy controls. Camera Privacy Mode must not silently disable the parking lock or safety alerts.
+- If location sharing is offered, keep it separate from the wheel lock and require explicit owner consent; do not use remote location data alone to trigger immobilization.
+
+### Wheel-lock verification tests
+
+- Verify the lock cannot engage or release during motion, including sensor disagreement, delayed messages, reboot and network loss.
+- Verify parking lock effectiveness on defined test surfaces and gradients, with payload limits stated.
+- Verify local/manual release under depleted-battery and controller-failure scenarios.
+- Verify no sudden wheel lock occurs during power interruption or firmware fault while moving.
+- Record wear, contamination, water ingress, impact and repeated-cycle tests before making durability claims.
+
 ## 2. No unauthorized image or audio egress
 
 - Default to no cloud upload, no remote live view, and no third-party image sharing.
