@@ -11,6 +11,8 @@ PUI89-Research is the central research programme for the six active PUI89 projec
 
 A Q1 journal target is an ambition, not a guarantee. Journal quartiles change by database, subject category and year. A paper is ready only when its evidence and reporting meet the selected journal's current requirements and it survives peer review.
 
+- [H02 First-Paper Execution Charter](PUI89_H02_FIRST_PAPER_EXECUTION_CHARTER_20261218.md) — current first-paper workstream for AI HOME; evidence-sufficiency under correlated sensor failures; G1/G2 remain HOLD and no experiments are claimed.
+
 ## 1. Six project research tracks
 
 | ID | Project | Research domain | Research boundary |
