@@ -75,6 +75,13 @@ class ResearchSourceWatchTests(unittest.TestCase):
             self.assertEqual(result["records_returned"], 1)
             self.assertEqual(result["requests_attempted"], 4)
             self.assertEqual(result["workers"], 2)
+            self.assertEqual(result["successful_searches"], 4)
+            import json
+            report = json.loads((Path(tmp) / "latest.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(report["search_log"]), 4)
+            self.assertTrue(all(item["query"] for item in report["search_log"]))
+            self.assertTrue(all(item["endpoint"] for item in report["search_log"]))
+            self.assertTrue(all(item["status"] == "SUCCESS" for item in report["search_log"]))
             self.assertTrue((Path(tmp) / "latest.json").exists())
             self.assertTrue((Path(tmp) / "research_source_review_queue.csv").exists())
 
@@ -87,6 +94,7 @@ class ResearchSourceWatchTests(unittest.TestCase):
         self.assertEqual(result["requests_attempted"], 110)
         self.assertEqual(result["workers"], 3)
         self.assertEqual(result["errors"], 0)
+        self.assertEqual(result["successful_searches"], 110)
         self.assertEqual(len(watch.TOPICS), 11)
 
     def test_rejects_excessive_worker_count(self):
