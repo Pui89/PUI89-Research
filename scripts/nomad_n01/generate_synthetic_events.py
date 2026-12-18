@@ -99,8 +99,8 @@ def generate(output_dir: Path, episodes: int = 30, seed: int = 8901,
     episode_ids = [f"n01-{i:05d}" for i in range(episodes)]
     shuffled = episode_ids[:]
     rng.shuffle(shuffled)
-    n_train = max(1, int(episodes * 0.7))
-    n_val = max(1, int(episodes * 0.15))
+    n_train = max(1, min(int(episodes * 0.7), episodes - 2))
+    n_val = max(1, min(int(episodes * 0.15), episodes - n_train - 1))
     split_by_episode = {}
     for index, episode_id in enumerate(shuffled):
         split_by_episode[episode_id] = "train" if index < n_train else ("validation" if index < n_train + n_val else "test")
