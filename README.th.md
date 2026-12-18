@@ -162,8 +162,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | S02 | PUI89 Sentinel | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection |
 | H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
 | H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
-| N01 | AI NOMAD | Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant |
-| N02 | AI NOMAD | Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
 | V01 | PUI89 AI Global SUV | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
 | V02 | PUI89 AI Global SUV | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings |
 | M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
