@@ -221,8 +221,14 @@ def build_common_cause_fault_scenarios() -> dict[str, Any]:
                         "start_s": 0.5, "end_s": 1.5, "cause_label": "ILLUSTRATIVE_THERMAL_STRESS"}],
         },
         "independent_faults": {
+            "domains": {
+                "CAMERA_COMPUTE_ASSUMED": ["CAM_FRONT", "CAM_REAR"],
+                "PROXIMITY_SUBSYSTEM_ASSUMED": ["PROX_RING", "AUX_SENSOR"],
+            },
             "samples": [
-                {"time_s": 1.0, "sensor_states": {"CAM_FRONT": "FAILED", "CAM_REAR": "HEALTHY", "PROX_RING": "FAILED"}},
+                {"time_s": 1.0, "sensor_states": {
+                    "CAM_FRONT": "FAILED", "CAM_REAR": "HEALTHY",
+                    "PROX_RING": "FAILED", "AUX_SENSOR": "HEALTHY"}},
             ],
             "events": [],
         },
@@ -236,7 +242,7 @@ def build_common_cause_fault_scenarios() -> dict[str, Any]:
     output = {}
     for name, item in scenarios.items():
         output[name] = assess_common_cause_faults(
-            item["samples"], domains, item["events"]
+            item["samples"], item.get("domains", domains), item["events"]
         )
     return {
         "schema_version": 1,
