@@ -73,6 +73,12 @@ class AIFirstBaselineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_experiment(make_records(), "N02")
 
+    def test_topics_without_aligned_targets_are_blocked(self):
+        for code in ("S02", "H01", "V02", "M01"):
+            with self.subTest(topic=code):
+                with self.assertRaises(ValueError):
+                    run_experiment(make_records(topic=code), code)
+
 
 if __name__ == "__main__":
     unittest.main()
