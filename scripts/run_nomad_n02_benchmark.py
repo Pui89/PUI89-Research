@@ -7,7 +7,9 @@ download data, invoke hardware, or make a safety claim.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import platform
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,6 +22,29 @@ if _SOURCE_ROOT.is_dir() and str(_SOURCE_ROOT) not in sys.path:
 
 from pui89_core.nomad_benchmark_integrity import validate_n02_fault_injection_benchmark
 from pui89_core.nomad_fault_injection import run_n02_fault_injection_benchmark
+
+
+def _sha256_file(path: Path) -> str:
+    """Return the SHA-256 of one source file used by this runner."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _reproducibility_manifest() -> dict[str, Any]:
+    """Capture runtime identity and exact source-file digests for replay."""
+    repository_root = Path(__file__).resolve().parents[1]
+    source_paths = {
+        "benchmark": repository_root / "src/pui89_core/nomad_fault_injection.py",
+        "integrity_validator": repository_root / "src/pui89_core/nomad_benchmark_integrity.py",
+        "runner": Path(__file__).resolve(),
+    }
+    return {
+        "python_version": platform.python_version(),
+        "python_implementation": platform.python_implementation(),
+        "platform": platform.platform(),
+        "source_sha256": {
+            name: _sha256_file(path) for name, path in source_paths.items()
+        },
+    }
 
 
 def build_report(
@@ -41,6 +66,7 @@ def build_report(
         "report_type": "AI_NOMAD_N02_BENCHMARK_WITH_INTEGRITY_VALIDATION",
         "benchmark": benchmark,
         "integrity_validation": integrity,
+        "reproducibility": _reproducibility_manifest(),
         "execution_boundary": {
             "network_used": False,
             "gpu_used": False,
