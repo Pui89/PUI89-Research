@@ -92,3 +92,26 @@ The next decisive action is a full-text closest-work review for luggage handling
 ## 10. Research integrity and resource constraints
 
 No human annotation, manual label correction or pseudo-labels. No paid API, paid cloud/GPU, paid dataset, purchase, Kaggle or unapproved GitHub Actions. Keep raw generated outputs, failed runs, configuration files, software versions and hashes. AI agents may draft code and critique methods; they cannot supply experimental results or replace independent verification.
+
+## 11. Transparent rule-baseline implementation
+
+The file experiments/nomad_n01_v0/baseline_rules.py adds a deterministic, per-sample threshold baseline. It reads sensor fields only; it does not read event_gt, timestamps or event schedule to produce predictions. The ordered rules distinguish impact, stacking contact, set-down, lifting, vibration, rolling and idle, and emit UNKNOWN when both sensor modalities are invalid.
+
+Run after generating a CSV:
+
+```bash
+python experiments/nomad_n01_v0/generate_synthetic.py --episodes 64 --seed 8901 --output /tmp/n01_synthetic_pilot.csv
+python experiments/nomad_n01_v0/baseline_rules.py --input /tmp/n01_synthetic_pilot.csv --split train --output /tmp/n01_train_baseline.json
+python experiments/nomad_n01_v0/baseline_rules.py --input /tmp/n01_synthetic_pilot.csv --split validation --output /tmp/n01_validation_baseline.json
+python experiments/nomad_n01_v0/baseline_rules.py --input /tmp/n01_synthetic_pilot.csv --split test --output /tmp/n01_test_baseline.json
+```
+
+The baseline reports per-class precision/recall/F1, macro-F1, accuracy, UNKNOWN prediction count and a confusion matrix. Thresholds are provisional: tune only on train/validation, freeze before test evaluation, and do not claim the current threshold outputs as benchmark results until commands are actually run and logs retained. This is per-sample classification, not temporal event-boundary reconstruction.
+
+### Additional tests
+
+The file test_baseline_rules.py checks abstention, rule precedence, wheel-based rolling, and independence from ground-truth fields. The complete local test command is:
+
+```bash
+python -m unittest discover -s experiments/nomad_n01_v0 -p 'test_*.py' -v
+```
