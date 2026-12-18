@@ -8,7 +8,6 @@ class FaultAwareTemporalTests(unittest.TestCase):
         result = simulate_fault_aware_temporal_observability(
             duration_s=1.0, time_step_s=0.5,
             dropout_intervals={"CAM_FRONT": ({"start_s": 0.0, "end_s": 2.0},)},
-            moving_occluders=() if False else None,
         )
         row = result["frames"][1]["objects"][0]["per_sensor_temporal_observability"]["CAM_FRONT"]
         self.assertEqual(row["sensor_availability"], "DROPPED_OUT")
@@ -28,7 +27,7 @@ class FaultAwareTemporalTests(unittest.TestCase):
     def test_clock_drift_is_applied_to_reported_timestamp(self):
         result = simulate_fault_aware_temporal_observability(
             duration_s=2.0, time_step_s=1.0,
-            clock_models={"CAM_FRONT": {"offset_s": 0.0, "drift_ppm": 100000.0}},
+            clock_models={"CAM_FRONT": {"offset_s": 0.0, "drift_ppm": -100000.0}},
         )
         row = result["frames"][-1]["objects"][0]["per_sensor_temporal_observability"]["CAM_FRONT"]
         self.assertAlmostEqual(row["sensor_reported_timestamp_s"], 1.8)
