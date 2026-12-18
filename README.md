@@ -248,3 +248,8 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [PIRB Synthetic Test Scenarios](docs/q1-publication/PIRB_SYNTHETIC_TEST_SCENARIOS.md)
 - [PIRB Failure, Recovery and Abstention](docs/q1-publication/PIRB_FAILURE_AND_ABSTENTION.md)
 - [PIRB Reproducibility and Independent Validation](docs/q1-publication/PIRB_REPRODUCIBILITY_PROTOCOL.md)
+
+
+## AI-First Implementation — All 11 Active Research Topics
+
+- [AI-First Implementation Blueprint](docs/q1-publication/PUI89_AI_FIRST_ALL_11_TOPIC_IMPLEMENTATION_BLUEPRINT_20261218.md) — topic-by-topic AI task contracts, model ladders, automatic ground truth, engineering-fidelity levels, metrics, acceptance gates and zero-cost/evidence controls. **DOCUMENTED / PROPOSED; not a claim that all topic models or experiments are implemented.**
