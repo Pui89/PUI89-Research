@@ -64,6 +64,12 @@ def assess_common_cause_faults(
         if not isinstance(sample, dict) or not isinstance(sample.get("sensor_states"), dict):
             raise ValueError("each sample must contain a sensor_states mapping")
         sensor_ids.update(sample["sensor_states"])
+    if not isinstance(dependency_domains, dict) or not dependency_domains:
+        raise ValueError("dependency_domains must be a non-empty mapping")
+    for members in dependency_domains.values():
+        if not isinstance(members, (list, tuple)):
+            raise ValueError("dependency domain members must be lists or tuples")
+        sensor_ids.update(members)
     if not sensor_ids:
         raise ValueError("at least one sensor ID is required")
     domains = _normalize_domains(dependency_domains, sensor_ids, min_affected_sensors)
