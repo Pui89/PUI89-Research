@@ -2,9 +2,9 @@
 
 ## 1. Purpose and boundary
 
-This framework maps two distinct candidate studies to each of PUI89's six active products (11 active topics total). Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
+This framework maps 11 active research topics across PUI89's six products; topic allocation is product-specific. Shared AI Core remains common infrastructure, not a seventh product. Every paper needs its own research question, literature review, rights-cleared dataset, protocol, experiment records, statistical analysis and claim-to-evidence matrix.
 
-These are candidates, not 12 simultaneous experiments. Review literature and data feasibility across all topics in parallel, then advance a lead study when its evidence is ready. PUI89 may discover and lawfully intake genuine media from any country, including China, subject to privacy, provenance and explicit commercial AI-training rights. This media-origin neutrality does not change the separate exclusion on China-origin/China-controlled models, weights, software, tools, cloud, hardware, suppliers or technology partners. No paid services/purchases, Kaggle, or training on unclear/unapproved material. Follow the [PUI89 Q1 Research Quality and Publication Standard](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_Q1_RESEARCH_QUALITY_AND_PUBLICATION_STANDARD_V1.0.md); Q1 acceptance is never guaranteed.
+These are research candidates, not completed experiments. Review literature and data feasibility across all topics in parallel, then advance a lead study when its evidence is ready. PUI89 may discover and lawfully intake genuine media from any country, including China, subject to privacy, provenance and explicit commercial AI-training rights. This media-origin neutrality does not change the separate exclusion on China-origin/China-controlled models, weights, software, tools, cloud, hardware, suppliers or technology partners. No paid services/purchases, Kaggle, or training on unclear/unapproved material. Follow the [PUI89 Q1 Research Quality and Publication Standard](https://github.com/Pui89/PUI89-Shared-AI-Core/blob/main/docs/research/PUI89_Q1_RESEARCH_QUALITY_AND_PUBLICATION_STANDARD_V1.0.md); Q1 acceptance is never guaranteed.
 
 ## 2. Twelve candidate topics
 
@@ -57,20 +57,15 @@ These are candidates, not 12 simultaneous experiments. Review literature and dat
 - **Evaluation:** Geometric-navigation and fixed-threshold baselines; task completion, intervention, minimum clearance, near-miss/contact events, false safe-go decisions and recovery.
 - **Validation:** Separate simulation from physical results; independent layouts; human-factors/safety review. No enforcement or identity-recognition claims.
 
-### Product 4 — AI NOMAD (vertical four-wheel mobile assistant)
+### Product 4 — AI NOMAD (compact four-wheel mobile assistant)
 
-**N01 — Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant**
-- **Question:** Can wheel-terrain interaction models predict slip, traction loss and mobility degradation across surfaces, slopes and payloads?
-- **Candidate contribution:** Learn relationships between wheel/IMU/visual observations, terrain state and wheel response for a compact four-wheel platform.
-- **Evidence:** Rights-cleared or owner-generated synchronized wheel speed/current, IMU, visual/depth, payload, surface and route records; calibration and ground-truth protocol.
-- **Evaluation:** Kinematic/physics and conventional slip-estimator baselines; slip MAE/F1, odometry drift, traction-state classification, route completion and energy per distance.
-- **Validation:** Hold out routes, surfaces and payloads. Preserve the four-wheel architecture.
+**N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data**
+- **Question:** Can synchronized inertial and contact-sensor signals reconstruct luggage handling events and quantify impact exposure across payload, orientation and handling conditions?
+- **Candidate contribution:** A reproducible temporal event-reconstruction method with physics-derived labels and explicit uncertainty/UNKNOWN handling.
+- **Evidence:** Synthetic rigid-body simulator state, contact events/impulses, IMU signals, sensor transforms and deterministic event rules. Physical measurements remain separate.
+- **Evaluation:** Event Macro-F1, event boundary error, impact impulse error, calibration, UNKNOWN coverage, held-out payload/surface robustness and fault-injection results.
+- **Validation:** Episode- and configuration-disjoint tests, independent physical reference only if later collected. Impact exposure is not damage diagnosis.
 
-- **Question:** Can a compact four-wheel robot identify unsafe or low-confidence terrain before committing to a route segment?
-- **Candidate contribution:** Joint traversability, obstacle and failure-risk estimation with calibrated abstention and safe-stop/human-review output.
-- **Evidence:** Stratified trails, grass, gravel, soil, slopes, wet/dry surfaces and route/session metadata; visual/depth and odometry where available; documented geometry and payload.
-- **Evaluation:** Visual-only, geometric/depth and conventional traversability baselines; traversability F1/AP, false-safe rate, stuck/slip events, route completion and edge latency.
-- **Validation:** Independent routes/sites and repeated controlled trials. Simulation is not field validation.
 
 ### Product 5 — PUI89 AI Global SUV (driver-assistance research only)
 
