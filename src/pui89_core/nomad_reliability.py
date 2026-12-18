@@ -166,6 +166,8 @@ def assess_n02_evidence_reliability(
 
     if (dependency_domains is None) != (sensor_fault_samples is None):
         raise ValueError("dependency_domains and sensor_fault_samples must be supplied together")
+    if common_cause_events is not None and dependency_domains is None:
+        raise ValueError("common_cause_events require dependency_domains and sensor_fault_samples")
     if dependency_domains is not None and sensor_fault_samples is not None:
         result["common_cause_fault_assessment"] = assess_common_cause_faults(
             sensor_fault_samples=sensor_fault_samples,
