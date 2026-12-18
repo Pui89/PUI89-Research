@@ -19,7 +19,9 @@ python -m unittest discover -s research_tools -p 'test_nomad_n02_simulator_v02.p
 - Analytic 2D luggage pose and object trajectories.
 - Transform from world coordinates into the luggage-body frame.
 - Synthetic capture timestamp offset/drift and bounded timestamp uncertainty.
-- Point-estimate sector attribution compared with an interval-aware OBSERVED / DEGRADED / UNKNOWN state.
+- Front-camera coverage checked against its declared 120-degree angular FOV (not coarse sector membership).
+- Timestamp uncertainty evaluated over deterministic samples spanning the full bounded interval (maximum 10 ms step), with OBSERVED / DEGRADED / UNKNOWN states.
+- Zero-energy operation yields no selected sensors and UNKNOWN attribution.
 - Explicit sensor dropout handling.
 - Deterministic sensor selection under a per-frame energy budget.
 - JSONL records, scenario-level summaries and SHA-256 manifest.
@@ -27,6 +29,7 @@ python -m unittest discover -s research_tools -p 'test_nomad_n02_simulator_v02.p
 
 ## Interpretation and limits
 - The luggage trajectory, object motion, sensor FOV/range, timestamp error and sensor costs are declared synthetic assumptions.
+- Interval checking uses bounded-step numerical sampling; it is not a formal continuous-time proof and could miss transitions shorter than the sampling resolution.
 - Energy is a modeled cost, not measured battery consumption.
 - This is a 2D kinematic research fixture, not calibrated camera/IMU/UWB/depth simulation.
 - The model does not estimate real hazards; `hazard_detection` remains `UNKNOWN`.
@@ -37,7 +40,7 @@ python -m unittest discover -s research_tools -p 'test_nomad_n02_simulator_v02.p
 
 ## Evidence status
 - Code: IMPLEMENTED on the feature branch.
-- Tests: AUTHORED; execution status NOT YET VERIFIED in this repository runtime.
+- Tests: AUTHORED, including angular-FOV boundary, zero-energy and interval-sampling cases; execution status NOT YET VERIFIED in this repository runtime.
 - Dataset: generated only when the user runs the local command; no dataset download.
 - Training/model evaluation: NOT RUN.
 - Measured energy/physical validation: NOT RUN.
