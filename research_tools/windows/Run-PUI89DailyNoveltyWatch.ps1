@@ -20,7 +20,7 @@ try {
             & $pyLauncher.Source -3 $modelScript --mode all --out $modelOutput 2>&1 | Tee-Object -FilePath $logPath
             $runExit = $LASTEXITCODE
             if ($runExit -eq 0) {
-                & $pyLauncher.Source -3 $sourceScript --source all --out $sourceOutput 2>&1 | Tee-Object -FilePath $logPath -Append
+                & $pyLauncher.Source -3 $sourceScript --source all --workers 5 --out $sourceOutput 2>&1 | Tee-Object -FilePath $logPath -Append
                 $runExit = $LASTEXITCODE
             }
         } else {
@@ -28,7 +28,7 @@ try {
             & $python.Source $modelScript --mode all --out $modelOutput 2>&1 | Tee-Object -FilePath $logPath
             $runExit = $LASTEXITCODE
             if ($runExit -eq 0) {
-                & $python.Source $sourceScript --source all --out $sourceOutput 2>&1 | Tee-Object -FilePath $logPath -Append
+                & $python.Source $sourceScript --source all --workers 5 --out $sourceOutput 2>&1 | Tee-Object -FilePath $logPath -Append
                 $runExit = $LASTEXITCODE
             }
         }
