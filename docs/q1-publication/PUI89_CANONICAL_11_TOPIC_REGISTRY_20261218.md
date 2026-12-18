@@ -1,11 +1,13 @@
 # PUI89 — Canonical 11-Topic Research Registry
 
-**Version:** 1.0  
-**Date:** 17 December 2026  
+**Version:** 1.1  
+**Date:** 19 December 2026  
 **Status:** DOCUMENTED / PROPOSED — canonical identity and scope registry; not evidence of research completion.  
 **Portfolio invariant:** 6 products × 11 active topics = 11 topics across six products. Shared AI Core is infrastructure, not a seventh product.
 
 This file is the source of truth for topic ID, product ownership, canonical working title and scope boundary. Companion documents may use shortened display labels, but must preserve the same ID, product and scientific scope. Final manuscript titles remain provisional until G1 literature review and G2 design approval.
+
+**H01 scope migration (19 December 2026):** H01 is now **Adaptive Household Activity and Appliance-State Estimation**. See the [English scope-change record](PUI89_H01_SCOPE_CHANGE_20261219.md) and [Thai scope-change record](PUI89_H01_SCOPE_CHANGE_20261219.th.md). The former occupancy-focused H01 scope is superseded.
 
 ## Canonical registry
 
