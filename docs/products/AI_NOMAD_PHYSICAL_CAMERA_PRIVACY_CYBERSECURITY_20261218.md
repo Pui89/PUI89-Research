@@ -122,3 +122,34 @@ This document does not authorize hardware purchases, cloud services, data collec
 - Post-impact diagnostics and degraded-mode firmware: **NOT YET IMPLEMENTED**.
 - Drop, vibration, compression and environmental tests: **NOT YET TESTED**.
 - Independent durability or safety certification: **NOT YET VERIFIED**.
+
+
+## 8. 360° area-risk assessment and five-level backpack indicator
+
+- Estimate environmental risk relative to the wearer and backpack, maintaining separate directional assessments (front, rear, left, right and any additional verified coverage sectors). A nominal 360° design does not prove continuous 360° coverage; blind spots, occlusion, range and detection performance require measurement.
+- Support a configurable assessment radius, but keep numerical ranges **TBD** until sensor selection, hazard analysis and controlled testing justify them.
+- Use five ordered risk levels on a visible backpack light bar. The levels describe estimated risk from available evidence; they must not be described as a certification or guarantee that a location is safe.
+- Do not use a simple average that can hide a high-risk sector. Preserve per-sector values and define a conservative, documented overall-indicator rule.
+- Show a distinct **UNKNOWN** state if evidence is insufficient, sensor health is uncertain, sensor modalities conflict, or coverage is unavailable. Missing data must never be mapped to the lowest-risk/green state. Where practical, show confidence and last-update time.
+- Avoid identifying people, inferring criminal intent, or labeling a person as suspicious based solely on appearance or proximity. Describe observable hazards and movement only.
+- When cameras are physically disabled for privacy, continue only with permitted non-camera sensors; explicitly mark affected sectors or outputs UNKNOWN when the remaining evidence is insufficient.
+
+## 9. Emergency responder alert and radio communication
+
+- Provide an owner-controlled SOS function that can send a compact emergency message through a legally permitted and compatible communication route, such as a provisioned LoRa/LoRaWAN network and gateway, cellular network, or supported satellite SOS service.
+- Do not transmit on restricted police, military, aviation, maritime, emergency-service or other protected frequencies unless the exact equipment, operator, frequency, authorization and receiving integration have been approved by the relevant authority. No direct police/military radio interoperability is assumed.
+- Public-safety responders can receive alerts only through a compatible receiving service, dispatch platform, contracted provider or formally approved agency integration. A LoRa radio alone does not connect to police or military dispatch.
+- The minimum message should be data-minimized: device identifier, emergency/event code, timestamp, and location only when the owner has explicitly enabled location sharing or the emergency policy has a clearly disclosed lawful basis. Authenticate messages and protect them against replay and spoofing.
+- Distinguish **TRANSMITTING**, **SENT TO GATEWAY/NETWORK**, **DELIVERED/ACKNOWLEDGED BY RECEIVER**, and **FAILED/NO ACKNOWLEDGEMENT**. Do not display “help is coming” without a verified responder acknowledgement.
+- Define owner-initiated SOS as the default. Any future automatic SOS must have a documented trigger, false-positive controls, cancellation window where safe, and emergency-use/privacy review.
+- Do not instruct or incentivize the owner to approach a hazardous place to obtain a stronger signal or more sensor data. Communication loss must be clearly reported, with alternative permitted routes offered when available.
+- Verification must include packet loss, gateway outage, cellular/satellite unavailability, interference, low battery, stale location, spoofed/replayed messages, duplicate alerts, acknowledgement timeout and recovery. No successful delivery or responder integration is claimed until tested end-to-end with the receiving party.
+
+## 10. Evidence status — area-risk and responder signaling
+
+- Five-level indicator and UNKNOWN policy: **PROPOSED / DOCUMENTED**; user-approved policy, not implemented.
+- 360° coverage, directional risk estimates and configurable radius: **NOT YET IMPLEMENTED / VERIFIED**.
+- Radio module, antenna, frequency compliance and network subscription/gateway: **NOT YET SELECTED / APPROVED / IMPLEMENTED**.
+- Police, military, rescue or public-safety integration: **NOT ESTABLISHED**; requires formal compatibility and authorization.
+- SOS delivery acknowledgement, cybersecurity and end-to-end tests: **NOT YET TESTED**.
+- Research novelty and Q1 suitability: **HOLD** pending primary-paper prior-art audit and measurable experiments.
