@@ -262,6 +262,8 @@ class TestNomadGeometry(unittest.TestCase):
         front = [f["objects"][0]["point_observability"] for f in healthy["frames"]]
         self.assertEqual(len(front), len(healthy["frames"]))
         self.assertTrue(all("per_sensor_geometry" in point for point in front))
+        self.assertEqual(front[0]["per_sensor_geometry"]["PROX_RING"], "OUT_OF_RANGE")
+        self.assertEqual(front[-1]["per_sensor_geometry"]["PROX_RING"], "GEOMETRICALLY_COVERS_POINT")
 
     def test_dynamic_point_observability_reports_range_fov_and_occlusion_reasons(self):
         result = simulate_multi_object_scenario("mixed_multi_object", sensor_mode="occluded_front")
@@ -270,6 +272,11 @@ class TestNomadGeometry(unittest.TestCase):
         allowed = {"SENSOR_UNAVAILABLE", "OUT_OF_RANGE", "OUTSIDE_FOV", "OCCLUDED",
                    "GEOMETRICALLY_COVERS_POINT"}
         self.assertTrue(all(set(item.values()).issubset(allowed) for item in states))
+        self.assertTrue(any("OCCLUDED" in item.values() for item in states))
+        no_sensors = simulate_multi_object_scenario("mixed_multi_object",
+                                                    sensor_mode="correlated_power_failure")
+        self.assertTrue(all(obj["point_observability"]["state"] == "NO_AVAILABLE_SENSOR"
+                            for frame in no_sensors["frames"] for obj in frame["objects"]))
 
     def test_multi_object_dataset_records_sensor_mode_in_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
