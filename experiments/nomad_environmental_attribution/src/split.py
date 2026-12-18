@@ -19,8 +19,10 @@ def assign_split(episode_id: str, seed: int = 89) -> str:
 
 
 def build_manifest(path: Path, seed: int = 89):
+    raw = path.read_bytes()
+    dataset_sha256 = hashlib.sha256(raw).hexdigest()
     episodes = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in raw.decode("utf-8").splitlines():
         if line.strip():
             row = json.loads(line)
             episodes.add(str(row["scenario_id"]))
@@ -37,6 +39,7 @@ def build_manifest(path: Path, seed: int = 89):
     return {
         "schema_version": "1.0",
         "seed": seed,
+        "dataset_sha256": dataset_sha256,
         "strategy": "sha256 episode-level deterministic 70/15/15 buckets",
         "episode_to_split": mapping,
         "episode_counts": {name: len(grouped[name]) for name in ("train", "validation", "test")},
