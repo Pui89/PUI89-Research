@@ -11,7 +11,8 @@ import json
 import math
 from typing import Any
 
-from .nomad_faults import simulate_fault_aware_temporal_observability\nfrom .nomad_temporal import DEFAULT_OBJECTS
+from .nomad_faults import simulate_fault_aware_temporal_observability
+from .nomad_temporal import DEFAULT_OBJECTS
 
 HEALTH_STATES = {"HEALTHY", "DEGRADED", "FAILED", "UNKNOWN"}
 
@@ -64,6 +65,7 @@ def assess_n02_evidence_reliability(
     sensor_health_states: dict[str, str] | None = None,
     cross_sensor_positions_m: dict[str, list[float] | tuple[float, float]] | None = None,
     disagreement_threshold_m: float = 0.5,
+    objects: tuple[dict[str, Any], ...] = DEFAULT_OBJECTS,
 ) -> dict[str, Any]:
     """Build a conservative evidence gate for each synthetic frame/object.
 
@@ -84,6 +86,7 @@ def assess_n02_evidence_reliability(
         dropout_intervals=dropout_intervals,
         clock_models=clock_models,
         future_timestamp_tolerance_s=future_timestamp_tolerance_s,
+        objects=objects,
     )
     sensor_ids = set(result["sensor_latency_s"])
     health = sensor_health_states or {}
