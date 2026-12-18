@@ -41,3 +41,23 @@ Ground truth is emitted only from the simulator's latent scenario state and dete
 4. Compare raw thresholds, motion-conditioned baseline, fault-aware baseline and adaptive sampling.
 5. Measure actual current draw on available hardware before making energy claims.
 6. Complete full-text patent-family and literature claim charts before any novelty conclusion.
+
+
+## Episode split and baseline comparison (new prototype layer)
+
+Generate data, freeze an episode-level split manifest, then compare four transparent rules:
+
+```bash
+python experiments/nomad_environmental_attribution/src/benchmark.py --samples 4000 --seed 89 --out /tmp/nomad_attribution.jsonl
+python experiments/nomad_environmental_attribution/src/split.py /tmp/nomad_attribution.jsonl --seed 89 --out /tmp/nomad_split.json
+python experiments/nomad_environmental_attribution/src/compare.py /tmp/nomad_attribution.jsonl /tmp/nomad_split.json
+```
+
+- B0: channel-A raw threshold.
+- B1: paired-channel rule without motion.
+- B2: motion-conditioned paired-channel rule.
+- B3: fault-aware abstention (the existing evaluator rule).
+- Split assignment is deterministic by `scenario_id` (70/15/15 hash buckets); the comparison rejects data episodes absent from the frozen manifest.
+- Metrics include macro recall, false environmental attribution on motion-artifact cases, missed supported environmental-event rate, and confusion matrices per split.
+
+These are hand-authored rules, not trained models. The split is for leakage-aware evaluation scaffolding; it does not imply model fitting or generalization evidence. Run unit tests separately.
