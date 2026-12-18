@@ -135,4 +135,4 @@ This focused batch appraises accessible publisher full texts for coconut appeara
 
 ## Canonical topic naming authority
 
-all 11 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 11-topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) (version dated 17 December 2026; canonical source branch: `feat/master-gap-execution-control-20261216`). Do not use legacy AI NOMAD N01/N02 wheel–terrain titles or scopes; current N01 is luggage handling-event reconstruction and current N02 is privacy-preserving travel-environment perception. This repository README is being synchronized to that registry.
+all 11 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 11-topic Research Registry](PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) (version dated 17 December 2026; canonical source branch: `feat/master-gap-execution-control-20261216`). AI NOMAD has one active topic only: N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data. The former second NOMAD topic is retired and excluded from current research planning.
