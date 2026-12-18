@@ -101,6 +101,14 @@ class N02CommonCauseTests(unittest.TestCase):
             "shared_power_loss", "thermal_cluster", "independent_faults", "unknown_telemetry"})
         self.assertFalse(result["training_authorized"])
         self.assertFalse(result["physical_validation"])
+        independent = result["scenarios"]["independent_faults"]["frames"][0]
+        self.assertEqual(independent["dependency_domains"]["CAMERA_COMPUTE_ASSUMED"]["state"],
+                         "SINGLE_SENSOR_FAULT_IN_SHARED_DOMAIN")
+        self.assertEqual(independent["dependency_domains"]["PROXIMITY_SUBSYSTEM_ASSUMED"]["state"],
+                         "SINGLE_SENSOR_FAULT_IN_SHARED_DOMAIN")
+        shared = result["scenarios"]["shared_power_loss"]["frames"][1]
+        self.assertEqual(shared["dependency_domains"]["SHARED_POWER_DOMAIN_ASSUMED"]["state"],
+                         "DECLARED_COMMON_CAUSE_EVENT_ACTIVE")
 
 
 if __name__ == "__main__":
