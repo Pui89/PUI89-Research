@@ -26,6 +26,7 @@ PYTHONPATH=src python -m pui89_core.nomad_geometry --scenario camera_shutter_clo
 
 - This is a 2D geometric sampling fixture, not a calibrated physical sensor simulator.
 - Coverage means modeled observation opportunity, not detection probability or safety.
+- Each sector reports per-sensor coverage fractions, uncovered sample count, and overlap sample count; these quantify modeled geometric contribution only, not independent sensor reliability.
 - Camera FOV/range and sensor layout are illustrative, not measured hardware specifications.
 - Hazard ground truth is deterministic scene geometry; hazard decisions stay UNKNOWN because no perception model is evaluated.
 - No human annotations, manual corrections, pseudo-labels, model predictions as ground truth, or external dependencies.
