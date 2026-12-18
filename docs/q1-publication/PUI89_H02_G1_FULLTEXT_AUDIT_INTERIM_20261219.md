@@ -93,3 +93,50 @@ Search date: 19 December 2026. Searches used web-indexed publisher records and f
 - Building IAQ multi-sensor fault detection: https://www.sciencedirect.com/science/article/pii/S2352710224021417
 - Common-cause sensor placement/fault reliability: https://journals.sagepub.com/doi/10.1177/0954406219864982
 - Conformal uncertainty-aware fault diagnosis: https://www.sciencedirect.com/science/article/pii/S2405896325008535
+
+
+## 8. Follow-up source-access and reproducibility check (19 Dec 2026)
+
+### SAFE (CHASE 2026): access boundary confirmed
+
+A second publisher-indexed search reconfirmed the IEEE Xplore record and its abstract. The accessible record explicitly describes:
+- dynamic reliability-driven modality reweighting using per-modality health estimates and softmax-normalized weights;
+- modality-specific self-reconstruction signals trained on normal data to infer degradation without fault annotations;
+- five fault types, including single- and dual-sensor faults, in data-sufficient and data-insufficient settings;
+- reported controlled validation accuracy under both single- and dual-sensor faults.
+
+The full IEEE paper and any supplementary material were **not available for inspection in this audit session**. A third-party bibliographic mirror exposes a reference list but is not a substitute for the publisher full text. Therefore SAFE is a confirmed high-overlap abstract-level source, not a completed full-text appraisal. Do not state that its exact fault-generation process, calibration, temporal assumptions, common-cause model or output semantics have been fully reviewed.
+
+### Conformal Late Fusion (CLF): public implementation located
+
+A public author repository was located:
+https://github.com/Farbod-Siahkali/Conformal-prediction-based-multi-sensor-classification
+
+Its README describes the paper's Conformal Late Fusion implementation and experiment groups:
+- synthetic multi-view experiments with controllable cross-view correlation;
+- CIFAR-10 and CIFAR-100 patch-based multi-view experiments;
+- MELD text/audio/visual experiments.
+
+The publisher article page exposes the problem formulation and method description: learned fusion of per-sensor conformal p-values, followed by recalibration; stated finite-sample marginal coverage under exchangeability; experiments on synthetic and three real datasets. The repository is a useful reproducibility baseline candidate, but its license, dependency provenance, exact commit, scripts, compute requirements and suitability for zero-cost reuse have **not** yet been audited. Do not download, execute, train or reuse code until those checks are complete.
+
+### Updated claim implications
+
+1. H02 cannot claim novelty for correlated multi-sensor fusion, late fusion of uncertainty values, synthetic cross-view correlation experiments, or marginal conformal coverage in general.
+2. H02 cannot claim novelty for sensor reliability weighting, sensor self-reconstruction for fault inference, or dual-sensor fault tolerance in general based on the SAFE abstract.
+3. The possible remaining distinction (joint hazard-source evidence vs sensor-health evidence under structured common-cause failures, with explicit supported / unsupported / UNKNOWN outcomes) remains **UNRESOLVED**. No inspected source yet proves that this exact task is new; absence from this limited search is not evidence of novelty.
+4. The next audit must compare H02 against SAFE's full method and CLF's exact algorithm/code, and then examine whether combining known mechanisms for a new home-hazard application is merely an application paper rather than a methodological contribution.
+
+### G1 action status
+
+- SAFE full text: **NOT ACCESSIBLE / NOT YET REVIEWED**.
+- CLF publisher text: **METHOD DESCRIPTION REVIEWED; full article details still require section-by-section verification**.
+- CLF public code: **DISCOVERED; NOT LICENSE-SCREENED, NOT DOWNLOADED, NOT EXECUTED**.
+- G1 overall: **HIGH RISK / HOLD**.
+- Model implementation and training: **BLOCKED pending G1/G2 approval**.
+
+## 9. Additional source links
+
+- SAFE IEEE Xplore record: https://ieeexplore.ieee.org/abstract/document/11668067
+- SAFE bibliographic record (secondary; not a replacement for publisher full text): https://eurekamag.com/research/110/873/110873776.php
+- CLF author code repository: https://github.com/Farbod-Siahkali/Conformal-prediction-based-multi-sensor-classification
+- CLF publisher article: https://www.sciencedirect.com/science/article/abs/pii/S0925231226005795
