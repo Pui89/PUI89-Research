@@ -62,7 +62,7 @@ def score_episode(rows, sampled_indices):
     delay = (first_detection - int(event_onset)) if true_positive else None
     return {
         "event_present": event_present,
-        "detected": detected,
+        "detected": bool(detections),
         "true_positive": true_positive,
         "false_positive": false_positive,
         "pre_event_false_alarm": pre_event_false_alarm,
