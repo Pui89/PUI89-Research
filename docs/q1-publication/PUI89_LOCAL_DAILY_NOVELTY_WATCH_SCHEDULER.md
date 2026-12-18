@@ -4,14 +4,14 @@
 
 ## Purpose
 
-Run the topic-mapped Hugging Face metadata watcher once per day for the canonical 11 active PUI89 research topics. The objective is to discover model repositories and create a claim-collision review queue so potentially overlapping methods and contributions can be investigated before paper claims are finalized.
+Run the topic-mapped Hugging Face model watcher plus paper and dataset discovery once per day for the canonical 11 active PUI89 research topics. The objective is to discover model repositories and create a claim-collision review queue so potentially overlapping methods and contributions can be investigated before paper claims are finalized.
 
 This is a discovery aid, not an automatic novelty detector. A model appearing in the feed does not prove a new publication, and a feed result cannot declare a PUI89 topic novel or non-novel.
 
 ## Zero-cost design
 
 - Windows Task Scheduler on the user's own computer; no hosted scheduler.
-- Public Hugging Face Models API; standard-library Python only.
+- Public Hugging Face Models API, OpenAlex, Crossref, DataCite and Zenodo APIs; standard-library Python only.
 - Metadata-only: no model weights, datasets, or third-party code are downloaded or executed.
 - No GitHub Actions, paid API, cloud runtime, secrets, or elevated privileges.
 - The task runs under the installing Windows account and only while that account is logged on.
@@ -45,13 +45,13 @@ Get-ScheduledTaskInfo -TaskName "PUI89-Daily-HuggingFace-Novelty-Watch"
 
 Output files are written under artifacts/novelty-watch/:
 
-- latest.json: most recent scan.
+- latest.json: most recent model scan.\n- ../research-source-watch/latest.json: most recent paper/dataset metadata scan.\n- ../research-source-watch/research_source_review_queue.csv: paper and dataset review queue.
 - Timestamped hf_model_discovery_*.json: scan history.
 - model_first_seen.json: persistent first-seen history; keep this file between runs.
 - claim_collision_review_queue.csv: editable claim-level review queue.
 - logs/daily_*.log: local run logs.
 
-Keep the same repository checkout and output directory so first-seen history is retained. Back up the output directory if its history matters. The task needs internet access to reach Hugging Face.
+Keep the same repository checkout and output directory so first-seen history is retained. Back up the output directory if its history matters. The task needs internet access to reach all configured public APIs. A failure from either watcher makes the scheduled run fail and is recorded in the daily log.
 
 ## Remove
 
