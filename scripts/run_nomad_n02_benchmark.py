@@ -8,8 +8,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+# Support direct execution from a source checkout without requiring installation.
+_REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+_SOURCE_ROOT = _REPOSITORY_ROOT / "src"
+if _SOURCE_ROOT.is_dir() and str(_SOURCE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_SOURCE_ROOT))
 
 from pui89_core.nomad_benchmark_integrity import validate_n02_fault_injection_benchmark
 from pui89_core.nomad_fault_injection import run_n02_fault_injection_benchmark
