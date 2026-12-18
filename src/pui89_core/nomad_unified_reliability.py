@@ -183,6 +183,10 @@ def assess_n02_unified_reliability(
         unknown = any(item["reported_health"] == "UNKNOWN" for item in health_by_sensor.values())
         temporal_degraded = any(item["temporal_state"] != "TEMPORAL_CHECKS_PASS"
                                 for item in health_by_sensor.values())
+        geometric_observability_established = all(
+            bool(obj["contributing_sensor_ids_within_latency_budget"])
+            for obj in frame["objects"]
+        )
         cc_frame = None
         if common_cause is not None:
             eligible = [row for row in common_cause["frames"] if row["time_s"] <= now + 1e-12]
@@ -197,6 +201,8 @@ def assess_n02_unified_reliability(
             overall = "COMMON_CAUSE_OR_CORRELATED_FAULT_PATTERN"
         elif temporal_degraded:
             overall = "TEMPORAL_AVAILABILITY_OR_CLOCK_DEGRADED"
+        elif not geometric_observability_established:
+            overall = "GEOMETRIC_OBSERVABILITY_NOT_ESTABLISHED"
         elif faulted:
             overall = "SENSOR_FAULT_DEGRADED"
         elif recovery_pending:
@@ -210,6 +216,7 @@ def assess_n02_unified_reliability(
         frame["unified_reliability"] = {
             "state": overall, "per_sensor": health_by_sensor,
             "cross_sensor_evidence_states": object_states,
+            "geometric_observability": "ESTABLISHED_FOR_ALL_MODELED_OBJECTS" if geometric_observability_established else "NOT_ESTABLISHED_FOR_ALL_MODELED_OBJECTS",
             "common_cause_assessment_time_s": cc_frame["time_s"] if cc_frame else None,
             "common_cause_assessment": cc_frame["dependency_domains"] if cc_frame else None,
             "recovery_policy": "DIAGNOSTIC_ONLY_MANUAL_CONFIRMATION_REQUIRED_NO_AUTOMATIC_REENABLE",
