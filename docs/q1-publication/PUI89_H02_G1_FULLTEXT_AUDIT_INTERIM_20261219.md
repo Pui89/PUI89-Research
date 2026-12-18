@@ -230,3 +230,84 @@ The newly inspected 2026 full-text hazard-fusion paper materially increases H02'
 - Q1 approval: **NOT APPROVED**.
 
 Next work, if H02 remains under consideration, is a complete family/claim search for US 11,682,244 B1 and related filings, full SAFE access if lawfully available, and a precise claim chart comparing the proposed evidence-state semantics against the 2026 Sensors article, SAFE, CLF and relevant reliability methods. Do not infer novelty from the absence of an identical phrase or from limitations acknowledged by prior authors.
+
+
+## 12. Proposed AI model and technology architecture (19 Dec 2026)
+
+**Change type:** DOCUMENTED — PROPOSED DESIGN ONLY. This section records a candidate technology stack for later screening. It does not authorize model implementation, training, data acquisition, code reuse, or deployment.
+
+### 12.1 Design objective
+
+Keep two evidence streams distinct throughout the pipeline:
+
+1. **Hazard-source evidence:** what the environment may contain (for example, visible smoke/flame cues, alarm sounds, water presence, abnormal temperature or motion context).
+2. **Sensor-health evidence:** whether each input is available, timely, plausible, calibrated and sufficiently reliable for the current decision.
+
+A model's confidence is not a sensor-health measurement, and a healthy sensor does not prove that a hazard is absent. The final decision layer must preserve an explicit INSUFFICIENT-EVIDENCE / UNKNOWN outcome.
+
+### 12.2 Candidate model families — not selected or rights-cleared
+
+| Pipeline function | Candidate family / example | Intended role | Screening conditions |
+|---|---|---|---|
+| Visual representation | DINOv2 | Image feature extraction / visual representation baseline | Verify exact checkpoint, code and weight license; commercial use, modification and AI-training/reuse rights; architecture and runtime suitability. |
+| Visual grounding / description | Florence-2 | Candidate visual grounding or image-task baseline | Verify exact model variant, weights, code license, permitted use, provenance and runtime footprint. Text output must not be treated as ground truth. |
+| Audio events | Compact audio event classifier (model TBD) | Candidate alarm, impact, glass-break or other sound-event representation | Select only after class coverage, false-alarm profile, exact weight/code license and commercial-use rights are verified. No model is approved yet. |
+| Temporal sensor signals | TCN baseline; small Transformer as a comparison | Model temporal patterns across sensor measurements | Compare against simple deterministic/statistical baselines; evaluate missingness, drift, latency and resource use. |
+| Sensor anomaly / health | Autoencoder candidate plus deterministic range, rate-of-change and missing-data checks | Estimate sensor degradation and flag implausible or unavailable readings | Do not equate reconstruction error with a proven fault; calibrate per sensor and test common-cause failures. |
+| Evidence decision | Explicit rule-based state machine and calibrated probabilistic baseline | Combine hazard evidence with separately estimated sensor-health evidence | Do not claim generic fusion or uncertainty handling as novel; compare against reliability-weighted, conformal and set-valued baselines. |
+
+**Model status:** all candidates are PROPOSED / NOT SCREENED. No model checkpoint, version, repository commit, license, commercial-use permission, training permission, dependency provenance, benchmark score or zero-cost runtime has been verified in this section. Model choice must be made by exact artifact, not by model-family name.
+
+### 12.3 Supporting technologies
+
+- **Sensor diagnostics:** availability heartbeat, timestamp freshness, range checks, stuck-value detection, rate-of-change checks, drift monitoring and cross-sensor consistency.
+- **Time alignment:** timestamp normalization, bounded synchronization error and explicit stale/out-of-order sample handling.
+- **Common-cause fault scenarios:** simulator-controlled shared power loss, shared network interruption, environmental interference, shared gateway failure and correlated degradation. These are proposed test scenarios, not verified physical failure models.
+- **Evidence provenance:** every input and derived feature retains source ID, timestamp, quality/health state and transformation version.
+- **Decision calibration:** predeclared calibration and threshold protocol; report coverage, false alerts, missed hazards and UNKNOWN/abstention rate together.
+- **Edge deployment:** local-first inference and degraded/offline operation as design goals; hardware, memory, latency and energy feasibility remain untested.
+- **Privacy controls:** camera/microphone minimization, local retention limits, access controls and explicit recording/processing states to be specified before any real-home data collection.
+
+### 12.4 Proposed reference flow
+
+`Sensor inputs → time alignment and quality checks → modality-specific perception → independent sensor-health estimation → separated hazard/health evidence states → calibrated decision policy → auditable output`
+
+Required output states:
+
+- **HAZARD_SUPPORTED:** available evidence meets the predeclared hazard-support rule.
+- **NO_HAZARD_SUPPORTED:** evidence is sufficient for the defined observation window and does not meet the hazard-support rule. This is not a guarantee of safety.
+- **UNKNOWN / INSUFFICIENT_EVIDENCE:** sensor health, coverage, freshness or evidence strength is inadequate; do not silently convert this state to “no hazard”.
+
+A separate sensor-health report should identify HEALTHY / DEGRADED / UNAVAILABLE / UNKNOWN per modality. The final decision must retain the reason for abstention or degradation.
+
+### 12.5 Evaluation design required before implementation
+
+Use simulator/physics/deterministic metadata for automatic ground truth only; no human annotation, manual label correction or AI pseudo-labels. Keep synthetic and any future physical ground truth separate.
+
+Minimum planned comparisons:
+1. Deterministic sensor checks only.
+2. Individual modality models without fusion.
+3. Conventional late fusion / reliability-weighted fusion.
+4. Temporal model baseline (TCN; compact Transformer only if justified).
+5. Proposed separated hazard-evidence and sensor-health decision policy.
+6. Relevant conformal / selective prediction baseline where rights and implementation are independently cleared.
+
+Predeclare scenario groups: clean inputs, single-sensor failure, multiple independent failures, shared-cause failures, drift, stuck values, stale timestamps, missing modalities, conflicting evidence and out-of-distribution inputs.
+
+Report at minimum: hazard recall / missed-hazard rate, false-alert rate, precision, UNKNOWN coverage and risk among non-abstained decisions, calibration, per-fault-group performance, worst-case subgroup results, latency, memory and energy. Do not optimize a single aggregate accuracy score at the expense of missed hazards or unsafe overconfidence.
+
+### 12.6 Implementation gates and restrictions
+
+| Item | Status |
+|---|---|
+| Architecture and candidate stack documented | DOCUMENTED — this section |
+| Exact model/version and license screening | NOT YET VERIFIED |
+| Commercial-use and AI-training rights approval | NOT YET VERIFIED |
+| Dataset rights / provenance / privacy approval (G2) | HOLD |
+| Simulator and deterministic ground-truth implementation | NOT IMPLEMENTED |
+| Evaluation protocol and thresholds | NOT FROZEN |
+| Model code / weights downloaded | NOT DONE |
+| Training / testing / validation | NOT RUN |
+| Edge deployment / physical safety validation | NOT RUN |
+
+**Gate control:** G1 remains HIGH COLLISION RISK / HOLD and G2 remains HOLD. This technology proposal does not change either gate and does not resolve the outstanding novelty question. No bespoke H02 model implementation, training, paid service, dataset download, GitHub Actions run, merge or deployment is authorized by this documentation change. Reconsider implementation only after the required novelty and rights gates have passed.
