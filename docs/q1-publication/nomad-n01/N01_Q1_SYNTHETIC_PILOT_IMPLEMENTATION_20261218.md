@@ -124,3 +124,17 @@ python -m unittest discover -s experiments/nomad_n01_v0 -p 'test_*.py' -v
 ## 13. Current implementation boundary
 
 Code has been committed to the research branch only. No GitHub Actions workflow was created or run. The connected GitHub interface did not provide a permitted local execution session, so tests are recorded as implemented but NOT YET VERIFIED. Do not treat the baseline metrics as results until the reproduction commands have been executed and raw outputs plus manifests retained.
+
+## 14. Episode-level event-segment evaluation
+
+The file experiments/nomad_n01_v0/event_metrics.py converts the per-sample rule predictions into contiguous event segments within each episode. It performs one-to-one greedy maximum-IoU matching only within the same episode and event class, then reports event precision/recall/F1 and onset/offset MAE for matched events. IDLE and UNKNOWN are not scored as event classes; an unobserved true event therefore contributes a false negative. The default minimum segment IoU is 0.10 and is an explicit scoring convention that must be predeclared and sensitivity-checked.
+
+Run the event-level evaluation:
+
+```bash
+python experiments/nomad_n01_v0/event_metrics.py --input /tmp/n01_synthetic_pilot.csv --split train --output /tmp/n01_train_event_metrics.json
+python experiments/nomad_n01_v0/event_metrics.py --input /tmp/n01_synthetic_pilot.csv --split validation --output /tmp/n01_validation_event_metrics.json
+python experiments/nomad_n01_v0/event_metrics.py --input /tmp/n01_synthetic_pilot.csv --split test --output /tmp/n01_test_event_metrics.json
+```
+
+This evaluates temporal segmentation produced by the simple rule baseline; it does not yet implement a learned temporal model. Event matching, threshold selection and split-specific reporting must be reviewed before publication use.
