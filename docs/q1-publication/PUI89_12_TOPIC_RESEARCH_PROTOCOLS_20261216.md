@@ -1,4 +1,4 @@
-# PUI89 — 12-Topic Research Protocols
+# PUI89 — 11-Topic Research Protocols
 **Version:** 1.1  
 **Date:** 17 December 2026  
 **Portfolio:** 6 products × 2 primary topics = 12 research topics  
@@ -39,7 +39,7 @@ Every generated record must retain: source scene/sequence ID, seed, generator ve
 
 
 ## 1.3 Topic identity correction and source of truth
-The canonical 12-topic product mapping is 2 topics per product. For AI NOMAD, the active identities are **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** and **N02 — Privacy-Preserving Context-Aware Travel Environment Perception**. The former wheel–terrain interaction and traversability/mobility-failure definitions previously present under N01/N02 are **deprecated legacy scope**, not active AI NOMAD topics. They must not be used to select AI NOMAD datasets, ground truth, models, metrics or manuscripts. This correction changes topic identity/scope only; it does not imply implementation, training, testing, novelty clearance or validation. See `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` for the portfolio-wide source of truth.
+The canonical 11-topic product mapping is 2 topics per product. For AI NOMAD, the active identities are **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** and **retired topic — Privacy-Preserving Context-Aware Travel Environment Perception**. The former wheel–terrain interaction and traversability/mobility-failure definitions previously present under N01 are **deprecated legacy scope**, not active AI NOMAD topics. They must not be used to select AI NOMAD datasets, ground truth, models, metrics or manuscripts. This correction changes topic identity/scope only; it does not imply implementation, training, testing, novelty clearance or validation. See `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` for the portfolio-wide source of truth.
 
 ### 1.4 Evidence states
 `PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
@@ -305,44 +305,6 @@ IMU-only vs IMU+wheel/contact telemetry; threshold vs learned temporal model; si
 ### Main risks / controls
 Simulated impact exposure does not establish actual luggage damage, durability or airline handling outcomes. Keep event detection, exposure quantification and physical damage assessment as three separate concepts. No damage claims without independent physical measurements.
 
-## N02 — Privacy-Preserving Context-Aware Travel Environment Perception
-
-**Research question:** Can a mobile luggage assistant estimate free space and dynamic-obstacle motion in travel environments while minimizing identity-bearing information and exposing uncertainty under crowding, occlusion and context shifts?
-
-### Method
-1. Generate travel scenes such as terminals, stations, corridors, lifts, sidewalks and boarding/queue areas with static obstacles, moving agents, luggage, signs and varied lighting/crowd density.
-2. Emit scene geometry, camera pose, obstacle positions/velocities, free-space maps, visibility/occlusion and synchronized optional depth/range sensor states.
-3. Define task outputs as free space, obstacle geometry and short-horizon motion/conflict estimates. Exclude face recognition, identity classification, demographic inference, persistent person IDs and re-identification.
-4. Derive labels from simulator geometry and agent states. Use episode-local simulator identity only to calculate motion continuity GT; never expose persistent identity as a model target.
-5. Establish geometry/occupancy and constant-velocity prediction baselines before detector/segmentation and temporal models. Compare privacy-minimized representations against task-appropriate baselines.
-6. Evaluate privacy-utility trade-offs using a declared threat model and measurable leakage probes; do not equate absence of an identity head with zero leakage.
-7. Inject occlusion, crowd-density changes, camera motion, lighting shifts, sensor dropout and asynchronous timestamps.
-8. Include UNKNOWN/abstention when free space or obstacle motion is not sufficiently observable. Keep perception outputs separate from actuator control and safety certification.
-
-### Automatic ground truth
-Simulator free-space geometry, obstacle positions/velocities, camera pose, visibility/occlusion and sensor states. Episode-local IDs are retained only in the evaluator's GT process and are not training targets.
-
-### Model candidates
-Geometry/occupancy baselines; OpenCV and point-cloud processing; DETR/D-FINE; SAM 2.1; DINOv2; ByteTrack only as an optional within-episode anonymous tracking baseline; constant-velocity, TCN/LSTM motion prediction.
-
-### Evaluation
-- Free-space IoU and obstacle precision/recall/AP.
-- Dynamic-obstacle velocity/trajectory error and prediction horizon coverage.
-- Collision/near-miss proxy metrics in simulation, reported separately from physical safety.
-- Privacy leakage under the declared attacker/threat model and representation-retention audit.
-- Calibration, UNKNOWN/abstention coverage and selective risk.
-- Robustness by crowd density, occlusion, lighting, layout and sensor faults.
-
-### Ablations
-Raw vs privacy-minimized inputs; geometry-only vs visual vs fused; static vs temporal prediction; anonymous within-episode tracking vs no tracking; nominal vs crowded/occluded scenes; synchronized vs delayed sensors.
-
-### Main risks / controls
-Privacy-preserving robot navigation already has relevant prior art; the contribution must be specific to the mobile luggage-assistant travel context and measured jointly across free-space/dynamic-obstacle utility, uncertainty and identity leakage. Do not claim zero privacy risk or general novelty in privacy-preserving navigation.
-
-
----
-
-# 6. PUI89 AI Global SUV
 
 ## V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions
 
@@ -494,7 +456,7 @@ Motorcycle state estimation and roll-angle estimation have substantial prior art
 The order below maximizes reuse while preserving topic-specific validity.
 
 1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
-2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage handling-event reconstruction; N02 privacy-preserving travel perception; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
+2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage handling-event reconstruction; retired topic privacy-preserving travel perception; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
 3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
 4. **Classical/physics baselines:** run before pretrained model candidates.
 5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
@@ -531,7 +493,7 @@ All 12 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean 
 - [ ] Independent validation and acceptance criteria passed.
 
 
-## PIRB — mandatory reliability evaluation for all 12 topics
+## PIRB — mandatory reliability evaluation for all 11 topics
 
 PUI89 adopts the Physical Intelligence Reliability Benchmark (PIRB) as the shared evaluation protocol for all six products and twelve research topics. PIRB is not a new product or research topic. Every topic must consider P1 perception accuracy, P2 physical consistency, P3 counterfactual consistency, P4 uncertainty calibration, P5 fault tolerance, P6 generalization and P7 recovery/abstention. Applicability exclusions require written justification.
 
