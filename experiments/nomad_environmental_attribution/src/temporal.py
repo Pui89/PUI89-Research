@@ -12,12 +12,12 @@ from pathlib import Path
 
 
 def generate_episodes(episodes: int = 100, steps: int = 120, seed: int = 89):
-    if episodes < 1 or steps < 20:
-        raise ValueError("episodes must be >= 1 and steps must be >= 20")
+    if episodes < 1 or steps < 45:
+        raise ValueError("episodes must be >= 1 and steps must be >= 45")
     rng = random.Random(seed)
     for episode_index in range(episodes):
         event_present = rng.random() < 0.7
-        onset = rng.randint(20, max(20, steps - 25)) if event_present else None
+        onset = rng.randint(10, steps - 25) if event_present else None
         duration = rng.randint(10, min(25, steps - onset)) if event_present else 0
         offset = onset + duration if event_present else None
         motion_start = rng.randint(5, max(5, steps - 15))
