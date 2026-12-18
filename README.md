@@ -88,7 +88,7 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Unit tests](tools/security/test_defensive_runtime.py) and [usage guide](tools/security/README.md).
 - Status: code and tests committed; execution of the test suite is **NOT YET VERIFIED**.
 
-## Research publication programme
+- [PUI89 Daily Model Discovery & Novelty Watcher](docs/q1-publication/PUI89_DAILY_MODEL_DISCOVERY_NOVELTY_WATCHER_V0.1.md) — manual Hugging Face model-metadata discovery, first-seen tracking and mandatory rights/literature/claim-level novelty review; no weights downloaded and no scheduled run configured.\n\n## Research publication programme
 
 - [End-to-End Research Plans — All Six Projects](docs/q1-publication/end-to-end/README.md) — six project-specific workflows from literature review and global data rights through train/test design, baselines, statistics, Shared AI Core, Thai edition and manuscript gates.
 - [Six-Project Technology Baseline & Model Map](docs/q1-publication/TECHNOLOGY_BASELINE_AND_MODEL_MAP.md) — latest repository-defined stacks, candidate models, sensor modalities, robotics/simulation foundations, status and research comparisons for all six projects.
