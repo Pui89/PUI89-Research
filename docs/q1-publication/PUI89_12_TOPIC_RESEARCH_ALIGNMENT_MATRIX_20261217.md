@@ -126,8 +126,6 @@ A hypothesis is not supported merely because a model obtains high accuracy on sy
 | C01 / C02 | Appearance-group classification vs 3D target localization and geometry. |
 | S01 / S02 | Terrain traversability conditional on robot/gait vs temporal attribution of terrain excitation and robot/system anomaly. |
 | H01 / H02 | Identity-free occupancy/privacy utility vs multimodal hazard state and sensor-fault evidence. |
-| H01 / retired topic | Static/home occupancy context vs mobile travel free-space and dynamic obstacles; distinct environments and outputs. |
-| N01 / retired topic | Luggage inertial/contact handling telemetry vs camera/geometry-based travel scene perception. |
 | V01 / M01 | SUV-view all-weather road/water perception vs rider-view local water depth and two-wheel hazard envelope; distinct viewpoint, GT sampling and primary outcome. |
 | V01 / V02 | Road/water perception and geometry vs asynchronous sensor integrity and risk fusion. |
 | M01 / M02 | Floodwater/road geometry and mobility hazard vs dynamic stability/anomaly under disturbances and sensor faults. |
@@ -148,4 +146,4 @@ A hypothesis is not supported merely because a model obtains high accuracy on sy
 
 ## 5. Status
 
-All 12 entries are research-design proposals aligned to the canonical registry. This matrix does not show that generators, datasets, experiments, training or validations have been completed. G1 remains HOLD for all 11 until systematic/full-text closest-work review is complete. G2–G8 remain evidence-gated and must not be marked PASS without artifacts.
+All 11 remaining entries are research-design proposals aligned to the canonical registry. This matrix does not show that generators, datasets, experiments, training or validations have been completed. G1 remains HOLD for all 11 until systematic/full-text closest-work review is complete. G2–G8 remain evidence-gated and must not be marked PASS without artifacts.
