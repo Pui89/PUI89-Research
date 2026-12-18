@@ -490,7 +490,7 @@ def generate_multi_object_dataset(out_dir: str | Path, scenarios: tuple[str,...]
                                   contact_radius_m: float=0.55) -> dict[str,Any]:
     out=Path(out_dir); out.mkdir(parents=True,exist_ok=True)
     rows=[simulate_multi_object_scenario(n,duration_s,time_step_s,contact_radius_m) for n in scenarios]
-    payload="".join(json.dumps(row,sort_keys=True,allow_nan=False)+"\\n" for row in rows).encode()
+    payload="".join(json.dumps(row,sort_keys=True,allow_nan=False)+"\n" for row in rows).encode()
     data_path=out/"nomad_n02_multi_object_geometry.jsonl"; data_path.write_bytes(payload)
     manifest={"manifest_version":1,"generator":"pui89_core.nomad_geometry.simulate_multi_object_scenario",
         "scenario_ids":list(scenarios),"record_count":len(rows),"duration_s":duration_s,
@@ -498,7 +498,7 @@ def generate_multi_object_dataset(out_dir: str | Path, scenarios: tuple[str,...]
         "data_file":data_path.name,"data_sha256":hashlib.sha256(payload).hexdigest(),
         "data_bytes":len(payload),"data_class":"SYNTHETIC","training_authorized":False,
         "physical_validation":False}
-    raw=(json.dumps(manifest,sort_keys=True,indent=2)+"\\n").encode()
+    raw=(json.dumps(manifest,sort_keys=True,indent=2)+"\n").encode()
     (out/"multi_object_manifest.json").write_bytes(raw)
     return {**manifest,"manifest_sha256":hashlib.sha256(raw).hexdigest(),"output_dir":str(out)}
 
