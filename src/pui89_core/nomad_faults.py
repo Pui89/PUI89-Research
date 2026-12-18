@@ -10,7 +10,7 @@ import json
 import math
 from typing import Any
 
-from .nomad_temporal import simulate_temporal_observability
+from .nomad_temporal import DEFAULT_OBJECTS, simulate_temporal_observability
 
 
 def simulate_fault_aware_temporal_observability(
