@@ -266,7 +266,7 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
         for row in records:
             writer.writerow({**row, "related_topic_ids": ";".join(row["related_topic_ids"])})
     return {"records_returned": len(records), "requests_attempted": len(tasks),
-            "errors": len(errors), "workers": workers,
+            "jobs_attempted": len(tasks), "errors": len(errors), "workers": workers,
             "latest_path": str(output_dir / "latest.json"),
             "review_queue_path": str(csv_path), "source_mode": source}
 
