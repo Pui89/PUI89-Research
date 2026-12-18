@@ -268,3 +268,12 @@ This work order freezes the existing portfolio, sequences N01/H02/C01 as the fir
 - [กรอบเปรียบเทียบกระบวนการผลิต Toyota San Antonio — ภาษาไทย](docs/engineering/PUI89_AI_GLOBAL_SUV_TOYOTA_SAN_ANTONIO_MANUFACTURING_BENCHMARK_V1.0.th.md)
 
 Qualitative learning reference for material-to-vehicle traceability, production-flow simulation, digital twin/virtual assembly, robotic-process monitoring, in-line quality and AI governance. The 67-second cadence and roughly two-day transformation are reported by the user-provided episode description and are **not independently verified**. This is a documented proposal; no factory integration, simulator execution, training, physical validation or Toyota partnership is claimed.
+
+
+## AI NOMAD — 360° Vision, Physical Privacy & Owner Safety
+
+- [Physical Camera Privacy and Cybersecurity Requirements](docs/products/AI_NOMAD_PHYSICAL_CAMERA_PRIVACY_CYBERSECURITY_20261218.md) — proposed requirements for owner-operated opaque sliding lens covers on every camera, independent hardware camera-power cutoff, visible OPEN/CLOSED state, no remote camera activation, no automatic cloud/live-video upload, owner-authorized export, cybersecurity controls, tamper awareness and verification tests.
+- Product intent: 360° situational awareness and owner safety alerts when cameras are enabled; privacy-first operation when the owner closes the physical covers or switches camera power OFF.
+- Privacy requirements: the sliding cover must physically block each lens; camera power cutoff must be independent of software; microphone capture is OFF by default and requires separate owner control; local processing and storage are preferred; recordings must be access-controlled, encrypted and subject to owner-defined retention/deletion.
+- Safety fallback: collision/proximity alerts should continue through non-camera sensors where available, but must clearly report reduced perception capability when cameras are physically disabled. Do not imply equivalent 360° vision in Privacy Mode.
+- Evidence status: **PROPOSED / DOCUMENTED** only. No shutter, camera power circuit, privacy indicator, cybersecurity control, prototype, penetration test or Q1 novelty claim is implemented or verified by this README update. N02 novelty remains **HOLD**.
