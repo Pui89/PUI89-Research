@@ -1,3 +1,4 @@
+- [Tiny AI & Robotics Mode Registry](docs/PUI89_TINY_AI_ROBOTICS_MODE_REGISTRY_20261219.md) — capability modes for perception, temporal sensing, 3D, VLM, localisation, planning, action policies, bounded control and independent safety; includes Hugging Face model leads and a machine-readable registry. **Candidates only; no weights approved or downloaded.**
 - [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
 # PUI89-Research
 
