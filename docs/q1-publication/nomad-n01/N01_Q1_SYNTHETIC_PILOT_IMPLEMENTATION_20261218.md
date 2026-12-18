@@ -23,7 +23,7 @@ experiments/nomad_n01_v0/generate_synthetic.py
 - 40 Hz, 8-second episodes with scripted rolling, lifting, set-down, impact, vibration and stacking-contact events.
 - Reduced-order source-state templates, payload mass, luggage orientation, sensor mounting yaw, IMU/contact noise, bias, timestamp offsets and sensor dropouts.
 - Event labels are emitted from the scripted source event schedule, not from sensor readings or AI predictions.
-- Impact impulse exposure is generated from declared payload mass and a source velocity-change parameter; it is not a damage estimate.
+- Impact impulse exposure is generated from declared payload mass and a source velocity-change parameter; it is not a damage estimate. The event-level impulse is repeated on rows belonging to the impact window for convenient event-level evaluation; do not sum the repeated label across rows.
 - Writes CSV plus a JSON manifest containing seed, split counts and SHA-256 hashes.
 
 **Important physical limitation:** this is a deterministic reduced-order signal generator, not a validated rigid-body or contact-dynamics simulator. Its generated data can test software plumbing and controlled algorithm behaviour only. It cannot establish real luggage physics, real sensor response, damage, airline handling performance or product safety.
