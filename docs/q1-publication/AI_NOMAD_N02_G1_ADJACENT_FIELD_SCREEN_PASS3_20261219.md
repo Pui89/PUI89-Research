@@ -25,7 +25,6 @@ The remaining research question is narrower and still unproven: **how to charact
 ### A1 — Toward trustworthy water quality monitoring under sensor unreliability (2026)
 - Publisher: Nature Water.
 - URL: https://www.nature.com/articles/s41545-026-00595-2
-- Also indexed at: https://pmc.ncbi.nlm.nih.gov/articles/PMC13766432/
 - The framework jointly performs sensor fault detection, localization, isolation, reconstruction and contamination-source prioritization. It explicitly differentiates fault-induced deviations from genuine contamination signatures and tests concurrent sensor faults and fault-contamination coexistence in realistic network layouts with synthetic scenarios.
 - **Collision:** VERY HIGH for generic fault-versus-environment-event differentiation, simultaneous sensor-fault handling and synthetic fault/event coexistence.
 - **N02 implication:** A luggage application alone is not enough. Any proposed contribution must be materially different from the existing fault/contamination separation pipeline and must not claim generic simultaneous-fault isolation.
