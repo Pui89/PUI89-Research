@@ -9,6 +9,9 @@ from pui89_core.nomad_geometry import (
     build_scenario,
     generate_dataset,
     generate_motion_dataset,
+    generate_multi_object_dataset,
+    simulate_multi_object_scenario,
+    MULTI_OBJECT_SCENARIOS,
     simulate_motion_scenario,
     simulate_scenario,
     MOTION_SCENARIOS,
@@ -168,6 +171,48 @@ class TestNomadGeometry(unittest.TestCase):
             with self.subTest(kwargs=kwargs):
                 with self.assertRaises(ValueError):
                     simulate_motion_scenario("approaching_front", **kwargs)
+
+    def test_multi_object_scenarios_are_deterministic_and_unknown(self):
+        for scenario in MULTI_OBJECT_SCENARIOS:
+            with self.subTest(scenario=scenario):
+                first=simulate_multi_object_scenario(scenario)
+                second=simulate_multi_object_scenario(scenario)
+                self.assertEqual(first["scenario_sha256"],second["scenario_sha256"])
+                self.assertGreaterEqual(len(first["frames"][0]["objects"]),3)
+                self.assertTrue(all(f["scene_risk_assessment"]=="UNKNOWN" for f in first["frames"]))
+                self.assertTrue(all(o["risk_assessment"]=="UNKNOWN" and o["detection_decision"]=="UNKNOWN"
+                                    for f in first["frames"] for o in f["objects"]))
+
+    def test_sector_counts_match_multi_object_assignments(self):
+        for frame in simulate_multi_object_scenario()["frames"]:
+            self.assertEqual(sum(frame["sector_object_counts"].values()),len(frame["objects"]))
+            for sector,count in frame["sector_object_counts"].items():
+                self.assertEqual(count,sum(o["wearer_relative_sector"]==sector for o in frame["objects"]))
+
+    def test_contact_proxy_and_review_order_are_geometry_only(self):
+        frame=simulate_multi_object_scenario()["frames"][0]
+        self.assertEqual(len(frame["review_order_object_ids"]),len(frame["objects"]))
+        self.assertEqual(len(set(frame["review_order_object_ids"])),len(frame["objects"]))
+        for obj in frame["objects"]:
+            proxy=obj["geometric_contact_proxy"]
+            if proxy["time_to_contact_s"] is not None:
+                self.assertEqual(proxy["state"],"CONTACT_PREDICTED_WITHIN_HORIZON")
+            self.assertEqual(obj["risk_assessment"],"UNKNOWN")
+
+    def test_multi_object_manifest_hash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result=generate_multi_object_dataset(tmp)
+            path=Path(tmp)/"nomad_n02_multi_object_geometry.jsonl"
+            manifest=json.loads((Path(tmp)/"multi_object_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(result["record_count"],len(MULTI_OBJECT_SCENARIOS))
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),manifest["data_sha256"])
+            self.assertFalse(manifest["training_authorized"])
+
+    def test_invalid_multi_object_configuration_is_rejected(self):
+        for kwargs in ({"duration_s":0},{"time_step_s":0},{"duration_s":1,"time_step_s":2},{"contact_radius_m":0}):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    simulate_multi_object_scenario("mixed_multi_object",**kwargs)
 
     def test_unknown_scenario_is_rejected(self):
         with self.assertRaises(ValueError):

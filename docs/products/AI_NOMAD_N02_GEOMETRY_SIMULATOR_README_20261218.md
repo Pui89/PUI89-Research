@@ -57,3 +57,29 @@ PYTHONPATH=src python -m unittest discover -s tests -p "test_nomad_geometry.py" 
 ```
 
 Motion assumptions are deliberately limited to point objects with constant velocity. Acceleration, collision dynamics, body dimensions, real sensor timing, detection probability, and physical calibration are not modeled. The generated synthetic data is not automatically training-approved.
+
+
+## Multi-object kinematics and geometric contact proxy
+
+Two deterministic scenes contain three moving objects each:
+
+- `mixed_multi_object`: front and rear approaches plus a left-sector approach.
+- `multi_object_crossing`: crossing trajectories and a second front approach.
+
+At each time step, the simulator reports position, velocity, bearing, distance, wearer-relative sector, radial velocity, and closest approach within the remaining horizon. A constant-velocity circle-contact equation estimates geometric contact time using an explicitly illustrative combined radius. Objects receive a deterministic **kinematic review order** (predicted contact time first, then distance); this is not a calibrated risk score.
+
+All per-object `risk_assessment`, `detection_decision`, and scene-level risk outputs remain `UNKNOWN`. Predicted geometric contact is not proof of object detection, future path, collision, or injury. The assumed radius is not a human safety threshold.
+
+Generate multi-object records:
+
+```bash
+PYTHONPATH=src python -m pui89_core.nomad_geometry --out artifacts/nomad_n02_geometry --multi-object-scenario mixed_multi_object --multi-object-scenario multi_object_crossing
+```
+
+Run tests:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -p "test_nomad_geometry.py" -v
+```
+
+This remains a synthetic 2D kinematic fixture. No perception, calibrated risk assessment, sensor reliability, or physical validation is implemented.
