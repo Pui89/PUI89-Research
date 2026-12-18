@@ -1,4 +1,4 @@
-# PUI89 — ระเบียบวิธีวิจัย 12 หัวข้อ (ฉบับภาษาไทย)
+# PUI89 — ระเบียบวิธีวิจัย 11 หัวข้อ (ฉบับภาษาไทย)
 **เวอร์ชัน:** 1.1-TH  
 **วันที่:** 17 ธันวาคม 2026  
 **ขอบเขต:** ผลิตภัณฑ์ 6 รายการ × หัวข้อวิจัยหลักรายการละ 2 หัวข้อ รวม 12 หัวข้อ  
@@ -37,7 +37,7 @@
 - ห้ามพึ่งพา paid API, paid cloud/GPU, บริการเสียเงิน การซื้อ หรือ Kaggle ให้เริ่มจาก Python/OpenCV/scikit-learn แบบ deterministic และการจำลองในเครื่องก่อน
 
 ### 1.3 การแก้ไขรหัสหัวข้อและแหล่งอ้างอิงหลัก
-การจับคู่หัวข้อหลักที่เป็นมาตรฐานคือผลิตภัณฑ์ละ 2 หัวข้อ รวม 12 หัวข้อ สำหรับ AI NOMAD หัวข้อที่ใช้งานอยู่คือ **N01 — การสร้างลำดับเหตุการณ์การจัดการสัมภาระกลับคืนจากข้อมูลเซนเซอร์หลายรูปแบบ** และ **retired topic — การรับรู้สภาพแวดล้อมการเดินทางโดยคำนึงถึงบริบทและคุ้มครองความเป็นส่วนตัว** นิยามเดิมเกี่ยวกับปฏิสัมพันธ์ล้อกับพื้นผิว การประเมินความสามารถในการผ่านภูมิประเทศ และความล้มเหลวในการเคลื่อนที่ที่เคยอยู่ใต้ N01 ให้ถือเป็นขอบเขตเดิมที่ยกเลิกแล้ว (deprecated legacy scope) ห้ามใช้เลือกชุดข้อมูล Ground Truth โมเดล ตัวชี้วัด หรือบทความของ AI NOMAD การแก้ไขนี้เปลี่ยนเฉพาะอัตลักษณ์/ขอบเขตหัวข้อ ไม่ได้หมายความว่ามีการพัฒนา ฝึก ทดสอบ ตรวจสอบความใหม่ หรือยืนยันผลแล้ว โปรดอ้างอิง `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md` เป็นแหล่งข้อมูลหลักระดับพอร์ตโฟลิโอ
+AI NOMAD มีหัวข้อวิจัยที่ใช้งานอยู่เพียง N01 — การสร้างลำดับเหตุการณ์การจัดการสัมภาระกลับคืนจากข้อมูลเซนเซอร์หลายรูปแบบ หัวข้อวิจัยลำดับที่สองของ NOMAD ถูกยุติและไม่นำมาใช้ในพอร์ตโฟลิโอปัจจุบัน
 
 ### 1.4 สถานะหลักฐาน
 `PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
@@ -227,30 +227,6 @@
 
 **ความเสี่ยง/การควบคุม:** impact exposure จากการจำลองไม่ใช่หลักฐานความเสียหายจริง ความทนทาน หรือผลการจัดการของสายการบิน ต้องแยก event detection, exposure quantification และ physical damage assessment เป็นคนละเรื่อง ห้ามอ้างความเสียหายหากไม่มีการวัดทางกายภาพที่เป็นอิสระ
 
-### retired topic — การรับรู้สภาพแวดล้อมการเดินทางตามบริบทโดยคุ้มครองความเป็นส่วนตัว
-**คำถามวิจัย:** ผู้ช่วยสัมภาระเคลื่อนที่สามารถประเมินพื้นที่ว่างและการเคลื่อนที่ของสิ่งกีดขวางในสภาพแวดล้อมการเดินทาง พร้อมลดข้อมูลที่ระบุตัวบุคคลและแสดงความไม่แน่นอนเมื่อมีฝูงชน การบดบัง และบริบทเปลี่ยนแปลงได้หรือไม่?
-
-**วิธีการ**
-1. สร้างฉากสนามบิน สถานี ทางเดิน ลิฟต์ ทางเท้า และพื้นที่ขึ้นรถ/ต่อคิว โดยมีสิ่งกีดขวางคงที่ agent เคลื่อนที่ สัมภาระ ป้าย แสงและความหนาแน่นฝูงชนหลายระดับ
-2. ส่งออกเรขาคณิตฉาก camera pose ตำแหน่ง/ความเร็วสิ่งกีดขวาง free-space maps visibility/occlusion และสถานะ depth/range sensor เสริมที่ซิงโครไนซ์
-3. กำหนดผลลัพธ์เป็นพื้นที่ว่าง เรขาคณิตสิ่งกีดขวาง และการประมาณการเคลื่อนที่/ความขัดแย้งระยะสั้น ตัด face recognition, identity classification, demographic inference, persistent person IDs และ re-identification ออก
-4. สร้าง label จากเรขาคณิต simulator และสถานะ agent ใช้ simulator identity เฉพาะภายใน episode เพื่อคำนวณ motion continuity GT ห้ามใช้ persistent identity เป็น target ของโมเดล
-5. ตั้ง geometry/occupancy และ constant-velocity prediction baselines ก่อน detector/segmentation และ temporal models เปรียบเทียบ representation ที่ลดข้อมูลส่วนบุคคลกับ baseline ที่เหมาะกับงาน
-6. ประเมิน privacy-utility trade-off ด้วย threat model ที่ระบุและ leakage probes ที่วัดได้ ห้ามถือว่าการไม่มี identity head เท่ากับไม่มี leakage
-7. ฉีด occlusion การเปลี่ยนความหนาแน่นฝูงชน camera motion แสงเปลี่ยน sensor dropout และ timestamp ไม่ตรงกัน
-8. ใช้ UNKNOWN/abstention เมื่อพื้นที่ว่างหรือการเคลื่อนที่สังเกตได้ไม่เพียงพอ แยกผล perception ออกจาก actuator control และ safety certification
-
-**Ground Truth อัตโนมัติ:** free-space geometry, ตำแหน่ง/ความเร็วสิ่งกีดขวาง camera pose, visibility/occlusion และ sensor states จาก simulator เก็บ episode-local IDs เฉพาะในกระบวนการ GT ของ evaluator ไม่ใช่ training targets
-
-**โมเดลที่ศึกษาได้:** geometry/occupancy baselines, OpenCV และ point-cloud processing, DETR/D-FINE, SAM 2.1, DINOv2, ByteTrack เป็น baseline anonymous tracking ภายใน episode เท่านั้น และ constant-velocity/TCN/LSTM motion prediction
-
-**การประเมิน:** free-space IoU และ obstacle precision/recall/AP; error ของความเร็ว/trajectory และ prediction horizon coverage; collision/near-miss proxy ใน simulation แยกจาก physical safety; privacy leakage ตาม threat model และการตรวจ retention ของ representation; calibration, UNKNOWN/abstention coverage และ selective risk; ความทนทานตามความหนาแน่นฝูงชน occlusion แสง layout และ sensor faults
-
-**Ablation:** raw เทียบ privacy-minimized inputs; geometry-only เทียบ visual เทียบ fused; static เทียบ temporal prediction; anonymous tracking ใน episode เทียบไม่ tracking; ฉากปกติเทียบแออัด/ถูกบัง; sensor sync เทียบ delayed
-
-**ความเสี่ยง/การควบคุม:** งาน privacy-preserving robot navigation มี prior art แล้ว ความใหม่ต้องเฉพาะบริบทผู้ช่วยสัมภาระเดินทาง และวัดร่วมกันทั้ง utility ของ free-space/dynamic-obstacle, uncertainty และ identity leakage ห้ามอ้างว่าไม่มีความเสี่ยงด้าน privacy หรือมีความใหม่ทั่วไปใน privacy-preserving navigation
-
----
 
 ## 6. PUI89 AI Global SUV
 
@@ -363,7 +339,7 @@
 ## 8. ลำดับดำเนินงานแบบเร่งรัด (Fast-track order)
 ลำดับนี้เพิ่มการใช้ซ้ำของส่วนประกอบร่วม โดยยังรักษาความถูกต้องเฉพาะหัวข้อ
 1. **ข้อตกลงข้อมูลสังเคราะห์ร่วม:** metadata ของ generator, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units และ hash manifest
-2. **ตัวสร้างเฉพาะหัวข้อ:** C01 รูปลักษณ์/เวลา; C02 สวน 3D; S01 ภูมิประเทศ; S02 พลวัต/จุดสัมผัส; H01/H02 occupancy/navigation ภายในบ้าน; N01 เหตุการณ์จัดการสัมภาระ; retired topic perception การเดินทางแบบคุ้มครอง privacy; V01/V02 การขับขี่และ counterfactual อันตราย; M01 เรขาคณิตน้ำท่วม; M02 พลวัตสองล้อ
+2. **ตัวสร้างเฉพาะหัวข้อ:** C01 รูปลักษณ์/เวลา; C02 สวน 3D; S01 ภูมิประเทศ; S02 พลวัต/จุดสัมผัส; H01/H02 occupancy/navigation ภายในบ้าน; N01 เหตุการณ์จัดการสัมภาระ; V01/V02 การขับขี่และ counterfactual อันตราย; M01 เรขาคณิตน้ำท่วม; M02 พลวัตสองล้อ
 3. **GT validators เฉพาะหัวข้อ:** ตรวจ geometry projections, สมการฟิสิกส์, event rules, UNKNOWN, temporal consistency และ split leakage
 4. **Classical/physics baselines:** ต้องรันก่อนโมเดล pretrained candidates
 5. **การคัดกรองโมเดล:** ตรวจ license, origin/control, commercial use, adaptation rights, ทรัพยากรในเครื่อง และ model hash
@@ -384,7 +360,7 @@
 - `metrics.json` และ `failure_cases/` สำหรับการประเมิน
 
 ## 10. สถานะพอร์ตโฟลิโอ ณ วันที่จัดทำเอกสาร
-ทั้ง 12 หัวข้อมีสถานะ **DOCUMENTED / PROPOSED** ในเอกสารนี้เท่านั้น ไม่ได้หมายความว่าตัวสร้างข้อมูล validators โมเดล training jobs หรือการทดลองทั้ง 12 หัวข้อได้รับการพัฒนาหรือรันแล้ว แต่ละหัวข้อต้องเลื่อนสถานะตามหลักฐานของตนเอง ส่วนประกอบ runtime ร่วมและ synthetic vertical slice ก่อนหน้าเป็นพื้นฐานที่นำกลับมาใช้ได้ ไม่ใช่ pipeline ของทุกหัวข้อที่เสร็จสมบูรณ์
+ทั้ง 11 หัวข้อมีสถานะ **DOCUMENTED / PROPOSED** ในเอกสารนี้เท่านั้น ไม่ได้หมายความว่าตัวสร้างข้อมูล validators โมเดล training jobs หรือการทดลองทั้ง 12 หัวข้อได้รับการพัฒนาหรือรันแล้ว แต่ละหัวข้อต้องเลื่อนสถานะตามหลักฐานของตนเอง ส่วนประกอบ runtime ร่วมและ synthetic vertical slice ก่อนหน้าเป็นพื้นฐานที่นำกลับมาใช้ได้ ไม่ใช่ pipeline ของทุกหัวข้อที่เสร็จสมบูรณ์
 
 ## 11. Checklist ความพร้อมสำหรับตีพิมพ์ (ต่อหัวข้อ)
 - [ ] กำหนดคำถามวิจัยและเป้าหมายเชิงปฏิบัติการแล้ว
