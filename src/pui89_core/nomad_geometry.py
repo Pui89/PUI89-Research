@@ -151,13 +151,27 @@ def simulate_scenario(
     for sector in SECTORS:
         points = list(_sample_sector(sector, radius_m, radial_steps, angular_steps))
         covered = 0
+        overlap_samples = 0
         contributors: set[str] = set()
+        per_sensor_counts = {sensor["sensor_id"]: 0 for sensor in available}
         for point in points:
             covering = [s for s in available if _covers(s, point, scene["occluders"])]
             if covering:
                 covered += 1
-                contributors.update(s["sensor_id"] for s in covering)
+                if len(covering) > 1:
+                    overlap_samples += 1
+                for sensor in covering:
+                    sensor_id = sensor["sensor_id"]
+                    per_sensor_counts[sensor_id] += 1
+                    contributors.add(sensor_id)
         fraction = covered / len(points)
+        per_sensor_coverage = {
+            sensor_id: {
+                "covered_sample_count": count,
+                "coverage_fraction": round(count / len(points), 6),
+            }
+            for sensor_id, count in sorted(per_sensor_counts.items())
+        }
         if fraction >= coverage_threshold:
             state = "OBSERVABLE"
         elif fraction > 0.0:
@@ -177,7 +191,10 @@ def simulate_scenario(
             "coverage_fraction": round(fraction, 6),
             "sample_count": len(points),
             "covered_sample_count": covered,
+            "uncovered_sample_count": len(points) - covered,
+            "overlap_sample_count": overlap_samples,
             "contributing_sensor_ids": sorted(contributors),
+            "per_sensor_coverage": per_sensor_coverage,
             "hazard_ground_truth": {
                 "source": "deterministic_scene_geometry",
                 "present": bool(hazard_ids),
