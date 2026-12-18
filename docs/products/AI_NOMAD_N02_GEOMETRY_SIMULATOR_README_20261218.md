@@ -104,3 +104,20 @@ PYTHONPATH=src python -m pui89_core.nomad_geometry --out artifacts/nomad_n02_cam
 ```
 
 **Interpretation limit:** this joins a static 2D coverage map to moving-object sector assignments. It does not simulate per-object sensor returns, timestamps, occlusion changes over time, detection, sensor noise, or dynamic sensor faults. `OBSERVABLE` means only that the configured geometric sampling model reaches the selected sector at the configured coverage threshold; it is not proof that a moving object can be detected or that the sector is safe. Synthetic records remain training-unapproved and physically unvalidated.
+
+
+## Per-object dynamic geometric observability
+
+The multi-object simulator now evaluates each moving object's current 2D position at every frame against each configured sensor's availability, range, field of view, and the scenario's static circular occluders. Each object record contains:
+
+- `point_observability.state`: `GEOMETRICALLY_COVERED`, `NOT_GEOMETRICALLY_COVERED`, or `NO_AVAILABLE_SENSOR`.
+- `contributing_sensor_ids`: sensors whose configured geometry covers that point.
+- `per_sensor_geometry`: per-sensor reason: `SENSOR_UNAVAILABLE`, `OUT_OF_RANGE`, `OUTSIDE_FOV`, `OCCLUDED`, or `GEOMETRICALLY_COVERS_POINT`.
+
+Example:
+
+```bash
+PYTHONPATH=src python -m pui89_core.nomad_geometry --out artifacts/nomad_n02_dynamic_observability --multi-object-scenario mixed_multi_object --multi-object-scenario multi_object_crossing --multi-object-sensor-mode camera_shutter_closed
+```
+
+**Evidence boundary:** this is a deterministic 2D geometric opportunity check at each timestamp. It is not a simulated sensor return, does not include noise, temporal latency, moving occluders, camera image formation, or detection. Sector-level sampled coverage remains a separate static area summary. All detection and risk decisions remain `UNKNOWN`; no training authorization or physical validation is implied.

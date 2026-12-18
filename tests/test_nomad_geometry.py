@@ -240,6 +240,44 @@ class TestNomadGeometry(unittest.TestCase):
                                         for v in result["sector_observability"].values()
                                         for sid in v["contributing_sensor_ids"]))
 
+    def test_dynamic_point_observability_tracks_position_and_sensor_faults(self):
+        healthy = simulate_multi_object_scenario("mixed_multi_object", duration_s=4.0, time_step_s=0.5,
+                                                 sensor_mode="healthy")
+        camera_off = simulate_multi_object_scenario("mixed_multi_object", duration_s=4.0, time_step_s=0.5,
+                                                    sensor_mode="camera_shutter_closed")
+        for result in (healthy, camera_off):
+            for frame in result["frames"]:
+                for obj in frame["objects"]:
+                    point = obj["point_observability"]
+                    self.assertIn(point["state"], {"GEOMETRICALLY_COVERED", "NOT_GEOMETRICALLY_COVERED",
+                                                   "NO_AVAILABLE_SENSOR"})
+                    self.assertEqual(point["interpretation"], "GEOMETRIC_OPPORTUNITY_ONLY_NOT_DETECTION")
+                    self.assertEqual(obj["detection_decision"], "UNKNOWN")
+                    self.assertEqual(obj["risk_assessment"], "UNKNOWN")
+        for frame in camera_off["frames"]:
+            for obj in frame["objects"]:
+                self.assertTrue(all(not sensor_id.startswith("CAM_")
+                                    for sensor_id in obj["point_observability"]["contributing_sensor_ids"]))
+        # The moving front object changes its distance; geometry is evaluated at every frame.
+        front = [f["objects"][0]["point_observability"] for f in healthy["frames"]]
+        self.assertEqual(len(front), len(healthy["frames"]))
+        self.assertTrue(all("per_sensor_geometry" in point for point in front))
+        self.assertEqual(front[0]["per_sensor_geometry"]["PROX_RING"], "OUT_OF_RANGE")
+        self.assertEqual(front[-1]["per_sensor_geometry"]["PROX_RING"], "GEOMETRICALLY_COVERS_POINT")
+
+    def test_dynamic_point_observability_reports_range_fov_and_occlusion_reasons(self):
+        result = simulate_multi_object_scenario("mixed_multi_object", sensor_mode="occluded_front")
+        states = [obj["point_observability"]["per_sensor_geometry"]
+                  for frame in result["frames"] for obj in frame["objects"]]
+        allowed = {"SENSOR_UNAVAILABLE", "OUT_OF_RANGE", "OUTSIDE_FOV", "OCCLUDED",
+                   "GEOMETRICALLY_COVERS_POINT"}
+        self.assertTrue(all(set(item.values()).issubset(allowed) for item in states))
+        self.assertTrue(any("OCCLUDED" in item.values() for item in states))
+        no_sensors = simulate_multi_object_scenario("mixed_multi_object",
+                                                    sensor_mode="correlated_power_failure")
+        self.assertTrue(all(obj["point_observability"]["state"] == "NO_AVAILABLE_SENSOR"
+                            for frame in no_sensors["frames"] for obj in frame["objects"]))
+
     def test_multi_object_dataset_records_sensor_mode_in_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = generate_multi_object_dataset(tmp, sensor_mode="camera_shutter_closed")

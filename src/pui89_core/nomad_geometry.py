@@ -410,6 +410,48 @@ def _time_to_circular_contact(x_m: float, y_m: float, vx_mps: float, vy_mps: flo
     return ttc if ttc <= horizon_s else None
 
 
+
+def _point_sensor_geometry(sensor: dict[str, Any], point: tuple[float, float],
+                           privacy: dict[str, str], occluders: list[dict[str, float]]) -> str:
+    """Explain whether one configured sensor geometrically covers one point."""
+    if not _sensor_available(sensor, privacy):
+        return "SENSOR_UNAVAILABLE"
+    dx, dy = point[0] - sensor["x_m"], point[1] - sensor["y_m"]
+    distance = math.hypot(dx, dy)
+    if distance > sensor["range_m"] or distance <= 1e-12:
+        return "OUT_OF_RANGE"
+    bearing = math.degrees(math.atan2(dy, dx)) % 360.0
+    delta = abs(_angle_delta(bearing, sensor["bearing_deg"] % 360.0))
+    if delta > sensor["fov_deg"] / 2.0:
+        return "OUTSIDE_FOV"
+    if any(_ray_circle_blocked((sensor["x_m"], sensor["y_m"]), point, c)
+           for c in occluders):
+        return "OCCLUDED"
+    return "GEOMETRICALLY_COVERS_POINT"
+
+
+def _dynamic_point_observability(point: tuple[float, float], sensors: list[dict[str, Any]],
+                                 privacy: dict[str, str],
+                                 occluders: list[dict[str, float]]) -> dict[str, Any]:
+    """Evaluate configured range/FOV/2D occlusion at one object position."""
+    per_sensor = {
+        sensor["sensor_id"]: _point_sensor_geometry(sensor, point, privacy, occluders)
+        for sensor in sensors
+    }
+    contributors = sorted(
+        sensor_id for sensor_id, state in per_sensor.items()
+        if state == "GEOMETRICALLY_COVERS_POINT"
+    )
+    state = "GEOMETRICALLY_COVERED" if contributors else "NOT_GEOMETRICALLY_COVERED"
+    if not any(_sensor_available(sensor, privacy) for sensor in sensors):
+        state = "NO_AVAILABLE_SENSOR"
+    return {
+        "state": state,
+        "contributing_sensor_ids": contributors,
+        "per_sensor_geometry": per_sensor,
+        "interpretation": "GEOMETRIC_OPPORTUNITY_ONLY_NOT_DETECTION",
+    }
+
 def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
                                    duration_s: float = 4.0, time_step_s: float = 0.5,
                                    contact_radius_m: float = 0.55,
@@ -429,6 +471,7 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
     times = [round(i*time_step_s, 9) for i in range(steps+1)]
     if times[-1] < duration_s-1e-9:
         times.append(round(duration_s, 9))
+    sensor_scene = build_scenario(sensor_mode)
     sensor_geometry = simulate_scenario(sensor_mode)
     sector_observability = {
         name: {
@@ -455,6 +498,9 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
             cpa_d = math.hypot(x+obj["vx_mps"]*cpa_t,y+obj["vy_mps"]*cpa_t)
             combined = contact_radius_m + obj["radius_m"]
             ttc = _time_to_circular_contact(x,y,obj["vx_mps"],obj["vy_mps"],combined,duration_s-t)
+            point_observability = _dynamic_point_observability(
+                (x, y), sensor_scene["sensors"], sensor_scene["privacy_state"], sensor_scene["occluders"]
+            )
             counts[sector] += 1
             objects.append({
                 "object_id":obj["object_id"],"position_m":[round(x,6),round(y,6)],
@@ -462,6 +508,7 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
                 "distance_m":round(distance,6),"bearing_deg":round(bearing,6),
                 "wearer_relative_sector":sector,
                 "sector_observability":sector_observability[sector]["state"],
+                "point_observability":point_observability,
                 "radial_velocity_mps":round(radial,6) if radial is not None else None,
                 "approaching":radial is not None and radial < -1e-9,
                 "closest_approach_within_horizon":{"time_from_frame_s":round(cpa_t,6),"separation_m":round(cpa_d,6)},
@@ -495,7 +542,8 @@ def simulate_multi_object_scenario(scenario: str = "mixed_multi_object",
                 "2D constant-velocity point-object kinematics only; no acceleration, articulated body shape, or collision physics.",
                 "Combined contact radius is illustrative, not a validated human injury or safety threshold.",
                 "Kinematic review order is not a calibrated risk score and must not be displayed as safe/unsafe.",
-                "Moving-object positions are not tested against individual sensor fields of view at each timestamp; sector observability is a static geometric summary for the selected sensor mode.",
+                "Per-object point observability is a 2D geometric range/FOV/occlusion check at each timestamp, not sensor-return simulation or detection probability.",
+                "Sector observability remains a static sampled-area summary; it is not equivalent to per-object point observability.",
                 "No detection probability or physical calibration is modeled.",
                 "All detection and risk assessments remain UNKNOWN; no perception model is evaluated."]}
     canonical=json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
