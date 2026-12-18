@@ -13,10 +13,10 @@ The checks below were run in an isolated local verification mirror reconstructed
 
 ## 2. Local mirror unit-test result
 
-- Tests executed: 15
-- Passed: 15
+- Tests executed: 17
+- Passed: 17
 - Failed: 0
-- Runtime: approximately 0.46 seconds
+- Runtime: approximately 1.69 seconds
 - Result: PASS for the local verification mirror only
 
 ## 3. Static synthetic benchmark
@@ -66,6 +66,22 @@ Interpretation:
 - This diagnostic result was produced before the temporal frozen-split integration and is aggregate-only, not a held-out test result. A SHA-256-bound temporal episode split and train/validation/test reporting path have since been committed, but that new path has NOT YET BEEN EXECUTED. Treat the numbers above as diagnostic smoke-test results, not independent validation.
 - Sample count is only a proxy for sampling/compute load. No electrical energy, battery-life or real sensor power measurement was made.
 
+
+## 4A. Temporal split-aware mirror result
+
+The newly added temporal episode manifest was also exercised in the local mirror using 200 episodes (train 144 / validation 29 / test 27), seed 89, and the same 35% per-episode sample cap.
+
+| Test split metric | Fixed-rate | Adaptive |
+|---|---:|---:|
+| Event-episode recall | 1.0000 | 0.9000 |
+| False-positive episode rate | 0.0000 | 0.0000 |
+| Pre-event false-alarm rate | 0.0000 | 0.0000 |
+| Mean detection delay (steps) | 1.1000 | 1.7222 |
+| Samples used | 1,134 | 1,100 |
+| Actual sample fraction | 35.00% | 33.95% |
+
+Train and validation show the same direction: adaptive sampling uses slightly fewer samples but has lower event recall and slower detection. This reinforces the decision that B4 is **NOT PASS** under the current toy assumptions. The split-aware test was performed in the local mirror, not an exact branch checkout.
+
 ## 5. Evidence status
 
 | Gate | Status |
@@ -85,7 +101,7 @@ Interpretation:
 ## 6. Required next steps
 
 1. Run the README commands from an exact local checkout and retain terminal output.
-2. Execute the newly committed frozen temporal episode split and obtain separate train/validation/test B4 metrics.
+2. Re-run the split-aware temporal evaluation from an exact local branch checkout and compare with the mirror result above.
 3. Investigate why adaptive sampling misses event windows; use validation episodes for redesign and keep test episodes untouched.
 4. Re-run all baselines on the frozen held-out temporal test set.
 5. Continue claim-level prior-art review before making any novelty or topic-approval decision.
