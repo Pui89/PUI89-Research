@@ -49,17 +49,23 @@ def score_episode(rows, sampled_indices):
     sampled = [rows[i] for i in sampled_indices]
     detections = [r for r in sampled if detect_event(r)]
     event_onset = rows[0]["gt_event_onset_step"]
+    event_offset = rows[0]["gt_event_offset_step"]
     event_present = event_onset is not None
-    detected = bool(detections)
-    first_detection = min((int(r["step"]) for r in detections), default=None)
-    true_positive = bool(event_present and detected and first_detection >= int(event_onset))
-    false_positive = bool(not event_present and detected)
+    valid_event_detections = [
+        r for r in detections
+        if event_present and int(event_onset) <= int(r["step"]) < int(event_offset)
+    ]
+    true_positive = bool(valid_event_detections)
+    first_detection = min((int(r["step"]) for r in valid_event_detections), default=None)
+    false_positive = bool(not event_present and detections)
+    pre_event_false_alarm = bool(event_present and any(int(r["step"]) < int(event_onset) for r in detections))
     delay = (first_detection - int(event_onset)) if true_positive else None
     return {
         "event_present": event_present,
         "detected": detected,
         "true_positive": true_positive,
         "false_positive": false_positive,
+        "pre_event_false_alarm": pre_event_false_alarm,
         "detection_delay_steps": delay,
         "samples": len(sampled_indices),
     }
@@ -89,6 +95,7 @@ def evaluate(path: Path, budget_fraction: float = 0.35):
         event_eps = [s for s in scores if s["event_present"]]
         detected_tp = [s for s in event_eps if s["true_positive"]]
         no_event_eps = [s for s in scores if not s["event_present"]]
+        event_eps_with_pre_alarm = [s for s in scores if s["event_present"]]
         delays = [s["detection_delay_steps"] for s in detected_tp]
         total_samples = sum(s["samples"] for s in scores)
         total_steps = sum(len(v) for v in episodes.values())
@@ -97,6 +104,8 @@ def evaluate(path: Path, budget_fraction: float = 0.35):
             "event_episode_recall": round(len(detected_tp) / len(event_eps), 4) if event_eps else None,
             "false_positive_episode_rate": round(
                 sum(s["false_positive"] for s in no_event_eps) / len(no_event_eps), 4) if no_event_eps else None,
+            "pre_event_false_alarm_rate": round(
+                sum(s["pre_event_false_alarm"] for s in event_eps_with_pre_alarm) / len(event_eps_with_pre_alarm), 4) if event_eps_with_pre_alarm else None,
             "mean_detection_delay_steps": round(sum(delays) / len(delays), 4) if delays else None,
             "samples_used": total_samples,
             "sample_fraction": round(total_samples / total_steps, 4),
