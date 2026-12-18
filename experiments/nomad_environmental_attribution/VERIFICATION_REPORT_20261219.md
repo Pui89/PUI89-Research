@@ -63,7 +63,7 @@ Interpretation:
 - Adaptive sampling used 261 fewer samples (3.11% fewer than fixed-rate) in this simulation.
 - It also reduced event-episode recall by 6.21 percentage points and increased mean detection delay by approximately 0.45 steps.
 - Therefore B4 **does not demonstrate performance parity** with fixed-rate sampling in this run. It is not a PASS.
-- The temporal evaluator currently reports an aggregate over all generated episodes; it does not yet provide a frozen temporal train/validation/test split. Treat this as a diagnostic smoke test, not independent validation.
+- This diagnostic result was produced before the temporal frozen-split integration and is aggregate-only, not a held-out test result. A SHA-256-bound temporal episode split and train/validation/test reporting path have since been committed, but that new path has NOT YET BEEN EXECUTED. Treat the numbers above as diagnostic smoke-test results, not independent validation.
 - Sample count is only a proxy for sampling/compute load. No electrical energy, battery-life or real sensor power measurement was made.
 
 ## 5. Evidence status
@@ -85,7 +85,7 @@ Interpretation:
 ## 6. Required next steps
 
 1. Run the README commands from an exact local checkout and retain terminal output.
-2. Add a frozen episode-level split for the temporal benchmark before any B4 tuning.
+2. Execute the newly committed frozen temporal episode split and obtain separate train/validation/test B4 metrics.
 3. Investigate why adaptive sampling misses event windows; use validation episodes for redesign and keep test episodes untouched.
 4. Re-run all baselines on the frozen held-out temporal test set.
 5. Continue claim-level prior-art review before making any novelty or topic-approval decision.
