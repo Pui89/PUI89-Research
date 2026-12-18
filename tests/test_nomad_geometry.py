@@ -57,6 +57,28 @@ class TestNomadGeometry(unittest.TestCase):
             baseline["sectors"]["FRONT"]["coverage_fraction"],
         )
 
+    def test_per_sensor_coverage_and_overlap_are_explicit(self):
+        result = simulate_scenario("healthy")
+        front = result["sectors"]["FRONT"]
+        self.assertEqual(
+            front["covered_sample_count"] + front["uncovered_sample_count"],
+            front["sample_count"],
+        )
+        self.assertGreater(front["per_sensor_coverage"]["CAM_FRONT"]["coverage_fraction"], 0)
+        self.assertIn("PROX_RING", front["per_sensor_coverage"])
+        self.assertGreaterEqual(front["overlap_sample_count"], 0)
+        self.assertEqual(
+            front["contributing_sensor_ids"],
+            sorted(front["per_sensor_coverage"]),
+        )
+
+    def test_camera_off_removes_camera_contribution_but_keeps_proximity_map(self):
+        result = simulate_scenario("camera_shutter_closed")
+        for sector in result["sectors"].values():
+            self.assertNotIn("CAM_FRONT", sector["per_sensor_coverage"])
+            self.assertNotIn("CAM_REAR", sector["per_sensor_coverage"])
+            self.assertIn("PROX_RING", sector["per_sensor_coverage"])
+
     def test_geometry_ground_truth_is_separate_from_model_decision(self):
         result = simulate_scenario("healthy")
         self.assertTrue(result["sectors"]["FRONT"]["hazard_ground_truth"]["present"])
