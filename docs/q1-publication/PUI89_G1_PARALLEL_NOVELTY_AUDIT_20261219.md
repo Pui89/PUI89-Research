@@ -41,3 +41,23 @@ The checker is read-only. It validates evidence structure and explicit decision 
 ## Initial state
 
 All 11 topics start at HOLD with empty evidence fields. This is deliberate: no new G1 PASS is inferred from incomplete or preliminary screening. The legacy G1 CSV is not the naming authority and must not be used to reintroduce retired topic IDs.
+
+## Batch discovery commands
+
+Run the existing metadata-only watcher to create candidate evidence queues (not a novelty decision):
+
+```bash
+# Broad paper discovery across all 11 topics
+python research_tools/research_source_watch.py --source papers --limit 20
+
+# Dataset/research-output metadata discovery across all 11 topics
+python research_tools/research_source_watch.py --source datasets --limit 10
+
+# Full five-catalog discovery (higher request volume; run after the paper and dataset passes)
+python research_tools/research_source_watch.py --source all --limit 10
+
+# Focus a single topic; repeat with each canonical ID when triaging
+python research_tools/research_source_watch.py --topic N01 --source papers --limit 20
+```
+
+The watcher currently performs requests sequentially and may take several minutes or encounter public-service rate limits. Its results must be deduplicated and screened; a discovered record is not a reviewed source. No live scan was executed as part of this code change.
