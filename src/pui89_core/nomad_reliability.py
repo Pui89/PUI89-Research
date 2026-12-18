@@ -12,7 +12,8 @@ import math
 from typing import Any
 
 from .nomad_faults import simulate_fault_aware_temporal_observability
-from .nomad_temporal import DEFAULT_OBJECTS\nfrom .nomad_common_cause import assess_common_cause_faults
+from .nomad_temporal import DEFAULT_OBJECTS
+from .nomad_common_cause import assess_common_cause_faults
 
 HEALTH_STATES = {"HEALTHY", "DEGRADED", "FAILED", "UNKNOWN"}
 
