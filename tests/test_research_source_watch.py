@@ -31,6 +31,38 @@ class ResearchSourceWatchTests(unittest.TestCase):
         self.assertEqual(rows[0]["record_id"], "owner/dataset-a")
         self.assertIn("/datasets/owner/dataset-a", rows[0]["url"])
 
+    def test_crossref_normalization(self):
+        payload = {"message": {"items": [{
+            "DOI": "10.1234/demo", "title": ["Crossref paper"],
+            "published": {"date-parts": [[2026, 2, 1]]},
+            "container-title": ["Example Journal"],
+        }]}}
+        with patch.object(watch, "get_json", return_value=payload):
+            rows = watch.search_crossref("robotics", 5)
+        self.assertEqual(rows[0]["source"], "Crossref")
+        self.assertEqual(rows[0]["doi"], "https://doi.org/10.1234/demo")
+
+    def test_datacite_normalization(self):
+        payload = {"data": [{"id": "10.5281/demo", "attributes": {
+            "doi": "10.5281/demo", "titles": [{"title": "Dataset record"}],
+            "publicationYear": 2026, "types": {"resourceTypeGeneral": "Dataset"},
+        }}]}
+        with patch.object(watch, "get_json", return_value=payload):
+            rows = watch.search_datacite("terrain", 5)
+        self.assertEqual(rows[0]["source"], "DataCite")
+        self.assertEqual(rows[0]["venue"], "Dataset")
+
+    def test_zenodo_normalization(self):
+        payload = {"hits": {"hits": [{
+            "id": 123, "metadata": {"title": "Zenodo dataset", "publication_date": "2026-01-01",
+            "doi": "10.5281/zenodo.123", "license": {"id": "cc-by-4.0"}},
+            "links": {"html": "https://zenodo.org/records/123"},
+        }]}}
+        with patch.object(watch, "get_json", return_value=payload):
+            rows = watch.search_zenodo("terrain", 5)
+        self.assertEqual(rows[0]["source"], "Zenodo")
+        self.assertEqual(rows[0]["record_id"], "123")
+
     def test_run_deduplicates_and_keeps_rights_unassessed(self):
         paper = [{"source": "OpenAlex", "record_id": "W1", "title": "Paper",
                   "date": "2026-01-01", "doi": None, "url": "W1", "venue": None,
