@@ -150,5 +150,40 @@ class ExtendedBenchmarkTests(unittest.TestCase):
                 self.assertIn("pre_event_false_alarm_rate", result["methods"][method])
 
 
+    def test_temporal_frozen_split_and_holdout_evaluation(self):
+        from adaptive_sampling import evaluate as evaluate_sampling
+        from temporal import generate_episodes, write_jsonl as write_temporal
+        from temporal_split import build_manifest
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "temporal.jsonl"
+            manifest_path = Path(tmp) / "temporal_split.json"
+            write_temporal(generate_episodes(200, 120, 89), data)
+            manifest = build_manifest(data, 89)
+            self.assertEqual(manifest, build_manifest(data, 89))
+            self.assertEqual(set(manifest["episode_counts"]), {"train", "validation", "test"})
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            result = evaluate_sampling(data, 0.35, manifest_path)
+            self.assertEqual(set(result["splits"]), {"train", "validation", "test"})
+            self.assertEqual(result["split_manifest"]["dataset_sha256"], manifest["dataset_sha256"])
+            for split_name in ("train", "validation", "test"):
+                self.assertIn("adaptive", result["splits"][split_name])
+                self.assertGreater(result["splits"][split_name]["adaptive"]["episodes"], 0)
+
+    def test_temporal_split_rejects_changed_dataset_bytes(self):
+        from adaptive_sampling import evaluate as evaluate_sampling
+        from temporal import generate_episodes, write_jsonl as write_temporal
+        from temporal_split import build_manifest
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "temporal.jsonl"
+            manifest_path = Path(tmp) / "temporal_split.json"
+            write_temporal(generate_episodes(200, 120, 89), data)
+            manifest_path.write_text(json.dumps(build_manifest(data, 89)), encoding="utf-8")
+            data.write_text(data.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                evaluate_sampling(data, 0.35, manifest_path)
+
+
 if __name__ == "__main__":
     unittest.main()
