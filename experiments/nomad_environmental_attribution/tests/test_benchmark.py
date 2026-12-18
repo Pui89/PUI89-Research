@@ -80,7 +80,7 @@ class ExtendedBenchmarkTests(unittest.TestCase):
             result = compare(data, manifest_path)
             self.assertEqual(set(result["baselines"]), set(BASELINES))
             self.assertIn("test", result["baselines"]["B3_fault_aware"])
-            self.assertIn("macro_recall", result["baselines"]["B0_raw_threshold"]["test"])
+            self.assertIn("macro_recall", result["baselines"]["B0_raw_threshold"]["test"])\n            ci = result["baselines"]["B0_raw_threshold"]["test"]["confidence_intervals_95"]\n            self.assertEqual(ci["method"], "episode_cluster_percentile_bootstrap")\n            self.assertIn("macro_recall", ci["intervals"])
 
     def test_unknown_episode_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
