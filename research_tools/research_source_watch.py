@@ -254,7 +254,7 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
     }
     stamp = generated.replace(":", "").replace("-", "")
     (output_dir / f"research_source_discovery_{stamp}.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (output_dir / "latest.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     csv_path = output_dir / "research_source_review_queue.csv"
     fields = ["related_topic_ids", "source", "record_id", "title", "date", "doi", "url",
@@ -275,7 +275,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="artifacts/research-source-watch")
     parser.add_argument("--limit", type=int, default=10)
-    parser.add_argument("--source", choices=["all", "papers", "datasets"], default="all",\n                        help="Search OpenAlex + Crossref for papers; Hugging Face Datasets + DataCite + Zenodo for dataset records.")
+    parser.add_argument("--source", choices=["all", "papers", "datasets"], default="all",
+                        help="Search OpenAlex + Crossref for papers; Hugging Face Datasets + DataCite + Zenodo for dataset records.")
     parser.add_argument("--topic", action="append", choices=sorted(TOPICS))
     parser.add_argument("--workers", type=int, default=3, help="Concurrent requests (1-8; default: 3).")
     args = parser.parse_args()
