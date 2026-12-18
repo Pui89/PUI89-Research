@@ -157,9 +157,9 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
 
-## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 12 เรื่อง (6 ผลิตภัณฑ์ × 2 เรื่อง)
+## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 11 เรื่อง (6 ผลิตภัณฑ์)
 
-ทะเบียนนี้ยึดรหัสและชื่อหัวข้อภาษาอังกฤษตาม [กรอบหัวข้อวิจัย Q1 จำนวน 11 หัวข้อ (ภาษาไทย)](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.th.md) เป็นชื่ออ้างอิงร่วม เพื่อให้ README และกรอบภาษาไทยใช้ชื่อเดียวกัน ส่วน [กรอบภาษาอังกฤษ](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) เป็นเอกสารคู่ภาษาอังกฤษที่ต้องรักษารหัสหัวข้อให้ตรงกัน
+ทะเบียนนี้ยึดรหัสและชื่อหัวข้อภาษาอังกฤษตาม [Canonical 11-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md) เป็นชื่ออ้างอิงร่วม เพื่อให้ README และกรอบภาษาไทยใช้ชื่อเดียวกัน หัวข้อวิจัยของ AI NOMAD ที่ยังใช้งานอยู่มีเพียง N01
 
 | รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
 |---|---|---|
@@ -167,12 +167,12 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | C02 | Coconut Harvest AI | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization |
 | S01 | PUI89 Sentinel | Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots |
 | S02 | PUI89 Sentinel | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection |
-| H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
-| H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
-| V01 | PUI89 AI Global SUV | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
-| V02 | PUI89 AI Global SUV | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings |
-| M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
-| M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |\n| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | PUI89 AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | PUI89 AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
 **หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ AI NOMAD มีหัวข้อวิจัยที่ใช้งานอยู่เพียง N01 เท่านั้น
 
