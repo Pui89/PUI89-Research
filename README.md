@@ -27,7 +27,7 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 **Indoor assistive robotics and reliable embodied AI.** Studies indoor perception, environmental understanding, human-aware assistance, safe action proposals and dependable operation for a compact mobile assistant.
 
 ### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
-**Luggage handling-event reconstruction from multimodal sensor data.** N01 is the only active AI NOMAD research topic.
+**N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.** This is the sole active AI NOMAD research topic in the canonical 11-topic portfolio; the former second NOMAD topic is retired and has no replacement.
 
 ### 05 — PUI89 AI Global SUV
 **Smart mobility, vehicle perception and safety-aware intelligence.** Studies road-scene understanding, obstacle and hazard awareness, environmental context, warnings and reliable edge inference. This research does not imply autonomous steering, throttle or braking.
