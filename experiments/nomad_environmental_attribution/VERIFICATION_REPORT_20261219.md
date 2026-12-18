@@ -13,10 +13,10 @@ The checks below were run in an isolated local verification mirror reconstructed
 
 ## 2. Local mirror unit-test result
 
-- Tests executed: 17
-- Passed: 17
+- Tests executed: 19
+- Passed: 19
 - Failed: 0
-- Runtime: approximately 1.69 seconds
+- Runtime: approximately 6.39 seconds
 - Result: PASS for the local verification mirror only
 
 ## 3. Static synthetic benchmark
@@ -40,6 +40,20 @@ Interpretation:
 - B0 incorrectly attributes 54.63% of motion-artifact rows as environmental events in this toy test.
 - All four baselines miss 36.11% of supported environmental-event rows under the current synthetic assumptions.
 - These results are not trained-model results, physical sensor results, or evidence of novelty. Thresholds and toy response equations are hand-authored.
+
+
+### Episode-cluster bootstrap 95% CIs (test split)
+
+500 deterministic bootstrap replicates resampled complete scenario episodes, not individual rows.
+
+| Baseline | Macro-recall 95% CI | False environment attribution 95% CI | Missed event rate 95% CI |
+|---|---:|---:|---:|
+| B0 | 0.5111–0.5463 | 0.4630–0.6296 | 0.2685–0.4444 |
+| B1 | 0.6481–0.6907 | 0.0000–0.0000 | 0.2685–0.4444 |
+| B2 | 0.5778–0.6241 | 0.0000–0.0000 | 0.2685–0.4444 |
+| B3 | 0.6685–0.7167 | 0.0000–0.0000 | 0.2685–0.4444 |
+
+These intervals are conditional on the current toy generator and 27-episode synthetic test partition. They do not represent population uncertainty or real-world performance.
 
 ## 4. Temporal B4 adaptive-sampling smoke result
 
@@ -87,7 +101,7 @@ Train and validation show the same direction: adaptive sampling uses slightly fe
 | Gate | Status |
 |---|---|
 | Code committed and fetched back from GitHub | VERIFIED |
-| Local mirror unit tests | PASS (mirror only) |
+| Local mirror unit tests | PASS: 19/19 (mirror only) |\n| Episode-cluster bootstrap CI code | PASS in local mirror; exact branch execution NOT VERIFIED |
 | Exact branch checkout test run | NOT YET VERIFIED |
 | Static synthetic comparison | DIAGNOSTIC RESULT (mirror only) |
 | Temporal B4 comparison | DIAGNOSTIC RESULT; performance parity NOT DEMONSTRATED |
