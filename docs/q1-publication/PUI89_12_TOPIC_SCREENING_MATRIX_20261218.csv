@@ -1,0 +1,13 @@
+topic_id,canonical_title,problem_importance,novelty_evidence,research_question,distinct_contribution,synthetic_gt_feasibility,rights_readiness,baseline_feasibility,protocol_readiness,evidence_compute_access,journal_scope_fit,hard_gate_novelty,hard_gate_rights,decision,evidence_refs,review_date,notes
+C01,Automatic Coconut Appearance-Group Classification under Visual Variations,,,,,,,,,,,,NOT_ASSESSED,,,
+C02,Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction,,,,,,,,,,,,NOT_ASSESSED,,,
+S01,Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation,,,,,,,,,,,,NOT_ASSESSED,,,
+S02,Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies,,,,,,,,,,,,NOT_ASSESSED,,,
+H01,Privacy-Preserving Identity-Free Occupancy Estimation,,,,,,,,,,,,NOT_ASSESSED,,,
+H02,Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment,,,,,,,,,HOLD — NOT ESTABLISHED,HOLD,,
+N01,Luggage Handling-Event Reconstruction from Multimodal Sensor Data,,,,,,,,,,,,NOT_ASSESSED,,,
+N02,Privacy-Preserving Context-Aware Travel Environment Perception,,,,,,,,,HOLD — NOT ESTABLISHED,HOLD,,
+V01,Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions,,,,,,,,,,,,NOT_ASSESSED,,,
+V02,Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention,,,,,,,,,,,,NOT_ASSESSED,,,
+M01,Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment,,,,,,,,,,,,NOT_ASSESSED,,,
+M02,Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults,,,,,,,,,,,,NOT_ASSESSED,,,
