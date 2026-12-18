@@ -81,3 +81,8 @@ Reported metrics:
 - Actual samples used and sample fraction.
 
 This is a synthetic sampling/compute-budget proxy, **not measured electrical energy**. The temporal generator's response equations are toy assumptions and do not model validated sensor physics. Do not use the results to claim hazard detection, product safety, or real-world power savings.
+
+
+## Verification report
+
+See [VERIFICATION_REPORT_20261219.md](VERIFICATION_REPORT_20261219.md) for the local mirror smoke-test results and synthetic benchmark diagnostics. Important: the isolated mirror passed 15 tests, but direct execution of the exact branch checkout remains NOT YET VERIFIED because the environment could not resolve GitHub for a clone. B4 adaptive sampling did not match fixed-rate event recall in the initial diagnostic run; do not claim a performance or energy improvement.
