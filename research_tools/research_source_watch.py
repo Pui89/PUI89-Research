@@ -174,7 +174,7 @@ def search_hf_datasets(query: str, limit: int) -> list[dict[str, Any]]:
 
 
 def run(output_dir: Path, limit: int = 10, source: str = "all",
-        selected_topics: list[str] | None = None, workers: int = 3) -> dict[str, Any]:
+        selected_topics: list[str] | None = None, workers: int = 5) -> dict[str, Any]:
     if not 1 <= limit <= 100:
         raise ValueError("limit must be between 1 and 100")
     if not 1 <= workers <= 8:
@@ -311,7 +311,7 @@ def main() -> int:
     parser.add_argument("--source", choices=["all", "papers", "datasets"], default="all",
                         help="Search OpenAlex + Crossref for papers; Hugging Face Datasets + DataCite + Zenodo for dataset records.")
     parser.add_argument("--topic", action="append", choices=sorted(TOPICS))
-    parser.add_argument("--workers", type=int, default=3, help="Concurrent requests (1-8; default: 3).")
+    parser.add_argument("--workers", type=int, default=5, help="Concurrent requests (1-8; default: 5).")
     args = parser.parse_args()
     result = run(Path(args.out), args.limit, args.source, args.topic, args.workers)
     print(json.dumps(result, indent=2))
