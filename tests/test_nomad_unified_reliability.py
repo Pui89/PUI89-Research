@@ -96,5 +96,30 @@ class N02UnifiedReliabilityTests(unittest.TestCase):
                          obj["sensor_evidence_reliability"]["cross_sensor_consistency"]["measurement_sensor_ids"])
         self.assertEqual(obj["risk_assessment"], "UNKNOWN")
 
+
+    def test_dropout_and_clock_faults_surface_in_unified_state(self):
+        dropout = assess_n02_unified_reliability(
+            sensor_health_samples=[{"time_s": 0.0, "sensor_states": HEALTHY},
+                                   {"time_s": 0.5, "sensor_states": HEALTHY}],
+            dropout_intervals={"CAM_FRONT": ({"start_s": 0.5, "end_s": 1.0},)},
+            duration_s=0.5, time_step_s=0.5)
+        self.assertEqual(dropout["frames"][-1]["unified_reliability"]["state"],
+                         "TEMPORAL_AVAILABILITY_OR_CLOCK_DEGRADED")
+        clock = assess_n02_unified_reliability(
+            sensor_health_samples=[{"time_s": 0.0, "sensor_states": HEALTHY}],
+            clock_models={"CAM_FRONT": {"offset_s": 1.0, "drift_ppm": 0.0}},
+            duration_s=0.5, time_step_s=0.5)
+        self.assertEqual(clock["frames"][-1]["unified_reliability"]["state"],
+                         "TEMPORAL_AVAILABILITY_OR_CLOCK_DEGRADED")
+
+    def test_camera_privacy_loss_does_not_claim_geometric_observability(self):
+        result = assess_n02_unified_reliability(
+            scenario="camera_shutter_closed",
+            sensor_health_samples=[{"time_s": 0.0, "sensor_states": HEALTHY}],
+            duration_s=0.5, time_step_s=0.5)
+        self.assertEqual(result["frames"][-1]["unified_reliability"]["state"],
+                         "GEOMETRIC_OBSERVABILITY_NOT_ESTABLISHED")
+        self.assertEqual(result["frames"][-1]["scene_risk_assessment"], "UNKNOWN")
+
 if __name__ == "__main__":
     unittest.main()

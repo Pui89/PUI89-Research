@@ -117,6 +117,16 @@ def assess_n02_unified_reliability(
             if health["recovery_state"] == "RECOVERY_CRITERIA_MET_MANUAL_CONFIRMATION_REQUIRED" and not temporal_ok:
                 health["recovery_state"] = "RECOVERY_BLOCKED_BY_AVAILABILITY_OR_CLOCK"
             health["temporal_availability_and_clock_valid"] = temporal_ok
+            if temporal["sensor_availability"] != "AVAILABLE":
+                health["temporal_state"] = "SENSOR_UNAVAILABLE_OR_DROPPED"
+            elif temporal["timestamp_integrity"] == "CLOCK_AHEAD_INVALID":
+                health["temporal_state"] = "CLOCK_AHEAD_INVALID"
+            elif temporal["timestamp_integrity"] == "STALE":
+                health["temporal_state"] = "STALE_TIMESTAMP"
+            elif temporal["timestamp_integrity"] != "WITHIN_LATENCY_BUDGET":
+                health["temporal_state"] = "TIMESTAMP_UNAVAILABLE_OR_INVALID"
+            else:
+                health["temporal_state"] = "TEMPORAL_CHECKS_PASS"
             health_by_sensor[sensor_id] = health
         # Re-evaluate caller-supplied position consistency against this frame's
         # time-varying health, timestamp and geometric coverage evidence.
@@ -171,6 +181,12 @@ def assess_n02_unified_reliability(
             "RECOVERY_PENDING", "RECOVERY_BLOCKED_BY_AVAILABILITY_OR_CLOCK"} for item in health_by_sensor.values())
         faulted = any(item["reported_health"] in {"DEGRADED", "FAILED"} for item in health_by_sensor.values())
         unknown = any(item["reported_health"] == "UNKNOWN" for item in health_by_sensor.values())
+        temporal_degraded = any(item["temporal_state"] != "TEMPORAL_CHECKS_PASS"
+                                for item in health_by_sensor.values())
+        geometric_observability_established = all(
+            bool(obj["contributing_sensor_ids_within_latency_budget"])
+            for obj in frame["objects"]
+        )
         cc_frame = None
         if common_cause is not None:
             eligible = [row for row in common_cause["frames"] if row["time_s"] <= now + 1e-12]
@@ -183,6 +199,10 @@ def assess_n02_unified_reliability(
             overall = "CROSS_SENSOR_EVIDENCE_CONFLICT"
         elif cc_pattern:
             overall = "COMMON_CAUSE_OR_CORRELATED_FAULT_PATTERN"
+        elif temporal_degraded:
+            overall = "TEMPORAL_AVAILABILITY_OR_CLOCK_DEGRADED"
+        elif not geometric_observability_established:
+            overall = "GEOMETRIC_OBSERVABILITY_NOT_ESTABLISHED"
         elif faulted:
             overall = "SENSOR_FAULT_DEGRADED"
         elif recovery_pending:
@@ -196,6 +216,7 @@ def assess_n02_unified_reliability(
         frame["unified_reliability"] = {
             "state": overall, "per_sensor": health_by_sensor,
             "cross_sensor_evidence_states": object_states,
+            "geometric_observability": "ESTABLISHED_FOR_ALL_MODELED_OBJECTS" if geometric_observability_established else "NOT_ESTABLISHED_FOR_ALL_MODELED_OBJECTS",
             "common_cause_assessment_time_s": cc_frame["time_s"] if cc_frame else None,
             "common_cause_assessment": cc_frame["dependency_domains"] if cc_frame else None,
             "recovery_policy": "DIAGNOSTIC_ONLY_MANUAL_CONFIRMATION_REQUIRED_NO_AUTOMATIC_REENABLE",
