@@ -174,3 +174,59 @@ Additional searches using the exact DOI/title, conference program and author pub
 - Q1 readiness: **NOT APPROVED**.
 
 The narrow joint hazard-source / sensor-health decision hypothesis remains unproven. The next defensible step is to complete a claim-level comparison from accessible primary sources and patent records, and seek a lawful copy of SAFE through an openly posted author manuscript or institutional repository. Do not treat a repository's public visibility, or an unavailable paper, as permission or as evidence of novelty.
+
+
+## 11. Additional direct hazard-fusion and patent claim-collision review (19 Dec 2026)
+
+### Directly overlapping 2026 hazard-detection paper — full text inspected
+
+Heng, Teo and Kok, **“IoT-Based Hazard Detection Utilizing Degradation-Aware Learned Multimodal Fusion,” Sensors 2026, 26(23), 7472**, published 26 November 2026. DOI: https://doi.org/10.3390/s26237472
+
+The full open-access publisher article was inspected, including abstract, introduction, contribution statement, limitations and conclusions.
+
+**Direct overlap with H02:**
+- Multimodal hazard detection using camera and microphone for hazard signs, alarms, fire and breaking-glass sounds.
+- Learned fusion adapts to degraded modalities; the paper evaluates real physical degradation (noise, low light and occlusion), not only synthetic corruptions.
+- It includes embedded deployment, real adverse-condition testing and quantization effects.
+
+**What it does not establish from the inspected text:**
+- The article does not describe a separate, explicit sensor-health evidence state coupled to a distinct hazard-source evidence state.
+- It does not describe a tri-state hazard decision of hazard-supported / no-hazard-supported / insufficient-evidence as the core output.
+- The article explicitly reports that the system has no rejection of unknown inputs and always outputs one of five categories; an out-of-distribution or confidence threshold is identified as needed.
+- The inspected paper focuses on audio-visual hazard recognition and physical degradation; it does not establish a structured common-cause failure model across a heterogeneous home sensor network.
+
+**Important limitations reported by the authors:** stimuli were reproduced (screen-displayed signs and loudspeaker sounds), tests were in one controlled room, the 640 trials represent repeated observations of 80 underlying pairs, some train/test source overlap existed, unknown inputs were not rejected, and the prototype was not safety validated. The authors report substantial missed hazards under occlusion. These limitations are not a novelty opportunity by themselves; they define evaluation gaps only.
+
+**Claim impact:** Reject as novel any broad H02 claim covering degradation-aware multimodal hazard detection, learned modality adaptation, real physical sensor degradation evaluation, or embedded hazard fusion. A narrower sensor-health/hazard-source evidence separation remains unresolved and must be compared against this paper's exact algorithm and task before any novelty claim.
+
+### Patent records — claim-level preliminary screen
+
+1. **US 11,682,244 B1 — Smart home sensor malfunction detection** (issued 20 June 2023; application filed 23 September 2020). Public patent record and claims inspected at https://patents.google.com/patent/US11682244B1/en . Claim 1 covers receiving signals from multiple smart-home sensors, deriving a proper-operation range from historical baseline signals, identifying malfunction when signals fall outside the range, and generating/presenting an alert. Other claims describe event-triggered sensor selection, timestamped signals, malfunction probability, and cross-sensor prediction/inconsistency. This is a close patent collision for generic smart-home sensor-health detection and alerting. The independent claim also includes insurance-related alert content; the entire family, prosecution history, jurisdictional status and claim construction have not been legally assessed.
+
+2. **CN 114970090 B — Intelligent home sensing system reliability analysis method based on competitive faults** (priority 15 April 2022; grant publication 10 May 2024). Google Patents record and description inspected at https://patents.google.com/patent/CN114970090B/en . It models smart-home gateway/sensor dependencies, local faults, propagation faults and competing fault timing using fault trees and binary decision diagrams. This is relevant prior art for smart-home sensor/gateway dependency and fault propagation, but it is a reliability-analysis method, not evidence that H02's proposed hazard-source evidence decision is claimed. Its Chinese patent origin is noted solely as prior-art evidence; no Chinese hardware, component, platform or implementation is being selected or adopted.
+
+These are preliminary patent-record screens, not freedom-to-operate, infringement, validity or patentability opinions. Patent family/continuation searches, prosecution records, legal status verification and claim charts remain outstanding.
+
+### Updated H02 claim matrix
+
+| Proposed contribution | Updated assessment |
+|---|---|
+| Multimodal hazard detection | REJECT as novelty claim — SAFIRE and Heng et al. (2026). |
+| Degradation-aware learned multimodal hazard fusion | REJECT as novelty claim — Heng et al. (2026). |
+| Physical degradation testing for audio-visual hazard fusion | REJECT as novelty claim — Heng et al. (2026) reports this directly. |
+| Generic sensor-health detection in smart homes | REJECT as novelty claim — US 11,682,244 B1. |
+| Smart-home gateway/sensor fault dependency and propagation modelling | REJECT as novelty claim — CN 114970090 B and reliability literature. |
+| Reliability-weighted fusion and dual-sensor fault tolerance | REJECT as novelty claim — SAFE abstract-level evidence; full-text limitation remains. |
+| Correlated conformal sensor fusion | REJECT as novelty claim — CLF paper. |
+| Separate hazard-source evidence and sensor-health evidence, with explicit three-way decision semantics and structured common-cause fault evaluation | UNRESOLVED — HOLD. No inspected source establishes this exact combination as novel, but the search is not exhaustive and the patent review is preliminary. |
+
+### Revised decision
+
+The newly inspected 2026 full-text hazard-fusion paper materially increases H02's collision risk. H02 should **not** proceed to bespoke model implementation or training. The remaining distinction is currently too narrow and insufficiently cleared to justify an implementation commitment.
+
+- G1 novelty: **HIGH COLLISION RISK / HOLD**.
+- G2 rights: **HOLD**.
+- Model implementation/training: **BLOCKED**.
+- Q1 approval: **NOT APPROVED**.
+
+Next work, if H02 remains under consideration, is a complete family/claim search for US 11,682,244 B1 and related filings, full SAFE access if lawfully available, and a precise claim chart comparing the proposed evidence-state semantics against the 2026 Sensors article, SAFE, CLF and relevant reliability methods. Do not infer novelty from the absence of an identical phrase or from limitations acknowledged by prior authors.
