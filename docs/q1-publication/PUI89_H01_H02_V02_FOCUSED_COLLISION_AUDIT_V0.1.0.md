@@ -1,3 +1,5 @@
+> **H01 SCOPE SUPERSESSION NOTICE (19 December 2026):** The H01 section in this focused collision audit concerns the former occupancy topic and is no longer the active H01 research scope. Do not use that section as the current H01 definition or as novelty evidence for the new topic. Use `Adaptive Household Activity and Appliance-State Estimation` in the Canonical 11-Topic Registry and the new H01 scope-change record. Novelty screening for the new scope remains HOLD / NOT YET SCREENED.
+
 # H01 / H02 / V02 — Focused Literature Collision Audit Addendum
 
 Date: 18 December 2026  

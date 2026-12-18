@@ -1,3 +1,5 @@
+> **H01 SCOPE UPDATE (19 December 2026):** This is a historical planning artifact. Any H01 occupancy/identity-free/privacy description in the body is superseded and is not the active research scope. The current H01 is `Adaptive Household Activity and Appliance-State Estimation`; use the Canonical 11-Topic Registry and the H01 scope-change record. Historical H01 text here must not be used as the current experiment or ground-truth contract.
+
 > **CANONICAL SCOPE NOTICE — 19 December 2026:** This artifact originated under an earlier 12-topic portfolio. The active portfolio is now **11 research topics across six products**. **N02 is RETIRED with no replacement**; AI NOMAD has N01 only. Shared AI Core is infrastructure, not a research topic. Follow [PUI89 Canonical 11-Topic Registry](../q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) for all current IDs, titles, product mappings and scope boundaries. This notice does not establish implementation, testing, novelty clearance or validation.
 
 ---
