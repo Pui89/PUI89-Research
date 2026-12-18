@@ -15,17 +15,17 @@ from pathlib import Path
 from typing import Any
 
 CANONICAL_TOPICS = {
-    "C01": {"title": "Automatic Coconut Appearance-Group Classification under Visual Variations", "target_path": ("value",), "description": "four observable appearance groups"},
-    "C02": {"title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction", "target_path": ("value", "localization_valid"), "description": "localization validity; regression is a separate future task"},
-    "S01": {"title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation", "target_path": ("value",), "description": "robot-conditioned traversability"},
-    "S02": {"title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies", "target_path": ("value",), "description": "stable versus balance-loss risk proxy"},
-    "H01": {"title": "Privacy-Preserving Identity-Free Occupancy Estimation", "target_path": ("value",), "description": "privacy action proxy; occupancy requires its own target"},
-    "H02": {"title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment", "target_path": ("value",), "description": "supported hazard evidence state"},
-    "N01": {"title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data", "target_path": ("value", "event_type"), "description": "handling event class"},
-    "V01": {"title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions", "target_path": ("value",), "description": "declared road/water hazard state"},
-    "V02": {"title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention", "target_path": ("value",), "description": "requires a risk target; evidence sufficiency alone is not risk estimation"},
-    "M01": {"title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment", "target_path": ("value",), "description": "hazard classification proxy; depth regression is not implemented here"},
-    "M02": {"title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults", "target_path": ("value", "risk_state"), "description": "simulated risk-state classification"},
+    "C01": {"title": "Automatic Coconut Appearance-Group Classification under Visual Variations", "target_path": ("value",), "description": "four observable appearance groups", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
+    "C02": {"title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction", "target_path": ("value", "localization_valid"), "description": "localization validity only; not 3D coordinate/range regression", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
+    "S01": {"title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation", "target_path": ("value",), "description": "robot-conditioned traversability", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
+    "S02": {"title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies", "target_path": ("value", "source_class"), "description": "requires source-attribution labels from separate external-excitation and injected-fault states", "adapter_status": "BLOCKED"},
+    "H01": {"title": "Privacy-Preserving Identity-Free Occupancy Estimation", "target_path": ("occupancy_state",), "description": "occupancy state; privacy action is not occupancy", "adapter_status": "BLOCKED"},
+    "H02": {"title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment", "target_path": ("value",), "description": "supported hazard evidence state", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
+    "N01": {"title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data", "target_path": ("value", "event_type"), "description": "event class only; not temporal boundaries or physically validated impact estimation", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
+    "V01": {"title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions", "target_path": ("value",), "description": "declared road/water hazard classification proxy; not perception geometry", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
+    "V02": {"title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention", "target_path": ("risk_state",), "description": "requires risk target with asynchronous timing/fault evidence; sufficiency-only labels are not risk", "adapter_status": "BLOCKED"},
+    "M01": {"title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment", "target_path": ("water_depth_mm",), "description": "continuous rider-view water-depth regression; this classifier does not implement regression", "adapter_status": "BLOCKED"},
+    "M02": {"title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults", "target_path": ("value", "risk_state"), "description": "simulated risk-state classification proxy", "adapter_status": "PROVISIONAL_CLASSIFICATION_PROXY"},
 }
 # Values that reveal the answer or simulator's hidden state are never model inputs.
 FORBIDDEN_FEATURE_TOKENS = ("ground_truth", "label", "target", "simulator_", "latent", "event_state", "risk_state", "rule", "source")
@@ -106,6 +106,8 @@ def run_experiment(
     code = topic_code.upper()
     if code not in CANONICAL_TOPICS:
         raise ValueError(f"not an active canonical topic: {topic_code}")
+    if CANONICAL_TOPICS[code]["adapter_status"] == "BLOCKED":
+        raise ValueError(f"{code} is blocked in this classifier runner: implement its task-specific target/model before running")
     if not 0.1 <= test_fraction <= 0.5:
         raise ValueError("test_fraction must be between 0.1 and 0.5")
     if not 0.5 <= abstain_distance_quantile <= 1.0:
