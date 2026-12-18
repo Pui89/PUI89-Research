@@ -253,3 +253,10 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 ## AI-First Implementation — All 11 Active Research Topics
 
 - [AI-First Implementation Blueprint](docs/q1-publication/PUI89_AI_FIRST_ALL_11_TOPIC_IMPLEMENTATION_BLUEPRINT_20261218.md) — topic-by-topic AI task contracts, model ladders, automatic ground truth, engineering-fidelity levels, metrics, acceptance gates and zero-cost/evidence controls. **DOCUMENTED / PROPOSED; not a claim that all topic models or experiments are implemented.**
+
+
+## AI-First shared baseline implementation
+
+- [Shared AI-First Baseline Runner](src/pui89_core/ai_first.py) — dependency-free grouped nearest-centroid classifier, majority baseline, leakage-aware feature filtering, UNKNOWN abstention and experiment reporting for the 11-topic canonical allowlist.
+- [Implementation note and topic blockers](docs/q1-publication/PUI89_AI_FIRST_SHARED_BASELINE_IMPLEMENTATION_20261218.md) — run instructions, limitations and legacy-generator migration requirements.
+- [Baseline tests](tests/test_ai_first_baseline.py). **Source implemented; tests authored but NOT YET EXECUTED.** No real-data training or topic validation is claimed.
