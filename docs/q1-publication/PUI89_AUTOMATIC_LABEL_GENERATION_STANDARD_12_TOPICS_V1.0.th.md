@@ -1,3 +1,7 @@
+> **CANONICAL SCOPE NOTICE — 19 December 2026:** This document was created under an earlier 12-topic portfolio and is retained as a historical planning artifact. The current portfolio is **11 active research topics across six products**. **N02 is RETIRED, has no replacement, and must not be included in current planning, labels, experiments or manuscripts.** Shared AI Core is infrastructure, not a research topic. If any ID, title, product mapping, scope, ground-truth rule or count here conflicts with the [Canonical 11-Topic Registry](PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md), the registry takes precedence. This notice does not establish implementation, testing, novelty clearance or validation.
+
+---
+
 # มาตรฐาน PUI89 Automatic Label Generation — งานวิจัย 12 หัวข้อ
 
 **Version:** 1.0 | **ขอบเขต:** C01–M02 | **สถานะ:** นโยบายที่ผู้ก่อตั้งอนุมัติ การนำไปใช้และผลทดลองต้องมีหลักฐานแยกต่างหาก

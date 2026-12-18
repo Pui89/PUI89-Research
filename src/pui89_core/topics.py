@@ -1,4 +1,8 @@
-"""Canonical registry for the 12 PUI89 research topics."""
+"""Canonical registry for the 11 active PUI89 research topics.
+
+Source: docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md
+N02 is retired and intentionally absent.
+"""
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -10,18 +14,17 @@ class Topic:
     label_source: str
 
 TOPICS = (
-    Topic("C01", "Coconut Harvest AI", "Automatic Coconut Appearance-Stage Classification", "appearance_group", "synthetic appearance attributes"),
-    Topic("C02", "Coconut Harvest AI", "Multi-View Coconut Localization", "localization_valid", "synthetic camera geometry"),
-    Topic("S01", "PUI89 Sentinel", "Terrain Perception and Uncertainty-Aware Traversability", "traversability", "synthetic terrain geometry and robot limits"),
-    Topic("S02", "PUI89 Sentinel", "Vibration and Sensor-Anomaly Assessment", "signal_anomaly", "synthetic signal parameters"),
-    Topic("H01", "AI HOME", "Privacy-Aware Visual Event Processing", "privacy_action", "synthetic scene/privacy state"),
-    Topic("H02", "AI HOME", "Multisensor Home-Risk Monitoring", "home_risk", "synthetic sensor thresholds"),
-    Topic("N01", "AI NOMAD", "Luggage Localization and Motion Safety", "motion_safety", "synthetic trajectory geometry"),
-    Topic("N02", "AI NOMAD", "Privacy-Aware Travel Event Detection", "travel_event", "synthetic event state"),
-    Topic("V01", "PUI89 AI Global SUV", "Road and Flood-Scenario Risk Estimation", "vehicle_risk", "synthetic road and water geometry"),
-    Topic("V02", "PUI89 AI Global SUV", "Vehicle Sensor-Fusion Safety Assessment", "sensor_consistency", "synthetic sensor agreement"),
-    Topic("M01", "AI Step-Through Scooter", "Scooter Energy and Assist-State Modeling", "assist_state", "synthetic energy and load model"),
-    Topic("M02", "AI Step-Through Scooter", "Water and Surface-Risk Assessment", "surface_risk", "synthetic water and surface geometry"),
+    Topic("C01", "Coconut Harvest AI", "Automatic Coconut Appearance-Group Classification under Visual Variations", "appearance_group", "synthetic material/appearance parameters and deterministic rules"),
+    Topic("C02", "Coconut Harvest AI", "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction", "3d_localization", "known 3D geometry, camera calibration and rendered depth"),
+    Topic("S01", "PUI89 Sentinel", "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation", "traversability", "terrain geometry, contact/support state and declared robot configuration"),
+    Topic("S02", "PUI89 Sentinel", "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies", "source_attribution", "simulator dynamics, contact forces and injected faults"),
+    Topic("H01", "AI HOME", "Privacy-Preserving Identity-Free Occupancy Estimation", "occupancy", "simulator occupancy geometry, agent position and sensor state"),
+    Topic("H02", "AI HOME", "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment", "hazard_evidence", "simulator hazard state, sensor response and injected faults"),
+    Topic("N01", "AI NOMAD", "Luggage Handling-Event Reconstruction from Multimodal Sensor Data", "handling_event", "rigid-body simulator state, contact events and aligned sensor measurements"),
+    Topic("V01", "PUI89 AI Global SUV", "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions", "road_water_hazard", "road elevation, water geometry and simulator hazard state"),
+    Topic("V02", "PUI89 AI Global SUV", "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention", "vehicle_risk", "simulator state, timestamps, calibration and injected sensor faults"),
+    Topic("M01", "AI Step-Through Scooter", "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment", "water_depth_hazard", "road profile, water-surface geometry and calibrated rider-view pose"),
+    Topic("M02", "AI Step-Through Scooter", "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults", "stability_anomaly", "simulator vehicle/rider state, contact state and deterministic rules"),
 )
 TOPIC_BY_CODE = {topic.code: topic for topic in TOPICS}
 
@@ -29,4 +32,4 @@ def get_topic(code: str) -> Topic:
     try:
         return TOPIC_BY_CODE[code.upper()]
     except KeyError as exc:
-        raise ValueError(f"Unknown PUI89 topic code: {code}") from exc
+        raise ValueError(f"Unknown or retired PUI89 topic code: {code}") from exc
