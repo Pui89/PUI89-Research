@@ -74,3 +74,30 @@ Synthetic ground truth may be generated from simulator geometry, object trajecto
 - Research novelty / Q1 suitability: **HOLD — requires primary-paper prior-art audit**.
 
 This document does not authorize camera purchase, cloud services, data collection, deployment, or claims of tested privacy protection.
+
+
+## 7. 360° wearer-relative area-risk assessment and five-level indicator
+
+- Estimate risk by direction relative to the wearer, using only sensor sectors whose coverage and health are currently supported by evidence.
+- A configurable scan radius is a design requirement; numerical range values remain TBD until validated for each sensor and environment.
+- Keep sector-level risk outputs separate. Do not average a high-risk direction into a low overall score.
+- Display five ordered evidence-based risk levels on the backpack light bar. The indicator is not a guarantee that a location is safe.
+- Display **UNKNOWN** when evidence is insufficient, sensors are unhealthy, inputs conflict, or a sector is occluded/unobserved. Never convert missing evidence to green.
+- Display confidence and last-update time where practical. When cameras are physically off, only non-camera evidence may be used; affected sectors must be UNKNOWN if remaining evidence is insufficient.
+- Do not infer criminal intent or identify people. Alerts should describe observable hazards, direction, distance bands (if validated), and motion.
+
+## 8. Emergency SOS signaling to compatible responders
+
+- Provide an owner-controlled SOS path using a legally permitted and compatible communication provider/network, potentially LoRaWAN via a provisioned gateway, cellular service or a supported satellite SOS provider.
+- Police, military, rescue services and public-safety centers are not assumed to monitor ordinary LoRa/LoRaWAN transmissions. Receiving requires a compatible service or formally authorized agency integration.
+- Never transmit on restricted agency radio frequencies without explicit authorization and approved equipment.
+- Share location only with explicit owner consent or a clearly reviewed lawful emergency policy. Minimize payload data and authenticate messages.
+- Show transmission and receiver acknowledgement as separate states; “sent” must not be represented as “received” or “help dispatched.”
+- Test loss of coverage, gateway failure, packet loss, stale location, spoofing, replay, low battery, acknowledgement timeout and recovery before claiming reliability.
+
+## 9. Evidence status
+
+- Risk indicator policy: **PROPOSED / DOCUMENTED**; UNKNOWN behavior is user-approved but not implemented.
+- SOS radio hardware and end-to-end responder connection: **NOT YET SELECTED / IMPLEMENTED / TESTED**.
+- Public-safety agency integration: **NOT ESTABLISHED**; formal authorization and compatible receiver required.
+- 360° coverage, radius, risk thresholds and calibration: **NOT YET VERIFIED**.
