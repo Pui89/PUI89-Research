@@ -277,3 +277,23 @@ Qualitative learning reference for material-to-vehicle traceability, production-
 - [Installation, monitoring and removal guide](docs/q1-publication/PUI89_LOCAL_DAILY_NOVELTY_WATCH_SCHEDULER.md)
 
 The watcher scans all 11 active research topics and creates a claim-collision review queue. The Windows Task Scheduler setup is zero-cost and local; default time is 08:00 local Windows time. It is **not active until installed on the user's PC**. No GitHub Actions, hosted scheduler, model-weight download or third-party code execution is used. Novelty and rights decisions remain manual, evidence-based review gates.
+
+
+### Expanded Discovery Modes v0.3
+
+The watcher now supports a broad discovery mode in addition to the 11 topic-specific searches:
+
+- `all` — global latest-updated feed + perception + action + tiny/edge + robotics + multimodal + 3D/vision + all 11 canonical topics.
+- `latest` — broad global latest-updated model feed.
+- `perception` — image/video/audio, detection, segmentation, depth, 3D, pose and scene understanding.
+- `action` — robot action policies, VLA, manipulation, navigation, planning, control and reinforcement learning.
+- `tiny` — small, mobile, embedded, quantized, distilled and efficient model candidates.
+- `robotics` — robot learning, ROS-related models, quadrupeds, locomotion, grasping, sim-to-real and embodied intelligence.
+- `multimodal`, `vision3d`, `edge` — focused supplementary discovery lenses.
+- `topics` — original topic-only search.
+
+Run the expanded scan with:
+
+`python research_tools/novelty_watch.py --mode all --out artifacts/novelty-watch`
+
+Tiny-model flags are heuristic, not a verified deployment-size assessment. The watcher records parameter-count metadata when available. Search results are not exhaustive, and all novelty/rights decisions remain NOT_ASSESSED until claim-level review. The daily Windows runner now uses `--mode all`.
