@@ -279,3 +279,13 @@ Qualitative learning reference for material-to-vehicle traceability, production-
 - Evidence status: **PROPOSED / DOCUMENTED** only. No shutter, camera power circuit, privacy indicator, cybersecurity control, prototype, penetration test or Q1 novelty claim is implemented or verified by this README update. N02 novelty remains **HOLD**.
 
 - Wheel security: provide an owner-controlled parking / anti-theft wheel lock that mechanically prevents rolling only after the luggage is confirmed stationary. Never engage or release a wheel lock while the unit is moving; motion detection and an independent movement interlock must block engagement during travel. Include a deliberate local owner release and a mechanical/manual recovery path for depleted battery, controller failure or communication loss. Remote commands must not be able to abruptly immobilize a moving unit. Treat alarms, wheel locking and location sharing as separate functions; location sharing requires explicit consent.
+
+
+### AI NOMAD — Impact Resistance & Sensor Integrity
+
+- Design the luggage shell, corners, wheels, handles, mounts and internal frame to manage foreseeable drops, knocks, vibration and compression during ordinary travel. Use replaceable/protective corner structures and internal energy-absorbing isolation for sensitive electronics; do not claim the shell is indestructible or protective against weapons.
+- Mechanically secure cameras and sensors while isolating them from damaging shock where feasible. Protect connectors, batteries and wiring against impact-induced loosening, pinching and short circuits.
+- After a significant impact or detected shock, run sensor-health checks: communication, power, timestamp continuity, calibration/drift indicators and cross-sensor consistency. Flag suspect sensors; do not silently treat corrupted readings as valid.
+- If sensor integrity is uncertain, report **SENSOR_UNTRUSTED / UNKNOWN**, reduce or disable affected safety functions, notify the owner and request inspection/recalibration. AI predictions must not override failed sensor-health checks.
+- Define drop, edge/corner impact, vibration, compression, wheel/handle abuse, temperature and water-ingress test profiles through a documented hazard and use-case analysis. Record payload, orientation, surface, severity, repetitions and post-test inspection results. Do not invent a pass claim before testing.
+- Evidence status: **PROPOSED / DOCUMENTED**. No shell material, shock isolation, sensor mount, prototype, test fixture or physical durability result is verified. Passing a luggage durability test would not establish ballistic protection or guarantee occupant safety.
