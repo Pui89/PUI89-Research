@@ -182,6 +182,8 @@ class TestNomadGeometry(unittest.TestCase):
                 self.assertTrue(all(f["scene_risk_assessment"]=="UNKNOWN" for f in first["frames"]))
                 self.assertTrue(all(o["risk_assessment"]=="UNKNOWN" and o["detection_decision"]=="UNKNOWN"
                                     for f in first["frames"] for o in f["objects"]))
+                self.assertEqual(first["sensor_mode"], "healthy")
+                self.assertEqual(set(first["sector_observability"]), {"FRONT", "LEFT", "REAR", "RIGHT"})
 
     def test_sector_counts_match_multi_object_assignments(self):
         for frame in simulate_multi_object_scenario()["frames"]:
@@ -207,6 +209,50 @@ class TestNomadGeometry(unittest.TestCase):
             self.assertEqual(result["record_count"],len(MULTI_OBJECT_SCENARIOS))
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),manifest["data_sha256"])
             self.assertFalse(manifest["training_authorized"])
+
+
+    def test_multi_object_camera_privacy_and_sensor_fault_modes(self):
+        modes = {
+            "healthy": ("CAM_FRONT", "CAM_REAR", "PROX_RING"),
+            "camera_shutter_closed": ("PROX_RING",),
+            "camera_power_cut": ("PROX_RING",),
+            "proximity_sensor_failed": ("CAM_FRONT", "CAM_REAR"),
+            "correlated_power_failure": (),
+        }
+        for mode, expected_available in modes.items():
+            with self.subTest(sensor_mode=mode):
+                result = simulate_multi_object_scenario(sensor_mode=mode)
+                available = tuple(sorted(s["sensor_id"] for s in result["sensor_states"] if s["available"]))
+                self.assertEqual(available, tuple(sorted(expected_available)))
+                for frame in result["frames"]:
+                    self.assertEqual(set(frame["sector_observability"]), {"FRONT", "LEFT", "REAR", "RIGHT"})
+                    for obj in frame["objects"]:
+                        sector = obj["wearer_relative_sector"]
+                        self.assertEqual(obj["sector_observability"],
+                                         frame["sector_observability"][sector]["state"])
+                        self.assertEqual(obj["detection_decision"], "UNKNOWN")
+                        self.assertEqual(obj["risk_assessment"], "UNKNOWN")
+                if mode == "correlated_power_failure":
+                    self.assertTrue(all(v["state"] == "NOT_OBSERVABLE"
+                                        for v in result["sector_observability"].values()))
+                if mode in ("camera_shutter_closed", "camera_power_cut"):
+                    self.assertTrue(all(not sid.startswith("CAM_")
+                                        for v in result["sector_observability"].values()
+                                        for sid in v["contributing_sensor_ids"]))
+
+    def test_multi_object_dataset_records_sensor_mode_in_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = generate_multi_object_dataset(tmp, sensor_mode="camera_shutter_closed")
+            manifest = json.loads((Path(tmp) / "multi_object_manifest.json").read_text(encoding="utf-8"))
+            rows = [json.loads(line) for line in
+                    (Path(tmp) / "nomad_n02_multi_object_geometry.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(result["sensor_mode"], "camera_shutter_closed")
+            self.assertEqual(manifest["sensor_mode"], "camera_shutter_closed")
+            self.assertTrue(all(row["sensor_mode"] == "camera_shutter_closed" for row in rows))
+
+    def test_invalid_multi_object_sensor_mode_is_rejected(self):
+        with self.assertRaises(ValueError):
+            simulate_multi_object_scenario(sensor_mode="unknown_sensor_mode")
 
     def test_invalid_multi_object_configuration_is_rejected(self):
         for kwargs in ({"duration_s":0},{"time_step_s":0},{"duration_s":1,"time_step_s":2},{"contact_radius_m":0}):
