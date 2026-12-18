@@ -40,7 +40,9 @@ class N02UnifiedReliabilityTests(unittest.TestCase):
         result = assess_n02_unified_reliability(
             sensor_health_samples=[{"time_s": 0.0, "sensor_states": HEALTHY}],
             cross_sensor_positions_m={"CAM_FRONT": [2.0, 0.0], "CAM_REAR": [4.0, 0.0], "PROX_RING": [3.0, 0.0]},
-            disagreement_threshold_m=0.1, duration_s=0.5, time_step_s=0.5)
+            disagreement_threshold_m=0.1, duration_s=0.5, time_step_s=0.5,
+            objects=({"object_id": "NEAR_TARGET", "x_m": 1.0, "y_m": 0.0,
+                      "vx_mps": 0.0, "vy_mps": 0.0},))
         self.assertEqual(result["frames"][0]["unified_reliability"]["state"], "CROSS_SENSOR_EVIDENCE_CONFLICT")
         self.assertEqual(result["frames"][0]["unified_reliability"]["detection_decision"], "UNKNOWN")
 
