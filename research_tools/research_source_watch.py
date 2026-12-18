@@ -288,7 +288,7 @@ def run(output_dir: Path, limit: int = 10, source: str = "all",
     stamp = generated.replace(":", "").replace("-", "")
     (output_dir / f"research_source_discovery_{stamp}.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (output_dir / "latest.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    (output_dir / "latest.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     csv_path = output_dir / "research_source_review_queue.csv"
     fields = ["related_topic_ids", "source", "record_id", "title", "date", "doi", "url",
               "venue", "license", "license_status", "collision_status", "rights_status",
