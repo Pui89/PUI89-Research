@@ -1,7 +1,7 @@
-- [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_11_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
+- [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
 # PUI89-Research
 
-**Canonical research scope:** The active 11-topic identity, product mapping and GT boundaries are governed by [Canonical 11-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md). The [Research Alignment Matrix](docs/q1-publication/PUI89_11_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and [current protocols](docs/q1-publication/PUI89_11_TOPIC_RESEARCH_PROTOCOLS_20261216.md) govern experiments. Older P01–P12 and pre-17-Dec topic documents are historical only; they must not override the current registry.
+**Canonical research scope:** The active 11-topic identity, product mapping and GT boundaries are governed by [Canonical 11-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). The [Research Alignment Matrix](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and [current protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) govern experiments. Older P01–P12 and pre-17-Dec topic documents are historical only; they must not override the current registry.
 
 
 **Independent research programme | English · ภาษาไทย**
@@ -47,7 +47,7 @@ The register defines the six active product identities, shared platform boundari
 
 - [Unified 11-Stage Master Specification](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md)
 - [Synthetic Vertical Slice — Stages 01–03](tools/shared_ai_core/SYNTHETIC_VERTICAL_SLICE_README.md) — offline procedural RGB/depth frame sequence, scene geometry, LiDAR-like points, idealized IMU signals, deterministic geometry-derived ground truth and manifest validation.
-- [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 11-topic × 6-product portfolio.
+- [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 11 active topics across 6 products portfolio.
 
 ## Shared research method
 
@@ -183,7 +183,7 @@ The register contains no acquired images/videos. Rights, commercial ML permissio
 
 ## 2027–2028 research alignment
 
-The research programme supports the six active products with two candidate study tracks per product (11 topics total). Candidate directions include: uncertainty-aware four-stage coconut maturity assessment and reachability-aware crane-arm harvesting; quadruped balance recovery, terrain adaptation and evidence-grounded inspection; privacy-preserving indoor multimodal hazard awareness; adaptive wheel–terrain interaction and predictive mobility; evidence-grounded multimodal temporal road/flood hazard world modelling; and uncertainty-aware flood perception plus action-conditioned mild-hybrid two-wheel mobility modelling.
+The research programme supports the six active products with 11 active research topics across six products, with one active topic for AI NOMAD. Candidate directions include: uncertainty-aware four-stage coconut maturity assessment and reachability-aware crane-arm harvesting; quadruped balance recovery, terrain adaptation and evidence-grounded inspection; privacy-preserving indoor multimodal hazard awareness; adaptive wheel–terrain interaction and predictive mobility; evidence-grounded multimodal temporal road/flood hazard world modelling; and uncertainty-aware flood perception plus action-conditioned mild-hybrid two-wheel mobility modelling.
 
 These are research directions, not confirmed novelty, completed experiments, validated results or guaranteed Q1 publications. Each study must independently establish its literature gap, permitted data, baseline, protocol, metrics, statistical plan, limitations and reproducibility package. Use only resources whose commercial-use rights and provenance are verified and which satisfy PUI89's origin restrictions. Candidate resources remain HOLD until checked.
 
