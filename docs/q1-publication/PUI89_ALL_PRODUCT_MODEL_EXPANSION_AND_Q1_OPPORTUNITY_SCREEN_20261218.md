@@ -230,9 +230,43 @@ The last three links above are discovery pointers only and must be replaced with
 - Honda VLM-Based Advanced Rider Assistance System: https://arxiv.org/abs/2605.27948
 - Honda Research Institute project page: https://usa.honda-ri.com/w/vlm-based-advanced-rider-assistance-system-for-motorcycle-safety
 
+## 7.1 Additional Hugging Face model discovery — 18 December 2026
+
+A second targeted Hugging Face model-card screen surfaced the following candidates. These are additions to the comparison pool, not approvals to download or use.
+
+| Hugging Face model | Model-card facts | Product fit | Decision |
+|---|---|---|---|
+| [nvidia/Kumo-Anomaly](https://huggingface.co/nvidia/Kumo-Anomaly) | Diffusion-based multivariate time-series anomaly detection; about 8M parameters; Apache 2.0 stated by NVIDIA | NOMAD N01, Sentinel S02 (as baseline only), HOME H02, Scooter M02 | PRIORITY DESK REVIEW; anomaly score is not event GT or a fault diagnosis |
+| [nvidia/Cosmos-Reason2-2B](https://huggingface.co/nvidia/Cosmos-Reason2-2B) | 2B physical-AI reasoning VLM; NVIDIA Open Model License states commercial use is allowed | Sentinel, HOME, NOMAD, SUV, Scooter | CONDITIONAL comparator; not a sensor-grounded classifier; output cannot be GT |
+| [nvidia/Cosmos3-Edge](https://huggingface.co/nvidia/Cosmos3-Edge) | 4B multimodal world model for text/image/video/action; OpenMDW 1.1; model card says commercial and non-commercial use | Sentinel, SUV, HOME, NOMAD | HIGH-CAPABILITY DESK COMPARATOR; likely not zero-cost CPU-first; measure before any use |
+| [ibm-granite/granite-timeseries-tspulse-r1](https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1) | 1M-parameter time-series representation model; Apache 2.0; GPU-free inference stated on model card | NOMAD, Sentinel, Scooter, HOME | PRIORITY CPU-FIRST BASELINE; exact input normalization and channel handling must be tested |
+| [EnergyFM/energy-tspulse](https://huggingface.co/EnergyFM/energy-tspulse) | Domain-specific TSPulse for smart-meter data; Apache 2.0 model-card label | HOME electricity-use anomaly/occupancy auxiliary baseline | CONDITIONAL; verify underlying training-data rights and domain-transfer limits |
+| [qualcomm/Depth-Anything-V3](https://huggingface.co/qualcomm/Depth-Anything-V3) | Qualcomm-optimized Depth Anything V3; repository license label Apache 2.0 but points to original trained-model license | Coconut C02, NOMAD N02, SUV V01, Scooter M01, Sentinel | CONDITIONAL; mirror license is not proof that original weights inherit Apache 2.0 |
+| [qualcomm/Segment-Anything-Model-3](https://huggingface.co/qualcomm/Segment-Anything-Model-3) | Qualcomm-optimized SAM 3; model card says “other” license | Coconut, SUV, Scooter, NOMAD | CONDITIONAL; check original SAM 3 terms; segmentation masks remain predictions, never GT |
+| [Forgis/saturn-1m](https://huggingface.co/Forgis/saturn-1m) / [saturn-10m](https://huggingface.co/Forgis/saturn-10m) | Compact physical-system time-series representations (0.97M / 10.6M parameters); CC BY-NC-SA 4.0 | NOMAD, Sentinel, Scooter, HOME | REJECT FOR PUI89 COMMERCIAL PATH; non-commercial license conflicts with intended commercial use |
+| [UBTECH-Robotics/Thinker-WM](https://huggingface.co/UBTECH-Robotics/Thinker-WM) | Unified RGB/depth/action world model; CC BY-NC-SA 4.0; developer is UBTECH | Sentinel, NOMAD | EXCLUDE: China-origin/control exclusion and non-commercial license |
+| [tencent/Hy-Embodied-VLM-1.0](https://huggingface.co/tencent/Hy-Embodied-VLM-1.0) | Embodied VLM / MoE, approximately 3B activated parameters | General physical-AI comparator | EXCLUDE: China-origin/control exclusion |
+| [ACERobotics/kairos-4B-robot-RoboTwin2.0](https://huggingface.co/ACERobotics/kairos-4B-robot-RoboTwin2.0) | 4B cross-embodiment world-action model; Apache 2.0 model-card label | Sentinel, NOMAD | EXCLUDE pending origin/control clearance; ACERobotics/associated model provenance indicates China-origin risk under PUI89 policy |
+| [nvidia/Alpamayo-1.5-10B](https://huggingface.co/nvidia/Alpamayo-1.5-10B) | 10B autonomous-driving VLA; weights under OpenMDW-1.1 non-commercial terms, despite Apache 2.0 code | SUV | REJECT FOR PUI89 COMMERCIAL PATH unless a separate commercial license is granted |
+
+### New Q1 implications from this Hugging Face screen
+
+1. **NOMAD / cross-product sensor research:** Kumo-Anomaly and TSPulse create a useful small-model baseline pair: one for anomaly scoring and one for learned time-series representations. A distinct contribution must be about sensor-conditional event observability, cross-context transfer, or calibrated abstention—not “using a new foundation model.”
+2. **Sentinel:** Kumo-Anomaly can serve only as an anomaly baseline. It does not replace physics-based terrain/contact labels or distinguish terrain excitation from robot faults by itself.
+3. **HOME:** Kumo-Anomaly and Energy-TSPulse may provide baselines for electricity/sensor streams. They do not solve identity-free occupancy or multimodal hazard evidence without additional sensors and GT.
+4. **Coconut / SUV / Scooter / NOMAD visual perception:** Qualcomm's Depth Anything V3 and SAM 3 exports may help with device-oriented comparisons, but the original checkpoint license and commercial rights must be verified; a Qualcomm mirror's license label is not enough.
+5. **Shared Physical-AI models:** Cosmos Reason2-2B and Cosmos3-Edge are useful cross-product research comparators. Their generated explanations, masks, actions, and world predictions must never be used as ground truth. Cosmos3-Edge is 4B and should remain a paper/desk comparator until free local runtime is measured.
+
+### Exclusions and rights caution
+
+- Saturn's compact size does not override its CC BY-NC-SA 4.0 non-commercial license.
+- Thinker-WM, Hy-Embodied-VLM and Kairos are not carried forward under PUI89's China-origin/control exclusion. Public availability and Apache license labels do not override origin policy.
+- Alpamayo 1.5's source code is Apache 2.0, but its weights are non-commercial under OpenMDW-1.1; do not conflate code and weight licenses.
+- Model-card license fields, original checkpoint terms, training-data rights, code, dependencies and origin/control must each be checked independently.
+
 ## 8. Limitations of this screen
 
-- This is a focused discovery and abstract/official-page screen, not a systematic review.
+- This is a focused discovery and abstract/official-page screen, not a systematic review. The added Hugging Face entries are model-card desk checks only.
 - Several 2026 works need full-text appraisal; some model repositories/checkpoint licenses and exact weights were not verified.
 - Search-result dates and preprint status must be confirmed from publisher/author records before manuscript claims.
 - The exact origin/control status of every checkpoint and dependency has not been cleared.
@@ -244,7 +278,7 @@ The last three links above are discovery pointers only and must be replaced with
 - Six-product model expansion: DOCUMENTED.
 - Candidate research directions: PROPOSED / DISCOVERED.
 - Full-text collision appraisal: NOT COMPLETE.
-- Exact checkpoint/license/provenance audit: NOT COMPLETE.
+- Exact checkpoint/license/provenance audit: NOT COMPLETE; the model-card findings above are preliminary.
 - Data rights approval: NOT COMPLETE.
 - Downloads/installations: NOT DONE.
 - Training/experiments: NOT DONE.
