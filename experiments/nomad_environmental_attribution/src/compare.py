@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
@@ -39,6 +40,9 @@ def score(rows, predictor):
 
 def compare(data_path: Path, manifest_path: Path):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    actual_digest = hashlib.sha256(data_path.read_bytes()).hexdigest()
+    if actual_digest != manifest.get("dataset_sha256"):
+        raise ValueError("data file SHA-256 does not match the frozen split manifest")
     assignment = manifest["episode_to_split"]
     rows_by_split = defaultdict(list)
     for line in data_path.read_text(encoding="utf-8").splitlines():
