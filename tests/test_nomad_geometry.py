@@ -43,6 +43,7 @@ def test_hazard_ground_truth_is_geometry_only_and_not_a_model_decision():
     result = simulate_scenario("healthy")
     assert result["sectors"]["FRONT"]["hazard_ground_truth"]["present"] is True
     assert result["sectors"]["FRONT"]["hazard_decision"] == "UNKNOWN"
+    assert result["sectors"]["LEFT"]["hazard_ground_truth"]["present"] is True
 
 
 def test_dataset_manifest_hash_and_record_count(tmp_path):
