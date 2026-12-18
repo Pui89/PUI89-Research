@@ -24,6 +24,10 @@ The function returns per-scenario checks, frame-level unified states, per-scenar
 9. Cross-sensor position disagreement using only eligible synthetic geometry/measurement inputs.
 10. Stale health telemetry downgraded to UNKNOWN.
 
+## Unified evidence states added
+- `TEMPORAL_AVAILABILITY_OR_CLOCK_DEGRADED` surfaces dropout, invalid/future timestamps and stale timestamps even when a sensor's health report still says HEALTHY.
+- `GEOMETRIC_OBSERVABILITY_NOT_ESTABLISHED` is emitted when no modeled sensor provides a valid geometric opportunity for every modeled object in the frame, including privacy states where cameras are unavailable and remaining sensors do not cover the target.
+
 ## Interpretation
 A benchmark PASS means only that the declared software checks behaved as expected for these deterministic fixtures. It is not model accuracy, detection performance, a calibrated sensor test, hardware fault injection, cybersecurity certification, or product safety evidence. A FAIL identifies a software behavior that needs investigation; it must not be hidden or manually relabeled.
 
