@@ -1,7 +1,7 @@
-# PUI89 — 11-Topic Research Alignment Matrix
+# PUI89 — 12-Topic Research Alignment Matrix
 
-**Version:** 1.0  
-**Date:** 17 December 2026  
+**Version:** 1.1 (N02 reopened for fast-track screening)  
+**Date:** 19 December 2026  
 **Status:** DOCUMENTED / PROPOSED — design alignment only. No experiment is claimed executed.  
 **Source of truth:** `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`  
 **Protocol:** `PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md`
@@ -119,7 +119,7 @@ A hypothesis is not supported merely because a model obtains high accuracy on sy
 - **Falsification / stop:** Stop if hybrid residuals do not outperform physics-only and learned-only baselines on held-out parameter/fault combinations, or if sensor faults are confused with physical instability.
 - **Boundary:** Not generic roll-angle estimation, actuator control or riding safety certification.
 
-## 3. Cross-topic separation and anti-duplication controls
+### N02 — Motion-Compensated Environmental Hazard Attribution for Energy-Constrained Smart Luggage\n- **Research question:** Under controlled simulated luggage motion and environmental exposure, does motion-conditioned multimodal compensation improve event-level environmental hazard attribution and reduce false alarms versus non-compensated and threshold baselines under a declared energy budget?\n- **Hypothesis:** Conditioning environmental sensor interpretation on synchronized IMU motion state, sensor response dynamics and timestamp uncertainty will improve attribution and calibration under motion-induced artefacts versus otherwise identical methods without motion compensation.\n- **Independent variables / interventions:** Environmental exposure pattern; translation/rotation/vibration; payload and sensor orientation; response lag/cross-sensitivity; timestamp offset/jitter; sampling/duty cycle; noise, drift, dropout and stuck-at faults.\n- **Automatic GT:** Separate simulator latent state for true environmental exposure, luggage pose/motion, sensor transfer/lag, sensor faults and observed measurements; versioned deterministic event rules; ambiguous cases are UNKNOWN.\n- **Primary outcomes:** Event-level macro-F1; false alarms per simulated luggage-hour; event delay; per-class precision/recall; calibration; risk-coverage/UNKNOWN rate; robustness on held-out motion × exposure × fault combinations; measured energy or explicitly labelled proxy.\n- **Falsification / stop:** Stop if the method does not outperform the strongest simple baseline on pre-registered held-out conditions, if performance collapses under timestamp/fault shifts, or if gains require unacceptable energy cost.\n- **Boundary:** Environmental-event attribution under motion, not N01 handling-event reconstruction, generic travel-scene perception, confirmed damage diagnosis, certified hazard detection or real-world safety.\n\n## 3. Cross-topic separation and anti-duplication controls
 
 | Pair | Required separation |
 |---|---|
