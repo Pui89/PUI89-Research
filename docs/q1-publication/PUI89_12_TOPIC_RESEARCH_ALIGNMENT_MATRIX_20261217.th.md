@@ -74,14 +74,6 @@
 - **หยุดเมื่อ:** ไม่ดีกว่า Threshold/rule baselines หรือ Label แยก Normal handling จาก Impact event ไม่ได้
 - **ขอบเขต:** Impact exposure ไม่ใช่ Damage confirmation; ต้องมี Independent physical damage GT และ Protocol แยกต่างหาก
 
-### N02 — การรับรู้สภาพแวดล้อมการเดินทางโดยคุ้มครองความเป็นส่วนตัว
-- **คำถาม:** Mobile luggage assistant ประมาณ Free space และ Dynamic-obstacle motion พร้อมลด Identity-bearing data และเปิดเผย uncertainty ภายใต้ crowding/occlusion/context shifts ได้หรือไม่?
-- **สมมติฐาน:** Task-limited privacy-minimized representation คง Free-space/obstacle performance และลด Identity leakage เหนือ unrestricted scene representation
-- **ตัวแปร:** Travel layout, crowd density, obstacle speed/direction, occlusion, camera motion, lighting, modality, privacy transform และ sensor delay
-- **GT:** Simulator free-space geometry, obstacle positions/velocities, camera pose, visibility/occlusion และ sensor state; Episode-local IDs ใช้ประเมินเท่านั้น
-- **ผลลัพธ์:** Free-space IoU, obstacle AP/recall, velocity/trajectory error, prediction coverage, privacy leakage, calibration/abstention และ collision/near-miss simulation proxies
-- **หยุดเมื่อ:** Privacy minimization ลด Task utility โดยไม่ลด Leakage ที่วัดได้ หรือแยกจาก Prior art ที่ใกล้เคียงไม่ได้
-- **ขอบเขต:** ไม่มี Face recognition, persistent identity, re-identification หรือ Zero-privacy-risk claim
 
 ### V01 — การรับรู้ถนนและอันตรายจากน้ำจากมุมรถยนต์
 - **คำถาม:** Multimodal perception ประมาณ Road geometry, water extent/depth และ road hazards ในสภาพอากาศไม่เอื้อ พร้อมเปิดเผยบริเวณใต้น้ำที่สังเกตไม่ได้ได้หรือไม่?
@@ -126,8 +118,6 @@
 | C01/C02 | Appearance-group classification เทียบกับ 3D localization/geometry |
 | S01/S02 | Traversability ตาม Robot/gait เทียบกับการระบุสาเหตุ Terrain excitation/Robot anomaly |
 | H01/H02 | Identity-free occupancy/privacy utility เทียบกับ Multimodal hazard/fault evidence |
-| H01/N02 | Home occupancy context เทียบกับ Travel free-space/dynamic obstacles |
-| N01/N02 | Luggage inertial/contact telemetry เทียบกับ Camera/geometry travel perception |
 | V01/M01 | SUV-view road/water perception เทียบกับ Rider-view local depth/Two-wheel hazard |
 | V01/V02 | Road/water perception เทียบกับ Asynchronous sensor integrity/risk fusion |
 | M01/M02 | Flood/road geometry เทียบกับ Dynamic stability/anomaly |
