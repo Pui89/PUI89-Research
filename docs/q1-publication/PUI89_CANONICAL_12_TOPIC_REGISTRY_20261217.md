@@ -3,7 +3,7 @@
 **Version:** 1.0  
 **Date:** 17 December 2026  
 **Status:** DOCUMENTED / PROPOSED — canonical identity and scope registry; not evidence of research completion.  
-**Portfolio invariant:** 6 products × 2 topics = 11 active topics. Shared AI Core is infrastructure, not a seventh product.
+**Portfolio invariant:** 6 products × 11 active topics = 11 topics across six products. Shared AI Core is infrastructure, not a seventh product.
 
 This file is the source of truth for topic ID, product ownership, canonical working title and scope boundary. Companion documents may use shortened display labels, but must preserve the same ID, product and scientific scope. Final manuscript titles remain provisional until G1 literature review and G2 design approval.
 
@@ -25,14 +25,10 @@ This file is the source of truth for topic ID, product ownership, canonical work
 
 ## AI NOMAD correction / migration record
 
-An earlier version of `PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md` incorrectly assigned these scopes to AI NOMAD:
-- Legacy N01: Adaptive Wheel–Terrain Interaction.
-- Legacy retired topic: Traversability and Mobility-Failure Prediction.
+## AI NOMAD topic retirement
 
-These two wheel/terrain scopes are **DEPRECATED under AI NOMAD**. They are not active N01 definitions and must not be used for current AI NOMAD datasets, GT, experiments, manuscripts or product claims. The active AI NOMAD scope is:
-- N01: luggage handling-event reconstruction and impact exposure from multimodal sensor data.
+N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data is the sole active AI NOMAD research topic. The former second NOMAD topic has been retired from the active portfolio and is not replaced. Its prior title and scope are excluded from current research planning, datasets, experiments, manuscripts, README files and website content.
 
-The change is a topic taxonomy/scope correction, not a claim that the legacy research is invalid in general. If PUI89 later wishes to study wheel–terrain interaction, it must be proposed as a separately reviewed research topic with an available product owner and without reusing N01 identifiers.
 
 ## Research-question and experiment alignment
 
@@ -52,10 +48,10 @@ The change is a topic taxonomy/scope correction, not a claim that the legacy res
 ## Required downstream consistency
 
 At minimum, keep this registry aligned with:
-- `PUI89_11_TOPIC_RESEARCH_PROTOCOLS_20261216.md`
-- `PUI89_G1_PRELIMINARY_LITERATURE_SCREEN_11_TOPICS_20261217.md`
+- `PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md`
+- `PUI89_G1_PRELIMINARY_LITERATURE_SCREEN_12_TOPICS_20261217.md`
 - `PUI89_G1_TOPIC_STATUS_20261217.csv`
-- `PUI89_11_TOPIC_PUBLICATION_EXECUTION_BOARD_20261217.csv`
+- `PUI89_12_TOPIC_PUBLICATION_EXECUTION_BOARD_20261217.csv`
 - `PUI89_FAST_TRACK_12_TOPIC_PUBLICATION_STRATEGY_20261217.md`
 - `PUI89_MASTER_RESEARCH_COMPLETENESS_MATRIX_20261217.md`
 - `PUI89_RESEARCH_NOVELTY_FRAMEWORK_V4_20261217.md`
