@@ -30,3 +30,26 @@ def test_invalid_topic_and_count_rejected():
  with pytest.raises(ValueError): generate_topic_records("C01",0)
 def test_mixed_topic_dataset_rejected():
  assert validate_topic_records(generate_topic_records("C01",1)+generate_topic_records("C02",1))["status"]=="FAIL"
+
+def test_N02_is_thermal_degradation_not_travel_perception():
+ rows=generate_topic_records("N02",80,2026)
+ assert all("ambient_temperature_c" in x["inputs"] for x in rows)
+ assert all("free_space_fraction" not in x["inputs"] for x in rows)
+ assert all(x["ground_truth"]["target"]=="cooling_degradation_and_energy_aware_control" for x in rows)
+ assert {x["inputs"]["cooling_degradation_injected"] for x in rows} <= {
+  "healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}
+ assert all(x["ground_truth"]["status"]=="UNKNOWN" or
+  x["ground_truth"]["source"]=="known_lumped_thermal_rc_simulator_parameters_state_and_injected_sensor_faults"
+  for x in rows)
+
+def test_N02_sensor_fault_or_stale_data_abstains():
+ rows=generate_topic_records("N02",500,8901)
+ unknown=[x for x in rows if x["ground_truth"]["status"]=="UNKNOWN"]
+ assert unknown
+ assert all(x["ground_truth"]["value"] is None for x in unknown)
+ assert all(x["inputs"]["temperature_sensor_fault"] or x["inputs"]["temperature_sensor_stale"] for x in unknown)
+
+def test_N02_deterministic_and_energy_is_nonnegative():
+ a=generate_topic_records("N02",30,17)
+ assert a==generate_topic_records("N02",30,17)
+ assert all(x["inputs"]["fan_energy_wh"]>=0 for x in a)

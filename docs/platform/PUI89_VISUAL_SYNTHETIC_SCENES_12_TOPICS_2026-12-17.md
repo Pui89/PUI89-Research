@@ -13,7 +13,7 @@ This layer converts each topic's deterministic scenario record into a small alig
 | C01/C02 | Coconut appearance/target and projected target center |
 | S01/S02 | Terrain/rocks and quadruped body/foot contacts |
 | H01/H02 | Anonymous occupancy/sensitive region; home water, smoke, temperature, electrical and humidity hazard evidence |
-| N01/N02 | Smart-suitcase handling/contact/inertial evidence; privacy-preserving travel free-space and dynamic obstacles |
+| N01/N02 | Smart-suitcase handling/contact/inertial evidence; thermal module, fan and temperature telemetry |
 | V01/V02 | Road/ego vehicle/hazard, sensor evidence objects |
 | M01/M02 | Scooter, flood-water band, road/friction surface |
 
@@ -32,6 +32,6 @@ These are 96×72 schematic orthographic/top-down fixtures, not photorealistic ca
 
 - **H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment:** simulator physical hazard states, sensor responses, injected faults, freshness and cross-sensor evidence sufficiency. Unsupported or contradictory evidence is UNKNOWN.
 - **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data:** rigid-body simulator event state, contact impulses, time-aligned IMU measurements, payload and orientation. Impact exposure is not proof of physical damage.
-- **N02 — Privacy-Preserving Context-Aware Travel Environment Perception:** simulator free-space geometry, dynamic-obstacle position/velocity, camera pose and occlusion. No identity persistence, face recognition or re-identification.
+- **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage:** simplified thermal-RC state, heat-sink/fan/airflow degradation, fan energy, temperature telemetry and fault-aware UNKNOWN. This is a software fixture, not calibrated hardware evidence.
 
 The canonical definitions are maintained in the PUI89 Canonical 12-Topic Registry. These schematic scenes remain software fixtures only; they are not calibrated sensor data, a physical simulator or real-world safety evidence.

@@ -49,12 +49,13 @@ def test_N01_is_luggage_handling_event_reconstruction_not_wheel_terrain():
  assert all("wheel_angular_speed_rad_s" not in x["inputs"] for x in rec)
  assert all("damage" not in str(x["ground_truth"]["value"]).lower() for x in rec)
 
-def test_N02_is_privacy_preserving_travel_environment_perception_not_terrain_risk():
+def test_N02_is_thermal_degradation_not_travel_environment_perception():
  rec=generate_topic_records("N02",8,89)
- assert all(x["ground_truth"]["target"]=="privacy_preserving_travel_environment_perception" for x in rec)
- assert all({"free_space_fraction","obstacle_position_camera_m","obstacle_velocity_camera_mps","camera_yaw_rad","occlusion_fraction"} <= x["inputs"].keys() for x in rec)
- assert all(x["inputs"]["identity_tracking_enabled"] is False for x in rec)
- assert all("mobility_failure" not in x["ground_truth"]["target"] for x in rec)
+ assert all(x["ground_truth"]["target"]=="cooling_degradation_and_energy_aware_control" for x in rec)
+ assert all({"ambient_temperature_c","temperature_telemetry_c","fan_rpm","fan_energy_wh",
+  "cooling_degradation_injected","thermal_model_residual_c"} <= x["inputs"].keys() for x in rec)
+ assert all(x["ground_truth"]["status"] in {"KNOWN","UNKNOWN"} for x in rec)
+ assert all("free_space_fraction" not in x["inputs"] for x in rec)
 
 
 def test_H02_visual_scene_contains_home_hazard_evidence_not_robot_navigation():
@@ -74,10 +75,12 @@ def test_N01_visual_scene_represents_smart_luggage_and_contact_event():
  if rec["inputs"]["contact_event"]:
   assert "simulated_contact_impact_marker" in names
 
-def test_N02_visual_scene_uses_free_space_and_obstacle_geometry():
+def test_N02_visual_scene_represents_thermal_module_and_cooling():
  rec=generate_topic_records("N02",1,89)[0]
  geo=json.loads(render_scene("N02",rec)["geometry.json"])
  names={x["object_name"] for x in geo["objects"]}
- assert "geometry_derived_free_space_region" in names
- assert "travel_observer_platform" in names
- assert "dynamic_obstacle" in names or "static_obstacle" in names
+ assert "mobile_edge_ai_compute_module" in names
+ assert "passive_heat_sink" in names
+ assert "variable_speed_cooling_fan" in names
+ assert "temperature_sensor_telemetry" in names
+ assert not any("dynamic_obstacle" in x or "free_space" in x for x in names)

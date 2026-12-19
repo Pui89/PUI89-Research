@@ -14,8 +14,8 @@ The topic_generators module creates reproducible, topic-specific structured scen
 - S02: body roll/pitch/rate and foot-contact/support state for balance assessment.
 - H01: identity-free privacy action from synthetic sensitive-region visibility.
 - H02: water-leak, smoke, temperature, current and humidity sensor state.
-- N01: wheel kinematics and deterministic slip-ratio/traction target.
-- N02: terrain, sinkage, clearance, payload and friction mobility-risk target.
+- N01: rigid-body luggage handling events, contact impulses, payload/orientation and time-aligned inertial measurements.
+- N02: simplified lumped thermal-RC trajectories, injected heat-sink/fan/airflow degradation, fan energy and sensor-fault-aware UNKNOWN targets.
 - V01: temporal road hazard variables including TTC, water depth and friction.
 - V02: modality quality/agreement and evidence sufficiency with abstention.
 - M01: flood depth/current/visibility hazard assessment; it never authorizes riding.
