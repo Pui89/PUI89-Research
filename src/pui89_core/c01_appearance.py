@@ -21,9 +21,9 @@ def appearance_group(score:float, margin:float=0.012)->str|None:
     return "appearance_group_"+str(1+sum(score>=t for t in GROUP_THRESHOLDS))
 
 def _ppm(data):
-    return f"P6\\n{WIDTH} {HEIGHT}\\n255\\n".encode()+bytes(data)
+    return f"P6\n{WIDTH} {HEIGHT}\n255\n".encode()+bytes(data)
 def _pgm(data):
-    return f"P5\\n{WIDTH} {HEIGHT}\\n255\\n".encode()+bytes(data)
+    return f"P5\n{WIDTH} {HEIGHT}\n255\n".encode()+bytes(data)
 
 def _scene(seed:int,index:int):
     r=random.Random((seed<<20)^index)
@@ -120,7 +120,7 @@ def generate_c01_dataset(count:int=256,seed:int=8901,out_dir:str|Path="artifacts
       "training_authorized":False,"evidence_status":"SYNTHETIC_SCHEMATIC_NOT_PHYSICALLY_VALIDATED",
       "limitations":["not_biological_maturity","not_harvest_readiness","not_photorealistic",
       "lighting_viewpoint_texture_and_occlusion_are_simplified"],"samples":samples}
-    raw=(json.dumps(manifest,sort_keys=True,separators=(",",":"),ensure_ascii=False)+"\\n").encode()
+    raw=(json.dumps(manifest,sort_keys=True,separators=(",",":"),ensure_ascii=False)+"\n").encode()
     mp=root/"manifest.json"; mp.write_bytes(raw)
     return {"topic_code":"C01","record_count":count,"output_dir":str(root),
       "manifest":str(mp),"manifest_sha256":hashlib.sha256(raw).hexdigest(),
