@@ -6,6 +6,7 @@ simulator, calibrated sensor model, or physical robot validation.
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import random
 from typing import Any
@@ -167,9 +168,19 @@ def generate_s02_episode(
 def generate_s02_dataset(count: int = 256, seed: int = 8901) -> dict[str, Any]:
     if not 1 <= count <= 100000:
         raise ValueError("count must be between 1 and 100000")
-    records = [generate_s02_episode(seed, i) for i in range(count)]
+    records = []
+    split_by_family = {}
+    fault_cycle = ("none", "none", "none", "bias", "drift", "dropout", "saturation")
+    for i in range(count):
+        row = generate_s02_episode(seed, i, sensor_fault=fault_cycle[i % len(fault_cycle)])
+        family = row["episode_family_id"]
+        if family not in split_by_family:
+            bucket = int(hashlib.sha256(family.encode("utf-8")).hexdigest()[:8], 16) % 100
+            split_by_family[family] = "train" if bucket < 70 else ("validation" if bucket < 85 else "test")
+        row["split"] = split_by_family[family]
+        records.append(row)
     payload = "".join(
-        __import__("json").dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
+        json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
         for row in records
     ).encode("utf-8")
     return {
