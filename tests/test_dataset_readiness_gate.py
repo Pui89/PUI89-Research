@@ -8,76 +8,91 @@ spec.loader.exec_module(gate)
 
 
 def inputs():
-    manifest = {
-        "rights_reviewed": True, "commercial_ml_cleared": True,
-        "asset_provenance_reviewed": True, "privacy_reviewed": True,
-        "training_approved": True, "files": [{"path": "a.jpg"}],
-    }
-    coverage = {
-        "error_count": 0, "valid_records_profiled": 8, "warnings": [],
-        "tasks": {"P01": {"class_counts": {"ripe": 4, "unripe": 4}}},
-    }
-    agreement = {
-        "error_count": 0,
-        "tasks": {"P01": {"pairwise_comparisons": [{
-            "status": "COMPUTED", "cohens_kappa": 0.8,
-            "annotator_a": "A", "annotator_b": "B", "disagreement_count": 0,
-        }]}},
-    }
-    splits = {"partitions": {
-        "train": ["g1", "g2"], "validation": ["g3"], "test": ["g4"],
-    }}
-    return manifest, coverage, agreement, splits
+    assets = []
+    for asset_id, split, group in [
+        ("a-train", "train", "g1"),
+        ("a-val", "validation", "g2"),
+        ("a-test", "test", "g3"),
+    ]:
+        assets.append({
+            "asset_id": asset_id, "source_url": "https://source.example/media",
+            "rights_holder": "Rights Holder Ltd", "licence_name": "CC BY 4.0",
+            "rights_evidence_url": "https://source.example/licence",
+            "media_origin_country": "China",
+            "technology_dependency_origin": "Germany", "processing_country": "Thailand",
+            "sha256": "a" * 64, "group_id": group, "split": split,
+            "access_lawful": True, "download_permission": True,
+            "commercial_use": True, "ai_training_permission": True,
+            "derivative_permission": True, "rights_review": "PASS",
+            "provenance_review": "PASS", "privacy_review": "PASS",
+            "technology_exclusion_review": "PASS",
+        })
+    manifest = {"assets": assets, "human_annotation_used": False,
+                "manual_correction_used": False, "pseudo_labels_used": False}
+    labels = {"records": [{
+        "topic_id": "N01", "ground_truth_source": "simulator_state",
+        "human_annotation_used": False, "manual_correction_used": False,
+        "pseudo_labels_used": False, "unknown_policy": "UNKNOWN",
+        "source_ref": "simulator://scene-state-v1",
+    }]}
+    splits = {"policy": "group_disjoint"}
+    return manifest, labels, splits
 
 
-def test_ready_means_human_review_only():
-    values = list(inputs())
-    values[0]["training_approved"] = False
-    report = gate.evaluate(*values)
-    assert report["status"] == "READY_FOR_HUMAN_REVIEW"
+def test_valid_manifest_is_ready_for_founder_approval_only():
+    report = gate.evaluate(*inputs())
+    assert report["status"] == "READY_FOR_FOUNDER_APPROVAL"
     assert report["training_approved"] is False
-    assert report["human_review_required"] is True
+    assert report["founder_approval_required"] is True
 
 
-def test_missing_rights_clearance_blocks():
+def test_china_origin_media_is_allowed():
     values = list(inputs())
-    values[0]["commercial_ml_cleared"] = False
-    report = gate.evaluate(*values)
-    assert report["status"] == "BLOCKED"
-    assert "INTAKE_CLEARANCE_NOT_TRUE:commercial_ml_cleared" in report["blockers"]
+    values[0]["assets"][0]["media_origin_country"] = "China"
+    assert not any("CHINA" in item for item in gate.evaluate(*values)["blockers"])
 
 
-def test_low_class_support_blocks():
+def test_china_origin_technology_is_blocked():
     values = list(inputs())
-    values[1]["tasks"]["P01"]["class_counts"]["ripe"] = 1
-    assert "LOW_CLASS_SUPPORT:P01:ripe:1" in gate.evaluate(*values)["blockers"]
+    values[0]["assets"][0]["technology_dependency_origin"] = "China"
+    assert any("CHINA_ORIGIN_OR_CONTROL_TECHNOLOGY_PROHIBITED" in item
+               for item in gate.evaluate(*values)["blockers"])
 
 
-def test_low_kappa_blocks():
+def test_missing_ai_training_permission_blocks():
     values = list(inputs())
-    values[2]["tasks"]["P01"]["pairwise_comparisons"][0]["cohens_kappa"] = 0.2
-    assert any(x.startswith("KAPPA_BELOW_THRESHOLD") for x in gate.evaluate(*values)["blockers"])
+    values[0]["assets"][0]["ai_training_permission"] = False
+    assert any("AI_TRAINING_NOT_CLEARED" in item for item in gate.evaluate(*values)["blockers"])
+
+
+def test_human_annotation_is_rejected():
+    values = list(inputs())
+    values[1]["records"][0]["human_annotation_used"] = True
+    assert any("HUMAN_ANNOTATION_USED_MUST_BE_FALSE" in item
+               for item in gate.evaluate(*values)["blockers"])
+
+
+def test_pseudo_labels_are_rejected():
+    values = list(inputs())
+    values[1]["records"][0]["pseudo_labels_used"] = True
+    assert any("PSEUDO_LABELS_USED_MUST_BE_FALSE" in item
+               for item in gate.evaluate(*values)["blockers"])
+
+
+def test_model_prediction_is_not_ground_truth():
+    values = list(inputs())
+    values[1]["records"][0]["ground_truth_source"] = "model_prediction"
+    assert any("GROUND_TRUTH_SOURCE_NOT_ALLOWED" in item
+               for item in gate.evaluate(*values)["blockers"])
 
 
 def test_group_leakage_blocks():
     values = list(inputs())
-    values[3]["partitions"]["test"] = ["g2"]
-    assert any(x.startswith("GROUP_LEAKAGE") for x in gate.evaluate(*values)["blockers"])
+    values[0]["assets"][2]["group_id"] = "g1"
+    assert any(item.startswith("GROUP_LEAKAGE:g1") for item in gate.evaluate(*values)["blockers"])
 
 
-def test_missing_split_blocks():
+def test_missing_rights_review_blocks():
     values = list(inputs())
-    values[3] = {"partitions": {"train": ["g1"], "test": ["g2"]}}
-    assert "SPLIT_PARTITIONS_MISSING" in gate.evaluate(*values)["blockers"]
-
-
-def test_empty_annotations_block():
-    values = list(inputs())
-    values[1]["valid_records_profiled"] = 0
-    assert "NO_VALID_ANNOTATIONS" in gate.evaluate(*values)["blockers"]
-
-
-def test_no_pairwise_agreement_blocks():
-    values = list(inputs())
-    values[2]["tasks"]["P01"]["pairwise_comparisons"] = []
-    assert "NO_ANNOTATOR_PAIR:P01" in gate.evaluate(*values)["blockers"]
+    values[0]["assets"][0]["rights_review"] = "HOLD"
+    assert any("RIGHTS_REVIEW_NOT_PASSED" in item for item in gate.evaluate(*values)["blockers"])
