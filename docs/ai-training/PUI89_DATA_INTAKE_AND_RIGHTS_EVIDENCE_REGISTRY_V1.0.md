@@ -15,7 +15,7 @@ Create one auditable intake path for six products and twelve workstreams. Each a
 1. Identify the exact asset, source owner and legal licensor; do not assume the uploader, researcher, repository or PI owns licensing authority.
 2. Preserve the original source URL, licence text/version, written permission and evidence that the licensor can grant the requested rights.
 3. Record separate permission for commercial training, fine-tuning, evaluation, deployment, derived models, redistribution and sublicensing. Unclear or silent terms are HOLD.
-4. Record asset origin, beneficial ownership/control chain, hosting and processing countries. Any unresolved China-origin/control/processing concern is HOLD under PUI89 policy.
+4. Record media origin, beneficial ownership/control chain, technology dependencies, hosting and processing countries. Media from any country, including China, may be considered subject to file-level rights, provenance and privacy review. China-origin/control non-media technology and China-based processing remain excluded; unknown technology control or processing location is HOLD.
 5. Review third-party rights, people/property releases, privacy, sensitive locations and data minimisation.
 6. Assign immutable asset hash and capture/session group. Keep all related frames from a capture group in one split.
 7. Only an authorized reviewer may change evidence status to PASS. Keep reviewer, date, evidence URI and limitations.
@@ -55,7 +55,7 @@ The command refuses to overwrite an existing output. It reads the local file onl
 | Step-Through Scooter | P11–P12 | Rider POV road/wet/flood footage, calibrated water-depth references and vehicle/road state |
 
 ## Hard prohibitions
-No Kaggle. No paid APIs, subscriptions, purchases, cloud GPUs or external compute without approval. No China-origin/control datasets, providers, models, tools, hardware or processing. No scraping behind authentication or bypassing terms. Do not use government systems, data, equipment, work time or authority for PUI89 without formal permission and conflict/IP review.
+No Kaggle. No paid APIs, subscriptions, purchases, cloud GPUs or external compute without approval. No China-origin/control non-media technology dependencies (including models/weights, tools/platforms, hardware/sensors/robotics, compute and infrastructure) or China-based processing. Media datasets and recordings may originate in China if exact asset-level commercial AI-training rights, provenance and privacy pass. No scraping behind authentication or bypassing terms. Do not use government systems, data, equipment, work time or authority for PUI89 without formal permission and conflict/IP review.
 
 ## Current evidence status
 No dataset is approved by this scaffold. No data ingestion, model training, evaluation, deployment, outreach or purchase is performed by these files.
