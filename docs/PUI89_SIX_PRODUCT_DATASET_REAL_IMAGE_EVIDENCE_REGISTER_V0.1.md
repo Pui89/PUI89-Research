@@ -91,7 +91,7 @@ A search thumbnail, social-media post, public web page, “free” label, unveri
 
 ## 6. Product-specific metadata
 
-### P01 — Coconut Harvest AI
+### Product 1 — Coconut Harvest AI
 
 For high-canopy samples, record:
 - tree_height_m, tree_height_method, tree_height_uncertainty_m.
@@ -103,23 +103,23 @@ For high-canopy samples, record:
 
 Target coverage: tree/canopy height 0–30 m; an initial measured 0–20 m subset is acceptable. Height and camera-to-target distance remain separate. Capture only from safe, authorised ground/elevated platforms; no tree climbing or unsafe capture.
 
-### P02 — Sentinel
+### Product 2 — Sentinel
 
 Record actual sensor configuration (RGB/depth/stereo/LiDAR/IMU), mounting pose, calibration, robot pose if known, surface class, measured slope/roughness, obstacle dimensions/range and sensor health. Do not label traversability from appearance alone where physical ground truth is required.
 
-### P03 — AI HOME
+### Product 3 — AI HOME
 
 Limit scenarios to condominium common areas such as lobbies, corridors and doorways. Record zone code, floor type, lighting, reflective/glass surfaces, obstacle type, sensor mounting and privacy review. Do not collect private-room imagery or perform face identification.
 
-### P04 — AI NOMAD
+### Product 4 — AI NOMAD
 
 Record four-wheel platform viewpoint, floor/surface type, ramp gradient, threshold/step height, obstacle dimensions, payload only if measured, motion state and sensor configuration. Keep controlled indoor and outdoor evidence separate.
 
-### P05 — AI Global SUV
+### Product 5 — AI Global SUV
 
 Record camera/radar/LiDAR configuration, calibration, vehicle/sensor pose, road class, weather/light, road-user classes, event timestamps and measured reference values. Water-depth labels require a physical measurement method and uncertainty; visual appearance alone is not depth ground truth.
 
-### P06 — AI Step-Through Scooter
+### Product 6 — AI Step-Through Scooter
 
 Record rider/camera viewpoint, mounting and vibration, road surface, pothole/debris/water labels, weather/light, speed only when measured, sensor configuration and event lead-time reference. Flood depth requires measured ground truth. Never infer safe water-crossing capability from images.
 
