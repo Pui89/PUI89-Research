@@ -211,7 +211,8 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 | Candidate | Scope | JCR Q1 | Scopus Q1 | $0 route | Speed | 8-page fit | Overall |
 |---|---|---|---|---|---|---|---|
 | IEEE Transactions on Robotics | CONDITIONAL | HOLD | HOLD | HOLD | CONDITIONAL | HOLD | **HOLD** |
-| IEEE TPAMI | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |\n| Computer Vision and Image Understanding | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
+| IEEE TPAMI | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
+| Computer Vision and Image Understanding | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
 
 **C02 primary journal:** NOT SELECTED  
 **C02 backup journal:** NOT SELECTED  
@@ -221,7 +222,11 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 
 - IEEE Robotics and Automation Society, [T-RO official scope and Information for Authors](https://www.ieee-ras.org/publications/t-ro/t-ro-information-for-authors/).
 - IEEE Robotics and Automation Society, [T-RO FAQ — page limits, mandatory page charges, review duration, indexing and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
-- IEEE Computer Society, [TPAMI scope and hybrid publication information](https://www.computer.org/digital-library/journals/tp/cfp-ieee-pattern-analysis-machine-intelligence).\n- IEEE Author Center, [2026 IEEE article-processing and overlength charge schedule](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Article-Processing-Charges-List.pdf).\n- Elsevier Shop, [Computer Vision and Image Understanding — metrics and subscription options](https://shop.elsevier.com/journals/computer-vision-and-image-understanding/1077-3142).\n- Elsevier, [Computer Vision and Image Understanding — official aims and scope](https://www.sciencedirect.com/journal/computer-vision-and-image-understanding).\n- SCImago, [Computer Vision and Image Understanding — 2025 SJR and category rank](https://www.scimagojr.com/journalsearch.php?q=24161&tip=sid).
+- IEEE Computer Society, [TPAMI scope and hybrid publication information](https://www.computer.org/digital-library/journals/tp/cfp-ieee-pattern-analysis-machine-intelligence).
+- IEEE Author Center, [2026 IEEE article-processing and overlength charge schedule](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Article-Processing-Charges-List.pdf).
+- Elsevier Shop, [Computer Vision and Image Understanding — metrics and subscription options](https://shop.elsevier.com/journals/computer-vision-and-image-understanding/1077-3142).
+- Elsevier, [Computer Vision and Image Understanding — official aims and scope](https://www.sciencedirect.com/journal/computer-vision-and-image-understanding).
+- SCImago, [Computer Vision and Image Understanding — 2025 SJR and category rank](https://www.scimagojr.com/journalsearch.php?q=24161&tip=sid).
 - Clarivate, [JCR quartile methodology](https://support.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
 
 **Next C02 audit actions:** (1) verify current JCR and Scopus category records directly for both candidates; (2) retrieve the exact T-RO and TPAMI page-charge schedules and traditional-route fee conditions; (3) verify TPAMI's official article-type/page rules; (4) compare at least three recent papers per candidate that actually combine occlusion handling with 3-D localization/reconstruction; (5) discover one additional journal only if it improves the scope/$0/eight-page balance. Do not select a journal until all gates pass.
