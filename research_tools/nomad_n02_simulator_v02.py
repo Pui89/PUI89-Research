@@ -105,9 +105,13 @@ def simulate_scenario(
     clock_drift_ppm: float = 80.0,
     timestamp_uncertainty_s: float = 0.03,
     energy_budget_mj_per_frame: float = 4.0,
+    unavailable_sensors: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     if scenario not in DEFAULT_SCENARIOS:
         raise ValueError(f"unknown scenario: {scenario}")
+    unknown_sensors = set(unavailable_sensors) - set(SENSOR_CONFIG)
+    if unknown_sensors:
+        raise ValueError(f"unknown sensor ids: {sorted(unknown_sensors)}")
     values = (duration_s, dt_s, speed_mps, yaw_rate_dps, clock_offset_s,
               clock_drift_ppm, timestamp_uncertainty_s, energy_budget_mj_per_frame)
     if not all(math.isfinite(v) for v in values):
@@ -134,6 +138,10 @@ def simulate_scenario(
         gt_sector, gt_distance = _relative_sector(t, scenario, speed_mps, yaw_rate)
         sensor_evidence = []
         for sid in selected:
+            if sid in unavailable_sensors:
+                sensor_evidence.append({"sensor_id": sid, "state": "UNKNOWN",
+                                        "reason": "SYNTHETIC_SENSOR_UNAVAILABLE"})
+                continue
             if sid == "CAM_FRONT" and scenario == "camera_dropout" and 1.5 <= t < 3.0:
                 sensor_evidence.append({"sensor_id": sid, "state": "UNKNOWN",
                                         "reason": "SYNTHETIC_DROPOUT"})
