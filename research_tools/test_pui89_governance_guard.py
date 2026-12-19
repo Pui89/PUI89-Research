@@ -48,7 +48,7 @@ class GuardTests(unittest.TestCase):
     def test_dataset_without_ai_training_rights_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); make_repo(root); p=root/"dataset.json"
-            p.write_text(json.dumps({"assets":[{"asset_id":"a","source_url":"https://example.org/data","provenance":"publisher","sha256":"a"*64,"commercial_use":True,"ai_training":False,"privacy_review":"PASS","rights_status":"APPROVED"}]}),encoding="utf-8")
+            p.write_text(json.dumps({"assets":[{"asset_id":"a","source_url":"https://example.org/data","provenance":"publisher","licence_id":"CC-BY-4.0","rights_evidence_url":"https://example.org/licence","sha256":"a"*64,"commercial_use":True,"ai_training":False,"privacy_review":"PASS","rights_status":"APPROVED"}]}),encoding="utf-8")
             out=io.StringIO()
             with contextlib.redirect_stdout(out): code=main(["--root",str(root),"--skip-links","--dataset-manifest",str(p)])
             self.assertEqual(code,1); self.assertIn("ai_training must be explicitly approved",out.getvalue())
