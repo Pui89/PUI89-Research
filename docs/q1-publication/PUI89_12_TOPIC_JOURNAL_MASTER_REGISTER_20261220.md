@@ -154,3 +154,145 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 - Elsevier, [Journal Finder guidance](https://www.elsevier.support/publishing/answer/how-can-i-find-the-right-journal-for-my-paper-in-journal-finder). Journal Finder suggests scope matches; it does not guarantee acceptance.
 
 **Maintenance:** Update this register when official metrics, indexing, author instructions, fee schedules or editorial statistics change. Preserve prior values with dates rather than overwriting the audit trail.
+
+## 11. C02 live journal audit — 20 December 2026
+
+**Topic:** C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction  
+**Audit status:** INITIAL SCREEN COMPLETE / FINAL SELECTION HOLD  
+**Scope of this pass:** Two candidate journals (IEEE Transactions on Robotics and IEEE TPAMI). No journal is selected.
+
+### Candidate A — IEEE Transactions on Robotics (T-RO)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official T-RO scope explicitly includes sensing and perception, 3-D vision, object recognition, multisensor fusion, robotics in agriculture/forestry, and intelligent systems in unstructured environments. It expects fundamental robotics research and broad significance, not merely a narrow application demonstration. | **CONDITIONAL** — strong fit if C02 contributes a generalizable perception/reconstruction method relevant to robotic harvesting, not only a coconut-specific detector. |
+| JCR | T-RO FAQ states that the journal is indexed in Clarivate and reports a 2025 Impact Factor of 11.1. The current JCR category-specific rank, category quartile and denominator were not directly verified in JCR in this pass. | **HOLD** — confirm current JCR category/rank/quartile directly. |
+| Scopus | T-RO FAQ confirms Scopus indexing, but current Scopus Sources CiteScore, category percentile, rank and quartile were not verified. | **HOLD** |
+| Standing | Publisher-reported 2025 IF 11.1; category-level standing is not yet established. | **HOLD** |
+| $0 route | T-RO is hybrid OA; OA is optional and incurs a fee. The official FAQ also confirms mandatory page charges for accepted regular papers beyond 12 pages, up to 20 pages. The official 2026 IEEE APC schedule lists a mandatory $175 per-page overlength charge beyond 12 pages; the regular paper maximum is 20 pages. A traditional (non-OA) route may avoid the optional $2,800 OA APC, but a complete confirmation of any other mandatory charges is still required. | **CONDITIONAL** — at or below 12 pages, traditional publication appears capable of avoiding both the optional OA APC and overlength charge; confirm no other mandatory charges before a $0 PASS. |
+| Speed | Official FAQ says the reviewing process often takes six months or more; this is a broad process statement, not a guaranteed acceptance timeline. | **CONDITIONAL** — transparent indication that it is not a fast route. |
+| Eight-page fit | First submission may be up to 18 pages; final regular paper up to 20 pages. Page limits include figures, tables, references and author biographies. Mandatory charges apply beyond 12 pages. | **HOLD** — T-RO's format is not designed around PUI89's eight-page target. A concise paper might fit, but no fee-free eight-page route is confirmed. |
+| Integrity / indexing | Official IEEE RAS author/FAQ pages identify T-RO and confirm Scopus and Clarivate indexing. Direct current database coverage/category records still need archiving. | **CONDITIONAL** |
+
+**Interim assessment:** Excellent topical fit for a robotics-centred C02 paper, particularly if the method is evaluated as part of a robotic harvesting/perception task. However, its longer regular-paper format, page-charge threshold and six-month-or-more review indication conflict with PUI89's eight-page and speed preferences. Not selected.
+
+### Candidate B — IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official IEEE Computer Society scope covers computer vision, image understanding, pattern analysis and recognition, and machine learning for pattern analysis. | **CONDITIONAL** — strong fit only if occlusion-aware 3-D localization/reconstruction introduces a broadly useful computer-vision or geometric-learning contribution, rather than a crop-specific deployment. |
+| JCR | Secondary 2026 journal profiles report a high JIF and Q1 standing, but the current Clarivate category-specific JCR record, rank and denominator were not directly verified in this pass. | **HOLD** |
+| Scopus | SCImago reports a 2025 SJR/Q1 profile, but this is not the official Scopus CiteScore category/percentile/rank record. | **HOLD** |
+| Standing | TPAMI is a highly regarded computer-vision/pattern-analysis journal; exact current category rankings still require direct JCR and Scopus verification. | **CONDITIONAL** |
+| $0 route | TPAMI is hybrid, so the traditional route may avoid the optional OA APC. IEEE Computer Society author guidance describes mandatory overlength charges for Computer Society journals; the exact current TPAMI charge and final-layout threshold must be confirmed from the journal-specific author instructions before claiming $0. | **HOLD** — no complete fee audit yet. |
+| Speed | No current official TPAMI median acceptance or submission-to-publication statistic was verified. Secondary timeline estimates are not sufficient for PASS. | **HOLD** |
+| Eight-page fit | Secondary author-guidance summaries describe a regular-paper format longer than eight pages, with a separate short-paper type. The official current TPAMI author-instruction page and whether C02 qualifies for a short-paper type were not verified. | **HOLD** — do not assume a regular C02 study can fit eight pages. |
+| Integrity / indexing | IEEE Computer Society is the publisher; current Clarivate and Scopus source records remain to be checked directly. | **HOLD** |
+
+**Interim assessment:** A high-prestige stretch candidate only if C02's central contribution is a general computer-vision advance with rigorous multi-view/3-D reconstruction evidence and broad relevance. Not selected.
+
+### Candidate C — Computer Vision and Image Understanding (CVIU, Elsevier)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Elsevier's official journal description says its central focus is computer analysis of pictorial information and covers image analysis from low-level vision through high-level recognition; listed areas include shape, range, motion, matching/recognition and vision systems. | **CONDITIONAL** — very direct fit for occlusion-aware visual localization and geometric reconstruction if the paper advances general vision methods rather than only applying them to coconuts. |
+| JCR | Elsevier Shop lists a 2026-facing Impact Factor of 3.6 and 5-year IF of 4.3, but current Clarivate category, rank and quartile were not directly checked in JCR. | **HOLD** |
+| Scopus | SCImago reports 2025 SJR 0.820, Q1 and rank 33/196 in Signal Processing. This is SJR evidence, not the official Scopus CiteScore record. | **HOLD** — verify current Scopus Sources CiteScore category, percentile and rank. |
+| Standing | SCImago reports Q1 in Signal Processing; the journal is a specialist computer-vision title. | **CONDITIONAL** — relevant field standing, but direct JCR/Scopus category ranking remains open. |
+| $0 route | Elsevier Shop shows subscription options. That establishes a possible subscription route, not the absence of mandatory page, figure, color or other author charges. | **HOLD** — inspect current Guide for Authors and confirm every mandatory charge for the selected article type. |
+| Speed | No reliable current official journal-reported editorial timeline was verified in this pass. | **HOLD** |
+| Eight-page fit | Current official article-type page/word limit and any length-related charges were not verified. | **HOLD** |
+| Integrity / indexing | Publisher is Elsevier; direct current Clarivate and Scopus source records still need verification. | **HOLD** |
+
+**Interim assessment:** CVIU is a promising additional scope candidate because its remit directly includes image analysis, shape, range, matching and vision systems. Its subscription option merits a $0-route check, but Q1, charges, page compatibility and speed are not established. Not selected.
+
+### C02 outcome after initial live screen
+
+| Candidate | Scope | JCR Q1 | Scopus Q1 | $0 route | Speed | 8-page fit | Overall |
+|---|---|---|---|---|---|---|---|
+| IEEE Transactions on Robotics | CONDITIONAL | HOLD | HOLD | HOLD | CONDITIONAL | HOLD | **HOLD** |
+| IEEE TPAMI | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
+| Computer Vision and Image Understanding | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
+
+**C02 primary journal:** NOT SELECTED  
+**C02 backup journal:** NOT SELECTED  
+**Reason:** None of the three candidates has passed all mandatory gates. T-RO's official page rules confirm a 20-page maximum, a $175/page mandatory charge beyond 12 pages, and a review process that often takes six months or more. This makes T-RO a scope-fit candidate but a weak match to PUI89's eight-page and speed constraints. TPAMI remains a possible stretch target, but its current direct metric, exact fee and page-rule checks remain open.
+
+### Sources consulted for this C02 pass
+
+- IEEE Robotics and Automation Society, [T-RO official scope and Information for Authors](https://www.ieee-ras.org/publications/t-ro/t-ro-information-for-authors/).
+- IEEE Robotics and Automation Society, [T-RO FAQ — page limits, mandatory page charges, review duration, indexing and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
+- IEEE Computer Society, [TPAMI scope and hybrid publication information](https://www.computer.org/digital-library/journals/tp/cfp-ieee-pattern-analysis-machine-intelligence).
+- IEEE Author Center, [2026 IEEE article-processing and overlength charge schedule](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Article-Processing-Charges-List.pdf).
+- Elsevier Shop, [Computer Vision and Image Understanding — metrics and subscription options](https://shop.elsevier.com/journals/computer-vision-and-image-understanding/1077-3142).
+- Elsevier, [Computer Vision and Image Understanding — official aims and scope](https://www.sciencedirect.com/journal/computer-vision-and-image-understanding).
+- SCImago, [Computer Vision and Image Understanding — 2025 SJR and category rank](https://www.scimagojr.com/journalsearch.php?q=24161&tip=sid).
+- Clarivate, [JCR quartile methodology](https://support.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
+
+**Next C02 audit actions:** (1) verify current JCR and Scopus category records directly for both candidates; (2) retrieve the exact T-RO and TPAMI page-charge schedules and traditional-route fee conditions; (3) verify TPAMI's official article-type/page rules; (4) compare at least three recent papers per candidate that actually combine occlusion handling with 3-D localization/reconstruction; (5) discover one additional journal only if it improves the scope/$0/eight-page balance. Do not select a journal until all gates pass.
+
+## 12. S01 zero-cost journal screen — 20 December 2026
+
+**Topic:** S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation  
+**Decision scope:** AUTHOR COST ONLY. Quartile, ranking, speed and final journal fit are outside this screen and must not be interpreted as passed.  
+**PUI89 manuscript constraint:** Maximum 8 final typeset pages, without removing essential scientific evidence.
+
+### Candidate A — IEEE Transactions on Automation Science and Engineering (T-ASE)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No mandatory submission fee identified in the official author instructions reviewed. | **CONDITIONAL** — recheck the live submission instructions at submission. |
+| Optional open access | Hybrid journal; choosing OA is optional and carries a separate APC. The traditional route is the intended $0 route. | **CONDITIONAL** — select traditional publication only; never opt into paid OA. |
+| Voluntary page contribution | Official author instructions describe a $110/page contribution as voluntary. | **$0 COMPATIBLE** — decline the voluntary contribution. |
+| Mandatory overlength | Mandatory $175/page only for regular papers exceeding 12 final typeset Transactions pages; communications exceeding 6 pages. | **$0 COMPATIBLE** — PUI89's 8-page target is below the regular-paper threshold. |
+| Color / figures | Official instructions state that color figures can be published online in IEEE Xplore with black-and-white print at no additional cost. No mandatory figure charge was identified in the reviewed instructions. | **CONDITIONAL** — use online color/standard print treatment and recheck production instructions. |
+| Overall author-cost route | Traditional route + decline voluntary charge + keep final regular paper at or below 8 pages. | **CONDITIONAL $0 CANDIDATE** — no compulsory fee is apparent in the reviewed official rules, but obtain confirmation of any other mandatory charges before submission. |
+
+**Scope note:** T-ASE publishes foundational automation methods, algorithms, systems and case studies across industries. S01 may fit if the paper demonstrates a generalizable automation/robotics contribution to terrain traversability, not only a robot-specific demonstration. Scope fit is not a cost gate and is not approved here.
+
+### Candidate B — Robotics and Autonomous Systems (Elsevier)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No submission fee was identified in the publisher information reviewed. | **CONDITIONAL** — confirm current Guide for Authors. |
+| Subscription publication | Elsevier Journal Finder explicitly lists the subscription option as “No publishing charge.” Elsevier's pricing policy distinguishes subscription-funded articles from author-paid OA articles. | **CONDITIONAL $0 ROUTE** — select subscription, not Gold OA. |
+| Optional open access | Journal Finder lists an optional OA APC; the amount may change and is not relevant if subscription is selected. | **$0 COMPATIBLE** — do not select OA. |
+| Mandatory page / figure / other charges | The sources reviewed did not establish a complete absence of all possible mandatory charges for every article type. | **HOLD** — inspect the current Guide for Authors and obtain publisher confirmation. |
+| Overall author-cost route | Subscription publication is listed with no publishing charge. | **CONDITIONAL $0 CANDIDATE** — not a final $0 PASS until all compulsory charges are ruled out. |
+
+**Scope note:** The journal publishes fundamental robotics and autonomous-systems research. S01 may fit if the terrain traversability method advances autonomous robot perception/planning in unstructured terrain. Scope fit is not a cost gate and is not approved here.
+
+### Candidate C — IEEE Transactions on Robotics (T-RO)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No mandatory submission fee identified in the official FAQ reviewed. | **CONDITIONAL** — recheck live instructions. |
+| Optional open access | T-RO is hybrid; OA is optional and requires payment. | **$0 COMPATIBLE** — choose traditional publication. |
+| Mandatory overlength | Mandatory page charge applies to each final regular-paper page beyond 12, up to the 20-page maximum. | **$0 COMPATIBLE** — PUI89's 8-page target remains below the threshold. |
+| Other mandatory charges | Complete production/other-fee schedule was not verified in this pass. | **HOLD** |
+| Overall author-cost route | Traditional route, final paper at or below 8 pages, no paid OA. | **CONDITIONAL $0 CANDIDATE** — confirm all other compulsory charges before submission. |
+
+**Scope note:** T-RO is a robotics-focused venue and could fit a substantial, generalizable robot-perception contribution. Its official FAQ reports that review often takes six months or more; speed was not evaluated for this cost-only screen.
+
+### S01 cost-only outcome
+
+| Candidate | Route that may cost $0 | Known mandatory charge risk | Current cost decision |
+|---|---|---|---|
+| IEEE T-ASE | Traditional; decline voluntary page contribution; remain ≤8 pages | $175/page beyond 12 regular-paper pages | **CONDITIONAL $0 CANDIDATE** |
+| Robotics and Autonomous Systems | Elsevier subscription route | Full mandatory-charge schedule not yet confirmed | **CONDITIONAL $0 CANDIDATE** |
+| IEEE T-RO | Traditional; remain ≤8 pages | Mandatory page charge beyond 12 pages | **CONDITIONAL $0 CANDIDATE** |
+
+**S01 primary journal:** NOT SELECTED  
+**S01 backup journal:** NOT SELECTED  
+**Reason:** The available official evidence indicates plausible zero-cost traditional/subscription routes, but a final $0 PASS requires written/current confirmation that no other compulsory author charges apply to the exact article type and route.
+
+### Sources consulted for this S01 cost-only pass
+
+- IEEE RAS, [T-ASE Author Checklist — mandatory overlength and voluntary charges](https://www.ieee-ras.org/publications/t-ase/information-for-authors/t-ase-author-checklist-for-accepted-papers-final-manuscripts/).
+- IEEE RAS, [T-ASE Information for Authors — voluntary page contribution, overlength threshold and online color](https://www.ieee-ras.org/publications/t-ase/information-for-authors/).
+- Elsevier, [Robotics and Autonomous Systems — Journal Finder listing with subscription “No publishing charge”](https://journalfinder.elsevier.com/).
+- Elsevier, [Robotics and Autonomous Systems — official journal page and optional OA APC](https://www.sciencedirect.com/journal/robotics-and-autonomous-systems).
+- Elsevier, [Pricing policy — subscription and OA are separate publication models](https://www.elsevier.com/about/policies-and-standards/pricing).
+- IEEE RAS, [T-RO FAQ — mandatory page charges beyond 12 pages and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
+
+**Next S01 cost-audit actions:** (1) obtain current written confirmation from each publisher that no mandatory submission, production, page, color, figure or other author charge applies to the chosen route; (2) verify that the final article type and 8-page layout remain inside the no-overlength threshold; (3) retain the publisher confirmation and dated fee schedule. Do not select a journal until the complete author-cost route is verified at $0.
