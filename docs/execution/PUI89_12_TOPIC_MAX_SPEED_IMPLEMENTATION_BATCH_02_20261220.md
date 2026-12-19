@@ -41,3 +41,11 @@ All four generators remain simplified synthetic simulators. C02 does not yet mod
 - **N02:** replaced the equilibrium-temperature shortcut with a transient healthy-reference RC trajectory driven by the same fan command as the degraded simulation. The residual is measured telemetry minus the transient healthy reference; stale/faulty temperature telemetry still yields UNKNOWN. The simulator remains uncalibrated and cannot support product thermal-safety claims.
 
 Focused N01/N02 tests were added but remain **NOT EXECUTED**.
+
+
+## Additional implementation in the same batch — V01 and M01
+
+- **V01:** separate latent road/water scene ground truth from noisy distance, speed, water-depth and friction observations; add camera/radar/wheel-speed quality and UNKNOWN when fewer than two modalities are usable.
+- **M01:** separate latent flood scene ground truth from noisy rider-view depth/current/visibility observations; make depth noise increase as visibility worsens; abstain when camera quality or water-surface reference is insufficient.
+
+Focused tests for V01/M01 and semantic invariants for C01/S01 were added. All tests remain **NOT EXECUTED**.
