@@ -188,6 +188,32 @@ class N02SimulatorV02Tests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     simulate_scenario("moving_luggage", **kwargs)
 
+    def test_independent_artifact_validator_accepts_generated_dataset(self):
+        from validate_nomad_n02_dataset_v02 import validate_dataset
+
+        with tempfile.TemporaryDirectory() as tmp:
+            generate_dataset(tmp)
+            root = Path(tmp)
+            result = validate_dataset(
+                root / "nomad_n02_v02.jsonl", root / "manifest.json"
+            )
+            self.assertTrue(result["valid"], result["errors"])
+            self.assertEqual(result["record_count"], len(DEFAULT_SCENARIOS))
+            self.assertFalse(result["training_authorized"])
+
+    def test_independent_artifact_validator_detects_tampered_data(self):
+        from validate_nomad_n02_dataset_v02 import validate_dataset
+
+        with tempfile.TemporaryDirectory() as tmp:
+            generate_dataset(tmp)
+            root = Path(tmp)
+            data_path = root / "nomad_n02_v02.jsonl"
+            data_path.write_bytes(data_path.read_bytes() + b"{}\\n")
+            result = validate_dataset(data_path, root / "manifest.json")
+            self.assertFalse(result["valid"])
+            self.assertIn("DATA_SHA256_MISMATCH", result["errors"])
+            self.assertIn("DATA_BYTE_COUNT_MISMATCH", result["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()
