@@ -24,13 +24,11 @@ This file is the source of truth for topic ID, product ownership, canonical work
 | M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | Estimate water depth relative to rider-view road geometry and assess two-wheel-specific hazard envelope. | Road profile/elevation, water-surface geometry and calibrated rider-view camera pose. | Not generic flood-depth detection alone; no dangerous floodwater riding tests or safe-riding guarantee. |
 | M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | Detect incipient instability and distinguish road disturbances from sensor faults within a declared two-wheel dynamics envelope. | Simulator vehicle/rider state, contact state, inputs, parameters and deterministic instability rules. | No actuator control, riding safety certification or claim beyond the declared simulation envelope. |
 
-## AI NOMAD correction / migration record
+## AI NOMAD N02 status and scope lock
 
-## AI NOMAD N02 reopening and scope correction
+N01 and N02 are distinct research topics under AI NOMAD. N02 is defined exclusively by the canonical title, research scope, automatic ground-truth sources and explicit boundary in row N02 above. No alternate N02 title or scope is active.
 
-N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data remains the N01 topic. N02 is reinstated as a distinct proposed research topic with the thermal-model residual and energy-aware cooling-control scope shown in the canonical registry above. The former motion-compensated environmental-hazard direction is retired and must not be treated as the current N02 title or scope.
-
-N02 status is PROPOSED / DOCUMENTED only. Novelty remains HOLD pending claim-level patent and literature review. This registry change does not establish novelty, implementation, training, testing, or physical validation. If a defensible distinction from closest prior art cannot be established, N02 must be rejected or redesigned rather than retained solely to preserve the topic count.
+N02 status is PROPOSED / DOCUMENTED only. Novelty remains HOLD pending claim-level patent and literature review. This registry does not establish novelty, implementation, training, testing, or physical validation. If a defensible distinction from closest prior art cannot be established, N02 must be rejected or redesigned rather than retained solely to preserve the topic count.
 
 
 ## Research-question and experiment alignment
@@ -42,7 +40,7 @@ N02 status is PROPOSED / DOCUMENTED only. Novelty remains HOLD pending claim-lev
 
 1. Topic IDs are stable identifiers; do not silently reassign an ID to a different product or research question.
 2. Canonical working titles in this registry should be used in new documents. Short labels are permitted only where table width requires them.
-3. Any scope change must record the old title/scope, new title/scope, reason, affected artifacts and migration date.
+3. Any proposed scope change requires Founder approval, a claim-level impact review, an updated canonical registry version, and synchronized updates to every affected artifact before the change is treated as current. Current documents must use only the active canonical title and scope.
 4. A topic title is not a novelty claim. G1 must compare the precise task, context, GT, method and evaluation against closest prior work.
 5. A product mapping does not prove the product exists or has been built.
 6. Preserve the evidence states: PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED. No stage advances without evidence.
