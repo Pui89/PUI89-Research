@@ -51,6 +51,20 @@ class N02SimulatorV02Tests(unittest.TestCase):
             for frame in result["frames"]
         ))
 
+    def test_all_sensors_unavailable_yields_unknown(self):
+        result = simulate_scenario(
+            "moving_luggage", unavailable_sensors=("CAM_FRONT", "PROX_RING")
+        )
+        self.assertTrue(all(
+            frame["attribution"]["state"] == "UNKNOWN"
+            and all(e["state"] == "UNKNOWN" for e in frame["sensor_evidence"])
+            for frame in result["frames"]
+        ))
+
+    def test_unknown_sensor_identifier_is_rejected(self):
+        with self.assertRaises(ValueError):
+            simulate_scenario("moving_luggage", unavailable_sensors=("THERMAL",))
+
     def test_timestamp_interval_records_full_interval_sampling(self):
         result = simulate_scenario(
             "clock_uncertainty", timestamp_uncertainty_s=0.18
