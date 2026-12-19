@@ -250,3 +250,9 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [PIRB Synthetic Test Scenarios](docs/q1-publication/PIRB_SYNTHETIC_TEST_SCENARIOS.md)
 - [PIRB Failure, Recovery and Abstention](docs/q1-publication/PIRB_FAILURE_AND_ABSTENTION.md)
 - [PIRB Reproducibility and Independent Validation](docs/q1-publication/PIRB_REPRODUCIBILITY_PROTOCOL.md)
+
+
+## Natural Rubber × AI & Robotics Integration
+
+- [Six-Product Natural Rubber Application Matrix](docs/materials/PUI89_NATURAL_RUBBER_SIX_PRODUCT_APPLICATION_MATRIX_20261219.md) — product-by-product candidate uses, material families, zero-cost simulation-first workflow, physical test gates and explicit evidence status. **DOCUMENTED / PROPOSED; no material or product validation is claimed.**
+- [PUI89 Natural Rubber × AI & Robotics Integration — six products × twelve research slots](docs/materials/PUI89_NATURAL_RUBBER_AI_ROBOTICS_INTEGRATION_6X12_20261219.md) — proposed material applications, existing research-topic mapping, physical/AI interfaces, test metrics, evidence gates and validation boundaries. **DOCUMENTED / PROPOSED; no material tests or product validation are claimed.**
