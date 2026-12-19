@@ -33,3 +33,11 @@ All four generators remain simplified synthetic simulators. C02 does not yet mod
 3. V01 and M01: strengthen geometry-derived water/road perception ground truth and uncertainty.
 4. C01 and S01: add boundary/uncertainty and grouped-domain-shift audits.
 5. Run the complete test suite locally or in an explicitly approved execution environment; do not use GitHub Actions without authorization.
+
+
+## Additional implementation in the same batch — N01 and N02
+
+- **N01:** event-conditioned orientation, inertial response and contact impulse now agree with the simulator event class. Pickup, tilt, rolling and stationary have no impact contact; set-down and impact carry contact impulse. This is still a simplified event generator, not a continuous rigid-body reconstruction engine.
+- **N02:** replaced the equilibrium-temperature shortcut with a transient healthy-reference RC trajectory driven by the same fan command as the degraded simulation. The residual is measured telemetry minus the transient healthy reference; stale/faulty temperature telemetry still yields UNKNOWN. The simulator remains uncalibrated and cannot support product thermal-safety claims.
+
+Focused N01/N02 tests were added but remain **NOT EXECUTED**.
