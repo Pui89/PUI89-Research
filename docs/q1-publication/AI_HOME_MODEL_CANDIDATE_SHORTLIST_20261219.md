@@ -149,3 +149,39 @@ A repository-level search of PUI89-Research returned no existing tracked referen
 - TimesFM 2.5: NOT ADDED — functional overlap with existing time-series candidates.
 - Duplicate check: scoped to PUI89-Research search; global PUI89 registry check NOT COMPLETE.
 - Implementation/training/testing/validation: NOT STARTED.
+
+
+## 9. Additional model / method candidates screened on 2026-12-19
+
+**Scope:** Append-only discovery record for additional AI HOME candidates. The repository search for the exact identifiers below returned no matches in the searched PUI89-Research repository at the time of screening. This is not a global PUI89 duplicate check. Several entries are model architectures or methods rather than ready-to-download pretrained checkpoints.
+
+| Candidate | Intended role | Candidate type | License / provenance gate | Duplicate and selection decision | Status |
+|---|---|---|---|---|---|
+| PatchCore (Anomalib implementation) | Unsupervised visual anomaly localization on household surface images; possible screening of new stains, surface changes and defects | Method / implementation, not one universal pretrained checkpoint | Verify Anomalib version, PatchCore implementation, backbone weights, dependency licenses and training-data rights separately | Functionally overlaps with EfficientAD and DRAEM. Keep as one visual-anomaly benchmark candidate; do not add as a separate product model until matched evaluation | DISCOVERED / CANDIDATE |
+| EfficientAD (Anomalib implementation) | Lightweight visual anomaly detection and localization | Method / implementation; pretrained weights depend on selected backbone and training | Verify repository version, exact checkpoint, backbone, license and data provenance | Alternative to PatchCore; retain as comparator, not simultaneous production adoption | DISCOVERED / COMPARATOR |
+| DRAEM | Synthetic-anomaly-assisted visual anomaly segmentation | Research method / implementation; exact checkpoint and training data must be verified | Verify source repository, checkpoint license, upstream datasets and commercial-use rights | Overlaps with PatchCore/EfficientAD in visual anomaly detection. Keep as a methodological comparator only | DISCOVERED / COMPARATOR |
+| iTransformer | Multivariate sensor time-series representation / forecasting baseline for vibration, humidity, temperature and gas-sensor channels | Model architecture / implementation; not a household-ready pretrained model by default | Verify exact implementation, weights (if any), dependency licenses and training-data rights | Functionally overlaps with MOMENT and Granite PatchTST. Benchmark only if it adds a distinct multivariate baseline | DISCOVERED / CONDITIONAL COMPARATOR |
+| TimesNet | Periodic and multi-scale time-series modelling; possible anomaly-detection baseline | Model architecture / implementation; checkpoint availability and task adaptation vary | Verify exact repository, checkpoint, license, dependencies and data provenance | Overlaps with MOMENT, Granite PatchTST and iTransformer for time-series tasks. Do not add as an active production model now | DISCOVERED / COMPARATOR |
+| GasSense (repository implementation) | Electronic-nose / gas-sensor classification and drift-related experiments | Research code / task-specific implementation; not confirmed as a general pretrained model | Verify exact source revision, dependencies, checkpoint status and UCI Gas Sensor Array Drift Dataset terms before any use | Functionally overlaps with LiteSensor-Net. Keep as an optional comparison; do not duplicate the active shortlist | DISCOVERED / CONDITIONAL COMPARATOR |
+| Intelligent-ENose-Benchmark | Benchmarking methods for electronic-nose classification and sensor drift | Benchmark / evaluation framework, not a standalone model | Verify source license, dataset licenses, data provenance and dependencies | Complementary evaluation resource; not a model entry and not an adoption candidate | DISCOVERED / RESEARCH TOOL |
+
+### Source links recorded for follow-up verification
+
+- Anomalib / PatchCore / EfficientAD: https://github.com/open-edge-platform/anomalib
+- DRAEM: https://github.com/VitjanZ/DRAEM
+- iTransformer: https://github.com/thuml/iTransformer
+- TimesNet: https://github.com/thuml/TimesNet
+- GasSense: https://github.com/rahma307/gassense_nti
+- Intelligent-ENose-Benchmark: https://github.com/sunjieseu/Intelligent-ENose-Benchmark
+- UCI Gas Sensor Array Drift Dataset: https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset
+
+### Guardrails and disposition
+
+1. Do not call PatchCore, EfficientAD, DRAEM, iTransformer or TimesNet newly adopted pretrained models. The entries above identify methods/implementations; exact checkpoints may not exist or may have separate terms.
+2. PatchCore, EfficientAD and DRAEM belong to one visual-anomaly comparison group. Avoid retaining all three as product dependencies unless a controlled benchmark shows a material advantage.
+3. MOMENT and Granite PatchTST remain the existing time-series foundation-model candidates. iTransformer and TimesNet are optional research comparators, not automatic additions to the active stack.
+4. LiteSensor-Net remains the existing e-nose code candidate. GasSense is only a possible comparator; dataset license and checkpoint status are unresolved.
+5. The benchmark repository is a research tool, not an AI model. Do not count it as an additional model.
+6. No candidate in this section has been downloaded, installed, integrated, trained, tested or validated by this documentation update.
+7. No license is marked PASS until exact source revision, checkpoint, dependencies, data provenance and commercial-use/AI-training rights have been verified.
+8. Global PUI89 duplicate check remains incomplete. Novelty screening of the AI HOME research topic is separate from model discovery and remains HOLD.
