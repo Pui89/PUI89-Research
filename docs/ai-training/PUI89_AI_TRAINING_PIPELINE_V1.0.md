@@ -7,7 +7,7 @@ Provide one reusable, local-first, fail-closed preparation and evidence pipeline
 
 ## Non-negotiable gates
 1. **Rights:** written, attributable permission explicitly covers commercial ML training, validation/testing, fine-tuning, model deployment and any required derivative/redistribution rights.
-2. **Provenance:** identify original creator/source, data collection country, beneficial ownership/control, hosting and processing countries. Unknown is HOLD. China-origin, China-controlled or China-processed resources are excluded.
+2. **Provenance and origin policy:** identify the original creator/source, media capture/origin country, beneficial ownership/control, hosting and processing countries. Media images, videos and raw recordings may originate anywhere, including China, subject to exact asset-level commercial AI-training rights, provenance and privacy review. China-origin/control non-media technology dependencies and China-based processing are excluded; unknown control or processing is HOLD.
 3. **Privacy and safety:** consent, property permissions, personal-data minimisation, retention/deletion, sensitive-scene handling and product safety review must pass.
 4. **Data quality:** schema, corruption, duplicates, label quality, class coverage, capture conditions and leakage checks.
 5. **Reproducibility:** immutable dataset snapshot/hash, split manifest, code/config version, seed, environment and model checkpoint hash.
@@ -16,12 +16,12 @@ Provide one reusable, local-first, fail-closed preparation and evidence pipeline
 ## 6 products / 12 workstreams
 | Product | Workstreams | First model task family |
 |---|---|---|
-| Coconut Harvest AI | P01 maturity VLM; P02 fruit detection/counting and 3D target localisation | image classification, detection, localisation |
-| AI HOME | P03 privacy-preserving indoor hazard perception; P04 human-aware navigation and safe-hold | detection/segmentation, depth, navigation |
-| Sentinel | P05 terrain/obstacle/slip perception; P06 stability and balance-loss prediction | point-cloud/RGB-D perception, temporal prediction |
-| AI NOMAD | P07 free-space/traversability; P08 wheel-terrain interaction and mobility-failure prediction | segmentation/depth, temporal regression |
-| Global SUV | P09 multimodal temporal road-hazard world model; P10 ECHO-Safe evidence-conditioned risk | multimodal temporal prediction, calibration |
-| Step-Through Scooter | P11 flood-hazard/water-depth estimation; P12 action-conditioned two-wheeler world models | segmentation/depth, temporal dynamics |
+| Coconut Harvest AI | C01 appearance-group classification; C02 occlusion-aware 3D localization and geometric reconstruction | image classification, 3D geometry |
+| AI HOME | H01 identity-free occupancy estimation; H02 sensor-fault-aware multimodal hazard evidence | occupancy estimation, multimodal detection |
+| Sentinel | S01 robot-conditioned terrain traversability; S02 separation of terrain-induced vibration and robot anomalies | terrain perception, physics-guided temporal analysis |
+| AI NOMAD | N01 luggage handling-event reconstruction; N02 thermal-model residual cooling-degradation detection and energy-aware control | multimodal temporal reconstruction, thermal modelling |
+| Global SUV | V01 vehicle-centric road and water-hazard perception; V02 asynchronous multimodal vehicle-risk estimation with fault-aware abstention | road/water perception, multimodal risk estimation |
+| Step-Through Scooter | M01 rider-view floodwater depth and two-wheel hazard assessment; M02 physics-guided two-wheel stability anomaly detection under sensor faults | depth estimation, dynamics and fault detection |
 
 ## Pipeline stages
 DISCOVER -> RIGHTS_HOLD/PASS -> INGEST -> PROFILE -> LABEL_QA -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
@@ -52,6 +52,6 @@ Exit codes: 0=PASS, 1=HOLD (one or more records fail), 2=missing manifest. This 
 
 ## Next execution sequence
 1. Resolve primary-source licensing for DOA coconut records 2359/2361 and KU project leads; no transfer or ingestion before written authority.
-2. In parallel, prepare product-specific annotation schemas and evaluation protocols for all P01–P12.
+2. In parallel, define automatic-ground-truth schemas and evaluation protocols for all 12 canonical topic IDs. Do not use human annotation, manual correction or pseudo-labels.
 3. Select the first task only when at least one lawful dataset passes the rights gate; run a small local baseline, record compute constraints, then expand.
 4. Add trainer adapters only after the model family, dataset schema and permitted compute are known.
