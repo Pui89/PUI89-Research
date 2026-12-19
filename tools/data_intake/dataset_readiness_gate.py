@@ -92,6 +92,13 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
                 blockers.append(f"{prefix}_{field.upper()}_NOT_PASSED")
         if not re.fullmatch(r"[0-9a-fA-F]{64}", str(asset.get("sha256", ""))):
             blockers.append(f"{prefix}_INVALID_SHA256")
+        unknown_values = {"unknown", "not disclosed", "tbd", "n/a"}
+        for field in ("media_origin_country", "technology_dependency_origin", "processing_country"):
+            if norm(asset.get(field)) in unknown_values:
+                blockers.append(f"{prefix}_UNRESOLVED_{field.upper()}")
+        for field in ("rights_holder", "licence_name"):
+            if norm(asset.get(field)) in unknown_values:
+                blockers.append(f"{prefix}_UNRESOLVED_{field.upper()}")
         # Media origin is provenance only: China-origin media is not rejected.
         # Technology dependencies and processing infrastructure remain restricted.
         if is_china(asset.get("technology_dependency_origin")):
