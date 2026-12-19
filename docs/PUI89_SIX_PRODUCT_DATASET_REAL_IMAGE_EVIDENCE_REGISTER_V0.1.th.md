@@ -6,7 +6,9 @@
 **สถานะ:** แนวทางกำกับดูแลข้อมูลและหลักฐานที่เสนอ — รอเจ้าของโครงการทบทวน  
 **ขอบเขต:** ผลิตภัณฑ์ที่ดำเนินการอยู่ 6 รายการเท่านั้น Shared AI Core เป็นโครงสร้างพื้นฐานร่วม ไม่ใช่ผลิตภัณฑ์ลำดับที่ 7
 
-> **นโยบาย Label ปัจจุบัน:** ห้าม Human Annotation, Manual Correction และ Pseudo-labels ทั้งหมด Automatic Ground Truth ต้องมาจาก Synthetic Scene Geometry, Simulator States, Physics, Direct Sensor Measurements, Calibrated Geometry, Deterministic Rules หรือ Metadata ที่ตรวจสอบที่มาได้เท่านั้น หากหลักฐานไม่พอให้เป็น UNKNOWN\n\n> **สถานะสำคัญ:** เอกสารนี้เป็น Schema และขั้นตอนตรวจสอบ ไม่ใช่ Dataset และไม่มีภาพ/วิดีโอจริงแนบมาหรืออ้างว่าได้จัดหา ตรวจสิทธิ์ อนุมัติ ติดป้ายกำกับ หรือ Validate แล้ว ไฟล์ CSV ทั้ง 6 เป็น Template ว่าง ห้ามดาวน์โหลด คัดลอก อัปโหลด ฝึกโมเดล หรือเผยแพร่ต่อ จนกว่าจะตรวจสอบสิทธิ์และต้นกำเนิดและได้รับอนุมัติตามนโยบาย PUI89
+> **นโยบาย Label ปัจจุบัน:** ห้าม Human Annotation, Manual Correction และ Pseudo-labels ทั้งหมด Automatic Ground Truth ต้องมาจาก Synthetic Scene Geometry, Simulator States, Physics, Direct Sensor Measurements, Calibrated Geometry, Deterministic Rules หรือ Metadata ที่ตรวจสอบที่มาได้เท่านั้น หากหลักฐานไม่พอให้เป็น UNKNOWN
+
+> **สถานะสำคัญ:** เอกสารนี้เป็น Schema และขั้นตอนตรวจสอบ ไม่ใช่ Dataset และไม่มีภาพ/วิดีโอจริงแนบมาหรืออ้างว่าได้จัดหา ตรวจสิทธิ์ อนุมัติ ติดป้ายกำกับ หรือ Validate แล้ว ไฟล์ CSV ทั้ง 6 เป็น Template ว่าง ห้ามดาวน์โหลด คัดลอก อัปโหลด ฝึกโมเดล หรือเผยแพร่ต่อ จนกว่าจะตรวจสอบสิทธิ์และต้นกำเนิดและได้รับอนุมัติตามนโยบาย PUI89
 
 ## 1. วัตถุประสงค์และกฎบังคับ
 
