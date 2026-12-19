@@ -41,6 +41,23 @@ Validate the JSONL manifest using only Python's standard library:
 
 Exit codes: 0=PASS, 1=HOLD (one or more records fail), 2=missing manifest. This is a fail-closed metadata check, not legal advice or an independent licence audit.
 
+
+## Zero-Human-Labeling Dataset Rights Gate (v2)
+
+The previous annotation/agreement-based readiness flow is retired for PUI89. Human annotation, manual label correction and pseudo-labels are prohibited. Ground truth may come only from synthetic scene geometry, simulator states, physics, direct sensor measurements, calibrated geometry, deterministic rules or traceable metadata. Use UNKNOWN when evidence is insufficient; AI predictions are never ground truth.
+
+Run the focused tests:
+
+    python -m pytest -q tests/test_dataset_readiness_gate.py
+
+Run the local gate with three reviewed manifests:
+
+    python tools/data_intake/dataset_readiness_gate.py --manifest path/to/assets.json --labels path/to/automatic_ground_truth.json --splits path/to/group_splits.json --out path/to/readiness_report.json
+
+Each asset must carry exact source and rights-holder evidence, explicit lawful-access/download/commercial-use/AI-training/derivative permissions, rights/provenance/privacy/technology-exclusion review, SHA-256, group ID and split. Media origin is not restricted by country; China-origin/control non-media technology and China-based processing are prohibited. Train/validation/test groups must be disjoint.
+
+The highest automated status is READY_FOR_FOUNDER_APPROVAL. It is not training approval. Training remains blocked until an authorized reviewer independently verifies the evidence and records separate approval. No data are approved by this specification.
+
 ## Current status
 - Pipeline specification: SPECIFIED
 - Rights/provenance manifest validator: IMPLEMENTED
