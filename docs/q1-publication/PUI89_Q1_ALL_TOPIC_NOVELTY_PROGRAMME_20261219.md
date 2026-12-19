@@ -2,7 +2,7 @@
 
 **Date:** 19 December 2026  
 **Status:** IMPLEMENTED AS A RESEARCH CONTROL DOCUMENT / G1 NOVELTY CLEARANCE: HOLD  
-**Portfolio target:** all 12 registered topic slots across six products; N02 remains conditional because the registry contains conflicting active/retired statements.  
+**Portfolio target:** all 12 registered topic slots across six products; N02 is a proposed thermal-intelligence replacement; canonical adoption is pending the separate registry review.  
 **Execution mode:** parallel, synthetic-first, zero-cost/local-first; no human annotation and no pseudo-labels.
 
 ## 1. Objective and non-negotiable rule
@@ -13,7 +13,7 @@ Prepare every eligible PUI89 topic for a credible Q1-journal submission by estab
 
 ## 2. Portfolio scope and naming control
 
-Use the canonical topic IDs and working titles in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`:
+Use the canonical topic IDs and working titles in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`:
 
 | ID | Product | Working research focus | Novelty question to test |
 |---|---|---|---|
@@ -24,13 +24,29 @@ Use the canonical topic IDs and working titles in `PUI89_CANONICAL_12_TOPIC_REGI
 | H01 | AI HOME | Identity-free occupancy estimation | Can occupancy be estimated without identity features or persistent identifiers while retaining calibrated performance under occlusion, sensor sparsity and household layout changes? |
 | H02 | AI HOME | Sensor-fault-aware multimodal hazard evidence assessment | Does explicit three-state evidence handling (hazard / supported no-hazard / UNKNOWN) under sensor faults and modality contradiction improve risk–coverage over fusion systems that force a binary decision? |
 | N01 | AI NOMAD | Luggage handling-event reconstruction from multimodal sensors | Does pose-compensated, contact-aware event reconstruction quantify handling exposure across payload/orientation changes better than inertial-only activity recognition? |
-| N02* | AI NOMAD | Motion-compensated environmental hazard attribution for energy-constrained luggage | Can motion-conditioned artefact rejection and energy-aware sensing distinguish environmental change from luggage-motion artefacts better than generic context perception? |
+| N02* | AI NOMAD | Thermal-model residual-based detection of cooling degradation and energy-aware control in mobile Edge-AI luggage | Can a thermal model conditioned on workload and ambient state distinguish cooling degradation from normal thermal variation, and can the diagnosis improve energy/temperature trade-offs over established control baselines? |
 | V01 | AI Global SUV | Road and water-hazard perception in adverse conditions | Does joint road/water geometry with calibrated uncertainty improve hazard perception under visibility/weather shifts over single-frame object/semantic baselines? |
 | V02 | AI Global SUV | Asynchronous multimodal risk estimation with fault-aware abstention | Does explicit timestamp uncertainty, sensor disagreement and abstention improve risk calibration when modalities are asynchronous or faulty? |
 | M01 | Step-Through Scooter | Rider-view floodwater depth and two-wheel hazard assessment | Does rider-view geometry and vehicle-specific hazard envelope improve depth/risk estimation over generic flood segmentation or monocular depth? |
 | M02 | Step-Through Scooter | Physics-guided two-wheel stability anomaly detection under sensor faults | Can physics-consistent counterfactual disturbances separate road excitation, instability and sensor faults more reliably than generic IMU anomaly detection? |
 
-`*N02 is a conditional candidate only.` The registry's migration section says N01 is the sole active NOMAD topic and the former second topic is retired, while its header/table and README list N02. Do not publish, train, or claim N02 as canonical until this conflict is resolved through an explicit registry change approved by the founder. Screen N02 only as a quarantined candidate; keep it outside active-topic totals and submission commitments until then.
+`*N02 is a proposed replacement candidate pending the registry change in PR #266.` The former motion-compensated environmental-hazard-attribution candidate is superseded. The proposed N02 scope is thermal-model residual diagnosis of cooling degradation plus energy-aware supervisory fan/load control for mobile Edge-AI luggage. N02 remains a candidate for screening only; G1 is HOLD / NOT ESTABLISHED. Thermal modelling, residual-based fault diagnosis, fan control and smart-luggage cooling have adjacent prior art. A full-text literature comparison and official claim-level patent review are required. Do not mark Novelty PASS or begin implementation/training until the scope is approved and the differentiating claim survives review.
+
+
+
+### N02 — AI NOMAD thermal-model residual diagnosis (candidate update)
+
+**Candidate title:** Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage.
+
+**Candidate claim to test:** A workload- and ambient-conditioned thermal response model may help distinguish cooling-path degradation from normal workload/ambient temperature changes; the diagnostic may then inform energy-aware supervisory fan-speed and compute-load control.
+
+**Known collision zones:** thermal observers and RC models; residual-based fault detection; fan/RPM and airflow fault monitoring; workload-aware thermal management; predictive or model-predictive fan control; portable/enclosed electronics cooling; smart-luggage temperature sensing and automatic fan operation. These areas make a broad novelty claim unsafe.
+
+**Required discriminating experiments:** vary workload, ambient boundary conditions, cooling-path degradation and sensor faults independently; compare threshold, rate-of-rise, thermal-observer-only, residual-threshold and conventional energy-aware controller baselines; measure fault confusion, detection delay, false alarms, peak temperature/constraint violations, fan duty/energy and compute-throttling impact. Use grouped unseen thermal configurations and counterfactual fault schedules.
+
+**Ground truth:** deterministic simulator state and injected fault schedules only for the initial synthetic study. No human annotation, manual correction or pseudo-labels. Synthetic results must not be described as physical performance.
+
+**Decision:** G1 HOLD. No Novelty PASS, implementation, training, test, physical calibration or validation is claimed. If claim-level comparison shows no defensible distinction, reject or redesign N02 rather than preserving the topic count.
 
 ## 3. G1 novelty-screening protocol — required for every topic
 
@@ -85,7 +101,7 @@ If any element is missing, conflicting or inaccessible: HOLD. If a close prior w
 | H01 | Occupancy detection; privacy-preserving sensing; radar/mmWave/PIR/CO2 fusion; anonymous people counting | Compare identity-free sensor sets across layout/occlusion; measure occupancy error and privacy attack surface without identity labels | If method relies on identity recognition or persistent tracking, REJECT |
 | H02 | Multimodal anomaly/hazard detection; sensor fault diagnosis; open-set recognition; selective prediction | Inject sensor dropout, bias, stuck-at, delay and contradiction; evaluate three-state evidence and risk–coverage | If UNKNOWN is silently mapped to no-hazard, REJECT |
 | N01 | IMU luggage activity recognition; impact detection; baggage handling classification; contact dynamics | Factor payload, orientation, contact surface and handling event; compare IMU-only vs pose/contact-aware reconstruction; use simulator contact impulse GT | If impact score is presented as physical damage diagnosis, REJECT |
-| N02* | Motion artefacts in mobile sensing; environmental anomaly detection; low-power sensor scheduling; luggage context recognition | Independently vary environment, pose/motion, sensor artefact and power budget; compare motion-compensated vs uncompensated attribution | Keep quarantined until topic-status conflict is resolved; reject generic scene perception overlap |
+| N02* | Thermal observers / RC models; residual-based fault diagnosis; fan/RPM and airflow monitoring; workload-aware cooling; energy-aware fan/load control; smart-luggage cooling | Independently vary workload, ambient boundary conditions, cooling-path degradation and sensor faults; compare threshold, rate-of-rise, observer-only, residual diagnosis and energy-aware control baselines | Reject broad thermal monitoring or fan automation claims; require a claim-level distinction in workload/ambient-conditioned cooling-degradation diagnosis and measured energy/temperature trade-offs |
 | V01 | Road-scene understanding; flood/water segmentation; adverse-weather perception; monocular depth | Hold out weather/road geometry; compare segmentation-only vs geometry-aware risk; calibrate uncertainty by visibility | If claim implies safe wading or relies only on generic segmentation, REJECT |
 | V02 | Asynchronous sensor fusion; temporal alignment; fault-tolerant fusion; uncertainty-aware decision systems | Controlled timestamp jitter, dropout, calibration drift and disagreement; compare synchronous assumption vs explicit time uncertainty and abstention | If timestamps are merely concatenated features or abstention is not evaluated, REJECT |
 | M01 | Floodwater segmentation/depth; road geometry; rider-view perception; two-wheel risk models | Compare generic flood depth vs rider-view geometry and scooter-specific envelope under held-out road profiles | If only generic flood segmentation is delivered, REJECT |
@@ -135,7 +151,7 @@ No topic skips a gate. A G1 PASS is not a guarantee of acceptance or a Q1 public
 **Wave A — start first (strong simulator/automatic-GT fit):** S02, N01, M02, V02, H02.  
 **Wave B — geometry/perception:** C02, S01, V01, M01.  
 **Wave C — appearance/privacy:** C01, H01.  
-**Conditional queue:** N02 only after canonical registry conflict is resolved.
+**Wave A candidate extension:** N02 enters G1 literature/patent screening after the proposed registry update is approved; it remains HOLD until claim-level comparison establishes a defensible distinction.
 
 All waves may perform literature and patent discovery in parallel. Implementation priority does not change novelty status. Select the first manuscript only after G1 and G2 evidence, not by product preference.
 
@@ -150,7 +166,7 @@ All waves may perform literature and patent discovery in parallel. Implementatio
 | H01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | H02 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | N01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
-| N02* | CONFLICTED | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD / QUARANTINED |
+| N02* | Proposed thermal scope; registry approval pending PR #266 | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD / NOT ESTABLISHED |
 | V01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | V02 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | M01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
