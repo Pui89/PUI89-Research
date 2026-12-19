@@ -1,7 +1,7 @@
-- [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
+- [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 # PUI89-Research
 
-**Canonical research scope:** The active 11-topic identity, product mapping and GT boundaries are governed by [Canonical 11-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). The [Research Alignment Matrix](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and [current protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) govern experiments. Older P01–P12 and pre-17-Dec topic documents are historical only; they must not override the current registry.
+**Canonical research scope:** The active 12-topic identity, product mapping and GT boundaries are governed by [Canonical 12-Topic Research Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md). The [Research Alignment Matrix](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) and [current protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) govern experiments. Older P01–P12 and pre-17-Dec topic documents are historical only; they must not override the current registry.
 
 
 **Independent research programme | English · ภาษาไทย**
@@ -47,7 +47,7 @@ The register defines the six active product identities, shared platform boundari
 
 - [Unified 11-Stage Master Specification](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md)
 - [Synthetic Vertical Slice — Stages 01–03](tools/shared_ai_core/SYNTHETIC_VERTICAL_SLICE_README.md) — offline procedural RGB/depth frame sequence, scene geometry, LiDAR-like points, idealized IMU signals, deterministic geometry-derived ground truth and manifest validation.
-- [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 11 active topics across 6 products portfolio.
+- [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 12 active topics across 6 products portfolio.
 
 ## Shared research method
 
@@ -79,7 +79,7 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 
 ## Adaptive defensive AI engineering
 
-- [PUI89 Adaptive Defensive AI Engineering & Runtime Security Architecture v1.0](docs/PUI89_ADAPTIVE_DEFENSIVE_AI_ENGINEERING_RUNTIME_SECURITY_V1.0.md) — defensive runtime reasoning, asset authorization, model governance, isolated verification, six-product boundaries, 11-topic integration and evidence gates. Architecture documented; runtime implementation and tests not yet verified.
+- [PUI89 Adaptive Defensive AI Engineering & Runtime Security Architecture v1.0](docs/PUI89_ADAPTIVE_DEFENSIVE_AI_ENGINEERING_RUNTIME_SECURITY_V1.0.md) — defensive runtime reasoning, asset authorization, model governance, isolated verification, six-product boundaries, 12-topic integration and evidence gates. Architecture documented; runtime implementation and tests not yet verified.
 
 
 ### Initial offline implementation
