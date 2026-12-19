@@ -18,7 +18,7 @@ Create one auditable intake path for six products and twelve workstreams. Each a
 4. Record media origin, beneficial ownership/control chain, technology dependencies, hosting and processing countries. Media from any country, including China, may be considered subject to file-level rights, provenance and privacy review. China-origin/control non-media technology and China-based processing remain excluded; unknown technology control or processing location is HOLD.
 5. Review third-party rights, people/property releases, privacy, sensitive locations and data minimisation.
 6. Assign immutable asset hash and capture/session group. Keep all related frames from a capture group in one split.
-7. Only an authorized reviewer may change evidence status to PASS. Keep reviewer, date, evidence URI and limitations.
+7. Only an authorized reviewer may change evidence status to PASS. Keep reviewer, date, evidence URI and limitations. This is human review of rights/governance evidence, not human annotation of data labels.
 8. Run the dataset manifest validator. A code PASS is metadata validation only; it is not legal advice or independent verification.
 
 ## Generate a HOLD manifest record
