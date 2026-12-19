@@ -1,6 +1,6 @@
 > **Canonical portfolio update (19 December 2026):** PUI89 has **12 active research topics across six products**, subject to review of this proposed registry update. AI NOMAD has N01 and the proposed N02 thermal-intelligence study. N02 is **PROPOSED / NOVELTY SCREENING — NOT NOVELTY PASS**. Shared AI Core is common infrastructure, not another research topic. The canonical IDs, titles and scope boundaries are listed in the [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md).
 
-- [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
+- [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 # PUI89-Research
 
 **Independent research programme | English · ภาษาไทย**
@@ -81,7 +81,7 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 
 ## Adaptive defensive AI engineering
 
-- [PUI89 Adaptive Defensive AI Engineering & Runtime Security Architecture v1.0](docs/PUI89_ADAPTIVE_DEFENSIVE_AI_ENGINEERING_RUNTIME_SECURITY_V1.0.md) — defensive runtime reasoning, asset authorization, model governance, isolated verification, six-product boundaries, 11-topic integration and evidence gates. Architecture documented; runtime implementation and tests not yet verified.
+- [PUI89 Adaptive Defensive AI Engineering & Runtime Security Architecture v1.0](docs/PUI89_ADAPTIVE_DEFENSIVE_AI_ENGINEERING_RUNTIME_SECURITY_V1.0.md) — defensive runtime reasoning, asset authorization, model governance, isolated verification, six-product boundaries, 12-topic integration and evidence gates. Architecture documented; runtime implementation and tests not yet verified.
 
 
 ### Initial offline implementation
@@ -99,8 +99,8 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Lightweight Research Utilities](research_tools/README.md) — dependency-free dataset leakage audit and experiment-record tooling.
 - [FreeCut Local Video Production Workflow](docs/FREECUT_LOCAL_VIDEO_PRODUCTION_WORKFLOW.md) — optional browser-based local-first video editing for research explainers and all six active product communication tracks; separate from research evidence, experiment tooling and validation.
 - [Q1 Publication Engineering Programme](docs/q1-publication/README.md) — shared workflow and evidence gates for all six projects.
-- [Founder-approved Q1 Maximum-Speed Execution Plan — All 11 topics](docs/q1-publication/PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md) — Strategy A parallel execution, topic-specific method upgrades, zero-human-annotation/zero-pseudo-label evidence rules and independent paper release gates.
-- [11-topic Q1 Research Portfolio & Academic Collaboration Framework](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) — two candidate studies per product, evidence gates, sequencing and authorship/collaboration rules.
+- [Founder-approved Q1 Maximum-Speed Execution Plan — All 12 topics](docs/q1-publication/PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md) — Strategy A parallel execution, topic-specific method upgrades, zero-human-annotation/zero-pseudo-label evidence rules and independent paper release gates.
+- [12-topic Q1 Research Portfolio & Academic Collaboration Framework](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) — two candidate studies per product, evidence gates, sequencing and authorship/collaboration rules.
 - [กรอบหัวข้อวิจัย Q1 จำนวน 12 หัวข้อ (ภาษาไทย)](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.th.md).
 - [Six Project Study Blueprints](docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md) — candidate research questions, methods, baselines, metrics and validation boundaries.
 - [Manuscript and Statistical Standard](docs/q1-publication/MANUSCRIPT_AND_STATISTICAL_STANDARD.md) — literature review, statistical design, reproducibility, ethics and journal verification.
@@ -110,7 +110,7 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Global Real-World Media Intake & AI Training Policy v2.0](docs/GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md) — corrected quarantine-first intake, commercial training-rights gates, zero-China-origin/control screening, privacy, real-media verification and train eligibility.
 - [Global Real-World Dataset Candidate Register — Wave 01](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md) — global leads and explicit PASS/HOLD/REJECT decisions; not an acquired-data inventory. — worldwide source discovery, image rights, annotation, leakage-resistant splits and train/test gates.
 - [Monthly & Annual Research Status](docs/q1-publication/RESEARCH_STATUS_AND_MONTHLY_LOG.md) — dated portfolio snapshot, evidence status and reporting templates.
-- [Shared AI Core — Unified 11-Stage Research & Engineering Methodology (Thai)](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md) — canonical 11-stage workflow, 11-topic mapping, rights/safety gates, registries and evidence requirements.
+- [Shared AI Core — Unified 11-Stage Research & Engineering Methodology (Thai)](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md) — canonical 11-stage workflow, 12-topic mapping, rights/safety gates, registries and evidence requirements.
 - [Shared AI Core Integration](docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md) — pinned contract snapshots, PUI89 model governance and Thai-language evaluation requirements.
 - [Experiment Record Template](docs/q1-publication/EXPERIMENT_RECORD_TEMPLATE.md) — versioned record for every experiment.
 - [Research Experiment JSON Schema](schemas/research-experiment.schema.json) — machine-readable experiment record.
@@ -221,11 +221,11 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 - [English standard and topic matrix](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
 - [มาตรฐานและเมทริกซ์ภาษาไทย](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md)
 
-All 11 topics use automatic labels only: no human annotation, manual correction or pseudo-labels. Allowed sources are direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
+All 12 topics use automatic labels only: no human annotation, manual correction or pseudo-labels. Allowed sources are direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
 
 ## PUI89 Q1 Research Quality Standard v1.0
 
-- [English — Q1 Research Quality Standard for all 11 topics](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.md)
+- [English — Q1 Research Quality Standard for all 12 topics](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.md)
 - [ภาษาไทย — มาตรฐานคุณภาพงานวิจัย Q1 ทั้ง 12 หัวข้อ](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.th.md)
 
 Defines ten publication-quality dimensions, topic-specific novelty/evaluation targets, leakage-resistant experiments, independent validation, R0–R4 maturity gates and the Founder-approved zero-human-labeling / zero-pseudo-label policy.
