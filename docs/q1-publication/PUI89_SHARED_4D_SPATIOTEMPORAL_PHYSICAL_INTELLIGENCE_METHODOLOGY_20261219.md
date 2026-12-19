@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-19  
 **Status:** DOCUMENTED / PROPOSED — implementation, experiments and independent validation NOT YET VERIFIED.  
-**Scope:** Shared methodology for the 11-topic Q1 working scope in the companion novelty register. This document does not create a new product, research topic or novelty claim.
+**Scope:** Shared methodology for the 12-topic Q1 working scope in the companion novelty register. This document does not create a new product, research topic or novelty claim.
 
 ## 1. Definition and boundary
 
@@ -41,12 +41,15 @@ where the terms represent geometry, objects/events, motion, sensor evidence, unc
 | H01 | Identity-free occupancy and environmental geometry over time; avoid persistent identity tracking. | Simulator occupancy geometry, agent positions, obstacles and sensor state. | Occupancy accuracy, temporal consistency, privacy-leakage tests and utility under sensor degradation. |
 | H02 | Indoor spatial occupancy, hazard evidence and navigation/safe-hold state over time. | Simulator hazard/event state, geometry, sensor response and deterministic fault injection. | Hazard precision/recall, false-release rate, safe-hold decision quality, latency and risk–coverage. |
 | N01 | Luggage pose, inertial/contact evidence and handling-event sequence with uncertain event boundaries. | Rigid-body simulator state, contact events/impulses, sensor transforms and deterministic event rules. | Event classification, boundary error, impact-exposure estimation, cross-condition generalization and UNKNOWN quality. |
+| N02* | Motion-compensated attribution of environmental hazards around moving luggage under an energy-constrained sensing budget; track hazard evidence relative to luggage motion over time. | Simulated luggage trajectory, environmental hazard geometry/state, sensor pose, timestamped observations and deterministic motion-compensation transforms. | Hazard attribution accuracy, relative-pose error, temporal alignment error, energy/latency trade-off, false attribution and UNKNOWN quality. |
 | V01 | Vehicle-relative road/water geometry and hazard extent evolving along the vehicle trajectory. | Road elevation, water-surface geometry, camera calibration and simulator hazard state. | Geometry/depth error, hazard recall, range-stratified false-safe rate and adverse-condition robustness. |
 | V02 | Asynchronous vehicle sensor evidence aligned by event time; risk state with explicit stale/fault/contradiction status. | Simulator world/vehicle state, event timestamps, calibration and deterministic sensor-fault injection. | Risk calibration, event-time alignment error, fault detection, stale-data abstention and risk–coverage. |
 | M01 | Rider-view road/water geometry and changing water-depth estimate along the two-wheel trajectory. | Road profile/elevation, water-surface geometry and calibrated rider-view camera pose. | Depth error, hazard-boundary accuracy, pitch/mount sensitivity and range-stratified false-safe rate. |
 | M02 | Two-wheel motion, lean/roll/yaw, contact and stability-event trajectory under road excitation and sensor faults. | Simulator vehicle/rider state, contact state, inputs, dynamics parameters and deterministic instability rules. | Event lead time, detection/false-alarm rates, disturbance-vs-fault attribution and fault robustness. |
 
-These mappings use the 11 working scopes in the Q1 novelty register. The repository contains conflicting 11-topic and 12-topic scope artifacts, and some title records conflict. This document does not resolve that governance conflict or authorize N02. Reconcile topic IDs and canonical titles against the Founder-approved registry before manuscript use.
+These mappings use the 12-topic Q1 working scope recorded in the companion novelty register. N02 is included as a provisional candidate direction, not as a confirmed canonical title or novelty-cleared topic. Reconcile its final title and scope against the Founder-approved registry before manuscript use.
+
+*N02 is a provisional candidate scope: “Motion-Compensated Environmental Hazard Attribution for Energy-Constrained Smart Luggage.” It remains subject to canonical title/scope approval and independent novelty review.*
 
 ## 4. Ground-truth policy
 
