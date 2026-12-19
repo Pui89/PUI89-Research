@@ -1,11 +1,11 @@
-> **Canonical portfolio update (19 December 2026):** PUI89 has **12 active research topics across six products**, subject to review of this proposed registry update. AI NOMAD has N01 and the proposed N02 thermal-intelligence study. N02 is **PROPOSED / NOVELTY SCREENING — NOT NOVELTY PASS**. Shared AI Core is common infrastructure, not another research topic. The canonical IDs, titles and scope boundaries are listed in the [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md).
+> **Canonical portfolio update (19 December 2026):** PUI89 is proposing a **12-topic research portfolio across six products**; N02 remains pending registry review and novelty screening. AI NOMAD has N01 and the proposed N02 thermal-intelligence study. N02 is **PROPOSED / NOVELTY SCREENING — NOT NOVELTY PASS**. Shared AI Core is common infrastructure, not another research topic. The canonical IDs, titles and scope boundaries are listed in the [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md).
 
 - [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 # PUI89-Research
 
 **Independent research programme | English · ภาษาไทย**
 
-PUI89-Research develops evidence-based, resource-aware and reliable AI research across six product-oriented projects and 12 active research topics. The goal is to turn research questions into reproducible methods, measurable experiments and transparently reported evidence.
+PUI89-Research develops evidence-based, resource-aware and reliable AI research across six product-oriented projects, with a proposed portfolio of 12 research topics. The goal is to turn research questions into reproducible methods, measurable experiments and transparently reported evidence.
 
 **ภาษาไทย:** [อ่านภาพรวมภาษาไทย](README.th.md)
 
