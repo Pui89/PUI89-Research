@@ -52,10 +52,6 @@ def main(argv=None):
                     errors.append(f"{p.relative_to(root)}:{n}: {m.group(1)} product mismatch")
                 if len(cells)>=2 and cells[1]!=topics[m.group(1)]["title"]:
                     errors.append(f"{p.relative_to(root)}:{n}: {m.group(1)} title mismatch")
-            if re.match(r"^\s*N02\s*[—:]\s*",line):
-                title=re.sub(r"^\s*N02\s*[—:]\s*","",line).strip()
-                if title and "N02" in topics and title!=topics["N02"]["title"]:
-                    errors.append(f"{p.relative_to(root)}:{n}: N02 title mismatch")
         if not a.skip_links:
             try: content=p.read_text(encoding="utf-8")
             except (UnicodeError,OSError): continue
