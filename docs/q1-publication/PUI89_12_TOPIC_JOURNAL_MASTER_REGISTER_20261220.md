@@ -154,3 +154,74 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 - Elsevier, [Journal Finder guidance](https://www.elsevier.support/publishing/answer/how-can-i-find-the-right-journal-for-my-paper-in-journal-finder). Journal Finder suggests scope matches; it does not guarantee acceptance.
 
 **Maintenance:** Update this register when official metrics, indexing, author instructions, fee schedules or editorial statistics change. Preserve prior values with dates rather than overwriting the audit trail.
+
+## 11. C02 live journal audit — 20 December 2026
+
+**Topic:** C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction  
+**Audit status:** INITIAL SCREEN COMPLETE / FINAL SELECTION HOLD  
+**Scope of this pass:** Two candidate journals (IEEE Transactions on Robotics and IEEE TPAMI). No journal is selected.
+
+### Candidate A — IEEE Transactions on Robotics (T-RO)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official T-RO scope explicitly includes sensing and perception, 3-D vision, object recognition, multisensor fusion, robotics in agriculture/forestry, and intelligent systems in unstructured environments. It expects fundamental robotics research and broad significance, not merely a narrow application demonstration. | **CONDITIONAL** — strong fit if C02 contributes a generalizable perception/reconstruction method relevant to robotic harvesting, not only a coconut-specific detector. |
+| JCR | T-RO FAQ states that the journal is indexed in Clarivate and reports a 2025 Impact Factor of 11.1. The current JCR category-specific rank, category quartile and denominator were not directly verified in JCR in this pass. | **HOLD** — confirm current JCR category/rank/quartile directly. |
+| Scopus | T-RO FAQ confirms Scopus indexing, but current Scopus Sources CiteScore, category percentile, rank and quartile were not verified. | **HOLD** |
+| Standing | Publisher-reported 2025 IF 11.1; category-level standing is not yet established. | **HOLD** |
+| $0 route | T-RO is hybrid OA; OA is optional and incurs a fee. The official FAQ also confirms mandatory page charges for accepted regular papers beyond 12 pages, up to 20 pages. The official 2026 IEEE APC schedule lists a mandatory $175 per-page overlength charge beyond 12 pages; the regular paper maximum is 20 pages. A traditional (non-OA) route may avoid the optional $2,800 OA APC, but a complete confirmation of any other mandatory charges is still required. | **CONDITIONAL** — at or below 12 pages, traditional publication appears capable of avoiding both the optional OA APC and overlength charge; confirm no other mandatory charges before a $0 PASS. |
+| Speed | Official FAQ says the reviewing process often takes six months or more; this is a broad process statement, not a guaranteed acceptance timeline. | **CONDITIONAL** — transparent indication that it is not a fast route. |
+| Eight-page fit | First submission may be up to 18 pages; final regular paper up to 20 pages. Page limits include figures, tables, references and author biographies. Mandatory charges apply beyond 12 pages. | **HOLD** — T-RO's format is not designed around PUI89's eight-page target. A concise paper might fit, but no fee-free eight-page route is confirmed. |
+| Integrity / indexing | Official IEEE RAS author/FAQ pages identify T-RO and confirm Scopus and Clarivate indexing. Direct current database coverage/category records still need archiving. | **CONDITIONAL** |
+
+**Interim assessment:** Excellent topical fit for a robotics-centred C02 paper, particularly if the method is evaluated as part of a robotic harvesting/perception task. However, its longer regular-paper format, page-charge threshold and six-month-or-more review indication conflict with PUI89's eight-page and speed preferences. Not selected.
+
+### Candidate B — IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official IEEE Computer Society scope covers computer vision, image understanding, pattern analysis and recognition, and machine learning for pattern analysis. | **CONDITIONAL** — strong fit only if occlusion-aware 3-D localization/reconstruction introduces a broadly useful computer-vision or geometric-learning contribution, rather than a crop-specific deployment. |
+| JCR | Secondary 2026 journal profiles report a high JIF and Q1 standing, but the current Clarivate category-specific JCR record, rank and denominator were not directly verified in this pass. | **HOLD** |
+| Scopus | SCImago reports a 2025 SJR/Q1 profile, but this is not the official Scopus CiteScore category/percentile/rank record. | **HOLD** |
+| Standing | TPAMI is a highly regarded computer-vision/pattern-analysis journal; exact current category rankings still require direct JCR and Scopus verification. | **CONDITIONAL** |
+| $0 route | TPAMI is hybrid, so the traditional route may avoid the optional OA APC. IEEE Computer Society author guidance describes mandatory overlength charges for Computer Society journals; the exact current TPAMI charge and final-layout threshold must be confirmed from the journal-specific author instructions before claiming $0. | **HOLD** — no complete fee audit yet. |
+| Speed | No current official TPAMI median acceptance or submission-to-publication statistic was verified. Secondary timeline estimates are not sufficient for PASS. | **HOLD** |
+| Eight-page fit | Secondary author-guidance summaries describe a regular-paper format longer than eight pages, with a separate short-paper type. The official current TPAMI author-instruction page and whether C02 qualifies for a short-paper type were not verified. | **HOLD** — do not assume a regular C02 study can fit eight pages. |
+| Integrity / indexing | IEEE Computer Society is the publisher; current Clarivate and Scopus source records remain to be checked directly. | **HOLD** |
+
+**Interim assessment:** A high-prestige stretch candidate only if C02's central contribution is a general computer-vision advance with rigorous multi-view/3-D reconstruction evidence and broad relevance. Not selected.
+
+### Candidate C — Computer Vision and Image Understanding (CVIU, Elsevier)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Elsevier's official journal description says its central focus is computer analysis of pictorial information and covers image analysis from low-level vision through high-level recognition; listed areas include shape, range, motion, matching/recognition and vision systems. | **CONDITIONAL** — very direct fit for occlusion-aware visual localization and geometric reconstruction if the paper advances general vision methods rather than only applying them to coconuts. |
+| JCR | Elsevier Shop lists a 2026-facing Impact Factor of 3.6 and 5-year IF of 4.3, but current Clarivate category, rank and quartile were not directly checked in JCR. | **HOLD** |
+| Scopus | SCImago reports 2025 SJR 0.820, Q1 and rank 33/196 in Signal Processing. This is SJR evidence, not the official Scopus CiteScore record. | **HOLD** — verify current Scopus Sources CiteScore category, percentile and rank. |
+| Standing | SCImago reports Q1 in Signal Processing; the journal is a specialist computer-vision title. | **CONDITIONAL** — relevant field standing, but direct JCR/Scopus category ranking remains open. |
+| $0 route | Elsevier Shop shows subscription options. That establishes a possible subscription route, not the absence of mandatory page, figure, color or other author charges. | **HOLD** — inspect current Guide for Authors and confirm every mandatory charge for the selected article type. |
+| Speed | No reliable current official journal-reported editorial timeline was verified in this pass. | **HOLD** |
+| Eight-page fit | Current official article-type page/word limit and any length-related charges were not verified. | **HOLD** |
+| Integrity / indexing | Publisher is Elsevier; direct current Clarivate and Scopus source records still need verification. | **HOLD** |
+
+**Interim assessment:** CVIU is a promising additional scope candidate because its remit directly includes image analysis, shape, range, matching and vision systems. Its subscription option merits a $0-route check, but Q1, charges, page compatibility and speed are not established. Not selected.
+
+### C02 outcome after initial live screen
+
+| Candidate | Scope | JCR Q1 | Scopus Q1 | $0 route | Speed | 8-page fit | Overall |
+|---|---|---|---|---|---|---|---|
+| IEEE Transactions on Robotics | CONDITIONAL | HOLD | HOLD | HOLD | CONDITIONAL | HOLD | **HOLD** |
+| IEEE TPAMI | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |\n| Computer Vision and Image Understanding | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
+
+**C02 primary journal:** NOT SELECTED  
+**C02 backup journal:** NOT SELECTED  
+**Reason:** None of the three candidates has passed all mandatory gates. T-RO's official page rules confirm a 20-page maximum, a $175/page mandatory charge beyond 12 pages, and a review process that often takes six months or more. This makes T-RO a scope-fit candidate but a weak match to PUI89's eight-page and speed constraints. TPAMI remains a possible stretch target, but its current direct metric, exact fee and page-rule checks remain open.
+
+### Sources consulted for this C02 pass
+
+- IEEE Robotics and Automation Society, [T-RO official scope and Information for Authors](https://www.ieee-ras.org/publications/t-ro/t-ro-information-for-authors/).
+- IEEE Robotics and Automation Society, [T-RO FAQ — page limits, mandatory page charges, review duration, indexing and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
+- IEEE Computer Society, [TPAMI scope and hybrid publication information](https://www.computer.org/digital-library/journals/tp/cfp-ieee-pattern-analysis-machine-intelligence).\n- IEEE Author Center, [2026 IEEE article-processing and overlength charge schedule](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Article-Processing-Charges-List.pdf).\n- Elsevier Shop, [Computer Vision and Image Understanding — metrics and subscription options](https://shop.elsevier.com/journals/computer-vision-and-image-understanding/1077-3142).\n- Elsevier, [Computer Vision and Image Understanding — official aims and scope](https://www.sciencedirect.com/journal/computer-vision-and-image-understanding).\n- SCImago, [Computer Vision and Image Understanding — 2025 SJR and category rank](https://www.scimagojr.com/journalsearch.php?q=24161&tip=sid).
+- Clarivate, [JCR quartile methodology](https://support.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
+
+**Next C02 audit actions:** (1) verify current JCR and Scopus category records directly for both candidates; (2) retrieve the exact T-RO and TPAMI page-charge schedules and traditional-route fee conditions; (3) verify TPAMI's official article-type/page rules; (4) compare at least three recent papers per candidate that actually combine occlusion handling with 3-D localization/reconstruction; (5) discover one additional journal only if it improves the scope/$0/eight-page balance. Do not select a journal until all gates pass.
