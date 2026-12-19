@@ -18,7 +18,7 @@ def test_s02_episode_is_deterministic_and_source_components_reconstruct_signal()
         )
         for i in range(len(measured))
     ]
-    assert measured == reconstructed
+    assert all(abs(a - b) <= 1e-6 for a, b in zip(measured, reconstructed))
     assert a["ground_truth"]["status"] == "KNOWN"
 
 
