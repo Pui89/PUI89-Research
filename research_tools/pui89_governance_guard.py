@@ -41,7 +41,7 @@ def main(argv=None):
             cells = [x.strip() for x in m.group(2).split("|")]
             if len(cells) < 2: errors.append(f"{reg}:{n}: malformed topic row"); continue
             if m.group(1) in topics: errors.append(f"{reg}:{n}: duplicate ID {m.group(1)}")
-            topics[m.group(1)] = {"product":cells[0],"title":cells[1]}
+            topics[m.group(1)] = {"product":cells[0],"title":cells[1],"boundary":cells[4] if len(cells)>4 else ""}
     if set(topics) != IDS: errors.append(f"Registry ID mismatch; missing={sorted(IDS-set(topics))}; unexpected={sorted(set(topics)-IDS)}")
     if len(topics) != 12: errors.append(f"Expected 12 unique topic rows, found {len(topics)}")
     for p in files(root):
@@ -81,8 +81,10 @@ def main(argv=None):
                 if idx>=3 and not e.get("approval_or_gate_ref"): errors.append(f"{stage} requires approval_or_gate_ref")
             if e.get("claim_status")=="NOVELTY_PASS" and not (e.get("claim_level_patent_review_ref") and e.get("claim_level_literature_review_ref")):
                 errors.append("NOVELTY_PASS requires both claim-level patent and literature review evidence")
-            if e.get("topic_id")=="N02" and e.get("claim_status")=="NOVELTY_PASS":
-                errors.append("N02 is Novelty HOLD; this guard cannot authorize a change")
+            if e.get("claim_status")=="NOVELTY_PASS" and not e.get("approval_or_gate_ref"):
+                errors.append("NOVELTY_PASS also requires an approved governance gate reference")
+            if e.get("topic_id")=="N02" and e.get("claim_status")=="NOVELTY_PASS" and "Novelty HOLD" in topics.get("N02",{}).get("boundary",""):
+                errors.append("N02 registry boundary still states Novelty HOLD; update the registry through approved change control before claiming Novelty PASS")
     if a.dataset_manifest:
         try: d=json.loads(a.dataset_manifest.read_text(encoding="utf-8"))
         except Exception as ex: errors.append(f"Dataset JSON unreadable: {ex}"); d={}
@@ -90,7 +92,7 @@ def main(argv=None):
         if not assets: errors.append("Dataset manifest must contain a non-empty assets array")
         for i,x in enumerate(assets):
             if not isinstance(x,dict): errors.append(f"asset[{i}] must be an object"); continue
-            for key in ("asset_id","source_url","provenance","sha256","commercial_use","ai_training","privacy_review","rights_status"):
+            for key in ("asset_id","source_url","provenance","licence_id","rights_evidence_url","sha256","commercial_use","ai_training","privacy_review","rights_status"):
                 if key not in x or x[key] in (None,"",False): errors.append(f"asset[{i}] missing/false {key}")
             if not re.fullmatch(r"[0-9a-fA-F]{64}",str(x.get("sha256",""))): errors.append(f"asset[{i}] invalid SHA-256")
             for key in ("commercial_use","ai_training"):
