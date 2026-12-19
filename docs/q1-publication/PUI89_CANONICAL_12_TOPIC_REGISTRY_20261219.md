@@ -35,7 +35,7 @@ N02 status is PROPOSED / DOCUMENTED only. Novelty remains HOLD pending claim-lev
 
 ## Research-question and experiment alignment
 
-- [12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) is the authoritative companion for each topic's falsifiable research question, hypothesis, independent variables, automatic GT, primary outcomes and falsification criteria.
+- [12-Topic Novelty Programme](PUI89_Q1_ALL_TOPIC_NOVELTY_PROGRAMME_20261219.md) and [all-topic Novelty Screening Register](PUI89_Q1_NOVELTY_SCREENING_REGISTER_ALL_ACTIVE_TOPICS_20261219.md) document current screening scope, claims and evidence gates.
 - [12-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) contains the operational methods and evaluation procedures. Where older V4 text differs, use the current registry, alignment matrix and Version 1.1 protocols.
 
 ## Naming and change-control rules
