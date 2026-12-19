@@ -22,7 +22,7 @@ python -m unittest discover -s research_tools -p 'test_nomad_n02_simulator_v02.p
 - Front-camera coverage checked against its declared 120-degree angular FOV (not coarse sector membership).
 - Timestamp uncertainty evaluated over deterministic samples spanning the full bounded interval (maximum 10 ms step), with OBSERVED / DEGRADED / UNKNOWN states.
 - Zero-energy operation yields no selected sensors and UNKNOWN attribution.
-- Explicit sensor dropout handling.
+- Explicit sensor dropout handling and configurable sensor-unavailable states; all unavailable sensors yield UNKNOWN attribution.
 - Deterministic sensor selection under a per-frame energy budget.
 - JSONL records, scenario-level summaries and SHA-256 manifest.
 - Ground truth only from analytic geometry and scripted simulator state.
@@ -40,7 +40,7 @@ python -m unittest discover -s research_tools -p 'test_nomad_n02_simulator_v02.p
 
 ## Evidence status
 - Code: IMPLEMENTED on the feature branch.
-- Tests: AUTHORED, including angular-FOV boundary, zero-energy and interval-sampling cases; execution status NOT YET VERIFIED in this repository runtime.
+- Tests: AUTHORED, including angular-FOV boundary, zero-energy, interval-sampling, all-sensors-unavailable and invalid sensor-configuration cases; execution status NOT YET VERIFIED in this repository runtime.
 - Dataset: generated only when the user runs the local command; no dataset download.
 - Training/model evaluation: NOT RUN.
 - Measured energy/physical validation: NOT RUN.
