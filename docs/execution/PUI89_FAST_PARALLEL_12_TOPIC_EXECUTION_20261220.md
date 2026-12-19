@@ -1,5 +1,7 @@
 # PUI89 Fast Parallel Development Execution — 12 Topics / 6 Products
 
+> **Execution update (20 December 2026):** The authoritative operational sprint is now [PUI89 Parallel Q1 Submission Sprint — 12 Topics](PUI89_PARALLEL_Q1_SUBMISSION_SPRINT_12_TOPICS_20261220.md). Where this earlier plan conflicts with that sprint, the sprint controls. In particular, current main-branch source and tests already contain a thermal N02 generator; the old N02 travel-perception mismatch below is historical and must not be treated as a current code defect. Test execution remains NOT YET VERIFIED.
+
 **Date:** 20 December 2026  
 **Policy:** Fast-Track Development, maximum speed with legal, privacy, provenance, security and evidence gates preserved.  
 **Status:** EXECUTION PLAN / DOCUMENTED. This file does not claim implementation or validation.  
@@ -52,16 +54,18 @@ Select models independently per topic after code/weights/license/commercial/trai
 ### Wave D — Publication packages (parallel)
 Each paper package contains: claim-level related-work matrix, preregistered questions/hypotheses, dataset/data-card, automatic-GT specification, baseline implementation, ablations, statistical analysis, limitations, reproducibility bundle and target-journal fit. Submit only after measured results and novelty review.
 
-## 4. Critical code-to-registry alignment issue discovered
+## 4. Current code-to-registry alignment status (20 December 2026)
 
-A source inspection of `src/pui89_core/topic_generators.py` and its documentation found a material mismatch that must be fixed before trusting the existing all-topic synthetic generator:
+The current main-branch source was re-inspected against the canonical registry:
 
-- The canonical registry defines **N02** as **Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage**.
-- The existing generator's N02 branch instead creates travel-environment free-space/obstacle-perception samples, and the generator documentation also describes that retired scope.
-- The existing N01 branch generates handling-event samples, but its current structured features/targets require a separate audit against the canonical N01 scope and the natural-rubber isolation design direction.
-- The visual synthetic scene documentation repeats the retired N02 travel-perception description.
+- `src/pui89_core/topic_generators.py` contains a thermal RC simulation branch for canonical N02, including injected cooling degradation, fan-energy telemetry and sensor-fault/stale-data UNKNOWN handling.
+- `tests/test_topic_generators.py` includes N02 scope, fault-abstention, deterministic-output and nonnegative-energy tests.
+- `docs/platform/PUI89_TOPIC_SPECIFIC_SYNTHETIC_GENERATORS_2026-12-16.md` describes N02 as a simplified thermal-RC scenario.
+- These are source and test artifacts only. The test suite has not been verified as executed in this review; the thermal model is not calibrated against physical luggage hardware and is not physical validation.
+- The former travel-environment/free-space N02 mismatch is a historical issue and is not the current source implementation. Never restore that retired scope.
+- The 12-topic structured generator does not replace missing topic-specific photorealistic/calibrated sensor pipelines. C02 still requires its perspective/multi-view geometry vertical slice and validation.
 
-**Required correction:** replace the N02 generator, GT rules, tests, docs and visual fixture with a thermal-system simulator consistent with the canonical N02 title. Do not preserve the retired travel-perception scope as N02 or invent a replacement topic. Keep the thermal simulator explicitly simplified until parameterized against traceable physical specifications; simulated outputs are not physical validation.
+Use the new parallel submission sprint for current priorities and per-topic release gates.
 
 ## 5. Rubber integration — scientifically bounded
 
@@ -97,16 +101,9 @@ China-origin or China-controlled models/weights, hardware, sensors, robotics, co
 - Never describe code as tested unless tests were actually run against the relevant commit/environment.
 - Never claim Q1 suitability, novelty, physical safety or product readiness from synthetic smoke tests.
 
-## 9. Immediate next execution queue
+## 9. Current execution authority
 
-1. **P0 — Canonical alignment repair:** fix N02 generator/docs/tests/visual fixtures to the canonical thermal topic; audit all 12 generator branches against the registry.
-2. **P0 — C02 implementation:** build perspective multi-view coconut geometry renderer and deterministic depth/instance/occlusion GT using PR #274 protocol.
-3. **P0 — C01 implementation:** build appearance-group scene generator with held-out appearance/material/lighting families.
-4. **P1 — Shared validation:** run generator unit tests, deterministic reruns, hash verification and family-level leakage audit on the current commit.
-5. **P1 — N01 rubber isolation:** add a separate parameterized mechanical isolation experiment and paired sensor traces without changing N01 canonical scope.
-6. **P1 — Other ten topics:** implement their topic-specific physics/sensor generators and independent baseline metrics in parallel.
-7. **P2 — Literature/patent review:** full-text and claim-level review for all 12 topics before novelty decisions.
-8. **P3 — AI models and manuscripts:** integrate only after rights gates and deterministic baseline results.
+Follow [PUI89 Parallel Q1 Submission Sprint — 12 Topics](PUI89_PARALLEL_Q1_SUBMISSION_SPRINT_12_TOPICS_20261220.md) for the current simultaneous work packages, implementation cohorts, first-paper selection, release gates and submission-readiness board. Do not use the historical queue below this document's previous version as the active order.
 
 ## 10. Current evidence boundary
 
