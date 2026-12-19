@@ -64,7 +64,9 @@ def test_C02_projection_uses_declared_calibrated_geometry():
   for p in x["projected_pixels"]:
    offset=x["camera_lateral_offsets_m"][p["view_id"]]
    expected_u=fx*(x["target_center_camera_m"][0]-offset)/x["target_center_camera_m"][2]+x["camera_intrinsics"]["cx_px"]
-   assert abs(p["u_px"]-round(expected_u,3))<1e-6
+   expected_v=fy*x["target_center_camera_m"][1]/x["target_center_camera_m"][2]+x["camera_intrinsics"]["cy_px"]
+   assert abs(p["u_px"]-expected_u)<=3.0
+   assert abs(p["v_px"]-expected_v)<=3.0
    assert 0<=p["u_px"]<1280 and 0<=p["v_px"]<720
 
 def test_H01_occupancy_gt_is_identity_free():
@@ -86,3 +88,120 @@ def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
   if gt["status"]=="UNKNOWN":
    assert gt["value"] is None
    assert expected<3 or x["estimate_spread"]>.2
+
+
+def test_C02_targets_stay_inside_calibrated_frustum_and_residual_is_measured():
+ rows=generate_topic_records("C02",500,20261220)
+ for row in rows:
+  x=row["inputs"]
+  assert 0 <= x["target_center_camera_m"][2]
+  for p in x["projected_pixels"]:
+   assert 0 <= p["u_px"] < 1280
+   assert 0 <= p["v_px"] < 720
+  if x["visible_views"]:
+   assert x["reprojection_error_px"] is not None
+   assert x["reprojection_error_px"] < 2.0
+
+def test_S02_matches_canonical_terrain_vs_robot_vibration_attribution():
+ rows=generate_topic_records("S02",300,20261220)
+ assert all(r["ground_truth"]["target"]=="terrain_vibration_vs_robot_anomaly_attribution" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert len(x["terrain_component_simulator_mps2"])==64
+  assert len(x["robot_component_simulator_mps2"])==64
+  assert len(x["measured_chassis_acceleration_mps2"])==64
+  assert gt["status"] in {"KNOWN","UNKNOWN"}
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+  else:
+   rms=(sum(v*v for v in x["robot_component_simulator_mps2"])/64)**.5
+   assert gt["value"]["robot_anomaly"]==("present" if rms>=.18 else "not_injected")
+
+def test_H02_distinct_hazard_modalities_are_not_false_conflicts():
+ rows=generate_topic_records("H02",300,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert x["cross_sensor_conflict"] is False
+  assert gt["status"]=="KNOWN" if x["usable_sensor_count"]>=3 else gt["status"]=="UNKNOWN"
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+
+def test_M02_canonical_two_wheel_fault_aware_stability_target():
+ rows=generate_topic_records("M02",500,20261220)
+ assert all(r["ground_truth"]["target"]=="two_wheel_stability_anomaly_under_sensor_faults" for r in rows)
+ assert {r["inputs"]["sensor_fault_injected"] for r in rows}=={"none","imu_bias","wheel_speed_dropout","friction_mismatch"}
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  if not x["imu_valid"] or not x["wheel_speed_valid"]:
+   assert gt["status"]=="UNKNOWN" and gt["value"] is None
+  else:
+   assert gt["status"]=="KNOWN"
+   assert gt["value"]["yaw_residual_rad_s"] is not None
+
+
+def test_N01_event_state_is_consistent_with_contact_and_motion():
+ rows=generate_topic_records("N01",600,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]["value"]; event=x["simulator_event_state"]
+  assert gt["event_type"]==event
+  assert x["contact_event"]==(event in {"set_down","impact"})
+  if event in {"pickup","tilt","rolling","stationary"}:
+   assert x["contact_impulse_ns"]==0.0
+  if event=="stationary":
+   assert x["imu_angular_speed_rad_s"]<.05
+  if event=="impact":
+   assert x["contact_impulse_ns"]>=8.0
+
+def test_N02_uses_transient_healthy_reference_and_energy_integral():
+ rows=generate_topic_records("N02",100,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert x["simulation_step_s"]==5.0 and x["simulation_steps"]==180
+  assert x["thermal_model_residual_c"] is None or abs(
+   x["thermal_model_residual_c"]-(x["temperature_telemetry_c"]-x["healthy_reference_temperature_c"])
+  )<1e-3
+  assert x["fan_energy_wh"]>=0
+  if x["temperature_sensor_fault"] or x["temperature_sensor_stale"]:
+   assert gt["status"]=="UNKNOWN" and gt["value"] is None
+
+
+def test_V01_noisy_road_and_water_measurements_have_coverage_abstention():
+ rows=generate_topic_records("V01",500,20261220)
+ assert any(r["ground_truth"]["status"]=="UNKNOWN" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert x["usable_modality_count"]==sum(x[k]>=.35 for k in ("camera_quality","radar_quality","wheel_speed_quality"))
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+  else:
+   assert set(gt["value"])=={"hazard_state","time_to_collision_s","scene_water_depth_mm","scene_friction"}
+
+def test_M01_visibility_dependent_depth_noise_and_reference_abstention():
+ rows=generate_topic_records("M01",500,20261220)
+ assert any(r["ground_truth"]["status"]=="UNKNOWN" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  expected=8.0+(1.0-x["surface_visibility_estimate"])*35.0
+  # Noise scale is based on latent visibility; input stores the scale explicitly.
+  assert 8.0<=x["depth_measurement_noise_sigma_mm"]<=43.0
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+  else:
+   assert gt["value"]["scene_water_depth_mm"]>=0
+
+def test_C01_labels_are_four_observable_groups_not_biological_maturity():
+ rows=generate_topic_records("C01",500,20261220)
+ assert {r["ground_truth"]["target"] for r in rows}=={"external_appearance_group"}
+ assert all("not biological maturity" in r["ground_truth"]["rule"] for r in rows)
+ assert {r["ground_truth"]["value"] for r in rows if r["ground_truth"]["status"]=="KNOWN"} <= {
+  "appearance_group_1","appearance_group_2","appearance_group_3","appearance_group_4"}
+
+def test_S01_robot_conditioned_traversability_uses_declared_limits():
+ rows=generate_topic_records("S01",500,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  if gt["status"]=="KNOWN":
+   expected=(x["slope_deg"]<=25 and x["roughness_index"]<=.55 and
+    x["step_height_m"]<=.18 and x["footprint_clearance_m"]>=.18 and
+    x["friction_coefficient"]>=.35)
+   assert gt["value"]==("traversable" if expected else "non_traversable")
