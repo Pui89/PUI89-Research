@@ -32,7 +32,7 @@
       "required": ["world_frame_id", "units", "handedness"],
       "properties": {
         "world_frame_id": { "type": "string" },
-        "units": { "type": "string", "const": "metre" },
+        "units": { "type": "string", "enum": ["metre", "pixel"] },
         "handedness": { "type": "string", "enum": ["right", "left"] },
         "axis_convention": { "type": "string" }
       },
