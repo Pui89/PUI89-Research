@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pui89.github.io/schemas/ai-home-synthetic-4d-sample.schema.json",
+  "title": "PUI89 AI HOME Synthetic 4D Sample Manifest",
+  "description": "Metadata contract for synthetic residential image/video and 3D/4D ground truth. This schema does not generate data or certify physical conditions.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_id",
+    "sequence_id",
+    "scene_id",
+    "frame_index",
+    "timestamp_s",
+    "simulation_step",
+    "coordinate_frame",
+    "camera",
+    "generator",
+    "artifacts",
+    "ground_truth",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "sample_id": { "type": "string", "minLength": 1 },
+    "sequence_id": { "type": "string", "minLength": 1 },
+    "scene_id": { "type": "string", "minLength": 1 },
+    "frame_index": { "type": "integer", "minimum": 0 },
+    "timestamp_s": { "type": "number", "minimum": 0 },
+    "simulation_step": { "type": "integer", "minimum": 0 },
+    "coordinate_frame": {
+      "type": "object",
+      "required": ["world_frame_id", "units", "handedness"],
+      "properties": {
+        "world_frame_id": { "type": "string" },
+        "units": { "type": "string", "const": "metre" },
+        "handedness": { "type": "string", "enum": ["right", "left"] },
+        "axis_convention": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "required": ["intrinsics", "camera_to_world"],
+      "properties": {
+        "intrinsics": {
+          "type": "object",
+          "required": ["fx", "fy", "cx", "cy", "width", "height"],
+          "properties": {
+            "fx": { "type": "number", "exclusiveMinimum": 0 },
+            "fy": { "type": "number", "exclusiveMinimum": 0 },
+            "cx": { "type": "number" },
+            "cy": { "type": "number" },
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 },
+            "distortion": { "type": "array", "items": { "type": "number" } }
+          },
+          "additionalProperties": false
+        },
+        "camera_to_world": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "number" }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version", "seed", "parameter_manifest"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "seed": { "type": "integer" },
+        "parameter_manifest": { "type": "string" },
+        "renderer": { "type": "string" },
+        "simulator": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["rgb"],
+      "properties": {
+        "rgb": { "$ref": "#/$defs/fileArtifact" },
+        "depth": { "$ref": "#/$defs/fileArtifact" },
+        "normal": { "$ref": "#/$defs/fileArtifact" },
+        "semantic_mask": { "$ref": "#/$defs/fileArtifact" },
+        "instance_mask": { "$ref": "#/$defs/fileArtifact" },
+        "surface_id_map": { "$ref": "#/$defs/fileArtifact" },
+        "optical_flow": { "$ref": "#/$defs/fileArtifact" },
+        "point_cloud": { "$ref": "#/$defs/fileArtifact" },
+        "mesh": { "$ref": "#/$defs/fileArtifact" }
+      },
+      "additionalProperties": false
+    },
+    "ground_truth": {
+      "type": "object",
+      "required": ["visibility_state", "events"],
+      "properties": {
+        "visibility_state": {
+          "type": "string",
+          "enum": ["VISIBLE", "PARTIAL", "OCCLUDED", "OUT_OF_VIEW", "UNKNOWN"]
+        },
+        "crack_geometry": { "$ref": "#/$defs/targetState" },
+        "mould_appearance": { "$ref": "#/$defs/targetState" },
+        "moisture_condensation": { "$ref": "#/$defs/targetState" },
+        "water_leak": { "$ref": "#/$defs/targetState" },
+        "vibration": { "$ref": "#/$defs/targetState" },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_type", "asset_rights_review", "sha256_manifest"],
+      "properties": {
+        "source_type": { "type": "string", "const": "SYNTHETIC" },
+        "asset_rights_review": {
+          "type": "string",
+          "enum": ["PASS", "PENDING", "REJECT"]
+        },
+        "sha256_manifest": { "type": "string" },
+        "third_party_assets": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "split": {
+      "type": "string",
+      "enum": ["TRAIN", "VALIDATION", "TEST", "WITHHELD_OPEN_SET"]
+    }
+  },
+  "$defs": {
+    "fileArtifact": {
+      "type": "object",
+      "required": ["path", "sha256", "format"],
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "format": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "units": { "type": "string" },
+        "invalid_mask_path": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "targetState": {
+      "type": "object",
+      "required": ["state", "source"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["PRESENT", "ABSENT", "PARTIAL", "UNKNOWN"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["SIMULATOR_STATE", "GEOMETRY", "PHYSICS", "RENDERER_METADATA", "SENSOR_SIMULATOR"]
+        },
+        "mask_path": { "type": "string" },
+        "geometry_path": { "type": "string" },
+        "parameters": { "type": "object" },
+        "units": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": ["event_id", "event_type", "start_s", "end_s", "affected_surface_ids", "ground_truth_source"],
+      "properties": {
+        "event_id": { "type": "string" },
+        "event_type": {
+          "type": "string",
+          "enum": ["CRACK_CHANGE", "MOULD_LIKE_APPEARANCE", "MOISTURE_CHANGE", "WATER_LEAK", "VIBRATION", "CAMERA_MOTION", "LIGHTING_CHANGE", "SENSOR_FAULT", "WITHHELD_NOVEL_EVENT"]
+        },
+        "start_s": { "type": "number", "minimum": 0 },
+        "end_s": { "type": "number", "minimum": 0 },
+        "affected_surface_ids": { "type": "array", "items": { "type": "string" } },
+        "magnitude": { "type": ["number", "null"] },
+        "magnitude_units": { "type": ["string", "null"] },
+        "confounders": { "type": "array", "items": { "type": "string" } },
+        "ground_truth_source": {
+          "type": "string",
+          "enum": ["SIMULATOR_STATE", "GEOMETRY", "PHYSICS", "RENDERER_METADATA", "SENSOR_SIMULATOR"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
