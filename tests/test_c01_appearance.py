@@ -19,7 +19,10 @@ def test_scene_generation_is_deterministic_and_image_aligned():
  assert rgb.startswith(b"P6\n96 96\n255\n")
  assert mask.startswith(b"P5\n96 96\n255\n")
  assert len(rgb)>96*96*3 and len(mask)>96*96
- assert rgb.count(b"\n") == 3 and mask.count(b"\n") == 3
+ assert rgb.split(b"\n",3)[:3] == [b"P6", b"96 96", b"255"]
+ assert mask.split(b"\n",3)[:3] == [b"P5", b"96 96", b"255"]
+ assert len(rgb.split(b"\n",3)[3]) == 96*96*3
+ assert len(mask.split(b"\n",3)[3]) == 96*96
 
 def test_dataset_has_hashes_family_splits_and_zero_human_labels(tmp_path):
  result=generate_c01_dataset(80,8901,tmp_path)
