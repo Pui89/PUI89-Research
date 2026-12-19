@@ -1,7 +1,7 @@
 # Multilayer Natural-Rubber Interface Demo — Synthetic Protocol
 
 **Date:** 2026-12-19  
-**Status:** IMPLEMENTED AS A SIMULATION CANDIDATE; TESTING PENDING  
+**Status:** IMPLEMENTED; 5/5 LOCAL UNIT TESTS PASS  
 **Evidence:** SYNTHETIC ONLY. No Thai natural-rubber specimen has been measured.
 
 ## Purpose
@@ -16,13 +16,20 @@ A lumped mass chain is driven by sinusoidal base acceleration. Each rubber layer
 
 The payload is represented as a terminal mass connected to the final layer by a separate mount spring/damper. The equations are integrated with fixed-step fourth-order Runge–Kutta. The reported primary metric is steady-window payload/base acceleration RMS transmissibility.
 
-## Scenarios
-1. Rigid reference (payload acceleration equals imposed base acceleration).
-2. Single-layer compliant interface.
-3. Three-layer concept: firmer outer layer, medium middle layer, softer inner layer.
-4. Density scale sweep: 0.75x, 1.00x and 1.25x while keeping the other illustrative parameters fixed.
+## Scenarios and numerical results
 
-All numerical defaults are placeholders chosen for a reproducible demonstration. They are not measured density, modulus, damping or engineering recommendations for Thai natural rubber. The density sweep also changes the derived damping coefficient through the Kelvin–Voigt damping-ratio relationship; interpret the sweep as a coupled model sensitivity, not an isolated causal estimate of density.
+Default illustrative excitation: 8 Hz sinusoidal base acceleration, 1.0 m/s² amplitude, 5 seconds, 5,000 Hz sample rate. The density scale sweep is 0.75x, 1.00x and 1.25x. The rigid reference has transmissibility 1.0000. Results:
+
+| Scenario | Density scale | RMS transmissibility |
+|---|---:|---:|
+| Single layer | 0.75x | 2.0408 |
+| Single layer | 1.00x | 2.0413 |
+| Single layer | 1.25x | 2.0417 |
+| Three-layer hybrid | 0.75x | 2.0757 |
+| Three-layer hybrid | 1.00x | 2.0777 |
+| Three-layer hybrid | 1.25x | 2.0798 |
+
+**Interpretation:** in this particular illustrative parameterization at 8 Hz, both compliant designs transmit more payload acceleration than the rigid reference. The three-layer stack is not automatically better; this is a useful negative demonstration that softness or additional layers do not guarantee vibration isolation. Density changes produce only small differences in this chosen setup. These values are simulation outputs, not measured material performance or a universal conclusion.
 
 ## Reproducibility
 Run with the Python standard library only:
@@ -30,7 +37,11 @@ Run with the Python standard library only:
 Tests:
 `python -m unittest discover -s research/simulations -p 'test_rubber_multilayer_demo.py' -v`
 
+Local verification on 2026-12-19: **5/5 tests passed**. The simulation produced 9 scenario rows (3 density multipliers × rigid/single/three-layer cases). No GitHub Actions workflow was added or run.
+
 ## Interpretation limits
+- All layer density, modulus and damping defaults are illustrative placeholders, not measured Thai natural-rubber properties.
+- The density sweep holds modulus and damping ratio fixed; because the damping coefficient is derived from the damping ratio and reduced mass, this is a coupled model sensitivity, not a perfectly isolated causal estimate of density.
 - A lower transmissibility in this model does not prove impact protection, durability, fire resistance, thermal insulation, water resistance or product safety.
 - Sinusoidal steady-state vibration is not a drop/impact test. Impact requires a separate transient excitation and validated contact model.
 - No AI model is trained. This is a physics-based simulation scaffold, not an AI result.
