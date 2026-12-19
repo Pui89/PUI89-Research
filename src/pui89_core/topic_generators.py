@@ -75,48 +75,60 @@ def _scenario(c,r):
   return {"simulator_hazard_state":latent,"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
-  orientation=r.uniform(-90,90); ax=r.uniform(-3,3); ay=r.uniform(-3,3); az=r.uniform(-3,3)
-  impulse=r.uniform(0,18) if event in ("set_down","impact") else r.uniform(0,1.5)
-  contact=event in ("set_down","impact"); t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
+  t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
+  ax=ay=az=0.0; omega=0.0; impulse=0.0; contact=False
+  if event=="pickup":
+   orientation=r.uniform(-65,-20); az=r.uniform(1.0,3.0); omega=r.uniform(.2,1.5)
+  elif event=="set_down":
+   orientation=r.uniform(-12,12); az=r.uniform(-5,-1); impulse=r.uniform(2,9); contact=True
+  elif event=="impact":
+   orientation=r.uniform(-25,25); ax=r.uniform(-2,2); ay=r.uniform(-2,2); az=r.uniform(-8,-2); impulse=r.uniform(8,18); contact=True
+  elif event=="tilt":
+   orientation=r.choice((-1,1))*r.uniform(25,80); omega=r.uniform(1.0,4.0)
+  elif event=="rolling":
+   orientation=r.uniform(-8,8); ax=r.uniform(-.8,.8); ay=r.uniform(-.8,.8); omega=r.uniform(.1,.8)
+  else:
+   orientation=r.uniform(-2,2); ax=r.uniform(-.08,.08); ay=r.uniform(-.08,.08); az=r.uniform(-.08,.08); omega=r.uniform(0,.05)
+  accel=[_r(ax,4),_r(ay,4),_r(az,4)]
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
-  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":[_r(ax,4),_r(ay,4),_r(az,4)],"imu_angular_speed_rad_s":_r(r.uniform(0,8),4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4),"simulator_event_state":event,"peak_impact_exposure_index":_r(peak,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_state_contact_events_and_time_aligned_inertial_measurements","rule":"event label from simulator state; impact exposure from contact impulse and payload; impact is not proof of damage"}
+  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4),"simulator_event_state":event,"peak_impact_exposure_index":_r(peak,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
  if c=="N02":
   # Simplified lumped thermal RC simulator. Ground truth comes only from injected
   # simulator parameters/state; this is not a validated hardware thermal model.
   ambient=r.uniform(20,40); workload=r.uniform(3,18); battery=r.uniform(35,95)
-  dt=1.0; steps=90; cth=1800.0
+  dt=5.0; steps=180; cth=1800.0
   baseline_rth=r.uniform(.65,1.05)
   degradation=r.choice(("healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"))
   severity=r.uniform(1.25,2.0) if degradation!="healthy" else 1.0
   rth=baseline_rth*(severity if degradation=="heatsink_resistance_increase" else 1.0)
   fan_efficiency=(1.0/severity) if degradation=="fan_efficiency_loss" else 1.0
   airflow_factor=(1.0/severity) if degradation=="airflow_obstruction" else 1.0
-  temp=ambient+2.0; fan_rpm=0.0; fan_power=0.0; samples=[]
+  temp=ambient+2.0; healthy_ref_temp=ambient+2.0; fan_rpm=0.0; fan_power=0.0; samples=[]
   for step in range(steps):
-   # Policy uses measured temperature only; the simulator retains true state.
+   # Same observed fan command drives the degraded and healthy-reference trajectories.
    fan_rpm=0.0 if temp<48 else min(4200.0,900.0+(temp-48.0)*115.0)
    fan_power=0.0 if fan_rpm==0 else .7+2.3*(fan_rpm/4200.0)**2
    fan_gain=(fan_rpm/4200.0)*.55*fan_efficiency*airflow_factor
    g_total=(1.0/rth)+fan_gain
    heat_out=max(0.0,(temp-ambient)*g_total)
    temp += ((workload-heat_out)/cth)*dt
-   # Synthetic telemetry noise and a deterministic stale/fault injection.
+   healthy_gain=(fan_rpm/4200.0)*.55
+   healthy_g=(1.0/baseline_rth)+healthy_gain
+   healthy_heat_out=max(0.0,(healthy_ref_temp-ambient)*healthy_g)
+   healthy_ref_temp += ((workload-healthy_heat_out)/cth)*dt
    measured=temp+r.uniform(-.18,.18)
-   samples.append((measured,fan_rpm,fan_power,temp))
+   samples.append((measured,fan_rpm,fan_power,temp,healthy_ref_temp))
   sensor_fault=r.random()<.08
   stale_sensor=r.random()<.05
-  final_measured,fan_rpm,fan_power,true_temp=samples[-1]
+  final_measured,fan_rpm,fan_power,true_temp,predicted_temp=samples[-1]
   if stale_sensor: final_measured=samples[-12][0]
   if sensor_fault: final_measured=None
-  # Healthy reference predicts equilibrium under the declared final fan state.
-  ref_g=(1.0/baseline_rth)+(fan_rpm/4200.0)*.55
-  predicted_temp=ambient+workload/max(ref_g,1e-6)
   residual=None if final_measured is None else _r(final_measured-predicted_temp,4)
   enough=not sensor_fault and not stale_sensor
-  detected=(residual is not None and residual>2.0)
+  detected=(residual is not None and residual>1.0)
   energy_wh=_r(sum(x[2] for x in samples)*dt/3600.0,6)
   return {"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
-   "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,
+   "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,"simulation_step_s":dt,"simulation_steps":steps,"healthy_reference_temperature_c":_r(predicted_temp,4),
    "healthy_thermal_resistance_k_per_w":_r(baseline_rth,4),
    "simulator_thermal_resistance_k_per_w":_r(rth,4),
    "cooling_degradation_injected":degradation,"degradation_severity":_r(severity,4),
@@ -131,7 +143,7 @@ def _scenario(c,r):
     "thermal_limit_exceeded":true_temp>=75.0} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
    "source":"known_lumped_thermal_rc_simulator_parameters_state_and_injected_sensor_faults",
-   "rule":"compare measured temperature with healthy-reference RC estimate; residual>2C flags cooling degradation; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
+   "rule":"compare measured transient temperature with a healthy-reference RC trajectory driven by the same fan command; residual>1C flags cooling degradation; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); ttc=dist/max(speed,.1); water=r.uniform(0,900); mu=r.uniform(.1,.9); known=r.random()>.03; hazard=ttc<3 or water>300 or mu<.25
   return {"hazard_distance_m":_r(dist,3),"ego_speed_mps":_r(speed,3),"time_to_collision_s":_r(ttc,4),"water_depth_mm":_r(water,2),"road_friction":_r(mu),"track_sequence_known":known},{"target":"temporal_road_hazard_state","value":("hazard" if hazard else "no_declared_hazard") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_trajectory_road_and_water_geometry","rule":"ttc<3s_or_water_depth>300mm_or_friction<0.25"}
