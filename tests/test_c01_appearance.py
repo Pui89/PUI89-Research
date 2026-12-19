@@ -16,14 +16,16 @@ def test_scene_generation_is_deterministic_and_image_aligned():
  a=_scene(8901,3); b=_scene(8901,3)
  assert a==b
  rgb,mask=render_coconut(a,8901,3)
- assert rgb.startswith(b"P6\\n96 96\\n255\\n")
- assert mask.startswith(b"P5\\n96 96\\n255\\n")
+ assert rgb.startswith(b"P6\n96 96\n255\n")
+ assert mask.startswith(b"P5\n96 96\n255\n")
  assert len(rgb)>96*96*3 and len(mask)>96*96
+ assert rgb.count(b"\\n") == 3 and mask.count(b"\\n") == 3
 
 def test_dataset_has_hashes_family_splits_and_zero_human_labels(tmp_path):
  result=generate_c01_dataset(80,8901,tmp_path)
  manifest=json.loads(Path(result["manifest"]).read_text())
  assert manifest["topic_code"]=="C01"
+ assert Path(result["manifest"]).read_bytes().endswith(b"\\n")
  assert manifest["training_authorized"] is False
  assert manifest["split_unit"]=="family_id"
  assert sum(manifest["split_counts"].values())==len({x["family_id"] for x in manifest["samples"]})
