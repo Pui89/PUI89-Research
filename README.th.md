@@ -155,23 +155,24 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ทะเบียนนี้ยังไม่มีภาพ/วิดีโอที่จัดหามาแล้ว ต้องตรวจสิทธิ์เชิงพาณิชย์และ ML, ประเทศต้นกำเนิด/การควบคุมที่ไม่ใช่จีน, Privacy, SHA-256 และหลักฐาน Annotation/Split แยกทุก Asset ก่อนใช้งาน
 
-## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 11 เรื่อง (6 ผลิตภัณฑ์)
+## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 12 เรื่อง (6 ผลิตภัณฑ์)
 
-ทะเบียนนี้ยึด [Canonical 11-Topic Registry](docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) เป็นแหล่งข้อมูลหลัก โดย AI NOMAD มีหัวข้อที่ใช้งานอยู่เพียง N01\n\n| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
+ทะเบียนนี้ยึด [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) เป็นแหล่งข้อมูลหลัก โดย AI NOMAD มี N01 และ N02 (หัวข้อใหม่ที่เสนอเพื่อคัดกรองความใหม่)\n\n| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
 |---|---|---|
-| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features |
-| C02 | Coconut Harvest AI | Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization |
-| S01 | PUI89 Sentinel | Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots |
-| S02 | PUI89 Sentinel | Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection |
-| H01 | AI HOME | Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas |
-| H02 | AI HOME | Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions |
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
 | N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
-| V01 | PUI89 AI Global SUV | Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence |
-| V02 | PUI89 AI Global SUV | ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings |
-| M01 | PUI89 AI Step-Through Scooter | Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment |
-| M02 | PUI89 AI Step-Through Scooter | Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | PUI89 AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | PUI89 AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
-**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ AI NOMAD มี N01 เป็นหัวข้อวิจัยที่ใช้งานอยู่เพียงหัวข้อเดียว
+**หมายเหตุเรื่องชื่อ:** C01 ใช้ชื่อฉบับปรับปรุงตามกรอบภาษาไทยล่าสุด ซึ่งกำหนดการจำแนกจากลักษณะปรากฏและข้อมูลตามเวลา โดยไม่ใช้ Human Annotation และไม่อ้างว่าเป็นความสุกทางชีวภาพ AI NOMAD มี N01 และ N02 โดย N02 ยังอยู่ในสถานะเสนอเพื่อคัดกรองความใหม่
 
 ชื่อหัวข้อเป็นชื่ออ้างอิงของ candidate studies ไม่ใช่หลักฐานว่ามีการส่งหัวข้อทั้งหมดให้นักวิชาการแล้ว และไม่ใช่การยืนยันความใหม่ ผลทดลอง หรือความพร้อมตีพิมพ์ Q1
 
@@ -196,18 +197,18 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ## แผนแม่บทการยกระดับระบบ 2027–2028
 
-- [แผนยกระดับระบบผลิตภัณฑ์ 6 รายการ × งานวิจัย 11 หัวข้อ](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.th.md)
+- [แผนยกระดับระบบผลิตภัณฑ์ 6 รายการ × งานวิจัย 12 หัวข้อ](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.th.md)
 - [ฉบับภาษาอังกฤษ](docs/PUI89_SIX_PRODUCT_TWELVE_TOPIC_SYSTEM_UPGRADE_MASTER_PLAN_2027_2028.md)
 
 แผนที่เสนอนี้เชื่อมโยงระบบวิศวกรรมร่วม 12 ระบบกับผลิตภัณฑ์ active ทั้ง 6 รายการและหัวข้องานวิจัย 12 หัวข้อ พร้อมอินเทอร์เฟซ เกณฑ์การประเมิน ตัวชี้วัด และข้อกำกับ ไม่ใช่การกล่าวอ้างว่า Implement แล้ว มีความใหม่ทางวิชาการ ผ่านการ Validate หรือได้รับการตอบรับ Q1
 
 
-## มาตรฐาน Automatic Label Generation สำหรับงานวิจัย 11 หัวข้อ
+## มาตรฐาน Automatic Label Generation สำหรับงานวิจัย 12 หัวข้อ
 
 - [มาตรฐานและเมทริกซ์ภาษาไทย](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md)
 - [English standard and topic matrix](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
 
-ใช้กับทั้ง 11 หัวข้อ: สร้าง label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction หรือ Pseudo-Labels ใช้เฉพาะค่าจากเซนเซอร์ เรขาคณิตที่สอบเทียบ กฎ deterministic สมการฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้ หากหลักฐานไม่พอให้เป็น UNKNOWN ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง label
+ใช้กับทั้ง 12 หัวข้อ: สร้าง label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction หรือ Pseudo-Labels ใช้เฉพาะค่าจากเซนเซอร์ เรขาคณิตที่สอบเทียบ กฎ deterministic สมการฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้ หากหลักฐานไม่พอให้เป็น UNKNOWN ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง label
 
 ## ทะเบียนช่องว่างหลักและตัวติดตามการดำเนินงาน
 
