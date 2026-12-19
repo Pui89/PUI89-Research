@@ -2,7 +2,7 @@
 
 **Date:** 19 December 2026  
 **Status:** IMPLEMENTED AS A RESEARCH CONTROL DOCUMENT / G1 NOVELTY CLEARANCE: HOLD  
-**Portfolio target:** all 12 registered topic slots across six products; N02 is a proposed thermal-intelligence replacement; canonical adoption is pending the separate registry review.  
+**Portfolio target:** the 12 topics in the canonical registry across six products. N02 is the current proposed thermal-model-residual topic and remains PROPOSED / DOCUMENTED with G1 Novelty HOLD.  
 **Execution mode:** parallel, synthetic-first, zero-cost/local-first; no human annotation and no pseudo-labels.
 
 ## 1. Objective and non-negotiable rule
@@ -24,19 +24,19 @@ Use the canonical topic IDs and working titles in `PUI89_CANONICAL_12_TOPIC_REGI
 | H01 | AI HOME | Identity-free occupancy estimation | Can occupancy be estimated without identity features or persistent identifiers while retaining calibrated performance under occlusion, sensor sparsity and household layout changes? |
 | H02 | AI HOME | Sensor-fault-aware multimodal hazard evidence assessment | Does explicit three-state evidence handling (hazard / supported no-hazard / UNKNOWN) under sensor faults and modality contradiction improve risk–coverage over fusion systems that force a binary decision? |
 | N01 | AI NOMAD | Luggage handling-event reconstruction from multimodal sensors | Does pose-compensated, contact-aware event reconstruction quantify handling exposure across payload/orientation changes better than inertial-only activity recognition? |
-| N02* | AI NOMAD | Thermal-model residual-based detection of cooling degradation and energy-aware control in mobile Edge-AI luggage | Can a thermal model conditioned on workload and ambient state distinguish cooling degradation from normal thermal variation, and can the diagnosis improve energy/temperature trade-offs over established control baselines? |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage | Can a thermal model conditioned on workload and ambient state distinguish cooling degradation from normal thermal variation, and can the diagnosis improve energy/temperature trade-offs over established control baselines? |
 | V01 | AI Global SUV | Road and water-hazard perception in adverse conditions | Does joint road/water geometry with calibrated uncertainty improve hazard perception under visibility/weather shifts over single-frame object/semantic baselines? |
 | V02 | AI Global SUV | Asynchronous multimodal risk estimation with fault-aware abstention | Does explicit timestamp uncertainty, sensor disagreement and abstention improve risk calibration when modalities are asynchronous or faulty? |
 | M01 | Step-Through Scooter | Rider-view floodwater depth and two-wheel hazard assessment | Does rider-view geometry and vehicle-specific hazard envelope improve depth/risk estimation over generic flood segmentation or monocular depth? |
 | M02 | Step-Through Scooter | Physics-guided two-wheel stability anomaly detection under sensor faults | Can physics-consistent counterfactual disturbances separate road excitation, instability and sensor faults more reliably than generic IMU anomaly detection? |
 
-`*N02 is a proposed replacement candidate pending the registry change in PR #266.` The former motion-compensated environmental-hazard-attribution candidate is superseded. The proposed N02 scope is thermal-model residual diagnosis of cooling degradation plus energy-aware supervisory fan/load control for mobile Edge-AI luggage. N02 remains a candidate for screening only; G1 is HOLD / NOT ESTABLISHED. Thermal modelling, residual-based fault diagnosis, fan control and smart-luggage cooling have adjacent prior art. A full-text literature comparison and official claim-level patent review are required. Do not mark Novelty PASS or begin implementation/training until the scope is approved and the differentiating claim survives review.
+N02 is the current proposed thermal-model-residual scope in the canonical registry. It remains a candidate for screening only; G1 is HOLD / NOT ESTABLISHED. Thermal modelling, residual-based fault diagnosis, fan control and smart-luggage cooling have adjacent prior art. A full-text literature comparison and official claim-level patent review are required. Do not mark Novelty PASS or begin implementation/training until the differentiating claim survives review.
 
 
 
-### N02 — AI NOMAD thermal-model residual diagnosis (candidate update)
+### N02 — AI NOMAD thermal-model residual diagnosis
 
-**Candidate title:** Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage.
+**Canonical proposed title:** Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage.
 
 **Candidate claim to test:** A workload- and ambient-conditioned thermal response model may help distinguish cooling-path degradation from normal workload/ambient temperature changes; the diagnostic may then inform energy-aware supervisory fan-speed and compute-load control.
 
@@ -151,7 +151,7 @@ No topic skips a gate. A G1 PASS is not a guarantee of acceptance or a Q1 public
 **Wave A — start first (strong simulator/automatic-GT fit):** S02, N01, M02, V02, H02.  
 **Wave B — geometry/perception:** C02, S01, V01, M01.  
 **Wave C — appearance/privacy:** C01, H01.  
-**Wave A candidate extension:** N02 enters G1 literature/patent screening after the proposed registry update is approved; it remains HOLD until claim-level comparison establishes a defensible distinction.
+**Wave A candidate extension:** N02 is included in G1 literature/patent screening under the canonical registry; it remains HOLD until claim-level comparison establishes a defensible distinction.
 
 All waves may perform literature and patent discovery in parallel. Implementation priority does not change novelty status. Select the first manuscript only after G1 and G2 evidence, not by product preference.
 
@@ -166,7 +166,7 @@ All waves may perform literature and patent discovery in parallel. Implementatio
 | H01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | H02 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | N01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
-| N02* | Proposed thermal scope; registry approval pending PR #266 | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD / NOT ESTABLISHED |
+| N02 | Canonical proposed thermal scope; novelty review pending | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD / NOT ESTABLISHED |
 | V01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | V02 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | M01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
