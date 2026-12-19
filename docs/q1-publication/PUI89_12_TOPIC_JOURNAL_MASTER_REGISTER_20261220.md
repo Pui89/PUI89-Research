@@ -154,3 +154,63 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 - Elsevier, [Journal Finder guidance](https://www.elsevier.support/publishing/answer/how-can-i-find-the-right-journal-for-my-paper-in-journal-finder). Journal Finder suggests scope matches; it does not guarantee acceptance.
 
 **Maintenance:** Update this register when official metrics, indexing, author instructions, fee schedules or editorial statistics change. Preserve prior values with dates rather than overwriting the audit trail.
+
+
+## 10. C01 live journal audit — 20 December 2026
+
+**Topic:** C01 — Automatic Coconut Appearance-Group Classification under Visual Variations  
+**Audit status:** INITIAL SCREEN COMPLETE / FINAL SELECTION HOLD  
+**Scope of this pass:** Two candidate journals; this is not a full systematic journal search.
+
+### Candidate A — Computers and Electronics in Agriculture (Elsevier)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official Elsevier journal description explicitly includes AI, sensors, machine vision, robotics and simulation in agricultural production. It specifically cautions that applying existing technology to a new crop for the first time is not sufficient innovation; authors are expected to advance the state of the art and should not rely only on previously published datasets for preliminary prototyping. | **CONDITIONAL** — strong topical fit, but C01 needs a defensible methodological contribution and rigorous evidence beyond a coconut-only application. |
+| JCR | Elsevier Shop currently lists Impact Factor 10.3 and 5-year IF 10.7. A secondary WoS journal directory reports SCIE categories Agriculture, Multidisciplinary and Computer Science, Interdisciplinary Applications, but the current category-specific rank/quartile was not verified inside JCR. | **HOLD** — JCR Q1 not yet officially confirmed by category/rank. |
+| Scopus | SCImago reports 2025 SJR 2.165 and Q1, including rank 4/537 in Animal Science and Zoology. This is SJR/SCImago evidence, not the official Scopus CiteScore quartile record. | **HOLD** — obtain current Scopus Sources category, CiteScore, percentile and rank. |
+| Standing | SCImago 2025 rank 4/537 in Animal Science and Zoology; useful contextual evidence but not a substitute for relevant JCR/Scopus ranks in Computer Science Applications, Agronomy or Horticulture. | **CONDITIONAL** — strong agricultural standing; relevant category comparison incomplete. |
+| $0 route | Elsevier lists subscription options and an OA APC ($3,680 on the journal page captured in this audit). This supports investigating a subscription route, but the complete current Guide for Authors / fee schedule has not yet been checked for mandatory page, color or other charges. | **HOLD** — $0 mandatory-author-cost PASS not established. Do not assume subscription automatically means no charges. |
+| Speed | The journal's official Elsevier page reports 126 days review time, 13 days acceptance-to-publication and 156 days submission-to-acceptance in the captured listing. These are publisher-reported averages, not guarantees; the page's metric snapshot should be archived and rechecked before submission. | **CONDITIONAL** — quantified publisher-reported timeline; not a guarantee and not evidence of rapid acceptance. |
+| Eight-page fit | Current author-instruction page limit and whether references count were not verified in this pass. | **HOLD** |
+| Integrity / indexing | Publisher is Elsevier; current SCIE and Scopus source status still require direct database verification. | **HOLD** |
+
+**Interim assessment:** Best current topical-fit lead for C01, but not selected. It becomes a credible primary candidate only if C01 delivers an investigator-developed methodological contribution, uses controlled/reproducible data and passes the remaining JCR, Scopus, fee and page-limit checks.
+
+### Candidate B — IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official journal scope covers computer vision, image understanding, pattern analysis and machine learning for pattern analysis. | **CONDITIONAL** — excellent general vision fit if C01's contribution is broadly methodological, not crop-specific application only. |
+| JCR | Secondary journal profile reports 2026 JIF 20.4 and Q1; official IEEE Computer Society confirms TPAMI among its leading 2026 JIF journals. The current Clarivate category-specific JCR rank was not directly verified. | **HOLD** — confirm category/rank in JCR. |
+| Scopus | SCImago reports 2025 SJR 4.829 and Q1, rank 1/209 in Computational Theory and Mathematics. This does not replace the official Scopus CiteScore record. | **HOLD** — verify official Scopus Sources category and metrics. |
+| Standing | SCImago reports Q1 and a very high field standing; secondary profile lists JCR Q1. | **CONDITIONAL** — high-standing candidate; direct database confirmation still required. |
+| $0 route | IEEE Computer Society says its hybrid journals allow traditional publication without OA payment. It also imposes a mandatory overlength page charge of $220 per page beyond the regular 12-formatted-page limit; color is free online, while print color is optional and charged. | **CONDITIONAL** — a $0 route may be possible if the traditional route is available and the final paper stays within the journal's regular limit with online color only. Exact TPAMI article-type page rules must be confirmed. |
+| Speed | A secondary source reports a review process of approximately six months; no current official TPAMI acceptance-time statistic was verified. | **HOLD** — speed not sufficiently verified; likely not the speed-led option. |
+| Eight-page fit | The PUI89 target is eight final typeset pages. TPAMI's regular-paper policy and IEEE Computer Society's 12-page overlength threshold do not establish that a complete C01 regular paper can fit in eight pages. | **HOLD** — likely format mismatch unless the study is genuinely concise; do not omit essential evidence. |
+| Integrity / indexing | IEEE Computer Society publisher policy is available; current SCIE and Scopus records still require direct database verification. | **HOLD** |
+
+**Interim assessment:** Prestigious stretch candidate for a genuinely generalizable computer-vision contribution. Not selected as primary or backup. The eight-page constraint and unverified speed are material disadvantages.
+
+### C01 outcome after initial live screen
+
+| Candidate | Scope | JCR Q1 | Scopus Q1 | $0 route | Speed | 8-page fit | Overall |
+|---|---|---|---|---|---|---|---|
+| Computers and Electronics in Agriculture | CONDITIONAL | HOLD | HOLD | HOLD | CONDITIONAL | HOLD | **HOLD** |
+| IEEE TPAMI | CONDITIONAL | HOLD | HOLD | CONDITIONAL | HOLD | HOLD | **HOLD** |
+
+**C01 primary journal:** NOT SELECTED  
+**C01 backup journal:** NOT SELECTED  
+**Reason:** Neither candidate has yet passed all mandatory gates. No unsupported PASS is assigned.
+
+### Sources consulted for this C01 pass
+
+- Elsevier, [Computers and Electronics in Agriculture — official journal page, scope, APC and reported timelines](https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture).
+- Elsevier Shop, [Computers and Electronics in Agriculture — subscription options and journal metrics](https://shop.elsevier.com/journals/computers-and-electronics-in-agriculture/0168-1699).
+- SCImago, [Computers and Electronics in Agriculture — 2025 SJR/category ranking](https://www.scimagojr.com/journalsearch.php?q=30441&tip=sid).
+- IEEE Computer Society, [Author resources — traditional publication and mandatory overlength charges](https://www.computer.org/publications/author-resources).
+- IEEE Author Center, [Potential article processing charges, page length and color printing](https://journals.ieeeauthorcenter.ieee.org/your-role-in-article-production/about-potential-article-processing-charges/).
+- SCImago, [IEEE TPAMI — 2025 SJR/category ranking](https://www.scimagojr.com/journalsearch.php?q=24254&tip=sid).
+- Clarivate, [JCR quartile methodology](https://supportcenter.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
+
+**Next C01 audit actions:** (1) verify current JCR and Scopus category records directly; (2) retrieve and inspect the full Elsevier Guide for Authors and fee schedule for mandatory charges and page rules; (3) identify at least three recent comparable papers from each viable journal; (4) add a third candidate only if it improves scope, $0 route or eight-page compatibility. Do not select a journal until these checks are complete.
