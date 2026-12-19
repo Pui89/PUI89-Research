@@ -219,3 +219,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 - [ตารางความครอบคลุมภาษาไทย](docs/security/PUI89_CYBERSECURITY_COVERAGE_MATRIX_6X12_20261220.th.md) · [English](docs/security/PUI89_CYBERSECURITY_COVERAGE_MATRIX_6X12_20261220.md)
 - [นโยบายความปลอดภัยของ repository](SECURITY.md)
+
+## การตรวจสอบหลังติดตั้งแพตช์และการกู้คืนจากการบุกรุก
+
+[การประเมินการบุกรุกคงค้างหลังแพตช์](POST_PATCH_COMPROMISE_ASSESSMENT.md) — ตรวจบัญชีผู้ดูแลและช่องทางคงอยู่ หมุนเวียนข้อมูลลับ ตรวจระบบปลายทาง และยืนยันความถูกต้องก่อนคืนระบบใช้งาน เอกสารนี้เป็น baseline; ยังไม่ใช่หลักฐานการทดสอบจริง
