@@ -213,3 +213,9 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 - [English execution tracker](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.md).
 
 เอกสารนี้ต่อยอดจาก Six-Product Gap & Upgrade Register v1.0 ไม่ได้กล่าวอ้างว่างานที่วางแผนไว้ การทดสอบ การฝึกโมเดล prototype หรือการตรวจสอบผลิตภัณฑ์เสร็จสมบูรณ์แล้ว
+
+
+## ความมั่นคงปลอดภัยไซเบอร์ — 6 ผลิตภัณฑ์ × 12 หัวข้อ
+
+- [ตารางความครอบคลุมภาษาไทย](docs/security/PUI89_CYBERSECURITY_COVERAGE_MATRIX_6X12_20261220.th.md) · [English](docs/security/PUI89_CYBERSECURITY_COVERAGE_MATRIX_6X12_20261220.md)
+- [นโยบายความปลอดภัยของ repository](SECURITY.md)
