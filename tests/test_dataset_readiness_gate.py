@@ -15,7 +15,7 @@ def inputs():
         ("a-test", "test", "g3"),
     ]:
         assets.append({
-            "asset_id": asset_id, "source_url": "https://source.example/media",
+            "asset_id": asset_id, "topic_id": "N01", "source_url": "https://source.example/media",
             "rights_holder": "Rights Holder Ltd", "licence_name": "CC BY 4.0",
             "rights_evidence_url": "https://source.example/licence",
             "media_origin_country": "China",
@@ -30,7 +30,7 @@ def inputs():
     manifest = {"assets": assets, "human_annotation_used": False,
                 "manual_correction_used": False, "pseudo_labels_used": False}
     labels = {"records": [{
-        "topic_id": "N01", "ground_truth_source": "simulator_state",
+        "topic_id": "N01", "asset_ids": ["a-train", "a-val", "a-test"], "ground_truth_source": "simulator_state",
         "human_annotation_used": False, "manual_correction_used": False,
         "pseudo_labels_used": False, "unknown_policy": "UNKNOWN",
         "source_ref": "simulator://scene-state-v1",
