@@ -86,3 +86,52 @@ def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
   if gt["status"]=="UNKNOWN":
    assert gt["value"] is None
    assert expected<3 or x["estimate_spread"]>.2
+
+
+def test_C02_targets_stay_inside_calibrated_frustum_and_residual_is_measured():
+ rows=generate_topic_records("C02",500,20261220)
+ for row in rows:
+  x=row["inputs"]
+  assert 0 <= x["target_center_camera_m"][2]
+  for p in x["projected_pixels"]:
+   assert 0 <= p["u_px"] < 1280
+   assert 0 <= p["v_px"] < 720
+  if x["visible_views"]:
+   assert x["reprojection_error_px"] is not None
+   assert x["reprojection_error_px"] < 2.0
+
+def test_S02_matches_canonical_terrain_vs_robot_vibration_attribution():
+ rows=generate_topic_records("S02",300,20261220)
+ assert all(r["ground_truth"]["target"]=="terrain_vibration_vs_robot_anomaly_attribution" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert len(x["terrain_component_simulator_mps2"])==64
+  assert len(x["robot_component_simulator_mps2"])==64
+  assert len(x["measured_chassis_acceleration_mps2"])==64
+  assert gt["status"] in {"KNOWN","UNKNOWN"}
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+  else:
+   rms=(sum(v*v for v in x["robot_component_simulator_mps2"])/64)**.5
+   assert gt["value"]["robot_anomaly"]==("present" if rms>=.18 else "not_injected")
+
+def test_H02_distinct_hazard_modalities_are_not_false_conflicts():
+ rows=generate_topic_records("H02",300,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert x["cross_sensor_conflict"] is False
+  assert gt["status"]=="KNOWN" if x["usable_sensor_count"]>=3 else gt["status"]=="UNKNOWN"
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+
+def test_M02_canonical_two_wheel_fault_aware_stability_target():
+ rows=generate_topic_records("M02",500,20261220)
+ assert all(r["ground_truth"]["target"]=="two_wheel_stability_anomaly_under_sensor_faults" for r in rows)
+ assert {r["inputs"]["sensor_fault_injected"] for r in rows}=={"none","imu_bias","wheel_speed_dropout","friction_mismatch"}
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  if not x["imu_valid"] or not x["wheel_speed_valid"]:
+   assert gt["status"]=="UNKNOWN" and gt["value"] is None
+  else:
+   assert gt["status"]=="KNOWN"
+   assert gt["value"]["yaw_residual_rad_s"] is not None
