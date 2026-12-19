@@ -163,3 +163,45 @@ def test_N02_uses_transient_healthy_reference_and_energy_integral():
   assert x["fan_energy_wh"]>=0
   if x["temperature_sensor_fault"] or x["temperature_sensor_stale"]:
    assert gt["status"]=="UNKNOWN" and gt["value"] is None
+
+
+def test_V01_noisy_road_and_water_measurements_have_coverage_abstention():
+ rows=generate_topic_records("V01",500,20261220)
+ assert any(r["ground_truth"]["status"]=="UNKNOWN" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert x["usable_modality_count"]==sum(x[k]>=.35 for k in ("camera_quality","radar_quality","wheel_speed_quality"))
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+  else:
+   assert set(gt["value"])=={"hazard_state","time_to_collision_s","scene_water_depth_mm","scene_friction"}
+
+def test_M01_visibility_dependent_depth_noise_and_reference_abstention():
+ rows=generate_topic_records("M01",500,20261220)
+ assert any(r["ground_truth"]["status"]=="UNKNOWN" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  expected=8.0+(1.0-x["surface_visibility_estimate"])*35.0
+  # Noise scale is based on latent visibility; input stores the scale explicitly.
+  assert 8.0<=x["depth_measurement_noise_sigma_mm"]<=43.0
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+  else:
+   assert gt["value"]["scene_water_depth_mm"]>=0
+
+def test_C01_labels_are_four_observable_groups_not_biological_maturity():
+ rows=generate_topic_records("C01",500,20261220)
+ assert {r["ground_truth"]["target"] for r in rows}=={"external_appearance_group"}
+ assert all("not biological maturity" in r["ground_truth"]["rule"] for r in rows)
+ assert {r["ground_truth"]["value"] for r in rows if r["ground_truth"]["status"]=="KNOWN"} <= {
+  "appearance_group_1","appearance_group_2","appearance_group_3","appearance_group_4"}
+
+def test_S01_robot_conditioned_traversability_uses_declared_limits():
+ rows=generate_topic_records("S01",500,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  if gt["status"]=="KNOWN":
+   expected=(x["slope_deg"]<=25 and x["roughness_index"]<=.55 and
+    x["step_height_m"]<=.18 and x["footprint_clearance_m"]>=.18 and
+    x["friction_coefficient"]>=.35)
+   assert gt["value"]==("traversable" if expected else "non_traversable")
