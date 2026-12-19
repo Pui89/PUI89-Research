@@ -11,25 +11,47 @@ def _scenario(c,r):
   h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=h/360*.45+s*.30+b*.15+t*.10; known=min(abs(q-z) for z in (.25,.5,.75))>=.012
   return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":_r(q),"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
  if c=="C02":
-  xyz=[_r(r.uniform(-1.7,1.7)),_r(r.uniform(-1.7,1.7)),_r(r.uniform(4,12))]
+  z=_r(r.uniform(4.0,12.0),4)
+  # Keep the synthetic target inside the common calibrated image frustum.
+  x_limit=max(.1,(640.0-30.0)*z/800.0-.45)
+  y_limit=max(.1,(360.0-30.0)*z/800.0)
+  xyz=[_r(r.uniform(-x_limit,x_limit)),_r(r.uniform(-y_limit,y_limit)),z]
   fx=800.0; fy=800.0; cx=640.0; cy=360.0
-  # Four calibrated pinhole views; occlusion is an explicit scene-state variable.
   offsets=(-0.45,-0.15,0.15,0.45)
   occlusion_mask=[r.random()<.35 for _ in offsets]
-  projected=[]
+  projected=[]; residual_sq=[]
   for view,occluded in enumerate(occlusion_mask):
    if not occluded:
     x_cam=xyz[0]-offsets[view]; z_cam=xyz[2]
-    projected.append({"view_id":view,"u_px":_r(fx*x_cam/z_cam+cx,3),"v_px":_r(fy*xyz[1]/z_cam+cy,3),"occluded":False})
-  views=len(projected)
-  err=_r(r.uniform(0,2.5),3); visible=len(projected)>=2; d=_r(sum(v*v for v in xyz)**.5)
-  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True},{"target":"3d_harvest_target_localization","value":{"localization_valid":err<=2,"range_m":d,"center_camera_m":xyz} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_and_calibrated_pinhole_projection","rule":"project known 3D center into each calibrated view; visible in at least two views; reprojection threshold 2px; synthetic projection only"}
+    true_u=fx*x_cam/z_cam+cx; true_v=fy*xyz[1]/z_cam+cy
+    du=r.gauss(0,.35); dv=r.gauss(0,.35)
+    measured_u=_r(true_u+du,3); measured_v=_r(true_v+dv,3)
+    projected.append({"view_id":view,"u_px":measured_u,"v_px":measured_v,"occluded":False})
+    residual_sq.extend((du*du,dv*dv))
+  views=len(projected); visible=views>=2
+  err=_r((sum(residual_sq)/len(residual_sq))**.5,4) if residual_sq else None
+  d=_r(sum(v*v for v in xyz)**.5)
+  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
  if c=="S01":
   s=r.uniform(0,45); rough=r.random(); step=r.uniform(0,.35); clear=r.uniform(0,.45); mu=r.uniform(.1,1); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
   return {"slope_deg":_r(s,3),"roughness_index":_r(rough),"step_height_m":_r(step,3),"footprint_clearance_m":_r(clear,3),"friction_coefficient":_r(mu),"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
  if c=="S02":
-  roll=r.uniform(-35,35); pitch=r.uniform(-30,30); rate=r.uniform(-120,120); margin=r.uniform(-.12,.18); contacts=r.randint(0,4); known=contacts>=2; unstable=abs(roll)>22 or abs(pitch)>20 or abs(rate)>75 or margin<0
-  return {"body_roll_deg":_r(roll,3),"body_pitch_deg":_r(pitch,3),"roll_rate_deg_s":_r(rate,3),"support_margin_m":_r(margin,4),"foot_contacts":contacts,"joint_state_source":"simulator_state"},{"target":"balance_state","value":("balance_loss_risk" if unstable else "stable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"simulator_body_pose_joint_and_contact_state","rule":"thresholded_roll_pitch_rate_and_support_margin_v1"}
+  # Separate terrain-excited chassis vibration from a robot-origin fault using
+  # simulator-known component signals; measurements include noise and dropouts.
+  n=64; dt=.01; terrain_amp=r.uniform(.05,1.2); anomaly_amp=r.choice((0.0,0.0,0.0,r.uniform(.25,1.0)))
+  terrain_hz=r.uniform(3,18); robot_hz=r.uniform(22,45); phase=r.uniform(0,6.283)
+  terrain=[]; robot=[]; measured=[]; valid=[]
+  for i in range(n):
+   t=i*dt
+   tv=terrain_amp*__import__("math").sin(2*3.141592653589793*terrain_hz*t+phase)
+   rv=anomaly_amp*__import__("math").sin(2*3.141592653589793*robot_hz*t)
+   ok=r.random()>.025
+   terrain.append(_r(tv,5)); robot.append(_r(rv,5))
+   measured.append(_r(tv+rv+r.gauss(0,.025),5) if ok else None); valid.append(ok)
+  known=sum(valid)>=int(.8*n)
+  rms_robot=(sum(v*v for v in robot)/n)**.5
+  anomaly_detected=rms_robot>=.18
+  return {"sample_rate_hz":100.0,"sample_count":n,"terrain_excitation_hz":_r(terrain_hz,4),"robot_fault_frequency_hz":_r(robot_hz,4),"terrain_component_simulator_mps2":terrain,"robot_component_simulator_mps2":robot,"measured_chassis_acceleration_mps2":measured,"sample_valid_mask":valid,"sensor_dropout_fraction":_r(1-sum(valid)/n),"terrain_amplitude_mps2":_r(terrain_amp,4),"robot_anomaly_amplitude_mps2":_r(anomaly_amp,4)},{"target":"terrain_vibration_vs_robot_anomaly_attribution","value":{"robot_anomaly":"present" if anomaly_detected else "not_injected","terrain_rms_mps2":_r((sum(v*v for v in terrain)/n)**.5,5),"robot_component_rms_mps2":_r(rms_robot,5)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"simulator_separated_terrain_and_robot_component_signals_with_injected_sensor_dropout","rule":"component attribution from simulator-known source signals; robot anomaly if robot-component RMS>=0.18m/s2; UNKNOWN when fewer than 80% of samples are valid; synthetic component separation is not a field-validated vibration model"}
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
   # Identity-free synthetic sensor channels; no face, voice, biometric or persistent ID fields.
@@ -45,12 +67,12 @@ def _scenario(c,r):
   latent={"water_leak":leak,"smoke_level":smoke,"temperature_c":temp,"electrical_current_a":current,"humidity_pct":humidity}
   observed={"water":leak,"smoke":smoke>.25,"temperature":temp>55,"electrical":current>18,"humidity":humidity>85}
   usable=[name for name in quality if not fault[name] and sensor_age[name]<=1000]
-  supported=[observed[name] for name in usable]
-  conflict=len(set(supported))>1 and any(supported)
-  enough=len(usable)>=3 and not conflict
+  # These channels observe different hazard families; disagreement between (for
+  # example) smoke and water flags is not a sensor conflict.
+  enough=len(usable)>=3
   hazard=any(observed[name] for name in usable)
   value=("hazard_supported" if hazard else "no_hazard_supported") if enough else None
-  return {"simulator_hazard_state":latent,"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":conflict},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities_and_no_cross_sensor_conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
+  return {"simulator_hazard_state":latent,"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   orientation=r.uniform(-90,90); ax=r.uniform(-3,3); ay=r.uniform(-3,3); az=r.uniform(-3,3)
@@ -128,9 +150,21 @@ def _scenario(c,r):
   water=r.uniform(0,450); current=r.uniform(0,2); vis=r.random(); edge=r.uniform(.05,.8); known=r.random()>.03; hazard=water>100 or current>.7 or vis<.25
   return {"water_depth_mm":_r(water,2),"water_current_mps":_r(current,3),"surface_visibility":_r(vis),"road_edge_clearance_m":_r(edge,3),"water_surface_reference_known":known},{"target":"flood_hazard_assessment","value":("hazard" if hazard else "no_declared_hazard") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_water_surface_and_road_geometry","rule":"depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
  if c=="M02":
-  speed=r.uniform(0,15); throttle=r.random(); brake=r.random(); steer=r.uniform(-.5,.5); mu=r.uniform(.1,.9); dt=.2; accel=2*throttle-4*brake-.015*speed*speed; nxt=max(0,speed+accel*dt); yaw=speed*steer*max(mu,.05)/2; known=r.random()>.04; risk=mu<.2 or abs(yaw)>1 or nxt>speed+1
-  state={"next_speed_mps":_r(nxt,4),"yaw_rate_rad_s":_r(yaw,4),"risk_state":"elevated" if risk else "lower"}
-  return {"speed_mps":_r(speed,3),"throttle_fraction":_r(throttle),"brake_fraction":_r(brake),"steering_fraction":_r(steer),"surface_friction":_r(mu),"prediction_horizon_s":dt,"model_equation":"a=2*throttle-4*brake-0.015*v^2; yaw_rate=v*steer*mu/2"},{"target":"action_conditioned_future_state_and_risk","value":state if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_simplified_dynamics_equations_and_initial_state","rule":"physics_like_one_step_prediction_v1; simulator target only; no actuator command"}
+  speed=r.uniform(0,15); steer=r.uniform(-.45,.45); mu=r.uniform(.12,.9)
+  terrain_roughness=r.uniform(0,1); wheel_speed=r.uniform(0,18); imu_yaw=r.uniform(-2.5,2.5)
+  # Declared bicycle-like reference model; residuals are simulator injected.
+  expected_yaw=speed*steer*max(mu,.05)/.32
+  fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
+  imu_bias=r.uniform(.35,.9) if fault=="imu_bias" else 0.0
+  imu_valid=fault!="wheel_speed_dropout"; wheel_valid=fault!="wheel_speed_dropout"
+  if fault=="friction_mismatch": mu_observed=min(.95,mu+r.uniform(.2,.45))
+  else: mu_observed=mu
+  observed_yaw=expected_yaw+imu_bias+r.gauss(0,.035)
+  observed_speed=wheel_speed if wheel_valid else None
+  residual=abs(observed_yaw-expected_yaw) if imu_valid else None
+  known=imu_valid and wheel_valid
+  anomaly=(residual is not None and residual>.25) or (abs(wheel_speed-speed)>.9)
+  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_true":_r(mu),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(observed_speed,4) if observed_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"expected_yaw_rate_rad_s":_r(expected_yaw,4),"sensor_fault_injected":fault,"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against reference yaw and wheel speed against simulator speed; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
  raise ValueError(f"unsupported topic: {c}")
 
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
