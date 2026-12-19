@@ -1,0 +1,156 @@
+# PUI89 — 12-Topic Journal Master Register
+
+**Date:** 20 December 2026  
+**Status:** DOCUMENTED / INITIAL CANDIDATE REGISTER — NOT A JOURNAL APPROVAL  
+**Scope:** 12 canonical research topics across six PUI89 products  
+**Hard target:** JCR Q1 (preferred), strong category standing, a genuinely $0 mandatory-author-cost publication route, and a reasonably efficient editorial/publication process.  
+**Manuscript design constraint:** PUI89 targets no more than 8 final typeset pages per manuscript. This is a PUI89 design rule, not a claim that every journal permits eight pages or that eight pages are free.
+
+> **Important:** No journal in this register is currently marked PASS for all four requirements. Candidate names below are research leads for a formal audit, not verified recommendations, guarantees of acceptance, or confirmed Q1/$0/fast options. All journal-level fields remain HOLD until supported by current official evidence.
+
+## 1. Decision rule
+
+A journal may be marked **SELECTED** only when all mandatory gates below are documented for the exact journal, article type, subject category and intended publication route.
+
+| Gate | Required evidence | PASS rule |
+|---|---|---|
+| Scope | Official aims & scope; recent comparable articles | The journal regularly publishes the actual research question and method, not merely a broad AI keyword match. |
+| JCR standing | Current Journal Citation Reports record | JIF quartile is Q1 in at least one directly relevant category. Record every category and its rank; do not cherry-pick an unrelated category. |
+| Scopus standing | Current Scopus Sources record | Record CiteScore year, percentile, quartile and category separately. Scopus Q1 does not substitute for JCR Q1. |
+| Ranking / reputation | Official category rank and recognized field relevance | Record rank, rank denominator, year and category. JIF/CiteScore alone is not paper quality. |
+| $0 author cost | Official journal author instructions, open-access policy, fee schedule and publisher confirmation where ambiguous | The chosen route has $0 submission fee, $0 APC, $0 mandatory page/overlength charge, $0 mandatory color/figure charge and no other unavoidable author payment. |
+| Speed | Official journal-reported editorial statistics, clearly dated | Record first-decision, review/decision, acceptance-to-online and submission-to-publication separately. Do not treat desk-decision speed as acceptance speed. |
+| Page limit | Current author instructions and fee policy | The paper can fit within PUI89's eight-page target without removing essential methods, controls, baselines, uncertainty, limitations or references. |
+| Integrity | Indexing status, editorial policies, peer-review model, retraction/correction record and publisher identity | No unresolved integrity concern; indexing is verified directly with Clarivate/Scopus. |
+
+**Overall decision:**  
+- **PASS:** Every mandatory gate above is verified for the exact route.  
+- **CONDITIONAL:** Scope and quality fit are credible, but one or more requirements need confirmation.  
+- **HOLD:** Evidence is missing, stale, ambiguous or does not establish the requirement.  
+- **REJECT:** Scope mismatch, discontinued/invalid indexing, predatory concern, or unavoidable author charge incompatible with the $0 rule.
+
+A Q1 journal with unavoidable mandatory fees is **REJECT for PUI89's $0 route**, even if it is prestigious. A fast journal outside the relevant scope is not a valid shortcut.
+
+## 2. Canonical topic-to-journal candidate map
+
+The topic IDs, products and titles below follow the canonical registry dated 19 December 2026. Candidate journals are preliminary discovery targets only. The first-listed title is not automatically the preferred journal.
+
+| Topic | Canonical working title | Candidate journal leads for scope audit | Current decision |
+|---|---|---|---|
+| C01 — Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations | Computers and Electronics in Agriculture; IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| C02 — Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | IEEE Transactions on Robotics; IEEE TPAMI | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| S01 — PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | IEEE Transactions on Robotics; IEEE Transactions on Automation Science and Engineering (T-ASE) | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| S02 — PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | Mechanical Systems and Signal Processing; IEEE Transactions on Instrumentation and Measurement | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| H01 — AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation | Nature Machine Intelligence; IEEE Transactions on Artificial Intelligence | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| H02 — AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment | IEEE Sensors Journal; Nature Sensors (scope discovery only; verify journal identity/status) | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| N01 — AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data | IEEE Transactions on Instrumentation and Measurement; Nature Sensors | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| N02 — AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage | IEEE Transactions on Industrial Informatics; IEEE T-ASE | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| V01 — PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | IEEE Transactions on Intelligent Transportation Systems; IEEE Transactions on Intelligent Vehicles | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| V02 — PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | IEEE Transactions on Intelligent Vehicles; IEEE Transactions on Intelligent Transportation Systems | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| M01 — AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | IEEE Transactions on Intelligent Transportation Systems; IEEE Sensors Journal | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+| M02 — AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | Mechanical Systems and Signal Processing; IEEE Transactions on Instrumentation and Measurement | HOLD — scope, JCR/Scopus category, fees, pages and speed not audited |
+
+**Candidate-map limitation:** This map is a starting shortlist, not a final ranking. A journal may be removed or replaced after reading its current scope, recent papers, article types, author instructions and fee schedule. Do not submit based on this table alone.
+
+## 3. Required journal audit record
+
+Create one record for every candidate journal (not just one record per topic). Keep the evidence URL and access date.
+
+| Field | Required entry |
+|---|---|
+| Journal title / publisher | Exact official title and publisher |
+| Topic ID / fit statement | Why the journal's recent published work matches this topic |
+| Official aims & scope URL | Direct publisher/journal URL |
+| Comparable recent papers | At least 3 relevant papers; record title, year and DOI |
+| JCR year / category / JIF / rank / denominator / quartile | Current JCR values; one row per category |
+| Scopus year / category / CiteScore / percentile / rank / quartile | Current Scopus values; one row per category |
+| Indexing verification | Direct Clarivate Master Journal List and Scopus Sources records; access date |
+| Publication route | Subscription / hybrid subscription / gold OA / other |
+| Submission fee | Exact amount and currency; official source |
+| APC | Exact amount and currency for selected route; official source |
+| Page / overlength fee | Exact threshold and amount; include whether mandatory |
+| Color / figure / other charges | Exact amount or explicit confirmation of none |
+| $0 route | Explain how the selected route avoids every mandatory author charge |
+| Page limit | Official limit, article type and whether eight pages is feasible |
+| Speed | First decision; review/decision; acceptance-to-online; submission-to-publication; source and date |
+| Peer review / editorial policies | Official policy and article type |
+| Risks / caveats | Scope, page, fees, indexing, data, article-type or timeline concerns |
+| Audit date / auditor | Date and evidence reviewer |
+| Gate decisions | Scope / JCR / Scopus / standing / $0 / speed / page / integrity |
+| Overall status | PASS / CONDITIONAL / HOLD / REJECT |
+| Next action | Specific missing evidence or reason for rejection |
+
+Do not enter a fee as $0 merely because the journal offers a subscription route. Check page, overlength, color, figure, submission, membership, mandatory editing/formatting and other charges. Optional open-access fees may be avoided only if the subscription route is genuinely available to this author and article type.
+
+## 4. Ranking and quartile rules
+
+1. **JCR Q1 is the primary quartile target.** Capture the JIF quartile and rank for the exact JCR year and category. A journal may have different quartiles in different categories.
+2. **Scopus Q1 is recorded separately.** Capture CiteScore percentile, rank, quartile, category and year. Never label a journal simply “Q1” without naming the database, metric, year and category.
+3. Do not mix JIF quartile, JCI quartile, CiteScore quartile, SJR quartile or a publisher's marketing tier.
+4. Prefer a strong rank in the category that most directly matches the paper. Record the full category list so that an unrelated Q1 category cannot be used to imply fit.
+5. “Good ranking” is not a single universal number. Record rank/denominator and percentile; assess the journal's standing in its real field and the relevance of its published work.
+6. Recheck indexing and metrics immediately before submission. Journal status and category assignments can change.
+
+## 5. Speed rules
+
+- Use official journal/publisher statistics where available and record the reporting period.
+- Separate **time to first decision** from **time to first peer-reviewed decision**, **time to acceptance**, **acceptance-to-online publication**, and **submission-to-publication**.
+- A rapid first decision may mean desk rejection. It is not evidence of rapid acceptance.
+- Community-reported timelines may be recorded as low-confidence supplementary evidence only, with sample size/source/date; they cannot establish a PASS.
+- Do not promise an acceptance date. Editorial workload, reviewer availability, revision rounds and the paper's quality are outside PUI89's control.
+- Optimize for a sound scope match and efficient process, not a journal that advertises speed without transparent peer review.
+
+## 6. Eight-page manuscript compatibility
+
+PUI89's target is **no more than 8 final typeset pages** for each of the 12 manuscripts. Before selecting a journal:
+
+- Confirm whether the journal counts references, biographies, appendices, graphical abstracts and author information in its page limit.
+- Confirm whether the page limit applies to the selected article type and whether overlength charges are mandatory.
+- If the journal uses a word/figure limit rather than pages, record the official limit and create a concise equivalent manuscript plan; do not claim it is an eight-page journal.
+- Do not move essential methods, ablations, baselines, uncertainty analysis, failure cases, limitations or reproducibility evidence into supplementary files merely to meet the page target.
+- If the required scientific evidence cannot fit, either select a better-fit journal or seek explicit PUI89 approval to revise the page rule. Do not silently weaken the study.
+
+## 7. Audit workflow and release gates
+
+1. Confirm canonical topic title and scope against the registry.
+2. Use the topic abstract to identify candidate journals; use journal-finder tools only for discovery, never as proof of acceptance likelihood.
+3. Read official aims/scope and at least three recent comparable papers.
+4. Verify current JCR and Scopus status, categories, metrics and rank directly.
+5. Verify all author charges for the exact publication route and article type.
+6. Verify page/word limits and whether the manuscript can fit without evidence loss.
+7. Record dated editorial-speed evidence and its limitations.
+8. Complete an independent second-person or independent-source check of indexing and fees where possible.
+9. Select one primary and one backup only after the gates are passed.
+10. Recheck all evidence immediately before submission and archive dated screenshots/PDFs or source records.
+
+**No submission authorization is created by this register.** Each topic still requires a completed research study, defensible novelty, lawful data and ground truth, reproducible methods, actual results, manuscript review and explicit author approval.
+
+## 8. Current portfolio status
+
+| Item | Status |
+|---|---|
+| Canonical topic IDs/titles | DOCUMENTED from 19 Dec 2026 registry |
+| Initial journal discovery leads | DOCUMENTED / PROVISIONAL |
+| Topic-specific scope match | NOT YET VERIFIED |
+| Current JCR Q1 and rank | NOT YET VERIFIED |
+| Current Scopus Q1 and rank | NOT YET VERIFIED |
+| $0 mandatory author-cost route | NOT YET VERIFIED |
+| Eight-page compatibility | NOT YET VERIFIED |
+| Editorial/publication speed | NOT YET VERIFIED |
+| Primary and backup journal selection | NOT YET APPROVED |
+| Manuscript submission readiness | NOT ESTABLISHED |
+
+**Current outcome: 12 topics = HOLD for journal selection.** This is an honest evidence status, not a negative judgment about the research topics.
+
+## 9. Official verification sources
+
+- Clarivate, [Journal Citation Reports — quartile rankings and metrics](https://support.clarivate.com/ScientificandAcademicResearch/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US). JCR quartiles are category-specific and based on JIF rank.
+- Clarivate, [JCR glossary](https://journalcitationreports.zendesk.com/hc/en-gb/articles/28351666061457-Glossary). Use the metric name, year and category precisely.
+- Elsevier, [Scopus — What is CiteScore?](https://www.elsevier.support/scopus/answer/what-is-citescore). CiteScore rank and percentile are category-relative and should be reported with year/category.
+- Elsevier, [Scopus Sources](https://www.elsevier.com/products/scopus). Verify current source coverage and category-level rank directly.
+- Elsevier, [Journal selection](https://www.elsevier.com/publishing/publish-in-a-journal/journal-selection). Scope, recent comparable papers, impact/reputation and publication speed are all relevant selection factors.
+- Elsevier, [Journal pricing policy](https://www.elsevier.com/about/policies-and-standards/pricing). Subscription and open-access routes are distinct; verify journal-specific charges.
+- Elsevier, [Open-access journal fees](https://www.elsevier.com/open-access/open-access-journals). APCs vary by journal; use the journal's own current fee page.
+- Elsevier, [Journal Finder guidance](https://www.elsevier.support/publishing/answer/how-can-i-find-the-right-journal-for-my-paper-in-journal-finder). Journal Finder suggests scope matches; it does not guarantee acceptance.
+
+**Maintenance:** Update this register when official metrics, indexing, author instructions, fee schedules or editorial statistics change. Preserve prior values with dates rather than overwriting the audit trail.
