@@ -1,3 +1,5 @@
+> **SUPERSEDED (19 December 2026):** This 11-topic registry/migration record is retained for historical traceability only. The proposed successor is [PUI89 Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md). The proposed N02 replacement is a thermal-model residual research topic; it remains NOVELTY HOLD and is not evidence of implementation or validation.
+
 # PUI89 Canonical 11-Topic Consistency Migration
 
 **Date:** 19 December 2026  
