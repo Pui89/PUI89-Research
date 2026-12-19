@@ -24,7 +24,7 @@ Provide one reusable, local-first, fail-closed preparation and evidence pipeline
 | Step-Through Scooter | M01 rider-view floodwater depth and two-wheel hazard assessment; M02 physics-guided two-wheel stability anomaly detection under sensor faults | depth estimation, dynamics and fault detection |
 
 ## Pipeline stages
-DISCOVER -> RIGHTS_HOLD/PASS -> INGEST -> PROFILE -> LABEL_QA -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
+DISCOVER -> RIGHTS_HOLD/PASS -> AUTHORIZED_INGEST -> INTEGRITY_VERIFY -> AUTOMATIC_GROUND_TRUTH -> DETERMINISTIC_QA -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
 
 - No sample enters training unless its manifest row passes the metadata gate.
 - Split by capture session/site/vehicle/person/orchard/sequence group_id, never randomly across near-duplicate frames.
