@@ -151,20 +151,19 @@ def _scenario(c,r):
   return {"water_depth_mm":_r(water,2),"water_current_mps":_r(current,3),"surface_visibility":_r(vis),"road_edge_clearance_m":_r(edge,3),"water_surface_reference_known":known},{"target":"flood_hazard_assessment","value":("hazard" if hazard else "no_declared_hazard") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_water_surface_and_road_geometry","rule":"depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
  if c=="M02":
   speed=r.uniform(0,15); steer=r.uniform(-.45,.45); mu=r.uniform(.12,.9)
-  terrain_roughness=r.uniform(0,1); wheel_speed=r.uniform(0,18); imu_yaw=r.uniform(-2.5,2.5)
-  # Declared bicycle-like reference model; residuals are simulator injected.
-  expected_yaw=speed*steer*max(mu,.05)/.32
+  terrain_roughness=r.uniform(0,1)
   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
   imu_bias=r.uniform(.35,.9) if fault=="imu_bias" else 0.0
-  imu_valid=fault!="wheel_speed_dropout"; wheel_valid=fault!="wheel_speed_dropout"
-  if fault=="friction_mismatch": mu_observed=min(.95,mu+r.uniform(.2,.45))
-  else: mu_observed=mu
-  observed_yaw=expected_yaw+imu_bias+r.gauss(0,.035)
-  observed_speed=wheel_speed if wheel_valid else None
-  residual=abs(observed_yaw-expected_yaw) if imu_valid else None
+  imu_valid=True; wheel_valid=fault!="wheel_speed_dropout"
+  mu_observed=min(.95,mu+r.uniform(.2,.45)) if fault=="friction_mismatch" else mu
+  true_yaw=speed*steer*max(mu,.05)/.32
+  model_yaw=speed*steer*max(mu_observed,.05)/.32
+  observed_yaw=true_yaw+imu_bias+r.gauss(0,.035)
+  wheel_speed= None if not wheel_valid else speed+r.gauss(0,.035)
+  residual=abs(observed_yaw-model_yaw) if imu_valid else None
   known=imu_valid and wheel_valid
-  anomaly=(residual is not None and residual>.25) or (abs(wheel_speed-speed)>.9)
-  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_true":_r(mu),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(observed_speed,4) if observed_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"expected_yaw_rate_rad_s":_r(expected_yaw,4),"sensor_fault_injected":fault,"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against reference yaw and wheel speed against simulator speed; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
+  anomaly=(residual is not None and residual>.25)
+  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_true":_r(mu),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"simulator_true_yaw_rate_rad_s":_r(true_yaw,4),"sensor_fault_injected":fault,"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
  raise ValueError(f"unsupported topic: {c}")
 
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
