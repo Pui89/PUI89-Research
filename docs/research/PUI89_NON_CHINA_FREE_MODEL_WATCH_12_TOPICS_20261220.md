@@ -116,9 +116,34 @@ For every candidate and exact checkpoint:
 | Upstream training-data rights | INCOMPLETE for most candidates |
 | PUI89 no-human-label / no-pseudo-label compatibility | INCOMPLETE; FoundationStereo explicitly HOLD |
 | CPU / free Colab benchmarks | NOT RUN |
-| Product integration | NOT IMPLEMENTED |
+| Model execution/inference integration | NOT IMPLEMENTED — only the offline benchmark-planning scaffold is implemented |
 | Training | NOT AUTHORIZED |
 | Topic count | Unchanged: exactly 12 |
 | Q1 novelty | Unchanged: all topic-specific novelty claims remain HOLD until separate review |
 
 **No model is approved for product deployment by this document.** This is a model-discovery and shortlist update only.
+
+
+## 8. Implemented offline benchmark-planning scaffold
+
+A machine-readable copy of the topic/model mapping is maintained at
+`config/pui89_non_china_model_register.v1.json`. The offline plan builder is
+`scripts/build_model_benchmark_plan.py`; safety tests are in
+`tests/test_model_register.py`.
+
+Run from the repository root:
+
+```bash
+python scripts/build_model_benchmark_plan.py
+```
+
+The command writes `reports/model_benchmark_plan.csv` with one row per
+topic/model candidate. It performs no network calls, model downloads, model
+loading, or training. Each row is marked `PLAN_ONLY_NOT_RUN`. The register
+hard-codes downloads and training as not authorised until exact checkpoint
+rights, provenance, country/control, SHA-256, and free-compute gates are
+completed.
+
+This is an implemented planning tool, not model inference integration or
+evidence that any checkpoint has run. The test suite has been authored but
+has not yet been executed.
