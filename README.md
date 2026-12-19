@@ -1,11 +1,11 @@
-> **Canonical portfolio update (19 December 2026):** PUI89 has **11 active research topics across six products**. AI NOMAD has **N01 only**; its former second topic (N02) is **RETIRED and has no replacement**. Shared AI Core is common infrastructure, not another research topic. The canonical IDs, titles and scope boundaries are controlled by the [Canonical 11-Topic Registry](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md). Legacy files with “12-topic” in their filenames are historical artifacts unless explicitly migrated; do not treat them as current scope authority.
+> **Canonical portfolio update (19 December 2026):** PUI89 has **12 active research topics across six products**, subject to review of this proposed registry update. AI NOMAD has N01 and the proposed N02 thermal-intelligence study. N02 is **PROPOSED / NOVELTY SCREENING — NOT NOVELTY PASS**. Shared AI Core is common infrastructure, not another research topic. The canonical IDs, titles and scope boundaries are listed in the [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md).
 
-- [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
+- [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
 # PUI89-Research
 
 **Independent research programme | English · ภาษาไทย**
 
-PUI89-Research develops evidence-based, resource-aware and reliable AI research across six product-oriented projects and 11 active research topics. The goal is to turn research questions into reproducible methods, measurable experiments and transparently reported evidence.
+PUI89-Research develops evidence-based, resource-aware and reliable AI research across six product-oriented projects and 12 active research topics. The goal is to turn research questions into reproducible methods, measurable experiments and transparently reported evidence.
 
 **ภาษาไทย:** [อ่านภาพรวมภาษาไทย](README.th.md)
 
@@ -29,7 +29,8 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 **Indoor assistive robotics and reliable embodied AI.** Studies indoor perception, environmental understanding, human-aware assistance, safe action proposals and dependable operation for a compact mobile assistant.
 
 ### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
-**N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.** This is the sole active AI NOMAD research topic in the canonical 11-topic portfolio; the former second NOMAD topic is retired and has no replacement.
+- **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.**
+- **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage** — proposed thermal-model residual diagnosis and energy-aware cooling control. N02 is a research candidate only; novelty remains HOLD pending literature and claim-level patent review. No thermal model, cooling controller, training run or physical validation is claimed.
 
 ### 05 — PUI89 AI Global SUV
 **Smart mobility, vehicle perception and safety-aware intelligence.** Studies road-scene understanding, obstacle and hazard awareness, environmental context, warnings and reliable edge inference. This research does not imply autonomous steering, throttle or braking.
@@ -48,7 +49,7 @@ The register defines the six active product identities, shared platform boundari
 
 - [Unified 11-Stage Master Specification](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md)
 - [Synthetic Vertical Slice — Stages 01–03](tools/shared_ai_core/SYNTHETIC_VERTICAL_SLICE_README.md) — offline procedural RGB/depth frame sequence, scene geometry, LiDAR-like points, idealized IMU signals, deterministic geometry-derived ground truth and manifest validation.
-- [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 11-topic × 6-product portfolio.
+- [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 12-topic × 6-product portfolio.
 
 ## Shared research method
 
