@@ -230,3 +230,69 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 - Clarivate, [JCR quartile methodology](https://support.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
 
 **Next C02 audit actions:** (1) verify current JCR and Scopus category records directly for both candidates; (2) retrieve the exact T-RO and TPAMI page-charge schedules and traditional-route fee conditions; (3) verify TPAMI's official article-type/page rules; (4) compare at least three recent papers per candidate that actually combine occlusion handling with 3-D localization/reconstruction; (5) discover one additional journal only if it improves the scope/$0/eight-page balance. Do not select a journal until all gates pass.
+
+## 12. S01 zero-cost journal screen — 20 December 2026
+
+**Topic:** S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation  
+**Decision scope:** AUTHOR COST ONLY. Quartile, ranking, speed and final journal fit are outside this screen and must not be interpreted as passed.  
+**PUI89 manuscript constraint:** Maximum 8 final typeset pages, without removing essential scientific evidence.
+
+### Candidate A — IEEE Transactions on Automation Science and Engineering (T-ASE)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No mandatory submission fee identified in the official author instructions reviewed. | **CONDITIONAL** — recheck the live submission instructions at submission. |
+| Optional open access | Hybrid journal; choosing OA is optional and carries a separate APC. The traditional route is the intended $0 route. | **CONDITIONAL** — select traditional publication only; never opt into paid OA. |
+| Voluntary page contribution | Official author instructions describe a $110/page contribution as voluntary. | **$0 COMPATIBLE** — decline the voluntary contribution. |
+| Mandatory overlength | Mandatory $175/page only for regular papers exceeding 12 final typeset Transactions pages; communications exceeding 6 pages. | **$0 COMPATIBLE** — PUI89's 8-page target is below the regular-paper threshold. |
+| Color / figures | Official instructions state that color figures can be published online in IEEE Xplore with black-and-white print at no additional cost. No mandatory figure charge was identified in the reviewed instructions. | **CONDITIONAL** — use online color/standard print treatment and recheck production instructions. |
+| Overall author-cost route | Traditional route + decline voluntary charge + keep final regular paper at or below 8 pages. | **CONDITIONAL $0 CANDIDATE** — no compulsory fee is apparent in the reviewed official rules, but obtain confirmation of any other mandatory charges before submission. |
+
+**Scope note:** T-ASE publishes foundational automation methods, algorithms, systems and case studies across industries. S01 may fit if the paper demonstrates a generalizable automation/robotics contribution to terrain traversability, not only a robot-specific demonstration. Scope fit is not a cost gate and is not approved here.
+
+### Candidate B — Robotics and Autonomous Systems (Elsevier)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No submission fee was identified in the publisher information reviewed. | **CONDITIONAL** — confirm current Guide for Authors. |
+| Subscription publication | Elsevier Journal Finder explicitly lists the subscription option as “No publishing charge.” Elsevier's pricing policy distinguishes subscription-funded articles from author-paid OA articles. | **CONDITIONAL $0 ROUTE** — select subscription, not Gold OA. |
+| Optional open access | Journal Finder lists an optional OA APC; the amount may change and is not relevant if subscription is selected. | **$0 COMPATIBLE** — do not select OA. |
+| Mandatory page / figure / other charges | The sources reviewed did not establish a complete absence of all possible mandatory charges for every article type. | **HOLD** — inspect the current Guide for Authors and obtain publisher confirmation. |
+| Overall author-cost route | Subscription publication is listed with no publishing charge. | **CONDITIONAL $0 CANDIDATE** — not a final $0 PASS until all compulsory charges are ruled out. |
+
+**Scope note:** The journal publishes fundamental robotics and autonomous-systems research. S01 may fit if the terrain traversability method advances autonomous robot perception/planning in unstructured terrain. Scope fit is not a cost gate and is not approved here.
+
+### Candidate C — IEEE Transactions on Robotics (T-RO)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No mandatory submission fee identified in the official FAQ reviewed. | **CONDITIONAL** — recheck live instructions. |
+| Optional open access | T-RO is hybrid; OA is optional and requires payment. | **$0 COMPATIBLE** — choose traditional publication. |
+| Mandatory overlength | Mandatory page charge applies to each final regular-paper page beyond 12, up to the 20-page maximum. | **$0 COMPATIBLE** — PUI89's 8-page target remains below the threshold. |
+| Other mandatory charges | Complete production/other-fee schedule was not verified in this pass. | **HOLD** |
+| Overall author-cost route | Traditional route, final paper at or below 8 pages, no paid OA. | **CONDITIONAL $0 CANDIDATE** — confirm all other compulsory charges before submission. |
+
+**Scope note:** T-RO is a robotics-focused venue and could fit a substantial, generalizable robot-perception contribution. Its official FAQ reports that review often takes six months or more; speed was not evaluated for this cost-only screen.
+
+### S01 cost-only outcome
+
+| Candidate | Route that may cost $0 | Known mandatory charge risk | Current cost decision |
+|---|---|---|---|
+| IEEE T-ASE | Traditional; decline voluntary page contribution; remain ≤8 pages | $175/page beyond 12 regular-paper pages | **CONDITIONAL $0 CANDIDATE** |
+| Robotics and Autonomous Systems | Elsevier subscription route | Full mandatory-charge schedule not yet confirmed | **CONDITIONAL $0 CANDIDATE** |
+| IEEE T-RO | Traditional; remain ≤8 pages | Mandatory page charge beyond 12 pages | **CONDITIONAL $0 CANDIDATE** |
+
+**S01 primary journal:** NOT SELECTED  
+**S01 backup journal:** NOT SELECTED  
+**Reason:** The available official evidence indicates plausible zero-cost traditional/subscription routes, but a final $0 PASS requires written/current confirmation that no other compulsory author charges apply to the exact article type and route.
+
+### Sources consulted for this S01 cost-only pass
+
+- IEEE RAS, [T-ASE Author Checklist — mandatory overlength and voluntary charges](https://www.ieee-ras.org/publications/t-ase/information-for-authors/t-ase-author-checklist-for-accepted-papers-final-manuscripts/).
+- IEEE RAS, [T-ASE Information for Authors — voluntary page contribution, overlength threshold and online color](https://www.ieee-ras.org/publications/t-ase/information-for-authors/).
+- Elsevier, [Robotics and Autonomous Systems — Journal Finder listing with subscription “No publishing charge”](https://journalfinder.elsevier.com/).
+- Elsevier, [Robotics and Autonomous Systems — official journal page and optional OA APC](https://www.sciencedirect.com/journal/robotics-and-autonomous-systems).
+- Elsevier, [Pricing policy — subscription and OA are separate publication models](https://www.elsevier.com/about/policies-and-standards/pricing).
+- IEEE RAS, [T-RO FAQ — mandatory page charges beyond 12 pages and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
+
+**Next S01 cost-audit actions:** (1) obtain current written confirmation from each publisher that no mandatory submission, production, page, color, figure or other author charge applies to the chosen route; (2) verify that the final article type and 8-page layout remain inside the no-overlength threshold; (3) retain the publisher confirmation and dated fee schedule. Do not select a journal until the complete author-cost route is verified at $0.
