@@ -11,8 +11,19 @@ def _scenario(c,r):
   h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=h/360*.45+s*.30+b*.15+t*.10; known=min(abs(q-z) for z in (.25,.5,.75))>=.012
   return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":_r(q),"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
  if c=="C02":
-  xyz=[_r(r.uniform(-2,2)),_r(r.uniform(.5,4)),_r(r.uniform(1,12))]; views=r.randint(0,4); err=_r(r.uniform(0,5),3); visible=views>=2; d=_r(sum(v*v for v in xyz)**.5)
-  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True},{"target":"3d_harvest_target_localization","value":{"localization_valid":err<=2,"range_m":d,"center_camera_m":xyz} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_and_camera_projection","rule":"visible_in_at_least_two_views; reprojection_threshold_2px"}
+  xyz=[_r(r.uniform(-1.7,1.7)),_r(r.uniform(-1.7,1.7)),_r(r.uniform(4,12))]
+  fx=800.0; fy=800.0; cx=640.0; cy=360.0
+  # Four calibrated pinhole views; occlusion is an explicit scene-state variable.
+  offsets=(-0.45,-0.15,0.15,0.45)
+  occlusion_mask=[r.random()<.35 for _ in offsets]
+  projected=[]
+  for view,occluded in enumerate(occlusion_mask):
+   if not occluded:
+    x_cam=xyz[0]-offsets[view]; z_cam=xyz[2]
+    projected.append({"view_id":view,"u_px":_r(fx*x_cam/z_cam+cx,3),"v_px":_r(fy*xyz[1]/z_cam+cy,3),"occluded":False})
+  views=len(projected)
+  err=_r(r.uniform(0,2.5),3); visible=len(projected)>=2; d=_r(sum(v*v for v in xyz)**.5)
+  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True},{"target":"3d_harvest_target_localization","value":{"localization_valid":err<=2,"range_m":d,"center_camera_m":xyz} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_and_calibrated_pinhole_projection","rule":"project known 3D center into each calibrated view; visible in at least two views; reprojection threshold 2px; synthetic projection only"}
  if c=="S01":
   s=r.uniform(0,45); rough=r.random(); step=r.uniform(0,.35); clear=r.uniform(0,.45); mu=r.uniform(.1,1); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
   return {"slope_deg":_r(s,3),"roughness_index":_r(rough),"step_height_m":_r(step,3),"footprint_clearance_m":_r(clear,3),"friction_coefficient":_r(mu),"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
@@ -21,7 +32,11 @@ def _scenario(c,r):
   return {"body_roll_deg":_r(roll,3),"body_pitch_deg":_r(pitch,3),"roll_rate_deg_s":_r(rate,3),"support_margin_m":_r(margin,4),"foot_contacts":contacts,"joint_state_source":"simulator_state"},{"target":"balance_state","value":("balance_loss_risk" if unstable else "stable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"simulator_body_pose_joint_and_contact_state","rule":"thresholded_roll_pitch_rate_and_support_margin_v1"}
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
-  return {"person_present":present,"sensitive_action_visible":sensitive,"identity_features_required":False,"camera_in_private_zone":False},{"target":"privacy_preserving_processing_action","value":"mask_or_pause" if sensitive else "process_minimally","status":"KNOWN","source":"synthetic_scene_privacy_state","rule":"mask_sensitive_region_or_pause_capture_v1"}
+  # Identity-free synthetic sensor channels; no face, voice, biometric or persistent ID fields.
+  motion=_r(max(0.0,min(1.0,(.72 if present else .08)+r.uniform(-.12,.12))))
+  thermal=_r(max(0.0,min(1.0,(.68 if present else .10)+r.uniform(-.14,.14))))
+  door_event=bool(present and r.random()<.25)
+  return {"identity_features_required":False,"camera_in_private_zone":False,"motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,"sensitive_action_visible":sensitive,"raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_and_agent_presence_state","rule":"occupancy label from simulator agent presence; sensor channels are noisy identity-free observations; sensitive-region visibility is handled separately by privacy policy"}
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
   quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
@@ -99,8 +114,16 @@ def _scenario(c,r):
   dist=r.uniform(5,120); speed=r.uniform(0,35); ttc=dist/max(speed,.1); water=r.uniform(0,900); mu=r.uniform(.1,.9); known=r.random()>.03; hazard=ttc<3 or water>300 or mu<.25
   return {"hazard_distance_m":_r(dist,3),"ego_speed_mps":_r(speed,3),"time_to_collision_s":_r(ttc,4),"water_depth_mm":_r(water,2),"road_friction":_r(mu),"track_sequence_known":known},{"target":"temporal_road_hazard_state","value":("hazard" if hazard else "no_declared_hazard") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_trajectory_road_and_water_geometry","rule":"ttc<3s_or_water_depth>300mm_or_friction<0.25"}
  if c=="V02":
-  names=("camera","radar","wheel_speed","imu"); quality={n:r.random() for n in names}; est={n:r.random() for n in names}; usable=[est[n] for n in names if quality[n]>=.5]; spread=max(usable)-min(usable) if len(usable)>=2 else None; enough=len(usable)>=3 and spread is not None and spread<=.2
-  return {"modality_quality":{k:_r(v) for k,v in quality.items()},"normalized_hazard_estimates":{k:_r(v) for k,v in est.items()},"usable_modality_count":len(usable),"estimate_spread":_r(spread) if spread is not None else None},{"target":"evidence_sufficiency","value":"sufficient_evidence" if enough else "abstain_insufficient_or_conflicting_evidence","status":"KNOWN","source":"synthetic_sensor_quality_and_known_latent_hazard_state","rule":"at_least_3_usable_modalities_and_spread<=0.2"}
+  names=("camera","radar","wheel_speed","imu")
+  latent_hazard=r.random()
+  quality={n:_r(r.random()) for n in names}
+  timestamps={n:_r(r.uniform(0,.5),4) for n in names}
+  estimates={n:_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.06))),4) for n in names}
+  usable=[estimates[n] for n in names if quality[n]>=.5 and timestamps[n]<=.2]
+  spread=max(usable)-min(usable) if len(usable)>=2 else None
+  enough=len(usable)>=3 and spread is not None and spread<=.2
+  value={"risk_state":"hazard" if latent_hazard>=.5 else "no_declared_hazard","latent_hazard_score":_r(latent_hazard),"evidence_sufficient":True,"usable_modalities":len(usable),"estimate_spread":_r(spread)} if enough else None
+  return {"latent_hazard_score":_r(latent_hazard),"modality_quality":{k:_r(v) for k,v in quality.items()},"sensor_timestamp_age_s":timestamps,"normalized_hazard_estimates":estimates,"usable_modality_count":len(usable),"estimate_spread":_r(spread) if spread is not None else None},{"target":"asynchronous_multimodal_vehicle_risk_evidence","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_latent_hazard_state_sensor_observation_noise_timestamps_and_injected_quality_faults","rule":"use only modalities with quality>=0.5 and timestamp_age<=0.2s; require at least 3 usable modalities and estimate spread<=0.2; otherwise UNKNOWN and abstain"}
  if c=="M01":
   water=r.uniform(0,450); current=r.uniform(0,2); vis=r.random(); edge=r.uniform(.05,.8); known=r.random()>.03; hazard=water>100 or current>.7 or vis<.25
   return {"water_depth_mm":_r(water,2),"water_current_mps":_r(current,3),"surface_visibility":_r(vis),"road_edge_clearance_m":_r(edge,3),"water_surface_reference_known":known},{"target":"flood_hazard_assessment","value":("hazard" if hazard else "no_declared_hazard") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_water_surface_and_road_geometry","rule":"depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
