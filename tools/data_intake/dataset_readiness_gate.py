@@ -53,7 +53,7 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
     group_splits: dict[str, set[str]] = {}
     valid_split_names = {"train", "validation", "test"}
     asset_fields = (
-        "asset_id", "source_url", "rights_holder", "licence_name",
+        "asset_id", "topic_id", "source_url", "rights_holder", "licence_name",
         "rights_evidence_url", "media_origin_country",
         "technology_dependency_origin", "processing_country",
         "sha256", "group_id", "split",
@@ -71,6 +71,8 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
             if asset_id in seen_assets:
                 blockers.append(f"DUPLICATE_ASSET_ID:{asset_id}")
             seen_assets.add(asset_id)
+        if asset.get("topic_id") not in TOPIC_IDS:
+            blockers.append(f"{prefix}_UNKNOWN_TOPIC_ID")
         for field in ("source_url", "rights_evidence_url"):
             if asset.get(field) and not valid_url(asset[field]):
                 blockers.append(f"{prefix}_INVALID_{field.upper()}")
@@ -130,6 +132,7 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
     if not isinstance(label_records, list) or not label_records:
         blockers.append("NO_AUTOMATIC_GROUND_TRUTH_RECORDS")
         label_records = []
+    covered_asset_ids: set[str] = set()
     for index, record in enumerate(label_records):
         prefix = f"LABEL_{index}"
         if not isinstance(record, dict):
@@ -137,6 +140,14 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
             continue
         if record.get("topic_id") not in TOPIC_IDS:
             blockers.append(f"{prefix}_UNKNOWN_TOPIC_ID")
+        linked_assets = record.get("asset_ids")
+        if not isinstance(linked_assets, list) or not linked_assets:
+            blockers.append(f"{prefix}_ASSET_IDS_REQUIRED")
+        else:
+            for linked_id in linked_assets:
+                if linked_id not in seen_assets:
+                    blockers.append(f"{prefix}_UNKNOWN_ASSET_ID:{linked_id}")
+                covered_asset_ids.add(str(linked_id))
         if record.get("ground_truth_source") not in GROUND_TRUTH_SOURCES:
             blockers.append(f"{prefix}_GROUND_TRUTH_SOURCE_NOT_ALLOWED")
         for field in ("human_annotation_used", "manual_correction_used", "pseudo_labels_used"):
@@ -148,6 +159,9 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
             blockers.append(f"{prefix}_MISSING_SOURCE_REF")
         if record.get("ground_truth_source") in {"ai_prediction", "model_prediction", "pseudo_label", "human_annotation"}:
             blockers.append(f"{prefix}_PROHIBITED_GROUND_TRUTH_SOURCE")
+
+    for missing_asset_id in sorted(seen_assets - covered_asset_ids):
+        blockers.append(f"ASSET_MISSING_AUTOMATIC_GROUND_TRUTH:{missing_asset_id}")
 
     if manifest.get("human_annotation_used") is not False:
         blockers.append("MANIFEST_HUMAN_ANNOTATION_MUST_BE_FALSE")
