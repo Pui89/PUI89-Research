@@ -39,6 +39,23 @@ DISCOVER -> RIGHTS_HOLD/PASS -> INGEST -> PROFILE -> LABEL_QA -> DEDUPLICATE -> 
 
 Exit code: 0=PASS, 1=HOLD, 2=ไม่พบไฟล์ เครื่องมือนี้ตรวจ metadata ตามที่ระบุเท่านั้น ไม่ใช่การตรวจสอบใบอนุญาตทางกฎหมายโดยอิสระ
 
+
+## Dataset Rights Gate และนโยบาย Zero-Human-Labeling (v2)
+
+ยกเลิกแนวทาง Readiness แบบเดิมที่ต้องใช้ Annotation และ Agreement สำหรับ PUI89 ห้าม Human Annotation, Manual Label Correction และ Pseudo-labels ทั้งหมด Ground Truth ต้องมาจาก Synthetic Scene Geometry, Simulator States, Physics, Direct Sensor Measurements, Calibrated Geometry, Deterministic Rules หรือ Metadata ที่ตรวจสอบที่มาได้เท่านั้น หากหลักฐานไม่พอให้ใช้ UNKNOWN และห้ามใช้ AI Predictions เป็น Ground Truth
+
+รัน Unit Tests:
+
+    python -m pytest -q tests/test_dataset_readiness_gate.py
+
+รัน Gate ในเครื่องด้วย Manifest 3 ชุดที่ตรวจสอบแล้ว:
+
+    python tools/data_intake/dataset_readiness_gate.py --manifest path/to/assets.json --labels path/to/automatic_ground_truth.json --splits path/to/group_splits.json --out path/to/readiness_report.json
+
+แต่ละ Asset ต้องมีหลักฐาน Source และ Rights Holder ที่แน่นอน สิทธิ์เข้าถึง/ดาวน์โหลด/ใช้เชิงพาณิชย์/AI Training/Derivative ที่ระบุชัดเจน ผลตรวจ Rights/Provenance/Privacy/Technology Exclusion, SHA-256, Group ID และ Split แยกกัน สื่อภาพ/วิดีโอไม่ถูกจำกัดตามประเทศต้นกำเนิด แต่เทคโนโลยี non-media ที่มีต้นกำเนิด/การควบคุมจากจีนและการประมวลผลในจีนถูกห้าม กลุ่ม Train/Validation/Test ต้องไม่ซ้ำกัน
+
+สถานะสูงสุดจากระบบอัตโนมัติคือ READY_FOR_FOUNDER_APPROVAL ซึ่งยังไม่ใช่การอนุมัติ Training ต้องมีผู้ตรวจที่ได้รับอำนาจตรวจหลักฐานโดยอิสระและบันทึกการอนุมัติแยกต่างหากก่อนฝึก เอกสารนี้ไม่ได้อนุมัติ Dataset ใด
+
 ## สถานะปัจจุบัน
 - Pipeline specification: SPECIFIED
 - Rights/provenance validator: IMPLEMENTED
