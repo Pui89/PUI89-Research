@@ -1,6 +1,6 @@
 # PUI89-Research — Q1 Publication Engineering Programme
 
-> **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across all 11 canonical topics, with independent paper release gates. See [PUI89 Q1 Maximum-Speed Execution Plan — All 11 topics](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
+> **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across the 11-topic portfolio that was canonical at that date, with independent paper release gates. The later proposed N02 thermal-intelligence topic is not covered by that earlier plan and requires its own approved protocol. See [PUI89 Q1 Maximum-Speed Execution Plan — original 11-topic portfolio](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
 
 **Status: Research framework and publication-readiness specification. No manuscript, experiment, Q1 acceptance, or product validation is claimed.**
 
@@ -15,7 +15,7 @@ A Q1 journal target is an ambition, not a guarantee. Journal quartiles change by
 | `coconut-harvest-ai` | Coconut Harvest AI | Coconut appearance and 3D coconut localization | C01/C02 use the canonical registry scopes |
 | `sentinel` | PUI89 Sentinel | Quadruped terrain/anomaly perception | S01/S02 use the canonical registry scopes |
 | `ai-home` | AI HOME | Privacy-preserving occupancy and sensor-fault-aware home hazard evidence | H01/H02 use the canonical registry scopes |
-| `ai-nomad` | AI NOMAD | Luggage handling-event reconstruction | N01 only; the former second NOMAD topic is retired |
+| `ai-nomad` | AI NOMAD | Luggage handling-event reconstruction and thermal-intelligence research | N01 handling-event reconstruction; N02 proposed thermal-model residual diagnosis and energy-aware cooling control |
 | `ai-global-suv` | PUI89 AI Global SUV | Adverse-condition road/water hazards and asynchronous vehicle risk | V01/V02 use the canonical registry scopes |
 | `ai-step-through-scooter` | PUI89 AI Step-Through Scooter | Rider-view floodwater and two-wheel stability | M01/M02 use the canonical registry scopes |
 
@@ -91,7 +91,7 @@ This framework and the pinned contract snapshots are research infrastructure. It
 
 ## 7. Mandatory automatic-label policy
 
-All 11 topics follow the [PUI89 Automatic Label Generation Standard](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md) and [Thai edition](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md): no human annotation, manual correction or pseudo-labels; only sensor-derived, geometry-based, deterministic rule-based, physics-based and traceable metadata-based labels. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
+All 12 topics follow the [PUI89 Automatic Label Generation Standard](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md) and [Thai edition](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md): no human annotation, manual correction or pseudo-labels; only sensor-derived, geometry-based, deterministic rule-based, physics-based and traceable metadata-based labels. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
 
 ## 8. Q1 research quality standard
 
@@ -99,7 +99,7 @@ Apply the [PUI89 Q1 Research Quality Standard v1.0](PUI89_Q1_RESEARCH_QUALITY_ST
 
 The standard enforces the Founder-approved five permitted automatic-label sources only: direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Human annotation and pseudo-labels are prohibited; insufficient evidence must produce UNKNOWN / ABSTAIN. Operational labels must remain separate from independent evaluation references.
 
-## Q1 maximum-speed submission engineering pack (all 11 topics)
+## Q1 maximum-speed submission engineering pack (all 12 topics)
 
 - [English submission engineering pack](PUI89_Q1_MAXIMUM_SPEED_SUBMISSION_ENGINE_ALL12_V1.0.md)
 - [Thai submission engineering pack](PUI89_Q1_MAXIMUM_SPEED_SUBMISSION_ENGINE_ALL12_V1.0.th.md)
@@ -109,7 +109,7 @@ The standard enforces the Founder-approved five permitted automatic-label source
 These dossiers specify research plans and publication gates; they do not claim completed experiments, proven novelty, journal quartile or acceptance.
 
 
-## Initial literature and novelty collision audit — all 11 topics
+## Initial literature and novelty collision audit — all 12 topics
 
 - [English Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.md)
 - [Thai Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.th.md)
@@ -133,9 +133,15 @@ This addendum inspects additional primary/publisher records for privacy leakage 
 This focused batch appraises accessible publisher full texts for coconut appearance/detection/localization and quadruped traversability/balance. It explicitly distinguishes full-text appraisal from abstract/metadata-only records. C01, C02, S01 and S02 remain on novelty HOLD; the review is not systematic, and no experiment, rights clearance or validation is claimed.
 
 
+## AI NOMAD — N02 thermal-model residual research
+
+- [N02 research charter](PUI89_NOMAD_N02_THERMAL_MODEL_RESIDUAL_RESEARCH_CHARTER_20261219.md) — proposes residual-based detection of cooling degradation and energy-aware control for mobile Edge-AI luggage.
+- [12-topic canonical registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md)
+- Novelty status: **HOLD / NOT ESTABLISHED**. Thermal modelling, fan control, cooling-fault detection and smart-luggage cooling have adjacent prior art; a claim-level comparison is required before any novelty claim. Simulation-first work is a proposal, not a completed experiment.
+
 ## Canonical topic naming authority
 
-all 11 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 11-topic Research Registry](PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) (version dated 17 December 2026; canonical source branch: `feat/master-gap-execution-control-20261216`). AI NOMAD has one active topic only: N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data. The former second NOMAD topic is retired and excluded from current research planning.
+all 12 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 12-topic Research Registry](PUI89_CANONICAL_11_TOPIC_REGISTRY_20261218.md) (version dated 17 December 2026; canonical source branch: `feat/master-gap-execution-control-20261216`). AI NOMAD has one active topic only: N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data. The former second NOMAD topic is retired and excluded from current research planning.
 
 
 ## AI NOMAD — N01 temporal model selection
