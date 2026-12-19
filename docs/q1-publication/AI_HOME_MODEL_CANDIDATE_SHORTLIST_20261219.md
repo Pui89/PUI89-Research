@@ -109,3 +109,43 @@ Before download or use:
 - Q1: NOT STARTED.
 
 This shortlist is a model discovery artifact, not an adoption, procurement, download or performance-validation decision.
+
+
+## 8. Additional candidates screened on 2026-12-19 (append-only; no download)
+
+A repository-level search of PUI89-Research returned no existing tracked references for the exact identifiers MOMENT, LiteSensor-Net, or CrackEvo at the time of this check. This is a scoped repository search, not proof that no duplicate exists in every PUI89 repository or external registry.
+
+| Candidate | Exact role | Public license evidence | Duplicate / overlap decision | Current status |
+|---|---|---|---|---|
+| AutonLab/MOMENT-1-small (preferred first size); MOMENT-1-base only if resources permit | General time-series representation, reconstruction/anomaly-detection and forecasting baseline for vibration, humidity, temperature and gas-sensor sequences | Official Hugging Face model card lists MIT; official code repository lists MIT. Verify immutable revision and all dependencies before use. | Exact model not found in scoped PUI89-Research search. Functionally overlaps with IBM Granite PatchTST-FM-r2 in time-series analysis; retain as a comparator, not an additional production model by default. | DISCOVERED / CANDIDATE — no download or runtime test |
+| LiteSensor-Net (repository implementation; not a verified general-purpose pretrained checkpoint) | Lightweight gas-sensor-array classification and drift-robust benchmarking; potential e-nose research comparator | Repository states code package is Apache-2.0 unless otherwise stated. It uses the UCI Gas Sensor Array Drift Dataset; dataset rights and conditions must be checked at UCI independently. | Exact repository identifier not found in scoped PUI89-Research search. Functionally overlaps with the proposed gas/VOC classification task, but is a task-specific implementation rather than a general pretrained foundation model. | DISCOVERED / CONDITIONAL CANDIDATE — inspect source, dependencies, dataset rights and checkpoint status before use |
+| CrackEvo UNet-ResNet34 | Single-frame laboratory crack segmentation baseline | Hugging Face model card lists MIT; checkpoint is an ONNX model. | Functionally overlaps with OpenCrack nnU-Net and CrackenPy. Do not add as another active model; keep only as an optional benchmark candidate if a laboratory-fracture domain comparison is needed. | DISCOVERED / OPTIONAL COMPARATOR |
+| RF-DETR Seg-Large Crack | Crack instance segmentation | Model card lists Apache-2.0. | Same functional family as existing crack segmentation candidates. Do not add to active stack; duplicate capability. | NOT ADDED |
+| TimesFM 2.5 | Time-series forecasting | Official repository indicates Apache-2.0 for weights up to 2.5. | Functionally overlaps with Granite PatchTST-FM-r2 and MOMENT. Do not add to active stack unless a later controlled benchmark justifies it. | NOT ADDED |
+
+### Source records for the additional candidates
+- MOMENT official code: https://github.com/moment-timeseries-foundation-model/moment
+- MOMENT-1-large model card and license: https://huggingface.co/AutonLab/MOMENT-1-large
+- MOMENT official paper: https://arxiv.org/abs/2402.03885
+- LiteSensor-Net reproducibility repository: https://github.com/bisu9082/LiteSensor-Net
+- UCI Gas Sensor Array Drift Dataset: https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset
+- CrackEvo model card: https://huggingface.co/Dihao/crackevo-unet-r34
+- RF-DETR crack segmentation model card: https://huggingface.co/samOTOFA/rf-detr-seg-large-crack
+
+### Selection and execution guardrails
+1. Add MOMENT as one new time-series comparator only; do not replace Granite or claim superior performance without a matched benchmark. Start with MOMENT-Small, not Large, because local compute limits are unknown.
+2. Add LiteSensor-Net as a code/reproducibility candidate only. Do not call it a downloadable pretrained model unless an actual checkpoint and its license are confirmed. Its benchmark uses gas-sensor drift data; this does not establish detection of household mould, LPG leaks, CO or specific toxic gases.
+3. Do not add CrackEvo or RF-DETR to the active model stack because their segmentation function overlaps existing crack models.
+4. No model download is authorized or performed by this documentation update. No third-party code was executed.
+5. Before adoption, record exact repository/model revision, origin/control review, checkpoint and dataset licenses, commercial-use and AI-training rights, SHA-256, dependency licenses, and privacy/provenance checks.
+6. Keep gas-specific certified safety alarms separate from AI classification. AI outputs are advisory and cannot replace certified LPG/CO alarms or laboratory confirmation of mould.
+7. No model has been downloaded, installed, integrated, trained, tested or validated by this update.
+
+### Updated decision
+- MOMENT-1-small: DISCOVERED / CANDIDATE — exact model card lists MIT; runtime and resource fit NOT TESTED.
+- LiteSensor-Net: DISCOVERED / CONDITIONAL CANDIDATE — repository code states Apache-2.0; dataset rights, origin and checkpoint status PENDING.
+- CrackEvo: OPTIONAL COMPARATOR ONLY — not added to active stack due to functional overlap.
+- RF-DETR Seg-Large Crack: NOT ADDED — functional overlap.
+- TimesFM 2.5: NOT ADDED — functional overlap with existing time-series candidates.
+- Duplicate check: scoped to PUI89-Research search; global PUI89 registry check NOT COMPLETE.
+- Implementation/training/testing/validation: NOT STARTED.
