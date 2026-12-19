@@ -1,6 +1,6 @@
 # PUI89-Research — Q1 Publication Engineering Programme
 
-> **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across all 12 canonical topics, with independent paper release gates. See [PUI89 Q1 Maximum-Speed Execution Plan — All 11 topics](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
+> **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across the 11-topic portfolio that was canonical at that date, with independent paper release gates. The later proposed N02 thermal-intelligence topic is not covered by that earlier plan and requires its own approved protocol. See [PUI89 Q1 Maximum-Speed Execution Plan — original 11-topic portfolio](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
 
 **Status: Research framework and publication-readiness specification. No manuscript, experiment, Q1 acceptance, or product validation is claimed.**
 
