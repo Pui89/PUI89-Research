@@ -12,15 +12,18 @@ def _scenario(c,r):
   return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":_r(q),"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
  if c=="C02":
   xyz=[_r(r.uniform(-2,2)),_r(r.uniform(.5,4)),_r(r.uniform(1,12))]
-  views=r.randint(0,4); fx=800.0; fy=800.0; cx=640.0; cy=360.0
-  # Four calibrated pinhole views with known lateral camera offsets.
+  fx=800.0; fy=800.0; cx=640.0; cy=360.0
+  # Four calibrated pinhole views; occlusion is an explicit scene-state variable.
   offsets=(-0.45,-0.15,0.15,0.45)
+  occlusion_mask=[r.random()<.35 for _ in offsets]
   projected=[]
-  for view in range(views):
-   x_cam=xyz[0]-offsets[view]; z_cam=xyz[2]
-   projected.append({"view_id":view,"u_px":_r(fx*x_cam/z_cam+cx,3),"v_px":_r(fy*xyz[1]/z_cam+cy,3),"occluded":False})
+  for view,occluded in enumerate(occlusion_mask):
+   if not occluded:
+    x_cam=xyz[0]-offsets[view]; z_cam=xyz[2]
+    projected.append({"view_id":view,"u_px":_r(fx*x_cam/z_cam+cx,3),"v_px":_r(fy*xyz[1]/z_cam+cy,3),"occluded":False})
+  views=len(projected)
   err=_r(r.uniform(0,2.5),3); visible=len(projected)>=2; d=_r(sum(v*v for v in xyz)**.5)
-  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True},{"target":"3d_harvest_target_localization","value":{"localization_valid":err<=2,"range_m":d,"center_camera_m":xyz} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_and_calibrated_pinhole_projection","rule":"project known 3D center into each calibrated view; visible in at least two views; reprojection threshold 2px; synthetic projection only"}
+  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True},{"target":"3d_harvest_target_localization","value":{"localization_valid":err<=2,"range_m":d,"center_camera_m":xyz} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_and_calibrated_pinhole_projection","rule":"project known 3D center into each calibrated view; visible in at least two views; reprojection threshold 2px; synthetic projection only"}
  if c=="S01":
   s=r.uniform(0,45); rough=r.random(); step=r.uniform(0,.35); clear=r.uniform(0,.45); mu=r.uniform(.1,1); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
   return {"slope_deg":_r(s,3),"roughness_index":_r(rough),"step_height_m":_r(step,3),"footprint_clearance_m":_r(clear,3),"friction_coefficient":_r(mu),"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
