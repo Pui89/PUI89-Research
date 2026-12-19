@@ -296,3 +296,67 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 - IEEE RAS, [T-RO FAQ — mandatory page charges beyond 12 pages and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
 
 **Next S01 cost-audit actions:** (1) obtain current written confirmation from each publisher that no mandatory submission, production, page, color, figure or other author charge applies to the chosen route; (2) verify that the final article type and 8-page layout remain inside the no-overlength threshold; (3) retain the publisher confirmation and dated fee schedule. Do not select a journal until the complete author-cost route is verified at $0.
+
+## 13. S02 zero-cost journal screen — 20 December 2026
+
+**Topic:** S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies  
+**Decision scope:** Strict mandatory author cost = $0. Ranking, quartile and speed are not passed or selected in this cost-only screen.  
+**PUI89 article constraint:** Maximum 8 final typeset pages, with all necessary scientific evidence retained.
+
+### Candidate A — IEEE Transactions on Automation Science and Engineering (T-ASE)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No mandatory submission fee identified in the official author instructions reviewed. | **CONDITIONAL** — verify live submission portal terms. |
+| Optional OA | Hybrid journal; optional OA is US$2,800 for articles accepted from 1 January 2026. | **$0 COMPATIBLE** — use traditional publication only. |
+| Voluntary page charge | Official instructions call the US$110/page contribution voluntary and state it is not a prerequisite for publication. | **$0 COMPATIBLE** — decline it. |
+| Mandatory overlength | US$175/page applies to regular papers beyond 12 final typeset Transactions pages; communications beyond 6 pages. | **$0 COMPATIBLE** — an 8-page final regular paper is below the threshold. |
+| Other mandatory charges | No additional compulsory production/figure charge was identified in the reviewed official instructions. | **CONDITIONAL** — recheck final production instructions. |
+| Overall cost route | Traditional publication, decline voluntary contribution, final regular paper ≤8 pages. | **CONDITIONAL $0 CANDIDATE** — not final PASS until the publisher confirms no other mandatory charges. |
+
+**Scope:** T-ASE covers foundational automation methods, algorithms, models and systems across industries. S02 could fit if the paper demonstrates a generalizable method for automated robot-system monitoring and fault attribution, rather than a narrow vibration classifier. Scope remains conditional.
+
+### Candidate B — IEEE Transactions on Instrumentation and Measurement (TIM)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Submission fee | No mandatory submission fee identified on the current author-information page reviewed. | **CONDITIONAL** — recheck at submission. |
+| Traditional route | The current author page says papers are published traditionally by default; OA is optional and carries APCs (US$2,800 for 2026 submissions; US$2,995 for 2027 submissions). | **$0 COMPATIBLE** — do not select OA. |
+| Page charges | An IEEE IMS overlength agreement states regular papers have an 8-page free limit and mandatory charges beyond it. However, the available agreement is dated 25 October 2020. | **HOLD** — obtain current written confirmation of the page threshold and charge. |
+| Scope | TIM explicitly warns that papers whose main contribution is robotics, AI or another discipline rather than instrumentation and measurement are typically rejected without review. | **SCOPE CONDITIONAL / HIGH RISK** — S02 must contribute to measurement methodology or instrumentation, not merely use sensors to diagnose robot faults. |
+| Other mandatory charges | Complete current production/figure/other-fee schedule not verified. | **HOLD** |
+| Overall cost route | Traditional route and no more than 8 pages may be $0, but current page policy and all other mandatory charges remain unconfirmed. | **HOLD — NOT COST PASS** |
+
+### Candidate C — Mechanical Systems and Signal Processing (MSSP, Elsevier)
+
+| Cost item | Official evidence | Decision |
+|---|---|---|
+| Subscription route | Elsevier Shop lists subscription options; Elsevier's pricing policy separates subscription articles from author-funded OA articles. | **CONDITIONAL $0 ROUTE** — subscription publication is the intended route. |
+| Optional OA | OA is a separate author-funded model. | **$0 COMPATIBLE** — do not select OA. |
+| Mandatory page / figure / other charges | The sources reviewed do not establish a complete absence of compulsory author charges for the exact article type. | **HOLD** — inspect current Guide for Authors and obtain confirmation. |
+| Scope | MSSP expressly lists machine/system health monitoring, non-stationary/random vibration, signal processing and uncertainty quantification. However, it explicitly excludes multi-body dynamics and robotics, including robot control. | **SCOPE HOLD / POSSIBLE REJECT** — S02 is robot-specific; do not advance unless the contribution is genuinely a general vibration/system-health method within MSSP scope and the robotics exclusion does not apply. |
+| Overall cost route | Subscription model may avoid OA APC, but full fee schedule and scope fit are unresolved. | **HOLD** |
+
+### S02 cost-only outcome
+
+| Candidate | Cost route | Cost decision |
+|---|---|---|
+| IEEE T-ASE | Traditional, decline voluntary US$110/page, remain ≤8 pages | **CONDITIONAL $0 CANDIDATE** |
+| IEEE TIM | Traditional, but current page-fee policy and other charges unconfirmed | **HOLD** |
+| MSSP | Subscription route, but full compulsory-fee schedule and robot-scope fit unresolved | **HOLD** |
+
+**S02 primary journal:** NOT SELECTED  
+**S02 backup journal:** NOT SELECTED  
+**COST PASS:** NONE  
+**Reason:** T-ASE is the strongest current conditional $0 route from the official fee rules reviewed. TIM has a scope risk and stale page-fee document; MSSP has a stated robotics exclusion and an incomplete fee audit. Do not treat any as fully verified $0.
+
+### Sources consulted for this S02 cost-only pass
+
+- IEEE RAS, [T-ASE Information for Authors — hybrid OA, voluntary page charges and mandatory overlength threshold](https://www.ieee-ras.org/publications/t-ase/information-for-authors/).
+- IEEE RAS, [T-ASE Final Manuscript Checklist — mandatory overlength charge and voluntary page charge](https://www.ieee-ras.org/publications/t-ase/information-for-authors/t-ase-author-checklist-for-accepted-papers-final-manuscripts/).
+- IEEE IMS, [TIM Information for Authors — traditional default, OA APC schedule, and scope exclusions](https://ieee-ims.org/publication/ieee-tim/information-authors).
+- IEEE IMS, [TIM Overlength Page Charge Agreement — dated 25 October 2020; regular paper free limit stated as 8 pages](https://ieee-ims.org/sites/ieeeims/files/2021-01/OverlengthAgreement%2010%202020.pdf).
+- Elsevier Shop, [MSSP — subscription options and official scope, including robotics exclusion](https://shop.elsevier.com/journals/mechanical-systems-and-signal-processing/0888-3270).
+- Elsevier, [Pricing policy — subscription and OA are separate publication models](https://www.elsevier.com/about/policies-and-standards/pricing).
+
+**Next S02 cost-audit actions:** obtain current written confirmation from T-ASE and TIM of every compulsory fee for a regular paper at ≤8 final pages; inspect the current MSSP Guide for Authors for mandatory charges and resolve scope exclusion before advancing. No journal should be selected until all compulsory charges are verified at $0.
