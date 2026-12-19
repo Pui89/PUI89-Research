@@ -96,3 +96,15 @@ python -m unittest discover -s research_tools -p 'test_single_image_3d.py' -v
 ```
 
 The generator uses only the Python standard library. It creates simple box primitives, not arbitrary CAD parts or photorealistic smartphone imagery. Run the split-leakage audit on the resulting manifest before any model experiment. Do not treat synthetic results as physical metrology evidence.
+
+
+## PUI89 research governance preflight
+
+Run before research-topic changes:
+
+```bash
+python research_tools/pui89_governance_guard.py --root .
+python research_tools/test_pui89_governance_guard.py
+```
+
+The preflight checks canonical topic-table consistency, local links, evidence-stage references and dataset-rights manifests. See [the guard guide](PUI89_GOVERNANCE_GUARD_README.md). A structural PASS is not legal, novelty, scientific or physical validation.
