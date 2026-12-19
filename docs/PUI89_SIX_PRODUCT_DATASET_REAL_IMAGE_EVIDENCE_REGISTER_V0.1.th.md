@@ -13,7 +13,7 @@
 ทะเบียนนี้ทำให้ภาพ วิดีโอ เฟรมที่แยกออกมา ป้ายกำกับ Ground Truth ที่สร้างอัตโนมัติ และ Dataset Split ทุกชิ้นตรวจสอบย้อนกลับไปยังแหล่งที่มาและขอบเขตการใช้งานที่อนุญาตได้ เป็นสะพานเชื่อมระหว่าง AI Capability Matrix กับการทดลอง Dataset/Model ในอนาคต
 
 1. ใช้เชิงพาณิชย์เท่านั้น: สิทธิ์ Non-commercial, Research-only, Personal-use, ไม่ชัดเจน หรือขัดแย้งกัน ไม่ผ่านเกณฑ์
-2. ไม่ใช้แหล่งกำเนิด/ควบคุมจากจีน: ปฏิเสธแหล่งข้อมูล โมเดล Dataset Supplier และโครงสร้างพื้นฐานที่มาจากหรือควบคุมโดยจีน หากยังไม่ทราบให้ HOLD
+2. Media-origin neutrality: ภาพ วิดีโอ และข้อมูลดิบจากเซนเซอร์สามารถมาจากทุกประเทศรวมถึงจีนได้ หากสิทธิ์เชิงพาณิชย์ระดับไฟล์ Provenance และ Privacy ผ่านการตรวจ ส่วนเทคโนโลยีที่มีต้นกำเนิด/การควบคุมจากจีนและการประมวลผลในจีนยังถูกห้าม หากไม่ทราบการควบคุมหรือสถานที่ประมวลผลให้ HOLD
 3. ต้องมีหลักฐานก่อนใช้: URL ผลค้นหา Badge ใน Model Card ดาวน์โหลดฟรี หรือการเปิดดูสาธารณะ ไม่ใช่หลักฐาน License เชิงพาณิชย์
 4. ตรวจสิทธิ์แยกตามกิจกรรม: เข้าถึง ดาวน์โหลด จัดเก็บ แก้ไข Annotation, ML Training, Evaluation, Publication, Redistribution และ Commercial Product Use
 5. Code, Model Weights, Dataset, Image, Video, Annotation และ Metadata อาจมีสิทธิ์ต่างกัน
@@ -150,15 +150,15 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 - การโอนย้ายไฟล์ในอนาคตต้องตรวจ Hash ก่อน/หลังและบันทึกผู้ดูแล/วันที่
 - Checksum พิสูจน์ความสมบูรณ์ไฟล์ ไม่ได้พิสูจน์ลิขสิทธิ์ Provenance หรือความจริงของ Label
 
-## 10. ขั้นตอนตรวจคุณภาพ Annotation
+## 10. มาตรฐานการสร้าง Automatic Ground Truth
 
-จัดทำ Annotation Handbook ที่ระบุเวอร์ชัน นิยามคลาส กรณีขอบเขต กฎตัดออก และตัวอย่างที่ผ่านสิทธิ์แล้วสำหรับแต่ละงาน
-- ใช้ Label ID คงที่ และค่า unknown/not_visible/not_applicable ตามความเหมาะสม
-- บันทึก Annotator ID แบบใช้นามแฝง Tool/Version เวลา Annotation และ Handbook Version
-- ให้ Annotator อิสระติดป้ายกำกับซ้ำในชุดตัวอย่างที่เป็นตัวแทน รายงาน Agreement (เช่น Cohen’s kappa สำหรับคลาสที่เหมาะสม, IoU สำหรับ Spatial Label) และตัดสินข้อขัดแย้ง
-- Label ที่เกี่ยวข้องกับความปลอดภัย/ผลกระทบสูง ต้องมีผู้เชี่ยวชาญตรวจและเก็บผลการตัดสิน
-- บันทึก Label Confidence และหลักฐาน ห้ามเปลี่ยนการคาดเดาจากภาพที่ไม่แน่ใจให้เป็น Ground Truth
-- แยก Label QA จาก Model Evaluation; หากทำได้ Annotator ไม่ควรเห็น Prediction ของโมเดลระหว่างสร้าง Ground Truth แบบ Blind
+ห้าม Human Annotation, Manual Label Correction และ Pseudo-labels ในทั้ง 12 หัวข้อ สร้าง Label ได้จาก Synthetic Scene Geometry, Simulator States, Physics, Direct Sensor Measurements, Calibrated Geometry, Deterministic Rules และ Metadata ที่ตรวจสอบที่มาได้เท่านั้น
+- บันทึก topic_id, label_generation_method, ground_truth_source, source_ref, เวอร์ชัน Generator/Rule และ Asset Hash
+- แยก Synthetic Ground Truth ออกจากค่าที่วัดจากระบบจริงเสมอ ผลจาก Simulation ไม่ใช่ Physical Validation
+- ห้ามใช้ AI/Model Predictions เป็น Ground Truth หรือวนกลับมาเป็น Pseudo-labels
+- หากหลักฐานที่อนุญาตไม่เพียงพอ ให้ใช้ UNKNOWN ห้ามเดาหรือแก้ Label ด้วยมือ
+- ใช้ Deterministic Schema, Range, Geometry, Timestamp, Integrity และ Consistency Checks พร้อมเก็บรายการที่ไม่ผ่านและเหตุผล ห้ามแก้ไขด้วยมือ
+- Independent Physical Ground Truth ที่จำเป็นต้องมาจากกระบวนการวัดด้วยเซนเซอร์/Reference แยกต่างหากและตรวจสอบย้อนกลับได้ ไม่ใช่ Human Annotation
 
 ## 11. ประตูการอนุมัติ
 
@@ -179,7 +179,7 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 
 1. สร้าง Candidate Record จากแหล่งข้อมูลที่พบ โดยยังไม่ดาวน์โหลดไฟล์
 2. ตรวจสิทธิ์แหล่งต้นฉบับและสิทธิ์ Commercial ML ที่แน่นอน
-3. ตรวจประเทศต้นกำเนิด/การควบคุมและ Provenance ที่ไม่ใช่จีน
+3. ตรวจ Media Provenance แยกจากการตรวจต้นกำเนิด/การควบคุมของ non-media technology และสถานที่ประมวลผล
 4. ขอเจ้าของอนุมัติขอบเขตและวิธีจัดหา
 5. หลังอนุมัติแล้วเท่านั้น จึงจัดหาไฟล์ที่อนุญาต คำนวณ Hash และตรวจ Metadata
 6. พัฒนา Automatic Ground-Truth Generator และ Deterministic Quality Checks แยกตามหัวข้อ โดยไม่สร้างกระบวนการ Human Annotation
