@@ -232,4 +232,4 @@ This specification supplements, and never overrides, the canonical 12-topic regi
 | M01 | https://github.com/Pui89/PUI89-Research/issues/300 |
 | M02 | https://github.com/Pui89/PUI89-Research/issues/301 |
 
-The issues are task records and evidence queues, not proof that an agent has completed the work. Each remains open until the deliverables and evidence links are attached and reviewed. The control-plane specification is proposed in draft PR #289: https://github.com/Pui89/PUI89-Research/pull/289.
+The issues are task records and evidence queues, not proof that an agent has completed the work. Each remains open until the deliverables and evidence links are attached and reviewed. The control-plane specification was merged to main via PR #289: https://github.com/Pui89/PUI89-Research/pull/289. The zero-cost local verification runner is proposed separately in draft PR #307: https://github.com/Pui89/PUI89-Research/pull/307.
