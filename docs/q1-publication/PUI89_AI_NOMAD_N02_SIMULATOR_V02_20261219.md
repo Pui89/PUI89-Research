@@ -1,13 +1,14 @@
 # AI NOMAD N02 — Synthetic Simulator v0.2
 
-**Status:** IMPLEMENTED ON BRANCH; local execution/tests not yet recorded.  
-**Scope:** Motion-compensated, luggage-body-relative 2D environmental attribution under bounded timestamp uncertainty and a declared per-frame energy budget.
+**Status:** CORRECTED IMPLEMENTATION COMMITTED TO FEATURE BRANCH; local execution/tests not yet recorded.  
+**Research topic:** Motion-Compensated Environmental Hazard Attribution for Energy-Constrained Smart Luggage.
 
 ## Files
 - `research_tools/nomad_n02_simulator_v02.py` — deterministic generator and JSONL/manifest writer.
-- `research_tools/test_nomad_n02_simulator_v02.py` — standard-library unit tests.
+- `research_tools/test_nomad_n02_simulator_v02.py` — standard-library unit and integrity tests.
 
-## Run locally (no network/dependencies)
+## Run locally (no network or third-party dependencies)
+
 From the repository root:
 
 ```bash
@@ -16,32 +17,34 @@ python -m unittest discover -s research_tools -p 'test_nomad_n02_simulator_v02.p
 ```
 
 ## Implemented
-- Analytic 2D luggage pose and object trajectories.
-- Transform from world coordinates into the luggage-body frame.
+- Analytic 2D luggage pose and object trajectories, transformed into the luggage-body frame.
 - Synthetic capture timestamp offset/drift and bounded timestamp uncertainty.
-- Front-camera coverage checked against its declared 120-degree angular FOV (not coarse sector membership).
-- Timestamp uncertainty evaluated over deterministic samples spanning the full bounded interval (maximum 10 ms step), with OBSERVED / DEGRADED / UNKNOWN states.
-- Zero-energy operation yields no selected sensors and UNKNOWN attribution.
-- Explicit sensor dropout handling and configurable sensor-unavailable states; all unavailable sensors yield UNKNOWN attribution.
-- Deterministic sensor selection under a per-frame energy budget.
-- JSONL records, scenario-level summaries and SHA-256 manifest.
-- Ground truth only from analytic geometry and scripted simulator state.
+- Front-camera coverage checked against its declared 120-degree angular FOV.
+- Full bounded timestamp interval sampled at deterministic steps no larger than 10 ms.
+- Explicit `OBSERVED`, `DEGRADED`, `NOT_COVERED` sensor evidence and `UNKNOWN` states for dropout/unavailable sensors.
+- Configurable unavailable sensors; all selected sensors unavailable yields UNKNOWN attribution.
+- Zero-energy operation selects no sensors and yields UNKNOWN attribution.
+- Deterministic sensor selection under a declared per-frame energy budget.
+- JSONL scenario records, scenario summaries, and SHA-256 manifest.
+- Ground truth only from deterministic analytic geometry and scripted simulator state.
+
+## Correction in this revision
+The prior branch version contained a duplicated/mis-indented sensor-evidence block and an undefined variable. The simulator source has been rewritten to remove that invalid block, calculate interval coverage consistently, and emit the fields consumed by the attribution stage. The tests now also check JSONL parsing, manifest/file hash agreement, sampling bounds, sensor-unavailability behavior, and invalid numeric inputs.
 
 ## Interpretation and limits
-- The luggage trajectory, object motion, sensor FOV/range, timestamp error and sensor costs are declared synthetic assumptions.
-- Interval checking uses bounded-step numerical sampling; it is not a formal continuous-time proof and could miss transitions shorter than the sampling resolution.
-- Energy is a modeled cost, not measured battery consumption.
-- This is a 2D kinematic research fixture, not calibrated camera/IMU/UWB/depth simulation.
-- The model does not estimate real hazards; `hazard_detection` remains `UNKNOWN`.
-- Coverage/attribution states do not imply safety or detection performance.
+- This is a 2D analytic research fixture, not a calibrated camera/IMU/UWB/depth simulator.
+- Sensor fields of view, ranges and energy costs are illustrative assumptions.
+- Bounded-step interval sampling is not a formal continuous-time proof and may miss transitions shorter than its sampling resolution.
+- Energy is modeled, not measured on hardware.
+- No perception model is evaluated; `hazard_detection` remains `UNKNOWN`.
+- Attribution and coverage states do not imply safety or detection performance.
 - No human annotation, manual correction, pseudo-labels or AI predictions are used as ground truth.
-- Synthetic output is NOT authorized for model training by this change.
-- Novelty remains HOLD; implementation does not establish patentability or Q1 readiness.
+- Synthetic output is not authorized for model training by this change.
 
 ## Evidence status
-- Code: IMPLEMENTED on the feature branch.
-- Tests: AUTHORED, including angular-FOV boundary, zero-energy, interval-sampling, all-sensors-unavailable and invalid sensor-configuration cases; execution status NOT YET VERIFIED in this repository runtime.
-- Dataset: generated only when the user runs the local command; no dataset download.
-- Training/model evaluation: NOT RUN.
+- Source correction and expanded tests: IMPLEMENTED on feature branch.
+- Tests: AUTHORED; execution status NOT YET VERIFIED. Do not mark TESTED until the local commands above actually pass.
+- Dataset: not generated in this repository runtime; generation occurs only when the local command is run.
+- Training/model evaluation: NOT RUN and NOT AUTHORIZED.
 - Measured energy/physical validation: NOT RUN.
-- G1 novelty: HOLD.
+- G1 novelty: HOLD; implementation does not establish novelty, patentability or Q1 readiness.
