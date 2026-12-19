@@ -2,7 +2,7 @@
 
 **Date:** 19 December 2026  
 **Status:** DISCOVERED / PROPOSED CANDIDATES — NOT APPROVED FOR DOWNLOAD OR DEPLOYMENT  
-**Scope:** Six PUI89 products and the canonical 11 research topics. This registry adds capability modes; it does not create new research topics or change product scope.
+**Scope:** Six PUI89 products and the canonical 12 research topics. This registry adds capability modes; it does not create new research topics or change product scope.
 
 ## 1. Purpose
 
@@ -119,7 +119,7 @@ Compare INT8/FP16/FP32 only where supported and validate accuracy degradation. P
 - Runtime benchmarks: NOT RUN.
 - Product integration: NOT IMPLEMENTED.
 - Robot actuation: NOT AUTHORISED.
-- Research topic count: unchanged at 11.
+- Research topic count: unchanged at 12; canonical naming authority is `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`.
 
 ## 10. Primary discovery references
 
@@ -135,3 +135,17 @@ Compare INT8/FP16/FP32 only where supported and validate accuracy degradation. P
 - PoseMicro: https://huggingface.co/eoinedge/pose-micro
 
 **No novelty claim:** this capability registry is an engineering/model-selection framework, not a Q1 research contribution by itself.
+
+
+## 11. Current non-China free/open model watch (20 December 2026)
+
+The current candidate inventory and exact mapping to all 12 canonical topics is maintained in [PUI89 Non-China Free/Open Model Watch — 12-Topic Mapping](research/PUI89_NON_CHINA_FREE_MODEL_WATCH_12_TOPICS_20261220.md).
+
+Key updates:
+- DINOv3 (Meta) is the leading small visual-backbone candidate, subject to its custom commercial license, access and trade-control checks.
+- MOMENT-1 (Auton Lab / Carnegie Mellon), Chronos-2 (Amazon) and TimesFM 2.5 (Google) are the principal time-series candidates.
+- SmolVLM2 and Florence-2 are optional grounded visual-language baselines, not GT generators.
+- NVIDIA FoundationStereo is HOLD because its model card discloses pseudo-label ground truth in pretraining.
+- Apple DepthPro2 and Microsoft MoGe-3 weights are excluded from PUI89's commercial pathway due non-commercial terms.
+- China-origin/control models, including DeepSeek, Qwen and THU-SAIL Time-RCD, remain excluded regardless of popularity or permissive-looking licence labels.
+- Free weights do not provide free hosted inference. No weights have been downloaded or approved by this register.

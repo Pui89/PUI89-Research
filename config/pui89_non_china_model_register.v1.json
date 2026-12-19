@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "checked_date": "2026-12-20",
+  "policy": {
+    "exclude_china_origin_or_control": true,
+    "no_paid_api_or_hosted_inference": true,
+    "no_kaggle": true,
+    "no_human_annotation": true,
+    "no_pseudo_labels": true,
+    "model_predictions_are_ground_truth": false,
+    "downloads_authorized": false,
+    "training_authorized": false
+  },
+  "topics": [
+    {
+      "id": "C01",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "models": [
+        [
+          "facebook/dinov3-vits16-pretrain-lvd1689m",
+          "visual_feature_extractor"
+        ],
+        [
+          "microsoft/Florence-2-base",
+          "optional_visual_baseline"
+        ]
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "models": [
+        [
+          "facebook/dinov3-vits16-pretrain-lvd1689m",
+          "visual_feature_extractor"
+        ],
+        [
+          "microsoft/Florence-2-base",
+          "optional_detection_baseline"
+        ]
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+      "models": [
+        [
+          "facebook/dinov3-vits16-pretrain-lvd1689m",
+          "visual_feature_extractor"
+        ],
+        [
+          "microsoft/Florence-2-base",
+          "optional_visual_baseline"
+        ]
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+      "models": [
+        [
+          "AutonLab/MOMENT-1-small",
+          "time_series_baseline"
+        ],
+        [
+          "amazon/chronos-2",
+          "forecasting_comparator"
+        ],
+        [
+          "google/timesfm-2.5-200m-pytorch",
+          "forecasting_comparator"
+        ]
+      ]
+    },
+    {
+      "id": "H01",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
+      "models": [
+        [
+          "classical-radar-dsp-cfar",
+          "primary_non_foundation_baseline"
+        ]
+      ]
+    },
+    {
+      "id": "H02",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+      "models": [
+        [
+          "AutonLab/MOMENT-1-small",
+          "time_series_baseline"
+        ],
+        [
+          "amazon/chronos-2",
+          "forecasting_comparator"
+        ],
+        [
+          "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+          "optional_evidence_description"
+        ]
+      ]
+    },
+    {
+      "id": "N01",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+      "models": [
+        [
+          "AutonLab/MOMENT-1-small",
+          "time_series_baseline"
+        ],
+        [
+          "amazon/chronos-2",
+          "forecasting_comparator"
+        ],
+        [
+          "google/timesfm-2.5-200m-pytorch",
+          "forecasting_comparator"
+        ]
+      ]
+    },
+    {
+      "id": "N02",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
+      "models": [
+        [
+          "AutonLab/MOMENT-1-small",
+          "time_series_baseline"
+        ],
+        [
+          "amazon/chronos-2",
+          "forecasting_comparator"
+        ],
+        [
+          "google/timesfm-2.5-200m-pytorch",
+          "forecasting_comparator"
+        ]
+      ]
+    },
+    {
+      "id": "V01",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+      "models": [
+        [
+          "facebook/dinov3-vits16-pretrain-lvd1689m",
+          "visual_feature_extractor"
+        ],
+        [
+          "microsoft/Florence-2-base",
+          "optional_visual_baseline"
+        ]
+      ]
+    },
+    {
+      "id": "V02",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+      "models": [
+        [
+          "AutonLab/MOMENT-1-small",
+          "time_series_baseline"
+        ],
+        [
+          "amazon/chronos-2",
+          "forecasting_comparator"
+        ],
+        [
+          "facebook/dinov3-vits16-pretrain-lvd1689m",
+          "visual_feature_extractor"
+        ]
+      ]
+    },
+    {
+      "id": "M01",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+      "models": [
+        [
+          "facebook/dinov3-vits16-pretrain-lvd1689m",
+          "visual_feature_extractor"
+        ],
+        [
+          "calibrated_multiview_geometry",
+          "primary_metric_depth_method"
+        ]
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
+      "models": [
+        [
+          "AutonLab/MOMENT-1-small",
+          "time_series_baseline"
+        ],
+        [
+          "amazon/chronos-2",
+          "forecasting_comparator"
+        ],
+        [
+          "google/timesfm-2.5-200m-pytorch",
+          "forecasting_comparator"
+        ]
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "publisher": "Meta",
+      "origin_status": "publisher_country_screen_only",
+      "license_status": "custom_license_requires_legal_review",
+      "checkpoint_revision": null,
+      "sha256": null,
+      "download_approved": false,
+      "training_approved": false
+    },
+    {
+      "id": "AutonLab/MOMENT-1-small",
+      "publisher": "Auton Lab / Carnegie Mellon",
+      "origin_status": "publisher_country_screen_only",
+      "license_status": "verify_exact_checkpoint_license",
+      "checkpoint_revision": null,
+      "sha256": null,
+      "download_approved": false,
+      "training_approved": false
+    },
+    {
+      "id": "amazon/chronos-2",
+      "publisher": "Amazon",
+      "origin_status": "publisher_country_screen_only",
+      "license_status": "Apache-2.0_reported_verify_exact_revision",
+      "checkpoint_revision": null,
+      "sha256": null,
+      "download_approved": false,
+      "training_approved": false
+    },
+    {
+      "id": "google/timesfm-2.5-200m-pytorch",
+      "publisher": "Google Research",
+      "origin_status": "publisher_country_screen_only",
+      "license_status": "Apache-2.0_reported_verify_exact_revision",
+      "checkpoint_revision": null,
+      "sha256": null,
+      "download_approved": false,
+      "training_approved": false
+    },
+    {
+      "id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "publisher": "Hugging Face",
+      "origin_status": "publisher_country_and_control_verification_pending",
+      "license_status": "verify_exact_repository_license",
+      "checkpoint_revision": null,
+      "sha256": null,
+      "download_approved": false,
+      "training_approved": false
+    },
+    {
+      "id": "microsoft/Florence-2-base",
+      "publisher": "Microsoft",
+      "origin_status": "publisher_country_screen_only",
+      "license_status": "MIT_model_card_reported_upstream_data_review_pending",
+      "checkpoint_revision": null,
+      "sha256": null,
+      "download_approved": false,
+      "training_approved": false
+    }
+  ],
+  "excluded_or_held": [
+    {
+      "id": "nvidia/c-foundationstereo-s",
+      "decision": "HOLD",
+      "reason": "model card discloses pseudo-label ground truth in pretraining; conflicts with PUI89 no-pseudo-label policy"
+    },
+    {
+      "id": "apple/DepthPro2",
+      "decision": "REJECT",
+      "reason": "non-commercial licence"
+    },
+    {
+      "id": "microsoft/moge-3-vitg",
+      "decision": "REJECT",
+      "reason": "CC BY-NC-SA 4.0 weights"
+    },
+    {
+      "id": "nvidia/Kumo-Anomaly",
+      "decision": "HOLD",
+      "reason": "benchmark provenance and compute suitability not cleared"
+    },
+    {
+      "id": "facebook/sam3.1",
+      "decision": "HOLD",
+      "reason": "gated custom licence and access review"
+    },
+    {
+      "id": "DeepSeek/Qwen/THU-SAIL Time-RCD",
+      "decision": "REJECT",
+      "reason": "China-origin/control exclusion"
+    }
+  ]
+}

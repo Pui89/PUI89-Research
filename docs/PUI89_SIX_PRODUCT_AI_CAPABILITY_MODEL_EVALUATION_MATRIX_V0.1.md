@@ -209,3 +209,12 @@ A document, architecture diagram, candidate list or proposed target is not imple
 ---
 **PUI89 — Independent AI & Robotics Initiative**  
 **Build the Core. Prove the Products. Scale Globally.**
+
+
+## 11. Non-China free/open model watch — 20 December 2026
+
+The current Hugging Face and official model-card screen is recorded in [PUI89 Non-China Free/Open Model Watch — 12-Topic Mapping](research/PUI89_NON_CHINA_FREE_MODEL_WATCH_12_TOPICS_20261220.md). It maps screened candidates to all 12 canonical research topics without changing topic scope.
+
+Priority candidates: DINOv3 small variants for visual feature extraction; MOMENT-1, Chronos-2 and TimesFM 2.5 for time-series baselines; SmolVLM2 and Florence-2 for optional grounded visual-language support. FoundationStereo remains HOLD due pseudo-label pretraining provenance. Apple DepthPro2 and Microsoft MoGe-3 weights are excluded from commercial PUI89 use due non-commercial terms.
+
+All entries remain candidates until exact revision, code/weight/data licences, origin/control, dependencies, SHA-256, free-compute feasibility and task metrics pass. Hugging Face hosted inference is not free on the Free plan; use only local or actually available free compute. No model download, training or integration is authorised by this update.
