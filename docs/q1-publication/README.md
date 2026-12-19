@@ -91,7 +91,7 @@ This framework and the pinned contract snapshots are research infrastructure. It
 
 ## 7. Mandatory automatic-label policy
 
-All 11 topics follow the [PUI89 Automatic Label Generation Standard](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md) and [Thai edition](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md): no human annotation, manual correction or pseudo-labels; only sensor-derived, geometry-based, deterministic rule-based, physics-based and traceable metadata-based labels. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
+All 12 topics follow the [PUI89 Automatic Label Generation Standard](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md) and [Thai edition](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md): no human annotation, manual correction or pseudo-labels; only sensor-derived, geometry-based, deterministic rule-based, physics-based and traceable metadata-based labels. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
 
 ## 8. Q1 research quality standard
 
@@ -99,7 +99,7 @@ Apply the [PUI89 Q1 Research Quality Standard v1.0](PUI89_Q1_RESEARCH_QUALITY_ST
 
 The standard enforces the Founder-approved five permitted automatic-label sources only: direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Human annotation and pseudo-labels are prohibited; insufficient evidence must produce UNKNOWN / ABSTAIN. Operational labels must remain separate from independent evaluation references.
 
-## Q1 maximum-speed submission engineering pack (all 11 topics)
+## Q1 maximum-speed submission engineering pack (all 12 topics)
 
 - [English submission engineering pack](PUI89_Q1_MAXIMUM_SPEED_SUBMISSION_ENGINE_ALL12_V1.0.md)
 - [Thai submission engineering pack](PUI89_Q1_MAXIMUM_SPEED_SUBMISSION_ENGINE_ALL12_V1.0.th.md)
@@ -109,7 +109,7 @@ The standard enforces the Founder-approved five permitted automatic-label source
 These dossiers specify research plans and publication gates; they do not claim completed experiments, proven novelty, journal quartile or acceptance.
 
 
-## Initial literature and novelty collision audit — all 11 topics
+## Initial literature and novelty collision audit — all 12 topics
 
 - [English Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.md)
 - [Thai Literature & Novelty Collision Audit](PUI89_LITERATURE_NOVELTY_COLLISION_AUDIT_ALL12_V0.1.0.th.md)
