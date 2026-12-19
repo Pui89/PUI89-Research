@@ -111,6 +111,20 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
         if len(assigned) > 1:
             blockers.append(f"GROUP_LEAKAGE:{group}:{','.join(sorted(assigned))}")
 
+    partitions = splits.get("partitions") if isinstance(splits, dict) else None
+    if not isinstance(partitions, dict) or not valid_split_names.issubset(partitions):
+        blockers.append("SPLIT_MANIFEST_PARTITIONS_MISSING")
+    else:
+        for split_name in sorted(valid_split_names):
+            declared = partitions.get(split_name)
+            if not isinstance(declared, list) or not declared:
+                blockers.append(f"SPLIT_MANIFEST_EMPTY:{split_name}")
+                continue
+            if len(declared) != len(set(declared)):
+                blockers.append(f"SPLIT_MANIFEST_DUPLICATE_GROUP:{split_name}")
+            observed = {group for group, assigned in group_splits.items() if split_name in assigned}
+            if set(declared) != observed:
+                blockers.append(f"SPLIT_MANIFEST_GROUP_MISMATCH:{split_name}")
     label_records = labels.get("records") if isinstance(labels, dict) else None
     if not isinstance(label_records, list) or not label_records:
         blockers.append("NO_AUTOMATIC_GROUND_TRUTH_RECORDS")
