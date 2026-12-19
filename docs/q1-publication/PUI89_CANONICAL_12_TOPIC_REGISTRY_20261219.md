@@ -3,7 +3,7 @@
 **Version:** 1.0  
 **Date:** 17 December 2026  
 **Status:** DOCUMENTED / PROPOSED — canonical identity and scope registry; not evidence of research completion.  
-**Portfolio invariant:** 6 products × 12 active topics = 12 topics across six products. Shared AI Core is infrastructure, not a seventh product.
+**Portfolio invariant:** 6 products × 12 proposed active topics = 12 proposed topics across six products. Shared AI Core is infrastructure, not a seventh product.
 
 This file is the source of truth for topic ID, product ownership, canonical working title and scope boundary. Companion documents may use shortened display labels, but must preserve the same ID, product and scientific scope. Final manuscript titles remain provisional until G1 literature review and G2 design approval.
 
