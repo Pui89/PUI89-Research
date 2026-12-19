@@ -1,6 +1,6 @@
 # Mathematical Feasibility Probe — 2026-12-19
 
-**Status:** IMPLEMENTED AND LOCALLY EXECUTED (synthetic toy model only)  
+**Status:** IMPLEMENTED; LOCAL RECONSTRUCTED-MIRROR EXECUTION PASS (4/4 tests); exact branch checkout execution NOT VERIFIED  
 **Research gate:** G1 HOLD / HIGH COLLISION RISK  
 **Canonical status:** candidate investigation only; no canonical AI NOMAD N02 approval
 
@@ -31,7 +31,7 @@ Executed with the Python standard library only:
 
 Interpretation: within this exact toy model, time-resolved case temperature alone contains two distinguishable dynamic signatures, while adding a payload channel improves conditioning. With no observations, the two sources are not identifiable and the system must abstain. This does **not** establish that a real luggage enclosure has the assumed dynamics or that a single real sensor is sufficient.
 
-## What this proves — and does not prove
+## Local execution evidence\n\nThe reconstructed local mirror ran the module and its four focused unit tests: 4 passed, 0 failed. This confirms the declared calculation and assertions in that mirror. It is not evidence that the exact GitHub branch checkout was executed byte-for-byte; GitHub Actions were not run.\n\n## What this proves — and does not prove
 
 - It proves only that the committed finite-difference calculation executes and returns the stated result for the declared equations and parameters.
 - It demonstrates why rank alone is not enough: the paired sensor configuration has better-conditioned source sensitivities in this toy setup.
