@@ -96,3 +96,9 @@ def test_missing_rights_review_blocks():
     values = list(inputs())
     values[0]["assets"][0]["rights_review"] = "HOLD"
     assert any("RIGHTS_REVIEW_NOT_PASSED" in item for item in gate.evaluate(*values)["blockers"])
+
+
+def test_unknown_processing_country_blocks():
+    values = list(inputs())
+    values[0]["assets"][0]["processing_country"] = "UNKNOWN"
+    assert any("UNRESOLVED_PROCESSING_COUNTRY" in item for item in gate.evaluate(*values)["blockers"])
