@@ -22,7 +22,7 @@
 - Step-Through Scooter: M01 ประเมินความลึกน้ำจากมุมมองผู้ขับขี่และอันตรายต่อรถสองล้อ; M02 ตรวจความผิดปกติด้านเสถียรภาพด้วยหลักฟิสิกส์เมื่อเซนเซอร์ขัดข้อง
 
 ## ลำดับ Pipeline
-DISCOVER -> RIGHTS_HOLD/PASS -> INGEST -> PROFILE -> LABEL_QA -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
+DISCOVER -> RIGHTS_HOLD/PASS -> AUTHORIZED_INGEST -> INTEGRITY_VERIFY -> AUTOMATIC_GROUND_TRUTH -> DETERMINISTIC_QA -> DEDUPLICATE -> GROUP_SPLIT -> BASELINE -> TRAIN -> EVALUATE -> MODEL_CARD -> RELEASE_REVIEW
 
 - ห้ามนำ sample เข้า training หาก Manifest ไม่ผ่านทุกด่าน
 - แบ่ง train/validation/test ตาม session, site, vehicle, person, orchard หรือ sequence ด้วย group_id เพื่อป้องกันภาพใกล้เคียงกันรั่วข้ามชุด
