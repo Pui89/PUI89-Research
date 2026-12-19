@@ -77,7 +77,7 @@ def main(argv=None):
                 if idx>=6 and not (e.get("test_command") and e.get("test_result")): errors.append(f"{stage} requires test_command and test_result")
                 if stage=="VALIDATED" and not e.get("independent_validation_ref"): errors.append("VALIDATED requires independent_validation_ref")
                 if idx>=3 and not e.get("approval_or_gate_ref"): errors.append(f"{stage} requires approval_or_gate_ref")
-            if e.get("claim_status")=="NOVELTY_PASS" and not e.get("claim_level_patent_review_ref"): errors.append("NOVELTY_PASS requires claim-level patent review evidence")
+            if e.get("claim_status")=="NOVELTY_PASS" and not (e.get("claim_level_patent_review_ref") and e.get("claim_level_literature_review_ref")): errors.append("NOVELTY_PASS requires both claim-level patent and literature review evidence")
             if e.get("topic_id")=="N02" and e.get("claim_status")=="NOVELTY_PASS": errors.append("N02 is Novelty HOLD; this guard cannot authorize a change")
     if a.dataset_manifest:
         try: d=json.loads(a.dataset_manifest.read_text(encoding="utf-8"))
@@ -92,8 +92,17 @@ def main(argv=None):
             for key in ("commercial_use","ai_training"):
                 if x.get(key) is not True: errors.append(f"asset[{i}] {key} must be explicitly approved")
             if x.get("privacy_review") not in ("PASS","NOT_APPLICABLE_WITH_REASON"): errors.append(f"asset[{i}] privacy review not passed")
+            if x.get("privacy_review")=="NOT_APPLICABLE_WITH_REASON" and not x.get("privacy_review_reason"): errors.append(f"asset[{i}] requires privacy_review_reason")
             if x.get("rights_status")!="APPROVED": errors.append(f"asset[{i}] rights not approved")
             if x.get("source_control_status") in ("CHINA_CONTROLLED","UNKNOWN"): errors.append(f"asset[{i}] excluded/unknown source control")
+            if x.get("file_path"):
+                from hashlib import sha256
+                local_file=(a.dataset_manifest.resolve().parent / x["file_path"]).resolve()
+                try: local_file.relative_to(root)
+                except ValueError: errors.append(f"asset[{i}] file_path escapes repository root"); local_file=None
+                if local_file is not None:
+                    if not local_file.is_file(): errors.append(f"asset[{i}] file_path does not exist")
+                    elif sha256(local_file.read_bytes()).hexdigest().lower()!=str(x.get("sha256","")).lower(): errors.append(f"asset[{i}] SHA-256 does not match file bytes")
             if x.get("asset_type") in ("hardware","sensor","robotics","compute","model_weights","cloud","platform_dependency") and x.get("china_origin_or_control") is not False:
                 errors.append(f"asset[{i}] restricted technology origin/control must explicitly pass")
     if errors:
