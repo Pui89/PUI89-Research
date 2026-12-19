@@ -53,3 +53,11 @@ def test_N02_deterministic_and_energy_is_nonnegative():
  a=generate_topic_records("N02",30,17)
  assert a==generate_topic_records("N02",30,17)
  assert all(x["inputs"]["fan_energy_wh"]>=0 for x in a)
+
+
+def test_S02_canonical_scope_is_vibration_source_attribution():
+ rows=generate_topic_records("S02",40,8901)
+ assert all(x["ground_truth"]["target"]=="terrain_induced_vs_robot_originated_vibration_source_attribution" for x in rows)
+ assert all("measured_base_vertical_acceleration_mps2" in x["inputs"] for x in rows)
+ assert all("balance_state" not in x["ground_truth"]["target"] for x in rows)
+ assert any(x["ground_truth"]["status"]=="UNKNOWN" for x in rows)

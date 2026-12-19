@@ -17,8 +17,10 @@ def _scenario(c,r):
   s=r.uniform(0,45); rough=r.random(); step=r.uniform(0,.35); clear=r.uniform(0,.45); mu=r.uniform(.1,1); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
   return {"slope_deg":_r(s,3),"roughness_index":_r(rough),"step_height_m":_r(step,3),"footprint_clearance_m":_r(clear,3),"friction_coefficient":_r(mu),"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
  if c=="S02":
-  roll=r.uniform(-35,35); pitch=r.uniform(-30,30); rate=r.uniform(-120,120); margin=r.uniform(-.12,.18); contacts=r.randint(0,4); known=contacts>=2; unstable=abs(roll)>22 or abs(pitch)>20 or abs(rate)>75 or margin<0
-  return {"body_roll_deg":_r(roll,3),"body_pitch_deg":_r(pitch,3),"roll_rate_deg_s":_r(rate,3),"support_margin_m":_r(margin,4),"foot_contacts":contacts,"joint_state_source":"simulator_state"},{"target":"balance_state","value":("balance_loss_risk" if unstable else "stable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"simulator_body_pose_joint_and_contact_state","rule":"thresholded_roll_pitch_rate_and_support_margin_v1"}
+  from .s02_vibration import generate_s02_episode
+  sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
+  episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
+  return episode["inputs"],episode["ground_truth"]
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
   return {"person_present":present,"sensitive_action_visible":sensitive,"identity_features_required":False,"camera_in_private_zone":False},{"target":"privacy_preserving_processing_action","value":"mask_or_pause" if sensitive else "process_minimally","status":"KNOWN","source":"synthetic_scene_privacy_state","rule":"mask_sensitive_region_or_pause_capture_v1"}

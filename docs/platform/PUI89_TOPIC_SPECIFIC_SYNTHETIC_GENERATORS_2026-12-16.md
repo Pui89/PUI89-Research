@@ -11,7 +11,7 @@ The topic_generators module creates reproducible, topic-specific structured scen
 - C01: four observable external-appearance groups only; no maturity or harvest-readiness claim.
 - C02: known 3D target coordinates, range, multi-view visibility and reprojection-based localization target.
 - S01: terrain slope, roughness, step, clearance and friction against a declared Sentinel configuration.
-- S02: body roll/pitch/rate and foot-contact/support state for balance assessment.
+- S02: synchronized synthetic gait-phase, contact, base-IMU vibration, terrain-impact and robot-originated anomaly components; sensor corruption forces UNKNOWN source attribution.
 - H01: identity-free privacy action from synthetic sensitive-region visibility.
 - H02: water-leak, smoke, temperature, current and humidity sensor state.
 - N01: rigid-body luggage handling events, contact impulses, payload/orientation and time-aligned inertial measurements.
@@ -34,3 +34,10 @@ The CLI writes JSONL records and SHA-256 manifests for each topic. validate-all 
 ## Ground-truth and evidence limits
 
 Labels are generated only from declared synthetic parameters, deterministic rules, geometry-like values or the stated simplified dynamics equation. Human annotation and pseudo-labels are false by construction; AI predictions are not ground truth. UNKNOWN targets have a null value. Thresholds are illustrative and must be reviewed before research claims. The structured generator does not yet produce photorealistic imagery, calibrated sensors, ROS bags, physical measurements or a validated simulator. Synthetic results do not establish real-world accuracy, product safety or physical readiness.
+
+
+## S02 canonical scope correction — 20 December 2026
+
+The S02 branch now delegates to `src/pui89_core/s02_vibration.py`. The target is terrain-induced versus robot-originated vibration source attribution, not balance-state classification. The pilot separates gait-periodic, terrain-contact and injected robot-anomaly components in simulator latent truth; measured acceleration, gait phase and contact indicators are the model inputs. Latent source components remain in an audit-only ground-truth field and are not copied into model inputs. Bias, drift, dropout and saturation injections force source-attribution UNKNOWN.
+
+The new generator is a deterministic synthetic signal pilot, not a validated quadruped multibody simulator, calibrated sensor model or physical robot study. Tests are authored but NOT YET EXECUTED. No model training or physical validation is claimed.

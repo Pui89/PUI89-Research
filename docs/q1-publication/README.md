@@ -145,3 +145,8 @@ all 12 IDs, product assignments, canonical titles and scope boundaries are contr
 - [N01 Temporal Model Selection and Experiment Plan](PUI89_NOMAD_N01_TEMPORAL_MODEL_SELECTION_AND_EXPERIMENT_PLAN_20261218.md)
 
 This is a proposed, zero-cost/local-first comparison plan for deterministic rules, classical features, compact 1D CNN/TCN and selected temporal-model comparators. It is not evidence of model approval, implementation, training, testing, novelty clearance or physical validation.
+
+
+## 8. Latest 12-topic candidate selection
+
+See [PUI89 Q1 12-Topic Candidate Selection and S02 Research Plan](PUI89_Q1_12_TOPIC_CANDIDATE_SELECTION_AND_S02_PLAN_20261220.md) for the dated comparative desk screen, provisional priority ranking, external collision sources and the proposed S02 counterfactual source-attribution pilot. This is a preliminary selection aid only: all 12 topics remain Novelty HOLD until claim-level literature and patent-family review is complete.
