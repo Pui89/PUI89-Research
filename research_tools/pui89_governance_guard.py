@@ -19,13 +19,13 @@ def files(root):
         if p.is_file() and p.suffix.lower() in SUFFIXES and not any(x in SKIP for x in p.relative_to(root).parts):
             yield p
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path.cwd())
     ap.add_argument("--evidence", type=Path)
     ap.add_argument("--dataset-manifest", type=Path)
     ap.add_argument("--skip-links", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     root = a.root.resolve()
     reg = root / REGISTRY
     errors = []
