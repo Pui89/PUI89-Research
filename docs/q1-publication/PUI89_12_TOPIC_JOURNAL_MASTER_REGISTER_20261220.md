@@ -214,3 +214,60 @@ PUI89's target is **no more than 8 final typeset pages** for each of the 12 manu
 - Clarivate, [JCR quartile methodology](https://supportcenter.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
 
 **Next C01 audit actions:** (1) verify current JCR and Scopus category records directly; (2) retrieve and inspect the full Elsevier Guide for Authors and fee schedule for mandatory charges and page rules; (3) identify at least three recent comparable papers from each viable journal; (4) add a third candidate only if it improves scope, $0 route or eight-page compatibility. Do not select a journal until these checks are complete.
+
+
+## 11. C02 live journal audit — 20 December 2026
+
+**Topic:** C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction  
+**Audit status:** INITIAL SCREEN COMPLETE / FINAL SELECTION HOLD  
+**Scope of this pass:** Two candidate journals (IEEE Transactions on Robotics and IEEE TPAMI). No journal is selected.
+
+### Candidate A — IEEE Transactions on Robotics (T-RO)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official T-RO scope explicitly includes sensing and perception, 3-D vision, object recognition, multisensor fusion, robotics in agriculture/forestry, and intelligent systems in unstructured environments. It expects fundamental robotics research and broad significance, not merely a narrow application demonstration. | **CONDITIONAL** — strong fit if C02 contributes a generalizable perception/reconstruction method relevant to robotic harvesting, not only a coconut-specific detector. |
+| JCR | T-RO FAQ states that the journal is indexed in Clarivate and reports a 2025 Impact Factor of 11.1. The current JCR category-specific rank, category quartile and denominator were not directly verified in JCR in this pass. | **HOLD** — confirm current JCR category/rank/quartile directly. |
+| Scopus | T-RO FAQ confirms Scopus indexing, but current Scopus Sources CiteScore, category percentile, rank and quartile were not verified. | **HOLD** |
+| Standing | Publisher-reported 2025 IF 11.1; category-level standing is not yet established. | **HOLD** |
+| $0 route | T-RO is hybrid OA; OA is optional and incurs a fee. The official FAQ also confirms mandatory page charges for accepted regular papers beyond 12 pages, up to 20 pages. The exact per-page charge and complete schedule of any other mandatory fees were not established in this pass. | **HOLD** — traditional route may avoid OA APC, but $0 total author cost is not proven. |
+| Speed | Official FAQ says the reviewing process often takes six months or more; this is a broad process statement, not a guaranteed acceptance timeline. | **CONDITIONAL** — transparent indication that it is not a fast route. |
+| Eight-page fit | First submission may be up to 18 pages; final regular paper up to 20 pages. Page limits include figures, tables, references and author biographies. Mandatory charges apply beyond 12 pages. | **HOLD** — T-RO's format is not designed around PUI89's eight-page target. A concise paper might fit, but no fee-free eight-page route is confirmed. |
+| Integrity / indexing | Official IEEE RAS author/FAQ pages identify T-RO and confirm Scopus and Clarivate indexing. Direct current database coverage/category records still need archiving. | **CONDITIONAL** |
+
+**Interim assessment:** Excellent topical fit for a robotics-centred C02 paper, particularly if the method is evaluated as part of a robotic harvesting/perception task. However, its longer regular-paper format, page-charge threshold and six-month-or-more review indication conflict with PUI89's eight-page and speed preferences. Not selected.
+
+### Candidate B — IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+
+| Gate | Evidence found | Decision |
+|---|---|---|
+| Scope | Official IEEE Computer Society scope covers computer vision, image understanding, pattern analysis and recognition, and machine learning for pattern analysis. | **CONDITIONAL** — strong fit only if occlusion-aware 3-D localization/reconstruction introduces a broadly useful computer-vision or geometric-learning contribution, rather than a crop-specific deployment. |
+| JCR | Secondary 2026 journal profiles report a high JIF and Q1 standing, but the current Clarivate category-specific JCR record, rank and denominator were not directly verified in this pass. | **HOLD** |
+| Scopus | SCImago reports a 2025 SJR/Q1 profile, but this is not the official Scopus CiteScore category/percentile/rank record. | **HOLD** |
+| Standing | TPAMI is a highly regarded computer-vision/pattern-analysis journal; exact current category rankings still require direct JCR and Scopus verification. | **CONDITIONAL** |
+| $0 route | TPAMI is hybrid, so the traditional route may avoid the optional OA APC. IEEE Computer Society author guidance describes mandatory overlength charges for Computer Society journals; the exact current TPAMI charge and final-layout threshold must be confirmed from the journal-specific author instructions before claiming $0. | **HOLD** — no complete fee audit yet. |
+| Speed | No current official TPAMI median acceptance or submission-to-publication statistic was verified. Secondary timeline estimates are not sufficient for PASS. | **HOLD** |
+| Eight-page fit | Secondary author-guidance summaries describe a regular-paper format longer than eight pages, with a separate short-paper type. The official current TPAMI author-instruction page and whether C02 qualifies for a short-paper type were not verified. | **HOLD** — do not assume a regular C02 study can fit eight pages. |
+| Integrity / indexing | IEEE Computer Society is the publisher; current Clarivate and Scopus source records remain to be checked directly. | **HOLD** |
+
+**Interim assessment:** A high-prestige stretch candidate only if C02's central contribution is a general computer-vision advance with rigorous multi-view/3-D reconstruction evidence and broad relevance. Not selected.
+
+### C02 outcome after initial live screen
+
+| Candidate | Scope | JCR Q1 | Scopus Q1 | $0 route | Speed | 8-page fit | Overall |
+|---|---|---|---|---|---|---|---|
+| IEEE Transactions on Robotics | CONDITIONAL | HOLD | HOLD | HOLD | CONDITIONAL | HOLD | **HOLD** |
+| IEEE TPAMI | CONDITIONAL | HOLD | HOLD | HOLD | HOLD | HOLD | **HOLD** |
+
+**C02 primary journal:** NOT SELECTED  
+**C02 backup journal:** NOT SELECTED  
+**Reason:** Neither candidate has passed all mandatory gates. T-RO's official page rules specifically confirm that the final regular paper may run up to 20 pages, with mandatory charges beyond 12 pages; the review process often takes six months or more. This makes T-RO a scope-fit candidate but a weak match to PUI89's eight-page and speed constraints. TPAMI remains a possible stretch target, but its current direct metric, exact fee and page-rule checks remain open.
+
+### Sources consulted for this C02 pass
+
+- IEEE Robotics and Automation Society, [T-RO official scope and Information for Authors](https://www.ieee-ras.org/publications/t-ro/t-ro-information-for-authors/).
+- IEEE Robotics and Automation Society, [T-RO FAQ — page limits, mandatory page charges, review duration, indexing and hybrid OA](https://www.ieee-ras.org/publications/t-ro/t-ro-faq/).
+- IEEE Computer Society, [TPAMI scope and hybrid publication information](https://www.computer.org/digital-library/journals/tp/cfp-ieee-pattern-analysis-machine-intelligence).
+- Clarivate, [JCR quartile methodology](https://support.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US).
+
+**Next C02 audit actions:** (1) verify current JCR and Scopus category records directly for both candidates; (2) retrieve the exact T-RO and TPAMI page-charge schedules and traditional-route fee conditions; (3) verify TPAMI's official article-type/page rules; (4) compare at least three recent papers per candidate that actually combine occlusion handling with 3-D localization/reconstruction; (5) discover one additional journal only if it improves the scope/$0/eight-page balance. Do not select a journal until all gates pass.
