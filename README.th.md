@@ -78,7 +78,7 @@ AI NOMAD มีหัวข้อวิจัยที่อยู่ในท�
 - [มาตรฐานต้นฉบับและสถิติ](docs/q1-publication/MANUSCRIPT_AND_STATISTICAL_STANDARD.md) — การทบทวนวรรณกรรม การออกแบบสถิติ การทำซ้ำผล จริยธรรม และการตรวจสอบวารสาร
 - [เหตุผลในการทำวิจัย เป้าหมาย Q1 และคลังเอกสารอ้างอิง](docs/q1-publication/WHY_Q1_AND_REFERENCE_LIBRARY.md) — เหตุผลของแต่ละหัวข้อ ช่วงเวลาเตรียม Q1 และลิงก์ DOI/แหล่งข้อมูล
 - [บทเรียนวิจัยและกรอบผู้ร่วมวิจัย](docs/q1-publication/LECTURES_AND_RESEARCH_TEAM.md) — บทเรียนภาษาง่าย บทบาทผู้เชี่ยวชาญ และมาตรฐานผู้ร่วมวิจัย
-- [แนวทางภาพจริงและชุดข้อมูลทั่วโลก](docs/q1-publication/GLOBAL_IMAGE_DATA_AND_TRAIN_TEST_PROTOCOL.md) — การค้นหาแหล่งภาพทั่วโลก สิทธิ์ภาพ Annotation และการแบ่ง Train/Test เพื่อป้องกัน Data Leakage
+- [แนวทางภาพจริงและชุดข้อมูลทั่วโลก](docs/q1-publication/GLOBAL_IMAGE_DATA_AND_TRAIN_TEST_PROTOCOL.md) — การค้นหาแหล่งภาพทั่วโลก การตรวจสิทธิ์รายไฟล์ Automatic Ground Truth และการแบ่ง Train/Test เพื่อป้องกัน Data Leakage
 - [สถานะวิจัยรายเดือนและรายปี](docs/q1-publication/RESEARCH_STATUS_AND_MONTHLY_LOG.md) — ภาพรวมที่ระบุวันที่ สถานะหลักฐาน และแบบบันทึกความก้าวหน้า
 - [การเชื่อมต่อ Shared AI Core](docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md) — สัญญาข้อมูลที่ตรึงเวอร์ชัน หลักเกณฑ์โมเดล PUI89 และการประเมินภาษาไทย
 - [แม่แบบบันทึกการทดลอง](docs/q1-publication/EXPERIMENT_RECORD_TEMPLATE.md) — บันทึกเวอร์ชันและหลักฐานของทุกการทดลอง
