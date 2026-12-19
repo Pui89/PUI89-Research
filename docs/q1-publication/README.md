@@ -1,3 +1,5 @@
+> **Topic identity lock:** all current and future topic names and scopes must follow [PUI89 Topic Naming and Scope Lock Policy](PUI89_TOPIC_NAMING_AND_SCOPE_LOCK_POLICY_20261219.md) and the [Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md). Do not derive topic definitions from historical artifacts.
+
 # PUI89-Research — Q1 Publication Engineering Programme
 
 > **Founder-approved execution profile (2026-12-14):** Strategy A — maximum-speed parallel execution across all 12 canonical topics, with independent paper release gates. See [PUI89 Q1 Maximum-Speed Execution Plan — All 12 topics](PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md). This changes scheduling only; it does not relax scope, rights, ground-truth, safety, reproducibility or publication-integrity requirements.
@@ -135,7 +137,7 @@ This focused batch appraises accessible publisher full texts for coconut appeara
 
 ## Canonical topic naming authority
 
-all 11 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 12-topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) (version dated 17 December 2026; canonical source branch: `feat/master-gap-execution-control-20261216`). AI NOMAD has one active topic only: N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data. The former second NOMAD topic is retired and excluded from current research planning.
+all 12 IDs, product assignments, canonical titles and scope boundaries are controlled by [PUI89 Canonical 12-topic Research Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) (version dated 19 December 2026). AI NOMAD has two topics: N01 and N02. N02 uses the exact thermal-model-residual and energy-aware cooling-control title and scope in the registry; its status is PROPOSED / DOCUMENTED and Novelty HOLD.
 
 
 ## AI NOMAD — N01 temporal model selection
