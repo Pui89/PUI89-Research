@@ -35,7 +35,7 @@ def inputs():
         "pseudo_labels_used": False, "unknown_policy": "UNKNOWN",
         "source_ref": "simulator://scene-state-v1",
     }]}
-    splits = {"policy": "group_disjoint"}
+    splits = {"partitions": {"train": ["g1"], "validation": ["g2"], "test": ["g3"]}}
     return manifest, labels, splits
 
 
