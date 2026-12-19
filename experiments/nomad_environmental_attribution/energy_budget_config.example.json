@@ -1,0 +1,27 @@
+{
+  "simulation_label": "SIMULATED_ASSUMPTIONS_NOT_MEASUREMENTS",
+  "battery": {
+    "nominal_capacity_wh": 60.0,
+    "usable_fraction": 0.8,
+    "conversion_efficiency": 0.9,
+    "design_margin": 1.2,
+    "target_autonomy_days": 2.0
+  },
+  "loads_w": {
+    "controller": 0.03,
+    "indicator": 0.01,
+    "sensor_standby": 0.002,
+    "sensor_monitor": 0.025,
+    "sensor_event": 0.05,
+    "ai_standby": 0.0,
+    "ai_monitor": 0.0,
+    "ai_event": 0.8,
+    "fan": 2.5
+  },
+  "daily_schedule": [
+    {"name": "storage_or_idle", "duration_h": 8.0, "mode": "standby", "events": 0, "event_duration_min": 0, "fan_minutes": 0},
+    {"name": "normal_travel", "duration_h": 12.0, "mode": "monitor", "events": 0, "event_duration_min": 0, "fan_minutes": 0},
+    {"name": "handling_events", "duration_h": 3.0, "mode": "monitor", "events": 6, "event_duration_min": 2.0, "fan_minutes": 0},
+    {"name": "thermal_response", "duration_h": 1.0, "mode": "monitor", "events": 0, "event_duration_min": 0, "fan_minutes": 10}
+  ]
+}
