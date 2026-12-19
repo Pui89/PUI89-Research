@@ -1,21 +1,159 @@
 #!/usr/bin/env python3
-"""Combine intake, annotation, agreement and split reports into a human-review gate.
+"""Fail-closed PUI89 dataset rights and automatic-ground-truth readiness gate.
 
-The highest possible automated outcome is READY_FOR_HUMAN_REVIEW. This tool
-never grants training approval and never downloads, opens, or trains on media.
+The highest automated outcome is READY_FOR_FOUNDER_APPROVAL. This tool never
+grants training authorization and never downloads, opens, annotates, or trains
+on media. Human annotation, manual label correction and pseudo-labels are
+prohibited; human review of rights and governance evidence remains required.
 """
 from __future__ import annotations
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
-CLEARANCES = (
-    "rights_reviewed",
-    "commercial_ml_cleared",
-    "asset_provenance_reviewed",
-    "privacy_reviewed",
-)
+TOPIC_IDS = {"C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"}
+GROUND_TRUTH_SOURCES = {
+    "synthetic_scene_geometry", "simulator_state", "physics",
+    "direct_sensor_measurement", "calibrated_geometry",
+    "deterministic_rule", "traceable_metadata",
+}
+PASS = {"PASS", "APPROVED", "VERIFIED", "TRUE"}
+CHINA_TERMS = ("china", "prc", "people's republic of china", "mainland china")
+
+
+def norm(value: object) -> str:
+    return str(value).strip().lower() if value is not None else ""
+
+
+def valid_url(value: object) -> bool:
+    try:
+        parsed = urlsplit(str(value))
+        return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+    except ValueError:
+        return False
+
+
+def is_china(value: object) -> bool:
+    text = norm(value)
+    return any(term in text for term in CHINA_TERMS)
+
+
+def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
+    blockers: list[str] = []
+    warnings: list[str] = []
+    assets = manifest.get("assets")
+    if not isinstance(assets, list) or not assets:
+        blockers.append("NO_ASSETS")
+        assets = []
+
+    seen_assets: set[str] = set()
+    group_splits: dict[str, set[str]] = {}
+    valid_split_names = {"train", "validation", "test"}
+    asset_fields = (
+        "asset_id", "source_url", "rights_holder", "licence_name",
+        "rights_evidence_url", "media_origin_country",
+        "technology_dependency_origin", "processing_country",
+        "sha256", "group_id", "split",
+    )
+    for index, asset in enumerate(assets):
+        prefix = f"ASSET_{index}"
+        if not isinstance(asset, dict):
+            blockers.append(f"{prefix}_NOT_OBJECT")
+            continue
+        for field in asset_fields:
+            if asset.get(field) in (None, ""):
+                blockers.append(f"{prefix}_MISSING_{field.upper()}")
+        asset_id = str(asset.get("asset_id", ""))
+        if asset_id:
+            if asset_id in seen_assets:
+                blockers.append(f"DUPLICATE_ASSET_ID:{asset_id}")
+            seen_assets.add(asset_id)
+        for field in ("source_url", "rights_evidence_url"):
+            if asset.get(field) and not valid_url(asset[field]):
+                blockers.append(f"{prefix}_INVALID_{field.upper()}")
+        if asset.get("access_lawful") is not True:
+            blockers.append(f"{prefix}_ACCESS_NOT_CLEARED")
+        if asset.get("download_permission") is not True:
+            blockers.append(f"{prefix}_DOWNLOAD_NOT_CLEARED")
+        if asset.get("commercial_use") is not True:
+            blockers.append(f"{prefix}_COMMERCIAL_USE_NOT_CLEARED")
+        if asset.get("ai_training_permission") is not True:
+            blockers.append(f"{prefix}_AI_TRAINING_NOT_CLEARED")
+        if asset.get("derivative_permission") is not True:
+            blockers.append(f"{prefix}_DERIVATIVE_USE_NOT_CLEARED")
+        for field in ("rights_review", "provenance_review", "privacy_review",
+                      "technology_exclusion_review"):
+            if norm(asset.get(field)).upper() not in PASS:
+                blockers.append(f"{prefix}_{field.upper()}_NOT_PASSED")
+        if not re.fullmatch(r"[0-9a-fA-F]{64}", str(asset.get("sha256", ""))):
+            blockers.append(f"{prefix}_INVALID_SHA256")
+        # Media origin is provenance only: China-origin media is not rejected.
+        # Technology dependencies and processing infrastructure remain restricted.
+        if is_china(asset.get("technology_dependency_origin")):
+            blockers.append(f"{prefix}_CHINA_ORIGIN_OR_CONTROL_TECHNOLOGY_PROHIBITED")
+        if is_china(asset.get("processing_country")):
+            blockers.append(f"{prefix}_CHINA_BASED_PROCESSING_PROHIBITED")
+        split = norm(asset.get("split"))
+        group = str(asset.get("group_id", ""))
+        if split not in valid_split_names:
+            blockers.append(f"{prefix}_INVALID_SPLIT")
+        if not group:
+            blockers.append(f"{prefix}_MISSING_GROUP_ID")
+        elif split in valid_split_names:
+            group_splits.setdefault(group, set()).add(split)
+
+    if set().union(*group_splits.values()) != valid_split_names if group_splits else True:
+        blockers.append("TRAIN_VALIDATION_TEST_SPLITS_REQUIRED")
+    for group, assigned in group_splits.items():
+        if len(assigned) > 1:
+            blockers.append(f"GROUP_LEAKAGE:{group}:{','.join(sorted(assigned))}")
+
+    label_records = labels.get("records") if isinstance(labels, dict) else None
+    if not isinstance(label_records, list) or not label_records:
+        blockers.append("NO_AUTOMATIC_GROUND_TRUTH_RECORDS")
+        label_records = []
+    for index, record in enumerate(label_records):
+        prefix = f"LABEL_{index}"
+        if not isinstance(record, dict):
+            blockers.append(f"{prefix}_NOT_OBJECT")
+            continue
+        if record.get("topic_id") not in TOPIC_IDS:
+            blockers.append(f"{prefix}_UNKNOWN_TOPIC_ID")
+        if record.get("ground_truth_source") not in GROUND_TRUTH_SOURCES:
+            blockers.append(f"{prefix}_GROUND_TRUTH_SOURCE_NOT_ALLOWED")
+        for field in ("human_annotation_used", "manual_correction_used", "pseudo_labels_used"):
+            if record.get(field) is not False:
+                blockers.append(f"{prefix}_{field.upper()}_MUST_BE_FALSE")
+        if norm(record.get("unknown_policy")).upper() != "UNKNOWN":
+            blockers.append(f"{prefix}_UNKNOWN_POLICY_MUST_BE_UNKNOWN")
+        if not str(record.get("source_ref", "")).strip():
+            blockers.append(f"{prefix}_MISSING_SOURCE_REF")
+        if record.get("ground_truth_source") in {"ai_prediction", "model_prediction", "pseudo_label", "human_annotation"}:
+            blockers.append(f"{prefix}_PROHIBITED_GROUND_TRUTH_SOURCE")
+
+    if manifest.get("human_annotation_used") is not False:
+        blockers.append("MANIFEST_HUMAN_ANNOTATION_MUST_BE_FALSE")
+    if manifest.get("manual_correction_used") is not False:
+        blockers.append("MANIFEST_MANUAL_CORRECTION_MUST_BE_FALSE")
+    if manifest.get("pseudo_labels_used") is not False:
+        blockers.append("MANIFEST_PSEUDO_LABELS_MUST_BE_FALSE")
+
+    status = "BLOCKED" if blockers else "READY_FOR_FOUNDER_APPROVAL"
+    return {
+        "schema_version": 2,
+        "status": status,
+        "blockers": sorted(set(blockers)),
+        "warnings": warnings,
+        "training_approved": False,
+        "founder_approval_required": True,
+        "human_annotation_allowed": False,
+        "manual_correction_allowed": False,
+        "pseudo_labels_allowed": False,
+        "notice": "READY_FOR_FOUNDER_APPROVAL is not training authorization. An authorized reviewer must verify the exact rights evidence, licensor authority, provenance, privacy, technology-origin exclusions, label-source evidence and split integrity before separately approving training."
+    }
 
 
 def load(path: Path) -> dict:
@@ -25,137 +163,23 @@ def load(path: Path) -> dict:
     return value
 
 
-def evaluate(manifest: dict, coverage: dict, agreement: dict, splits: dict,
-             min_assets_per_class: int = 2, min_kappa: float = 0.6) -> dict:
-    blockers: list[str] = []
-    warnings: list[str] = []
-
-    for field in CLEARANCES:
-        if manifest.get(field) is not True:
-            blockers.append(f"INTAKE_CLEARANCE_NOT_TRUE:{field}")
-
-    if not isinstance(manifest.get("files"), list) or not manifest["files"]:
-        blockers.append("NO_INTAKE_FILES")
-    if coverage.get("error_count") != 0:
-        blockers.append("ANNOTATION_PROFILE_HAS_ERRORS")
-    if coverage.get("valid_records_profiled", 0) <= 0:
-        blockers.append("NO_VALID_ANNOTATIONS")
-
-    tasks = coverage.get("tasks")
-    if not isinstance(tasks, dict) or not tasks:
-        blockers.append("NO_TASK_COVERAGE_REPORT")
-    else:
-        for task, report in tasks.items():
-            if not isinstance(report, dict):
-                blockers.append(f"INVALID_COVERAGE_TASK:{task}")
-                continue
-            counts = report.get("class_counts")
-            if not isinstance(counts, dict) or not counts:
-                blockers.append(f"NO_CLASS_COUNTS:{task}")
-                continue
-            for label, count in counts.items():
-                if not isinstance(count, int) or isinstance(count, bool) or count < min_assets_per_class:
-                    blockers.append(f"LOW_CLASS_SUPPORT:{task}:{label}:{count}")
-
-    if agreement.get("error_count") != 0:
-        blockers.append("AGREEMENT_REPORT_HAS_ERRORS")
-    agreement_tasks = agreement.get("tasks")
-    if not isinstance(agreement_tasks, dict) or not agreement_tasks:
-        blockers.append("NO_AGREEMENT_REPORT")
-    else:
-        computed = 0
-        for task, report in agreement_tasks.items():
-            pairs = report.get("pairwise_comparisons", []) if isinstance(report, dict) else []
-            if not pairs:
-                blockers.append(f"NO_ANNOTATOR_PAIR:{task}")
-                continue
-            for pair in pairs:
-                if pair.get("status") != "COMPUTED":
-                    blockers.append(f"AGREEMENT_NOT_COMPUTED:{task}")
-                    continue
-                computed += 1
-                kappa = pair.get("cohens_kappa")
-                if not isinstance(kappa, (int, float)) or isinstance(kappa, bool) or kappa < min_kappa:
-                    blockers.append(f"KAPPA_BELOW_THRESHOLD:{task}:{pair.get('annotator_a')}:{pair.get('annotator_b')}")
-        if computed == 0:
-            blockers.append("NO_COMPUTED_AGREEMENT")
-
-    partitions = splits.get("partitions")
-    if not isinstance(partitions, dict) or not {"train", "validation", "test"}.issubset(partitions):
-        blockers.append("SPLIT_PARTITIONS_MISSING")
-    else:
-        normalized = {}
-        for name in ("train", "validation", "test"):
-            groups = partitions.get(name)
-            if not isinstance(groups, list) or not groups or not all(isinstance(x, str) and x for x in groups):
-                blockers.append(f"INVALID_OR_EMPTY_SPLIT:{name}")
-                normalized[name] = set()
-            else:
-                if len(groups) != len(set(groups)):
-                    blockers.append(f"DUPLICATE_GROUP_IN_SPLIT:{name}")
-                normalized[name] = set(groups)
-        names = ("train", "validation", "test")
-        for i, left in enumerate(names):
-            for right in names[i + 1:]:
-                overlap = normalized[left] & normalized[right]
-                if overlap:
-                    blockers.append(f"GROUP_LEAKAGE:{left}:{right}:{len(overlap)}")
-        if not blockers and len(set.union(*normalized.values())) < 3:
-            blockers.append("TOO_FEW_DISTINCT_GROUPS")
-
-    if coverage.get("warnings"):
-        warnings.append("ANNOTATION_PROFILE_WARNINGS_PRESENT")
-    if any(pair.get("disagreement_count", 0) for report in (agreement_tasks or {}).values()
-           if isinstance(report, dict) for pair in report.get("pairwise_comparisons", [])
-           if isinstance(pair, dict)):
-        warnings.append("HUMAN_LABEL_ADJUDICATION_REQUIRED")
-    if manifest.get("country_of_origin") == "China":
-        warnings.append("CHINA_ORIGIN_DATA_REQUIRES_SEPARATE_POLICY_REVIEW")
-    if blockers:
-        status = "BLOCKED"
-    else:
-        status = "READY_FOR_HUMAN_REVIEW"
-    return {
-        "schema_version": 1,
-        "status": status,
-        "blockers": sorted(set(blockers)),
-        "warnings": sorted(set(warnings)),
-        "thresholds": {
-            "minimum_annotations_per_class": min_assets_per_class,
-            "minimum_pairwise_cohens_kappa": min_kappa,
-        },
-        "training_approved": False,
-        "human_review_required": True,
-        "notice": "READY_FOR_HUMAN_REVIEW is not training authorization. A named human reviewer must independently verify rights, provenance, privacy, task fit, label correctness, split validity and explicitly approve training outside this tool."
-    }
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True, type=Path)
-    parser.add_argument("--coverage", required=True, type=Path)
-    parser.add_argument("--agreement", required=True, type=Path)
+    parser.add_argument("--labels", required=True, type=Path)
     parser.add_argument("--splits", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--min-assets-per-class", type=int, default=2)
-    parser.add_argument("--min-kappa", type=float, default=0.6)
     args = parser.parse_args()
-    if args.min_assets_per_class < 1 or not -1 <= args.min_kappa <= 1:
-        print("ERROR: thresholds out of range", file=sys.stderr)
-        return 2
     try:
-        report = evaluate(load(args.manifest), load(args.coverage),
-                          load(args.agreement), load(args.splits),
-                          args.min_assets_per_class, args.min_kappa)
+        report = evaluate(load(args.manifest), load(args.labels), load(args.splits))
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     print(json.dumps({"status": report["status"], "blocker_count": len(report["blockers"]),
-                      "warning_count": len(report["warnings"]),
                       "training_approved": False, "report": str(args.out)}, indent=2))
-    return 0 if report["status"] == "READY_FOR_HUMAN_REVIEW" else 1
+    return 0 if report["status"] == "READY_FOR_FOUNDER_APPROVAL" else 1
 
 
 if __name__ == "__main__":
