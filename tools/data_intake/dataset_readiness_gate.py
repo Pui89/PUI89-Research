@@ -105,7 +105,8 @@ def evaluate(manifest: dict, labels: dict, splits: dict) -> dict:
         elif split in valid_split_names:
             group_splits.setdefault(group, set()).add(split)
 
-    if set().union(*group_splits.values()) != valid_split_names if group_splits else True:
+    observed_splits = set().union(*group_splits.values()) if group_splits else set()
+    if observed_splits != valid_split_names:
         blockers.append("TRAIN_VALIDATION_TEST_SPLITS_REQUIRED")
     for group, assigned in group_splits.items():
         if len(assigned) > 1:
