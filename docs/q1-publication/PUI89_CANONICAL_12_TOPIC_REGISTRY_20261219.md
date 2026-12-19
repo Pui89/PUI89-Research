@@ -28,13 +28,13 @@ This file is the source of truth for topic ID, product ownership, canonical work
 
 ## AI NOMAD topic retirement
 
-N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data is the sole active AI NOMAD research topic. The previous motion-compensated environmental-hazard-attribution candidate is superseded and must not be used as the current N02 scope. The proposed replacement is a thermal-intelligence research topic, recorded below and in the N02 charter. This registry update is pending review; it does not establish novelty or implementation.
+N01 and N02 are the two proposed AI NOMAD research topics. The previous motion-compensated environmental-hazard-attribution candidate is superseded and must not be used as the current N02 scope. N02 is a proposed thermal-intelligence research topic, recorded in the table above and in the N02 charter. This registry update is pending review; it does not establish novelty or implementation.
 
 
 ## Research-question and experiment alignment
 
-- [11-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) is the authoritative companion for each topic's falsifiable research question, hypothesis, independent variables, automatic GT, primary outcomes and falsification criteria.
-- [11-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) contains the operational methods and evaluation procedures. Where older V4 text differs, use the current registry, alignment matrix and Version 1.1 protocols.
+- [12-Topic Research Alignment Matrix](PUI89_12_TOPIC_RESEARCH_ALIGNMENT_MATRIX_20261217.md) is the authoritative companion for each topic's falsifiable research question, hypothesis, independent variables, automatic GT, primary outcomes and falsification criteria.
+- [12-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) contains the operational methods and evaluation procedures. Where older V4 text differs, use the current registry, alignment matrix and Version 1.1 protocols.
 
 ## Naming and change-control rules
 
@@ -44,7 +44,7 @@ N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data is the
 4. A topic title is not a novelty claim. G1 must compare the precise task, context, GT, method and evaluation against closest prior work.
 5. A product mapping does not prove the product exists or has been built.
 6. Preserve the evidence states: PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED. No stage advances without evidence.
-7. All 11 active topics remain research candidates. The preliminary G1 screen is not a systematic review; novelty clearance remains HOLD unless a later evidence-backed decision explicitly changes it.
+7. All 12 active topics remain research candidates. The preliminary G1 screen is not a systematic review; novelty clearance remains HOLD unless a later evidence-backed decision explicitly changes it.
 
 ## Required downstream consistency
 
