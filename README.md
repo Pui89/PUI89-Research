@@ -19,7 +19,7 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 ## Six research projects
 
 ### 01 — Coconut Harvest AI
-**Agricultural computer vision and coconut maturity assessment.** Studies image-based classification of defined maturity classes, dataset quality, annotation consistency, evaluation and lightweight CPU inference.
+**Agricultural computer vision and automatic coconut appearance-group classification.** Studies image-based classification of defined maturity classes, dataset quality, annotation consistency, evaluation and lightweight CPU inference.
 
 ### 02 — PUI89 Sentinel — All-Terrain Inspection Robot Dog
 **Multimodal perception, evidence-aware AI and decision support.** Studies permitted information modalities, uncertainty communication, evidence provenance and human review. Each study must define its application scope and verify data rights before use.
