@@ -2,7 +2,7 @@
 
 **Date:** 19 December 2026  
 **Status:** DOCUMENTED / PRELIMINARY SCREEN — HOLD / NOT APPROVED  
-**Portfolio status:** N02 is not restored to the active canonical portfolio by this memo.  
+**Portfolio status:** This earlier thermal-exposure screen is supporting prior-art context only. The current proposed N02 is defined by the canonical 12-topic registry as thermal-model-residual detection of cooling degradation and energy-aware control.  
 **Evidence boundary:** This is a targeted public-source discovery screen, not a systematic review, legal opinion, freedom-to-operate opinion, novelty clearance, or proof of implementation.
 
 ## 1. Candidate under review
@@ -32,7 +32,7 @@ These records are discovery leads. Official register status, family members, pri
 
 The broad idea of reconstructing thermal exposure from internal/external temperature time series in a layered transport enclosure is too close to existing transport-container thermal-performance monitoring. Luggage-specific battery thermal management and smart-suitcase cooling disclosures further narrow the plausible room for a broad claim.
 
-Do not describe this candidate as novel, patentable, Q1-ready, or approved. Do not make it the canonical N02 title on the strength of this screen.
+Do not describe this candidate as novel, patentable, Q1-ready, or approved. Do not use this earlier thermal-exposure wording as the canonical N02 title; use the thermal-model-residual title in the canonical registry.
 
 ## 4. Possible narrowing question — not yet a replacement topic
 
@@ -50,7 +50,7 @@ This is only a search hypothesis. It may still overlap established inverse heat-
 1. Complete claim-by-claim review of the closest patent families and official registers.
 2. Trace forward/backward citations and relevant academic work on inverse heat conduction, thermal state estimation, sparse sensing and layered enclosures.
 3. Decide whether the narrowed question is materially distinct in task, assumptions, ground truth, method and evaluation.
-4. If no defensible gap remains, REJECT the candidate and keep AI NOMAD at N01 only.
+4. If no defensible gap remains, REJECT the candidate and retain the proposed thermal N02 only if a defensible distinction is established; otherwise reject or redesign N02.
 5. Only after G1 passes may a new N02 title be proposed for Founder approval and canonical-registry migration.
 
 ## 6. Engineering and evidence constraints
@@ -68,9 +68,9 @@ This is only a search hypothesis. It may still overlap established inverse heat-
 **Candidate:** Physics-Guided Thermal Exposure Reconstruction for Layered Smart-Luggage Electronics  
 **Screen:** Preliminary public-source discovery  
 **G1:** HOLD / HIGH COLLISION RISK  
-**Canonical N02:** NOT APPROVED  
+**Canonical N02:** PROPOSED / DOCUMENTED; Novelty HOLD  
 **Implementation:** NOT STARTED  
 **Experiments / tests:** NOT RUN  
 **Physical validation:** NOT RUN
 
-This memo does not alter the canonical topic count or registry. Any future N02 reinstatement requires a complete evidence-backed G1 pass and explicit Founder approval.
+This memo does not grant novelty clearance. Current topic identity and title are controlled by the canonical 12-topic registry; N02 remains proposed and must pass claim-level G1 review before any Novelty PASS.

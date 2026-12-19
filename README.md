@@ -1,5 +1,5 @@
 - [Tiny AI & Robotics Mode Registry](docs/PUI89_TINY_AI_ROBOTICS_MODE_REGISTRY_20261219.md) — capability modes for perception, temporal sensing, 3D, VLM, localisation, planning, action policies, bounded control and independent safety; includes Hugging Face model leads and a machine-readable registry. **Candidates only; no weights approved or downloaded.**
-- [PUI89 11-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 11 topics.
+- [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 # PUI89-Research
 
 **Independent research programme | English · ภาษาไทย**
@@ -29,7 +29,7 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 
 ### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
 **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.**  
-**N02 — Motion-Compensated Environmental Hazard Attribution for Energy-Constrained Smart Luggage.** N02 is restored as an active research-scope candidate by Founder direction. Its novelty gate remains HOLD; no novelty PASS, dataset-rights approval, training authorization, or Q1 readiness is implied.
+**N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage.** PROPOSED / DOCUMENTED only; novelty remains HOLD pending claim-level patent and literature review. No implementation, training, testing or physical validation is claimed.
 
 ### 05 — PUI89 AI Global SUV
 **Smart mobility, vehicle perception and safety-aware intelligence.** Studies road-scene understanding, obstacle and hazard awareness, environmental context, warnings and reliable edge inference. This research does not imply autonomous steering, throttle or braking.
@@ -98,8 +98,8 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Lightweight Research Utilities](research_tools/README.md) — dependency-free dataset leakage audit and experiment-record tooling.
 - [FreeCut Local Video Production Workflow](docs/FREECUT_LOCAL_VIDEO_PRODUCTION_WORKFLOW.md) — optional browser-based local-first video editing for research explainers and all six active product communication tracks; separate from research evidence, experiment tooling and validation.
 - [Q1 Publication Engineering Programme](docs/q1-publication/README.md) — shared workflow and evidence gates for all six projects.
-- [Founder-approved Q1 Maximum-Speed Execution Plan — All 11 topics](docs/q1-publication/PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md) — Strategy A parallel execution, topic-specific method upgrades, zero-human-annotation/zero-pseudo-label evidence rules and independent paper release gates.
-- [11-topic Q1 Research Portfolio & Academic Collaboration Framework](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) — two candidate studies per product, evidence gates, sequencing and authorship/collaboration rules.
+- [Founder-approved Q1 Maximum-Speed Execution Plan — All 12 topics](docs/q1-publication/PUI89_Q1_MAXIMUM_SPEED_EXECUTION_PLAN_ALL_12_2026-12-14.md) — Strategy A parallel execution, topic-specific method upgrades, zero-human-annotation/zero-pseudo-label evidence rules and independent paper release gates.
+- [12-topic Q1 Research Portfolio & Academic Collaboration Framework](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md) — two candidate studies per product, evidence gates, sequencing and authorship/collaboration rules.
 - [กรอบหัวข้อวิจัย Q1 จำนวน 12 หัวข้อ (ภาษาไทย)](docs/q1-publication/PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.th.md).
 - [Six Project Study Blueprints](docs/q1-publication/PROJECT_STUDY_BLUEPRINTS.md) — candidate research questions, methods, baselines, metrics and validation boundaries.
 - [Manuscript and Statistical Standard](docs/q1-publication/MANUSCRIPT_AND_STATISTICAL_STANDARD.md) — literature review, statistical design, reproducibility, ethics and journal verification.
@@ -109,7 +109,7 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Global Real-World Media Intake & AI Training Policy v2.0](docs/GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md) — corrected quarantine-first intake, commercial training-rights gates, zero-China-origin/control screening, privacy, real-media verification and train eligibility.
 - [Global Real-World Dataset Candidate Register — Wave 01](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md) — global leads and explicit PASS/HOLD/REJECT decisions; not an acquired-data inventory. — worldwide source discovery, image rights, annotation, leakage-resistant splits and train/test gates.
 - [Monthly & Annual Research Status](docs/q1-publication/RESEARCH_STATUS_AND_MONTHLY_LOG.md) — dated portfolio snapshot, evidence status and reporting templates.
-- [Shared AI Core — Unified 11-Stage Research & Engineering Methodology (Thai)](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md) — canonical 11-stage workflow, 11-topic mapping, rights/safety gates, registries and evidence requirements.
+- [Shared AI Core — Unified 11-Stage Research & Engineering Methodology (Thai)](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md) — canonical 11-stage workflow, 12-topic mapping, rights/safety gates, registries and evidence requirements.
 - [Shared AI Core Integration](docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md) — pinned contract snapshots, PUI89 model governance and Thai-language evaluation requirements.
 - [Experiment Record Template](docs/q1-publication/EXPERIMENT_RECORD_TEMPLATE.md) — versioned record for every experiment.
 - [Research Experiment JSON Schema](schemas/research-experiment.schema.json) — machine-readable experiment record.
@@ -184,7 +184,7 @@ The register contains no acquired images/videos. Rights, commercial ML permissio
 
 ## 2027–2028 research alignment
 
-The research programme supports the six active products with two candidate study tracks per product (11 topics total). Candidate directions include: uncertainty-aware four-stage coconut maturity assessment and reachability-aware crane-arm harvesting; quadruped balance recovery, terrain adaptation and evidence-grounded inspection; privacy-preserving indoor multimodal hazard awareness; adaptive wheel–terrain interaction and predictive mobility; evidence-grounded multimodal temporal road/flood hazard world modelling; and uncertainty-aware flood perception plus action-conditioned mild-hybrid two-wheel mobility modelling.
+The research programme supports the six active products with two candidate study tracks per product (12 topics total). Candidate directions include: uncertainty-aware four-stage coconut maturity assessment and reachability-aware crane-arm harvesting; quadruped balance recovery, terrain adaptation and evidence-grounded inspection; privacy-preserving indoor multimodal hazard awareness; adaptive wheel–terrain interaction and predictive mobility; evidence-grounded multimodal temporal road/flood hazard world modelling; and uncertainty-aware flood perception plus action-conditioned mild-hybrid two-wheel mobility modelling.
 
 These are research directions, not confirmed novelty, completed experiments, validated results or guaranteed Q1 publications. Each study must independently establish its literature gap, permitted data, baseline, protocol, metrics, statistical plan, limitations and reproducibility package. Use only resources whose commercial-use rights and provenance are verified and which satisfy PUI89's origin restrictions. Candidate resources remain HOLD until checked.
 
@@ -215,16 +215,16 @@ All Wave 45 candidates are **HOLD** pending exact asset-level commercial ML righ
 Primary-source review identified conditional rights evidence for Zenseact Open Dataset (CC BY-SA), the Mendeley motorcycle helmet video dataset (CC BY 4.0), and BDRS2025 road images/videos (CC BY 4.0). NVIDIA PhysicalAI is gated by a restrictive AV-purpose agreement. Open X-Embodiment requires per-contributor screening; RawRipe's original image archive rights remain distinct from its GitHub scripts/repository licence. **All remain HOLD** pending PUI89-specific commercial-use, asset authority, non-China provenance/control, privacy and Founder approval. No downloads or training were performed.
 
 
-## PUI89 Automatic Label Generation Standard — 11 topics
+## PUI89 Automatic Label Generation Standard — 12 topics
 
 - [English standard and topic matrix](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md)
 - [มาตรฐานและเมทริกซ์ภาษาไทย](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md)
 
-All 11 topics use automatic labels only: no human annotation, manual correction or pseudo-labels. Allowed sources are direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
+All 12 topics use automatic labels only: no human annotation, manual correction or pseudo-labels. Allowed sources are direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
 
 ## PUI89 Q1 Research Quality Standard v1.0
 
-- [English — Q1 Research Quality Standard for all 11 topics](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.md)
+- [English — Q1 Research Quality Standard for all 12 topics](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.md)
 - [ภาษาไทย — มาตรฐานคุณภาพงานวิจัย Q1 ทั้ง 12 หัวข้อ](docs/q1-publication/PUI89_Q1_RESEARCH_QUALITY_STANDARD_V1.0.th.md)
 
 Defines ten publication-quality dimensions, topic-specific novelty/evaluation targets, leakage-resistant experiments, independent validation, R0–R4 maturity gates and the Founder-approved zero-human-labeling / zero-pseudo-label policy.
@@ -244,7 +244,7 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 
 - [PIRB Master Specification](docs/q1-publication/PIRB_MASTER_SPECIFICATION.md)
 - [PIRB Seven-Dimension Test Protocol](docs/q1-publication/PIRB_7_DIMENSION_PROTOCOL.md)
-- [PIRB Mapping — 11 topics](docs/q1-publication/PIRB_12_TOPIC_MAPPING.md)
+- [PIRB Mapping — 12 topics](docs/q1-publication/PIRB_12_TOPIC_MAPPING.md)
 - [PIRB Profiles — 6 Products](docs/q1-publication/PIRB_6_PRODUCT_PROFILES.md)
 - [PIRB Metrics and Scoring](docs/q1-publication/PIRB_METRICS_AND_SCORING.md)
 - [PIRB Synthetic Test Scenarios](docs/q1-publication/PIRB_SYNTHETIC_TEST_SCENARIOS.md)

@@ -6,7 +6,7 @@
 
 ## 1. Scope control
 
-The repository contains conflicting scope statements: the root README describes 12 active topics and restores NOMAD N02 as a candidate, while the Q1 Publication Programme states 11 active topics and explicitly limits AI NOMAD to N01 only. This register follows the Q1 programme's **11-topic active scope** pending a Founder-approved canonical registry reconciliation. N02 is excluded from this 11-topic Q1 screen until that conflict is resolved; it is not silently treated as approved or deleted.
+This register follows the Canonical 12-Topic Registry dated 19 December 2026. It covers 12 proposed research topics across six products. AI NOMAD includes N01 and proposed N02; N02 uses the thermal-model-residual cooling-degradation and energy-aware-control scope. N02 is included in screening but remains Novelty HOLD / NOT CLEARED.
 
 Working IDs and scopes from the active Q1 protocols:
 - C01 — observable coconut appearance-group classification (not biological maturity or harvest readiness).
@@ -16,6 +16,7 @@ Working IDs and scopes from the active Q1 protocols:
 - H01 — privacy-preserving identity-free occupancy perception.
 - H02 — human-aware indoor navigation with uncertainty-triggered safe-hold.
 - N01 — luggage handling-event reconstruction from multimodal sensor data.
+- N02 — thermal-model-residual detection of cooling degradation and energy-aware control in mobile edge-AI luggage (PROPOSED; Novelty HOLD).
 - V01 — adverse-condition road and water-hazard perception.
 - V02 — asynchronous multimodal vehicle-risk estimation with fault-aware abstention.
 - M01 — rider-view floodwater depth / two-wheel mobility hazard assessment.
@@ -40,7 +41,8 @@ Working IDs and scopes from the active Q1 protocols:
 | S02 | Quadruped fall prediction, balance control and recovery learning already exist. | HOLD | Distinguish early event prediction from post-event classification; simulator-state ground truth; lead-time vs false-alarm budget; explicit recovery-state transitions and sensor-fault robustness. |
 | H01 | Device-free occupancy sensing using Wi-Fi, BLE, depth and privacy-preserving sensing already exists. | HOLD | Define a strict identity-free output/storage threat model; test privacy leakage and utility jointly; avoid claiming occupancy sensing itself is novel. |
 | H02 | Human-aware service-robot navigation, social navigation, collision prediction and safe-stop/fail-safe navigation are established. | HOLD | Safe-hold release logic under stale/conflicting sensors; uncertainty/clearance evidence contract; episode-level risk–coverage and false-release metrics; no autonomous actuation claim. |
-| N01 | Smart-luggage tracking, IMU activity recognition, baggage handling detection and multimodal event classification are established. | HOLD | Cross-handling-domain generalization; event-boundary uncertainty; motion/context compensation; energy-constrained sensing and explicit UNKNOWN when sensor evidence conflicts. |
+| N01 | Smart-luggage tracking, IMU activity recognition, baggage handling detection and multimodal event classification are established. | HOLD | Cross-handling-domain generalization; event-boundary uncertainty; impact exposure vs damage; energy-constrained sensing and explicit UNKNOWN when sensor evidence conflicts. |
+| N02 | Thermal observers/RC models, residual-based fault diagnosis, fan/airflow monitoring, workload-aware cooling and energy-aware fan/load control are established adjacent areas. | HOLD | Demonstrate a defensible distinction in residual construction, fault identifiability, uncertainty, energy/thermal trade-off and declared portable-luggage envelope; compare against calibrated thermal-model and rule-based baselines. |
 | V01 | Adverse-weather road perception, water/flood detection, road-surface segmentation and vehicle hazard perception are established. | HOLD | Vehicle-centric depth/extent uncertainty for water hazards under optical degradation; calibration and range-aware false-safe analysis; separate road-water detection from generic segmentation. |
 | V02 | Asynchronous sensor fusion, fault diagnosis, uncertainty-aware risk estimation and abstaining safety systems are established. | HOLD | Event-time rather than arrival-time fusion; fault isolation vs missingness; risk calibration under asynchronous dropout; explicit stale-data abstention and bounded recovery. |
 | M01 | Monocular water-depth estimation, flood perception and road-water hazard detection exist. | HOLD | Rider-view geometry, camera pitch/mount variation, water-surface ambiguity and two-wheel-specific hazard decision boundary; independent scale reference; no unsupported depth claims. |
@@ -73,11 +75,11 @@ For every candidate contribution:
 
 ## 6. Current decision
 
-All 11 active Q1 topics: **NOVELTY HOLD / NOT CLEARED**. This is not a finding that all topics are non-novel; it means no topic has passed the required claim-level screen. Prioritize the next search by potential differentiating evidence, not by optimistic wording. Submit each paper independently only after its own gates pass.
+All 12 active Q1 topics: **NOVELTY HOLD / NOT CLEARED**. This is not a finding that all topics are non-novel; it means no topic has passed the required claim-level screen. Prioritize the next search by potential differentiating evidence, not by optimistic wording. Submit each paper independently only after its own gates pass.
 
 ## 7. Next batch
 
 - Batch A: complete claim-level search and patent-family matrix for C01, C02, S01, S02.
-- Batch B: H01, H02, N01.
+- Batch B: H01, H02, N01, N02.
 - Batch C: V01, V02, M01, M02.
 - For each batch, record query strings, sources, collision analysis, novelty decision and remaining unknowns.

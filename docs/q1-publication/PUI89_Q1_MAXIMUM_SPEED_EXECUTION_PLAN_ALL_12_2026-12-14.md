@@ -1,4 +1,4 @@
-# PUI89 Q1 Maximum-Speed Execution Plan — All 11 active topics
+# PUI89 Q1 Maximum-Speed Execution Plan — All 12 proposed topics
 
 **Decision:** Founder-approved Strategy A — MAXIMUM Q1 SPEED  
 **Approval date:** 2026-12-14  
@@ -7,12 +7,12 @@
 
 ## 1. Founder directive
 
-Execute all 11 canonical research topics in parallel. Preserve the approved research questions, product boundaries, evidence requirements and publication-integrity rules in the canonical [11-topic framework](PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md).
+Execute all 12 canonical research topics in parallel. Preserve the approved research questions, product boundaries, evidence requirements and publication-integrity rules in the canonical [12-topic framework](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md).
 
 Strategy A changes the **work scheduling policy**, not the scientific scope or evidence standard:
 
-- Run independent literature, method-design, data-rights, baseline-engineering and manuscript-structure tasks concurrently across all 11 active topics.
-- Do not wait for all 11 studies to finish before submitting a paper.
+- Run independent literature, method-design, data-rights, baseline-engineering and manuscript-structure tasks concurrently across all 12 proposed topics.
+- Do not wait for all 12 studies to finish before submitting a paper.
 - Advance and submit each paper independently as soon as that paper passes every applicable publication gate.
 - Reuse Shared AI Core infrastructure without pooling product-specific evidence or erasing topic-specific validation.
 - Keep blocked data, models and hardware isolated; continue unaffected work.
@@ -20,7 +20,7 @@ Strategy A changes the **work scheduling policy**, not the scientific scope or e
 
 **No guarantee:** Q1 acceptance cannot be guaranteed. Editorial fit, novelty, evidence quality, reviewer assessment and the journal's current category all affect the outcome.
 
-## 2. Canonical 11-topic execution matrix
+## 2. Canonical 12-topic execution matrix
 
 The IDs and approved study boundaries below follow the canonical topic framework. Proposed method upgrades are hypotheses to screen against current literature; they are not claims of novelty or adopted model choices.
 
@@ -66,7 +66,7 @@ Each topic receives its own work record. The following packages run concurrently
 
 ## 4. Automatic-label and evidence rules
 
-These rules apply to all 11 active topics and supersede any generic workflow that would rely on manual annotation or pseudo-labels:
+These rules apply to all 12 proposed topics and supersede any generic workflow that would rely on manual annotation or pseudo-labels:
 
 1. **Zero human annotation:** no manual boxes, masks, frame-by-frame classifications or hand-labelled training targets.
 2. **Zero pseudo-label ground truth:** model predictions, clustering outputs, teacher outputs and self-training predictions are not ground truth.
@@ -118,7 +118,7 @@ Q1 is a target classification, not a promise of acceptance. Quartiles are catego
 
 ## 7. Parallel scheduling and submission policy
 
-- All 11 active topics enter WP1–WP5 concurrently.
+- All 12 proposed topics enter WP1–WP5 concurrently.
 - WP6–WP8 begin as soon as each topic has a lawful, technically feasible path; blocked data must not stop unrelated topics.
 - A topic may submit as soon as it passes G1–G12. It does not wait for the other 11.
 - Prioritise the next task by expected evidence gain, unblock value and reproducibility—not by ease of producing a positive result.
