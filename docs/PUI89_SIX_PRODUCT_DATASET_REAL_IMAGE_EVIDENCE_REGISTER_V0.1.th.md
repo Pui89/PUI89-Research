@@ -10,7 +10,7 @@
 
 ## 1. วัตถุประสงค์และกฎบังคับ
 
-ทะเบียนนี้ทำให้ภาพ วิดีโอ เฟรมที่แยกออกมา Annotation และ Dataset Split ทุกชิ้นตรวจสอบย้อนกลับไปยังแหล่งที่มาและขอบเขตการใช้งานที่อนุญาตได้ เป็นสะพานเชื่อมระหว่าง AI Capability Matrix กับการทดลอง Dataset/Model ในอนาคต
+ทะเบียนนี้ทำให้ภาพ วิดีโอ เฟรมที่แยกออกมา ป้ายกำกับ Ground Truth ที่สร้างอัตโนมัติ และ Dataset Split ทุกชิ้นตรวจสอบย้อนกลับไปยังแหล่งที่มาและขอบเขตการใช้งานที่อนุญาตได้ เป็นสะพานเชื่อมระหว่าง AI Capability Matrix กับการทดลอง Dataset/Model ในอนาคต
 
 1. ใช้เชิงพาณิชย์เท่านั้น: สิทธิ์ Non-commercial, Research-only, Personal-use, ไม่ชัดเจน หรือขัดแย้งกัน ไม่ผ่านเกณฑ์
 2. ไม่ใช้แหล่งกำเนิด/ควบคุมจากจีน: ปฏิเสธแหล่งข้อมูล โมเดล Dataset Supplier และโครงสร้างพื้นฐานที่มาจากหรือควบคุมโดยจีน หากยังไม่ทราบให้ HOLD
@@ -44,7 +44,7 @@ CSV แต่ละไฟล์มีเฉพาะ Header โดยตั้�
 | Origin/Provenance | creator_country, source_country, controlling_entity, hosting_country, supplier_origin, origin_review_status, origin_evidence_ref |
 | ความสมบูรณ์ไฟล์ | sha256, file_size_bytes, mime_type, width_px, height_px, duration_ms, frame_rate_fps, codec, metadata_status, transformation_log |
 | บริบท | capture_location_code (ไม่ระบุตัวบุคคล), environment, lighting, weather, sensor_type, viewpoint, range_m, session_id, parent_asset_id, frame_timestamp_ms |
-| ป้ายกำกับ | task_ids, class_labels, annotation_status, annotation_version, annotator_id, ground_truth_method, adjudication_status |
+| Automatic Ground Truth | task_ids, class_labels, label_generation_method, ground_truth_source, rule_or_simulator_version, source_ref, unknown_policy |
 | ความเป็นส่วนตัว | personal_data_present, consent_status, face_plate_screening, privacy_review_status, retention_rule |
 | ML Governance | split_group_id, dataset_split, leakage_check_status, duplicate_check_status, intended_use, approval_status, approval_scope, notes |
 
@@ -62,9 +62,9 @@ CSV แต่ละไฟล์มีเฉพาะ Header โดยตั้�
 - APPROVED_FOR_ACQUISITION — เจ้าของอนุมัติการจัดหา หลังผ่านสิทธิ์และต้นกำเนิดเท่านั้น ไม่อนุมัติการใช้จ่ายหรือบริการแบบชำระเงิน
 - ACQUIRED_UNVERIFIED — ได้ไฟล์ไว้ในพื้นที่จัดเก็บที่อนุมัติ แต่ยังไม่ตรวจ Integrity/Privacy ครบ
 - INTEGRITY_VERIFIED — บันทึก SHA-256 และ Metadata แล้ว
-- ANNOTATION_PENDING — มีสิทธิ์เข้าสู่ Annotation ตามขอบเขตที่อนุมัติ
-- ANNOTATED_PENDING_QA — มี Label แล้ว แต่ QA ยังไม่ครบ
-- QA_PASSED — ผ่านการตรวจคุณภาพ Annotation สำหรับงาน/เวอร์ชันที่ระบุ
+- AUTO_GT_PENDING — ยังไม่สร้าง Ground Truth ด้วยวิธี deterministic/synthetic/sensor
+- AUTO_GT_GENERATED_PENDING_QA — มี Label ที่สร้างอัตโนมัติแล้ว แต่ยังตรวจ integrity/consistency ไม่ครบ
+- AUTO_GT_VERIFIED — ตรวจ provenance ของการสร้าง กฎ deterministic และ integrity checks ผ่านสำหรับงาน/เวอร์ชันที่ระบุ ไม่ใช่การ Validate ทางกายภาพโดยอิสระ
 - SPLIT_ASSIGNED — กำหนด Split Group และ Partition โดยคุม Leakage แล้ว
 - EXCLUDED — ตัดออกจาก Dataset พร้อมเหตุผล
 - REVOKED — สิทธิ์ถูกถอนหรือหลักฐานใช้ไม่ได้ ต้องกักกัน/นำออกจาก Workflow ที่อนุญาตตามการทบทวนด้านกฎหมาย
@@ -95,7 +95,7 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 - canopy_height_m, canopy_height_method, canopy_height_uncertainty_m
 - camera_to_target_distance_m เป็นคนละค่ากับความสูงต้น/เรือนยอด ห้ามใช้แทนกัน
 - camera_height_m, viewpoint_elevation_m, view_angle_deg, tree_id, orchard_id และ cultivar
-- maturity_stage: Young Green, Mature Green, Yellow หรือ Brown พร้อมวิธียืนยันโดยมนุษย์/ผู้เชี่ยวชาญและความเชื่อมั่นของ Label
+- C01 appearance_group: หนึ่งใน 4 กลุ่มลักษณะภายนอกที่สังเกตได้ตาม Canonical Registry สร้างจากพารามิเตอร์ฉากสังเคราะห์หรือกฎ deterministic เท่านั้น ห้ามอนุมานความแก่ทางชีวภาพ พันธุ์ คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว และห้ามใช้ Human Annotation
 - fruit_count_visible, bunch_id, occlusion_level และ harvest_outcome เฉพาะเมื่อสังเกตและยืนยันจริง
 
 เป้าหมายความครอบคลุม: ความสูงต้น/เรือนยอด 0–30 ม.; ชุดเริ่มต้นที่วัดจริง 0–20 ม. ยอมรับได้ ต้องแยกความสูงกับระยะกล้องถึงเป้าหมาย เก็บภาพจากพื้นหรือแท่นยกที่ปลอดภัยและได้รับอนุญาตเท่านั้น ห้ามปีนต้นไม้หรือเก็บภาพด้วยวิธีเสี่ยง
@@ -169,7 +169,7 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 | R2 — Origin | ตรวจประเทศ เจ้าของ/ผู้ควบคุม และ Supplier เทียบกับนโยบาย PUI89 | PASS หรือ HOLD/FAIL |
 | R3 — Acquisition | เจ้าของอนุมัติขอบเขตและวิธีจัดหาโดยชัดแจ้ง | APPROVED_FOR_ACQUISITION |
 | R4 — Integrity/Privacy | Hash ไฟล์ Metadata Privacy/Consent และ Storage Review | INTEGRITY_VERIFIED |
-| R5 — Annotation | Handbook Version, Labels, Reviewer และ QA Evidence | QA_PASSED |
+| R5 — Automatic Ground Truth | แหล่ง Synthetic/Simulator/Sensor, เวอร์ชัน Generator/Rule, Integrity Checks และการใช้ UNKNOWN | AUTO_GT_VERIFIED |
 | R6 — Split | Group-wise Split, Duplicate/Leakage Check และ Manifest Version | SPLIT_ASSIGNED |
 | R7 — Experiment | Dataset Version ที่ทำซ้ำได้ Benchmark Protocol และ Model ที่อนุมัติ | อนุมัติเฉพาะการทดลองที่ระบุ |
 
@@ -182,11 +182,11 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 3. ตรวจประเทศต้นกำเนิด/การควบคุมและ Provenance ที่ไม่ใช่จีน
 4. ขอเจ้าของอนุมัติขอบเขตและวิธีจัดหา
 5. หลังอนุมัติแล้วเท่านั้น จึงจัดหาไฟล์ที่อนุญาต คำนวณ Hash และตรวจ Metadata
-6. จัดทำ Annotation Handbook และ Quality Check แยกตามผลิตภัณฑ์
+6. พัฒนา Automatic Ground-Truth Generator และ Deterministic Quality Checks แยกตามหัวข้อ โดยไม่สร้างกระบวนการ Human Annotation
 7. กำหนด Group/Split โดยควบคุม Leakage
 8. เผยแพร่ Dataset Manifest และ Evidence Report ก่อนเริ่มทดลองโมเดล
 
-**สถานะหลักฐานปัจจุบัน:** PR นี้เพิ่มเฉพาะเอกสารและ CSV Template ว่าง ไม่ได้เพิ่มภาพ/วิดีโอจริง ไม่ได้ยืนยันการผ่าน License ไม่ได้สร้าง Dataset ไม่ได้ทำ Annotation ไม่ได้คำนวณ Hash ของ Asset และไม่ได้ Benchmark โมเดล
+**สถานะหลักฐานปัจจุบัน:** PR นี้เพิ่มเฉพาะเอกสารและ CSV Template ว่าง ไม่ได้เพิ่มภาพ/วิดีโอจริง ไม่ได้ยืนยันการผ่าน License ไม่ได้สร้าง Dataset ไม่ได้สร้าง Label ไม่ได้คำนวณ Hash ของ Asset และไม่ได้ Benchmark โมเดล
 
 ---
 **PUI89 — Independent AI & Robotics Initiative**  
