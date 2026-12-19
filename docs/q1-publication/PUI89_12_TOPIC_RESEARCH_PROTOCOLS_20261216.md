@@ -1,7 +1,7 @@
 # PUI89 — 11-topic Research Protocols
 **Version:** 1.0  
 **Date:** 16 December 2026  
-**Portfolio:** 11 active research topics across six products; topic allocation is product-specific  
+**Portfolio:** 12 proposed research topics across six products; topic allocation is product-specific  
 **Research mode:** synthetic-first, zero-cost/local-first, evidence-gated
 
 ## 1. Shared research rules
@@ -510,7 +510,7 @@ Each topic generator should emit:
 - `metrics.json` and `failure_cases/` for evaluation.
 
 ## Portfolio status at document creation
-all 11 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 11 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
+all 12 topic protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 11 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
 
 ## Publication readiness checklist (per topic)
 - [ ] Research question and operational target fixed.
@@ -526,7 +526,7 @@ all 11 protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean 
 - [ ] Independent validation and acceptance criteria passed.
 
 
-## PIRB — mandatory reliability evaluation for all 11 active topics
+## PIRB — mandatory reliability evaluation for all 12 proposed topics
 
 PUI89 adopts the Physical Intelligence Reliability Benchmark (PIRB) as the shared evaluation protocol for all six products and twelve research topics. PIRB is not a new product or research topic. Every topic must consider P1 perception accuracy, P2 physical consistency, P3 counterfactual consistency, P4 uncertainty calibration, P5 fault tolerance, P6 generalization and P7 recovery/abstention. Applicability exclusions require written justification.
 
