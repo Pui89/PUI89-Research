@@ -6,11 +6,13 @@
 **Status:** Proposed data-governance workflow — owner review required  
 **Portfolio:** Exactly six active products. Shared AI Core is infrastructure, not a seventh product.
 
-> **Status notice:** This is a schema and review workflow, not a dataset. No real images or videos are included or claimed as acquired, licensed, approved, annotated or validated. The six CSV files are empty templates. Do not download, copy, upload, train on or redistribute any asset until its rights, privacy and provenance have been reviewed and the required approval has been recorded under PUI89 policy. Media may originate from any country, including China; the separate non-China-origin/control restriction applies to non-media technology resources.
+> **Current labeling policy:** No human annotation, manual correction or pseudo-labels are allowed. Automatic ground truth must come only from synthetic scene geometry, simulator states, physics, direct sensor measurements, calibrated geometry, deterministic rules or traceable metadata; unsupported labels are UNKNOWN.
+
+**Status notice:** This is a schema and review workflow, not a dataset. No real images or videos are included or claimed as acquired, licensed, approved, annotated or validated. The six CSV files are empty templates. Do not download, copy, upload, train on or redistribute any asset until its rights, privacy and provenance have been reviewed and the required approval has been recorded under PUI89 policy. Media may originate from any country, including China; the separate non-China-origin/control restriction applies to non-media technology resources.
 
 ## 1. Purpose and mandatory rules
 
-This register makes every proposed image, video, extracted frame, annotation and dataset split traceable to its source and permitted use. It connects the six-product AI Capability Matrix to future dataset/model experiments.
+This register makes every proposed image, video, extracted frame, automatically generated ground-truth label and dataset split traceable to its source and permitted use. It connects the six-product AI Capability Matrix to future dataset/model experiments.
 
 1. Commercial-use-only: non-commercial, research-only, personal-use, unclear or conflicting rights are unacceptable.
 2. Media-origin neutrality: genuine images, videos and sensor recordings may originate in any country, including China. Do not reject media solely by capture country, publisher/contributor location, hosting country or historical device make. Each asset still requires source-authority, provenance, privacy and explicit commercial AI/ML rights review. Separately, PUI89 excludes China-origin or China-controlled non-media technology it would acquire or depend on (models/weights, software/tools/SDKs, cloud/services, hardware/sensors/robots/vehicles, suppliers and technology partners) unless separately approved.
@@ -18,7 +20,7 @@ This register makes every proposed image, video, extracted frame, annotation and
 4. Review rights separately for access, download, storage, modification, annotation, ML training, evaluation, publication, redistribution and commercial product use.
 5. Code, model weights, datasets, images, videos, annotations and metadata may have different rights.
 6. This register does not authorise downloading, purchases, subscriptions, external APIs, cloud processing or physical capture.
-7. Proposed source is not an acquired asset; acquired is not rights-cleared; rights-cleared is not annotated; annotated is not benchmarked; benchmarked is not product-validated.
+7. Proposed source is not an acquired asset; acquired is not rights-cleared; rights-cleared is not automatically ground-truth generated; ground-truth generated is not benchmarked; benchmarked is not product-validated.
 
 ## 2. Register files
 
@@ -44,7 +46,7 @@ Each CSV is intentionally header-only. Create one row per original source asset.
 | Origin/provenance | creator_country, source_country, controlling_entity, hosting_country, supplier_origin, origin_review_status, origin_evidence_ref |
 | Integrity | sha256, file_size_bytes, mime_type, width_px, height_px, duration_ms, frame_rate_fps, codec, metadata_status, transformation_log |
 | Context | capture_location_code (non-identifying), environment, lighting, weather, sensor_type, viewpoint, range_m, session_id, parent_asset_id, frame_timestamp_ms |
-| Labels | task_ids, class_labels, annotation_status, annotation_version, annotator_id, ground_truth_method, adjudication_status |
+| Automatic ground truth | task_ids, class_labels, label_generation_method, ground_truth_source, rule_or_simulator_version, source_ref, unknown_policy |
 | Privacy | personal_data_present, consent_status, face_plate_screening, privacy_review_status, retention_rule |
 | ML governance | split_group_id, dataset_split, leakage_check_status, duplicate_check_status, intended_use, approval_status, approval_scope, notes |
 
@@ -62,9 +64,9 @@ Asset lifecycle:
 - APPROVED_FOR_ACQUISITION — owner-authorised acquisition after rights and origin gates pass. Does not authorise spending or paid services.
 - ACQUIRED_UNVERIFIED — file is in approved local custody but integrity/privacy checks are incomplete.
 - INTEGRITY_VERIFIED — SHA-256 and file metadata recorded.
-- ANNOTATION_PENDING — eligible for annotation under approved scope.
-- ANNOTATED_PENDING_QA — labels exist but quality review is incomplete.
-- QA_PASSED — annotation review passed for the stated task/version.
+- AUTO_GT_PENDING — deterministic/synthetic/sensor ground-truth generation has not yet been completed.
+- AUTO_GT_GENERATED_PENDING_QA — generated labels exist but automated integrity/consistency checks remain incomplete.
+- AUTO_GT_VERIFIED — generation provenance, deterministic rules and integrity checks passed for the stated task/version; this is not independent physical validation.
 - SPLIT_ASSIGNED — leakage-aware split group and partition recorded.
 - EXCLUDED — excluded from a dataset with reason.
 - REVOKED — permission withdrawn or evidence invalidated; quarantine/remove from permitted workflows following legal review.
@@ -89,35 +91,35 @@ A search thumbnail, social-media post, public web page, “free” label, unveri
 
 ## 6. Product-specific metadata
 
-### P01 — Coconut Harvest AI
+### Product 1 — Coconut Harvest AI
 
 For high-canopy samples, record:
 - tree_height_m, tree_height_method, tree_height_uncertainty_m.
 - canopy_height_m, canopy_height_method, canopy_height_uncertainty_m.
 - camera_to_target_distance_m as a separate measurement, never substituted for tree/canopy height.
 - camera_height_m, viewpoint_elevation_m, view_angle_deg, tree_id, orchard_id and cultivar.
-- maturity_stage: Young Green, Mature Green, Yellow or Brown; record expert/human confirmation method and label confidence.
+- C01 appearance_group: one of the four canonical observable external-appearance groups; derive only from declared synthetic appearance parameters or deterministic appearance rules. Do not infer biological maturity, cultivar, internal quality or harvest readiness. No human confirmation/annotation.
 - fruit_count_visible, bunch_id, occlusion_level and harvest_outcome only when observed and verified.
 
 Target coverage: tree/canopy height 0–30 m; an initial measured 0–20 m subset is acceptable. Height and camera-to-target distance remain separate. Capture only from safe, authorised ground/elevated platforms; no tree climbing or unsafe capture.
 
-### P02 — Sentinel
+### Product 2 — Sentinel
 
 Record actual sensor configuration (RGB/depth/stereo/LiDAR/IMU), mounting pose, calibration, robot pose if known, surface class, measured slope/roughness, obstacle dimensions/range and sensor health. Do not label traversability from appearance alone where physical ground truth is required.
 
-### P03 — AI HOME
+### Product 3 — AI HOME
 
 Limit scenarios to condominium common areas such as lobbies, corridors and doorways. Record zone code, floor type, lighting, reflective/glass surfaces, obstacle type, sensor mounting and privacy review. Do not collect private-room imagery or perform face identification.
 
-### P04 — AI NOMAD
+### Product 4 — AI NOMAD
 
 Record four-wheel platform viewpoint, floor/surface type, ramp gradient, threshold/step height, obstacle dimensions, payload only if measured, motion state and sensor configuration. Keep controlled indoor and outdoor evidence separate.
 
-### P05 — AI Global SUV
+### Product 5 — AI Global SUV
 
 Record camera/radar/LiDAR configuration, calibration, vehicle/sensor pose, road class, weather/light, road-user classes, event timestamps and measured reference values. Water-depth labels require a physical measurement method and uncertainty; visual appearance alone is not depth ground truth.
 
-### P06 — AI Step-Through Scooter
+### Product 6 — AI Step-Through Scooter
 
 Record rider/camera viewpoint, mounting and vibration, road surface, pothole/debris/water labels, weather/light, speed only when measured, sensor configuration and event lead-time reference. Flood depth requires measured ground truth. Never infer safe water-crossing capability from images.
 
@@ -135,7 +137,7 @@ Record rider/camera viewpoint, mounting and vibration, road surface, pothole/deb
 
 - Define split_group_id as the real independent unit before assigning a split.
 - Use group-wise train/validation/test separation. Examples: tree/orchard, robot mission/site, building/session, route/day, vehicle/rider/session.
-- Lock final test data. Do not use it for threshold/prompt tuning, model selection or annotation-policy tuning.
+- Lock final test data. Do not use it for threshold/prompt tuning, model selection or automatic-ground-truth rule tuning.
 - Keep simulation/synthetic data in a separate domain label; do not mix it with real-world test results.
 - Run exact SHA-256 and perceptual/near-duplicate checks before split assignment.
 - Record split algorithm, random seed, date, code/config version and manual overrides.
@@ -151,15 +153,15 @@ Record rider/camera viewpoint, mounting and vibration, road surface, pothole/deb
 - For future transfers, verify hashes before and after transfer and record custodian/date.
 - A checksum proves file integrity, not copyright permission, provenance or label truth.
 
-## 10. Annotation quality protocol
+## 10. Automatic ground-truth generation protocol
 
-Maintain a versioned handbook per task with class definitions, edge cases, exclusion rules and examples whose rights are cleared.
-- Use stable label IDs and explicit unknown/not_visible/not_applicable values where appropriate.
-- Record pseudonymous annotator ID, tool/version, annotation timestamp and handbook version.
-- Independently double-annotate a representative subset; report agreement (e.g. Cohen’s kappa for suitable categorical labels, IoU for spatial labels) and adjudicate disagreements.
-- Safety-relevant/high-impact labels require qualified human review and preserved reviewer decisions.
-- Record label confidence and evidence basis. Do not turn uncertain visual guesses into ground truth.
-- Keep label QA separate from model evaluation; where feasible, annotators should not see model predictions during blind ground-truth creation.
+Human annotation, manual label correction and pseudo-labels are prohibited across all 12 topics. Generate labels only from traceable synthetic scene geometry, simulator states, physics, direct sensor measurements, calibrated geometry, deterministic rules and metadata.
+- Record topic_id, label_generation_method, ground_truth_source, source_ref, generator/rule version and asset hash.
+- Preserve synthetic ground truth separately from physical measurements; never describe simulation output as physical validation.
+- AI/model predictions must never be used as ground truth or fed back as pseudo-labels.
+- Use UNKNOWN when the permitted evidence does not support a label; do not guess or manually repair it.
+- Run deterministic schema, range, geometry, timestamp, integrity and consistency checks; preserve failed records and reasons rather than manually correcting them.
+- Independent physical ground truth, when required, must come from a separately measured and traceable sensor/reference process; it is not human annotation.
 
 ## 11. Approval gates
 
@@ -170,7 +172,7 @@ Maintain a versioned handbook per task with class definitions, edge cases, exclu
 | R2 — Provenance & technology-origin scope | Media source/capture provenance reviewed without country-based exclusion; non-media technology origin/control reviewed against PUI89 restrictions | PASS or HOLD/FAIL |
 | R3 — Acquisition | Explicit owner authorisation and permitted acquisition method | APPROVED_FOR_ACQUISITION |
 | R4 — Integrity/privacy | Local file hash, metadata, privacy/consent and storage review | INTEGRITY_VERIFIED |
-| R5 — Annotation | Handbook version, labels, reviewer and QA evidence | QA_PASSED |
+| R5 — Automatic ground truth | Deterministic/simulator/sensor source, generator/rule version, integrity checks and UNKNOWN handling | AUTO_GT_VERIFIED |
 | R6 — Split | Group-wise split, duplicate/leakage checks and manifest version | SPLIT_ASSIGNED |
 | R7 — Experiment | Reproducible dataset version, benchmark protocol and approved model | Experiment-specific approval |
 
@@ -183,11 +185,11 @@ No asset advances by implication. Rights/origin revocation returns affected asse
 3. Review media provenance without country-based exclusion; separately screen non-media technology origin/control against PUI89 restrictions.
 4. Obtain owner approval for acquisition scope and method.
 5. Only then acquire permitted assets, hash originals and inspect metadata.
-6. Build product-specific annotation handbooks and quality checks.
+6. Implement topic-specific automatic-ground-truth generators and deterministic quality checks; do not create human-annotation workflows.
 7. Assign leakage-aware groups and splits.
 8. Publish a dataset manifest and evidence report before model experiments.
 
-**Current evidence state:** This PR adds documentation and blank CSV templates only. It does not add real images/videos, claim licence clearance, establish a dataset, run annotation, compute asset hashes or conduct model benchmarks.
+**Current evidence state:** This PR adds documentation and blank CSV templates only. It does not add real images/videos, claim licence clearance, establish a dataset, generate labels, compute asset hashes or conduct model benchmarks.
 
 ---
 **PUI89 — Independent AI & Robotics Initiative**  

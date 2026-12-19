@@ -19,7 +19,7 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 ## Six research projects
 
 ### 01 — Coconut Harvest AI
-**Agricultural computer vision and coconut maturity assessment.** Studies image-based classification of defined maturity classes, dataset quality, annotation consistency, evaluation and lightweight CPU inference.
+**Agricultural computer vision and automatic coconut appearance-group classification.** Studies image-based classification of defined maturity classes, dataset quality, automatic-ground-truth integrity, evaluation and lightweight CPU inference.
 
 ### 02 — PUI89 Sentinel — All-Terrain Inspection Robot Dog
 **Multimodal perception, evidence-aware AI and decision support.** Studies permitted information modalities, uncertainty communication, evidence provenance and human review. Each study must define its application scope and verify data rights before use.
@@ -108,8 +108,8 @@ Inclusion here means a project belongs to the research portfolio. It does not me
 - [Why These Studies, Why Q1 & Reference Library](docs/q1-publication/WHY_Q1_AND_REFERENCE_LIBRARY.md) — research rationale, Q1 timing, journal verification and DOI/source links.
 - [Research Lectures & Contributor Framework](docs/q1-publication/LECTURES_AND_RESEARCH_TEAM.md) — plain-language lecture series, expert roles and contributor standards.
 - [Global Real-World Image & Dataset Protocol](docs/q1-publication/GLOBAL_IMAGE_DATA_AND_TRAIN_TEST_PROTOCOL.md)
-- [Global Real-World Media Intake & AI Training Policy v2.0](docs/GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md) — corrected quarantine-first intake, commercial training-rights gates, zero-China-origin/control screening, privacy, real-media verification and train eligibility.
-- [Global Real-World Dataset Candidate Register — Wave 01](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md) — global leads and explicit PASS/HOLD/REJECT decisions; not an acquired-data inventory. — worldwide source discovery, image rights, annotation, leakage-resistant splits and train/test gates.
+- [Global Real-World Media Intake & AI Training Policy v2.0](docs/GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md) — quarantine-first intake, asset-level commercial training-rights gates, media-origin neutrality, separate non-China technology-origin/control screening, privacy and train eligibility.
+- [Global Real-World Dataset Candidate Register — Wave 01](docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md) — global leads and explicit PASS/HOLD/REJECT decisions; not an acquired-data inventory. — worldwide source discovery, image rights, automatic-ground-truth provenance, leakage-resistant splits and train/test gates.
 - [Monthly & Annual Research Status](docs/q1-publication/RESEARCH_STATUS_AND_MONTHLY_LOG.md) — dated portfolio snapshot, evidence status and reporting templates.
 - [Shared AI Core — Unified 11-Stage Research & Engineering Methodology (Thai)](docs/q1-publication/SHARED_AI_CORE_11_STAGE_MASTER_SPEC.th.md) — canonical 11-stage workflow, 12-topic mapping, rights/safety gates, registries and evidence requirements.
 - [Shared AI Core Integration](docs/q1-publication/SHARED_AI_CORE_INTEGRATION.md) — pinned contract snapshots, PUI89 model governance and Thai-language evaluation requirements.
@@ -182,7 +182,7 @@ All candidate resources remain on HOLD until their exact rights and provenance a
 - [ทะเบียนภาษาไทย](docs/PUI89_SIX_PRODUCT_DATASET_REAL_IMAGE_EVIDENCE_REGISTER_V0.1.th.md).
 - Six product-specific, header-only CSV templates are in [datasets/register/](datasets/register/).
 
-The register contains no acquired images/videos. Rights, commercial ML permission, non-China origin/control, privacy, SHA-256 and annotation/split evidence must be reviewed per asset before use.
+The register contains no acquired images/videos. Rights, commercial ML permission, media provenance, non-China technology-origin/control, privacy, SHA-256, automatic-ground-truth and split evidence must be reviewed per asset before use.
 
 ## 2027–2028 research alignment
 

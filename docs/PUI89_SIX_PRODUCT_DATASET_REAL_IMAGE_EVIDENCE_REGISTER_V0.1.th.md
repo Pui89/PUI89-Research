@@ -6,19 +6,21 @@
 **สถานะ:** แนวทางกำกับดูแลข้อมูลและหลักฐานที่เสนอ — รอเจ้าของโครงการทบทวน  
 **ขอบเขต:** ผลิตภัณฑ์ที่ดำเนินการอยู่ 6 รายการเท่านั้น Shared AI Core เป็นโครงสร้างพื้นฐานร่วม ไม่ใช่ผลิตภัณฑ์ลำดับที่ 7
 
+> **นโยบาย Label ปัจจุบัน:** ห้าม Human Annotation, Manual Correction และ Pseudo-labels ทั้งหมด Automatic Ground Truth ต้องมาจาก Synthetic Scene Geometry, Simulator States, Physics, Direct Sensor Measurements, Calibrated Geometry, Deterministic Rules หรือ Metadata ที่ตรวจสอบที่มาได้เท่านั้น หากหลักฐานไม่พอให้เป็น UNKNOWN
+
 > **สถานะสำคัญ:** เอกสารนี้เป็น Schema และขั้นตอนตรวจสอบ ไม่ใช่ Dataset และไม่มีภาพ/วิดีโอจริงแนบมาหรืออ้างว่าได้จัดหา ตรวจสิทธิ์ อนุมัติ ติดป้ายกำกับ หรือ Validate แล้ว ไฟล์ CSV ทั้ง 6 เป็น Template ว่าง ห้ามดาวน์โหลด คัดลอก อัปโหลด ฝึกโมเดล หรือเผยแพร่ต่อ จนกว่าจะตรวจสอบสิทธิ์และต้นกำเนิดและได้รับอนุมัติตามนโยบาย PUI89
 
 ## 1. วัตถุประสงค์และกฎบังคับ
 
-ทะเบียนนี้ทำให้ภาพ วิดีโอ เฟรมที่แยกออกมา Annotation และ Dataset Split ทุกชิ้นตรวจสอบย้อนกลับไปยังแหล่งที่มาและขอบเขตการใช้งานที่อนุญาตได้ เป็นสะพานเชื่อมระหว่าง AI Capability Matrix กับการทดลอง Dataset/Model ในอนาคต
+ทะเบียนนี้ทำให้ภาพ วิดีโอ เฟรมที่แยกออกมา ป้ายกำกับ Ground Truth ที่สร้างอัตโนมัติ และ Dataset Split ทุกชิ้นตรวจสอบย้อนกลับไปยังแหล่งที่มาและขอบเขตการใช้งานที่อนุญาตได้ เป็นสะพานเชื่อมระหว่าง AI Capability Matrix กับการทดลอง Dataset/Model ในอนาคต
 
 1. ใช้เชิงพาณิชย์เท่านั้น: สิทธิ์ Non-commercial, Research-only, Personal-use, ไม่ชัดเจน หรือขัดแย้งกัน ไม่ผ่านเกณฑ์
-2. ไม่ใช้แหล่งกำเนิด/ควบคุมจากจีน: ปฏิเสธแหล่งข้อมูล โมเดล Dataset Supplier และโครงสร้างพื้นฐานที่มาจากหรือควบคุมโดยจีน หากยังไม่ทราบให้ HOLD
+2. Media-origin neutrality: ภาพ วิดีโอ และข้อมูลดิบจากเซนเซอร์สามารถมาจากทุกประเทศรวมถึงจีนได้ หากสิทธิ์เชิงพาณิชย์ระดับไฟล์ Provenance และ Privacy ผ่านการตรวจ ส่วนเทคโนโลยีที่มีต้นกำเนิด/การควบคุมจากจีนและการประมวลผลในจีนยังถูกห้าม หากไม่ทราบการควบคุมหรือสถานที่ประมวลผลให้ HOLD
 3. ต้องมีหลักฐานก่อนใช้: URL ผลค้นหา Badge ใน Model Card ดาวน์โหลดฟรี หรือการเปิดดูสาธารณะ ไม่ใช่หลักฐาน License เชิงพาณิชย์
 4. ตรวจสิทธิ์แยกตามกิจกรรม: เข้าถึง ดาวน์โหลด จัดเก็บ แก้ไข Annotation, ML Training, Evaluation, Publication, Redistribution และ Commercial Product Use
 5. Code, Model Weights, Dataset, Image, Video, Annotation และ Metadata อาจมีสิทธิ์ต่างกัน
 6. เอกสารนี้ไม่อนุมัติดาวน์โหลด ซื้อ สมัครบริการ ใช้ External API ประมวลผล Cloud หรือถ่ายภาพภาคสนาม
-7. พบแหล่งข้อมูล ≠ ได้ไฟล์; ได้ไฟล์ ≠ ผ่านสิทธิ์; ผ่านสิทธิ์ ≠ ติดป้ายกำกับ; ติดป้ายกำกับ ≠ Benchmark; Benchmark ≠ Validate ผลิตภัณฑ์
+7. พบแหล่งข้อมูล ≠ ได้ไฟล์; ได้ไฟล์ ≠ ผ่านสิทธิ์; ผ่านสิทธิ์ ≠ สร้าง Automatic Ground Truth; สร้าง Ground Truth ≠ Benchmark; Benchmark ≠ Validate ผลิตภัณฑ์
 
 ## 2. ไฟล์ทะเบียน
 
@@ -44,7 +46,7 @@ CSV แต่ละไฟล์มีเฉพาะ Header โดยตั้�
 | Origin/Provenance | creator_country, source_country, controlling_entity, hosting_country, supplier_origin, origin_review_status, origin_evidence_ref |
 | ความสมบูรณ์ไฟล์ | sha256, file_size_bytes, mime_type, width_px, height_px, duration_ms, frame_rate_fps, codec, metadata_status, transformation_log |
 | บริบท | capture_location_code (ไม่ระบุตัวบุคคล), environment, lighting, weather, sensor_type, viewpoint, range_m, session_id, parent_asset_id, frame_timestamp_ms |
-| ป้ายกำกับ | task_ids, class_labels, annotation_status, annotation_version, annotator_id, ground_truth_method, adjudication_status |
+| Automatic Ground Truth | task_ids, class_labels, label_generation_method, ground_truth_source, rule_or_simulator_version, source_ref, unknown_policy |
 | ความเป็นส่วนตัว | personal_data_present, consent_status, face_plate_screening, privacy_review_status, retention_rule |
 | ML Governance | split_group_id, dataset_split, leakage_check_status, duplicate_check_status, intended_use, approval_status, approval_scope, notes |
 
@@ -62,9 +64,9 @@ CSV แต่ละไฟล์มีเฉพาะ Header โดยตั้�
 - APPROVED_FOR_ACQUISITION — เจ้าของอนุมัติการจัดหา หลังผ่านสิทธิ์และต้นกำเนิดเท่านั้น ไม่อนุมัติการใช้จ่ายหรือบริการแบบชำระเงิน
 - ACQUIRED_UNVERIFIED — ได้ไฟล์ไว้ในพื้นที่จัดเก็บที่อนุมัติ แต่ยังไม่ตรวจ Integrity/Privacy ครบ
 - INTEGRITY_VERIFIED — บันทึก SHA-256 และ Metadata แล้ว
-- ANNOTATION_PENDING — มีสิทธิ์เข้าสู่ Annotation ตามขอบเขตที่อนุมัติ
-- ANNOTATED_PENDING_QA — มี Label แล้ว แต่ QA ยังไม่ครบ
-- QA_PASSED — ผ่านการตรวจคุณภาพ Annotation สำหรับงาน/เวอร์ชันที่ระบุ
+- AUTO_GT_PENDING — ยังไม่สร้าง Ground Truth ด้วยวิธี deterministic/synthetic/sensor
+- AUTO_GT_GENERATED_PENDING_QA — มี Label ที่สร้างอัตโนมัติแล้ว แต่ยังตรวจ integrity/consistency ไม่ครบ
+- AUTO_GT_VERIFIED — ตรวจ provenance ของการสร้าง กฎ deterministic และ integrity checks ผ่านสำหรับงาน/เวอร์ชันที่ระบุ ไม่ใช่การ Validate ทางกายภาพโดยอิสระ
 - SPLIT_ASSIGNED — กำหนด Split Group และ Partition โดยคุม Leakage แล้ว
 - EXCLUDED — ตัดออกจาก Dataset พร้อมเหตุผล
 - REVOKED — สิทธิ์ถูกถอนหรือหลักฐานใช้ไม่ได้ ต้องกักกัน/นำออกจาก Workflow ที่อนุญาตตามการทบทวนด้านกฎหมาย
@@ -88,35 +90,35 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 
 ## 6. Metadata เฉพาะผลิตภัณฑ์
 
-### P01 — Coconut Harvest AI
+### ผลิตภัณฑ์ 1 — Coconut Harvest AI
 
 สำหรับภาพตัวอย่างเรือนยอดสูง ต้องบันทึก:
 - tree_height_m, tree_height_method, tree_height_uncertainty_m
 - canopy_height_m, canopy_height_method, canopy_height_uncertainty_m
 - camera_to_target_distance_m เป็นคนละค่ากับความสูงต้น/เรือนยอด ห้ามใช้แทนกัน
 - camera_height_m, viewpoint_elevation_m, view_angle_deg, tree_id, orchard_id และ cultivar
-- maturity_stage: Young Green, Mature Green, Yellow หรือ Brown พร้อมวิธียืนยันโดยมนุษย์/ผู้เชี่ยวชาญและความเชื่อมั่นของ Label
+- C01 appearance_group: หนึ่งใน 4 กลุ่มลักษณะภายนอกที่สังเกตได้ตาม Canonical Registry สร้างจากพารามิเตอร์ฉากสังเคราะห์หรือกฎ deterministic เท่านั้น ห้ามอนุมานความแก่ทางชีวภาพ พันธุ์ คุณภาพภายใน หรือความพร้อมเก็บเกี่ยว และห้ามใช้ Human Annotation
 - fruit_count_visible, bunch_id, occlusion_level และ harvest_outcome เฉพาะเมื่อสังเกตและยืนยันจริง
 
 เป้าหมายความครอบคลุม: ความสูงต้น/เรือนยอด 0–30 ม.; ชุดเริ่มต้นที่วัดจริง 0–20 ม. ยอมรับได้ ต้องแยกความสูงกับระยะกล้องถึงเป้าหมาย เก็บภาพจากพื้นหรือแท่นยกที่ปลอดภัยและได้รับอนุญาตเท่านั้น ห้ามปีนต้นไม้หรือเก็บภาพด้วยวิธีเสี่ยง
 
-### P02 — Sentinel
+### ผลิตภัณฑ์ 2 — Sentinel
 
 บันทึก Configuration เซนเซอร์จริง (RGB/Depth/Stereo/LiDAR/IMU), ตำแหน่งติดตั้ง, Calibration, Pose หุ่นยนต์เมื่อทราบ, คลาสพื้นผิว, Ground Truth ความชัน/ความขรุขระ, ขนาด/ระยะสิ่งกีดขวาง และสุขภาพเซนเซอร์ ห้ามติด Label ว่าผ่านได้จากภาพอย่างเดียวเมื่อจำเป็นต้องมีค่าทางกายภาพจริง
 
-### P03 — AI HOME
+### ผลิตภัณฑ์ 3 — AI HOME
 
 จำกัดสถานการณ์เฉพาะพื้นที่ส่วนกลางคอนโด เช่น Lobby, Corridor และ Doorway บันทึกรหัสโซน ชนิดพื้น แสง กระจก/พื้นสะท้อน ประเภทสิ่งกีดขวาง ตำแหน่งเซนเซอร์ และ Privacy Review ห้ามเก็บภาพห้องส่วนตัวหรือทำ Face Identification
 
-### P04 — AI NOMAD
+### ผลิตภัณฑ์ 4 — AI NOMAD
 
 บันทึกมุมมองแพลตฟอร์ม 4 ล้อ ชนิดพื้น/พื้นผิว ความชันทางลาด ความสูงธรณีประตู/ขั้น ขนาดสิ่งกีดขวาง น้ำหนักบรรทุกเฉพาะเมื่อวัดจริง สถานะการเคลื่อนที่ และ Configuration เซนเซอร์ แยกหลักฐานใน/นอกอาคารที่ควบคุมการทดสอบออกจากกัน
 
-### P05 — AI Global SUV
+### ผลิตภัณฑ์ 5 — AI Global SUV
 
 บันทึก Configuration กล้อง/Radar/LiDAR, Calibration, Pose รถและเซนเซอร์, ประเภทถนน, อากาศ/แสง, คลาสผู้ใช้ถนน, Timestamp เหตุการณ์ และค่ามาตรฐานจริง สำหรับ Label ความลึกน้ำ ต้องระบุวิธีวัดทางกายภาพและความไม่แน่นอน ลักษณะภาพเพียงอย่างเดียวไม่ใช่ Ground Truth ของความลึก
 
-### P06 — AI Step-Through Scooter
+### ผลิตภัณฑ์ 6 — AI Step-Through Scooter
 
 บันทึกมุมมองผู้ขับ/กล้อง ตำแหน่งติดตั้งและแรงสั่น พื้นถนน หลุม/เศษวัสดุ/น้ำ อากาศ/แสง ความเร็วเฉพาะเมื่อวัดจริง Configuration เซนเซอร์ และ Reference ของ Event Lead Time สำหรับความลึกน้ำท่วมต้องใช้ Ground Truth ที่วัดจริง ห้ามอนุมานความปลอดภัยในการขี่ลุยน้ำจากภาพ
 
@@ -150,15 +152,15 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 - การโอนย้ายไฟล์ในอนาคตต้องตรวจ Hash ก่อน/หลังและบันทึกผู้ดูแล/วันที่
 - Checksum พิสูจน์ความสมบูรณ์ไฟล์ ไม่ได้พิสูจน์ลิขสิทธิ์ Provenance หรือความจริงของ Label
 
-## 10. ขั้นตอนตรวจคุณภาพ Annotation
+## 10. มาตรฐานการสร้าง Automatic Ground Truth
 
-จัดทำ Annotation Handbook ที่ระบุเวอร์ชัน นิยามคลาส กรณีขอบเขต กฎตัดออก และตัวอย่างที่ผ่านสิทธิ์แล้วสำหรับแต่ละงาน
-- ใช้ Label ID คงที่ และค่า unknown/not_visible/not_applicable ตามความเหมาะสม
-- บันทึก Annotator ID แบบใช้นามแฝง Tool/Version เวลา Annotation และ Handbook Version
-- ให้ Annotator อิสระติดป้ายกำกับซ้ำในชุดตัวอย่างที่เป็นตัวแทน รายงาน Agreement (เช่น Cohen’s kappa สำหรับคลาสที่เหมาะสม, IoU สำหรับ Spatial Label) และตัดสินข้อขัดแย้ง
-- Label ที่เกี่ยวข้องกับความปลอดภัย/ผลกระทบสูง ต้องมีผู้เชี่ยวชาญตรวจและเก็บผลการตัดสิน
-- บันทึก Label Confidence และหลักฐาน ห้ามเปลี่ยนการคาดเดาจากภาพที่ไม่แน่ใจให้เป็น Ground Truth
-- แยก Label QA จาก Model Evaluation; หากทำได้ Annotator ไม่ควรเห็น Prediction ของโมเดลระหว่างสร้าง Ground Truth แบบ Blind
+ห้าม Human Annotation, Manual Label Correction และ Pseudo-labels ในทั้ง 12 หัวข้อ สร้าง Label ได้จาก Synthetic Scene Geometry, Simulator States, Physics, Direct Sensor Measurements, Calibrated Geometry, Deterministic Rules และ Metadata ที่ตรวจสอบที่มาได้เท่านั้น
+- บันทึก topic_id, label_generation_method, ground_truth_source, source_ref, เวอร์ชัน Generator/Rule และ Asset Hash
+- แยก Synthetic Ground Truth ออกจากค่าที่วัดจากระบบจริงเสมอ ผลจาก Simulation ไม่ใช่ Physical Validation
+- ห้ามใช้ AI/Model Predictions เป็น Ground Truth หรือวนกลับมาเป็น Pseudo-labels
+- หากหลักฐานที่อนุญาตไม่เพียงพอ ให้ใช้ UNKNOWN ห้ามเดาหรือแก้ Label ด้วยมือ
+- ใช้ Deterministic Schema, Range, Geometry, Timestamp, Integrity และ Consistency Checks พร้อมเก็บรายการที่ไม่ผ่านและเหตุผล ห้ามแก้ไขด้วยมือ
+- Independent Physical Ground Truth ที่จำเป็นต้องมาจากกระบวนการวัดด้วยเซนเซอร์/Reference แยกต่างหากและตรวจสอบย้อนกลับได้ ไม่ใช่ Human Annotation
 
 ## 11. ประตูการอนุมัติ
 
@@ -169,7 +171,7 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 | R2 — Origin | ตรวจประเทศ เจ้าของ/ผู้ควบคุม และ Supplier เทียบกับนโยบาย PUI89 | PASS หรือ HOLD/FAIL |
 | R3 — Acquisition | เจ้าของอนุมัติขอบเขตและวิธีจัดหาโดยชัดแจ้ง | APPROVED_FOR_ACQUISITION |
 | R4 — Integrity/Privacy | Hash ไฟล์ Metadata Privacy/Consent และ Storage Review | INTEGRITY_VERIFIED |
-| R5 — Annotation | Handbook Version, Labels, Reviewer และ QA Evidence | QA_PASSED |
+| R5 — Automatic Ground Truth | แหล่ง Synthetic/Simulator/Sensor, เวอร์ชัน Generator/Rule, Integrity Checks และการใช้ UNKNOWN | AUTO_GT_VERIFIED |
 | R6 — Split | Group-wise Split, Duplicate/Leakage Check และ Manifest Version | SPLIT_ASSIGNED |
 | R7 — Experiment | Dataset Version ที่ทำซ้ำได้ Benchmark Protocol และ Model ที่อนุมัติ | อนุมัติเฉพาะการทดลองที่ระบุ |
 
@@ -179,14 +181,14 @@ Search Thumbnail, Social Media Post, หน้าเว็บสาธารณ�
 
 1. สร้าง Candidate Record จากแหล่งข้อมูลที่พบ โดยยังไม่ดาวน์โหลดไฟล์
 2. ตรวจสิทธิ์แหล่งต้นฉบับและสิทธิ์ Commercial ML ที่แน่นอน
-3. ตรวจประเทศต้นกำเนิด/การควบคุมและ Provenance ที่ไม่ใช่จีน
+3. ตรวจ Media Provenance แยกจากการตรวจต้นกำเนิด/การควบคุมของ non-media technology และสถานที่ประมวลผล
 4. ขอเจ้าของอนุมัติขอบเขตและวิธีจัดหา
 5. หลังอนุมัติแล้วเท่านั้น จึงจัดหาไฟล์ที่อนุญาต คำนวณ Hash และตรวจ Metadata
-6. จัดทำ Annotation Handbook และ Quality Check แยกตามผลิตภัณฑ์
+6. พัฒนา Automatic Ground-Truth Generator และ Deterministic Quality Checks แยกตามหัวข้อ โดยไม่สร้างกระบวนการ Human Annotation
 7. กำหนด Group/Split โดยควบคุม Leakage
 8. เผยแพร่ Dataset Manifest และ Evidence Report ก่อนเริ่มทดลองโมเดล
 
-**สถานะหลักฐานปัจจุบัน:** PR นี้เพิ่มเฉพาะเอกสารและ CSV Template ว่าง ไม่ได้เพิ่มภาพ/วิดีโอจริง ไม่ได้ยืนยันการผ่าน License ไม่ได้สร้าง Dataset ไม่ได้ทำ Annotation ไม่ได้คำนวณ Hash ของ Asset และไม่ได้ Benchmark โมเดล
+**สถานะหลักฐานปัจจุบัน:** PR นี้เพิ่มเฉพาะเอกสารและ CSV Template ว่าง ไม่ได้เพิ่มภาพ/วิดีโอจริง ไม่ได้ยืนยันการผ่าน License ไม่ได้สร้าง Dataset ไม่ได้สร้าง Label ไม่ได้คำนวณ Hash ของ Asset และไม่ได้ Benchmark โมเดล
 
 ---
 **PUI89 — Independent AI & Robotics Initiative**  
