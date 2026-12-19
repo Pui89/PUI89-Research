@@ -264,3 +264,7 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 
 - [English cybersecurity coverage matrix](docs/security/PUI89_CYBERSECURITY_COVERAGE_MATRIX_6X12_20261220.md) · [ตารางภาษาไทย](docs/security/PUI89_CYBERSECURITY_COVERAGE_MATRIX_6X12_20261220.th.md)
 - [Repository security policy](SECURITY.md)
+
+## Post-Patch Compromise Recovery
+
+[Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) — privileged-identity review, persistence hunting, secret rotation, downstream investigation, integrity restoration and evidence-based recovery. Documentation baseline; operational verification is separate.
