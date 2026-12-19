@@ -70,15 +70,18 @@ def _objects(code, inputs, seed):
   if inputs["contact_event"]:
    a.append(_rect(42,24,12,5,1.0,4,"simulated_contact_impact_marker"))
  elif code=="N02":
-  fx=max(8,min(88,int(96*inputs["free_space_fraction"])))
-  ox,oy=inputs["obstacle_position_camera_m"]
-  px=max(4,min(91,int(48+ox*4))); py=max(4,min(67,int(62-oy*4)))
-  a=[_rect(0,0,96,72,8,2,"travel_environment_floor"),
-     _rect(0,0,fx,12,5,8,"geometry_derived_free_space_region"),
-     _rect(38,30,20,18,2.0,3,"travel_observer_platform"),
-     _circle(px,py,8,3.2,5,"dynamic_obstacle" if inputs["obstacle_dynamic"] else "static_obstacle")]
-  if inputs["sensitive_visual_region_present"]:
-   a.append(_rect(5,56,24,8,2.8,10,"privacy_sensitive_visual_region"))
+  temp=inputs["temperature_telemetry_c"]
+  temp_y=30 if temp is None else max(12,min(55,int(60-(temp-20)*.8)))
+  fan_width=max(2,min(40,int(inputs["fan_rpm"]/105)))
+  a=[_rect(0,0,96,72,4,2,"thermal_module_background"),
+     _rect(18,18,60,36,1.5,1,"mobile_edge_ai_compute_module"),
+     _rect(23,23,50,8,1.2,5,"passive_heat_sink"),
+     _rect(23,37,fan_width,8,1.1,3,"variable_speed_cooling_fan"),
+     _rect(8,10,10,10,1.0,7,"temperature_sensor_telemetry"),
+     _rect(78,10,10,10,1.0,7,"fan_rpm_and_power_telemetry"),
+     _rect(8,temp_y,80,4,1.0,4 if inputs["cooling_degradation_injected"]!="healthy" else 6,"temperature_state_indicator")]
+  if inputs["temperature_sensor_fault"] or inputs["temperature_sensor_stale"]:
+   a.append(_rect(40,55,16,8,1.0,4,"temperature_sensor_fault_or_stale_indicator"))
  elif code=="V01":
   a=[_rect(0,0,96,72,15,2,"road_surface"),_rect(42,48,14,17,1.2,3,"ego_vehicle"),
      _rect(40,8,16,12,12,4,"tracked_road_hazard"),_rect(0,33,96,7,13,6,"water_or_low_friction_band")]
