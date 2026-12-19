@@ -53,3 +53,33 @@ def test_N02_deterministic_and_energy_is_nonnegative():
  a=generate_topic_records("N02",30,17)
  assert a==generate_topic_records("N02",30,17)
  assert all(x["inputs"]["fan_energy_wh"]>=0 for x in a)
+
+def test_C02_projection_uses_declared_calibrated_geometry():
+ rows=generate_topic_records("C02",100,902)
+ for row in rows:
+  x=row["inputs"]; fx=x["camera_intrinsics"]["fx_px"]; fy=x["camera_intrinsics"]["fy_px"]
+  assert len(x["projected_pixels"])==x["visible_views"]
+  for p in x["projected_pixels"]:
+   offset=x["camera_lateral_offsets_m"][p["view_id"]]
+   expected_u=fx*(x["target_center_camera_m"][0]-offset)/x["target_center_camera_m"][2]+x["camera_intrinsics"]["cx_px"]
+   assert abs(p["u_px"]-round(expected_u,3))<1e-6
+
+def test_H01_occupancy_gt_is_identity_free():
+ rows=generate_topic_records("H01",100,903)
+ assert {r["ground_truth"]["target"] for r in rows}=={"identity_free_occupancy_state"}
+ assert {r["ground_truth"]["value"] for r in rows} <= {"occupied","unoccupied"}
+ for row in rows:
+  assert row["inputs"]["identity_features_required"] is False
+  assert row["inputs"]["raw_identity_data_collected"] is False
+  assert "face_embedding" not in row["inputs"] and "person_id" not in row["inputs"]
+
+def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
+ rows=generate_topic_records("V02",500,904)
+ assert any(r["ground_truth"]["status"]=="UNKNOWN" for r in rows)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  expected=sum(x["modality_quality"][n]>=.5 and x["sensor_timestamp_age_s"][n]<=.2 for n in x["modality_quality"])
+  assert expected==x["usable_modality_count"]
+  if gt["status"]=="UNKNOWN":
+   assert gt["value"] is None
+   assert expected<3 or x["estimate_spread"]>.2
