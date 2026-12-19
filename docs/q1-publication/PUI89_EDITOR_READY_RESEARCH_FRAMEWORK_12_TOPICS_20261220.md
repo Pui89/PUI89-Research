@@ -74,7 +74,23 @@ A manuscript can be rejected despite strong technical work if it is outside scop
 
 **Gate C outcome:** PASS / HOLD. Any unresolved rights, ethics, authorship, originality, or declaration issue blocks submission.
 
-## 5. Editor-facing manuscript package
+## 5. Universal eight-page manuscript limit
+
+**PUI89 manuscript design rule for all 12 topics: target no more than 8 final typeset pages per main manuscript.** This is a PUI89 cost-control and concise-writing constraint, not a claim that every journal has an eight-page limit or that eight pages are automatically free.
+
+Apply the rule as follows:
+
+1. Count the complete main article in the target journal's own template, including title/author block, abstract, main text, figures, tables, acknowledgements/declarations where placed in the article, and references. The target is **8 pages maximum in the journal's final layout**, unless the journal defines page counting differently; document that definition before submission.
+2. Do not assume that an 8-page manuscript avoids charges. Verify the journal's current standard page allowance, mandatory page charges, overlength rules, colour/figure charges, submission fees, and all other compulsory costs. The journal must be **$0 total mandatory author charges** under the selected publication route.
+3. If the journal's free standard allowance is shorter than the manuscript, shorten the paper or select another suitable journal. Do not accept an unavoidable overlength or page charge.
+4. If the journal's format is word-/figure-limited rather than page-limited (including many Nature Portfolio formats), use its official limits and a journal-template proof to demonstrate a concise equivalent; do not falsely claim an exact eight-page cap where page count is not the publisher's controlling limit. Keep the PUI89 planning target at eight pages or less where practicable.
+5. Supplementary material may hold genuinely secondary details only. It must not conceal essential methods, decisive results, required reproducibility information, or evidence needed to assess the central claims. Check whether supplementary files have charges or restrictions.
+6. Never remove essential controls, baselines, uncertainty, limitations, citations, or safety/ethics information merely to meet the page target. If rigorous reporting cannot fit, place the manuscript on **HOLD** and choose a journal with an appropriate free format; scientific integrity takes priority over page count.
+7. Before submission, retain a PDF proof generated from the current journal template, record the page count and the official fee-policy URL/date, and obtain a documented **PAGE-LIMIT PASS + $0-FEE PASS**.
+
+**Topic application:** This same limit applies independently to C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, and M02. It does not imply that any topic is already written, experimentally complete, or submission-ready.
+
+## 6. Editor-facing manuscript package
 
 Prepare these items for each target journal:
 
@@ -91,7 +107,7 @@ Prepare these items for each target journal:
 
 Do not put claims in the abstract or cover letter that are not supported in the manuscript.
 
-## 6. Cover-letter content checklist
+## 7. Cover-letter content checklist
 
 A cover letter should briefly state:
 - the manuscript title and article type;
@@ -103,7 +119,7 @@ A cover letter should briefly state:
 
 Do not flatter editors, claim that the work is certain to be accepted, or use generic statements such as “AI is rapidly growing” as the main justification.
 
-## 7. Topic-specific editorial positioning checklist
+## 8. Topic-specific editorial positioning checklist
 
 The canonical titles and scopes are controlled only by the registry named above. The descriptions below are positioning prompts, not title changes or novelty approvals.
 
@@ -122,7 +138,7 @@ The canonical titles and scopes are controlled only by the registry named above.
 | M01 | How does rider-view geometry support floodwater depth estimation and two-wheel hazard assessment? | Camera-pose and road-reference uncertainty, depth error, reflections/visibility/pitch stress tests. |
 | M02 | How are instability, road disturbance, and sensor faults distinguished for two-wheel systems? | Independent interventions, physics-consistent attribution, fault baselines, false alarms and detection lead time. |
 
-## 8. Journal selection and metrics
+## 9. Journal selection and metrics
 
 For every candidate journal, record the date checked and verify information from current official journal pages and recognized indexing sources:
 
@@ -131,13 +147,14 @@ For every candidate journal, record the date checked and verify information from
 - JCR quartile/JIF separately from Scopus CiteScore quartile/rank;
 - time to first decision, review time, time to acceptance, and publication time where disclosed;
 - open-access options, APC, subscription route, and any mandatory charges;
+- standard page allowance and all page/colour/overlength fees under the selected route;
 - editorial policies, data/code expectations, ethics requirements, and submission checklist.
 
 Do not equate a short time to first decision with fast peer review or high acceptance probability: first-decision statistics may include desk rejections. Metrics vary by year and category. Q1 is category- and ranking-system-specific, not a universal journal property.
 
 Use journal-matching tools as a shortlist aid only. Confirm fit manually against the current journal scope and recently published papers. Never select a journal solely by impact factor or speed.
 
-## 9. PUI89 evidence and ground-truth safeguards
+## 10. PUI89 evidence and ground-truth safeguards
 
 - No human annotation, manual label correction, or pseudo-labels.
 - Permitted automatic ground truth: synthetic scene geometry, simulator state, physics, sensor measurements, deterministic rules, and metadata.
@@ -146,7 +163,7 @@ Use journal-matching tools as a shortlist aid only. Confirm fit manually against
 - Separate synthetic, simulated, bench, and physical results. Synthetic evaluation does not establish real-world or product validation.
 - Report actual experiments only. Do not invent numerical results, comparisons, citations, acceptance status, or validation claims.
 
-## 10. Universal pre-submission audit
+## 11. Universal pre-submission audit
 
 Mark each item PASS / HOLD / NOT APPLICABLE and attach evidence:
 
@@ -160,24 +177,27 @@ Mark each item PASS / HOLD / NOT APPLICABLE and attach evidence:
 - [ ] Limitations and evidence-domain boundaries are explicit.
 - [ ] Data rights, provenance, privacy, and ethics are cleared.
 - [ ] Authorship and all declarations are confirmed by the authors.
+- [ ] Manuscript is no more than 8 final-layout pages, or an approved journal-specific word/format equivalent is documented.
+- [ ] Official page allowance and every mandatory fee are verified; $0 total mandatory author charges confirmed.
 - [ ] Manuscript, figures, references, supplementary materials, and cover letter meet current author instructions.
 - [ ] No simultaneous submission or unsupported claims.
 
 **Submission decision:** READY TO SUBMIT only when all applicable items pass and no critical HOLD remains. Otherwise HOLD and identify the missing evidence or correction.
 
-## 11. Status at creation
+## 12. Status at update
 
 | Area | Status |
 |---|---|
 | Framework and topic-specific editor prompts | DOCUMENTED |
+| Eight-page PUI89 manuscript design rule | DOCUMENTED / PROPOSED |
 | Canonical topic titles/scopes | Unchanged; registry remains sole authority |
-| Existing Research Strengthening Standard | Companion document; not replaced |
-| Live journal scope/metrics audit for all 12 | NOT YET VERIFIED |
+| Live journal scope/metrics/fee audit for all 12 | NOT YET VERIFIED |
+| Journal-specific page-limit compliance for all 12 | NOT YET VERIFIED |
 | Topic-specific experimental evidence | NOT ESTABLISHED by this document |
 | Novelty / prior-art clearance | HOLD; this framework does not grant Novelty PASS |
 | Training, testing, validation, physical validation | NOT ESTABLISHED |
 | Q1 status or editorial acceptance | NOT CLAIMED |
 
-## 12. Change control
+## 13. Change control
 
 This document is a companion submission-readiness standard. It does not rename topics, change research scope, approve a journal, establish novelty, certify dataset rights, or authorize training, deployment, manuscript submission, or merging. The canonical registry remains the sole authority for the 12 topic IDs and titles. Update this framework only through a reviewed pull request with supporting evidence.
