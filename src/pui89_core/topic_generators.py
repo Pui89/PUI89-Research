@@ -11,7 +11,7 @@ def _scenario(c,r):
   h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=h/360*.45+s*.30+b*.15+t*.10; known=min(abs(q-z) for z in (.25,.5,.75))>=.012
   return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":_r(q),"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
  if c=="C02":
-  xyz=[_r(r.uniform(-2,2)),_r(r.uniform(.5,4)),_r(r.uniform(1,12))]
+  xyz=[_r(r.uniform(-2,2)),_r(r.uniform(-2,2)),_r(r.uniform(4,12))]
   fx=800.0; fy=800.0; cx=640.0; cy=360.0
   # Four calibrated pinhole views; occlusion is an explicit scene-state variable.
   offsets=(-0.45,-0.15,0.15,0.45)
