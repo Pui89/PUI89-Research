@@ -211,3 +211,25 @@ Every manuscript must contain:
 ## 11. Change control
 
 This specification supplements, and never overrides, the canonical 12-topic registry. If a title or scope differs, the registry wins. The live readiness board remains the operational status source. This document itself is a plan and evidence-control system, not evidence that any topic has passed a gate.
+
+
+## 12. Live GitHub work queue (created 20 December 2026)
+
+**Portfolio orchestrator:** https://github.com/Pui89/PUI89-Research/issues/302
+
+| Topic | Work item |
+|---|---|
+| C01 | https://github.com/Pui89/PUI89-Research/issues/290 |
+| C02 | https://github.com/Pui89/PUI89-Research/issues/291 |
+| S01 | https://github.com/Pui89/PUI89-Research/issues/292 |
+| S02 | https://github.com/Pui89/PUI89-Research/issues/293 |
+| H01 | https://github.com/Pui89/PUI89-Research/issues/294 |
+| H02 | https://github.com/Pui89/PUI89-Research/issues/295 |
+| N01 | https://github.com/Pui89/PUI89-Research/issues/296 |
+| N02 | https://github.com/Pui89/PUI89-Research/issues/297 |
+| V01 | https://github.com/Pui89/PUI89-Research/issues/298 |
+| V02 | https://github.com/Pui89/PUI89-Research/issues/299 |
+| M01 | https://github.com/Pui89/PUI89-Research/issues/300 |
+| M02 | https://github.com/Pui89/PUI89-Research/issues/301 |
+
+The issues are task records and evidence queues, not proof that an agent has completed the work. Each remains open until the deliverables and evidence links are attached and reviewed. The control-plane specification is proposed in draft PR #289: https://github.com/Pui89/PUI89-Research/pull/289.
