@@ -30,7 +30,7 @@ With the included assumed profile, the local run produced:
 | Metric | Always-on baseline | Adaptive event-driven |
 |---|---:|---:|
 | Daily energy | 21.176667 Wh | 1.957667 Wh |
-| Assumed 60 Wh pack autonomy | 2.039981 days | 22.036? days |
+| Assumed 60 Wh pack autonomy | 2.039981 days | 22.067083 days |
 
 The simulated reduction is 90.7555%. These values are outputs of the illustrative assumptions, not product performance. The very large difference is driven mainly by the assumed 0.8 W continuous AI load in the baseline versus event-only inference in the adaptive policy. Replace that assumption with measured inference power before using the comparison for design decisions.
 
