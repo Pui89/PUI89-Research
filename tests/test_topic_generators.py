@@ -58,6 +58,8 @@ def test_C02_projection_uses_declared_calibrated_geometry():
  rows=generate_topic_records("C02",100,902)
  for row in rows:
   x=row["inputs"]; fx=x["camera_intrinsics"]["fx_px"]; fy=x["camera_intrinsics"]["fy_px"]
+  assert len(x["occlusion_mask"])==4
+  assert x["visible_views"]==sum(not v for v in x["occlusion_mask"])
   assert len(x["projected_pixels"])==x["visible_views"]
   for p in x["projected_pixels"]:
    offset=x["camera_lateral_offsets_m"][p["view_id"]]
