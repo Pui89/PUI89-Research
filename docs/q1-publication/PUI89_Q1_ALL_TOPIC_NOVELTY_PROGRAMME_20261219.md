@@ -13,7 +13,7 @@ Prepare every eligible PUI89 topic for a credible Q1-journal submission by estab
 
 ## 2. Portfolio scope and naming control
 
-Use the canonical topic IDs and working titles in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261217.md`:
+Use the canonical topic IDs and working titles in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`:
 
 | ID | Product | Working research focus | Novelty question to test |
 |---|---|---|---|
@@ -101,7 +101,7 @@ If any element is missing, conflicting or inaccessible: HOLD. If a close prior w
 | H01 | Occupancy detection; privacy-preserving sensing; radar/mmWave/PIR/CO2 fusion; anonymous people counting | Compare identity-free sensor sets across layout/occlusion; measure occupancy error and privacy attack surface without identity labels | If method relies on identity recognition or persistent tracking, REJECT |
 | H02 | Multimodal anomaly/hazard detection; sensor fault diagnosis; open-set recognition; selective prediction | Inject sensor dropout, bias, stuck-at, delay and contradiction; evaluate three-state evidence and risk–coverage | If UNKNOWN is silently mapped to no-hazard, REJECT |
 | N01 | IMU luggage activity recognition; impact detection; baggage handling classification; contact dynamics | Factor payload, orientation, contact surface and handling event; compare IMU-only vs pose/contact-aware reconstruction; use simulator contact impulse GT | If impact score is presented as physical damage diagnosis, REJECT |
-| N02* | Motion artefacts in mobile sensing; environmental anomaly detection; low-power sensor scheduling; luggage context recognition | Independently vary environment, pose/motion, sensor artefact and power budget; compare motion-compensated vs uncompensated attribution | Keep quarantined until topic-status conflict is resolved; reject generic scene perception overlap |
+| N02* | Thermal observers / RC models; residual-based fault diagnosis; fan/RPM and airflow monitoring; workload-aware cooling; energy-aware fan/load control; smart-luggage cooling | Independently vary workload, ambient boundary conditions, cooling-path degradation and sensor faults; compare threshold, rate-of-rise, observer-only, residual diagnosis and energy-aware control baselines | Reject broad thermal monitoring or fan automation claims; require a claim-level distinction in workload/ambient-conditioned cooling-degradation diagnosis and measured energy/temperature trade-offs |
 | V01 | Road-scene understanding; flood/water segmentation; adverse-weather perception; monocular depth | Hold out weather/road geometry; compare segmentation-only vs geometry-aware risk; calibrate uncertainty by visibility | If claim implies safe wading or relies only on generic segmentation, REJECT |
 | V02 | Asynchronous sensor fusion; temporal alignment; fault-tolerant fusion; uncertainty-aware decision systems | Controlled timestamp jitter, dropout, calibration drift and disagreement; compare synchronous assumption vs explicit time uncertainty and abstention | If timestamps are merely concatenated features or abstention is not evaluated, REJECT |
 | M01 | Floodwater segmentation/depth; road geometry; rider-view perception; two-wheel risk models | Compare generic flood depth vs rider-view geometry and scooter-specific envelope under held-out road profiles | If only generic flood segmentation is delivered, REJECT |
@@ -151,7 +151,7 @@ No topic skips a gate. A G1 PASS is not a guarantee of acceptance or a Q1 public
 **Wave A — start first (strong simulator/automatic-GT fit):** S02, N01, M02, V02, H02.  
 **Wave B — geometry/perception:** C02, S01, V01, M01.  
 **Wave C — appearance/privacy:** C01, H01.  
-**Conditional queue:** N02 only after canonical registry conflict is resolved.
+**Wave A candidate extension:** N02 enters G1 literature/patent screening after the proposed registry update is approved; it remains HOLD until claim-level comparison establishes a defensible distinction.
 
 All waves may perform literature and patent discovery in parallel. Implementation priority does not change novelty status. Select the first manuscript only after G1 and G2 evidence, not by product preference.
 
@@ -166,7 +166,7 @@ All waves may perform literature and patent discovery in parallel. Implementatio
 | H01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | H02 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | N01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
-| N02* | CONFLICTED | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD / QUARANTINED |
+| N02* | Proposed thermal scope; registry approval pending PR #266 | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD / NOT ESTABLISHED |
 | V01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | V02 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
 | M01 | Registry-defined | NOT YET VERIFIED | NOT YET VERIFIED | NOT YET CREATED | NOT YET DONE | HOLD |
