@@ -147,3 +147,33 @@ completed.
 This is an implemented planning tool, not model inference integration or
 evidence that any checkpoint has run. The test suite has been authored but
 has not yet been executed.
+
+
+## 9. Read-only daily Hugging Face discovery scanner
+
+The repository now includes `scripts/huggingface_metadata_watch.py`. It queries
+the public Hugging Face model metadata API for vision, time-series, depth/
+geometry and robotics terms, sorts by last-modified metadata, deduplicates
+repository IDs, and writes a JSON discovery report.
+
+Run manually when checking for new releases:
+
+```bash
+python scripts/huggingface_metadata_watch.py --limit 30
+```
+
+Output: `reports/huggingface_daily_metadata_watch.json`.
+
+The scanner reads public metadata only. It does not download weights, datasets,
+or model cards as files; does not run inference; and cannot establish publisher
+country/control, commercial rights, upstream training-data provenance, or
+China-controlled dependency status. Name-token exclusion is only a conservative
+filter, not proof of origin. Every candidate remains DISCOVERY_ONLY until the
+full manual/legal gates in Section 6 pass.
+
+No scheduled GitHub Actions workflow is added because PUI89's Actions budget
+and no-unapproved-Actions rule remain in force. This is a manually triggered
+daily/weekly discovery utility, not an always-on crawler.
+
+Tests are authored in `tests/test_huggingface_metadata_watch.py`; execution
+status remains NOT YET RUN.
