@@ -81,3 +81,8 @@ All 11 active Q1 topics: **NOVELTY HOLD / NOT CLEARED**. This is not a finding t
 - Batch B: H01, H02, N01.
 - Batch C: V01, V02, M01, M02.
 - For each batch, record query strings, sources, collision analysis, novelty decision and remaining unknowns.
+
+
+## 8. Shared 4D methodology overlay
+
+The shared 4D (spatiotemporal) methodology is documented in [PUI89 Shared 4D Spatiotemporal Physical Intelligence Methodology](PUI89_SHARED_4D_SPATIOTEMPORAL_PHYSICAL_INTELLIGENCE_METHODOLOGY_20261219.md). It maps spatial state over time to each of the 11 working scopes without creating another topic. 4D is an established methodological area, not a novelty claim by itself. Each topic must demonstrate its own contribution against fair temporal and non-temporal baselines. Ground truth remains synthetic/simulator/physics/direct-measurement/deterministic only; no human annotation, manual correction or pseudo-labels. UNKNOWN is required when evidence is insufficient. This addition does not change any novelty decision: all 11 remain HOLD / NOT CLEARED.
