@@ -1,0 +1,20 @@
+# PUI89 Governance Guard
+
+Dependency-free, local-first structural preflight. No network, paid service, cloud dependency or GitHub Actions.
+
+Run from repository root:
+
+    python research_tools/pui89_governance_guard.py --root .
+
+Optional manifests:
+
+    python research_tools/pui89_governance_guard.py --root . --evidence path/to/evidence.json
+    python research_tools/pui89_governance_guard.py --root . --dataset-manifest path/to/dataset_manifest.json
+
+Exit codes: 0 PASS, 1 findings, 2 invalid invocation. Checks the canonical 12-ID registry, topic rows, N02 title formatting, local Markdown/HTML links, evidence-stage references and dataset-rights metadata.
+
+Dataset manifest: JSON object with a non-empty assets array. Each asset requires asset_id, source_url, provenance, 64-character SHA-256, commercial_use=true, ai_training=true, privacy_review=PASS (or justified NOT_APPLICABLE_WITH_REASON), and rights_status=APPROVED. Unknown or excluded source-control status fails closed. Restricted technology asset types require china_origin_or_control=false.
+
+Evidence manifest: JSON object with topic_id, stage and artifact_refs. APPROVED and later stages require approval_or_gate_ref; TESTED and VALIDATED require test_command and test_result; VALIDATED additionally requires independent_validation_ref. A NOVELTY_PASS claim requires claim_level_patent_review_ref. The guard does not itself approve any claim.
+
+Limitations: It cannot independently verify licences, source ownership, a hash against the actual downloaded file, privacy, novelty or physical performance. A structural PASS is not legal or scientific approval. Run locally before commits; inspect every finding.
