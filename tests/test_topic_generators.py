@@ -135,3 +135,29 @@ def test_M02_canonical_two_wheel_fault_aware_stability_target():
   else:
    assert gt["status"]=="KNOWN"
    assert gt["value"]["yaw_residual_rad_s"] is not None
+
+
+def test_N01_event_state_is_consistent_with_contact_and_motion():
+ rows=generate_topic_records("N01",600,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]["value"]; event=x["simulator_event_state"]
+  assert gt["event_type"]==event
+  assert x["contact_event"]==(event in {"set_down","impact"})
+  if event in {"pickup","tilt","rolling","stationary"}:
+   assert x["contact_impulse_ns"]==0.0
+  if event=="stationary":
+   assert x["imu_angular_speed_rad_s"]<.05
+  if event=="impact":
+   assert x["contact_impulse_ns"]>=8.0
+
+def test_N02_uses_transient_healthy_reference_and_energy_integral():
+ rows=generate_topic_records("N02",100,20261220)
+ for row in rows:
+  x=row["inputs"]; gt=row["ground_truth"]
+  assert x["simulation_step_s"]==5.0 and x["simulation_steps"]==180
+  assert x["thermal_model_residual_c"] is None or abs(
+   x["thermal_model_residual_c"]-(x["temperature_telemetry_c"]-x["healthy_reference_temperature_c"])
+  )<1e-3
+  assert x["fan_energy_wh"]>=0
+  if x["temperature_sensor_fault"] or x["temperature_sensor_stale"]:
+   assert gt["status"]=="UNKNOWN" and gt["value"] is None
