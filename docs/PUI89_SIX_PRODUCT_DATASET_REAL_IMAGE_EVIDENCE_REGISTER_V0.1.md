@@ -6,7 +6,9 @@
 **Status:** Proposed data-governance workflow — owner review required  
 **Portfolio:** Exactly six active products. Shared AI Core is infrastructure, not a seventh product.
 
-> **Current labeling policy:** No human annotation, manual correction or pseudo-labels are allowed. Automatic ground truth must come only from synthetic scene geometry, simulator states, physics, direct sensor measurements, calibrated geometry, deterministic rules or traceable metadata; unsupported labels are UNKNOWN.\n\n**Status notice:** This is a schema and review workflow, not a dataset. No real images or videos are included or claimed as acquired, licensed, approved, annotated or validated. The six CSV files are empty templates. Do not download, copy, upload, train on or redistribute any asset until its rights, privacy and provenance have been reviewed and the required approval has been recorded under PUI89 policy. Media may originate from any country, including China; the separate non-China-origin/control restriction applies to non-media technology resources.
+> **Current labeling policy:** No human annotation, manual correction or pseudo-labels are allowed. Automatic ground truth must come only from synthetic scene geometry, simulator states, physics, direct sensor measurements, calibrated geometry, deterministic rules or traceable metadata; unsupported labels are UNKNOWN.
+
+**Status notice:** This is a schema and review workflow, not a dataset. No real images or videos are included or claimed as acquired, licensed, approved, annotated or validated. The six CSV files are empty templates. Do not download, copy, upload, train on or redistribute any asset until its rights, privacy and provenance have been reviewed and the required approval has been recorded under PUI89 policy. Media may originate from any country, including China; the separate non-China-origin/control restriction applies to non-media technology resources.
 
 ## 1. Purpose and mandatory rules
 
