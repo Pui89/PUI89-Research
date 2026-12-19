@@ -65,6 +65,7 @@ def test_C02_projection_uses_declared_calibrated_geometry():
    offset=x["camera_lateral_offsets_m"][p["view_id"]]
    expected_u=fx*(x["target_center_camera_m"][0]-offset)/x["target_center_camera_m"][2]+x["camera_intrinsics"]["cx_px"]
    assert abs(p["u_px"]-round(expected_u,3))<1e-6
+   assert 0<=p["u_px"]<1280 and 0<=p["v_px"]<720
 
 def test_H01_occupancy_gt_is_identity_free():
  rows=generate_topic_records("H01",100,903)
