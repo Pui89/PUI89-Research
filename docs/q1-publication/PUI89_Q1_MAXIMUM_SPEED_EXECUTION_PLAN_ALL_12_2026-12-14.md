@@ -20,7 +20,7 @@ Strategy A changes the **work scheduling policy**, not the scientific scope or e
 
 **No guarantee:** Q1 acceptance cannot be guaranteed. Editorial fit, novelty, evidence quality, reviewer assessment and the journal's current category all affect the outcome.
 
-## 2. Canonical 11-topic execution matrix
+## 2. Canonical 12-topic execution matrix
 
 The IDs and approved study boundaries below follow the canonical topic framework. Proposed method upgrades are hypotheses to screen against current literature; they are not claims of novelty or adopted model choices.
 
