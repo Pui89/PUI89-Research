@@ -4,10 +4,16 @@ This folder contains a **small deterministic 2D projection scaffold** for exerci
 
 ## Run locally (Python standard library only)
 
+Run the generator and both test modules from this directory:
+
 ```bash
 python generate_synthetic_home_sequence.py --output ./synthetic_output --frames 12
 python -m unittest -v
 ```
+
+The test suite checks basic generation, invalid inputs, image-file headers,
+recomputed SHA-256 values, and byte-for-byte reproducibility for identical
+parameters. These are software-integrity checks, not scientific validation.
 
 Optional MP4 encoding uses ffmpeg only if already installed; no package is downloaded:
 
@@ -29,4 +35,4 @@ Masks are derived directly from the toy generator's deterministic geometry, neve
 - No real biological mould, building safety or structural-integrity inference.
 - No pretrained models are downloaded or executed.
 
-This is an initial code scaffold. Passing its unit tests would verify file generation and manifest consistency only, not scientific validity.
+This is an initial code scaffold. Passing its unit tests would verify file generation and manifest consistency only, not scientific validity. Tests have not been run in the remote repository environment; no CI has been triggered.
