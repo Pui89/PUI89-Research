@@ -33,3 +33,14 @@ Generation stops if either validator fails or any split is missing. The audit co
 
 ## Execution status
 The script and tests are committed in the associated draft PR. Tests have not been executed in GitHub Actions. A local run is still required before generated datasets can be treated as verified artifacts.
+
+## Baseline compatibility preflight (no training)
+The legacy `synthetic_centroid_baseline.py` expects an older record schema and is not compatible with this pipeline's `topic_code / inputs / ground_truth` records or its `sha256_jsonl / record_count` manifest fields. Do not run that baseline against this dataset until a separately reviewed adapter is implemented.
+
+Run the fail-closed schema and evidence preflight instead:
+
+```bash
+python research_tools/preflight_synthetic_baseline.py --dataset-dir datasets/synthetic/pui89_12topic_v1
+```
+
+A clean result is intentionally `HOLD_TRAINING_NOT_AUTHORIZED`, not training approval. The preflight checks canonical topic coverage, file hashes/counts, topic-specific GT target identity, KNOWN/UNKNOWN semantics, forbidden annotation/pseudo-label flags, and group-isolated train/validation/test splits. It never fits a model. The manifest must retain `training_authorized: false`; any future training requires a separate explicit approval gate.
