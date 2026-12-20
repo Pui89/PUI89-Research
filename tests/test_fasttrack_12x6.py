@@ -20,6 +20,7 @@ from pui89_core.topic_generators import (
 )
 from pui89_core.synthetic_semantics import validate_semantic_records
 from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
+from research_tools.run_q1_fasttrack_parallel import build_72_cell_matrix
 
 
 class FastTrackPortfolioTests(unittest.TestCase):
@@ -48,6 +49,34 @@ class FastTrackPortfolioTests(unittest.TestCase):
                         self.assertIsNone(gt["value"])
                     else:
                         self.assertTrue(gt.get("source"))
+
+    def test_6x12_matrix_has_12_primary_and_60_review_only_cells(self):
+        manifest_topics = {}
+        for topic in TOPIC_PRODUCTS:
+            _, metadata = build_topic_artifacts(topic, count=120, seed=8901)
+            manifest_topics[topic] = metadata
+
+        matrix = build_72_cell_matrix({"topics": manifest_topics})
+        cells = matrix["workstreams"]
+        primary = [cell for cell in cells if cell["lane_type"] == "PRIMARY"]
+        transfer = [cell for cell in cells if cell["lane_type"] == "CROSS_PRODUCT_TRANSFER_SCREEN"]
+
+        self.assertEqual(len(cells), 72)
+        self.assertEqual(len(primary), 12)
+        self.assertEqual(len(transfer), 60)
+        self.assertEqual(matrix["product_count"], 6)
+        self.assertEqual(matrix["topic_count"], 12)
+        self.assertEqual(matrix["workstream_count"], 72)
+        for product in set(TOPIC_PRODUCTS.values()):
+            self.assertEqual(sum(cell["product"] == product for cell in primary), 2)
+        for cell in transfer:
+            self.assertEqual(cell["dataset_assignment"], "NOT_ASSIGNED")
+            self.assertFalse(cell["ground_truth_inheritance_allowed"])
+            self.assertFalse(cell["training_authorized"])
+            self.assertEqual(cell["physical_validation"], "NOT_PERFORMED")
+        self.assertFalse(matrix["guardrails"]["human_annotation"])
+        self.assertFalse(matrix["guardrails"]["ai_pseudo_labels"])
+        self.assertFalse(matrix["guardrails"]["training_authorized"])
 
     def test_topic_artifact_hash_and_group_splits_are_consistent(self):
         for topic in TOPIC_PRODUCTS:
