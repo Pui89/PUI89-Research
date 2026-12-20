@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local CPU pipeline: generate -> audit -> optionally run synthetic baseline."""
 from __future__ import annotations
-import argparse, hashlib, json, platform, subprocess, sys, time
+import argparse, hashlib, json, os, platform, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,7 +35,7 @@ def _hash(path):
     return digest.hexdigest()
 
 
-def run_pipeline(output_dir, count, seed, authorize_baseline, timeout):
+def run_pipeline(output_dir, count, seed, authorize_baseline, timeout, workers=1):
     output_dir = Path(output_dir).resolve()
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"output directory is not empty: {output_dir}; choose a new run directory")
@@ -45,7 +45,7 @@ def run_pipeline(output_dir, count, seed, authorize_baseline, timeout):
     started = time.perf_counter()
 
     stages.append(_run("GENERATE", [sys.executable, str(GENERATOR), "generate",
-        "--count", str(count), "--seed", str(seed), "--output-dir", str(output_dir)], timeout))
+        "--count", str(count), "--seed", str(seed), "--workers", str(workers), "--output-dir", str(output_dir)], timeout))
     if stages[-1]["status"] == "PASS":
         stages.append(_run("AUDIT", [sys.executable, str(GENERATOR), "audit",
                                     "--output-dir", str(output_dir)], timeout))
@@ -84,6 +84,7 @@ def run_pipeline(output_dir, count, seed, authorize_baseline, timeout):
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "python_version": platform.python_version(), "platform": platform.platform(),
         "records_per_topic": count, "expected_total_records": count * 12, "seed": seed,
+        "parallel_workers": workers,
         "classical_baseline_authorized": authorize_baseline,
         "physical_validation": "NOT_PERFORMED", "real_world_validation": "NOT_PERFORMED",
         "deep_learning_training": "NOT_PERFORMED", "stages": stages, "artifacts": artifacts,
@@ -106,19 +107,22 @@ def main():
     parser.add_argument("--count", type=int, default=1200)
     parser.add_argument("--seed", type=int, default=8901)
     parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1),
+        help="parallel topic processes (1-12; default capped at 4)")
     parser.add_argument("--authorize-synthetic-baseline", action="store_true",
         help="explicitly authorize a classical nearest-centroid fit on SYNTHETIC_ONLY data")
     args = parser.parse_args()
-    if args.count < 120 or args.timeout < 1:
-        parser.error("--count must be >=120 and --timeout must be positive")
+    if args.count < 120 or args.timeout < 1 or not 1 <= args.workers <= 12:
+        parser.error("--count must be >=120, --timeout positive, and --workers between 1 and 12")
     try:
         report = run_pipeline(args.output_dir, args.count, args.seed,
-                              args.authorize_synthetic_baseline, args.timeout)
+                              args.authorize_synthetic_baseline, args.timeout, args.workers)
     except (OSError, ValueError) as exc:
         print(json.dumps({"status": "HOLD", "error": str(exc)}), file=sys.stderr)
         return 2
     print(json.dumps({"status": report["status"],
         "expected_total_records": report["expected_total_records"],
+        "workers": args.workers,
         "stages": [{"stage": s["stage"], "status": s["status"]} for s in report["stages"]],
         "report": str(args.output_dir / "pipeline_execution_report.json"),
         "evidence_class": report["evidence_class"]}, indent=2))

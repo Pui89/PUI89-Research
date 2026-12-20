@@ -12,6 +12,7 @@ import json
 import os
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -98,31 +99,55 @@ def build_topic_artifacts(topic: str, count: int, seed: int) -> tuple[bytes, dic
     return payload, artifact
 
 
-def generate_all(output_dir: Path, count: int, seed: int) -> dict[str, Any]:
+def _build_topic_task(task: tuple[str, int, int]) -> tuple[str, bytes, dict[str, Any]]:
+    topic, count, topic_seed = task
+    payload, artifact = build_topic_artifacts(topic, count, topic_seed)
+    return topic, payload, artifact
+
+
+def generate_all(
+    output_dir: Path, count: int, seed: int, workers: int = 1
+) -> dict[str, Any]:
     if count < 120:
         raise ValueError("count must be >=120 to support meaningful grouped splits")
+    if workers < 1 or workers > len(TOPIC_PRODUCTS):
+        raise ValueError(f"workers must be between 1 and {len(TOPIC_PRODUCTS)}")
     output_dir.mkdir(parents=True, exist_ok=True)
+    tasks = [
+        (topic, count, seed + index * 100_003)
+        for index, topic in enumerate(TOPIC_PRODUCTS)
+    ]
+    # Each topic has an independent seed and output file. Process workers provide
+    # real CPU parallelism; results are written in canonical registry order.
+    if workers == 1:
+        results = map(_build_topic_task, tasks)
+        executor = None
+    else:
+        executor = ProcessPoolExecutor(max_workers=workers)
+        results = executor.map(_build_topic_task, tasks)
     topic_artifacts: dict[str, Any] = {}
     total = 0
-    for index, topic in enumerate(TOPIC_PRODUCTS):
-        topic_seed = seed + index * 100_003
-        payload, artifact = build_topic_artifacts(topic, count, topic_seed)
-        filename = f"{topic}.jsonl"
-        destination = output_dir / filename
-        fd, temporary = tempfile.mkstemp(prefix=f".{topic}.", suffix=".tmp", dir=output_dir)
-        try:
-            with os.fdopen(fd, "wb") as stream:
-                stream.write(payload)
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.replace(temporary, destination)
-        finally:
-            if os.path.exists(temporary):
-                os.unlink(temporary)
-        artifact["path"] = filename
-        artifact["bytes"] = len(payload)
-        topic_artifacts[topic] = artifact
-        total += artifact["record_count"]
+    try:
+        for topic, payload, artifact in results:
+            filename = f"{topic}.jsonl"
+            destination = output_dir / filename
+            fd, temporary = tempfile.mkstemp(prefix=f".{topic}.", suffix=".tmp", dir=output_dir)
+            try:
+                with os.fdopen(fd, "wb") as stream:
+                    stream.write(payload)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                os.replace(temporary, destination)
+            finally:
+                if os.path.exists(temporary):
+                    os.unlink(temporary)
+            artifact["path"] = filename
+            artifact["bytes"] = len(payload)
+            topic_artifacts[topic] = artifact
+            total += artifact["record_count"]
+    finally:
+        if executor is not None:
+            executor.shutdown(wait=True, cancel_futures=True)
 
     manifest = {
         "manifest_version": 1,
@@ -210,13 +235,14 @@ def main() -> int:
     generate = sub.add_parser("generate")
     generate.add_argument("--count", type=int, default=1200)
     generate.add_argument("--seed", type=int, default=8901)
+    generate.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1), help="parallel topic processes (1-12; default capped at 4)")
     generate.add_argument("--output-dir", type=Path, default=Path("datasets/synthetic/pui89_12topic_v1"))
     audit = sub.add_parser("audit")
     audit.add_argument("--output-dir", type=Path, default=Path("datasets/synthetic/pui89_12topic_v1"))
     args = parser.parse_args()
     try:
         if args.command == "generate":
-            result = generate_all(args.output_dir, args.count, args.seed)
+            result = generate_all(args.output_dir, args.count, args.seed, args.workers)
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0
         result = audit_existing(args.output_dir)
