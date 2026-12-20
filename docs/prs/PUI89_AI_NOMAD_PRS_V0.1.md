@@ -109,3 +109,21 @@ Changes to intended use, operating domain, requirements, numeric thresholds, mod
 
 **PUI89 — Independent AI & Robotics Initiative**  
 **Build the Core. Prove the Products. Scale Globally.**
+
+
+## Proposed requirement addition — 360° area-risk indicator and emergency SOS signaling
+
+**Status: PROPOSED; owner approval of the concept does not mean implementation or verification.**
+
+- **NOMAD-SAFE-360-01:** Assess the surrounding environment relative to the wearer, separately by direction, using only sensors whose health and coverage are supported by evidence. A 360° design target is not a verified 360° coverage claim.
+- **NOMAD-SAFE-360-02:** Support a configurable scan radius. Numerical range and thresholds remain TBD until sensor characterization, hazard analysis and testing.
+- **NOMAD-SAFE-360-03:** Display five ordered evidence-based risk levels on a backpack-mounted light bar. Preserve directional risk; do not average away a high-risk sector.
+- **NOMAD-SAFE-360-04:** Display a distinct **UNKNOWN** state when evidence is insufficient, sensors are faulty/unavailable, data conflict, or a sector is not observed. Never show green merely because data are missing. Display confidence and last-update time where practical.
+- **NOMAD-SAFE-360-05:** In physical camera-off mode, continue only with permitted non-camera sensors and show UNKNOWN for sectors where evidence is insufficient.
+- **NOMAD-SOS-01:** Provide an owner-controlled SOS message over a legally permitted, compatible route (provisioned LoRaWAN gateway, cellular network, or supported satellite SOS service).
+- **NOMAD-SOS-02:** Do not assume police, military or rescue services can receive ordinary LoRa transmissions. Any responder connection requires a compatible receiving service or formally authorized agency integration. Do not transmit on restricted agency frequencies without approval.
+- **NOMAD-SOS-03:** Share location only with explicit owner consent or a separately reviewed lawful emergency policy. Minimize and authenticate transmitted data.
+- **NOMAD-SOS-04:** Show distinct transmitting, sent-to-network, receiver-acknowledged and failed/no-acknowledgement states. Never imply help has been dispatched without verified confirmation.
+- **NOMAD-SOS-05:** Test network/gateway outage, packet loss, stale location, low battery, interference, spoofing/replay, duplicate messages, acknowledgement timeout and recovery. No test has yet been performed.
+
+**Evidence:** All additions are **PROPOSED / DOCUMENTED** only. Radio hardware, frequency approvals, agency integration, firmware, prototype and field verification are **NOT YET IMPLEMENTED / VERIFIED / TESTED**. No emergency response is guaranteed.
