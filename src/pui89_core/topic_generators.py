@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random
 from typing import Any
-GENERATOR_VERSION="0.2.0"
+GENERATOR_VERSION="0.3.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -94,8 +94,8 @@ def _scenario(c,r):
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
   return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4),"simulator_event_state":event,"peak_impact_exposure_index":_r(peak,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
  if c=="N02":
-  # Simplified lumped thermal RC simulator. Ground truth comes only from injected
-  # simulator parameters/state; this is not a validated hardware thermal model.
+  # Simplified lumped thermal RC simulator. Hidden simulator state is reserved for
+  # deterministic ground truth and MUST NOT be exposed as model input features.
   ambient=r.uniform(20,40); workload=r.uniform(3,18); battery=r.uniform(35,95)
   dt=5.0; steps=180; cth=1800.0
   baseline_rth=r.uniform(.65,1.05)
@@ -106,7 +106,7 @@ def _scenario(c,r):
   airflow_factor=(1.0/severity) if degradation=="airflow_obstruction" else 1.0
   temp=ambient+2.0; healthy_ref_temp=ambient+2.0; fan_rpm=0.0; fan_power=0.0; samples=[]
   for step in range(steps):
-   # Same observed fan command drives the degraded and healthy-reference trajectories.
+   # The same fan command drives degraded and healthy-reference trajectories.
    fan_rpm=0.0 if temp<48 else min(4200.0,900.0+(temp-48.0)*115.0)
    fan_power=0.0 if fan_rpm==0 else .7+2.3*(fan_rpm/4200.0)**2
    fan_gain=(fan_rpm/4200.0)*.55*fan_efficiency*airflow_factor
@@ -128,23 +128,23 @@ def _scenario(c,r):
   enough=not sensor_fault and not stale_sensor
   detected=(residual is not None and residual>1.0)
   energy_wh=_r(sum(x[2] for x in samples)*dt/3600.0,6)
+  # Only operationally observable/calibrated values enter inputs. Injected
+  # degradation parameters and simulator-only true temperature remain hidden.
   return {"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
-   "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,"simulation_step_s":dt,"simulation_steps":steps,"healthy_reference_temperature_c":_r(predicted_temp,4),
+   "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,
+   "simulation_step_s":dt,"simulation_steps":steps,
+   "healthy_reference_temperature_c":_r(predicted_temp,4),
    "healthy_thermal_resistance_k_per_w":_r(baseline_rth,4),
-   "simulator_thermal_resistance_k_per_w":_r(rth,4),
-   "cooling_degradation_injected":degradation,"degradation_severity":_r(severity,4),
-   "fan_efficiency_factor":_r(fan_efficiency,4),"airflow_factor":_r(airflow_factor,4),
    "temperature_telemetry_c":_r(final_measured,4) if final_measured is not None else None,
-   "simulator_true_temperature_c":_r(true_temp,4),"fan_rpm":_r(fan_rpm,2),
-   "fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
+   "fan_rpm":_r(fan_rpm,2),"fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
    "temperature_sensor_fault":sensor_fault,"temperature_sensor_stale":stale_sensor,
-   "thermal_model_residual_c":residual,"workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"},  {"target":"cooling_degradation_and_energy_aware_control",
+   "workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"},  {"target":"cooling_degradation_and_energy_aware_control",
    "value":{"degradation_state":degradation,"degradation_detectable_from_telemetry":detected,
     "thermal_model_residual_c":residual,"fan_energy_wh":energy_wh,
     "thermal_limit_exceeded":true_temp>=75.0} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
    "source":"known_lumped_thermal_rc_simulator_parameters_state_and_injected_sensor_faults",
-   "rule":"compare measured transient temperature with a healthy-reference RC trajectory driven by the same fan command; residual>1C flags cooling degradation; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
+   "rule":"compare observed temperature telemetry with a healthy-reference RC trajectory driven by the same fan command; residual>1C flags detectable cooling degradation; injected degradation parameters and true simulator temperature are hidden from model inputs; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); water=r.uniform(0,900); mu=r.uniform(.1,.9)
   camera_q=r.random(); radar_q=r.random(); wheel_q=r.random()
@@ -232,6 +232,23 @@ def validate_topic_records(rows):
   if gt.get("status")=="UNKNOWN" and gt.get("value") is not None: errors.append(f"{p}:unknown_value_must_be_null")
   if gt.get("status")=="KNOWN" and not gt.get("source"): errors.append(f"{p}:known_gt_requires_source")
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
+  if c=="N02" and isinstance(row.get("inputs"),dict):
+   inputs=row["inputs"]
+   forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
+    "degradation_severity","fan_efficiency_factor","airflow_factor",
+    "simulator_true_temperature_c","thermal_model_residual_c"}
+   if forbidden_n02.intersection(inputs): errors.append(f"{p}:n02_simulator_oracle_leakage")
+   if inputs.get("temperature_sensor_fault") or inputs.get("temperature_sensor_stale"):
+    if gt.get("status")!="UNKNOWN": errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
+   if gt.get("status")=="KNOWN":
+    value=gt.get("value") or {}
+    telemetry=inputs.get("temperature_telemetry_c")
+    reference=inputs.get("healthy_reference_temperature_c")
+    residual=value.get("thermal_model_residual_c")
+    if telemetry is None or reference is None or not isinstance(residual,(int,float)):
+     errors.append(f"{p}:n02_known_record_missing_residual_inputs")
+    elif abs(residual-round(float(telemetry)-float(reference),4))>0.0002:
+     errors.append(f"{p}:n02_residual_inconsistent_with_observations")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
 def generate_topic_dataset(topic_code,count=100,seed=89):
