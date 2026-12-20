@@ -4,7 +4,7 @@ from pathlib import Path
 
 from tools.shared_ai_core.prepare_fast_track_intake import build_intake_queue
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 PORTFOLIO = ROOT / "tools" / "shared_ai_core" / "portfolio_12x6.json"
 
 
