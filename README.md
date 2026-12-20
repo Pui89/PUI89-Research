@@ -292,3 +292,10 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [Synthetic Classical Baseline and Benchmark v1.1](docs/execution/PUI89_SYNTHETIC_CENTROID_BASELINE_V1_20261220.md)
 
 The engine and nearest-centroid baseline are implemented as standard-library Python tools. They produce structured synthetic records and synthetic-only classification metrics; they do not constitute deep-network training, real-data evaluation, or physical validation. Execution and tests remain NOT YET VERIFIED until recorded outputs exist.
+
+
+## Camera-free multimodal human sensing — proposed research
+
+- [Camera-Free Multimodal Human Physical Attribute Reconstruction v0.1](docs/q1-publication/PUI89_CAMERA_FREE_MULTIMODAL_HUMAN_PHYSICAL_ATTRIBUTE_RECONSTRUCTION_V0.1.md) — proposed camera-free Wi-Fi CSI + mmWave + UWB research scope, synthetic ground-truth policy, baselines, ablations, privacy boundaries and publication gates.
+- [Deterministic synthetic prototype](research_tools/camera_free_human_sensing.py) and [unit tests](research_tools/test_camera_free_human_sensing.py) — analytic toy signal proxies only; not a validated RF simulator or physical-performance evidence.
+- **Status:** PROPOSED / DOCUMENTED + synthetic pipeline code added; unit tests and physical sensor validation NOT YET RUN. No novelty or accuracy claim.
