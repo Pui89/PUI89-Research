@@ -605,6 +605,14 @@ def audit_portfolio(output_dir: Path) -> dict[str, Any]:
                         problems.append(f"{topic}:sensor_trace_schema_mismatch")
                     if any(set(row.get("channels", {})) != set(row.get("channel_units", {})) for row in rows):
                         problems.append(f"{topic}:sensor_units_mismatch")
+                    if any(row.get("sample_interval_s") != 0.1 or
+                           row.get("model_profile") != profile.get("model") for row in rows):
+                        problems.append(f"{topic}:sensor_profile_or_sample_interval_mismatch")
+                    for row in rows:
+                        for value in row.get("channels", {}).values():
+                            if isinstance(value, (int, float)) and not isinstance(value, bool) and not math.isfinite(value):
+                                problems.append(f"{topic}:sensor_non_finite_value")
+                                break
                     times = [row.get("timestamp_s") for row in rows]
                     if any(not isinstance(t, (int, float)) for t in times) or times != sorted(times) or len(set(times)) != len(times):
                         problems.append(f"{topic}:sensor_timebase_invalid")
