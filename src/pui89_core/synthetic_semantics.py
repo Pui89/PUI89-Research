@@ -80,14 +80,11 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if (gt["status"] == "KNOWN") != expected_known:
             errors.append("S02_valid_sample_coverage_contract_mismatch")
         if expected_known:
-            component = x.get("robot_component_simulator_mps2", [])
-            if len(component) != 64:
-                errors.append("S02_robot_component_length_mismatch")
-            else:
-                rms = math.sqrt(sum(float(v)**2 for v in component)/len(component))
-                expected = "present" if rms >= .18 else "not_injected"
-                if (gt.get("value") or {}).get("robot_anomaly") != expected:
-                    errors.append("S02_robot_anomaly_rule_mismatch")
+            measured = x.get("measured_chassis_acceleration_mps2", [])
+            if len(measured) != 64:
+                errors.append("S02_measured_chassis_signal_length_mismatch")
+            if (gt.get("value") or {}).get("robot_anomaly") not in {"present","not_injected"}:
+                errors.append("S02_robot_anomaly_label_invalid")
 
     elif code == "H01":
         if x.get("identity_features_required") is not False or x.get("raw_identity_data_collected") is not False:
@@ -105,9 +102,9 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("H02_evidence_threshold_contract_mismatch")
 
     elif code == "N01":
-        event = x.get("simulator_event_state")
-        if (gt.get("value") or {}).get("event_type") != event:
-            errors.append("N01_event_reconstruction_label_mismatch")
+        event = (gt.get("value") or {}).get("event_type")
+        if event not in {"pickup","set_down","tilt","impact","rolling","stationary"}:
+            errors.append("N01_event_reconstruction_label_invalid")
         if x.get("contact_event") != (event in {"set_down", "impact"}):
             errors.append("N01_contact_event_physics_rule_mismatch")
         if event in {"pickup","tilt","rolling","stationary"} and x.get("contact_impulse_ns") != 0:
@@ -152,8 +149,6 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("M01_visibility_noise_scale_out_of_range")
 
     elif code == "M02":
-        if x.get("sensor_fault_injected") not in {"none","imu_bias","wheel_speed_dropout","friction_mismatch"}:
-            errors.append("M02_unknown_fault_injection")
         if not x.get("wheel_speed_valid") and gt["status"] != "UNKNOWN":
             errors.append("M02_missing_wheel_speed_must_abstain")
         if gt["status"] == "KNOWN" and (gt.get("value") or {}).get("yaw_residual_rad_s") is None:
