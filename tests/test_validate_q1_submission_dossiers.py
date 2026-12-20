@@ -14,6 +14,26 @@ class Q1DossierValidatorTests(unittest.TestCase):
         self.assertEqual(validate(self.data),[])
         self.assertEqual({r["topic_id"] for r in self.data["topics"]},set(TOPICS))
 
+    def test_dossier_titles_and_scopes_follow_canonical_registry(self):
+        expected={
+          "C01":"Automatic Coconut Appearance-Group Classification under Visual Variations",
+          "C02":"Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+          "S01":"Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+          "S02":"Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+          "H01":"Privacy-Preserving Identity-Free Occupancy Estimation",
+          "H02":"Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+          "N01":"Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+          "N02":"Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
+          "V01":"Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+          "V02":"Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+          "M01":"Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+          "M02":"Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults"}
+        self.assertEqual({r["topic_id"]:r["title"] for r in self.data["topics"]},expected)
+        n02=next(r for r in self.data["topics"] if r["topic_id"]=="N02")
+        self.assertIn("thermal-model residuals",n02["question"])
+        self.assertIn("fan energy Wh",n02["secondary"])
+        self.assertIn("cooling degradation",n02["novelty"])
+        self.assertNotIn("wheel slip",n02["question"].lower())
     def test_missing_topic_fails_closed(self):
         data=json.loads(json.dumps(self.data))
         data["topics"].pop()
