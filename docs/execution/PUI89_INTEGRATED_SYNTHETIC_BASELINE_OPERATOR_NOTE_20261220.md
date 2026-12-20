@@ -55,9 +55,18 @@ python research_tools/generate_audit_12topic_dataset.py audit --output-dir datas
 python research_tools/integrated_synthetic_baseline.py --dataset-dir datasets/synthetic/pui89_12topic_v1 --authorize-synthetic-baseline
 ```
 
-Generation creates 12 JSONL topic files plus a manifest and audit report.
-At 1,200 records/topic the expected record count is 14,400. This is an
-expected count, not a claim that a run has occurred.
+Generation creates 12 JSONL topic files plus a manifest. The audit command
+prints its JSON report to stdout; redirect it to a file if a persistent report
+is required. At 1,200 records/topic the expected record count is 14,400. This
+is an expected count, not a claim that a run has occurred.
+
+Run the focused tests with:
+
+```bash
+python -m pytest tests/test_integrated_12topic_pipeline.py tests/test_synthetic_semantics.py tests/test_integrated_synthetic_baseline.py -q
+```
+
+The test suite is committed but has not yet been executed in this session.
 
 ## Evidence boundary
 
