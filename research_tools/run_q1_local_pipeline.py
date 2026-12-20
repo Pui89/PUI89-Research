@@ -48,7 +48,7 @@ def run_pipeline(output_dir, count, seed, authorize_baseline, timeout, workers=1
         "--count", str(count), "--seed", str(seed), "--workers", str(workers), "--output-dir", str(output_dir)], timeout))
     if stages[-1]["status"] == "PASS":
         stages.append(_run("AUDIT", [sys.executable, str(GENERATOR), "audit",
-                                    "--output-dir", str(output_dir)], timeout))
+                                    "--output-dir", str(output_dir), "--workers", str(workers)], timeout))
         try:
             audit = json.loads(stages[-1]["stdout"])
             (output_dir / "audit_report.json").write_text(
