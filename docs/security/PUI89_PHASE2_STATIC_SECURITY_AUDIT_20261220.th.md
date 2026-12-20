@@ -35,7 +35,7 @@
 
 workflow เดิมนำ dispatch inputs ไปแทรกในคำสั่ง shell โดยตรง แม้ Python จะตรวจชนิดตัวเลขและ hard cap แต่การตรวจเกิดหลัง shell parse คำสั่งแล้ว จึงเป็นขอบเขต command-injection ที่หลีกเลี่ยงได้
 
-**การแก้ไขที่เตรียมไว้:** ส่งค่าผ่าน step-level environment variables และใช้การอ้างอิงตัวแปรแบบ quoted ในคำสั่ง โดยคงการตรวจ integer และ hard caps ใน Python เป็นชั้นที่สอง การแก้ไขนี้ไม่ได้เปิดการดาวน์โหลด workflow ยังคงเป็น manual-only และโปรแกรมยังทำงานแบบ metadata-only เว้นแต่มี explicit download flag และ exact-asset approval ครบถ้วน
+**การแก้ไขใน Draft PR #316:** ส่งค่าผ่าน step-level environment variables และใช้การอ้างอิงตัวแปรแบบ quoted ในคำสั่ง โดยคงการตรวจ integer และ hard caps ใน Python เป็นชั้นที่สอง การแก้ไขนี้ไม่ได้เปิดการดาวน์โหลด workflow ยังคงเป็น manual-only และโปรแกรมยังทำงานแบบ metadata-only เว้นแต่มี explicit download flag และ exact-asset approval ครบถ้วน
 
 ### 2. GitHub Actions ที่อ้างอิงด้วย mutable tags
 
@@ -67,9 +67,9 @@ security workflows ของ Coconut, Sentinel และ NOMAD ใช้ immutab
 | Priority | ขอบเขต | งานที่ต้องทำ | สถานะ |
 |---|---|---|---|
 | P0 | FortiWeb หากพบว่ามีใช้งานจริงในระบบ PUI89 | ทำ inventory รุ่นและการเปิด management; อัปเดต fixed release; เก็บ logs; ตรวจบัญชี admin/config; หมุนเวียน credentials/keys; ตรวจ downstream access | NOT APPLICABLE จนกว่า inventory จะพบ asset |
-| P1 | Research media intake | ส่ง input ผ่าน environment variables; คง numeric bounds และ metadata-only default | IMPLEMENTED IN THIS PR BRANCH; NOT TESTED |
+| P1 | Research media intake | ส่ง input ผ่าน environment variables; คง numeric bounds และ metadata-only default | IMPLEMENTED IN Draft PR #316; NOT TESTED |
 | P1 | GitHub organization/repository administration | ตรวจ owners/admins, collaborators, GitHub Apps, OAuth, deploy keys, PATs, branch rules, environment protection, Actions settings และ secret scopes | NOT YET VERIFIED |
-| P1 | Mutable action refs | ตรวจและ pin third-party actions ทุกตัวด้วย full SHA ที่ยืนยันได้ | REVIEW REQUIRED |
+| P1 | Mutable action refs | ตรวจและ pin third-party actions ทุกตัวด้วย full SHA ที่ยืนยันได้ | PARTIAL: pin checkout ใน Draft PR #415 (Coconut) และ #295 (Sentinel); refs อื่นยัง REVIEW REQUIRED |
 | P1 | CodeQL pins | ตรวจและอัปเดต CodeQL pins เก่าใน Coconut, Sentinel และ NOMAD เมื่อยืนยัน upstream SHA แล้ว | REVIEW REQUIRED |
 | P1 | Secret exposure | รัน secret scan ที่ได้รับอนุญาตรวม Git history; หากพบ credential จริงต้อง revoke/rotate และตรวจ downstream | NOT RUN |
 | P2 | Dependency health | ตรวจ Dependabot alerts/PRs และ lockfile coverage ของแต่ละ repository; สร้าง SBOM เมื่อทำได้ | NOT YET VERIFIED |
