@@ -39,7 +39,13 @@ class AuditLogTests(unittest.TestCase):
         result = verify_log(self.log, self.key)
         self.assertFalse(result["valid"])
         self.assertEqual(result["reason"], "broken hash-chain link")
-    def test_short_key_rejected(self):
+
+    def test_append_refuses_invalid_existing_log(self):
+        self.log.write_text("not-json\\n", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            append_record(self.log, {"event": "must-not-append"}, self.key)
+        self.assertEqual(self.log.read_text(encoding="utf-8"), "not-json\\n")
+\n    def test_short_key_rejected(self):
         key_file = self.root / "short.key"
         key_file.write_bytes(b"short")
         with self.assertRaises(ValueError):
