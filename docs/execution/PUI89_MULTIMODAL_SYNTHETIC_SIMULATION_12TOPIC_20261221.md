@@ -1,6 +1,6 @@
 # PUI89 Multimodal Synthetic Simulation — 12 Topics × 6 Products
 
-Status: IMPLEMENTED IN REPOSITORY (pending review and execution); not tested or validated.
+Status: IMPLEMENTED IN REPOSITORY (pending review and execution); tests are authored but not executed.
 
 ## Purpose
 
@@ -8,7 +8,7 @@ Add a deterministic, zero-dependency procedural simulation layer above the exist
 - RGB images as portable PPM files.
 - Ordered temporal frame sequences suitable for video encoding.
 - Topic-specific procedural scene geometry as Wavefront OBJ meshes, in metres (12 distinct topic profiles).
-- Topic-specific sensor traces as JSONL with declared units and deterministic equation/profile metadata (12 profiles; explicitly uncalibrated).
+- Topic-specific sensor traces as JSONL with declared units, a 0.1 s timebase, deterministic equation-driven state updates, and 12 explicitly uncalibrated profiles.
 - SHA-256 inventory and a 72-cell product/topic evidence registry.
 
 ## Run
@@ -33,7 +33,7 @@ Audit generated artifacts without training or modifying them:
 python -m research_tools.audit_multimodal_12topic --input-dir runs/pui89_multimodal_12topic
 ```
 
-A PASS covers file hashes/byte counts, modality inventory, topic/product ownership, workstream lane counts, OBJ face-index integrity, sensor-channel/unit consistency, and monotonic sensor timebases only; it is not physical or simulator-fidelity validation.
+A PASS covers file hashes/byte counts, modality inventory, topic/product ownership, workstream lane counts, OBJ face-index integrity, sensor-channel/unit consistency, profile/timebase identity, finite numeric values, and monotonic sensor timebases only; it is not physical or simulator-fidelity validation.
 
 ## Evidence boundaries
 
@@ -41,10 +41,10 @@ A PASS covers file hashes/byte counts, modality inventory, topic/product ownersh
 - The 72 workstream matrix contains 12 owner-evidence lanes and 60 transfer-review HOLD lanes. No cross-product evidence inheritance.
 - All labels originate from deterministic procedural scene state. No human annotation, manual correction, pseudo-labels, or AI predictions as ground truth.
 - RGB rasterization, masks, depth previews, and all 12 topic-specific OBJ geometry profiles are intentionally simple procedural proxies. The geometry is not CAD, a calibrated digital twin, or a physically validated model. Masks are exact only for the generator's own 2D silhouette function; depth PGM files are 8-bit previews, not calibrated metric depth products. Sensor traces are synthetic channels with declared units/noise, not calibrated physical sensors.
-- Sensor equation profiles document assumptions and deterministic relationships; they do not constitute calibration, validated physics, or hardware characterization.
+- Sensor traces now use deterministic time-series equations (including stereo disparity/depth, terrain vibration/contact, luggage impact pulses, a lumped thermal/fan recurrence, flood-dependent vehicle/scooter states, and steering/friction coupling). These are illustrative proxy dynamics with declared assumptions, not calibration, validated physics, or hardware characterization. A 0.1 s sample interval is used across profiles.
 - Video is an ordered frame sequence unless optional local ffmpeg encoding succeeds.
 - This does not establish photorealism, physical realism, simulator fidelity, model accuracy, safety, novelty, product readiness, or Q1 readiness.
-- Training and physical validation remain NOT PERFORMED. Real data rights/provenance approval is a separate gate.
+- Sensor trace audits additionally check profile identity, 0.1 s sample interval, and finite numeric values. Training and physical validation remain NOT PERFORMED. Real data rights/provenance approval is a separate gate.
 
 ## Outputs
 
