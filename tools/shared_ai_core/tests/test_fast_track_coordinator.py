@@ -2,7 +2,7 @@
 import json
 import unittest
 from pathlib import Path
-from fast_track_coordinator import (
+from tools.shared_ai_core.fast_track_coordinator import (
     REQUIRED_EXECUTION_GATES, build_execution_blueprint, build_packets,
     execution_gate_report, run_parallel_screening, validate_portfolio,
 )
