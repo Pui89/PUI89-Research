@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "programme": "PUI89",
+  "constraints": {
+    "zero_cost_only": true,
+    "no_human_annotation": true,
+    "no_manual_label_correction": true,
+    "no_ai_pseudo_labels": true,
+    "unknown_policy": "UNKNOWN"
+  },
+  "shared_ai_core": {
+    "is_product": false,
+    "owned_research_topics": 12,
+    "product_topic_infrastructure_slots": 72
+  },
+  "execution_lanes": [
+    {
+      "id": "L1",
+      "name": "Synthetic Data and Automatic Ground Truth",
+      "parallel": true
+    },
+    {
+      "id": "L2",
+      "name": "Model and Baseline Governance",
+      "parallel": true
+    },
+    {
+      "id": "L3",
+      "name": "Evaluation, Ablation and Robustness",
+      "parallel": true
+    },
+    {
+      "id": "L4",
+      "name": "Novelty, Rights and Q1 Manuscript",
+      "parallel": true
+    }
+  ],
+  "products": [
+    {
+      "id": "P1",
+      "name": "Coconut Harvest AI",
+      "topics": [
+        "C01",
+        "C02"
+      ],
+      "hardware_status": "CONCEPT_ONLY"
+    },
+    {
+      "id": "P2",
+      "name": "PUI89 Sentinel",
+      "topics": [
+        "S01",
+        "S02"
+      ],
+      "hardware_status": "CONCEPT_ONLY"
+    },
+    {
+      "id": "P3",
+      "name": "AI HOME",
+      "topics": [
+        "H01",
+        "H02"
+      ],
+      "hardware_status": "CONCEPT_ONLY"
+    },
+    {
+      "id": "P4",
+      "name": "AI NOMAD",
+      "topics": [
+        "N01",
+        "N02"
+      ],
+      "hardware_status": "CONCEPT_ONLY"
+    },
+    {
+      "id": "P5",
+      "name": "PUI89 AI Global SUV",
+      "topics": [
+        "V01",
+        "V02"
+      ],
+      "hardware_status": "CONCEPT_ONLY"
+    },
+    {
+      "id": "P6",
+      "name": "AI Step-Through Scooter",
+      "topics": [
+        "M01",
+        "M02"
+      ],
+      "hardware_status": "CONCEPT_ONLY"
+    }
+  ],
+  "topics": [
+    {
+      "id": "C01",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "product_id": "P1",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "C02",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "product_id": "P1",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "S01",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+      "product_id": "P2",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "S02",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+      "product_id": "P2",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H01",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
+      "product_id": "P3",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H02",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+      "product_id": "P3",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "N01",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+      "product_id": "P4",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "N02",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
+      "product_id": "P4",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "V01",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+      "product_id": "P5",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "V02",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+      "product_id": "P5",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "M01",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+      "product_id": "P6",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "M02",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
+      "product_id": "P6",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    }
+  ]
+}
