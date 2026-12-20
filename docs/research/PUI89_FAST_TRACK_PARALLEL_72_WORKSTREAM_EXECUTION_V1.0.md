@@ -16,7 +16,7 @@ concurrent screening with a bounded worker pool.
 - Any unspecified applicability is held for resolution.
 
 The current registry is expected to produce 12 primary and 60 adaptation-review packets.
-The coordinator validates the complete 72-pair matrix and reports lane counts.
+The coordinator validates the complete 72-pair matrix, canonical six-product names, topic-owner assignments and the 12/60 lane split before emitting packets. A non-owner product cannot be marked PRIMARY; any owner/applicability mismatch fails closed.
 
 ## Fast-track execution order
 
@@ -75,4 +75,4 @@ Generate a machine-readable plan for all 72 product-topic pairs:
 
 The CLI defaults to 12 workers and accepts 1–72. Use `--workers 72` to request the full workstream concurrency ceiling; reduce it when local CPU or memory is constrained. This command emits a plan only. It does not execute screening callbacks, download datasets, approve rights, render, train, or validate products. The output explicitly records `PLAN_GENERATED_NOT_EXECUTED`.
 
-A dedicated test module covers 72-pair coverage, 12/60 lane counts, the 72-worker ceiling, invalid worker counts and atomic JSON output. Tests are authored; execution remains NOT YET VERIFIED.
+A dedicated test module covers 72-pair coverage, 12/60 lane counts, exact canonical product names, topic-owner consistency, owner/applicability matching, worker limits, isolated screening failures and execution gates. Tests are authored; execution remains NOT YET VERIFIED.
