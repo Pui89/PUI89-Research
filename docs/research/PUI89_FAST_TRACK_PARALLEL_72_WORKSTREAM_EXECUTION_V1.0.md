@@ -65,3 +65,14 @@ Tests must be run before claiming PASS. The parallel callback runner executes on
 caller-supplied screening function. It does not download datasets, run renderers, train
 models, start GitHub Actions, use paid services, or validate physical products. No dataset
 rights, training, Q1 novelty, scientific result, or physical-product performance is implied.
+
+
+## Deterministic plan CLI
+
+Generate a machine-readable plan for all 72 product-topic pairs:
+
+    python -m tools.shared_ai_core.run_fast_track_plan --workers 12 --output runs/pui89_fast_track/plan.json
+
+The CLI defaults to 12 workers and accepts 1–72. Use `--workers 72` to request the full workstream concurrency ceiling; reduce it when local CPU or memory is constrained. This command emits a plan only. It does not execute screening callbacks, download datasets, approve rights, render, train, or validate products. The output explicitly records `PLAN_GENERATED_NOT_EXECUTED`.
+
+A dedicated test module covers 72-pair coverage, 12/60 lane counts, the 72-worker ceiling, invalid worker counts and atomic JSON output. Tests are authored; execution remains NOT YET VERIFIED.
