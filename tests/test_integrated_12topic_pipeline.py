@@ -88,3 +88,26 @@ def test_parallel_generation_rejects_invalid_worker_count(tmp_path):
                  "--output-dir", tmp_path / "invalid")
     assert result.returncode == 2
     assert "workers must be between 1 and 12" in result.stderr
+
+
+def test_parallel_and_serial_audit_are_identical(tmp_path):
+    output = tmp_path / "synthetic"
+    generated = run("generate", "--count", "120", "--seed", "991",
+                    "--workers", "12", "--output-dir", output)
+    assert generated.returncode == 0, generated.stderr + generated.stdout
+
+    serial = run("audit", "--output-dir", output, "--workers", "1")
+    parallel = run("audit", "--output-dir", output, "--workers", "12")
+    assert serial.returncode == parallel.returncode == 0
+    serial_report = json.loads(serial.stdout)
+    parallel_report = json.loads(parallel.stdout)
+    assert serial_report["status"] == parallel_report["status"] == "PASS"
+    assert serial_report["records_audited"] == parallel_report["records_audited"] == 1440
+    assert serial_report["problems"] == parallel_report["problems"] == []
+    assert parallel_report["parallel_workers"] == 12
+
+
+def test_parallel_audit_rejects_invalid_worker_count(tmp_path):
+    result = run("audit", "--output-dir", tmp_path / "missing", "--workers", "13")
+    assert result.returncode == 2
+    assert "workers must be between 1 and 12" in result.stderr
