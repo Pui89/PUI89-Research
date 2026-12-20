@@ -213,3 +213,8 @@ Primary-source review identified conditional rights evidence for Zenseact Open D
 - [มาตรฐานและเมทริกซ์ภาษาไทย](docs/q1-publication/PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.th.md)
 
 All 12 topics use automatic labels only: no human annotation, manual correction or pseudo-labels. Allowed sources are direct sensor measurements, calibrated geometry, deterministic rules, physics-based constraints and traceable metadata. Use UNKNOWN when evidence is insufficient. Independent ground truth must be separately measured and traceable.
+
+## CLI-Anything Agentic Software-Control Integration — v0.1
+
+- [PUI89 CLI-Anything Integration Plan](docs/PUI89_CLI_ANYTHING_AGENTIC_SOFTWARE_CONTROL_INTEGRATION_V0.1.md) — proposed zero-cost screening and controlled pilot plan for Coconut Harvest AI, PUI89 Sentinel, AI NOMAD and Shared AI Core using FreeCAD, Blender, GIMP and LibreOffice.
+- Status: DOCUMENTED only. Licence/dependency/origin/security screening, founder approval, installation, pilots and independent validation are NOT YET VERIFIED / NOT APPROVED. No software operation or product artifact is claimed.
