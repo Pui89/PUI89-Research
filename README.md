@@ -52,6 +52,12 @@ The register defines the six active product identities, shared platform boundari
 - [Synthetic Vertical Slice — Stages 01–03](tools/shared_ai_core/SYNTHETIC_VERTICAL_SLICE_README.md) — offline procedural RGB/depth frame sequence, scene geometry, LiDAR-like points, idealized IMU signals, deterministic geometry-derived ground truth and manifest validation.
 - [Shared Runtime Implementation — portfolio tranche](tools/shared_ai_core/SHARED_RUNTIME_IMPLEMENTATION.md) — reusable label validator, training/LoRA gates, sensor alignment, temporal windows, OOD screening, edge-package preflight, local safety interlock and evaluation metrics; covers the 12-topic × 6-product portfolio.
 
+## Canonical research authority and active protocols
+
+- [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) — authority for topic IDs, product mapping, canonical titles and scope.
+- [Active Canonical 12-Topic Protocols v1.1](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — topic-specific synthetic-data and automatic-GT strategies, baselines, metrics, ablations and boundaries.
+- [Full 12-Topic Consistency Audit](docs/q1-publication/PUI89_FULL_12_TOPIC_CONSISTENCY_AUDIT_20261220.md) — implemented documentation tranche and remaining audit work.
+
 ## Shared research method
 
 Each project is expected to document:
