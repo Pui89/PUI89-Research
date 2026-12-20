@@ -27,6 +27,11 @@ class N02ThermalSimulatorTests(unittest.TestCase):
         )
         self.assertIsNone(faulty["records"][10]["observed_compute_c"])
 
+    def test_stuck_sensor_holds_initial_observation_even_when_fault_starts_at_zero(self):
+        result = simulate_episode(steps=20, sensor_fault="STUCK", sensor_fault_start_step=0)
+        observed = [row["observed_compute_c"] for row in result["records"]]
+        self.assertTrue(all(value == observed[0] for value in observed))
+
     def test_invalid_fault_configuration_is_rejected(self):
         with self.assertRaises(ValueError):
             simulate_episode(steps=20, fault="FAN_DEGRADATION")
