@@ -20,7 +20,7 @@ TOPIC_PRODUCTS = {
     "V01": "PUI89 AI Global SUV", "V02": "PUI89 AI Global SUV",
     "M01": "AI Step-Through Scooter", "M02": "AI Step-Through Scooter",
 }
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 LABEL_POLICY = {
     "human_annotation": False, "manual_label_correction": False,
     "ai_pseudo_labels": False, "ai_predictions_are_ground_truth": False,
@@ -274,68 +274,111 @@ SENSOR_MODEL_METADATA = {
 
 
 def _sensor_trace(topic: str, rng: random.Random, scene: dict[str, Any], frames: int) -> list[dict[str, Any]]:
+    """Generate deterministic equation-driven traces; profiles are illustrative and uncalibrated."""
     rows = []
+    latent = float(scene["latent_state"])
+    dt = 0.1
+    distance = max(0.1, float(scene["object_xyz_m"][2]))
+    focal_baseline_px_m = 24.0
+    ambient_c = 25.0
+    thermal_capacity = 18.0
+    thermal_conductance = 0.8
+    temperature_c = 28.0 + latent * 8.0
+    battery = 90.0
     for i in range(frames):
-        t = i / 10.0
+        t = i * dt
         noise = lambda sigma: rng.gauss(0.0, sigma)
+        phase = 2.0 * math.pi
         if topic == "C01":
-            v = {"rgb_mean": round(max(0,min(1,.55+noise(.03))),5),
-                 "surface_hue": round((scene["latent_state"]*87+noise(2))%360,4),
-                 "surface_reflectance": round(max(0,min(1,.45+noise(.04))),5)}
+            illumination = 0.55 + 0.08 * math.sin(phase * 0.5 * t)
+            v = {"rgb_mean": round(max(0.0, min(1.0, illumination + noise(0.015))), 5),
+                 "surface_hue": round((latent * 87.0 + 8.0 * math.sin(phase * 0.2 * t) + noise(1.0)) % 360.0, 4),
+                 "surface_reflectance": round(max(0.0, min(1.0, 0.35 + 0.25 * latent + noise(0.015))), 5)}
         elif topic == "C02":
-            z = scene["object_xyz_m"][2]
-            disparity = 24.0 / max(.1,z)
-            v = {"left_camera_u": round(80+noise(.3),3), "right_camera_u": round(80-disparity+noise(.3),3),
-                 "depth": round(z+noise(.025),4), "disparity": round(disparity+noise(.2),4)}
-        elif topic in ("S01","S02"):
+            true_disparity = focal_baseline_px_m / distance
+            measured_disparity = max(0.05, true_disparity + noise(0.03))
+            measured_depth = focal_baseline_px_m / measured_disparity
+            left_u = 80.0 + 1.5 * math.sin(phase * 0.25 * t) + noise(0.08)
+            v = {"left_camera_u": round(left_u, 3),
+                 "right_camera_u": round(left_u - measured_disparity, 3),
+                 "depth": round(measured_depth, 4), "disparity": round(measured_disparity, 4)}
+        elif topic in ("S01", "S02"):
             freq = 2.0 if topic == "S01" else 18.0
-            a = math.sin(2*math.pi*freq*t)
-            v = {"imu_accel_z": round(9.81+a*.4+noise(.04),5),
-                 "foot_contact_count": int(scene["latent_state"]*4)%5,
-                 "terrain_slope": round(scene["latent_state"]*30+noise(.5),4)}
+            angular = phase * freq
+            amplitude = 0.25 + 0.9 * latent
+            vertical = 9.81 + amplitude * math.sin(angular * t) + noise(0.025)
+            contacts = int(max(0, min(4, round(4.0 * (1.0 - latent) + 0.5 * math.sin(angular * t)))))
+            slope = max(0.0, min(45.0, 5.0 + 35.0 * latent + 2.0 * math.sin(phase * 0.3 * t)))
+            v = {"imu_accel_z": round(vertical, 5), "foot_contact_count": contacts,
+                 "terrain_slope": round(slope + noise(0.15), 4)}
             if topic == "S02":
-                v.update({"chassis_accel_x": round(a*.7+noise(.03),5),
-                          "chassis_accel_y": round(math.cos(2*math.pi*freq*t)*.5+noise(.03),5),
-                          "chassis_accel_z": round(9.81+a+noise(.04),5),
-                          "motor_current": round(2+scene["latent_state"]*4+noise(.08),4)})
+                v.update({"chassis_accel_x": round(amplitude * 0.65 * math.sin(angular*t) + noise(0.02), 5),
+                          "chassis_accel_y": round(amplitude * 0.45 * math.cos(angular*t) + noise(0.02), 5),
+                          "chassis_accel_z": round(vertical + amplitude * 0.2 * math.sin(angular*t) + noise(0.02), 5),
+                          "motor_current": round(1.5 + 2.5 * latent + 0.15 * abs(math.sin(angular*t)) + noise(0.025), 4)})
         elif topic == "H01":
-            v = {"pir_motion": round(max(0,min(1,scene["latent_state"]+noise(.04))),5),
-                 "thermal_presence": round(max(0,min(1,scene["latent_state"]*.9+noise(.05))),5),
-                 "door_contact": bool(i == 0 and scene["latent_state"] > .5)}
+            occupancy = 1.0 if latent > 0.55 and (i % max(2, frames // 2 + 1)) != frames - 1 else 0.0
+            v = {"pir_motion": round(max(0.0, min(1.0, occupancy + noise(0.015))), 5),
+                 "thermal_presence": round(max(0.0, min(1.0, 0.9 * occupancy + noise(0.02))), 5),
+                 "door_contact": bool(i == 0 and latent > 0.5)}
         elif topic == "H02":
-            v = {"water_leak": scene["latent_state"] > .8, "smoke": round(max(0,min(1,scene["latent_state"]*.7+noise(.03))),5),
-                 "temperature": round(22+scene["latent_state"]*38+noise(.2),3),
-                 "current": round(1+scene["latent_state"]*10+noise(.1),3),
-                 "humidity": round(35+scene["latent_state"]*55+noise(.5),3)}
+            leak = latent > 0.8
+            temperature = 22.0 + 12.0 * latent + 0.3 * math.sin(phase * 0.1 * t)
+            humidity = 35.0 + 55.0 * latent + (5.0 if leak else 0.0)
+            v = {"water_leak": leak, "smoke": round(max(0.0, min(1.0, 0.05 + 0.65 * latent + noise(0.01))), 5),
+                 "temperature": round(temperature + noise(0.08), 3),
+                 "current": round(0.5 + 4.0 * latent + (1.5 if leak else 0.0) + noise(0.03), 3),
+                 "humidity": round(max(0.0, min(100.0, humidity + noise(0.2))), 3)}
         elif topic == "N01":
-            v = {"imu_accel_x": round(noise(.12),5), "imu_accel_y": round(noise(.12),5),
-                 "imu_accel_z": round(9.81+scene["latent_state"]*3+noise(.15),5),
-                 "angular_speed": round(scene["latent_state"]*.8+noise(.02),5),
-                 "contact_impulse": round((scene["latent_state"]*8 if i == frames//2 else 0)+noise(.03),5)}
+            impact_center = (frames - 1) / 2.0
+            pulse = math.exp(-0.5 * ((i - impact_center) / 0.65) ** 2)
+            impulse = 8.0 * latent * pulse
+            v = {"imu_accel_x": round(noise(0.025), 5), "imu_accel_y": round(noise(0.025), 5),
+                 "imu_accel_z": round(9.81 + impulse / max(dt, 0.01) * 0.08 + noise(0.04), 5),
+                 "angular_speed": round(0.08 + 0.65 * latent * pulse + noise(0.008), 5),
+                 "contact_impulse": round(max(0.0, impulse + noise(0.005)), 5)}
         elif topic == "N02":
-            temp = 28+scene["latent_state"]*25+0.2*i
-            v = {"temperature": round(temp+noise(.15),3), "fan_rpm": round(max(0,(temp-40)*110),2),
-                 "fan_power": round(max(0,(temp-40)*.04),4), "battery_state": round(90-i*.05,3)}
+            heat_power_w = 1.5 + 5.0 * latent
+            fan_on = temperature_c >= 38.0
+            fan_rpm = max(0.0, (temperature_c - 36.0) * 95.0) if fan_on else 0.0
+            fan_power_w = 0.0 if fan_rpm == 0.0 else 0.8 + fan_rpm * 0.0008
+            v = {"temperature": round(temperature_c + noise(0.035), 3),
+                 "fan_rpm": round(fan_rpm, 2), "fan_power": round(fan_power_w, 4),
+                 "battery_state": round(max(0.0, battery), 3)}
+            # Explicit-Euler lumped thermal balance; illustrative coefficients only.
+            cooling_w = thermal_conductance * (temperature_c - ambient_c)
+            temperature_c += dt * (heat_power_w - cooling_w) / thermal_capacity
+            battery = max(0.0, battery - dt * (0.002 + fan_power_w * 0.00002))
         elif topic == "V01":
-            distance = max(.5,scene["object_xyz_m"][2])
-            v = {"camera_range": round(distance+noise(.08),4), "radar_range": round(distance+noise(.04),4),
-                 "wheel_speed": round(8+noise(.12),4), "water_depth": round(scene["latent_state"]*350+noise(4),2)}
+            water_mm = max(0.0, min(700.0, latent * 420.0 + 12.0 * math.sin(phase * 0.2 * t)))
+            speed = max(0.0, 8.0 - water_mm / 180.0)
+            v = {"camera_range": round(max(0.1, distance + noise(0.035)), 4),
+                 "radar_range": round(max(0.1, distance + noise(0.02)), 4),
+                 "wheel_speed": round(speed + noise(0.025), 4), "water_depth": round(water_mm, 2)}
         elif topic == "V02":
-            v = {"camera_risk": round(max(0,min(1,scene["latent_state"]+noise(.04))),5),
-                 "radar_risk": round(max(0,min(1,scene["latent_state"]+noise(.03))),5),
-                 "imu_yaw": round(scene["latent_state"]*.15+noise(.01),5),
-                 "wheel_speed": round(12+noise(.1),4), "timestamp_age": round(i*.003,5)}
+            risk_base = max(0.0, min(1.0, latent + 0.08 * math.sin(phase * 0.2 * t)))
+            v = {"camera_risk": round(max(0.0, min(1.0, risk_base + noise(0.012))), 5),
+                 "radar_risk": round(max(0.0, min(1.0, risk_base + noise(0.008))), 5),
+                 "imu_yaw": round(0.03 + 0.18 * latent * math.sin(phase * 0.4 * t) + noise(0.004), 5),
+                 "wheel_speed": round(max(0.0, 12.0 * (1.0 - 0.35 * risk_base) + noise(0.025)), 4),
+                 "timestamp_age": round(i * dt, 5)}
         elif topic == "M01":
-            v = {"water_depth": round(scene["latent_state"]*300+noise(5),2),
-                 "water_current": round(scene["latent_state"]*.9+noise(.03),4),
-                 "visibility": round(max(0,min(1,1-scene["latent_state"]*.5+noise(.02))),5),
-                 "edge_clearance": round(0.6-scene["latent_state"]*.2+noise(.01),4)}
-        else:  # M02
-            v = {"imu_yaw": round(scene["latent_state"]*.2+noise(.015),5),
-                 "wheel_speed": round(6+noise(.08),4), "steering": round(noise(.02),5),
-                 "friction_estimate": round(max(.05,1-scene["latent_state"]*.6+noise(.02)),5)}
-        rows.append({"timestamp_s": round(t,3), "topic_code": topic, "channels": v,
-                     "channel_units": SENSOR_CHANNELS[topic]})
+            water_mm = max(0.0, min(300.0, latent * 280.0 + 8.0 * math.sin(phase * 0.15 * t)))
+            current = 0.15 + water_mm / 300.0 * 0.75
+            v = {"water_depth": round(water_mm, 2), "water_current": round(current + noise(0.008), 4),
+                 "visibility": round(max(0.0, min(1.0, 1.0 - water_mm / 600.0 + noise(0.008))), 5),
+                 "edge_clearance": round(max(0.05, 0.6 - water_mm / 1500.0 + noise(0.004)), 4)}
+        else:  # M02 scooter dynamics / friction proxy
+            steering = 0.25 * math.sin(phase * 0.35 * t) + noise(0.004)
+            speed = max(0.0, 6.0 - 1.2 * latent + noise(0.02))
+            friction = max(0.05, min(1.0, 1.0 - 0.65 * latent))
+            yaw = speed * steering * 0.12 / max(0.2, 0.35 + friction)
+            v = {"imu_yaw": round(yaw + noise(0.003), 5), "wheel_speed": round(speed, 4),
+                 "steering": round(max(-1.0, min(1.0, steering)), 5),
+                 "friction_estimate": round(max(0.05, min(1.0, friction + noise(0.006))), 5)}
+        rows.append({"timestamp_s": round(t, 3), "topic_code": topic, "sample_interval_s": dt,
+                     "model_profile": SENSOR_MODEL_METADATA[topic]["model"],
+                     "channels": v, "channel_units": SENSOR_CHANNELS[topic]})
     return rows
 
 def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
@@ -461,7 +504,7 @@ def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
         "records_per_topic": count, "frames_per_scene": frames_per_scene,
         "execution": {"workers": min(workers,12), "parallel_topics": True},
         "modalities": ["RGB_PPM_IMAGES", "TEMPORAL_FRAME_SEQUENCES", "PGM_SEMANTIC_MASKS", "PGM_DEPTH_PREVIEWS", "TOPIC_SPECIFIC_WAVEFRONT_OBJ_GEOMETRY", "TOPIC_SPECIFIC_SENSOR_TRACES"],
-        "simulation_profiles": {"geometry": "12 topic-specific procedural mesh profiles", "sensors": "12 topic-specific deterministic equation profiles", "calibration": "NOT_PERFORMED"},
+        "simulation_profiles": {"geometry": "12 topic-specific procedural mesh profiles", "sensors": "12 deterministic equation-driven time-series profiles", "sensor_timebase_s": 0.1, "calibration": "NOT_PERFORMED", "physics_status": "ILLUSTRATIVE_UNCALIBRATED_PROXY"},
         "video_encoding": "OPTIONAL_FFMPEG; FRAME_SEQUENCE_RETAINED",
         "topics": topics, "product_evidence": product_evidence, "workstreams": workstreams,
         "label_policy": LABEL_POLICY,
