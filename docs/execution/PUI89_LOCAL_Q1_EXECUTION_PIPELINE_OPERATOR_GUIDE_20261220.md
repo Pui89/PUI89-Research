@@ -8,12 +8,12 @@ Generate 1,200 structured synthetic records per topic (14,400 total), then run
 the built-in structural, semantic, hash and group-split audit:
 
 ```bash
-python research_tools/run_q1_local_pipeline.py --output-dir runs/pui89_12topic_local --count 1200 --seed 8901 --workers 4
+python research_tools/run_q1_local_pipeline.py --output-dir runs/pui89_12topic_local --count 1200 --seed 8901 --workers 12
 ```
 
 This does not fit a model. It generates the 12 datasets, audits them and records
-the execution evidence. The default is four independent CPU worker processes;
-use `--workers 1` for a serial reference run or `--workers 2` through `12` to
+the execution evidence. The default is twelve independent CPU worker processes, one per topic;
+use `--workers 1` for a serial reference run or `--workers 2` through `11` to
 adjust parallelism to the available machine. Each topic has a fixed independent
 seed, and outputs are written in canonical topic order. Parallel and serial
 runs with the same count and seed must be byte-identical.
