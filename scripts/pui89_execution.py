@@ -70,8 +70,10 @@ def validate_manifest(args):
     if m.get("sha256_verified") is not True: blockers.append("sha256_not_verified")
     if m.get("provenance_verified") is not True: blockers.append("provenance_not_verified")
     if m.get("privacy_review") not in ("PASS","NOT_APPLICABLE"): blockers.append("privacy_review_not_passed")
-    if m.get("origin_country") == "China" or m.get("controlling_entity_country") == "China":
-        blockers.append("china_origin_or_control_excluded_by_policy")
+    if args.cmd == "validate-model" and (m.get("origin_country") == "China" or m.get("controlling_entity_country") == "China"):
+        blockers.append("china_origin_or_control_excluded_for_models_by_policy")
+    # Dataset origin is not categorically excluded: file-level commercial-use,
+    # AI-training, provenance and privacy checks apply worldwide.
     status = "PASS" if not blockers else "HOLD"
     print(json.dumps({"status":status,"asset_type":m.get("asset_type","UNSPECIFIED"),"blockers":blockers,
                       "note":"PASS means manifest fields satisfy this local gate; it is not legal advice or independent rights verification."},indent=2))
