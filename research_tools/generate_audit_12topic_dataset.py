@@ -186,13 +186,28 @@ def generate_all(
 def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, list[str]]:
     topic, metadata, output_dir = task
     problems: list[str] = []
-    path = Path(output_dir) / metadata["path"]
-    if not path.is_file():
-        return topic, 0, [f"{topic}:file_missing"]
+    root = Path(output_dir).resolve()
+    # Only the canonical per-topic filename is accepted. This prevents manifest
+    # paths from escaping the run directory or redirecting workers through symlinks.
+    expected_name = f"{topic}.jsonl"
+    relative_name = metadata.get("path")
+    if relative_name != expected_name:
+        return topic, 0, [f"{topic}:invalid_artifact_path"]
+    path = root / expected_name
+    if path.is_symlink() or not path.is_file() or path.resolve().parent != root:
+        return topic, 0, [f"{topic}:file_missing_or_unsafe"]
+    expected_hash = metadata.get("sha256_jsonl")
+    if not isinstance(expected_hash, str) or len(expected_hash) != 64:
+        return topic, 0, [f"{topic}:invalid_manifest_hash"]
     payload = path.read_bytes()
-    if hashlib.sha256(payload).hexdigest() != metadata["sha256_jsonl"]:
+    if hashlib.sha256(payload).hexdigest() != expected_hash:
         return topic, 0, [f"{topic}:sha256_mismatch"]
-    rows = [json.loads(line) for line in payload.decode("utf-8").splitlines() if line.strip()]
+    try:
+        rows = [json.loads(line) for line in payload.decode("utf-8").splitlines() if line.strip()]
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return topic, 0, [f"{topic}:invalid_jsonl"]
+    if not all(isinstance(row, dict) for row in rows):
+        return topic, 0, [f"{topic}:invalid_record_shape"]
     if len(rows) != metadata.get("record_count"):
         problems.append(f"{topic}:record_count_mismatch")
     structural = validate_topic_records(rows)
@@ -204,9 +219,13 @@ def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, 
     groups: dict[str, set[str]] = {}
     split_counts = Counter()
     for row in rows:
+        sequence_id = row.get("sequence_id")
         split = row.get("split")
+        if not isinstance(sequence_id, str) or split not in {"train", "validation", "test"}:
+            problems.append(f"{topic}:invalid_group_or_split_field")
+            continue
         split_counts[split] += 1
-        groups.setdefault(row["sequence_id"], set()).add(split)
+        groups.setdefault(sequence_id, set()).add(split)
     if any(len(splits) != 1 for splits in groups.values()):
         problems.append(f"{topic}:scenario_group_split_leakage")
     if set(split_counts) != {"train", "validation", "test"}:
@@ -217,17 +236,22 @@ def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, 
 def audit_existing(output_dir: Path, workers: int = 12) -> dict[str, Any]:
     if workers < 1 or workers > len(TOPIC_PRODUCTS):
         raise ValueError(f"workers must be between 1 and {len(TOPIC_PRODUCTS)}")
-    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+    root = output_dir.resolve()
+    manifest_path = root / "manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise ValueError("manifest.json must be a regular file inside the run directory")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        raise ValueError("manifest must be a JSON object")
     topics = manifest.get("topics", {})
     problems: list[str] = []
     if not isinstance(topics, dict):
         raise ValueError("manifest topics must be an object")
     if set(topics) != set(TOPIC_PRODUCTS):
         problems.append("manifest_topic_registry_mismatch")
-    tasks = [(topic, metadata, str(output_dir.resolve()))
-             for topic, metadata in topics.items()]
-    if any(not isinstance(metadata, dict) for _, metadata, _ in tasks):
+    if any(not isinstance(metadata, dict) for metadata in topics.values()):
         raise ValueError("manifest topic metadata must be objects")
+    tasks = [(topic, metadata, str(root)) for topic, metadata in topics.items()]
     if workers == 1:
         results = map(_audit_topic_task, tasks)
         executor = None
