@@ -2,7 +2,7 @@
 
 **Date:** 20 December 2026  
 **Branch:** implementation/canonical-12-topic-alignment-20261220  
-**Status:** IMPLEMENTED IN BRANCH / STATIC VERIFICATION PENDING
+**Status:** IMPLEMENTED IN BRANCH / STATIC STRUCTURAL CHECKS PASSED
 
 ## Authority and invariants
 - Canonical topic IDs: C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02.
@@ -28,3 +28,14 @@
 - No GitHub Actions, tests, training, dataset download, checkpoint generation, merge or deployment was run.
 - The schema and validator are source changes, not proof that a dataset has been admitted or that training has occurred.
 - No novelty clearance is claimed; all topics remain subject to their documented evidence gates.
+
+## Static structural check results
+- PASS: canonical ID sequence appears in the portfolio, Q1 dossier and synthetic-GT schema/register.
+- PASS: portfolio and model registry each contain 72 workstream slots.
+- PASS: all 72 slots use only canonical C01-M02 topic IDs.
+- PASS: Tiny AI Mode registry reports 12 active research topics.
+- PASS: task registry defines all 12 canonical task IDs.
+- PASS: pipeline routing contains canonical IDs and no legacy P01-P12 routing keys.
+- PASS: legacy P01-P12 annotation schema is explicitly deprecated.
+- PASS: legacy annotation test was removed and canonical alignment test added.
+- NOT RUN: Python unit tests, GitHub Actions, model training and runtime validation.
