@@ -34,7 +34,7 @@ N02 status is PROPOSED / DOCUMENTED only. Novelty remains HOLD pending claim-lev
 ## Research-question and experiment alignment
 
 - [12-Topic Novelty Programme](PUI89_Q1_ALL_TOPIC_NOVELTY_PROGRAMME_20261219.md) and [all-topic Novelty Screening Register](PUI89_Q1_NOVELTY_SCREENING_REGISTER_ALL_ACTIVE_TOPICS_20261219.md) document current screening scope, claims and evidence gates.
-- [12-Topic Research Protocols](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) contains the operational methods and evaluation procedures. Where older V4 text differs, use the current registry, alignment matrix and Version 1.1 protocols.
+- [Canonical 12-Topic Research Protocols v1.1](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) contains active topic-specific methods, synthetic-data and automatic-GT strategies, baselines, metrics and boundaries. The superseded 16 December content is preserved in Git history.
 
 ## Naming and change-control rules
 
@@ -47,6 +47,8 @@ N02 status is PROPOSED / DOCUMENTED only. Novelty remains HOLD pending claim-lev
 7. All 12 active topics remain research candidates. The preliminary G1 screen is not a systematic review; novelty clearance remains HOLD unless a later evidence-backed decision explicitly changes it.
 
 ## Required downstream consistency
+
+- [Full 12-Topic Consistency Audit — 20 December 2026](PUI89_FULL_12_TOPIC_CONSISTENCY_AUDIT_20261220.md) records inspected findings, implemented changes and remaining checks.
 
 At minimum, keep this registry aligned with:
 - `PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md`
