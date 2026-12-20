@@ -23,12 +23,16 @@ Generate and audit the 12 canonical synthetic datasets in parallel, then create 
 
 The generator's worker limit is 12 topics. This is real process-level CPU parallelism, not a claim of 72 concurrent physical-product implementations. Use a lower worker count if local memory or CPU is constrained.
 
+Optional synthetic-only classical baseline (explicit opt-in; not physical validation):
+
+    python -m research_tools.run_portfolio_72_workstreams --generate-synthetic-data --authorize-synthetic-baseline --workers 12 --count 1200 --seed 8901 --output-dir runs/pui89_portfolio_72
+
 ## Controls
 
 - No human annotation, manual label correction or AI pseudo-labels.
 - Unsupported ground truth remains UNKNOWN.
 - Synthetic data only; file integrity and deterministic semantic audits do not establish simulator fidelity or real-world accuracy.
-- Training remains disabled by this orchestrator.
+- Deep-learning training remains disabled. The classical synthetic baseline is separately opt-in and requires both generation and `--authorize-synthetic-baseline`.
 - Adaptation workstreams remain on hold until separately approved.
 - No paid API, cloud GPU, paid dataset, or GitHub Actions execution is required.
 - Physical, safety, customer and Q1 publication validation are not claimed.
