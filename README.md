@@ -224,6 +224,7 @@ All 12 topics use automatic labels only: no human annotation, manual correction 
 
 - [Read-only environment preflight](tools/cli_anything/preflight.py) — discovers whether CLI-Hub, candidate harness commands, Blender, GIMP, FreeCAD and LibreOffice executables are present; Python standard library only; no installation, network access, application launch or file mutation.
 - [Usage and safety guide](tools/cli_anything/README.md).
-- [Unit tests](tools/cli_anything/test_preflight.py).
+- [Read-only installed-package metadata screen](tools/cli_anything/package_metadata_screen.py) and [screening guide](tools/cli_anything/PACKAGE_METADATA_SCREEN.md) — reports installed candidate package versions, declared licences/dependencies and available direct-URL metadata without importing packages or using the network.
+- [Unit tests](tools/cli_anything/test_preflight.py) and [package-screen tests](tools/cli_anything/test_package_metadata_screen.py).
 - Run on Windows 11 from the repository root: `py -3 tools/cli_anything/preflight.py`.
 - Status: IMPLEMENTED (code committed); execution on the founder's Windows machine and unit-test execution are NOT YET VERIFIED. This is environment discovery, not functional CLI or product validation.
