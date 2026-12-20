@@ -132,11 +132,18 @@ def generate_s02_episode(
         "robot_fault_type": fault,
     } if known else None
 
+    # Counterfactual variants generated from the same seed/index must remain in
+    # one split. The prior coarse family key could group unrelated episodes and
+    # separate matched terrain/fault interventions across train/test.
+    counterfactual_pair_id = f"S02-PAIR-{seed}-{episode_index:06d}"
+    episode_family_id = counterfactual_pair_id
+
     record = {
         "schema_version": 1,
         "topic_code": "S02",
         "sample_id": f"S02-{seed}-{episode_index:06d}",
-        "episode_family_id": f"{terrain}-gait-{round(gait_hz, 1)}-{fault}",
+        "episode_family_id": episode_family_id,
+        "counterfactual_pair_id": counterfactual_pair_id,
         "seed": seed,
         "generator_version": "0.1.0",
         "data_class": "SYNTHETIC",
