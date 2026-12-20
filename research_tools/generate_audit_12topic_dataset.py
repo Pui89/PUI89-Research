@@ -34,6 +34,14 @@ SPLIT_POLICY = "scenario_group_hash_70_15_15_v1"
 
 
 def _split(topic: str, sequence_id: str) -> str:
+    # Reserve the first three groups so even a small smoke run has all splits.
+    group_index = int(sequence_id.rsplit("-", 1)[-1])
+    if group_index == 0:
+        return "train"
+    if group_index == 1:
+        return "validation"
+    if group_index == 2:
+        return "test"
     digest = hashlib.sha256(f"{topic}:{sequence_id}".encode("utf-8")).hexdigest()
     bucket = int(digest[:8], 16) % 100
     return "train" if bucket < 70 else "validation" if bucket < 85 else "test"
