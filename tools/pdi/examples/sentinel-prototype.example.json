@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "identity_scheme": "PUI89-PDI-1",
+  "identity_status": "prototype",
+  "product_code": "SEN",
+  "product_instance_id": "9c5d54e8-2e1d-4d87-8a9a-2e5c9dca9f71",
+  "assigned_at": "2026-12-20T10:00:00Z",
+  "hardware": {
+    "revision": "UNKNOWN",
+    "components": []
+  },
+  "software": {
+    "firmware_version": "UNKNOWN",
+    "ai_models": []
+  },
+  "assets": [],
+  "lifecycle_events": [
+    {
+      "event_id": "ab3470a1-8d14-4b5b-84c8-2c63d8fbbd54",
+      "event_type": "illustrative-example-only",
+      "occurred_at": "2026-12-20T10:00:00Z",
+      "actor_role": "documentation-example",
+      "evidence_refs": []
+    }
+  ],
+  "notice": "FICTIONAL EXAMPLE ONLY — not a real manufactured or validated PUI89 unit."
+}
