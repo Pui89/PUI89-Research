@@ -200,39 +200,52 @@ Simulator dynamics may not capture real contact, compliance or actuator behaviou
 
 # 4. AI HOME — Safety Robot
 
-## H01 — Privacy-Preserving, Identity-Free Perception
+## H01 — Adaptive Household Activity and Appliance-State Estimation
 
-**Research question:** Can a home robot perceive occupancy and obstacles while avoiding creation or retention of identity-bearing representations?
+**ภาษาไทย:** การประมาณสถานะกิจกรรมภายในบ้านและสถานะการทำงานของเครื่องใช้ไฟฟ้าแบบปรับตัวได้
+
+**Research question:** Can temporally aligned visual and/or ambient sensor observations estimate a predefined set of household task/activity states and appliance operating states, while quantifying uncertainty under occlusion, changing operating conditions and sensor faults?
+
+**Scope**
+- Estimate observable, predefined household task/activity states and appliance operating states.
+- Treat the task/activity taxonomy and appliance-state machine as explicit, versioned research definitions.
+- Focus on state estimation and temporal transitions; this topic does not control appliances.
+- H01 estimates routine/task and appliance states; H02 remains focused on household hazard detection and evidence assessment.
 
 ### Method
-1. Generate indoor scenes with rooms, corridors, doors, furniture, people-shaped agents, mobility aids, pets where relevant, occlusions and varied lighting.
-2. Emit simulator object geometry, occupancy grid, agent position/velocity, obstacle masks and occlusion state.
-3. Train/evaluate only task-relevant occupancy and obstacle outputs. Exclude face recognition, identity classification, demographic inference and re-identification objectives.
-4. Compare geometry/occupancy baselines with DETR/D-FINE detection and SAM 2.1 segmentation candidates.
-5. Study ByteTrack only for short-lived anonymous track IDs needed for collision avoidance; reset IDs at session boundaries and do not link identities across sessions.
-6. Evaluate privacy transformations and on-device processing. Minimize raw frame retention; prefer transient features and occupancy maps.
-7. Test occlusion, multiple occupants, low light, reflective surfaces and sensor failure.
-8. Define data retention, access, pause/cover behaviour and local-only processing before any real home deployment.
+1. Define a bounded state taxonomy for household tasks/activity and appliance operation. Example appliance states may include OFF, STANDBY, RUNNING and COMPLETE only where simulator or independently measured signals define them unambiguously.
+2. Create procedural indoor scenes with household objects, appliances, scripted task sequences, appliance state transitions, camera/sensor placements and controlled environmental variations.
+3. Emit synchronized simulator state, appliance state-machine transitions, timestamps, scene geometry and sensor measurements from the same deterministic episode.
+4. Establish rule-based and finite-state-machine baselines before learned models.
+5. Compare simple classical baselines (e.g. threshold rules, Random Forest or gradient-boosted trees) with temporal models (e.g. TCN or GRU) where data volume and free local compute permit.
+6. Evaluate visual and ambient modalities separately and in combination; include RGB/depth/thermal and permitted non-invasive power, vibration, acoustic or environmental signals only where traceable sensor models exist.
+7. Inject sensor dropout, stale timestamps, contradictory readings, occlusion, lighting changes and appliance-load variations.
+8. Add calibrated uncertainty and an explicit UNKNOWN/ABSTAIN output when evidence cannot distinguish states.
 
 ### Automatic ground truth
-Simulator object geometry, occupancy cells, agent position, obstacle geometry, visibility/occlusion flags and ephemeral track continuity from simulator identity used only for evaluation. Do not expose persistent identity labels to the model.
+- Scripted simulator task/activity state and transition timestamps.
+- Appliance finite-state-machine state and transition timestamps.
+- Known household scene geometry, object/appliance pose and visibility state.
+- Deterministic sensor outputs, calibration/configuration metadata and injected fault labels.
+- No human annotation, manual correction or model-generated pseudo-labels.
 
 ### Model candidates
-DETR/D-FINE; SAM 2.1; DINOv2; ByteTrack for ephemeral anonymous tracking; MediaPipe only for suitable lightweight non-identifying geometry tasks.
+Deterministic thresholds and finite-state machines; Random Forest / gradient-boosted trees; temporal convolutional networks (TCN); GRU/LSTM; compact visual encoders only after license, provenance, commercial-use and local-compute checks.
 
 ### Evaluation
-- Occupancy precision/recall/IoU.
-- Obstacle detection recall and false-obstacle rate.
-- Anonymous track continuity and ID-switch count within a single episode only.
-- Privacy leakage audit: confirm no identity output/head, face embeddings, persistent identifiers or cross-session linkage.
-- Raw-data retention and deletion tests.
-- Latency, memory and offline operation.
+- Macro-F1 and per-class precision/recall for activity and appliance states.
+- State-transition precision/recall/F1 and transition-detection latency.
+- State-duration estimation error where duration is a declared target.
+- Calibration/Brier score, coverage and abstention/UNKNOWN rate.
+- Robustness by room layout, lighting, occlusion, appliance load, operating mode, sensor dropout and timestamp faults.
+- Runtime and memory on declared hardware.
+- Report synthetic results separately; synthetic performance is not real-home validation.
 
 ### Ablations
-Occupancy-only vs detection+tracking; raw vs privacy-minimized input; with/without temporal tracking; lighting and occlusion stress.
+Rule-based vs learned baselines; individual modalities vs fusion; frame-only vs temporal input; with/without sensor-health features; clean vs fault-injected data; with/without uncertainty/abstention.
 
 ### Main risks / controls
-A detector can unintentionally encode identity even if no identity label is used. Audit model outputs, logs and storage. Synthetic privacy tests do not establish privacy compliance in real homes; obtain consent and conduct legal/privacy review before collection.
+Activity labels can become vague or subjective. Use a finite, operationally defined state taxonomy generated by simulator scripts; mark ambiguous states UNKNOWN. Avoid claims about intent, health status or long-term personal habits. Do not infer appliance faults unless a separately defined and independently generated fault state is included. Do not claim appliance-control authority, hazard certification or real-home performance from simulation alone.
 
 ## H02 — Human-Aware Indoor Navigation and Safe-Hold
 

@@ -12,6 +12,8 @@ PUI89 has **11 active research topics across six products**. AI NOMAD has **N01 
 
 ## Changes in this migration
 
+- Subsequent H01 scope migration: replaced the former occupancy-focused research question with **Adaptive Household Activity and Appliance-State Estimation**; updated the canonical registry, protocol, English/Thai READMEs, Shared AI Core H01 contracts and bilingual website research-scope sections. The new H01 novelty gate remains HOLD / NOT YET SCREENED.
+
 - Updated English and Thai research repository READMEs to state the 11-topic portfolio and point to the canonical registry.
 - Updated the public website's English and Thai READMEs, homepage portfolio lists and NOMAD product page to remove N02 from the active scope.
 - Replaced the legacy runtime topic registry with the exact 11 active IDs and canonical working titles.

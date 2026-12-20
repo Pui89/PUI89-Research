@@ -20,7 +20,7 @@ TOPICS = (
     Topic("C02", "Coconut Harvest AI", "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction", "3d_localization", "known 3D geometry, camera calibration and rendered depth"),
     Topic("S01", "PUI89 Sentinel", "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation", "traversability", "terrain geometry, contact/support state and declared robot configuration"),
     Topic("S02", "PUI89 Sentinel", "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies", "source_attribution", "simulator dynamics, contact forces and injected faults"),
-    Topic("H01", "AI HOME", "Privacy-Preserving Identity-Free Occupancy Estimation", "occupancy", "simulator occupancy geometry, agent position and sensor state"),
+    Topic("H01", "AI HOME", "Adaptive Household Activity and Appliance-State Estimation", "activity_and_appliance_state", "scripted simulator task/activity states, appliance state-machine transitions and deterministic sensor outputs"),
     Topic("H02", "AI HOME", "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment", "hazard_evidence", "simulator hazard state, sensor response and injected faults"),
     Topic("N01", "AI NOMAD", "Luggage Handling-Event Reconstruction from Multimodal Sensor Data", "handling_event", "rigid-body simulator state, contact events and aligned sensor measurements"),
     Topic("N02", "AI NOMAD", "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage", "thermal_cooling_diagnosis", "deterministic thermal-network simulation, known heat inputs, boundary conditions and injected cooling faults"),
