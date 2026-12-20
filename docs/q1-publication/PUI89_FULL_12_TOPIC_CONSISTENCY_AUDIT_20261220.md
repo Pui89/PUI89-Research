@@ -1,8 +1,8 @@
 # PUI89 Full 12-Topic Consistency Audit — 20 December 2026
 
 **Repository:** Pui89/PUI89-Research  
-**Working branch:** docs/nomad-n02-sync-20261220  
-**Delivery:** Existing draft PR #312 → main  
+**Working branch:** audit/12-topic-consistency-20261220  
+**Delivery:** Draft PR #313 → main. Earlier PR #312 was merged at an earlier revision and does not contain this complete alignment tranche.  
 **Status:** PARTIAL AUDIT IMPLEMENTED — documentation alignment tranche; repository-wide scan remains open.
 
 ## 1. Authority and invariants
