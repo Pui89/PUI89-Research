@@ -71,7 +71,7 @@ def test_integrated_pipeline_rejects_too_small_dataset(tmp_path):
 
 def test_parallel_and_serial_generation_are_byte_identical(tmp_path):
     serial, parallel = tmp_path / "serial", tmp_path / "parallel"
-    for output, workers in ((serial, 1), (parallel, 3)):
+    for output, workers in ((serial, 1), (parallel, 12)):
         result = run("generate", "--count", "120", "--seed", "777",
                      "--workers", str(workers), "--output-dir", output)
         assert result.returncode == 0, result.stderr + result.stdout
