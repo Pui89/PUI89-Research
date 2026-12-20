@@ -32,10 +32,12 @@ class CameraFreeHumanSensingTests(unittest.TestCase):
         self.assertIn("uwb_proxy", sensors)
         self.assertIsInstance(sensors["wifi_csi"]["subcarrier_iq"], list)
 
-    def test_group_split_stable_within_subject_scene(self):
+    def test_subject_disjoint_split_across_scenes_and_frames(self):
         a = generate_record(89, 1, 2, 3)
-        b = generate_record(89, 1, 2, 4)
+        b = generate_record(89, 1, 7, 4)
         self.assertEqual(a["split"], b["split"])
+        c = generate_record(89, 2, 2, 3)
+        self.assertNotEqual(a["subject_group"], c["subject_group"])
 
     def test_generate_and_audit_dataset(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -45,6 +47,7 @@ class CameraFreeHumanSensingTests(unittest.TestCase):
             self.assertEqual(audit["records"], 24)
             self.assertEqual(sum(audit["split_counts"].values()), 24)
             self.assertTrue(audit["image_free"])
+            self.assertTrue(audit["subject_disjoint"])
             self.assertTrue(audit["ground_truth_provenance_valid"])
             saved = json.loads((Path(tmp) / "manifest.json").read_text())
             self.assertEqual(saved["sha256"], manifest["sha256"])
