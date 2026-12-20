@@ -11,12 +11,15 @@ the built-in structural, semantic, hash and group-split audit:
 python research_tools/run_q1_local_pipeline.py --output-dir runs/pui89_12topic_local --count 1200 --seed 8901 --workers 12
 ```
 
-This does not fit a model. It generates the 12 datasets, audits them and records
-the execution evidence. The default is twelve independent CPU worker processes, one per topic;
+This does not fit a model. It generates the 12 datasets, audits all 12 topic files in parallel,
+and records the execution evidence. Generation and audit each use twelve independent CPU
+worker processes by default, one per topic;
 use `--workers 1` for a serial reference run or `--workers 2` through `11` to
 adjust parallelism to the available machine. Each topic has a fixed independent
-seed, and outputs are written in canonical topic order. Parallel and serial
-runs with the same count and seed must be byte-identical.
+seed, and outputs are written in canonical topic order. Parallel and serial generation runs with the same count and seed must be byte-identical.
+The audit stage also supports `--workers 1` through `12`; its report records the worker
+count and topic scheduling plan. Audit findings are collected in manifest order for
+reproducible reports.
 
 ## Optional classical baseline
 
