@@ -294,6 +294,12 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 The engine and nearest-centroid baseline are implemented as standard-library Python tools. They produce structured synthetic records and synthetic-only classification metrics; they do not constitute deep-network training, real-data evaluation, or physical validation. Execution and tests remain NOT YET VERIFIED until recorded outputs exist.
 
 
+## Cross-Product Publication Track — six products
+
+- [Cross-Product Publication Track Registry v1.0](docs/q1-publication/PUI89_CROSS_PRODUCT_PUBLICATION_TRACK_REGISTRY_V1.0_20261220.md) — separate Track B with six product sub-tracks; one shared paper has one master ID and is cross-listed only where relevant. The Canonical 12 Topics remain unchanged.
+- [PUI89-XP-03 Prior-Art Review & Novelty Risk Register](docs/q1-publication/PUI89_XP03_PRIOR_ART_AND_NOVELTY_REVIEW_20261220.md) — records direct 2026 prior art for mmWave body shape, anthropometric measurement, body composition and synthetic RF generation; broad novelty claims rejected, narrower research gap remains HOLD.
+- **PUI89-XP-03:** Camera-Free Multimodal Human Physical Attribute Reconstruction; working research ID only, not a submitted or published paper. Direct product relevance is conditional, not automatically assigned to all six products.
+
 ## Camera-free multimodal human sensing — proposed research
 
 - [Camera-Free Multimodal Human Physical Attribute Reconstruction v0.1](docs/q1-publication/PUI89_CAMERA_FREE_MULTIMODAL_HUMAN_PHYSICAL_ATTRIBUTE_RECONSTRUCTION_V0.1.md) — proposed camera-free Wi-Fi CSI + mmWave + UWB research scope, synthetic ground-truth policy, baselines, ablations, privacy boundaries and publication gates.
