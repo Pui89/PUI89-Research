@@ -1,0 +1,15 @@
+{
+  "schema_version": "c01-scene-config/1.0",
+  "generation_enabled": false,
+  "founder_approval": {
+    "status": "NOT_APPROVED",
+    "approval_ref": null,
+    "note": "Do not change until the Founder approves observable visual definitions for G0-G3."
+  },
+  "profiles": {},
+  "nuisance_ranges": {},
+  "renderer": {
+    "status": "NOT_SELECTED",
+    "note": "Select only a free/local renderer after rights and dependency screening."
+  }
+}
