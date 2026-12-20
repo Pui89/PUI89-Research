@@ -232,6 +232,23 @@ def validate_topic_records(rows):
   if gt.get("status")=="UNKNOWN" and gt.get("value") is not None: errors.append(f"{p}:unknown_value_must_be_null")
   if gt.get("status")=="KNOWN" and not gt.get("source"): errors.append(f"{p}:known_gt_requires_source")
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
+  if c=="N02" and isinstance(row.get("inputs"),dict):
+   inputs=row["inputs"]
+   forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
+    "degradation_severity","fan_efficiency_factor","airflow_factor",
+    "simulator_true_temperature_c","thermal_model_residual_c"}
+   if forbidden_n02.intersection(inputs): errors.append(f"{p}:n02_simulator_oracle_leakage")
+   if inputs.get("temperature_sensor_fault") or inputs.get("temperature_sensor_stale"):
+    if gt.get("status")!="UNKNOWN": errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
+   if gt.get("status")=="KNOWN":
+    value=gt.get("value") or {}
+    telemetry=inputs.get("temperature_telemetry_c")
+    reference=inputs.get("healthy_reference_temperature_c")
+    residual=value.get("thermal_model_residual_c")
+    if telemetry is None or reference is None or not isinstance(residual,(int,float)):
+     errors.append(f"{p}:n02_known_record_missing_residual_inputs")
+    elif abs(residual-round(float(telemetry)-float(reference),4))>0.0002:
+     errors.append(f"{p}:n02_residual_inconsistent_with_observations")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
 def generate_topic_dataset(topic_code,count=100,seed=89):
