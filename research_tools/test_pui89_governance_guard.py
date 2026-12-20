@@ -45,6 +45,33 @@ class GuardTests(unittest.TestCase):
             with contextlib.redirect_stdout(out): code=main(["--root",str(root),"--skip-links","--evidence",str(p)])
             self.assertEqual(code,1); self.assertIn("test_command and test_result",out.getvalue())
 
+    def test_china_controlled_dataset_is_not_rejected_by_origin_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); make_repo(root); p=root/"dataset.json"
+            asset={"asset_id":"a","asset_type":"image","source_url":"https://example.org/data","provenance":"publisher","licence_id":"CC-BY-4.0","rights_evidence_url":"https://example.org/licence","sha256":"a"*64,"commercial_use":True,"ai_training":True,"privacy_review":"PASS","rights_status":"APPROVED","source_control_status":"CHINA_CONTROLLED"}
+            p.write_text(json.dumps({"assets":[asset]}),encoding="utf-8")
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out): code=main(["--root",str(root),"--skip-links","--dataset-manifest",str(p)])
+            self.assertEqual(code,0,out.getvalue())
+
+    def test_unknown_origin_dataset_is_not_rejected_by_origin_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); make_repo(root); p=root/"dataset.json"
+            asset={"asset_id":"a","asset_type":"video","source_url":"https://example.org/data","provenance":"publisher","licence_id":"CC-BY-4.0","rights_evidence_url":"https://example.org/licence","sha256":"b"*64,"commercial_use":True,"ai_training":True,"privacy_review":"PASS","rights_status":"APPROVED","source_control_status":"UNKNOWN"}
+            p.write_text(json.dumps({"assets":[asset]}),encoding="utf-8")
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out): code=main(["--root",str(root),"--skip-links","--dataset-manifest",str(p)])
+            self.assertEqual(code,0,out.getvalue())
+
+    def test_china_controlled_model_weights_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); make_repo(root); p=root/"dataset.json"
+            asset={"asset_id":"a","asset_type":"model_weights","source_url":"https://example.org/model","provenance":"publisher","licence_id":"CC-BY-4.0","rights_evidence_url":"https://example.org/licence","sha256":"c"*64,"commercial_use":True,"ai_training":True,"privacy_review":"PASS","rights_status":"APPROVED","source_control_status":"CHINA_CONTROLLED","china_origin_or_control":True}
+            p.write_text(json.dumps({"assets":[asset]}),encoding="utf-8")
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out): code=main(["--root",str(root),"--skip-links","--dataset-manifest",str(p)])
+            self.assertEqual(code,1)
+            self.assertIn("restricted technology origin/control must explicitly pass",out.getvalue())
     def test_dataset_without_ai_training_rights_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); make_repo(root); p=root/"dataset.json"
