@@ -183,46 +183,73 @@ def generate_all(
     return manifest
 
 
-def audit_existing(output_dir: Path) -> dict[str, Any]:
-    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, list[str]]:
+    topic, metadata, output_dir = task
     problems: list[str] = []
-    audited = 0
-    if set(manifest.get("topics", {})) != set(TOPIC_PRODUCTS):
+    path = Path(output_dir) / metadata["path"]
+    if not path.is_file():
+        return topic, 0, [f"{topic}:file_missing"]
+    payload = path.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != metadata["sha256_jsonl"]:
+        return topic, 0, [f"{topic}:sha256_mismatch"]
+    rows = [json.loads(line) for line in payload.decode("utf-8").splitlines() if line.strip()]
+    if len(rows) != metadata.get("record_count"):
+        problems.append(f"{topic}:record_count_mismatch")
+    structural = validate_topic_records(rows)
+    semantic = validate_semantic_records(rows)
+    if structural["status"] != "PASS":
+        problems.extend(f"{topic}:structural:{item}" for item in structural["errors"][:10])
+    if semantic["status"] != "PASS":
+        problems.extend(f"{topic}:semantic:{item}" for item in semantic["errors"][:10])
+    groups: dict[str, set[str]] = {}
+    split_counts = Counter()
+    for row in rows:
+        split = row.get("split")
+        split_counts[split] += 1
+        groups.setdefault(row["sequence_id"], set()).add(split)
+    if any(len(splits) != 1 for splits in groups.values()):
+        problems.append(f"{topic}:scenario_group_split_leakage")
+    if set(split_counts) != {"train", "validation", "test"}:
+        problems.append(f"{topic}:missing_or_invalid_split")
+    return topic, len(rows), problems
+
+
+def audit_existing(output_dir: Path, workers: int = 12) -> dict[str, Any]:
+    if workers < 1 or workers > len(TOPIC_PRODUCTS):
+        raise ValueError(f"workers must be between 1 and {len(TOPIC_PRODUCTS)}")
+    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+    topics = manifest.get("topics", {})
+    problems: list[str] = []
+    if not isinstance(topics, dict):
+        raise ValueError("manifest topics must be an object")
+    if set(topics) != set(TOPIC_PRODUCTS):
         problems.append("manifest_topic_registry_mismatch")
-    for topic, metadata in manifest.get("topics", {}).items():
-        path = output_dir / metadata["path"]
-        if not path.is_file():
-            problems.append(f"{topic}:file_missing")
-            continue
-        payload = path.read_bytes()
-        if hashlib.sha256(payload).hexdigest() != metadata["sha256_jsonl"]:
-            problems.append(f"{topic}:sha256_mismatch")
-            continue
-        rows = [json.loads(line) for line in payload.decode("utf-8").splitlines() if line.strip()]
-        audited += len(rows)
-        structural = validate_topic_records(rows)
-        semantic = validate_semantic_records(rows)
-        if len(rows) != metadata.get("record_count"):
-            problems.append(f"{topic}:record_count_mismatch")
-        if structural["status"] != "PASS":
-            problems.extend(f"{topic}:structural:{item}" for item in structural["errors"][:10])
-        if semantic["status"] != "PASS":
-            problems.extend(f"{topic}:semantic:{item}" for item in semantic["errors"][:10])
-        groups: dict[str, set[str]] = {}
-        split_counts = Counter()
-        for row in rows:
-            split = row.get("split")
-            split_counts[split] += 1
-            groups.setdefault(row["sequence_id"], set()).add(split)
-        if any(len(splits) != 1 for splits in groups.values()):
-            problems.append(f"{topic}:scenario_group_split_leakage")
-        if set(split_counts) != {"train", "validation", "test"}:
-            problems.append(f"{topic}:missing_or_invalid_split")
+    tasks = [(topic, metadata, str(output_dir.resolve()))
+             for topic, metadata in topics.items()]
+    if any(not isinstance(metadata, dict) for _, metadata, _ in tasks):
+        raise ValueError("manifest topic metadata must be objects")
+    if workers == 1:
+        results = map(_audit_topic_task, tasks)
+        executor = None
+    else:
+        executor = ProcessPoolExecutor(max_workers=workers)
+        results = executor.map(_audit_topic_task, tasks)
+    audited = 0
+    try:
+        for _, count, topic_problems in results:
+            audited += count
+            problems.extend(topic_problems)
+    finally:
+        if executor is not None:
+            executor.shutdown(wait=True, cancel_futures=True)
     return {
         "status": "PASS" if not problems else "FAIL",
         "topics_expected": len(TOPIC_PRODUCTS),
-        "topics_in_manifest": len(manifest.get("topics", {})),
+        "topics_in_manifest": len(topics),
         "records_audited": audited,
+        "parallel_workers": workers,
+        "parallel_plan": {"products": 6, "topics": 12, "topics_per_product": 2,
+                          "scheduling_unit": "topic"},
         "problems": problems,
         "training_authorized": False,
         "scope": "Artifact integrity, deterministic GT consistency and group split isolation only.",
@@ -239,13 +266,14 @@ def main() -> int:
     generate.add_argument("--output-dir", type=Path, default=Path("datasets/synthetic/pui89_12topic_v1"))
     audit = sub.add_parser("audit")
     audit.add_argument("--output-dir", type=Path, default=Path("datasets/synthetic/pui89_12topic_v1"))
+    audit.add_argument("--workers", type=int, default=12, help="parallel topic audit processes (1-12; default runs all 12 topics concurrently)")
     args = parser.parse_args()
     try:
         if args.command == "generate":
             result = generate_all(args.output_dir, args.count, args.seed, args.workers)
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0
-        result = audit_existing(args.output_dir)
+        result = audit_existing(args.output_dir, args.workers)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0 if result["status"] == "PASS" else 1
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
