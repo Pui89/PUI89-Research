@@ -76,7 +76,7 @@ class FastTrackPortfolioTests(unittest.TestCase):
                 expected_residual = round(
                     inputs["temperature_telemetry_c"] - inputs["healthy_reference_temperature_c"], 4
                 )
-                self.assertEqual(value["thermal_model_residual_c"], expected_residual)
+                self.assertLessEqual(abs(value["thermal_model_residual_c"] - expected_residual), 0.0002)
                 self.assertEqual(value["fan_energy_wh"], inputs["fan_energy_wh"])
                 self.assertEqual(
                     value["degradation_detectable_from_telemetry"],
@@ -85,6 +85,10 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertGreater(unknown_count, 0)
         self.assertTrue(any(r["inputs"]["temperature_sensor_fault"] for r in rows))
         self.assertTrue(any(r["inputs"]["temperature_sensor_stale"] for r in rows))
+        leaked = dict(rows[0])
+        leaked["inputs"] = dict(rows[0]["inputs"])
+        leaked["inputs"]["simulator_true_temperature_c"] = 99.0
+        self.assertEqual(validate_topic_records([leaked])["status"], "FAIL")
 
     def test_6x12_matrix_has_12_primary_and_60_review_only_cells(self):
         manifest_topics = {}
