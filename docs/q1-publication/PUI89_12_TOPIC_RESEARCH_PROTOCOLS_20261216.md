@@ -1,4 +1,4 @@
-# PUI89 — 11-topic Research Protocols
+# PUI89 — Research Protocols for the Canonical 12 Topics
 **Version:** 1.0  
 **Date:** 16 December 2026  
 **Portfolio:** 12 proposed research topics across six products; topic allocation is product-specific  
@@ -489,7 +489,7 @@ A simplified simulator may omit tyre dynamics, rider behaviour and road interact
 The order below maximizes reuse while preserving topic-specific validity.
 
 1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
-2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 wheel-terrain; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
+2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage-handling; N02 thermal-management; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
 3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
 4. **Classical/physics baselines:** run before pretrained model candidates.
 5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
@@ -510,7 +510,7 @@ Each topic generator should emit:
 - `metrics.json` and `failure_cases/` for evaluation.
 
 ## Portfolio status at document creation
-all 12 topic protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 11 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
+all 12 topic protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 12 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
 
 ## Publication readiness checklist (per topic)
 - [ ] Research question and operational target fixed.
@@ -535,3 +535,32 @@ The companion specifications define metric formulas and topic-specific test mapp
 **PIRB status:** DOCUMENTED / PROPOSED. Benchmark implementation, test execution and independent validation are NOT YET VERIFIED.
 
 See the eight PIRB documents linked in the repository README under “Physical Intelligence Reliability Benchmark (PIRB)”.
+
+
+## 9. Canonical 12-topic scope reconciliation — 2026-12-20
+
+The following registry is authoritative and supersedes conflicting legacy titles and scopes in Sections 2–7. Historical protocol text is retained for audit traceability only; it is not an active specification where it conflicts with this table.
+
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+### Mandatory corrections to legacy protocol interpretation
+- **N01:** luggage handling-event reconstruction. Remove wheel-terrain slip estimation from the active AI NOMAD N01 protocol.
+- **N02:** thermal-model-residual detection of cooling degradation and energy-aware control in mobile edge-AI luggage. This is PROPOSED / DOCUMENTED; novelty HOLD.
+- **S02:** physics-guided separation of terrain-induced vibration and robot anomalies; not balance-loss/recovery classification.
+- **H02:** sensor-fault-aware multimodal home-hazard detection and evidence assessment; not human-aware navigation.
+- **V02:** asynchronous multimodal vehicle-risk estimation with fault-aware abstention. The obsolete “ECHO-Safe” label is retired.
+- **C01/C02/S01/H01/V01/M01/M02:** use the exact canonical titles and boundaries in the table; legacy titles are descriptive history only.
+
+### N02 minimum protocol
+Generate thermal traces from declared thermal-network equations, known heat inputs, ambient boundary conditions, workload/power profiles and deterministic fault injection. Derive ground truth from simulator state and injected fault state—not model predictions. Compare calibrated thermal-model, residual-threshold and observer baselines. Independently vary fan degradation/stall, blocked airflow, workload, ambient temperature and sensor faults. Report residual error, fault precision/recall, diagnosis delay, uncertainty coverage and energy-temperature trade-offs. UNKNOWN is mandatory when evidence is insufficient. No human labels or pseudo-labels. Status remains PROPOSED / DOCUMENTED; no implementation, training, testing or physical validation claimed.
