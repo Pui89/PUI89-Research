@@ -71,6 +71,12 @@ class FastTrackPortfolioTests(unittest.TestCase):
                 self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
                 for row in rows:
                     self.assertTrue(forbidden.get(topic, set()).isdisjoint(row["inputs"]))
+                if forbidden.get(topic):
+                    leaked = dict(rows[0])
+                    leaked["inputs"] = dict(rows[0]["inputs"])
+                    leaked["inputs"][next(iter(forbidden[topic]))] = "INJECTED_ORACLE_FIELD"
+                    self.assertEqual(validate_topic_records([leaked])["status"], "FAIL")
+                    self.assertEqual(validate_semantic_records([leaked])["status"], "FAIL")
 
     def test_n02_hides_simulator_oracle_state_and_abstains_on_sensor_faults(self):
         rows = generate_topic_records("N02", count=1000, seed=8901)
