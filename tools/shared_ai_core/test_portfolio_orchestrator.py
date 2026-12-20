@@ -1,6 +1,6 @@
 import unittest
 import json
-from tools.shared_ai_core.portfolio_orchestrator import build_plan, evaluate_scalar_records, asset_ready, d7_ready
+from tools.shared_ai_core.portfolio_orchestrator import build_plan, evaluate_scalar_records, asset_ready, d7_ready, CANONICAL_TOPIC_CONTRACTS, TOPIC_CONTRACTS
 
 class PortfolioOrchestratorTests(unittest.TestCase):
     def test_fail_closed_without_assets_or_approval(self):
@@ -10,6 +10,22 @@ class PortfolioOrchestratorTests(unittest.TestCase):
         self.assertEqual(plan["workstreams"],1)
         self.assertEqual(plan["trainable_workstreams"],0)
         self.assertEqual(plan["rows"][0]["training_status"],"BLOCKED")
+
+    def test_all_canonical_topics_have_topic_specific_contracts(self):
+        self.assertEqual(set(CANONICAL_TOPIC_CONTRACTS),set(("C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02")))
+        self.assertEqual(CANONICAL_TOPIC_CONTRACTS["N02"]["family"],"thermal_residual_diagnosis_control")
+        self.assertEqual(CANONICAL_TOPIC_CONTRACTS["N01"]["family"],"luggage_handling_events")
+
+    def test_legacy_pipeline_ids_remain_generic_not_canonical_topics(self):
+        self.assertIn("P01",TOPIC_CONTRACTS)
+        self.assertNotIn("P01",CANONICAL_TOPIC_CONTRACTS)
+
+    def test_plan_uses_canonical_topic_contract(self):
+        registry={"workstreams":[{"workstream_id":"PR04-N02","product_id":"PR04","topic_id":"N02",
+          "model_adapter_status":"NONE","trainer_status":"NONE","weights_status":"NONE","model_candidate_status":"NONE"}]}
+        row=build_plan(registry)["rows"][0]
+        self.assertEqual(row["pipeline_family"],"thermal_residual_diagnosis_control")
+        self.assertEqual(row["topic_contract_kind"],"CANONICAL_RESEARCH_TOPIC")
 
     def test_d7_is_scoped_to_workstream(self):
         approval={"approval_id":"D7-1","approver":"Founder","approved_at_utc":"2026-12-13T00:00:00Z",
