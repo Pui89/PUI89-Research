@@ -37,7 +37,13 @@
         "reproducibility package with hashes/config/logs",
         "journal scope and quartile verified for submission year/category"
       ]
-    }
+    },
+    "manual_label_correction": false,
+    "ai_pseudo_labels": false,
+    "synthetic_data_generation": "TOPIC_SPECIFIC",
+    "automatic_ground_truth": "DETERMINISTIC_SIMULATOR_GEOMETRY_PHYSICS_SENSOR_MEASUREMENTS_OR_VERSIONED_RULES",
+    "unknown_when_unobservable": true,
+    "separate_synthetic_and_physical_ground_truth": true
   },
   "collision_controls": {
     "V01_vs_M01": "V01 forecasts general four-wheel road hazards and trajectories; M01 estimates rider-view local flood depth against road elevation.",

@@ -22,23 +22,23 @@ PRODUCTS: Tuple[str, ...] = (
     "Coconut Harvest AI", "PUI89 Sentinel", "AI HOME", "AI NOMAD",
     "PUI89 AI Global SUV", "PUI89 AI Step-Through Scooter",
 )
-TOPICS: Tuple[str, ...] = tuple(f"P{i:02d}" for i in range(1, 13))
+TOPICS: Tuple[str, ...] = ("C01", "C02", "S01", "S02", "H01", "H02", "N01", "N02", "V01", "V02", "M01", "M02")
 
 # Default family routing for every research topic. These are routing defaults,
 # not exclusions: cross-family evidence may be consumed by any workstream.
 TOPIC_FAMILY_ROUTING = {
-    "P01": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05"),
-    "P02": ("PF-02", "PF-01", "PF-04", "PF-05"),
-    "P03": ("PF-04", "PF-05", "PF-01"),
-    "P04": ("PF-04", "PF-05", "PF-06"),
-    "P05": ("PF-01", "PF-03", "PF-06"),
-    "P06": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
-    "P07": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
-    "P08": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
-    "P09": ("PF-03", "PF-06", "PF-04", "PF-05"),
-    "P10": ("PF-01", "PF-02", "PF-03", "PF-06"),
-    "P11": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
-    "P12": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "C01": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05"),
+    "C02": ("PF-02", "PF-01", "PF-04", "PF-05"),
+    "S01": ("PF-04", "PF-05", "PF-01"),
+    "S02": ("PF-04", "PF-05", "PF-06"),
+    "H01": ("PF-01", "PF-03", "PF-06"),
+    "H02": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "N01": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "N02": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "V01": ("PF-03", "PF-06", "PF-04", "PF-05"),
+    "V02": ("PF-01", "PF-02", "PF-03", "PF-06"),
+    "M01": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
+    "M02": ("PF-01", "PF-02", "PF-03", "PF-04", "PF-05", "PF-06"),
 }
 
 FUSION_LAYER = {
@@ -55,7 +55,7 @@ def validate_registry() -> None:
     if len(PRODUCTS) != 6 or len(TOPICS) != 12:
         raise ValueError("PUI89 scope must remain six products × twelve topics")
     if set(TOPIC_FAMILY_ROUTING) != set(TOPICS):
-        raise ValueError("Every P01-P12 topic must have a routing rule")
+        raise ValueError("Every C01-M02 topic must have a routing rule")
     if any(not set(route).issubset(set(ids)) for route in TOPIC_FAMILY_ROUTING.values()):
         raise ValueError("Topic routing references an unknown pipeline family")
     if set(FUSION_LAYER["consumes"]) != set(ids):
