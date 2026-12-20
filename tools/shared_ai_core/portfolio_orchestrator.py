@@ -25,6 +25,20 @@ TOPIC_CONTRACTS = {
  "P11": {"family":"data_integrity", "metrics":["provenance_completeness","duplicate_leakage_rate","split_leakage_rate"], "unit":"asset/sequence"},
  "P12": {"family":"system_outcomes", "metrics":["task_success_rate","latency_ms","failure_to_recover_rate"], "unit":"end-to-end task"},
 }
+CANONICAL_TOPIC_CONTRACTS = {
+ "C01":{"family":"appearance_classification","metrics":["macro_f1","balanced_accuracy","calibration","risk_coverage"],"unit":"coconut instance/view"},
+ "C02":{"family":"3d_localization","metrics":["centre_error_m","range_mae_m","interval_coverage"],"unit":"3D target"},
+ "S01":{"family":"terrain_traversability","metrics":["false_safe_rate","macro_f1","ece","risk_coverage"],"unit":"terrain patch/robot configuration"},
+ "S02":{"family":"vibration_source_attribution","metrics":["source_macro_f1","event_auprc","false_attribution_rate"],"unit":"vibration episode"},
+ "H01":{"family":"identity_free_occupancy","metrics":["occupancy_iou","privacy_leak_rate","cross_session_linkability"],"unit":"room/time window"},
+ "H02":{"family":"home_hazard_evidence","metrics":["hazard_auprc","false_safe_rate","unknown_coverage","risk_coverage"],"unit":"home hazard episode"},
+ "N01":{"family":"luggage_handling_events","metrics":["event_macro_f1","boundary_error_s","impact_exposure_error"],"unit":"luggage handling episode"},
+ "N02":{"family":"thermal_residual_diagnosis_control","metrics":["residual_auprc","diagnosis_delay_s","temperature_mae_c","fan_energy_wh","thermal_constraint_violations"],"unit":"thermal episode"},
+ "V01":{"family":"vehicle_road_water_hazards","metrics":["hazard_auprc","geometry_error","risk_coverage"],"unit":"vehicle scene"},
+ "V02":{"family":"asynchronous_vehicle_risk","metrics":["risk_auprc","false_safe_rate","abstention_coverage","event_time_error_ms"],"unit":"vehicle event"},
+ "M01":{"family":"rider_view_flood_depth","metrics":["depth_mae_mm","depth_rmse_mm","false_safe_rate","interval_coverage"],"unit":"road sample"},
+ "M02":{"family":"two_wheel_stability_fault_attribution","metrics":["anomaly_auprc","detection_lead_time_s","false_alarm_rate","risk_coverage"],"unit":"two-wheel episode"},
+}
 REQUIRED = ("d2_rights","d3_privacy","d4_integrity","d5_annotation","d6_split")
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -77,10 +91,10 @@ def build_plan(registry, assets=None, approvals=None, quarantine_root=None):
         if not ready_assets: blockers.append("no D2-D6 approved workstream asset")
         if not d7: blockers.append(d7_reason)
         if not model_ok: blockers.append("no approved adapter/trainer/model candidate")
-        contract=TOPIC_CONTRACTS.get(w.get("topic_id"),{})
+        topic_id=w.get("topic_id")\n        contract=CANONICAL_TOPIC_CONTRACTS.get(topic_id) or TOPIC_CONTRACTS.get(w.get("pipeline_contract_id") or w.get("legacy_pipeline_id") or topic_id,{})\n        contract_kind="CANONICAL_RESEARCH_TOPIC" if topic_id in CANONICAL_TOPIC_CONTRACTS else ("LEGACY_GENERIC_PIPELINE_ARCHETYPE" if topic_id in TOPIC_CONTRACTS else "UNMAPPED")
         rows.append({
           "workstream_id":wid,"product_id":w.get("product_id"),"topic_id":w.get("topic_id"),
-          "pipeline_family":contract.get("family","unmapped"),"evaluation_metrics":contract.get("metrics",[]),
+          "pipeline_family":contract.get("family","unmapped"),"evaluation_metrics":contract.get("metrics",[]),"topic_contract_kind":contract_kind,
           "candidate_asset_count":len(relevant),"D2_D6_ready_asset_count":len(ready_assets),
           "model_adapter_status":w.get("model_adapter_status"),"weights_status":w.get("weights_status"),"trainer_status":w.get("trainer_status"),
           "model_candidate_status":w.get("model_candidate_status"),"D7_status":"APPROVED" if d7 else "NOT_APPROVED",
@@ -89,7 +103,7 @@ def build_plan(registry, assets=None, approvals=None, quarantine_root=None):
           "blockers":blockers
         })
     return {"generated_at_utc":datetime.now(timezone.utc).isoformat(),"products":6,"topics":12,
-            "workstreams":len(rows),"trainable_workstreams":sum(r["training_status"]=="READY_FOR_EXECUTION" for r in rows),
+            "workstreams":len(rows),"canonical_topic_contracts":len(CANONICAL_TOPIC_CONTRACTS),"legacy_generic_pipeline_contracts":len(TOPIC_CONTRACTS),"trainable_workstreams":sum(r["training_status"]=="READY_FOR_EXECUTION" for r in rows),
             "real_training_started":False,"real_evaluation_started":False,"quarantine_root_supplied":bool(quarantine_root),"rows":rows}
 def _mean(xs): return sum(xs)/len(xs) if xs else None
 def evaluate_scalar_records(records, task):
