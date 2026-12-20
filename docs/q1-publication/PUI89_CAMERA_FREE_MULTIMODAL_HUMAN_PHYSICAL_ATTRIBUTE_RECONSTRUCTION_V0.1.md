@@ -71,6 +71,13 @@ The first software tranche is a **toy analytic signal proxy**, not a validated e
 
 Relevant prior art includes MM-Fi (NeurIPS 2023; multimodal wireless human sensing with Wi-Fi, mmWave and LiDAR), mmFree-Pose (visual-free mmWave pose dataset with instrument-derived motion-capture annotations), M4Human (CVPR 2026 accepted mmWave human-mesh benchmark with radar and MoCap annotations), and 2026 mmWave 3D pose-estimation work. These establish that camera-free wireless pose sensing and multimodal benchmarks already exist.
 
+Selected references:
+- Yang et al., **MM-Fi: Multi-Modal Non-Intrusive 4D Human Dataset for Versatile Wireless Sensing**, NeurIPS 2023 Datasets and Benchmarks: https://proceedings.neurips.cc/paper_files/paper/2023/hash/3baf7a39d07e9f4f1e258a412df94521-Abstract-Datasets_and_Benchmarks.html
+- **A High-Fidelity mmWave Radar Dataset for Privacy-Sensitive Human Pose Estimation (mmFree-Pose)**, Bioengineering 2025: https://www.mdpi.com/2306-5354/12/8/891
+- Fan et al., **M4Human: A Large-Scale Multimodal mmWave Radar Benchmark for Human Mesh Reconstruction**, CVPR 2026 accepted paper/project: https://fanjunqiao.github.io/M4Human-site/
+- Su et al., **PoseGraphNet: Pose prior and graph structure for 3D human pose estimation using mmWave radar**, Measurement, available 15 January 2026: https://doi.org/10.1016/j.measurement.2025.118851
+- Liu et al., **Human Pose Estimation Using Millimeter-Wave Radar: Prototype, Dataset, and Method**, Engineering, available online 7 October 2026: https://doi.org/10.1016/j.eng.2026.10.001
+
 Therefore, novelty is **not** claimed for camera-free sensing, Wi-Fi CSI pose estimation, mmWave pose estimation, or sensor fusion alone. A defensible contribution may require a carefully bounded combination of (a) geometry/physical-attribute reconstruction, (b) synthetic-only deterministic GT and explicit non-identifiability, (c) cross-modal fusion under RF domain shifts, and (d) calibrated abstention. This is a hypothesis requiring a claim-level literature and patent review.
 
 ## 9. Relationship to PUI89 portfolio
