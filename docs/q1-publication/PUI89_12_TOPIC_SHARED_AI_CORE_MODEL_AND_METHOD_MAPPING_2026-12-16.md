@@ -8,19 +8,20 @@
 
 PUI89 has six planned products and twelve research topics. Shared AI Core is common research infrastructure, not a seventh product. The twelve canonical topics are:
 
-| Product | Topic | Research focus |
+| Product | Topic | Canonical research focus |
 |---|---|---|
-| Coconut Harvest AI | C01 | Automatic coconut appearance-stage classification using visual and temporal features |
-| Coconut Harvest AI | C02 | Uncertainty-aware coconut detection, range estimation and robotic harvest-target localization |
-| PUI89 Sentinel | S01 | Automatic terrain perception and uncertainty-aware traversability assessment for quadruped inspection robots |
-| PUI89 Sentinel | S02 | Balance-loss prediction and recovery-state assessment |
-| AI HOME | H01 | Identity-free perception in common residential areas |
-| AI HOME | H02 | Uncertainty-aware human-aware indoor navigation and safe-hold |
-| AI NOMAD | N01 | Wheel-terrain interaction and slip estimation |
-| PUI89 AI Global SUV | V01 | Evidence-grounded uncertainty-aware multimodal temporal world modelling for road hazards |
-| PUI89 AI Global SUV | V02 | ECHO-Safe: evidence-conditioned self-challenging intelligence for reliable road-hazard warnings |
-| PUI89 AI Step-Through Scooter | M01 | Uncertainty-aware multimodal flood-hazard perception and water-depth estimation |
-| PUI89 AI Step-Through Scooter | M02 | Action-conditioned hybrid world models for predictive two-wheeler mobility |
+| Coconut Harvest AI | C01 | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| Coconut Harvest AI | C02 | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| PUI89 Sentinel | S01 | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| PUI89 Sentinel | S02 | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| AI HOME | H01 | Privacy-Preserving Identity-Free Occupancy Estimation |
+| AI HOME | H02 | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| AI NOMAD | N01 | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| AI NOMAD | N02 | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| PUI89 AI Global SUV | V01 | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| PUI89 AI Global SUV | V02 | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| AI Step-Through Scooter | M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| AI Step-Through Scooter | M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
 The same model may be evaluated in more than one topic only when its input/output contract and task are compatible. Reuse of code or pretrained features does not transfer labels, evidence, performance claims, or validation status between topics.
 
@@ -71,6 +72,8 @@ The following are candidates for screening, not an approved or installed invento
 Model approval requires an exact model and checkpoint identifier, publisher and origin/control review, license and commercial-use review, AI-training/adaptation permission where relevant, dependency review, checksum, hardware profile and local runtime test. A family name alone is not sufficient for approval.
 
 ## 4. Topic-by-topic methods and model mapping
+
+> **Canonical-scope correction (2026-12-20):** The table in Section 1 is authoritative. Older topic subsections below are legacy planning text and are superseded wherever their title, target, product, or scope conflicts with the canonical registry. In particular, AI NOMAD N01 is luggage handling-event reconstruction; N02 is thermal-model-residual cooling-degradation diagnosis and energy-aware control. Sentinel S02 is terrain-vibration/robot-anomaly separation; AI HOME H02 is multimodal home-hazard detection; SUV V02 is asynchronous multimodal vehicle-risk estimation with fault-aware abstention. The former V02 label “ECHO-Safe” is obsolete and must not be used.
 
 ### C01 — Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features
 
@@ -229,7 +232,7 @@ Model approval requires an exact model and checkpoint identifier, publisher and 
 
 **Novelty candidate:** uncertainty-triggered safe-hold with explicit separation between learned perception and deterministic safety constraints.
 
-### N01 — Wheel-Terrain Interaction and Slip Estimation
+### N01 — DEPRECATED LEGACY SCOPE: Wheel-Terrain Interaction and Slip Estimation
 
 **Research question:** Can wheel, body-motion and optional visual measurements estimate slip under changing terrain and payload?
 
@@ -307,7 +310,7 @@ Model approval requires an exact model and checkpoint identifier, publisher and 
 
 **Novelty candidate:** evidence-grounded temporal world modelling with explicit provenance and uncertainty. Output is advisory/warning only; no vehicle-control claim.
 
-### V02 — ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings
+### V02 — DEPRECATED LEGACY SCOPE: ECHO-Safe Evidence-Conditioned Warnings
 
 **Research question:** Can an evidence-checking layer reduce unsupported warnings by detecting missing, stale, contradictory or corrupted sensor evidence before issuing an alert?
 
@@ -476,3 +479,20 @@ China-origin or China-controlled models/weights, hardware, sensors, compute, clo
 ## 10. Research contribution statement
 
 The shared contribution is not merely combining many model names. It is a reproducible, zero-human-labeling research protocol that links deterministic/physics-grounded references, topic-specific model comparisons, uncertainty and abstention, counterfactual and cross-condition tests, compute-aware adaptation, and explicit claim boundaries. Each paper must establish its own literature gap, hypothesis, baseline superiority or new insight, statistical evidence and limitations before any Q1 publication claim.
+
+
+## 11. Current canonical N01 and N02 method addendum
+
+### N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
+- **Inputs:** synchronized IMU, orientation, contact/pressure, wheel/handling motion and optional camera-derived measurements; do not infer damage from impact alone.
+- **Synthetic references:** rigid-body pose/velocity, contact state, applied forces, payload and deterministic lift/tilt/pull-roll/set-down/impact event rules.
+- **Baselines:** threshold/event rules, IMU-only temporal model, multimodal fusion; evaluate event-boundary uncertainty and missing-modality behavior.
+- **Stress tests:** payload, orientation, contact surface, handling sequence, sensor bias/dropout/delay and unseen luggage configurations.
+
+### N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage
+- **Inputs:** temperature sensors, workload/power telemetry, ambient conditions and fan/airflow state.
+- **Synthetic references:** declared thermal-network equations, known heat inputs/boundary conditions, simulator state and deterministic injected cooling faults.
+- **Baselines:** calibrated thermal model, residual thresholds, observer-only diagnosis and energy-aware control comparison.
+- **Stress tests:** fan degradation/stall, blocked airflow, workload/ambient shifts, temperature-sensor bias/dropout and unseen device configurations.
+- **Metrics:** residual error, cooling-fault precision/recall, diagnosis delay, temperature prediction/uncertainty coverage and energy-temperature trade-off.
+- **Boundary:** no implementation, training, testing or physical validation is implied; novelty remains HOLD.
