@@ -235,7 +235,7 @@ The protocols in this section are the **only active topic specifications**. Titl
 4. Add fault-aware abstention and test whether it reduces unsupported risk estimates without concealing missed hazards.
 5. Use held-out combinations of timing and fault conditions.
 
-**Evaluation:** Risk classification/estimation error, calibration, risk-coverage, false-safe and false-alert rates, event-time alignment error and robustness to asynchronous faults. Retired “ECHO-Safe” wording is not an active topic name.
+**Evaluation:** Risk classification/estimation error, calibration, risk-coverage, false-safe and false-alert rates, event-time alignment error and robustness to asynchronous faults. The retired legacy V02 label is not an active topic name.
 
 ## 2.6 AI Step-Through Scooter
 
