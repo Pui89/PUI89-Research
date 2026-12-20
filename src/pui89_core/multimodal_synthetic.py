@@ -9,8 +9,6 @@ import hashlib
 import json
 import math
 import random
-import struct
-import zlib
 from pathlib import Path
 from typing import Any
 
@@ -34,7 +32,7 @@ SENSOR_CHANNELS = {
     "C01": {"rgb_mean": "normalized_intensity", "surface_hue": "degree", "surface_reflectance": "ratio"},
     "C02": {"left_camera_u": "pixel", "right_camera_u": "pixel", "depth": "metre", "disparity": "pixel"},
     "S01": {"imu_accel_z": "m/s2", "foot_contact_count": "count", "terrain_slope": "degree"},
-    "S02": {"chassis_accel_x": "m/s2", "chassis_accel_y": "m/s2", "chassis_accel_z": "m/s2", "motor_current": "ampere"},
+    "S02": {"imu_accel_z": "m/s2", "foot_contact_count": "count", "terrain_slope": "degree", "chassis_accel_x": "m/s2", "chassis_accel_y": "m/s2", "chassis_accel_z": "m/s2", "motor_current": "ampere"},
     "H01": {"pir_motion": "normalized_signal", "thermal_presence": "normalized_signal", "door_contact": "boolean"},
     "H02": {"water_leak": "boolean", "smoke": "normalized_signal", "temperature": "celsius", "current": "ampere", "humidity": "percent"},
     "N01": {"imu_accel_x": "m/s2", "imu_accel_y": "m/s2", "imu_accel_z": "m/s2", "angular_speed": "rad/s", "contact_impulse": "N s"},
@@ -92,6 +90,41 @@ def _object_pixel(topic: str, x: int, y: int, cx: int, cy: int) -> bool:
     # M02: scooter profile with two wheels and a handlebar.
     return (_inside_circle(x,y,cx-7,cy+6,4,4) or _inside_circle(x,y,cx+8,cy+6,4,4)
             or (cx-7<=x<=cx+8 and cy<=y<=cy+2) or (cx+5<=x<=cx+7 and cy-8<=y<=cy))
+
+
+def _frame_geometry(topic: str, frame: int, frames: int, scene: dict[str, Any]) -> tuple[int, int]:
+    cx = int(22 + 105 * (frame / max(1, frames - 1)) + scene["motion_phase"] * 8) % 145
+    cy = int(43 + scene["object_height"] * 24)
+    return cx, cy
+
+def _write_mask(path: Path, topic: str, frame: int, frames: int, scene: dict[str, Any]) -> dict[str, int]:
+    w, h = 160, 120
+    cx, cy = _frame_geometry(topic, frame, frames, scene)
+    mask = bytearray()
+    xs, ys = [], []
+    for y in range(h):
+        for x in range(w):
+            foreground = _object_pixel(topic, x, y, cx, cy)
+            mask.append(1 if foreground else 0)
+            if foreground:
+                xs.append(x)
+                ys.append(y)
+    path.write_bytes(f"P5\n{w} {h}\n255\n".encode("ascii") + mask)
+    if not xs:
+        return {"x_min": 0, "y_min": 0, "x_max": 0, "y_max": 0, "visible_pixels": 0}
+    return {"x_min": min(xs), "y_min": min(ys), "x_max": max(xs), "y_max": max(ys),
+            "visible_pixels": len(xs)}
+
+def _write_depth(path: Path, topic: str, frame: int, frames: int, scene: dict[str, Any]) -> None:
+    w, h = 160, 120
+    cx, cy = _frame_geometry(topic, frame, frames, scene)
+    object_depth = max(.1, float(scene["object_xyz_m"][2]))
+    pixels = bytearray()
+    for y in range(h):
+        for x in range(w):
+            d = object_depth if _object_pixel(topic, x, y, cx, cy) else 20.0
+            pixels.append(max(1, min(254, int(round(d / 20.0 * 254)))))
+    path.write_bytes(f"P5\n{w} {h}\n255\n".encode("ascii") + pixels)
 
 def _write_ppm(path: Path, topic: str, frame: int, frames: int, scene: dict[str, Any]) -> None:
     # Procedural RGB renderer. Temporal motion is deterministic and topic-coded.
@@ -204,7 +237,6 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
         raise ValueError(f"unsupported topic: {topic}")
     if count < 1 or frames_per_scene < 2 or frames_per_scene > 120:
         raise ValueError("count >=1 and frames_per_scene 2..120 required")
-    rng = random.Random(seed)
     root = output_dir / topic
     root.mkdir(parents=True, exist_ok=False)
     artifacts = []
@@ -224,11 +256,22 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
         }
         scene_dir = root / scene_id
         scene_dir.mkdir()
-        frame_paths = []
+        frame_paths, mask_paths, depth_paths, frame_ground_truth = [], [], [], []
         for frame in range(frames_per_scene):
             p = scene_dir / f"frame_{frame:04d}.ppm"
+            m = scene_dir / f"mask_{frame:04d}.pgm"
+            d = scene_dir / f"depth_{frame:04d}.pgm"
             _write_ppm(p, topic, frame, frames_per_scene, scene)
+            bbox = _write_mask(m, topic, frame, frames_per_scene, scene)
+            _write_depth(d, topic, frame, frames_per_scene, scene)
             frame_paths.append(p.relative_to(output_dir).as_posix())
+            mask_paths.append(m.relative_to(output_dir).as_posix())
+            depth_paths.append(d.relative_to(output_dir).as_posix())
+            frame_ground_truth.append({"frame_index": frame, "semantic_class_id": 1,
+                "semantic_class_name": f"{topic}_procedural_object", "bbox_xyxy": bbox,
+                "depth_m": round(float(scene["object_xyz_m"][2]), 4),
+                "source": "procedural_silhouette_function_and_scene_geometry",
+                "status": "KNOWN" if bbox["visible_pixels"] else "UNKNOWN"})
         mesh = scene_dir / "scene.obj"
         _write_obj(mesh, scene)
         sensors = scene_dir / "sensors.jsonl"
@@ -253,6 +296,8 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
         artifacts.append({
             "scene_id": scene_id, "owner_product": TOPIC_PRODUCTS[topic],
             "topic_code": topic, "scene_state": scene, "frames": frame_paths,
+            "segmentation_masks": mask_paths, "depth_maps": depth_paths,
+            "frame_ground_truth": frame_ground_truth,
             "mesh": mesh.relative_to(output_dir).as_posix(),
             "sensor_trace": sensors.relative_to(output_dir).as_posix(),
             "video": video,
@@ -305,7 +350,7 @@ def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
         "seed": seed, "product_count": 6, "topic_count": 12, "workstream_count": 72,
         "records_per_topic": count, "frames_per_scene": frames_per_scene,
         "execution": {"workers": min(workers,12), "parallel_topics": True},
-        "modalities": ["RGB_PPM_IMAGES", "TEMPORAL_FRAME_SEQUENCES", "WAVEFRONT_OBJ_GEOMETRY", "TOPIC_SPECIFIC_SENSOR_TRACES"],
+        "modalities": ["RGB_PPM_IMAGES", "TEMPORAL_FRAME_SEQUENCES", "PGM_SEMANTIC_MASKS", "PGM_DEPTH_PREVIEWS", "WAVEFRONT_OBJ_GEOMETRY", "TOPIC_SPECIFIC_SENSOR_TRACES"],
         "video_encoding": "OPTIONAL_FFMPEG; FRAME_SEQUENCE_RETAINED",
         "topics": topics, "product_evidence": product_evidence, "workstreams": workstreams,
         "label_policy": LABEL_POLICY,
@@ -317,6 +362,86 @@ def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
     (output_dir / "multimodal_manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False)+"\n", encoding="utf-8")
     return manifest
+
+
+def audit_portfolio(output_dir: Path) -> dict[str, Any]:
+    """Verify artifact inventory, modality files and product/topic isolation."""
+    output_dir = Path(output_dir)
+    manifest_path = output_dir / "multimodal_manifest.json"
+    problems: list[str] = []
+    if not manifest_path.is_file():
+        return {"status": "FAIL", "problems": ["manifest_missing"], "files_checked": 0}
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"status": "FAIL", "problems": [f"manifest_unreadable:{exc}"], "files_checked": 0}
+    checked = 0
+    inventory = manifest.get("files", [])
+    seen_paths: set[str] = set()
+    for item in inventory:
+        rel = item.get("path", "")
+        if not rel or rel in seen_paths or Path(rel).is_absolute() or ".." in Path(rel).parts:
+            problems.append(f"invalid_or_duplicate_path:{rel}")
+            continue
+        seen_paths.add(rel)
+        target = output_dir / rel
+        if not target.is_file():
+            problems.append(f"file_missing:{rel}")
+            continue
+        if target.stat().st_size != item.get("bytes"):
+            problems.append(f"byte_count_mismatch:{rel}")
+            continue
+        if _sha(target) != item.get("sha256"):
+            problems.append(f"sha256_mismatch:{rel}")
+            continue
+        checked += 1
+    topics = manifest.get("topics", {})
+    if set(topics) != set(TOPIC_PRODUCTS):
+        problems.append("topic_registry_mismatch")
+    if len(manifest.get("product_evidence", {})) != 6:
+        problems.append("product_registry_mismatch")
+    workstreams = manifest.get("workstreams", [])
+    if len(workstreams) != 72:
+        problems.append("workstream_count_mismatch")
+    if sum(x.get("lane") == "OWNER_EVIDENCE" for x in workstreams) != 12:
+        problems.append("owner_lane_count_mismatch")
+    if sum(x.get("lane") == "TRANSFER_REVIEW_HOLD" for x in workstreams) != 60:
+        problems.append("transfer_hold_count_mismatch")
+    for topic, data in topics.items():
+        owner = TOPIC_PRODUCTS.get(topic)
+        if data.get("owner_product") != owner:
+            problems.append(f"{topic}:owner_mismatch")
+        for scene in data.get("scenes", []):
+            if scene.get("owner_product") != owner or scene.get("topic_code") != topic:
+                problems.append(f"{topic}:scene_owner_mismatch")
+            for field in ("frames", "segmentation_masks", "depth_maps"):
+                paths = scene.get(field, [])
+                if len(paths) != data.get("frames_per_scene"):
+                    problems.append(f"{topic}:{scene.get('scene_id')}:{field}_count")
+                for rel in paths:
+                    if rel not in seen_paths:
+                        problems.append(f"{topic}:unindexed_artifact:{rel}")
+            sensor_path = scene.get("sensor_trace")
+            if sensor_path not in seen_paths:
+                problems.append(f"{topic}:sensor_trace_unindexed")
+            elif sensor_path:
+                try:
+                    rows = [json.loads(line) for line in (output_dir / sensor_path).read_text(encoding="utf-8").splitlines()]
+                    if len(rows) != data.get("frames_per_scene") or any(row.get("topic_code") != topic for row in rows):
+                        problems.append(f"{topic}:sensor_trace_schema_mismatch")
+                    if any(set(row.get("channels", {})) != set(row.get("channel_units", {})) for row in rows):
+                        problems.append(f"{topic}:sensor_units_mismatch")
+                except (OSError, json.JSONDecodeError):
+                    problems.append(f"{topic}:sensor_trace_unreadable")
+    if manifest.get("training_authorized") is not False:
+        problems.append("training_must_remain_unauthorized")
+    if manifest.get("physical_validation") != "NOT_PERFORMED":
+        problems.append("physical_validation_status_mismatch")
+    return {"status": "PASS" if not problems else "FAIL",
+            "topics_checked": len(topics), "products_checked": len(manifest.get("product_evidence", {})),
+            "workstreams_checked": len(workstreams), "files_checked": checked,
+            "problems": problems,
+            "scope": "File integrity, modality inventory, sensor schema and product/topic ownership only; no physical or simulator-fidelity validation."}
 
 def _worker(task: tuple) -> dict[str, Any]:
     return generate_topic_scene(*task)

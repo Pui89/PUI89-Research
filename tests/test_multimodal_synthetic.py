@@ -4,7 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from pui89_core.multimodal_synthetic import TOPIC_PRODUCTS, generate_portfolio
+from pui89_core.multimodal_synthetic import TOPIC_PRODUCTS, audit_portfolio, generate_portfolio
 
 def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp_path):
     out = tmp_path / "multi"
@@ -17,12 +17,29 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
         assert data["scene_count"] == 1
         scene = data["scenes"][0]
         assert len(scene["frames"]) == 3
+        assert len(scene["segmentation_masks"]) == 3
+        assert len(scene["depth_maps"]) == 3
+        assert len(scene["frame_ground_truth"]) == 3
         assert all((out / p).is_file() for p in scene["frames"])
+        assert all((out / p).is_file() for p in scene["segmentation_masks"])
+        assert all((out / p).is_file() for p in scene["depth_maps"])
+        for mask_path, depth_path, gt in zip(scene["segmentation_masks"], scene["depth_maps"], scene["frame_ground_truth"]):
+            mask = (out / mask_path).read_bytes()
+            depth = (out / depth_path).read_bytes()
+            assert mask.startswith(b"P5\n160 120\n255\n")
+            assert depth.startswith(b"P5\n160 120\n255\n")
+            assert len(mask.split(b"\n", 3)[3]) == 160 * 120
+            assert len(depth.split(b"\n", 3)[3]) == 160 * 120
+            assert gt["source"] == "procedural_silhouette_function_and_scene_geometry"
+            assert gt["status"] == "KNOWN"
+            assert gt["bbox_xyxy"]["visible_pixels"] > 0
         assert (out / scene["mesh"]).is_file()
         assert (out / scene["sensor_trace"]).is_file()
         rows = [json.loads(line) for line in (out / scene["sensor_trace"]).read_text().splitlines()]
         assert len(rows) == 3
         assert all(row["topic_code"] == topic for row in rows)
+        assert all(set(row["channels"]) == set(row["channel_units"]) for row in rows)
+        assert all(row["timestamp_s"] == round(i / 10.0, 3) for i, row in enumerate(rows))
         assert scene["owner_product"] == TOPIC_PRODUCTS[topic]
     for product, evidence in manifest["product_evidence"].items():
         assert len(evidence["owned_topics"]) == 2
@@ -31,6 +48,11 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
     assert sum(x["lane"] == "TRANSFER_REVIEW_HOLD" for x in manifest["workstreams"]) == 60
     assert manifest["training_authorized"] is False
     assert manifest["physical_validation"] == "NOT_PERFORMED"
+    audit = audit_portfolio(out)
+    assert audit["status"] == "PASS", audit["problems"]
+    assert audit["topics_checked"] == 12
+    assert audit["products_checked"] == 6
+    assert audit["workstreams_checked"] == 72
 
 def test_multimodal_generation_is_deterministic(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
