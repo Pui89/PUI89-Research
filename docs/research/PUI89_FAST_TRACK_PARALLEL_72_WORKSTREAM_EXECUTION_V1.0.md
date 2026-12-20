@@ -1,0 +1,67 @@
+# PUI89 Fast-Track Parallel Execution
+
+## Scope
+
+The coordinator covers the complete 6 products × 12 canonical topics = 72 workstreams.
+It creates one independently identifiable packet per product-topic pair and supports
+concurrent screening with a bounded worker pool.
+
+## Parallel lanes
+
+- **12 PRIMARY_FAST_TRACK packets:** the topic's owner-product combination proceeds
+  directly to parallel topic screening.
+- **60 ADAPTATION_GATE packets:** run an adaptation-compatibility screen in parallel,
+  but do not start product-specific implementation until applicability is explicitly
+  approved. This avoids treating every cross-product pairing as scientifically valid.
+- Any unspecified applicability is held for resolution.
+
+The current registry is expected to produce 12 primary and 60 adaptation-review packets.
+The coordinator validates the complete 72-pair matrix and reports lane counts.
+
+## Fast-track execution order
+
+1. **Parallel screening:** all 72 packets can be screened concurrently.
+2. **Rights and provenance:** verify commercial-use and AI-training rights, provenance,
+   privacy, and file-level SHA-256 before any dataset enters training.
+3. **Synthetic ground truth:** approve topic-specific deterministic/physics/simulator
+   ground-truth methods. No human annotation, manual correction, or AI pseudo-labels.
+4. **Wave 1:** video, segmentation, temporal processing.
+5. **Wave 2:** depth, LiDAR, ROS bag processing.
+6. **Wave 3:** sensor-fusion orchestration, timestamp alignment, calibration,
+   coordinate transforms, uncertainty and missing-sensor handling.
+7. **Training and independent validation:** only after all required gates pass.
+
+Waves define reusable pipeline priority. Independent workstreams progress in parallel;
+a blocked workstream does not stop unrelated screening.
+
+## Execution gates
+
+The coordinator requires all five approvals before a caller may mark a workstream
+eligible for execution:
+
+- rights_approved
+- provenance_verified
+- privacy_screened
+- dataset_hash_verified
+- ground_truth_method_approved
+
+The module reports gate state; it does not grant approvals. Missing approval is a block,
+not an inferred pass.
+
+## Run locally (Python standard library only)
+
+From the repository root:
+
+    python -m unittest discover -s tools/shared_ai_core/tests -p "test_fast_track_coordinator.py" -v
+
+To inspect a plan:
+
+    python -c "import json; from tools.shared_ai_core.fast_track_coordinator import build_execution_blueprint; p=json.load(open('tools/shared_ai_core/portfolio_12x6.json', encoding='utf-8')); print(json.dumps(build_execution_blueprint(p), indent=2))"
+
+## Evidence boundary
+
+IMPLEMENTED IN SOURCE means the coordinator and tests have been authored in this branch.
+Tests must be run before claiming PASS. The parallel callback runner executes only the
+caller-supplied screening function. It does not download datasets, run renderers, train
+models, start GitHub Actions, use paid services, or validate physical products. No dataset
+rights, training, Q1 novelty, scientific result, or physical-product performance is implied.
