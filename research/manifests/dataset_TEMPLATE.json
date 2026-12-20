@@ -1,0 +1,19 @@
+{
+  "asset_type": "dataset",
+  "name": "",
+  "version_or_revision": "",
+  "developer": "",
+  "origin_country": "",
+  "controlling_entity": "",
+  "license": "",
+  "commercial_use": false,
+  "ai_training_or_adaptation": false,
+  "sha256": "",
+  "sha256_verified": false,
+  "source_url": "",
+  "provenance_verified": false,
+  "privacy_review": "HOLD",
+  "reviewer": "",
+  "reviewed_utc": "",
+  "notes": "Dataset origin is not categorically excluded. Rights must be established at file level."
+}
