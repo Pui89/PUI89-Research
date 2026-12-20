@@ -9,6 +9,7 @@
 - [Tiny AI & Robotics Mode Registry](docs/PUI89_TINY_AI_ROBOTICS_MODE_REGISTRY_20261219.md) — capability modes for perception, temporal sensing, 3D, VLM, localisation, planning, action policies, bounded control and independent safety; includes Hugging Face model leads and a machine-readable registry. **Candidates only; no weights approved or downloaded.**
 - [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
 
+- [Unified Fast-Track Launcher — 72 workstream plan + 12-topic local CPU pipeline](docs/execution/PUI89_UNIFIED_FAST_TRACK_LAUNCHER_20261220.md) — one local command creates the 72-pair screening plan and runs all 12 topic generators with up to 12 CPU workers; synthetic classical fitting remains explicitly gated.
 - [Fast-Track Parallel Control Plane — 6 Products × 12 Topics](docs/execution/PUI89_FAST_TRACK_PARALLEL_6_PRODUCT_12_TOPIC_CONTROL_PLANE_20261220.md) — six product portfolios, twelve canonical topic work packages, four concurrent execution lanes, and a machine-readable ownership manifest. Plan generation does not claim experiments completed.
 - [Six-Product/Twelve-Topic Portfolio Manifest](research/pui89_6_product_12_topic_portfolio.json) · [Parallel Plan Validator](research_tools/pui89_parallel_portfolio.py).
 
