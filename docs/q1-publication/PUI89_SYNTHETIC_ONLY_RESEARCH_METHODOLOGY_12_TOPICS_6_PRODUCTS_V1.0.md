@@ -52,11 +52,11 @@ Keep rendered/model inputs separate from authoritative simulator-state/reference
 | P03 Privacy-preserving, identity-free indoor hazard perception | AI HOME | Procedural common-area rooms, non-identifiable occupancy proxies and hazards; scene-state occupancy/object geometry, visibility and privacy-mask coverage. | Occlusion, lighting, RGB/thermal mismatch and identity-leakage probes. No real-home privacy claim without separate tests. |
 | P04 Human-aware navigation and uncertainty-triggered safe-hold | AI HOME | Indoor maps, robot paths, moving occupancy proxies and uncertain sensors; simulator trajectories, separation, time-to-collision, clearance and deterministic safe-hold outcomes. | Sudden motion, blocked exits, sensor dropout and uncertain intent. No real human-robot safety claim. |
 | P05 Terrain/obstacle/slip-aware perception for quadruped locomotion | PUI89 Sentinel | Parametric terrain meshes, slopes, steps, loose surfaces, obstacles and simulated depth/IMU; surface geometry, friction parameter, contact and physics-simulator outcomes. | Terrain shift, noise, occlusion and payload changes. Simulation is not physical quadruped capability. |
-| P06 Dynamic stability, balance-loss prediction and safe-recovery assessment | PUI89 Sentinel | Rigid-body quadruped model, mass/CG variation, disturbances and simulated IMU/joint/contact; analytic pose/velocity, support polygon, contact, stability margin and deterministic recovery transitions. | Payload/CG shift, sensor delay, actuator limits and disturbance magnitude. No hardware recovery/safety claim. |
+| P06 (legacy mapping; superseded by S02 canonical scope) | PUI89 Sentinel | Rigid-body quadruped model, mass/CG variation, disturbances and simulated IMU/joint/contact; analytic pose/velocity, support polygon, contact, stability margin and deterministic recovery transitions. | Payload/CG shift, sensor delay, actuator limits and disturbance magnitude. No hardware recovery/safety claim. |
 | P07 Free-space geometry and traversability for compact four-wheel mobility | AI NOMAD | Suitcase-scale four-wheel robot, procedural maps, ramps, curbs, thresholds and clutter; occupancy/free-space, footprint clearance, slope, step dimensions and collision state. | Narrow passages, footprint changes, depth holes and map shift. Simulation does not establish real NOMAD mobility. |
-| P08 Wheel–terrain interaction and mobility-failure prediction | AI NOMAD | Wheel/ground contact simulation with mass, wheel radius, friction, compliance, slope and motor limits; slip ratio, wheel/ground speed, contact force, stall and immobilisation. | Friction/compliance shift, loading, sensor bias and motor limits. Keep distinct from quadruped foot-ground dynamics. |
+| P08 (deprecated AI NOMAD legacy scope; not a current canonical topic) | AI NOMAD | Wheel/ground contact simulation with mass, wheel radius, friction, compliance, slope and motor limits; slip ratio, wheel/ground speed, contact force, stall and immobilisation. | Friction/compliance shift, loading, sensor bias and motor limits. Keep distinct from quadruped foot-ground dynamics. |
 | P09 Evidence-grounded uncertainty-aware multimodal temporal world model for road hazards | PUI89 AI Global SUV | Procedural road/weather/hazard sequences with synthetic camera/range/vehicle-state inputs; simulator event timeline, actor/obstacle state, road geometry, relative motion and deterministic hazard transitions. | Weather shift, sensor disagreement, compound hazards and missing modalities. No real-road safety claim. |
-| P10 ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence | PUI89 AI Global SUV | Evidence bundles with generated supporting, contradicting, stale, missing and corrupted measurements; provenance, injected conflict flags and deterministic rule-based support/abstain outcomes. | Adversarial conflicts, temporal mismatch, source corruption and unsupported claims. Generator must not use the model under test to create references. |
+| P10 (legacy label retired; superseded by V02 canonical scope) | PUI89 AI Global SUV | Evidence bundles with generated supporting, contradicting, stale, missing and corrupted measurements; provenance, injected conflict flags and deterministic rule-based support/abstain outcomes. | Adversarial conflicts, temporal mismatch, source corruption and unsupported claims. Generator must not use the model under test to create references. |
 | P11 Uncertainty-aware flood-hazard perception and water-depth estimation for rider risk/advisory | PUI89 AI Step-Through Scooter | Procedural road profiles/water surfaces, camera pose, turbidity, light and virtual gauges; water-surface/road-bed geometry, gauge depth and analytic depth interval. | Refraction, visibility, calibration, road-bed uncertainty and sensor dropout. Image appearance alone is not water depth. |
 | P12 Action-conditioned hybrid world models for predictive two-wheeler mobility | PUI89 AI Step-Through Scooter | Two-wheeler dynamics simulation with actions, road friction/profile, speed, lean, braking and powertrain; state transitions, analytic kinematics, yaw/roll/acceleration and deterministic mobility/stability events. | Parameter uncertainty, tyre-friction shift, sensor delay, action extremes and model mismatch. No real-vehicle safety claim. |
 
@@ -100,3 +100,28 @@ Quartile is a journal/category/year classification, not a guarantee that an indi
 - Real-world validation and deployment readiness: NOT ESTABLISHED.
 
 Next engineering increment: add a common scenario manifest and per-topic deterministic generator adapters, starting with analytic geometry and sensor-state tasks. Tests must prove seed determinism, reference independence, units, boundary behavior, UNKNOWN propagation, split isolation and absence of a prediction-to-reference data path. Use approved local/CPU execution only; no paid compute, unapproved Actions or real-data intake in this synthetic-only increment.
+
+
+## 9. Canonical 12-topic mapping correction — 2026-12-20
+
+The P01–P12 taxonomy in the original design table is a legacy synthetic-workstream taxonomy, not the current canonical topic-ID registry. Use the following exact mapping for active research design and reporting:
+
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+### Required synthetic design for AI NOMAD
+- **N01 luggage handling events:** simulate luggage rigid-body motion, payload, orientation, contact surfaces and lift/tilt/pull-roll/set-down/impact sequences. Export event labels, event boundaries, pose/velocity and contact impulses from simulator state and deterministic rules. Impact exposure is not damage confirmation.
+- **N02 thermal cooling degradation:** simulate thermal networks with known heat inputs, ambient boundary conditions, workload/power profiles, fan/airflow states and injected cooling faults. Export temperature trajectories, thermal residuals, fault state and energy/control state from simulator state and deterministic equations. Test fan degradation/stall, blocked airflow, ambient/workload shifts and sensor faults.
+
+### Retired scope assignments
+The prior AI NOMAD P07/P08 wheel-terrain and mobility-failure concepts are not current N01 or N02. Prior SUV “ECHO-Safe” wording is not current V02. Prior Sentinel balance-loss and AI HOME navigation scopes are not current S02/H02. Retain these entries only as legacy provenance; do not train, evaluate or publish them as current canonical topics without a separately approved registry change.
