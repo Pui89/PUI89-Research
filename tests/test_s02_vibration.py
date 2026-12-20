@@ -89,3 +89,39 @@ def test_s02_distinct_episode_pairs_do_not_share_family_id():
     first = generate_s02_episode(42, 11)
     second = generate_s02_episode(42, 12)
     assert first["episode_family_id"] != second["episode_family_id"]
+
+
+def test_s02_dataset_audit_passes_for_generated_dataset():
+    from pui89_core.s02_vibration import audit_s02_dataset
+
+    dataset = generate_s02_dataset(80, 123)
+    report = audit_s02_dataset(dataset)
+    assert report["status"] == "PASS"
+    assert all(report["checks"].values())
+    assert report["scientific_validity_established"] is False
+    assert report["training_authorized"] is False
+
+
+def test_s02_dataset_audit_detects_tampered_record_hash():
+    from pui89_core.s02_vibration import audit_s02_dataset
+
+    dataset = generate_s02_dataset(20, 123)
+    dataset["records"][0]["inputs"]["measured_base_vertical_acceleration_mps2"][0] += 1
+    report = audit_s02_dataset(dataset)
+    assert report["status"] == "FAIL"
+    assert report["checks"]["sha256_matches"] is False
+
+
+def test_s02_dataset_audit_detects_counterfactual_family_split_leakage():
+    from pui89_core.s02_vibration import audit_s02_dataset
+
+    dataset = generate_s02_dataset(20, 123)
+    family = dataset["records"][0]["episode_family_id"]
+    dataset["records"][1]["episode_family_id"] = family
+    dataset["records"][1]["split"] = (
+        "test" if dataset["records"][0]["split"] != "test" else "train"
+    )
+    # The record mutation also invalidates the digest; the family check is
+    # independently asserted so leakage cannot hide behind hash validation.
+    report = audit_s02_dataset(dataset)
+    assert report["checks"]["family_split_consistent"] is False
