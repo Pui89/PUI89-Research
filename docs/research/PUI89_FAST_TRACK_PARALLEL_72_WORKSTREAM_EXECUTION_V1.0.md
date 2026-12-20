@@ -113,3 +113,23 @@ runner screens all 72 packets concurrently, keeps the 60 cross-product adaptatio
 their own review lane, and writes a deterministic-order JSON report atomically. It does
 not download data, verify external licence terms or file bytes, create labels, train, or
 validate physical products. The test suite is authored but must be run before claiming PASS.
+
+
+## Evidence-intake queue template
+
+Generate a structured evidence-intake queue for every product-topic pair:
+
+    python -m tools.shared_ai_core.prepare_fast_track_intake --output runs/pui89_fast_track/evidence_intake_queue.json
+
+The queue contains all 72 workstreams, carries each topic's declared scope and
+automatic-ground-truth strategy, and creates five evidence requests per workstream:
+rights, provenance, privacy, file-level SHA-256, and topic-specific ground-truth method.
+Each gate starts as NOT_REVIEWED with no approval and no evidence references.
+The 12 owner-product lanes enter evidence collection; the 60 cross-product lanes remain
+ADAPTATION_REVIEW_REQUIRED. The queue is a template, not evidence: it does not discover
+or download datasets, approve licences, verify file hashes, or authorize training.
+
+Tests:
+
+    python -m unittest tools.shared_ai_core.tests.test_prepare_fast_track_intake -v
+
