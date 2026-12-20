@@ -31,6 +31,9 @@ def preflight(root: Path) -> dict:
         return {"status": "FAIL", "problems": ["manifest_missing"],
                 "training_authorized": False, "training_performed": False}
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        return {"status": "FAIL", "problems": ["manifest_not_object"],
+                "training_authorized": False, "training_performed": False}
     topics = manifest.get("topics")
     if not isinstance(topics, dict) or set(topics) != set(EXPECTED_TARGETS):
         problems.append("canonical_12_topic_manifest_mismatch")
@@ -73,16 +76,19 @@ def preflight(root: Path) -> dict:
             if row.get("data_class") != "SYNTHETIC":
                 problems.append(f"{topic}:row_{index}_not_synthetic")
             gt = row.get("ground_truth")
-            if not isinstance(gt, dict) or gt.get("target") != target:
-                problems.append(f"{topic}:row_{index}_ground_truth_target_mismatch")
-            elif gt.get("status") == "UNKNOWN" and gt.get("value") is not None:
-                problems.append(f"{topic}:row_{index}_unknown_value_not_null")
-            elif gt.get("status") == "KNOWN" and (gt.get("value") is None or not gt.get("source")):
-                problems.append(f"{topic}:row_{index}_known_ground_truth_incomplete")
-            elif gt.get("status") not in {"KNOWN", "UNKNOWN"}:
-                problems.append(f"{topic}:row_{index}_invalid_ground_truth_status")
-            if gt.get("human_annotation") is not False or gt.get("pseudo_label") is not False:
-                problems.append(f"{topic}:row_{index}_forbidden_label_source")
+            if not isinstance(gt, dict):
+                problems.append(f"{topic}:row_{index}_ground_truth_not_object")
+            else:
+                if gt.get("target") != target:
+                    problems.append(f"{topic}:row_{index}_ground_truth_target_mismatch")
+                if gt.get("status") == "UNKNOWN" and gt.get("value") is not None:
+                    problems.append(f"{topic}:row_{index}_unknown_value_not_null")
+                elif gt.get("status") == "KNOWN" and (gt.get("value") is None or not gt.get("source")):
+                    problems.append(f"{topic}:row_{index}_known_ground_truth_incomplete")
+                elif gt.get("status") not in {"KNOWN", "UNKNOWN"}:
+                    problems.append(f"{topic}:row_{index}_invalid_ground_truth_status")
+                if gt.get("human_annotation") is not False or gt.get("pseudo_label") is not False:
+                    problems.append(f"{topic}:row_{index}_forbidden_label_source")
             split = row.get("split")
             if split not in {"train", "validation", "test"}:
                 problems.append(f"{topic}:row_{index}_invalid_split")
@@ -127,4 +133,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main)
