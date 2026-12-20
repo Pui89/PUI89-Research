@@ -199,3 +199,80 @@ def generate_s02_dataset(count: int = 256, seed: int = 8901) -> dict[str, Any]:
         "training_authorized": False,
         "evidence_status": "SYNTHETIC_SIGNAL_PILOT_NOT_PHYSICALLY_VALIDATED",
     }
+
+
+def audit_s02_dataset(dataset: dict[str, Any]) -> dict[str, Any]:
+    """Audit S02 dataset integrity and policy invariants without training a model.
+
+    Returns checks only; PASS means structural checks passed, not scientific
+    validity, simulator fidelity, rights clearance, or training authorization.
+    """
+    records = dataset.get("records")
+    checks: dict[str, bool] = {
+        "records_is_list": isinstance(records, list),
+        "record_count_matches": isinstance(records, list)
+        and dataset.get("record_count") == len(records),
+        "training_not_authorized": dataset.get("training_authorized") is False,
+        "topic_is_s02": dataset.get("topic_code") == "S02",
+    }
+    if not isinstance(records, list):
+        records = []
+
+    split_by_family: dict[str, str] = {}
+    family_consistent = True
+    schema_valid = True
+    leakage_free = True
+    unknown_policy_valid = True
+    for row in records:
+        if not isinstance(row, dict):
+            schema_valid = False
+            continue
+        inputs = row.get("inputs")
+        ground_truth = row.get("ground_truth")
+        if not isinstance(inputs, dict) or not isinstance(ground_truth, dict):
+            schema_valid = False
+            continue
+        family = row.get("episode_family_id")
+        split = row.get("split")
+        if not isinstance(family, str) or split not in ("train", "validation", "test"):
+            schema_valid = False
+        elif family in split_by_family and split_by_family[family] != split:
+            family_consistent = False
+        elif isinstance(family, str):
+            split_by_family[family] = split
+        latent = ground_truth.get("simulator_latent_truth_audit_only", {})
+        if not isinstance(latent, dict):
+            schema_valid = False
+        else:
+            forbidden = set(latent).intersection(inputs)
+            if forbidden:
+                leakage_free = False
+        status = ground_truth.get("status")
+        if status == "UNKNOWN" and ground_truth.get("value") is not None:
+            unknown_policy_valid = False
+        if status == "KNOWN" and ground_truth.get("value") is None:
+            unknown_policy_valid = False
+        if status not in ("KNOWN", "UNKNOWN"):
+            unknown_policy_valid = False
+
+    checks.update({
+        "schema_valid": schema_valid,
+        "family_split_consistent": family_consistent,
+        "latent_truth_not_exposed_as_inputs": leakage_free,
+        "unknown_policy_consistent": unknown_policy_valid,
+    })
+    canonical_jsonl = "".join(
+        json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\\n"
+        for row in records
+    ).encode("utf-8")
+    checks["sha256_matches"] = (
+        hashlib.sha256(canonical_jsonl).hexdigest() == dataset.get("sha256_jsonl")
+    )
+    return {
+        "topic_code": "S02",
+        "audit_scope": "STRUCTURAL_AND_POLICY_INVARIANTS_ONLY",
+        "checks": checks,
+        "status": "PASS" if all(checks.values()) else "FAIL",
+        "scientific_validity_established": False,
+        "training_authorized": False,
+    }
