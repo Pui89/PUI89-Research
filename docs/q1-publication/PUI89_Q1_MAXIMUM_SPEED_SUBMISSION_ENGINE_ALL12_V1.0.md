@@ -14,18 +14,18 @@ This is not evidence that novelty is proven, experiments have run, a journal is 
 
 | Topic | Contribution to test | Primary endpoint |
 |---|---|---|
-| C01 | Visual nuisance robustness, temporal consistency and abstention | Macro-F1 and selective risk |
-| C02 | Propagated detection/depth/calibration uncertainty for 3D localization | 3D centre error |
-| S01 | Robot/gait-conditioned traversability and false-safe control | False-safe rate |
-| S02 | Balance-loss forecasting separated from recovery-state estimation | Event recall at fixed false-alarm budget |
-| H01 | Identity-free perception and privacy-utility trade-off | Task utility under privacy-leakage ceiling |
-| H02 | Evidence-gated safe-hold separated from path planning | False-safe-go rate |
-| N01 | Physics-defined wheel slip under terrain/payload shift | Slip MAE/RMSE |
-| N02 | Route-segment mobility-failure prediction beyond slip estimation | Failure recall and lead time |
-| V01 | Multimodal temporal road-hazard world-state prediction | Hazard recall and warning lead time |
-| V02 | Evidence sufficiency and counterfactual challenge for warnings | Unsupported-alert rate at fixed recall floor |
-| M01 | Local road-referenced flood-depth estimation | Depth MAE/RMSE and false-safe rate |
-| M02 | Action-conditioned physics-residual world model with OOD envelope | Multi-horizon state RMSE |
+| C01 — Automatic Coconut Appearance-Group Classification under Visual Variations | Four observable exterior-appearance groups; visual nuisance robustness and UNKNOWN boundary | Macro-F1, selective risk and cross-domain group consistency |
+| C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | Occlusion-aware 3D target localization and uncertainty propagation | 3D localization error and reprojection residual |
+| S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | Robot/gait-conditioned terrain traversability within a declared operating envelope | False-safe risk and uncertainty calibration |
+| S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | Attribute terrain/contact excitation versus robot/system anomalies | Attribution macro-F1 and false-alarm rate |
+| H01 — Privacy-Preserving Identity-Free Occupancy Estimation | Identity-free occupancy with measurable privacy threat model | Occupancy utility under privacy-leakage ceiling |
+| H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment | Evidence assessment for supported hazard, supported no-hazard and UNKNOWN under sensor faults | False-safe and false-alarm rates |
+| N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data | Reconstruct handling events from synchronized inertial/contact telemetry | Event Macro-F1 and event-boundary error |
+| N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage | Detect cooling degradation against transient healthy thermal reference; evaluate energy-aware fan/load control | Fault recall/delay, thermal violations and energy use |
+| V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | Estimate road/water geometry and hazards under adverse visibility | Hazard recall and geometry/depth error |
+| V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | Event-time risk estimation with timestamp/fault-aware evidence abstention | Unsupported-alert rate at fixed recall floor |
+| M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | Rider-view metric water-depth estimation against local road geometry | Depth MAE/RMSE and false-safe risk |
+| M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | Detect two-wheel instability and separate road disturbance from sensor faults | Detection delay and false-alarm rate |
 
 The machine-readable dossier file is config/q1_topic_submission_dossiers.v1.json.
 
@@ -44,9 +44,9 @@ The machine-readable dossier file is config/q1_topic_submission_dossiers.v1.json
 
 - V01 predicts general road-hazard trajectories; M01 estimates rider-view water depth relative to local road elevation.
 - V01 predicts hazard state; V02 tests evidence sufficiency and unsupported-warning suppression using gate-on/off comparisons.
-- S01 predicts terrain traversability for a robot/gait; S02 forecasts robot balance-loss and recovery state.
-- N01 estimates continuous wheel slip; N02 predicts route-segment mobility failure and must show incremental value beyond N01.
-- H01 studies identity-free occupancy/privacy; H02 studies dynamic navigation conflict and safe-hold.
+- S01 predicts terrain traversability for a declared robot/gait; S02 attributes terrain-induced vibration versus robot/system anomalies.
+- N01 reconstructs luggage handling events; N02 detects thermal cooling degradation using model residuals and evaluates energy-aware control.
+- H01 studies identity-free occupancy/privacy; H02 assesses multimodal home-hazard evidence under sensor faults.
 
 The existing collision register is a design-level screen, not a completed systematic literature review. Each boundary must be checked against the closest published work before claiming novelty.
 
