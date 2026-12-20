@@ -31,7 +31,14 @@ def make_dataset(root):
         topics[code] = {"path": filename, "record_count": len(rows),
                         "sha256_jsonl": hashlib.sha256(payload).hexdigest()}
     (root / "manifest.json").write_text(json.dumps({
-        "topics": topics, "training_authorized": False
+        "topics": topics,
+        "training_authorized": False,
+        "label_policy": {
+            "human_annotation": False,
+            "manual_label_correction": False,
+            "ai_pseudo_labels": False,
+            "unsupported_ground_truth": "UNKNOWN",
+        },
     }), encoding="utf-8")
 
 
@@ -52,3 +59,64 @@ def test_preflight_fails_on_hash_tampering(tmp_path):
     report = preflight(data)
     assert report["status"] == "FAIL"
     assert "C01:sha256_mismatch" in report["problems"]
+
+
+
+def test_preflight_rejects_ai_pseudo_label_flag(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
+    payload = (data / "C01.jsonl").read_text(encoding="utf-8")
+    row = json.loads(payload.splitlines()[0])
+    row["ground_truth"]["ai_prediction_used_as_ground_truth"] = True
+    rows = [row] + [json.loads(line) for line in payload.splitlines()[1:]]
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
+    (data / "C01.jsonl").write_bytes(encoded)
+    manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
+    (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:row_0_forbidden_label_source" in report["problems"]
+
+
+def test_preflight_rejects_unknown_ground_truth_with_value(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
+    payload = (data / "C01.jsonl").read_text(encoding="utf-8")
+    rows = [json.loads(line) for line in payload.splitlines()]
+    rows[0]["ground_truth"]["status"] = "UNKNOWN"
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
+    (data / "C01.jsonl").write_bytes(encoded)
+    manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
+    (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:row_0_unknown_value_not_null" in report["problems"]
+
+
+def test_preflight_rejects_split_group_leakage(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
+    payload = (data / "C01.jsonl").read_text(encoding="utf-8")
+    rows = [json.loads(line) for line in payload.splitlines()]
+    rows[1]["sequence_id"] = rows[0]["sequence_id"]
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
+    (data / "C01.jsonl").write_bytes(encoded)
+    manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
+    (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:scenario_group_split_leakage" in report["problems"]
+
+
+def test_preflight_rejects_manifest_path_escape(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
+    manifest["topics"]["C01"]["path"] = "../C01.jsonl"
+    (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:unsafe_or_unexpected_path" in report["problems"]

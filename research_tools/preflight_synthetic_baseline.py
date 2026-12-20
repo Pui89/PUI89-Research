@@ -46,13 +46,20 @@ def preflight(root: Path) -> dict:
             problems.append(f"{topic}:manifest_entry_missing")
             continue
         relative = meta.get("path")
-        if not isinstance(relative, str) or Path(relative).is_absolute() or ".." in Path(relative).parts:
-            problems.append(f"{topic}:unsafe_or_missing_path")
+        if not isinstance(relative, str) or relative != f"{topic}.jsonl":
+            problems.append(f"{topic}:unsafe_or_unexpected_path")
             continue
+        root_resolved = root.resolve()
         path = root / relative
-        if not path.is_file():
+        try:
+            resolved_path = path.resolve(strict=True)
+        except OSError:
             problems.append(f"{topic}:dataset_file_missing")
             continue
+        if resolved_path.parent != root_resolved or not resolved_path.is_file():
+            problems.append(f"{topic}:path_escapes_dataset_directory")
+            continue
+        path = resolved_path
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != meta.get("sha256_jsonl"):
             problems.append(f"{topic}:sha256_mismatch")
@@ -87,7 +94,11 @@ def preflight(root: Path) -> dict:
                     problems.append(f"{topic}:row_{index}_known_ground_truth_incomplete")
                 elif gt.get("status") not in {"KNOWN", "UNKNOWN"}:
                     problems.append(f"{topic}:row_{index}_invalid_ground_truth_status")
-                if gt.get("human_annotation") is not False or gt.get("pseudo_label") is not False:
+                forbidden_flags = (
+                    "human_annotation", "manual_label_correction", "pseudo_label",
+                    "ai_prediction_used_as_ground_truth",
+                )
+                if any(gt.get(flag) is not False for flag in forbidden_flags):
                     problems.append(f"{topic}:row_{index}_forbidden_label_source")
             split = row.get("split")
             if split not in {"train", "validation", "test"}:
@@ -106,6 +117,17 @@ def preflight(root: Path) -> dict:
 
     if manifest.get("training_authorized") is not False:
         problems.append("manifest_training_gate_must_remain_false_during_preflight")
+    label_policy = manifest.get("label_policy")
+    required_policy = {
+        "human_annotation": False,
+        "manual_label_correction": False,
+        "ai_pseudo_labels": False,
+        "unsupported_ground_truth": "UNKNOWN",
+    }
+    if not isinstance(label_policy, dict) or any(
+        label_policy.get(key) != value for key, value in required_policy.items()
+    ):
+        problems.append("manifest_label_policy_mismatch")
 
     return {
         "status": "FAIL" if problems else "HOLD_TRAINING_NOT_AUTHORIZED",
