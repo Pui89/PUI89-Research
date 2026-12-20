@@ -1,4 +1,5 @@
 import copy, hashlib, pytest
+from pui89_core.synthetic_semantics import validate_semantic_records
 from pui89_core.topic_generators import TOPIC_PRODUCTS, build_manifest, canonical_jsonl, generate_topic_records, validate_topic_records
 
 def test_all_12_topics_generate_valid_records():
@@ -202,3 +203,51 @@ def test_S01_robot_conditioned_traversability_uses_declared_limits():
     x["step_height_m"]<=.18 and x["footprint_clearance_m"]>=.18 and
     x["friction_coefficient"]>=.35)
    assert gt["value"]==("traversable" if expected else "non_traversable")
+
+def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
+ forbidden = {
+  "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
+  "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2", "terrain_component_mps2",
+          "robot_anomaly_component_mps2", "sensor_noise_component_mps2", "terrain_event_indices",
+          "robot_fault_type", "terrain_type", "sensor_fault_injected"},
+  "H02": {"simulator_hazard_state"},
+  "N01": {"simulator_event_state", "peak_impact_exposure_index"},
+  "N02": {"simulator_thermal_resistance_k_per_w", "cooling_degradation_injected",
+          "degradation_severity", "fan_efficiency_factor", "airflow_factor",
+          "simulator_true_temperature_c", "thermal_model_residual_c"},
+  "V02": {"latent_hazard_score"},
+  "M02": {"surface_friction_true", "simulator_true_yaw_rate_rad_s", "sensor_fault_injected"},
+ }
+ for topic in TOPIC_PRODUCTS:
+  rows = generate_topic_records(topic, 1000, 8901)
+  assert validate_topic_records(rows)["status"] == "PASS", topic
+  assert validate_semantic_records(rows)["status"] == "PASS", topic
+  for row in rows:
+   assert forbidden.get(topic, set()).isdisjoint(row["inputs"]), topic
+  if forbidden.get(topic):
+   poisoned = copy.deepcopy(rows[0])
+   poisoned["inputs"][next(iter(forbidden[topic]))] = "INJECTED_ORACLE_FIELD"
+   assert validate_topic_records([poisoned])["status"] == "FAIL", topic
+   assert validate_semantic_records([poisoned])["status"] == "FAIL", topic
+
+
+def test_N02_semantic_residual_is_ground_truth_not_model_input():
+ rows = generate_topic_records("N02", 200, 20261221)
+ for row in rows:
+  x, gt = row["inputs"], row["ground_truth"]
+  assert "thermal_model_residual_c" not in x
+  if gt["status"] == "KNOWN":
+   residual = gt["value"]["thermal_model_residual_c"]
+   assert abs(residual - (x["temperature_telemetry_c"] - x["healthy_reference_temperature_c"])) <= .002
+  else:
+   assert gt["value"] is None
+
+
+def test_N01_and_M02_hidden_simulator_state_is_not_in_model_inputs():
+ for row in generate_topic_records("N01", 200, 20261221):
+  assert "simulator_event_state" not in row["inputs"]
+  assert "peak_impact_exposure_index" not in row["inputs"]
+ for row in generate_topic_records("M02", 200, 20261221):
+  assert "surface_friction_true" not in row["inputs"]
+  assert "simulator_true_yaw_rate_rad_s" not in row["inputs"]
+  assert "sensor_fault_injected" not in row["inputs"]
