@@ -30,3 +30,24 @@
 - **NOT YET VERIFIED / UNKNOWN:** หลักฐานไม่เพียงพอ ห้ามสรุป PASS
 
 ก่อนเผยแพร่งานวิจัยต้องตรวจ canonical scope สิทธิข้อมูล/โมเดล privacy threat model, SBOM การทดสอบข้อมูลผิดรูป/เซ็นเซอร์ขัดข้อง data leakage ความถูกต้องของข้อมูล safe failure/abstention และความเสี่ยงคงเหลือ
+
+## ความครอบคลุมการตรวจ persistence และการกู้คืนหลังแพตช์ (ครบทั้ง 12 Topics)
+
+การอัปเดตซอฟต์แวร์/โมเดล/ข้อมูล/การตั้งค่า ไม่ถือว่าเป็นการกู้คืนจนกว่าจะมีหลักฐานตรวจบัญชีและสิทธิ์ ช่องทางคงอยู่ การเปิดเผยข้อมูลลับ ระบบปลายทาง ความถูกต้อง และความปลอดภัยตามหัวข้อที่เกี่ยวข้อง หากไม่มีองค์ประกอบใดให้ระบุ NOT APPLICABLE พร้อมเหตุผล
+
+| Topic | หลักฐานการตรวจและกู้คืนหลังแพตช์ที่ต้องมี |
+|---|---|
+| C01 | กระทบบัญชีผู้ปฏิบัติงาน/บริการและสิทธิ์ data pipeline; เทียบ manifest, ground-truth generator และ model hash; ตรวจการส่งออกข้อมูลผิดปกติ; หมุนเวียน credentials; ยืนยันว่าการกู้คืนไม่ทำให้เครื่องเก็บเกี่ยวทำงานเอง |
+| C02 | ตรวจตัวตนกล้อง/depth, calibration และ coordinate frame; ตรวจ config/สิทธิ์ reconstruction; ตรวจการส่งออก point cloud; หมุนเวียน gateway/model-registry credentials; ยืนยันการแยกจาก actuator |
+| S01 | ตรวจบัญชี robot, teleoperation, ROS/middleware และ maintenance; ตรวจ node/service/key ใหม่และ locomotion config; เพิกถอน session/token; ยืนยัน emergency stop และ safe stationary state โดยไม่พึ่ง AI |
+| S02 | ตรวจตัวตน IMU/actuator telemetry, calibration และ firmware; ตรวจ baseline/diagnostic ที่ถูกแก้ไข; หมุนเวียน credentials; ยืนยันว่า anomaly output ข้าม motion limit หรือ safe stop ไม่ได้ |
+| H01 | ตรวจ household admin, paired devices, camera/sensor grants และ sessions; ตรวจการเข้าถึง/ส่งออก occupancy data; เพิกถอนอุปกรณ์/token ที่ไม่รู้จัก; คง camera privacy/pause และ retention/deletion settings |
+| H02 | ตรวจ sensor identity, alert-routing account และ config; ตรวจการเปลี่ยน threshold/การปิดกั้น alert; หมุนเวียน credentials; ยืนยัน alert fail-safe โดยไม่พึ่ง cloud เพียงอย่างเดียว |
+| N01 | ตรวจ pairing ของกระเป๋า/แอป, BLE/Wi-Fi identity, event-log access และ update keys; ตรวจการส่งออก travel/location data; เพิกถอน session แปลกปลอม; ยืนยันว่า credentials ที่กู้คืนไม่สามารถปลดล็อกหรือเคลื่อนย้ายกระเป๋า |
+| N02 | ตรวจ thermal calibration, firmware, controller config และ update signing; ตรวจ fan/thermal policy และ battery-management access; หมุนเวียน credentials; ยืนยัน battery/thermal cut-off อิสระ |
+| V01 | ตรวจ telematics, diagnostics, OTA และ service identities; ตรวจ gateway route, map/model/config changes และ data export; หมุนเวียน keys/certificates; ยืนยันว่า cloud/infotainment ไปถึง actuator ไม่ได้ |
+| V02 | ตรวจ sensor identity, time-sync/fusion config, diagnostic sessions และ gateway rules; เพิกถอน session เก่าหรือ replay ได้; หมุนเวียน credentials; ยืนยัน abstention และระบบ steering/braking/throttle อิสระ |
+| M01 | ตรวจ rider/device pairing และ diagnostics; ตรวจ camera/depth calibration และ firmware; ตรวจ location/route export; เพิกถอน token ที่ไม่รู้จัก; ให้ hazard estimate เป็นคำเตือนและผู้ขับขี่ยังคงควบคุม |
+| M02 | ตรวจ IMU/wheel-speed identity, calibration, firmware และ diagnostics; ตรวจ threshold stability ที่ถูกแก้; หมุนเวียน credentials; ยืนยันระบบเบรก/ขับเคลื่อนอิสระและ safe degraded mode |
+
+**เกณฑ์ปิดงานร่วม:** ระบุ asset/version และช่วงเวลาที่เสี่ยง; เก็บ audit evidence; เทียบบัญชี privileged กับทะเบียนอนุมัติ; ตรวจ persistence/configuration; ตัดสินใจหมุนเวียน/เพิกถอน secrets; ตรวจระบบปลายทาง; กู้คืนจากแหล่งที่เชื่อถือได้พร้อม hash; ตรวจ safety functions; มีผู้รับผิดชอบอนุมัติและบันทึก residual risk. Log ไม่ครบหรือพบบัญชี privileged ที่อธิบายไม่ได้ = CONDITIONAL/HOLD ไม่ใช่ PASS. การเพิ่มเอกสารนี้ไม่ทำให้หัวข้อใดเป็น IMPLEMENTED, TESTED หรือ VALIDATED โดยอัตโนมัติ
