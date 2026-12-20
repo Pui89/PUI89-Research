@@ -131,13 +131,12 @@ def main() -> int:
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         print(json.dumps({"status": "HOLD", "error": "output directory is not empty; choose a new run directory"}))
         return 2
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "fast_track_launch_manifest.json").write_text(
-        json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    # The delegated pipeline requires an empty output directory on entry.
+    # Write this launch manifest only after it has generated its own artifacts.
     completed = subprocess.run(command, cwd=ROOT, check=False)
     plan["execution"] = "FINISHED" if completed.returncode == 0 else "FAILED"
     plan["return_code"] = completed.returncode
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "fast_track_launch_manifest.json").write_text(
         json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
