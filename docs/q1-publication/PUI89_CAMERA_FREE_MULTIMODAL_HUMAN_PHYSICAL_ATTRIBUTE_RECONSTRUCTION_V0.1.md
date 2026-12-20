@@ -1,0 +1,105 @@
+# Camera-Free Multimodal Human Physical Attribute Reconstruction
+
+**PUI89 research proposal and synthetic prototype specification**  
+**Version:** 0.1 · **Date:** 20 December 2026  
+**Status:** PROPOSED / DOCUMENTED; synthetic generator implementation follows in a separate file. No training, sensor capture, physical validation, novelty clearance or publication readiness is claimed.
+
+## 1. Research objective
+
+Study whether synchronized, non-image radio-frequency observations can support estimates of anonymous human geometry and motion:
+
+- 3D body surface/shape descriptors and articulated pose;
+- height and selected body-dimension estimates;
+- movement trajectory, velocity and temporal event reconstruction;
+- exploratory mass/weight estimation, reported only as a low-confidence research target until independently validated.
+
+The system must not ingest RGB, depth-camera images, video, face data, voice, identity labels or persistent cross-session identifiers. It must not infer sex, gender identity, ethnicity, health diagnosis or other sensitive identity attributes. The output is an anonymous geometric/physical estimate with uncertainty, not identification.
+
+## 2. Sensor modalities
+
+1. **Wi-Fi CSI:** complex channel observations (amplitude/phase by subcarrier and time); sensitive to multipath, environment, device placement and hardware.
+2. **mmWave FMCW radar:** range-angle-Doppler observations or point clouds; supports spatial/motion evidence but has sparsity, multipath and occlusion limitations.
+3. **UWB radar/ranging:** range/time-of-flight or impulse-response features; supports distance and motion evidence, with resolution and hardware constraints.
+
+Sensor timestamps, coordinate frames, calibration, missingness and hardware provenance must be explicit. Fusion must be compared against each modality alone; no modality is assumed universally superior.
+
+## 3. Strict no-image / no-human-annotation policy
+
+- No camera, RGB, depth-camera image, video or image-derived pseudo-label is permitted as model input or ground truth.
+- No human annotation, manual label correction, expert-drawn skeletons, manual segmentation, pseudo-labels, or AI-generated labels.
+- Synthetic ground truth may come only from deterministic procedural geometry, simulator state, physics equations, sensor transforms, known trajectories and versioned rules.
+- Real-world physical measurements, if ever approved, must be a separate evidence track, instrument-derived, consented, rights-cleared and never silently mixed with synthetic GT.
+- Unsupported or unobservable attributes must be UNKNOWN / abstain.
+
+## 4. Ground-truth definitions and limitations
+
+| Target | Synthetic ground truth | Important limitation |
+|---|---|---|
+| Height | Known procedural body geometry in metres | Synthetic geometry does not prove real-person height accuracy |
+| Body shape | Parametric segment dimensions, surface/volume descriptors | Does not imply biological or medical interpretation |
+| Pose / motion | Known joint transforms, trajectory, velocity and time | Simulator dynamics may not represent natural human motion |
+| Weight / mass | Declared synthetic mass parameter and density assumptions | RF does not directly weigh a person; this is an exploratory, potentially non-identifiable inverse problem |
+| Sex / gender | **Not a target** | Not inferred from RF/body shape |
+
+Mass estimation must be gated behind identifiability experiments: compare models with and without height/body-shape priors, vary density and clothing/payload assumptions, test multiple people with near-identical geometry but different mass, and quantify when the signal cannot distinguish them. If the signal does not support mass, report UNKNOWN rather than a fabricated value.
+
+## 5. Research questions
+
+- RQ1: Which attributes are observable from Wi-Fi CSI, mmWave and UWB individually and jointly under controlled synthetic multipath, occlusion, orientation and sensor-placement changes?
+- RQ2: Does multimodal fusion improve height, shape and pose estimates over each single-modality baseline under identical splits?
+- RQ3: How does performance degrade under sensor dropout, clock drift, calibration error, multipath and out-of-distribution body geometry?
+- RQ4: Can the system detect non-identifiability and abstain, especially for mass estimation?
+- RQ5: Can synthetic-only training/evaluation support reproducible method development without image data or human annotation?
+
+## 6. Proposed pipeline
+
+Procedural body geometry + motion state → deterministic sensor-scene simulator → Wi-Fi CSI proxy / mmWave range-angle-Doppler proxy / UWB range proxy → timestamp and coordinate-frame validation → modality-specific baselines → late-fusion baseline → uncertainty and abstention → grouped evaluation → SHA-256 manifest.
+
+The first software tranche is a **toy analytic signal proxy**, not a validated electromagnetic solver, ray tracer, standards-compliant radar simulator or hardware driver. It is useful for schema, deterministic labels, leakage-safe splits and pipeline tests only. It must not be described as realistic RF physics.
+
+## 7. Baselines and evaluation
+
+**Baselines:** per-modality ridge/Random-Forest or nearest-centroid regressors/classifiers where dependencies are approved; geometry-only analytic baseline; late concatenation; modality ablations; constant/mean predictor.
+
+**Metrics:** height MAE/RMSE (cm), body-dimension MAE (cm), pose MPJPE (mm), trajectory error (m), velocity MAE (m/s), mass MAE/RMSE (kg) only after identifiability gate, calibration error, interval coverage, risk–coverage, abstention precision, and performance by orientation/range/occlusion/environment.
+
+**Splits:** group by generated subject identity and scene/session, never adjacent frames. Keep a locked test split. No leakage of subject geometry, scene seeds or repeated trajectories across splits. Report all random seeds and generator versions.
+
+**Ablations:** Wi-Fi only; mmWave only; UWB only; Wi-Fi+mmWave; Wi-Fi+UWB; mmWave+UWB; all modalities; no temporal context; no uncertainty/abstention; sensor dropout; multipath; calibration and clock perturbations.
+
+## 8. Existing research and novelty boundary
+
+Relevant prior art includes MM-Fi (NeurIPS 2023; multimodal wireless human sensing with Wi-Fi, mmWave and LiDAR), mmFree-Pose (visual-free mmWave pose dataset with instrument-derived motion-capture annotations), M4Human (CVPR 2026 accepted mmWave human-mesh benchmark with radar and MoCap annotations), and 2026 mmWave 3D pose-estimation work. These establish that camera-free wireless pose sensing and multimodal benchmarks already exist.
+
+Therefore, novelty is **not** claimed for camera-free sensing, Wi-Fi CSI pose estimation, mmWave pose estimation, or sensor fusion alone. A defensible contribution may require a carefully bounded combination of (a) geometry/physical-attribute reconstruction, (b) synthetic-only deterministic GT and explicit non-identifiability, (c) cross-modal fusion under RF domain shifts, and (d) calibrated abstention. This is a hypothesis requiring a claim-level literature and patent review.
+
+## 9. Relationship to PUI89 portfolio
+
+This is a **cross-product capability exploration**, not a seventh product and not an automatically approved thirteenth research topic. It must not silently change the canonical scope of any of the 12 topics.
+
+- **H01 — Privacy-Preserving Identity-Free Occupancy Estimation:** potential integration point for anonymous presence/occupancy only. Body-shape/height/mass reconstruction is outside H01's current canonical scope.
+- **H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment:** potential reuse of sensor-fault, contradiction and abstention methods; human attribute reconstruction is outside H02's current scope.
+- **S01/S02, V01/V02, M01/M02:** possible downstream use of anonymous presence, motion or risk evidence only after separate scope review and founder approval.
+- **C01/C02 and N01:** no direct scope fit established.
+
+A separate research workstream should be added to the registry only after explicit founder approval, novelty screening, privacy/legal review and an updated canonical scope decision.
+
+## 10. Data, hardware and rights gates
+
+- Zero-cost/local-first only; no paid APIs, paid cloud/GPU, paid services, purchases or Kaggle.
+- No China-origin or China-controlled hardware, sensors, compute, AI models/weights, cloud or platform dependencies under PUI89's current restrictions.
+- Third-party datasets, code and models require file-level commercial-use and AI-training rights, provenance, privacy review and SHA-256 verification before use.
+- No hardware procurement is authorized by this document.
+- No person-level data collection without informed consent, purpose limitation, data minimization, retention controls and applicable privacy review.
+
+## 11. Acceptance gates
+
+1. **G0 scope:** this document is proposal only; canonical 12-topic registry unchanged.
+2. **G1 literature/novelty:** claim-level prior-art and patent screening; currently HOLD.
+3. **G2 synthetic pipeline:** deterministic generator, schema, split leakage checks, manifest and unit tests.
+4. **G3 baseline:** modality-specific and fusion baselines; reproducible results.
+5. **G4 robustness:** multipath, occlusion, orientation, dropout, clock drift, calibration and OOD ablations.
+6. **G5 physical validation:** only with independently measured, consented, rights-cleared reference data and approved hardware.
+7. **G6 publication:** complete methods, results, limitations, reproducibility and journal/fee verification.
+
+**Current evidence status:** PROPOSED / DOCUMENTED. No trained model, measured accuracy, physical prototype, hardware test, novelty clearance or validated capability is claimed.
