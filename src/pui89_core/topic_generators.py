@@ -225,7 +225,8 @@ def validate_topic_records(rows):
   if row["data_class"]!="SYNTHETIC": errors.append(f"{p}:data_class_must_be_SYNTHETIC")
   gt=row["ground_truth"]
   if not isinstance(gt,dict): errors.append(f"{p}:ground_truth_not_object"); continue
-  if (gt.get("human_annotation") is not False or gt.get("manual_label_correction") is not False\n          or gt.get("pseudo_label") is not False): errors.append(f"{p}:label_policy_violation")
+  if (gt.get("human_annotation") is not False or gt.get("manual_label_correction") is not False
+          or gt.get("pseudo_label") is not False): errors.append(f"{p}:label_policy_violation")
   if gt.get("ai_prediction_used_as_ground_truth") is not False: errors.append(f"{p}:ai_prediction_gt_forbidden")
   if gt.get("status") not in {"KNOWN","UNKNOWN"}: errors.append(f"{p}:invalid_status")
   if gt.get("status")=="UNKNOWN" and gt.get("value") is not None: errors.append(f"{p}:unknown_value_must_be_null")
