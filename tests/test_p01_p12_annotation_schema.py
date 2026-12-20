@@ -1,33 +1,30 @@
-import importlib.util,json,pathlib,unittest
+import importlib.util, json, pathlib, tempfile, unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def load(path,name):
- s=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
-validator=load("tools/data_intake/validate_annotations.py","annotation_validator")
-SCHEMA=ROOT/"docs/ai-training/PUI89_P01_P12_ANNOTATION_SCHEMAS_V1.0.json"
-class P01P12SchemaTests(unittest.TestCase):
- def test_schema_loads_as_twelve_workstream_tasks(self):
-  schema=validator.load_schema(SCHEMA)
-  self.assertIn("P01",schema["tasks"]);self.assertIn("P12",schema["tasks"])
-  self.assertIn("coconut_four_stage_maturity",schema["tasks"])
- def test_common_provenance_is_required(self):
-  schema=validator.load_schema(SCHEMA)
-  row={"asset_id":"asset-1","task":"P01","label":"yellow"}
-  errors=validator.validate_record(row,schema,1)
-  self.assertIn("MISSING_PROVENANCE_FIELD",{e["code"] for e in errors})
- def test_p01_valid_with_provenance(self):
-  schema=validator.load_schema(SCHEMA)
-  row={"asset_id":"asset-1","task":"P01","label":"yellow","sample_id":"s1",
-       "product_id":"coconut-harvest-ai","workstream_id":"P01","source_asset_id":"asset-1",
-       "capture_group_id":"orchard-1-session-1","capture_timestamp":None,
-       "source_country":"Thailand","rights_record_id":"rights-1","annotation_version":"1.0.0",
-       "annotator_id":"ann-01","review_status":"single_review","uncertainty":0.1,"split":"train"}
-  self.assertEqual(validator.validate_record(row,schema,1),[])
- def test_p02_requires_calibration_reference(self):
-  schema=validator.load_schema(SCHEMA)
-  row={"asset_id":"asset-2","task":"P02","label":"bunch","sample_id":"s2",
-       "product_id":"coconut-harvest-ai","workstream_id":"P02","source_asset_id":"asset-2",
-       "capture_group_id":"orchard-1-session-2","capture_timestamp":"2026-12-12T00:00:00Z",
-       "source_country":"Thailand","rights_record_id":"rights-2","annotation_version":"1.0.0",
-       "annotator_id":"ann-01","review_status":"single_review","split":"train"}
-  self.assertIn("CALIBRATION_REFERENCE_REQUIRED",{e["code"] for e in validator.validate_record(row,schema,1)})
-if __name__=="__main__":unittest.main()
+    spec=importlib.util.spec_from_file_location(name,ROOT/path)
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module
+validator=load("tools/data_intake/validate_annotations.py","synthetic_gt_validator")
+SCHEMA=ROOT/"docs/ai-training/PUI89_CANONICAL_C01_M02_SYNTHETIC_GROUND_TRUTH_SCHEMA_V1.0.json"
+class CanonicalSyntheticGroundTruthTests(unittest.TestCase):
+    def test_schema_has_exactly_twelve_canonical_topics(self):
+        schema=validator.load_schema(SCHEMA)
+        self.assertEqual(tuple(x["topic_id"] for x in schema["topics"]),validator.ACTIVE_TOPICS)
+    def test_human_and_pseudo_label_fields_are_rejected(self):
+        schema=validator.load_schema(SCHEMA)
+        row={"topic_id":"C01","annotator_id":"human-1","pseudo_label":"green"}
+        codes={e["code"] for e in validator.validate_record(row,schema,1)}
+        self.assertIn("FORBIDDEN_LABEL_PROVENANCE_FIELD",codes)
+    def test_valid_synthetic_record_passes_structure(self):
+        schema=validator.load_schema(SCHEMA)
+        row={"sample_id":"s-001","topic_id":"C01","product_id":"coconut-harvest-ai",
+             "source_asset_sha256":"a"*64,"generator_or_simulator_version":"1.0.0","seed":7,
+             "capture_or_simulation_timestamp":"2026-12-20T00:00:00Z","coordinate_frame":"camera",
+             "units":"m","ground_truth_source":"deterministic_synthetic_scene_geometry",
+             "ground_truth_rule_version":"1.0.0","split":"train","label":"appearance_group_1"}
+        self.assertEqual(validator.validate_record(row,schema,1),[])
+    def test_unknown_requires_reason(self):
+        schema=validator.load_schema(SCHEMA)
+        row={"topic_id":"N02","label":"UNKNOWN"}
+        codes={e["code"] for e in validator.validate_record(row,schema,1)}
+        self.assertIn("UNKNOWN_REASON_REQUIRED",codes)
+if __name__=="__main__": unittest.main()
