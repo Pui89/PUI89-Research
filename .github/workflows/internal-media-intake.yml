@@ -31,12 +31,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download approved manifest assets
+        env:
+          MAX_TOTAL_MB: ${{ inputs.max_total_mb }}
+          MAX_FILE_MB: ${{ inputs.max_file_mb }}
         run: |
           python scripts/internal_media_intake.py \
             --manifest datasets/sources/internal_media_manifest.json \
             --out intake \
-            --max-total-mb "${{ inputs.max_total_mb }}" \
-            --max-file-mb "${{ inputs.max_file_mb }}"
+            --max-total-mb "$MAX_TOTAL_MB" \
+            --max-file-mb "$MAX_FILE_MB"
       - name: Upload research-only media and audit report
         if: always()
         uses: actions/upload-artifact@v4
