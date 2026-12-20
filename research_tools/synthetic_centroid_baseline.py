@@ -118,7 +118,11 @@ def fit_predict(rows, topic):
     target = TARGETS[topic]
     def label(row):
         value = row.get("ground_truth", {})
-        if target not in value:
+        # C01's generator intentionally stores the appearance-group label
+        # as a scalar string; other topic targets are fields in a dict.
+        if isinstance(value, str) and topic == "C01" and target == "appearance_group":
+            return value
+        if not isinstance(value, dict) or target not in value:
             raise ValueError(f"{topic}: missing ground-truth target {target}")
         return str(value[target])
     y_train = [label(row) for row in train]

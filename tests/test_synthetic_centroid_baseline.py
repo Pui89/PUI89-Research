@@ -61,3 +61,52 @@ def test_baseline_refuses_missing_manifest(tmp_path):
     )
     assert run.returncode != 0
     assert "missing dataset manifest" in run.stderr
+
+
+def test_c01_scalar_appearance_ground_truth_is_supported():
+    sys.path.insert(0, str(ROOT / "research_tools"))
+    import synthetic_centroid_baseline as baseline
+
+    rows = []
+    for split, idx, label in [
+        ("train", 0, "green-dominant"), ("train", 1, "green-dominant"),
+        ("train", 2, "brown-dominant"), ("train", 3, "brown-dominant"),
+        ("test", 4, "green-dominant"), ("test", 5, "brown-dominant"),
+    ]:
+        rows.append({
+            "topic_id": "C01", "sample_id": f"s{idx}",
+            "scenario_group_id": f"g{idx}", "split": split,
+            "features": {"appearance_signal": 0.0 if label == "green-dominant" else 1.0},
+            "ground_truth": label,
+            "ground_truth_provenance": {
+                "human_annotation": False, "manual_correction": False,
+                "ai_pseudo_label": False,
+            },
+            "evidence_class": "SYNTHETIC_ONLY", "physical_validated": False,
+        })
+    result = baseline.fit_predict(rows, "C01")
+    assert result["target"] == "appearance_group"
+    assert result["test_records"] == 2
+    assert result["accuracy"] == 1.0
+
+
+def test_baseline_rejects_forbidden_pseudo_labels():
+    sys.path.insert(0, str(ROOT / "research_tools"))
+    import synthetic_centroid_baseline as baseline
+
+    row = {
+        "topic_id": "C01", "sample_id": "bad", "scenario_group_id": "g",
+        "split": "train", "features": {"x": 1.0},
+        "ground_truth": "green-dominant",
+        "ground_truth_provenance": {
+            "human_annotation": False, "manual_correction": False,
+            "ai_pseudo_label": True,
+        },
+        "evidence_class": "SYNTHETIC_ONLY", "physical_validated": False,
+    }
+    try:
+        baseline.fit_predict([row], "C01")
+    except ValueError as exc:
+        assert "forbidden ground-truth source" in str(exc)
+    else:
+        raise AssertionError("baseline accepted a forbidden pseudo-label")
