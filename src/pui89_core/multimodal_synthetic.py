@@ -32,7 +32,7 @@ SENSOR_CHANNELS = {
     "C01": {"rgb_mean": "normalized_intensity", "surface_hue": "degree", "surface_reflectance": "ratio"},
     "C02": {"left_camera_u": "pixel", "right_camera_u": "pixel", "depth": "metre", "disparity": "pixel"},
     "S01": {"imu_accel_z": "m/s2", "foot_contact_count": "count", "terrain_slope": "degree"},
-    "S02": {"chassis_accel_x": "m/s2", "chassis_accel_y": "m/s2", "chassis_accel_z": "m/s2", "motor_current": "ampere"},
+    "S02": {"imu_accel_z": "m/s2", "foot_contact_count": "count", "terrain_slope": "degree", "chassis_accel_x": "m/s2", "chassis_accel_y": "m/s2", "chassis_accel_z": "m/s2", "motor_current": "ampere"},
     "H01": {"pir_motion": "normalized_signal", "thermal_presence": "normalized_signal", "door_contact": "boolean"},
     "H02": {"water_leak": "boolean", "smoke": "normalized_signal", "temperature": "celsius", "current": "ampere", "humidity": "percent"},
     "N01": {"imu_accel_x": "m/s2", "imu_accel_y": "m/s2", "imu_accel_z": "m/s2", "angular_speed": "rad/s", "contact_impulse": "N s"},
