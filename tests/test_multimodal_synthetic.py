@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -14,6 +15,7 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
     assert manifest["product_count"] == 6
     assert manifest["workstream_count"] == 72
     assert set(manifest["topics"]) == set(TOPIC_PRODUCTS)
+    mesh_hashes = set()
     for topic, data in manifest["topics"].items():
         assert data["scene_count"] == 1
         scene = data["scenes"][0]
@@ -40,6 +42,7 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
         vertices = [tuple(float(v) for v in line.split()[1:]) for line in mesh_lines if line.startswith("v ")]
         faces = [[int(v) for v in line.split()[1:]] for line in mesh_lines if line.startswith("f ")]
         assert mesh_lines[1] == f"o {topic}_scene"
+        mesh_hashes.add(hashlib.sha256(mesh_text.encode()).hexdigest())
         assert len(vertices) >= 8 and len(faces) > 0
         assert all(math.isfinite(v) for vertex in vertices for v in vertex)
         assert all(1 <= idx <= len(vertices) for face in faces for idx in face)
@@ -53,6 +56,7 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
         assert all(set(row["channels"]) == set(row["channel_units"]) for row in rows)
         assert all(row["timestamp_s"] == round(i / 10.0, 3) for i, row in enumerate(rows))
         assert scene["owner_product"] == TOPIC_PRODUCTS[topic]
+    assert len(mesh_hashes) == 12, "each topic must emit a distinct geometry profile"
     for product, evidence in manifest["product_evidence"].items():
         assert len(evidence["owned_topics"]) == 2
         assert evidence["cross_product_transfer"] == "HOLD_PRODUCT_SPECIFIC_VALIDATION_REQUIRED"
