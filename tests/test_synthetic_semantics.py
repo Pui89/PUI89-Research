@@ -38,3 +38,7 @@ def test_unknown_remains_null_and_is_not_promoted():
     row["ground_truth"]["status"] = "UNKNOWN"
     row["ground_truth"]["value"] = {"degradation_state": "healthy"}
     assert validate_semantic_records([row])["status"] == "FAIL"
+
+def test_semantic_audit_rejects_empty_and_non_object_datasets():
+    assert validate_semantic_records([])["status"] == "FAIL"
+    assert validate_semantic_records([None])["status"] == "FAIL"
