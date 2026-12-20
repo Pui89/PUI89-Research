@@ -57,6 +57,18 @@ class Ed25519SignatureTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             verify_payload(self.payload, self.public, self.signature)
 
+    def test_key_paths_must_be_distinct(self):
+        with self.assertRaisesRegex(ValueError, "paths must be different"):
+            generate_keypair(self.root / "same.pem", self.root / "same.pem")
+
+    def test_wrong_signature_length_is_rejected(self):
+        sign_payload(self.payload, self.private, self.signature)
+        envelope = json.loads(self.signature.read_text(encoding="utf-8"))
+        envelope["signature_base64"] = "AA=="
+        self.signature.write_text(json.dumps(envelope), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "exactly 64 bytes"):
+            verify_payload(self.payload, self.public, self.signature)
+
     def test_key_generation_refuses_overwrite(self):
         with self.assertRaises(FileExistsError):
             generate_keypair(self.private, self.public)
