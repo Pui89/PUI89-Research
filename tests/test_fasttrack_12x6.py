@@ -50,6 +50,28 @@ class FastTrackPortfolioTests(unittest.TestCase):
                     else:
                         self.assertTrue(gt.get("source"))
 
+    def test_all_topics_exclude_known_simulator_oracle_inputs(self):
+        forbidden = {
+            "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
+            "S02": {"terrain_component_simulator_mps2", "robot_component_simulator_mps2",
+                    "robot_anomaly_amplitude_mps2", "terrain_amplitude_mps2",
+                    "terrain_excitation_hz", "robot_fault_frequency_hz"},
+            "H02": {"simulator_hazard_state"},
+            "N01": {"simulator_event_state", "peak_impact_exposure_index"},
+            "N02": {"simulator_thermal_resistance_k_per_w", "cooling_degradation_injected",
+                    "degradation_severity", "fan_efficiency_factor", "airflow_factor",
+                    "simulator_true_temperature_c", "thermal_model_residual_c"},
+            "V02": {"latent_hazard_score"},
+            "M02": {"surface_friction_true", "simulator_true_yaw_rate_rad_s", "sensor_fault_injected"},
+        }
+        for topic in TOPIC_PRODUCTS:
+            with self.subTest(topic=topic):
+                rows = generate_topic_records(topic, count=1000, seed=8901)
+                self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+                self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+                for row in rows:
+                    self.assertTrue(forbidden.get(topic, set()).isdisjoint(row["inputs"]))
+
     def test_n02_hides_simulator_oracle_state_and_abstains_on_sensor_faults(self):
         rows = generate_topic_records("N02", count=1000, seed=8901)
         forbidden_inputs = {
