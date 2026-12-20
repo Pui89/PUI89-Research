@@ -1,0 +1,277 @@
+{
+  "schema_version": "pui89-12x6-workstream-registry/1.0",
+  "programme": {
+    "name": "PUI89 Fast-Track Parallel Research Programme",
+    "products": 6,
+    "topics": 12,
+    "execution_mode": "PARALLEL",
+    "evidence_policy": "PROPOSED_UNTIL_TESTED",
+    "budget_policy": "ZERO_COST_ONLY",
+    "human_annotation": false,
+    "pseudo_labels": false,
+    "manual_label_correction": false,
+    "synthetic_generation_enabled": false,
+    "physical_data_training_enabled": false
+  },
+  "products": [
+    {
+      "id": "C",
+      "name": "Coconut Harvest AI",
+      "topics": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "id": "S",
+      "name": "PUI89 Sentinel",
+      "topics": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "H",
+      "name": "AI HOME",
+      "topics": [
+        "H01",
+        "H02"
+      ]
+    },
+    {
+      "id": "N",
+      "name": "AI NOMAD",
+      "topics": [
+        "N01",
+        "N02"
+      ]
+    },
+    {
+      "id": "V",
+      "name": "PUI89 AI Global SUV",
+      "topics": [
+        "V01",
+        "V02"
+      ]
+    },
+    {
+      "id": "M",
+      "name": "AI Step-Through Scooter",
+      "topics": [
+        "M01",
+        "M02"
+      ]
+    }
+  ],
+  "shared_pipeline": [
+    "SPECIFY",
+    "SYNTHETIC_SCENE_OR_PHYSICS_MODEL",
+    "DETERMINISTIC_GROUND_TRUTH",
+    "INTEGRITY_AND_PLAUSIBILITY_AUDIT",
+    "GROUPED_SPLITS",
+    "BASELINES",
+    "ABLATIONS",
+    "INDEPENDENT_EVALUATION",
+    "REAL_DATA_TRANSFER_ONLY_AFTER_RIGHTS_APPROVAL"
+  ],
+  "common_ground_truth_rules": [
+    "ground truth must originate before model inference from simulator state, geometry, physics, direct sensor measurement, controlled fault injection or traceable metadata",
+    "unsupported or ambiguous state is UNKNOWN",
+    "AI predictions are never ground truth",
+    "synthetic, simulated, bench and physical evidence must remain separately identified"
+  ],
+  "topics": [
+    {
+      "id": "C01",
+      "product_id": "C",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "synthetic_strategy": "Parameterized coconut surface appearance and virtual-camera scenes; vary illumination, viewpoint, scale, background, texture and occlusion.",
+      "ground_truth": "Pre-render scene configuration assigns opaque appearance-group IDs G0-G3; taxonomy remains Founder-approval gated.",
+      "primary_metrics": [
+        "macro-F1",
+        "balanced_accuracy",
+        "per-group_recall",
+        "worst-nuisance-stratum_recall",
+        "counterfactual_consistency"
+      ],
+      "baseline": "class-prior and conventional colour/texture classifier",
+      "gate": "G0-G3 visual definitions require explicit Founder approval; generation disabled until approval."
+    },
+    {
+      "id": "C02",
+      "product_id": "C",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "synthetic_strategy": "Calibrated multi-view scenes with known coconut meshes, camera intrinsics/extrinsics, depth, occluders and controlled viewpoint coverage.",
+      "ground_truth": "Object mesh pose, 3D centre, dimensions, visibility and camera transforms exported directly from scene geometry.",
+      "primary_metrics": [
+        "3D_position_error",
+        "orientation_error",
+        "size_error",
+        "3D_IoU",
+        "visibility_stratified_recall"
+      ],
+      "baseline": "single-view geometric baseline and non-occlusion-aware detector",
+      "gate": "Geometry and camera calibration assumptions must be declared; no biological or harvest-readiness labels."
+    },
+    {
+      "id": "S01",
+      "product_id": "S",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+      "synthetic_strategy": "Quadruped-terrain simulation spanning material, slope, roughness, steps, loose surfaces, wetness and robot configuration.",
+      "ground_truth": "Terrain geometry/material parameters plus simulated contact, slip, support margin and robot state; traversability rule is pre-registered.",
+      "primary_metrics": [
+        "traversability_macro_F1",
+        "risk_calibration",
+        "Brier_score",
+        "selective_risk",
+        "worst_terrain_recall"
+      ],
+      "baseline": "geometry-only traversability and robot-state-only baseline",
+      "gate": "Simulation labels are not physical safety certification; physical transfer remains separate."
+    },
+    {
+      "id": "S02",
+      "product_id": "S",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+      "synthetic_strategy": "Rigid-body/contact dynamics with terrain excitation and independently injected robot faults across speed and payload conditions.",
+      "ground_truth": "Known simulated excitation source, robot fault injection state, IMU/contact measurements and dynamics residual provenance.",
+      "primary_metrics": [
+        "fault_macro_F1",
+        "false_alarm_rate",
+        "detection_delay",
+        "source_attribution_accuracy",
+        "OOD_abstention"
+      ],
+      "baseline": "threshold vibration detector and spectral-feature classifier",
+      "gate": "Fault classes and dynamics assumptions must be explicit; no real robot validation implied."
+    },
+    {
+      "id": "H01",
+      "product_id": "H",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
+      "synthetic_strategy": "Room geometry and anonymous moving-body occupancy scenes with occlusion, lighting, sensor placement and empty/home transitions.",
+      "ground_truth": "Simulator occupancy state and anonymous region/time occupancy; no face, identity or biometric labels.",
+      "primary_metrics": [
+        "occupancy_F1",
+        "occupancy_MAE",
+        "false_presence_rate",
+        "missed_presence_rate",
+        "privacy_leakage_audit"
+      ],
+      "baseline": "single-sensor threshold and geometry-only occupancy baseline",
+      "gate": "No identity inference or biometric processing; privacy threat model required."
+    },
+    {
+      "id": "H02",
+      "product_id": "H",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+      "synthetic_strategy": "Home scenes with controlled water, smoke/heat, electrical and intrusion-proxy events plus missing, biased, stuck and delayed sensors.",
+      "ground_truth": "Injected hazard state/time/location and exact sensor fault state from simulator and event log.",
+      "primary_metrics": [
+        "hazard_macro_F1",
+        "event_detection_delay",
+        "false_alarm_rate",
+        "fault_robustness",
+        "evidence_completeness"
+      ],
+      "baseline": "single-modality and naive sensor-fusion baselines",
+      "gate": "Research alerting only; no autonomous safety-critical actuation."
+    },
+    {
+      "id": "N01",
+      "product_id": "N",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+      "synthetic_strategy": "Rigid-body luggage motion with lift, carry, roll, drop-like impact and placement events; vary IMU, wheel and force sensor noise/timing.",
+      "ground_truth": "Event type and boundaries from scripted simulator state transitions; sensor timestamps and force/motion traces retained.",
+      "primary_metrics": [
+        "event_macro_F1",
+        "boundary_F1",
+        "temporal_IoU",
+        "sequence_edit_score",
+        "calibration_error"
+      ],
+      "baseline": "IMU threshold rules and single-stream temporal classifier",
+      "gate": "Event ontology and impact limits require explicit definition; no human labels."
+    },
+    {
+      "id": "N02",
+      "product_id": "N",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
+      "synthetic_strategy": "Lumped thermal/electrical model with ambient/load/power variation and controlled cooling degradation, fan and battery conditions.",
+      "ground_truth": "Known thermal parameters, injected degradation state, simulated temperatures, power and controller state.",
+      "primary_metrics": [
+        "degradation_detection_F1",
+        "temperature_prediction_MAE",
+        "energy_per_task",
+        "constraint_violation_rate",
+        "false_alarm_rate"
+      ],
+      "baseline": "temperature threshold and nominal thermal-model residual",
+      "gate": "Model assumptions and safe temperature/energy constraints must be pre-registered; no hardware claim."
+    },
+    {
+      "id": "V01",
+      "product_id": "V",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+      "synthetic_strategy": "Vehicle-camera scenes with road geometry, water surfaces/depth, obstacles, weather, glare, spray and visibility variation.",
+      "ground_truth": "Scene geometry, road boundaries, water-plane/depth geometry, obstacle poses and ego pose from simulator.",
+      "primary_metrics": [
+        "hazard_detection_AP",
+        "water_depth_MAE",
+        "road_boundary_error",
+        "adverse_condition_worst_group",
+        "calibration_error"
+      ],
+      "baseline": "image-only detector and geometry-only hazard baseline",
+      "gate": "Synthetic perception does not establish vehicle safety or wading capability."
+    },
+    {
+      "id": "V02",
+      "product_id": "V",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+      "synthetic_strategy": "Asynchronous camera/radar/IMU/vehicle-state streams with timestamp offsets, dropouts, bias, stale packets and controlled hazards.",
+      "ground_truth": "Synchronized simulator hazard state, sensor fault/time-offset metadata and risk-state rules.",
+      "primary_metrics": [
+        "risk_calibration",
+        "Brier_score",
+        "selective_risk",
+        "abstention_coverage",
+        "fault_detection_F1"
+      ],
+      "baseline": "late fusion without fault handling and single-sensor risk baseline",
+      "gate": "Risk output is research evidence only; no vehicle control authorization."
+    },
+    {
+      "id": "M01",
+      "product_id": "M",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+      "synthetic_strategy": "Rider-view camera geometry with road plane, water surface, known depth, wheel path, refraction/lighting and visibility perturbations.",
+      "ground_truth": "Known water/road geometry, camera pose and wheel-path intersection; hazard bands require pre-registered physical rationale.",
+      "primary_metrics": [
+        "water_depth_MAE",
+        "hazard_class_macro_F1",
+        "wheel_path_error",
+        "worst_visibility_error",
+        "uncertainty_calibration"
+      ],
+      "baseline": "visual appearance heuristic and geometric monocular baseline",
+      "gate": "No riding recommendation or safe-depth claim without physical validation."
+    },
+    {
+      "id": "M02",
+      "product_id": "M",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
+      "synthetic_strategy": "Two-wheel dynamics simulation across speed, lean, road friction, disturbances and injected IMU/wheel-speed faults.",
+      "ground_truth": "Known simulated vehicle state, stability margins, disturbance source and injected sensor-fault state.",
+      "primary_metrics": [
+        "anomaly_macro_F1",
+        "false_alarm_rate",
+        "detection_delay",
+        "fault_robustness",
+        "OOD_abstention"
+      ],
+      "baseline": "fixed IMU threshold and nominal-dynamics residual",
+      "gate": "Simulation does not prove rider safety or production control readiness."
+    }
+  ]
+}
