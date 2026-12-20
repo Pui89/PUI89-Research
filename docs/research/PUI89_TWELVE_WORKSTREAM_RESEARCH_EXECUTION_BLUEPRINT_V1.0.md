@@ -1,3 +1,54 @@
+# PUI89 Twelve-Topic Research Execution Blueprint — Canonical Registry
+
+**Version:** 2.0 | **Date:** 2026-12-20  
+**Status:** Research design only; no dataset, training, testing or validation is implied.
+
+**Naming authority:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`
+
+## Active canonical workstreams
+
+| ID | Product | Canonical topic | Synthetic data and automatic ground truth |
+|---|---|---|---|
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations | synthetic appearance attributes, material properties and controlled illumination |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | synthetic scene geometry, camera calibration and occlusion state |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | terrain geometry, robot footprint, gait/capability limits and simulator state |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | known terrain excitation, actuator/structural fault injection and simulated sensor measurements |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation | synthetic occupancy state and scene geometry without identity labels |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment | simulator hazard state, deterministic rules and injected sensor faults |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data | simulated event state, motion/contact geometry and sensor traces |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage | thermal-network physics, known heat inputs, ambient/workload state and simulated temperature/power measurements |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | synthetic road/water geometry, vehicle pose and controlled visibility/weather state |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | simulator event time, sensor timestamps, injected faults and deterministic risk state |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | synthetic road-reference geometry, water surface/depth and camera pose |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | two-wheel dynamics, road excitation, simulated vehicle state and injected IMU faults |
+
+## Research execution sequence
+
+1. Define topic-specific simulator variables, scene factors, physical equations and deterministic GT.
+2. Generate counterfactual synthetic scenarios with configuration hashes and fixed seeds.
+3. Validate physical plausibility, GT consistency, distribution coverage and leakage.
+4. Establish simple and strong baselines; predefine primary metrics, ablations and rejection criteria.
+5. Evaluate on independent grouped synthetic test sets with uncertainty and UNKNOWN handling.
+6. Only then screen real datasets for commercial/AI-training rights, provenance, privacy and SHA-256.
+7. Keep synthetic, simulated, bench and physical evidence separate.
+
+## N02 execution specification
+
+N02 is the AI NOMAD thermal-management research topic. Build a parameterized thermal-network simulator for the luggage compute enclosure and passive heat-sink/fan system. Vary ambient temperature, workload/power, fan command/speed, thermal resistance/capacitance and fault conditions independently. Use simulator state and physical equations to label cooling degradation, fan failure, sensor fault and normal ambient/workload variation. Compare residual thresholding, model-based observers and temporal residual learning. Report temperature error, fault classification, detection delay, energy, thermal constraint violations and calibrated UNKNOWN/abstention. Product safety thresholds require separate engineering validation.
+
+## Shared controls
+
+- No human annotation, manual correction or AI pseudo-labels.
+- AI predictions are never ground truth; unsupported state = UNKNOWN.
+- Preserve source provenance, simulator version, generator hash, random seed and grouped splits.
+- No claims of novelty PASS, real-world performance or product validation without evidence.
+
+---
+
+## Appendix A — Archived legacy P01–P12 blueprint
+
+The previous P01–P12 workstream map and its P07/P08 NOMAD wheel-terrain definitions are retained below for traceability only. They are not active specifications.
+
 # PUI89 Twelve-Workstream Research Execution Blueprint
 **Version:** 1.0 | **Date:** 2026-12-08 | **Status:** Research design proposal — not experimental evidence
 
