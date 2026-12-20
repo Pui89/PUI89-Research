@@ -19,8 +19,8 @@ A combination of known methods, uncertainty estimation, synthetic data or a new 
 | S02 | Quadruped fall prediction/control/recovery: [Sun et al. 2024](https://doi.org/10.1016/j.isatra.2024.05.039); [field fall-state prediction 2025](https://doi.org/10.6041/j.issn.1000-1298.2025.02.017) | Very high | Separate pre-fall forecast from post-fall recovery; define calibrated time-to-balance-loss under specified disturbances. |
 | H01 | Privacy-preserving ToF occupancy sensing: [Jeong & Park 2025](https://doi.org/10.4218/etrij.2025-0022); non-intrusive occupancy modelling [2024](https://doi.org/10.1016/j.buildenv.2024.111382) | High | Explicit residential threat model, identity/linkability leakage tests and privacy–utility frontier; “no face recognition” alone is insufficient. |
 | H02 | Uncertainty-aware social navigation [2026](https://doi.org/10.1016/j.neucom.2026.132702); human-aware navigation [2025](https://doi.org/10.1109/TCSS.2025.3627386) | High | Evidence-gated safe-hold when evidence is insufficient; measure false-safe-go, unnecessary-hold rate and latency. |
-| N01 | Outdoor IMU+encoder slip estimation [Nourizadeh et al. 2023](https://doi.org/10.1002/rob.22141); learned slip estimation/control [2024](https://doi.org/10.1016/j.isatra.2024.02.008) | Very high | Slip estimation itself is not novel; test transfer under payload, wheel and surface shifts with independent physics/sensor reference. |
-| N02 | Slip-dependent traversability [2024](https://doi.org/10.3389/frobt.2024.1320261); robot-dependent multimodal traversability [ICRA 2024](https://doi.org/10.1109/ICRA57147.2024.10609988) | High | Define physical route-segment mobility failure and prove incremental value beyond N01, geometry and robot-dependent baselines. |
+| N01 (deprecated legacy scope) | Outdoor IMU+encoder slip estimation [Nourizadeh et al. 2023](https://doi.org/10.1002/rob.22141); learned slip estimation/control [2024](https://doi.org/10.1016/j.isatra.2024.02.008) | Very high | Slip estimation itself is not novel; test transfer under payload, wheel and surface shifts with independent physics/sensor reference. |
+| N02 (deprecated legacy scope) | Slip-dependent traversability [2024](https://doi.org/10.3389/frobt.2024.1320261); robot-dependent multimodal traversability [ICRA 2024](https://doi.org/10.1109/ICRA57147.2024.10609988) | High | Define physical route-segment mobility failure and prove incremental value beyond N01, geometry and robot-dependent baselines. |
 | V01 | Multimodal driving hazard prediction [IEEE T-IV 2025](https://doi.org/10.1109/TIV.2024.3417353); video crash/near-crash prediction [2024](https://doi.org/10.1016/j.trc.2024.104794) | Very high | Define measurable world-state variables, forecast horizon and sensor evidence; compare with event/trajectory baselines. |
 | V02 | UQ/calibration/OOD review [2024](https://doi.org/10.3390/e26080634); conformal prediction and abstention [IEEE COINS 2025](https://ieeexplore.ieee.org/abstract/document/11125785) | Very high | Abstention/conformal prediction alone is not novel; test warning-level evidence sufficiency with counterfactual challenge cases and false-alert/recall trade-offs. |
 | M01 | Roadway flood depth from surveillance images [2026](https://doi.org/10.1016/j.rsase.2025.101827); roadway depth estimation [2024](https://doi.org/10.1117/12.3028126); multimodal flood mapping [2024](https://doi.org/10.1007/s43762-024-00123-3) | Very high | Narrow to rider-view/local road-reference metric depth with calibrated uncertainty; distinguish from water-level classes and car-scale normalization. |
@@ -48,10 +48,10 @@ ToF-based privacy-preserving, labeling-free occupancy counting already exists [J
 ### H02 — Human-Aware Indoor Navigation and Safe-Hold
 Uncertainty-aware social navigation [2026](https://doi.org/10.1016/j.neucom.2026.132702), human-aware comfort-space navigation [2025](https://doi.org/10.1109/TCSS.2025.3627386) and safe/social multi-agent navigation [2022](https://doi.org/10.1016/j.robot.2021.103979) are prior work. Candidate gap: a decision-level safe-hold gate that blocks movement when evidence is insufficient, evaluated with false-safe-go, hold coverage and latency.
 
-### N01 — Adaptive Wheel–Terrain Interaction
+### N01 — DEPRECATED LEGACY SCOPE: Adaptive Wheel–Terrain Interaction
 In-situ outdoor slip estimation using IMU and encoder is established [Nourizadeh et al.](https://doi.org/10.1002/rob.22141); learning-based slip estimation/control [Korayem et al.](https://doi.org/10.1016/j.isatra.2024.02.008) and slip-dependent traversability [Sakayori & Ishigami](https://doi.org/10.3389/frobt.2024.1320261) exist. Candidate gap: transfer across payload, tyre/wheel condition and surface shifts, with independent reference and calibrated uncertainty.
 
-### N02 — Traversability and Mobility-Failure Prediction
+### N02 — DEPRECATED LEGACY SCOPE: Traversability and Mobility-Failure Prediction
 Slip-dependent traversability [2024](https://doi.org/10.3389/frobt.2024.1320261), robot-dependent multimodal traversability [ICRA 2024](https://doi.org/10.1109/ICRA57147.2024.10609988) and quadruped trafficability anticipation [2024/25](https://doi.org/10.1002/rob.22292) are relevant. Candidate gap: physical route-segment failure probability for a compact four-wheel platform, with demonstrated incremental value beyond N01 slip and geometry.
 
 ### V01 — Temporal Road-Hazard World Modeling
@@ -136,3 +136,27 @@ Use the canonical titles below in all new material. Any older title in this docu
 | M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
 This correction changes taxonomy alignment only. It does not establish novelty, rights clearance, completed experiments, validation or Q1 acceptance.
+
+
+## 14. Binding canonical-scope correction — 2026-12-20
+
+This audit's earlier N01/N02 wheel-terrain collision analysis is **deprecated and must not be used as the current AI NOMAD topic definition or novelty assessment**. The canonical registry dated 2026-12-19 is the sole naming/scope authority:
+
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+### Correct AI NOMAD novelty status
+- **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data:** prior-art screening must focus on luggage handling-event recognition/reconstruction, inertial and contact sensing, event-boundary uncertainty, payload/orientation/contact-surface variation and multimodal fault handling. Earlier wheel-slip citations are not evidence for N01.
+- **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage:** prior-art screening must focus on thermal observers/RC models, residual-based cooling-fault diagnosis, fan/airflow degradation, workload/ambient-conditioned diagnosis and energy-aware thermal control. The previous traversability/mobility-failure entry is invalid for current N02.
+
+**N01 and N02 remain Novelty HOLD.** This correction is a scope repair, not a completed systematic literature review, claim-level patent search or novelty clearance. Existing N02 wheel-terrain citations and claims must be treated as deprecated historical content, not current supporting evidence. The same canonical registry governs S02, H02 and V02; legacy balance-loss, human-aware navigation and “ECHO-Safe” labels are not active scopes.
