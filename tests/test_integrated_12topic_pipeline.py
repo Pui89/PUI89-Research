@@ -66,3 +66,25 @@ def test_integrated_pipeline_rejects_too_small_dataset(tmp_path):
     result = run("generate", "--count", "119", "--output-dir", tmp_path / "small")
     assert result.returncode == 2
     assert "count must be >=120" in result.stderr
+
+
+
+def test_parallel_and_serial_generation_are_byte_identical(tmp_path):
+    serial, parallel = tmp_path / "serial", tmp_path / "parallel"
+    for output, workers in ((serial, 1), (parallel, 3)):
+        result = run("generate", "--count", "120", "--seed", "777",
+                     "--workers", str(workers), "--output-dir", output)
+        assert result.returncode == 0, result.stderr + result.stdout
+    for topic in ("C01", "C02", "S01", "S02", "H01", "H02",
+                  "N01", "N02", "V01", "V02", "M01", "M02"):
+        assert (serial / f"{topic}.jsonl").read_bytes() == (parallel / f"{topic}.jsonl").read_bytes()
+    serial_manifest = json.loads((serial / "manifest.json").read_text(encoding="utf-8"))
+    parallel_manifest = json.loads((parallel / "manifest.json").read_text(encoding="utf-8"))
+    assert serial_manifest == parallel_manifest
+
+
+def test_parallel_generation_rejects_invalid_worker_count(tmp_path):
+    result = run("generate", "--count", "120", "--workers", "13",
+                 "--output-dir", tmp_path / "invalid")
+    assert result.returncode == 2
+    assert "workers must be between 1 and 12" in result.stderr
