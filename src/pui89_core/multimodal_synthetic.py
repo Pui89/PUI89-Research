@@ -149,21 +149,129 @@ def _write_ppm(path: Path, topic: str, frame: int, frames: int, scene: dict[str,
             pixels.extend(c)
     path.write_bytes(f"P6\n{w} {h}\n255\n".encode("ascii") + pixels)
 
-def _write_obj(path: Path, scene: dict[str, Any]) -> None:
-    # Two deterministic cuboids: ground patch and scene object.
-    x, y, z = scene["object_xyz_m"]
-    sx, sy, sz = scene["object_size_m"]
-    verts = [
-        (-2, 0, -2), (2, 0, -2), (2, 0, 2), (-2, 0, 2),
-        (x-sx/2, y, z-sz/2), (x+sx/2, y, z-sz/2),
-        (x+sx/2, y+sy, z+sz/2), (x-sx/2, y+sy, z+sz/2),
-    ]
-    faces = [(1,2,3,4), (5,6,7,8), (1,5,8,4), (2,6,7,3),
-             (1,2,6,5), (4,3,7,8)]
-    lines = ["# PUI89 procedural geometry; metres; synthetic only", "o scene"]
+def _write_obj(path: Path, topic: str, scene: dict[str, Any]) -> None:
+    """Write a topic-specific procedural mesh in metres (visual proxy only)."""
+    verts: list[tuple[float, float, float]] = []
+    faces: list[tuple[int, ...]] = []
+
+    def box(cx: float, cy: float, cz: float, sx: float, sy: float, sz: float) -> None:
+        n = len(verts)
+        verts.extend([(cx-sx/2,cy-sy/2,cz-sz/2),(cx+sx/2,cy-sy/2,cz-sz/2),
+                      (cx+sx/2,cy+sy/2,cz-sz/2),(cx-sx/2,cy+sy/2,cz-sz/2),
+                      (cx-sx/2,cy-sy/2,cz+sz/2),(cx+sx/2,cy-sy/2,cz+sz/2),
+                      (cx+sx/2,cy+sy/2,cz+sz/2),(cx-sx/2,cy+sy/2,cz+sz/2)])
+        faces.extend([tuple(n+i for i in f) for f in
+                      ((1,2,3,4),(5,8,7,6),(1,5,6,2),(2,6,7,3),(3,7,8,4),(4,8,5,1))])
+
+    def ellipsoid(cx: float, cy: float, cz: float, rx: float, ry: float, rz: float,
+                  rings: int = 6, segments: int = 12) -> None:
+        n = len(verts)
+        for j in range(rings + 1):
+            phi = math.pi * j / rings
+            for i in range(segments):
+                theta = 2 * math.pi * i / segments
+                verts.append((cx + rx*math.sin(phi)*math.cos(theta),
+                              cy + ry*math.cos(phi),
+                              cz + rz*math.sin(phi)*math.sin(theta)))
+        for j in range(rings):
+            for i in range(segments):
+                a = n + j*segments + i
+                b = n + j*segments + (i+1)%segments
+                c = n + (j+1)*segments + (i+1)%segments
+                d = n + (j+1)*segments + i
+                faces.append((a+1,b+1,c+1,d+1))
+
+    def cylinder_y(cx: float, cy: float, cz: float, radius: float, width: float,
+                   segments: int = 12) -> None:
+        n = len(verts)
+        for yy in (cy-width/2, cy+width/2):
+            for i in range(segments):
+                a = 2*math.pi*i/segments
+                verts.append((cx+radius*math.cos(a), yy, cz+radius*math.sin(a)))
+        for i in range(segments):
+            j = (i+1)%segments
+            faces.append((n+i+1,n+j+1,n+segments+j+1,n+segments+i+1))
+        faces.append(tuple(n+i+1 for i in range(segments)))
+        faces.append(tuple(n+segments+i+1 for i in reversed(range(segments))))
+
+    x, y, z = map(float, scene["object_xyz_m"])
+    sx, sy, sz = map(float, scene["object_size_m"])
+    # Ground reference plane. Topic objects are built from distinct primitives.
+    box(0.0, -0.025, 0.0, 4.0, 0.05, 4.0)
+    if topic == "C01":
+        ellipsoid(x, y+sy/2, z, sx/2, sy/2, sz/2)  # coconut
+    elif topic == "C02":
+        ellipsoid(x, y+sy/2, z, sx/3, sy/3, sz/3)  # localization target
+        box(x-0.45, y+0.65, z, 0.08, 1.3, 0.08)  # left camera mast
+        box(x+0.45, y+0.65, z, 0.08, 1.3, 0.08)  # right camera mast
+    elif topic == "S01":
+        ellipsoid(x, y+sy/3, z, sx/2, sy/3, sz/2, rings=4, segments=9)  # rock
+    elif topic == "S02":
+        box(x, y+sy/2, z, sx, sy*0.35, sz)  # robot chassis
+        for wx in (-sx*0.38, sx*0.38):
+            for wz in (-sz*0.38, sz*0.38):
+                cylinder_y(x+wx, y+0.12, z+wz, 0.13, 0.08)  # suspension wheels
+    elif topic == "H01":
+        box(x-sx/2, y+1.0, z, 0.08, 2.0, 0.12)
+        box(x+sx/2, y+1.0, z, 0.08, 2.0, 0.12)
+        box(x, y+2.0, z, sx+0.16, 0.08, 0.12)  # doorway frame
+        ellipsoid(x, y+0.85, z+0.2, 0.16, 0.35, 0.12)  # anonymous occupancy proxy
+    elif topic == "H02":
+        ellipsoid(x, y+sy/2, z, sx*0.35, sy*0.55, sz*0.35)  # droplet
+        box(x, y+0.015, z, sx*1.8, 0.03, sz*1.8)  # shallow puddle plane
+    elif topic == "N01":
+        box(x, y+sy/2, z, sx, sy, sz)  # luggage shell
+        box(x, y+sy+0.18, z, sx*0.42, 0.06, 0.06)  # handle grip
+        box(x-sx*0.18, y+sy+0.09, z, 0.05, 0.18, 0.05)
+        box(x+sx*0.18, y+sy+0.09, z, 0.05, 0.18, 0.05)
+    elif topic == "N02":
+        box(x, y+sy/2, z, sx, sy, sz)  # thermal electronics enclosure
+        cylinder_y(x, y+sy/2, z+sz/2+0.02, min(sx,sy)*0.22, 0.04)  # fan rotor proxy
+    elif topic == "V01":
+        box(x, y+sy*0.45, z, sx*1.5, sy*0.55, sz)  # SUV body
+        box(x, y+sy*0.82, z-sz*0.08, sx*0.78, sy*0.42, sz*0.72)  # cabin
+        for wx in (-sx*0.48, sx*0.48):
+            for wz in (-sz*0.42, sz*0.42):
+                cylinder_y(x+wx, y+0.16, z+wz, 0.22, 0.12)
+    elif topic == "V02":
+        box(x, y+0.015, z, 3.2, 0.03, 4.0)  # road surface
+        for lane_x in (-0.55, 0.55):
+            for lane_z in (-1.2, 0.0, 1.2):
+                box(x+lane_x, y+0.04, z+lane_z, 0.035, 0.02, 0.45)
+        box(x, y+0.35, z+0.6, 0.8, 0.55, 1.3)  # detected vehicle proxy
+    elif topic == "M01":
+        box(x, y+0.01, z, 3.0, 0.02, 4.0)  # road/flood plane
+        box(x+1.25, y+0.12, z, 0.08, 0.24, 4.0)  # road edge marker
+        box(x, y+0.06, z, 2.6, 0.08, 1.0)  # water-depth slab proxy
+    else:  # M02 scooter
+        cylinder_y(x-0.42, y+0.22, z, 0.22, 0.10)
+        cylinder_y(x+0.42, y+0.22, z, 0.22, 0.10)
+        box(x, y+0.43, z, 0.92, 0.10, 0.12)  # step-through frame
+        box(x+0.28, y+0.78, z, 0.07, 0.72, 0.07)  # steering stem
+        box(x+0.28, y+1.15, z, 0.52, 0.05, 0.06)  # handlebar
+
+    lines = ["# PUI89 topic-specific procedural geometry; metres; synthetic proxy only",
+             f"o {topic}_scene"]
     lines += [f"v {a:.6f} {b:.6f} {c:.6f}" for a,b,c in verts]
     lines += ["f " + " ".join(map(str, face)) for face in faces]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+SENSOR_MODEL_METADATA = {
+    "C01": {"model": "appearance_reflectance_proxy", "equations": ["I=clamp(I0+epsilon_I,0,1)", "hue=(87*latent_state+epsilon_h) mod 360"], "calibrated": False},
+    "C02": {"model": "pinhole_stereo_proxy", "equations": ["disparity=focal_baseline/depth", "depth=focal_baseline/disparity+epsilon_z"], "calibrated": False},
+    "S01": {"model": "terrain_contact_imu_proxy", "equations": ["a_z=g+A*sin(2*pi*f*t)+epsilon_a", "slope=30*latent_state+epsilon_s"], "calibrated": False},
+    "S02": {"model": "chassis_vibration_current_proxy", "equations": ["a_axis=A_axis*sin(2*pi*f*t)+epsilon_a", "current=I_idle+k*latent_state+epsilon_I"], "calibrated": False},
+    "H01": {"model": "identity_free_presence_event_proxy", "equations": ["pir=clamp(latent_state+epsilon,0,1)", "thermal=clamp(0.9*latent_state+epsilon,0,1)"], "calibrated": False},
+    "H02": {"model": "environment_hazard_proxy", "equations": ["temperature=22+38*latent_state+epsilon_T", "humidity=35+55*latent_state+epsilon_H", "leak=(latent_state>0.8)"], "calibrated": False},
+    "N01": {"model": "luggage_impact_imu_proxy", "equations": ["a_z=g+3*latent_state+epsilon_a", "impulse=8*latent_state at impact frame"], "calibrated": False},
+    "N02": {"model": "lumped_thermal_fan_proxy", "equations": ["T=T0+25*latent_state+0.2*t_index+epsilon_T", "rpm=max(0,(T-40)*110)", "P=max(0,(T-40)*0.04)"], "calibrated": False},
+    "V01": {"model": "vehicle_range_wading_proxy", "equations": ["range=z+epsilon_r", "water_depth=350*latent_state+epsilon_w"], "calibrated": False},
+    "V02": {"model": "multisensor_risk_timing_proxy", "equations": ["risk=clamp(latent_state+epsilon_r,0,1)", "timestamp_age=0.003*frame_index"], "calibrated": False},
+    "M01": {"model": "scooter_flood_visibility_proxy", "equations": ["water_depth=300*latent_state+epsilon_w", "visibility=clamp(1-0.5*latent_state+epsilon_v,0,1)"], "calibrated": False},
+    "M02": {"model": "scooter_dynamics_friction_proxy", "equations": ["yaw=0.2*latent_state+epsilon_y", "friction=max(0.05,1-0.6*latent_state+epsilon_mu)"], "calibrated": False},
+}
+
 
 def _sensor_trace(topic: str, rng: random.Random, scene: dict[str, Any], frames: int) -> list[dict[str, Any]]:
     rows = []
@@ -253,6 +361,8 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
             "object_height": round(srng.random(),5), "motion_phase": round(srng.random(),5),
             "ground_truth_source": "procedural_scene_state_and_declared_geometry",
             "ground_truth_status": "KNOWN",
+            "geometry_profile": {"model": topic, "units": "metre", "status": "PROCEDURAL_PROXY_NOT_PHYSICALLY_VALIDATED"},
+            "sensor_model": SENSOR_MODEL_METADATA[topic],
         }
         scene_dir = root / scene_id
         scene_dir.mkdir()
@@ -273,7 +383,7 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
                 "source": "procedural_silhouette_function_and_scene_geometry",
                 "status": "KNOWN" if bbox["visible_pixels"] else "UNKNOWN"})
         mesh = scene_dir / "scene.obj"
-        _write_obj(mesh, scene)
+        _write_obj(mesh, topic, scene)
         sensors = scene_dir / "sensors.jsonl"
         trace = _sensor_trace(topic, random.Random(scene_seed ^ 0x89A5), scene, frames_per_scene)
         sensors.write_text("".join(json.dumps(x, sort_keys=True, allow_nan=False)+"\n" for x in trace), encoding="utf-8")
@@ -304,7 +414,7 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
         })
     return {"topic_code": topic, "owner_product": TOPIC_PRODUCTS[topic],
             "scene_count": count, "frames_per_scene": frames_per_scene,
-            "sensor_channels": SENSOR_CHANNELS[topic], "scenes": artifacts}
+            "sensor_channels": SENSOR_CHANNELS[topic], "sensor_model": SENSOR_MODEL_METADATA[topic], "scenes": artifacts}
 
 def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
                        workers: int = 12, frames_per_scene: int = 4,
@@ -350,7 +460,8 @@ def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
         "seed": seed, "product_count": 6, "topic_count": 12, "workstream_count": 72,
         "records_per_topic": count, "frames_per_scene": frames_per_scene,
         "execution": {"workers": min(workers,12), "parallel_topics": True},
-        "modalities": ["RGB_PPM_IMAGES", "TEMPORAL_FRAME_SEQUENCES", "PGM_SEMANTIC_MASKS", "PGM_DEPTH_PREVIEWS", "WAVEFRONT_OBJ_GEOMETRY", "TOPIC_SPECIFIC_SENSOR_TRACES"],
+        "modalities": ["RGB_PPM_IMAGES", "TEMPORAL_FRAME_SEQUENCES", "PGM_SEMANTIC_MASKS", "PGM_DEPTH_PREVIEWS", "TOPIC_SPECIFIC_WAVEFRONT_OBJ_GEOMETRY", "TOPIC_SPECIFIC_SENSOR_TRACES"],
+        "simulation_profiles": {"geometry": "12 topic-specific procedural mesh profiles", "sensors": "12 topic-specific deterministic equation profiles", "calibration": "NOT_PERFORMED"},
         "video_encoding": "OPTIONAL_FFMPEG; FRAME_SEQUENCE_RETAINED",
         "topics": topics, "product_evidence": product_evidence, "workstreams": workstreams,
         "label_policy": LABEL_POLICY,
@@ -421,6 +532,26 @@ def audit_portfolio(output_dir: Path) -> dict[str, Any]:
                 for rel in paths:
                     if rel not in seen_paths:
                         problems.append(f"{topic}:unindexed_artifact:{rel}")
+            mesh_path = scene.get("mesh")
+            if mesh_path not in seen_paths:
+                problems.append(f"{topic}:mesh_unindexed")
+            elif mesh_path:
+                try:
+                    mesh_lines = (output_dir / mesh_path).read_text(encoding="utf-8").splitlines()
+                    vertex_count = sum(line.startswith("v ") for line in mesh_lines)
+                    face_lines = [line for line in mesh_lines if line.startswith("f ")]
+                    if vertex_count < 8 or not face_lines or not any(line == f"o {topic}_scene" for line in mesh_lines):
+                        problems.append(f"{topic}:mesh_geometry_invalid")
+                    for line in face_lines:
+                        indices = [int(token.split("/")[0]) for token in line.split()[1:]]
+                        if any(index < 1 or index > vertex_count for index in indices):
+                            problems.append(f"{topic}:mesh_face_index_out_of_range")
+                            break
+                except (OSError, ValueError):
+                    problems.append(f"{topic}:mesh_unreadable")
+            profile = scene.get("sensor_model", {})
+            if profile.get("calibrated") is not False or not profile.get("equations"):
+                problems.append(f"{topic}:sensor_model_profile_missing_or_overclaimed")
             sensor_path = scene.get("sensor_trace")
             if sensor_path not in seen_paths:
                 problems.append(f"{topic}:sensor_trace_unindexed")
@@ -431,6 +562,9 @@ def audit_portfolio(output_dir: Path) -> dict[str, Any]:
                         problems.append(f"{topic}:sensor_trace_schema_mismatch")
                     if any(set(row.get("channels", {})) != set(row.get("channel_units", {})) for row in rows):
                         problems.append(f"{topic}:sensor_units_mismatch")
+                    times = [row.get("timestamp_s") for row in rows]
+                    if any(not isinstance(t, (int, float)) for t in times) or times != sorted(times) or len(set(times)) != len(times):
+                        problems.append(f"{topic}:sensor_timebase_invalid")
                 except (OSError, json.JSONDecodeError):
                     problems.append(f"{topic}:sensor_trace_unreadable")
     if manifest.get("training_authorized") is not False:
