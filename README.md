@@ -1,3 +1,5 @@
+- [PUI89 Synthetic Baseline Benchmark Runner](research_tools/synthetic_centroid_baseline.py) — standard-library CPU-only nearest-centroid training/evaluation across one defined classification target per topic; synthetic-only scores.
+- [PUI89 Synthetic Structured Dataset Engine v1](research_tools/parallel_synthetic_engine.py) — dependency-free deterministic synthetic records and automatic ground truth for all 12 topics, with scenario-group splits, SHA-256 manifests and integrity/leakage audit.
 - [PUI89 Governance Guard](research_tools/PUI89_GOVERNANCE_GUARD_README.md) — dependency-free local preflight for canonical topic identity, document links, evidence-stage records and dataset-rights manifests.
 - [Mandatory Topic Naming and Scope Lock Policy](docs/q1-publication/PUI89_TOPIC_NAMING_AND_SCOPE_LOCK_POLICY_20261219.md) — the canonical registry is the only naming/scope authority for all future documents, code, datasets, experiments and reports.
 - [Tiny AI & Robotics Mode Registry](docs/PUI89_TINY_AI_ROBOTICS_MODE_REGISTRY_20261219.md) — capability modes for perception, temporal sensing, 3D, VLM, localisation, planning, action policies, bounded control and independent safety; includes Hugging Face model leads and a machine-readable registry. **Candidates only; no weights approved or downloaded.**
@@ -278,3 +280,11 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 ## Phase 2 Static Security Audit
 
 [PUI89 Phase 2 Static Security Audit](docs/security/PUI89_PHASE2_STATIC_SECURITY_AUDIT_20261220.md) — static review of workflows and security controls; no Actions were run.
+
+
+## Synthetic Dataset Engine and Classical Baseline — 12 topics
+
+- [Synthetic Dataset Engine v1](docs/execution/PUI89_SYNTHETIC_STRUCTURED_DATASET_ENGINE_V1_20261220.md)
+- [Synthetic Classical Baseline and Benchmark v1.1](docs/execution/PUI89_SYNTHETIC_CENTROID_BASELINE_V1_20261220.md)
+
+The engine and nearest-centroid baseline are implemented as standard-library Python tools. They produce structured synthetic records and synthetic-only classification metrics; they do not constitute deep-network training, real-data evaluation, or physical validation. Execution and tests remain NOT YET VERIFIED until recorded outputs exist.
