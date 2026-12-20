@@ -4,7 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from pui89_core.multimodal_synthetic import TOPIC_PRODUCTS, generate_portfolio
+from pui89_core.multimodal_synthetic import TOPIC_PRODUCTS, audit_portfolio, generate_portfolio
 
 def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp_path):
     out = tmp_path / "multi"
@@ -46,6 +46,11 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
     assert sum(x["lane"] == "TRANSFER_REVIEW_HOLD" for x in manifest["workstreams"]) == 60
     assert manifest["training_authorized"] is False
     assert manifest["physical_validation"] == "NOT_PERFORMED"
+    audit = audit_portfolio(out)
+    assert audit["status"] == "PASS", audit["problems"]
+    assert audit["topics_checked"] == 12
+    assert audit["products_checked"] == 6
+    assert audit["workstreams_checked"] == 72
 
 def test_multimodal_generation_is_deterministic(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
