@@ -35,6 +35,21 @@ These are proposed workflow mappings. They do not establish product design appro
 
 CLI-Anything is an integration/harness approach. Do not assume that every command, application version, operating system or advanced feature is supported. Confirm exact upstream support and generated harness behaviour before relying on it.
 
+## 3.1 Upstream compatibility screen (20 December 2026)
+
+The reviewed upstream README identifies tested/generated harnesses for **Blender** (`cli-anything-blender`) and **GIMP** (`cli-anything-gimp`). It mentions **FreeCAD** and **LibreOffice** in broader application categories, but does not list either in its detailed tested-software table. Upstream-reported test counts are not independent PUI89 verification.
+
+| Application | Current PUI89 decision |
+|---|---|
+| Blender | Conditional pilot candidate; exact version, Windows compatibility, package/dependency provenance and functional behaviour remain unverified |
+| GIMP | Conditional pilot candidate; exact version, Windows compatibility, package/dependency provenance and functional behaviour remain unverified |
+| FreeCAD | HOLD; a working CLI-Anything harness for the intended version/workflow has not been established |
+| LibreOffice | HOLD; a working CLI-Anything harness for the intended version/workflow has not been established |
+
+CLI-Hub installation and harness generation are separate paths. Harness generation depends on a supported coding agent and capable model; the upstream project does not guarantee zero-cost model access. Package installation can download transitive dependencies and therefore requires explicit provenance, licence, origin/control, security and network screening before approval.
+
+See [Upstream Compatibility Screen v0.2](PUI89_CLI_ANYTHING_UPSTREAM_COMPATIBILITY_SCREEN_V0.2.md) for the evidence snapshot and next gates.
+
 ## 4. Zero-cost and technology-origin gates
 
 Before adoption, screen and record:
