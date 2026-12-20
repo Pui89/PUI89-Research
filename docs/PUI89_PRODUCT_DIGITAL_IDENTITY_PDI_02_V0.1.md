@@ -1,6 +1,6 @@
 # PUI89 Product Digital Identity — PDI-02 v0.1
 
-**Status:** DOCUMENTED + OFFLINE HMAC/HASH-CHAIN TOOL IMPLEMENTED; execution status pending target-environment tests.
+**Status:** DOCUMENTED + OFFLINE HMAC/HASH-CHAIN TOOL IMPLEMENTED + 6/6 ISOLATED LOCAL TESTS PASSED (2026-12-20). Tests were run in a temporary workspace using source and test content fetched from this PR; no GitHub CI or target-device test is claimed.
 **Depends on:** PDI-01 v0.1.
 **Cost:** Python standard library only; no network, paid service, database, external package or CI required.
 
@@ -42,7 +42,7 @@ Append verifies the existing log before extending it; it refuses to extend an in
 |---|---|---|
 | PDI2-G1 | Threat model and HMAC limitations documented | DOCUMENTED |
 | PDI2-G2 | Offline append and full-chain verification | IMPLEMENTED; execution pending |
-| PDI2-G3 | Tampering, wrong-key, chain-order and key-length tests | TESTS WRITTEN; not yet executed |
+| PDI2-G3 | Tampering, wrong-key, chain-order, key-length and invalid-log append tests | PASS — 6/6 isolated local tests (2026-12-20); no CI run |
 | PDI2-G4 | Key custody reviewed on target device | NOT YET VERIFIED |
 | PDI2-G5 | Public-key signature option independently reviewed | NOT IMPLEMENTED |
 | PDI2-G6 | Integration with actual PDI-01 lifecycle records | NOT IMPLEMENTED |
