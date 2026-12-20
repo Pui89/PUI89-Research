@@ -8,6 +8,10 @@
 - [Mandatory Topic Naming and Scope Lock Policy](docs/q1-publication/PUI89_TOPIC_NAMING_AND_SCOPE_LOCK_POLICY_20261219.md) — the canonical registry is the only naming/scope authority for all future documents, code, datasets, experiments and reports.
 - [Tiny AI & Robotics Mode Registry](docs/PUI89_TINY_AI_ROBOTICS_MODE_REGISTRY_20261219.md) — capability modes for perception, temporal sensing, 3D, VLM, localisation, planning, action policies, bounded control and independent safety; includes Hugging Face model leads and a machine-readable registry. **Candidates only; no weights approved or downloaded.**
 - [PUI89 12-topic Research Protocols](docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md) — detailed methods, automatic ground truth, candidate models, evaluation, ablations, risks and publication gates for all 12 topics.
+
+- [Fast-Track Parallel Control Plane — 6 Products × 12 Topics](docs/execution/PUI89_FAST_TRACK_PARALLEL_6_PRODUCT_12_TOPIC_CONTROL_PLANE_20261220.md) — six product portfolios, twelve canonical topic work packages, four concurrent execution lanes, and a machine-readable ownership manifest. Plan generation does not claim experiments completed.
+- [Six-Product/Twelve-Topic Portfolio Manifest](research/pui89_6_product_12_topic_portfolio.json) · [Parallel Plan Validator](research_tools/pui89_parallel_portfolio.py).
+
 # PUI89-Research
 
 **Independent research programme | English · ภาษาไทย**
