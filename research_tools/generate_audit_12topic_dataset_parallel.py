@@ -5,7 +5,7 @@ import argparse, json, os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(ROOT / "src"))
 from pui89_core.topic_generators import TOPIC_PRODUCTS
 from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
 
