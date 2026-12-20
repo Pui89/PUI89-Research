@@ -27,8 +27,10 @@ def _sha256(path: Path) -> str:
 
 
 def _split(subject_id: str, scene_id: str) -> str:
-    # Stable group split: all frames from a subject+scene stay together.
-    n = int(hashlib.sha256(f"{subject_id}|{scene_id}".encode()).hexdigest()[:8], 16) % 100
+    # Subject-disjoint primary split: no synthetic subject appears in multiple splits.
+    # scene_id is retained in the signature for schema compatibility and future
+    # separate scene-held-out robustness protocols.
+    n = int(hashlib.sha256(subject_id.encode()).hexdigest()[:8], 16) % 100
     return "train" if n < 70 else ("validation" if n < 85 else "test")
 
 
@@ -184,6 +186,7 @@ def generate_dataset(output: Path, subjects: int, scenes: int, frames: int, seed
 def audit_dataset(data_path: Path) -> dict:
     counts = {"train": 0, "validation": 0, "test": 0}
     groups: dict[tuple[str, str], str] = {}
+    subject_splits: dict[str, str] = {}
     total = 0
     with data_path.open("r", encoding="utf-8") as f:
         for line_no, line in enumerate(f, 1):
@@ -197,6 +200,9 @@ def audit_dataset(data_path: Path) -> dict:
             previous = groups.setdefault(key, split)
             if previous != split:
                 raise ValueError(f"line {line_no}: group leakage across splits")
+            subject_previous = subject_splits.setdefault(rec["subject_group"], split)
+            if subject_previous != split:
+                raise ValueError(f"line {line_no}: subject leakage across splits")
             if rec["privacy"]["image_or_video_present"]:
                 raise ValueError(f"line {line_no}: image/video prohibited")
             if rec["privacy"]["sex_or_gender_target_present"]:
@@ -206,6 +212,7 @@ def audit_dataset(data_path: Path) -> dict:
             counts[split] += 1
             total += 1
     return {"records": total, "split_counts": counts, "groups": len(groups),
+            "subjects": len(subject_splits), "subject_disjoint": True,
             "image_free": True, "ground_truth_provenance_valid": True}
 
 
