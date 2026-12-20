@@ -114,7 +114,7 @@ def _write_ppm(path: Path, topic: str, frame: int, frames: int, scene: dict[str,
             if y == 61:
                 c = (45, 55, 60)
             pixels.extend(c)
-    path.write_bytes(f"P6\\n{w} {h}\\n255\\n".encode("ascii") + pixels)
+    path.write_bytes(f"P6\n{w} {h}\n255\n".encode("ascii") + pixels)
 
 def _write_obj(path: Path, scene: dict[str, Any]) -> None:
     # Two deterministic cuboids: ground patch and scene object.
