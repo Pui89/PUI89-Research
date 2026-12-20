@@ -12,9 +12,9 @@ Working IDs and scopes from the active Q1 protocols:
 - C01 — observable coconut appearance-group classification (not biological maturity or harvest readiness).
 - C02 — occlusion-aware 3D coconut target localization / range estimation.
 - S01 — robot-conditioned terrain traversability with uncertainty.
-- S02 — quadruped balance-loss prediction and recovery-state assessment.
-- H01 — privacy-preserving identity-free occupancy perception.
-- H02 — human-aware indoor navigation with uncertainty-triggered safe-hold.
+- S02 — physics-guided separation of terrain-induced vibration and robot anomalies.
+- H01 — privacy-preserving identity-free occupancy estimation.
+- H02 — sensor-fault-aware multimodal home hazard detection and evidence assessment.
 - N01 — luggage handling-event reconstruction from multimodal sensor data.
 - N02 — thermal-model-residual detection of cooling degradation and energy-aware control in mobile edge-AI luggage (PROPOSED; Novelty HOLD).
 - V01 — adverse-condition road and water-hazard perception.
@@ -38,9 +38,9 @@ Working IDs and scopes from the active Q1 protocols:
 | C01 | Coconut visual sorting, coconut quality classification, maturity/appearance classification and generic colour/texture classifiers already exist. | HOLD | Four objective observable appearance groups; synthetic-to-real shift; group consistency across views/sequences; uncertainty/UNKNOWN boundary. Explicitly exclude maturity, internal quality and harvest-readiness claims. |
 | C02 | Orchard RGB-D detection, fruit localization, point-cloud reconstruction, multi-view triangulation and 3D picking-point localization are established. | HOLD | Quantified uncertainty under partial occlusion and camera-pose/calibration perturbation; separate visible-surface localization from fully occluded unknown targets; geometry-only and RGB-D baselines. |
 | S01 | Quadruped traversability maps, policy-conditioned traversability, terrain probing and uncertainty-aware navigation are active research areas. | HOLD | Robot configuration and gait-conditioned physical constraints; independent terrain-property factors; calibrated abstention under sensor degradation; avoid generic terrain classification. |
-| S02 | Quadruped fall prediction, balance control and recovery learning already exist. | HOLD | Distinguish early event prediction from post-event classification; simulator-state ground truth; lead-time vs false-alarm budget; explicit recovery-state transitions and sensor-fault robustness. |
+| S02 | Terrain-induced vibration attribution versus robot/system anomaly detection; earlier fall-prediction references do not directly establish this canonical scope. | HOLD | Independently vary terrain excitation, contact dynamics and robot faults; compare vibration-source baselines; quantify attribution error, false alarms, UNKNOWN coverage and sensor-fault robustness. |
 | H01 | Device-free occupancy sensing using Wi-Fi, BLE, depth and privacy-preserving sensing already exists. | HOLD | Define a strict identity-free output/storage threat model; test privacy leakage and utility jointly; avoid claiming occupancy sensing itself is novel. |
-| H02 | Human-aware service-robot navigation, social navigation, collision prediction and safe-stop/fail-safe navigation are established. | HOLD | Safe-hold release logic under stale/conflicting sensors; uncertainty/clearance evidence contract; episode-level risk–coverage and false-release metrics; no autonomous actuation claim. |
+| H02 | Multimodal home hazard detection under sensor faults and contradictory evidence; earlier social-navigation references are not direct evidence for this canonical scope. | HOLD | Define hazard-specific sensor response and fault models; distinguish supported hazard, supported no-hazard and UNKNOWN; measure false-safe rate, false-alarm rate, risk–coverage and decision latency. |
 | N01 | Smart-luggage tracking, IMU activity recognition, baggage handling detection and multimodal event classification are established. | HOLD | Cross-handling-domain generalization; event-boundary uncertainty; impact exposure vs damage; energy-constrained sensing and explicit UNKNOWN when sensor evidence conflicts. |
 | N02 | Thermal observers/RC models, residual-based fault diagnosis, fan/airflow monitoring, workload-aware cooling and energy-aware fan/load control are established adjacent areas. | HOLD | Demonstrate a defensible distinction in residual construction, fault identifiability, uncertainty, energy/thermal trade-off and declared portable-luggage envelope; compare against calibrated thermal-model and rule-based baselines. |
 | V01 | Adverse-weather road perception, water/flood detection, road-surface segmentation and vehicle hazard perception are established. | HOLD | Vehicle-centric depth/extent uncertainty for water hazards under optical degradation; calibration and range-aware false-safe analysis; separate road-water detection from generic segmentation. |
