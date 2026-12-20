@@ -102,7 +102,10 @@ def simulate_episode(
         elif active_sensor_fault and sensor_fault == "DROPOUT":
             observed_tc = None
         elif active_sensor_fault and sensor_fault == "STUCK":
-            observed_tc = rows[sensor_fault_start_step - 1]["observed_compute_c"] if sensor_fault_start_step else tc
+            observed_tc = (
+                rows[int(sensor_fault_start_step)]["observed_compute_c"]
+                if step > int(sensor_fault_start_step) else tc
+            )
 
         rows.append({
             "step": step,
