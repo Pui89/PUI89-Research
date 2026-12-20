@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "portfolio": "PUI89 Shared AI Core",
   "products": [
     "Coconut Harvest AI",
@@ -13,84 +13,84 @@
     {
       "id": "C01",
       "product": "Coconut Harvest AI",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "C02",
       "product": "Coconut Harvest AI",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "S01",
       "product": "PUI89 Sentinel",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "S02",
       "product": "PUI89 Sentinel",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "H01",
       "product": "AI HOME",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "H02",
       "product": "AI HOME",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "N01",
       "product": "AI NOMAD",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "N02",
       "product": "AI NOMAD",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "V01",
       "product": "PUI89 AI Global SUV",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "V02",
       "product": "PUI89 AI Global SUV",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "M01",
       "product": "AI Step-Through Scooter",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     },
     {
       "id": "M02",
       "product": "AI Step-Through Scooter",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     }
@@ -107,7 +107,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "C01",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -115,7 +115,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "C02",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -123,7 +123,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "S01",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -131,7 +131,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "S02",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -139,7 +139,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "H01",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -147,7 +147,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "H02",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -155,7 +155,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "N01",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -163,7 +163,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "N02",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -171,7 +171,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "V01",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -179,7 +179,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "V02",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -187,7 +187,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "M01",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -195,7 +195,7 @@
     {
       "product": "Coconut Harvest AI",
       "topic_id": "M02",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -203,7 +203,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "C01",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -211,7 +211,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "C02",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -219,7 +219,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "S01",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -227,7 +227,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "S02",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -235,7 +235,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "H01",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -243,7 +243,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "H02",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -251,7 +251,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "N01",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -259,7 +259,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "N02",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -267,7 +267,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "V01",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -275,7 +275,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "V02",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -283,7 +283,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "M01",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -291,7 +291,7 @@
     {
       "product": "PUI89 Sentinel",
       "topic_id": "M02",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -299,7 +299,7 @@
     {
       "product": "AI HOME",
       "topic_id": "C01",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -307,7 +307,7 @@
     {
       "product": "AI HOME",
       "topic_id": "C02",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -315,7 +315,7 @@
     {
       "product": "AI HOME",
       "topic_id": "S01",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -323,7 +323,7 @@
     {
       "product": "AI HOME",
       "topic_id": "S02",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -331,7 +331,7 @@
     {
       "product": "AI HOME",
       "topic_id": "H01",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -339,7 +339,7 @@
     {
       "product": "AI HOME",
       "topic_id": "H02",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -347,7 +347,7 @@
     {
       "product": "AI HOME",
       "topic_id": "N01",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -355,7 +355,7 @@
     {
       "product": "AI HOME",
       "topic_id": "N02",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -363,7 +363,7 @@
     {
       "product": "AI HOME",
       "topic_id": "V01",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -371,7 +371,7 @@
     {
       "product": "AI HOME",
       "topic_id": "V02",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -379,7 +379,7 @@
     {
       "product": "AI HOME",
       "topic_id": "M01",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -387,7 +387,7 @@
     {
       "product": "AI HOME",
       "topic_id": "M02",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -395,7 +395,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "C01",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -403,7 +403,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "C02",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -411,7 +411,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "S01",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -419,7 +419,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "S02",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -427,7 +427,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "H01",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -435,7 +435,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "H02",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -443,7 +443,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "N01",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -451,7 +451,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "N02",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -459,7 +459,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "V01",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -467,7 +467,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "V02",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -475,7 +475,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "M01",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -483,7 +483,7 @@
     {
       "product": "AI NOMAD",
       "topic_id": "M02",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -491,7 +491,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "C01",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -499,7 +499,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "C02",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -507,7 +507,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "S01",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -515,7 +515,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "S02",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -523,7 +523,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "H01",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -531,7 +531,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "H02",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -539,7 +539,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "N01",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -547,7 +547,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "N02",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -555,7 +555,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "V01",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -563,7 +563,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "V02",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -571,7 +571,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "M01",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -579,7 +579,7 @@
     {
       "product": "PUI89 AI Global SUV",
       "topic_id": "M02",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -587,7 +587,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "C01",
-      "title": "Automatic Coconut Appearance-Stage Classification Using Visual and Temporal Features",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -595,7 +595,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "C02",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -603,7 +603,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "S01",
-      "title": "Automatic Terrain Perception and Uncertainty-Aware Traversability Assessment for Quadruped Inspection Robots",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -611,7 +611,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "S02",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for Safe Quadruped Inspection",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -619,7 +619,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "H01",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -627,7 +627,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "H02",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -635,7 +635,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "N01",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -643,7 +643,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "N02",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -651,7 +651,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "V01",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -659,7 +659,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "V02",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -667,7 +667,7 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "M01",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
@@ -675,10 +675,12 @@
     {
       "product": "AI Step-Through Scooter",
       "topic_id": "M02",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED"
     }
-  ]
+  ],
+  "canonical_registry": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md",
+  "topic_count": 12
 }
