@@ -44,8 +44,7 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 def write_json(path, obj):
     p=Path(path); p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"
-", encoding="utf-8")
+    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"\\n", encoding="utf-8")
 def asset_ready(asset, quarantine_root=None):
     if asset.get("decision") != "PASS": return False, "asset decision is not PASS"
     missing=[k for k in REQUIRED if asset.get(k) is not True]
