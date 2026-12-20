@@ -34,6 +34,9 @@ class CanonicalTopicAnnotationSchemaTests(unittest.TestCase):
     def test_human_annotation_fields_are_rejected(self):
         row=self._valid_record(); row["annotator_id"]="ann-1"
         self.assertIn("PROHIBITED_HUMAN_ANNOTATION_FIELD",{e["code"] for e in validator.validate_record(row,self.schema,1)})
+    def test_manual_label_correction_is_rejected(self):
+        row=self._valid_record(); row["manual_label_correction"]=True
+        self.assertIn("PROHIBITED_HUMAN_ANNOTATION_FIELD",{e["code"] for e in validator.validate_record(row,self.schema,1)})
     def test_pseudo_labels_are_rejected(self):
         row=self._valid_record(); row["pseudo_label"]=True
         self.assertIn("PROHIBITED_PSEUDO_LABEL_OR_MODEL_GROUND_TRUTH",{e["code"] for e in validator.validate_record(row,self.schema,1)})
