@@ -292,3 +292,9 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 - [Synthetic Classical Baseline and Benchmark v1.1](docs/execution/PUI89_SYNTHETIC_CENTROID_BASELINE_V1_20261220.md)
 
 The engine and nearest-centroid baseline are implemented as standard-library Python tools. They produce structured synthetic records and synthetic-only classification metrics; they do not constitute deep-network training, real-data evaluation, or physical validation. Execution and tests remain NOT YET VERIFIED until recorded outputs exist.
+
+
+## Local Q1 Execution Pipeline — 12 topics
+
+- [Operator guide](docs/execution/PUI89_LOCAL_Q1_EXECUTION_PIPELINE_OPERATOR_GUIDE_20261220.md)
+- [One-command local runner](research_tools/run_q1_local_pipeline.py) — generate all 12 structured synthetic datasets, audit them, and optionally run the classical baseline with explicit acknowledgement. Local CPU / standard library; no Actions, cloud or paid services.
