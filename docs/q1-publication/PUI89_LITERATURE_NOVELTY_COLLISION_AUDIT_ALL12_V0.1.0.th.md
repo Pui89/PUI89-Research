@@ -18,11 +18,11 @@
 | C01 | Coconut Maturity Classification: [2024](https://doi.org/10.1016/j.matpr.2023.09.071), [2024](https://doi.org/10.14569/IJACSA.2024.0151175) | สูง | จำแนก 4 กลุ่มรูปลักษณ์ภายนอกที่สังเกตได้เท่านั้น ไม่อ้าง Biological Maturity/Harvest Readiness; ทดสอบแสง มุม สิ่งบดบัง และ Abstention |
 | C02 | Multi-view RGB-D 3D Fruit Localization: [2026](https://doi.org/10.1016/j.compag.2025.111221), [2026](https://doi.org/10.3390/robotics15020047) | สูง | ส่งผ่าน Uncertainty จาก Detection, Depth, Calibration ไปยัง 3D Pose และ Reachability พร้อม Geometric Reference อิสระ |
 | S01 | Quadruped Traversability แบบ Real-world/Policy-dependent: [IEEE TRO](https://doi.org/10.1109/TRO.2025.3645885), [IEEE TASE](https://doi.org/10.1109/TASE.2026.3696520) | สูงมาก | Generic Terrain Perception ไม่ใช่ Novelty; วัด False-safe Risk เมื่อเซนเซอร์เสื่อมคุณภาพหรือเจอพื้นผิวใหม่ |
-| S02 | Quadruped Fall Prediction/Recovery: [2024](https://doi.org/10.1016/j.isatra.2024.05.039), [2025](https://doi.org/10.6041/j.issn.1000-1298.2025.02.017) | สูงมาก | แยกการเตือนก่อนเสียสมดุลออกจากการฟื้นตัวหลังล้ม และกำหนด Time-to-Balance-Loss ที่สอบเทียบได้ |
+| S02 | การแยกแรงสั่นจากพื้นผิวออกจากความผิดปกติของหุ่นยนต์/ระบบ; งาน Fall Prediction เป็นขอบเขตเก่าที่ไม่ใช่ collision โดยตรง | HOLD / ต้องค้นเพิ่ม | แยก Terrain Excitation และ Robot Fault อย่างอิสระ เปรียบเทียบ Physics/Signal Baselines และวัด Attribution Error, False Alarm, UNKNOWN Coverage |
 | H01 | Privacy-preserving ToF Occupancy: [2025](https://doi.org/10.4218/etrij.2025-0022), [2024](https://doi.org/10.1016/j.buildenv.2024.111382) | สูง | นิยาม Threat Model และวัด Identity/Linkability Leakage พร้อม Privacy–Utility Frontier |
-| H02 | Uncertainty-aware Social Navigation: [2026](https://doi.org/10.1016/j.neucom.2026.132702), [2025](https://doi.org/10.1109/TCSS.2025.3627386) | สูง | เน้น Evidence-gated Safe-hold เมื่อหลักฐานไม่พอ วัด False-safe-go, Hold Rate และ Latency |
-| N01 | Wheel Slip จาก IMU+Encoder: [2023](https://doi.org/10.1002/rob.22141), [2024](https://doi.org/10.1016/j.isatra.2024.02.008) | สูงมาก | อย่าอ้าง Slip Estimation เป็นความใหม่ ต้องทดสอบ Payload/Wheel/Surface Shift และ Independent Reference |
-| N02 | Slip-dependent และ Robot-dependent Traversability: [2024](https://doi.org/10.3389/frobt.2024.1320261), [ICRA 2024](https://doi.org/10.1109/ICRA57147.2024.10609988) | สูง | นิยาม Mobility Failure ระดับ Route Segment และพิสูจน์ประโยชน์เพิ่มจาก N01 |
+| H02 | การตรวจจับภัยในบ้านหลายเซนเซอร์ภายใต้ Sensor Fault และหลักฐานขัดแย้ง; งาน Social Navigation เป็นขอบเขตเก่าที่ไม่ใช่ collision โดยตรง | HOLD / ต้องค้นเพิ่ม | กำหนด Hazard-specific Sensor Response และ Fault Model แยก Supported Hazard / Supported No-hazard / UNKNOWN และวัด False-safe/False-alarm |
+| N01 | การสร้างเหตุการณ์จัดการสัมภาระจาก IMU/Contact Sensor, Temporal Event Classification และ Event-boundary Estimation; ต้องค้นงานใกล้เคียงโดยตรงเพิ่ม | HOLD / ต้องค้นเพิ่ม | ทดสอบ Payload, Orientation, Contact Surface และ Event Sequence พร้อม Boundary Uncertainty; แยก Impact Exposure จาก Damage Diagnosis |
+| N02 | Thermal Observer/RC Model, Residual-based Fault Diagnosis, Fan/Airflow Degradation และ Energy-aware Cooling Control; ต้องค้นงานใกล้เคียงโดยตรงเพิ่ม | HOLD / ต้องค้นเพิ่ม | ทดสอบ Residual และ Fault Identifiability ภายใต้ Ambient/Workload เปรียบเทียบ Thermal-model และ Rule Baselines พร้อมวัด Thermal/Energy Trade-off |
 | V01 | Multimodal Hazard Prediction/Video Crash Prediction: [2025](https://doi.org/10.1109/TIV.2024.3417353), [2024](https://doi.org/10.1016/j.trc.2024.104794) | สูงมาก | กำหนด World-state ที่วัดได้ ช่วงเวลาพยากรณ์ และ Sensor Evidence เปรียบเทียบกับ Event/Trajectory Baselines |
 | V02 | Uncertainty/OOD/Conformal/Abstention: [2024 review](https://doi.org/10.3390/e26080634), [IEEE COINS 2025](https://ieeexplore.ieee.org/abstract/document/11125785) | สูงมาก | Abstention อย่างเดียวไม่ใหม่ ต้องทดสอบ Evidence Sufficiency ก่อนออกคำเตือนด้วย Counterfactual Challenge |
 | M01 | Road Flood Depth Estimation: [2026](https://doi.org/10.1016/j.rsase.2025.101827), [2024](https://doi.org/10.1117/12.3028126), [2024](https://doi.org/10.1007/s43762-024-00123-3) | สูงมาก | จำกัดเป็น Rider-view + Local Road Reference + Metric Depth Uncertainty ไม่ใช่แค่ Water-level Classification |
@@ -150,3 +150,15 @@
 | M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
 การแก้ไขนี้เป็นการปรับ taxonomy ให้ตรงกันเท่านั้น ไม่ได้ยืนยัน Novelty การอนุมัติสิทธิ์ข้อมูล การทดลองที่เสร็จสิ้น การตรวจสอบความถูกต้อง หรือการตอบรับจากวารสาร Q1
+
+
+## การแก้ไขขอบเขตให้ตรงกับ Canonical Registry ฉบับ 19 ธันวาคม 2026 — 20 ธันวาคม 2026
+
+**ข้อกำหนด:** ใช้ `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md` เป็นแหล่งอ้างอิงหลักเพียงแห่งเดียว ข้อความรายละเอียดเดิมในเอกสารฉบับนี้ที่กล่าวถึง S02 แบบ Fall Prediction, H02 แบบ Social Navigation และ N01/N02 แบบ Wheel–Terrain เป็นขอบเขตเก่าที่ถูกยกเลิก ไม่ใช่คำจำกัดความหรือหลักฐาน Novelty ของหัวข้อปัจจุบัน
+
+- **S02:** Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies — ค้นงานด้านการแยกแรงกระตุ้นจากพื้นผิว/Contact Dynamics ออกจากความผิดปกติของหุ่นยนต์และระบบ
+- **H02:** Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment — ค้นงานด้าน Home Hazard Sensing, Sensor Fault Diagnosis, Contradictory Evidence และ UNKNOWN
+- **N01:** Luggage Handling-Event Reconstruction from Multimodal Sensor Data — ค้นงานด้าน IMU/Contact Sensing, Handling-event Recognition และ Event-boundary Reconstruction
+- **N02:** Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage — ค้นงานด้าน Thermal Observer/RC Model, Cooling-fault Diagnosis, Fan/Airflow Degradation และ Energy-aware Thermal Control
+
+การแก้ไขนี้เป็นการจัดแนว taxonomy และแผนค้นวรรณกรรมเท่านั้น ไม่ใช่ Systematic Review, Claim-level Patent Clearance หรือ Novelty PASS ทุกหัวข้อยังคง HOLD จนกว่าจะมีหลักฐานเพียงพอ
