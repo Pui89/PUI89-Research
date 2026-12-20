@@ -50,7 +50,7 @@
     {
       "topic_id": "C01",
       "product": "Coconut Harvest AI",
-      "title": "Automatic Coconut Appearance-Stage Classification",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "question": "Classify four predeclared observable appearance groups under visual nuisance shifts with calibrated abstention.",
       "unit": "fruit × view × sequence",
       "novelty": "Counterfactual nuisance robustness plus cross-view/temporal consistency and selective prediction; not biological maturity.",
@@ -89,7 +89,7 @@
     {
       "topic_id": "C02",
       "product": "Coconut Harvest AI",
-      "title": "Uncertainty-Aware Coconut Detection, Range Estimation and Robotic Harvest-Target Localization",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "question": "Estimate visible target 3D position and uncertainty under range, occlusion and calibration perturbations.",
       "unit": "target × camera pose × scene",
       "novelty": "Propagate detection, depth and calibration uncertainty into 3D localization with visibility-conditioned abstention.",
@@ -128,7 +128,7 @@
     {
       "topic_id": "S01",
       "product": "PUI89 Sentinel",
-      "title": "Terrain Perception and Uncertainty-Aware Traversability Assessment for a Quadruped Inspection Robot",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "question": "Predict robot/gait-conditioned traversability and abstain under uncertain terrain or sensor faults.",
       "unit": "terrain patch × robot config × episode",
       "novelty": "Robot-conditioned traversability with geometry/physics constraints, sensor-fault-aware uncertainty and counterfactual terrain interventions.",
@@ -167,7 +167,7 @@
     {
       "topic_id": "S02",
       "product": "PUI89 Sentinel",
-      "title": "Balance-Loss Prediction and Recovery-State Assessment for a Quadruped Inspection Robot",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "question": "Forecast balance-loss events and separately estimate recovery state under disturbances, payload changes and sensor faults.",
       "unit": "robot episode × horizon",
       "novelty": "Separate event-onset forecasting from recovery-state estimation with physics-consistent temporal evidence.",
@@ -205,8 +205,8 @@
     },
     {
       "topic_id": "H01",
-      "product": "PUI89 AI HOME",
-      "title": "Privacy-Preserving, Identity-Free Perception for Shared Residential Common Areas",
+      "product": "AI HOME",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "question": "Retain occupancy/obstacle utility while reducing identity-bearing information and persistent linkability.",
       "unit": "room × time window × occupant episode",
       "novelty": "Joint task-utility/privacy-risk evaluation with identity-free outputs and auditable ephemeral track lifecycle.",
@@ -244,8 +244,8 @@
     },
     {
       "topic_id": "H02",
-      "product": "PUI89 AI HOME",
-      "title": "Uncertainty-Aware Human-Aware Indoor Navigation and Safe-Hold Decisions",
+      "product": "AI HOME",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "question": "Reduce unsafe go decisions while preserving navigation progress in dynamic indoor scenes.",
       "unit": "robot route × crowd episode",
       "novelty": "Evidence-gated safe-hold as a decision layer separate from planning and perception confidence.",
@@ -283,8 +283,8 @@
     },
     {
       "topic_id": "N01",
-      "product": "PUI89 AI NOMAD",
-      "title": "Learning Adaptive Wheel–Terrain Interaction for a Compact Four-Wheel Mobile Assistant",
+      "product": "AI NOMAD",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "question": "Estimate wheel slip and wheel-terrain interaction under changing payload and surface conditions.",
       "unit": "wheel × time window × terrain/payload episode",
       "novelty": "Physics-defined slip target with explicit low-speed/reverse handling and payload-conditioned generalization.",
@@ -322,8 +322,8 @@
     },
     {
       "topic_id": "N02",
-      "product": "PUI89 AI NOMAD",
-      "title": "Uncertainty-Aware Traversability and Mobility-Failure Prediction for Four-Wheel Outdoor Robots",
+      "product": "AI NOMAD",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "question": "Predict mobility failure early while separating traversable, non-traversable and unknown terrain.",
       "unit": "route segment × robot config × episode",
       "novelty": "Configuration-conditioned terrain risk plus mobility-failure prediction with false-safe and abstention accounting.",
@@ -362,7 +362,7 @@
     {
       "topic_id": "V01",
       "product": "PUI89 AI Global SUV",
-      "title": "Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "question": "Improve road-hazard forecasting and warning lead time over kinematic baselines under weather and sensor faults.",
       "unit": "road scene × hazard trajectory × horizon",
       "novelty": "Temporal world-state prediction with propagated timing/calibration uncertainty and counterfactual trajectories; separate from evidence sufficiency.",
@@ -401,7 +401,7 @@
     {
       "topic_id": "V02",
       "product": "PUI89 AI Global SUV",
-      "title": "ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "question": "Reduce unsupported road-hazard warnings without unacceptable loss of hazard recall.",
       "unit": "paired counterfactual scene × fault × warning",
       "novelty": "Auditable evidence sufficiency with matched hazard/non-hazard pairs, fault-aware abstention and selective-warning evaluation.",
@@ -439,8 +439,8 @@
     },
     {
       "topic_id": "M01",
-      "product": "PUI89 AI Step-Through Scooter",
-      "title": "Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment",
+      "product": "AI Step-Through Scooter",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "question": "Estimate rider-view water depth relative to local road elevation and abstain when reflections/turbidity hide the reference.",
       "unit": "road sample × camera pose × flood episode",
       "novelty": "Co-located road-reference/water-surface geometry with visibility-conditioned depth uncertainty and rider-envelope risk mapping.",
@@ -478,8 +478,8 @@
     },
     {
       "topic_id": "M02",
-      "product": "PUI89 AI Step-Through Scooter",
-      "title": "Action-Conditioned Hybrid World Models for Predictive Mobility in Two-Wheelers",
+      "product": "AI Step-Through Scooter",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "question": "Predict short-horizon two-wheeler state under action and parameter shifts while detecting out-of-envelope inputs.",
       "unit": "simulated ride × action sequence × horizon",
       "novelty": "Action-conditioned physics-residual prediction with explicit OOD envelope and physical-constraint consistency.",
@@ -515,5 +515,6 @@
       "independent": "Second dynamics implementation or analytic kinematic references; advisory outputs only.",
       "reviewer": "Simulator fidelity, tyre/rider assumptions and hybrid gain must be demonstrated."
     }
-  ]
+  ],
+  "canonical_registry": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
 }
