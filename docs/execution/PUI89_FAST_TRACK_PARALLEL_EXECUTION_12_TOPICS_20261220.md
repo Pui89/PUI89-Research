@@ -47,3 +47,17 @@ This fits a nearest-centroid classical baseline per topic on SYNTHETIC_ONLY data
 - Structured procedural records are not rendered RGB/video, CAD/mesh, physical sensor captures or simulator-fidelity evidence.
 - Synthetic metrics are not real-world accuracy, physical validation, product safety evidence, novelty clearance or Q1 readiness.
 - Tests are added but must be executed and logged before marking TESTED.
+
+## N02 synthetic input/ground-truth separation
+
+N02 generator version 0.3.0 keeps simulator-only degradation parameters and true
+simulator temperature out of model inputs. The model-facing inputs contain only
+operational observations and declared healthy-reference calibration values.
+The hidden injected degradation state remains available only as synthetic ground
+truth. The thermal residual is a target/evaluation value, not an input feature.
+Faulty or stale temperature telemetry produces `UNKNOWN` ground truth.
+
+The invariant suite includes a 1,000-record N02 regression check for forbidden
+oracle fields, residual consistency, and fault/staleness abstention. This test is
+implemented but remains **NOT YET RUN** until an actual local test log is recorded.
+
