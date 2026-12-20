@@ -14,6 +14,11 @@ class Q1DossierValidatorTests(unittest.TestCase):
         self.assertEqual(validate(self.data),[])
         self.assertEqual({r["topic_id"] for r in self.data["topics"]},set(TOPICS))
 
+    def test_stale_topic_title_fails_against_canonical_registry(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][0]["title"]="Obsolete title"
+        self.assertTrue(any("title does not match canonical registry" in e for e in validate(data)))
+
     def test_missing_topic_fails_closed(self):
         data=json.loads(json.dumps(self.data))
         data["topics"].pop()
