@@ -28,8 +28,9 @@ def _scenario(c,r):
     measured_u=_r(true_u+du,3); measured_v=_r(true_v+dv,3)
     projected.append({"view_id":view,"u_px":measured_u,"v_px":measured_v,"occluded":False})
     residual_sq.extend((du*du,dv*dv))
-  views=len(projected); visible=views>=2
+  views=len(projected)
   err=_r((sum(residual_sq)/len(residual_sq))**.5,4) if residual_sq else None
+  visible=views>=2 and err is not None and err<=1.0
   d=_r(sum(v*v for v in xyz)**.5)
   return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
  if c=="S01":
