@@ -64,7 +64,7 @@ def validate_record(record: object, schema: dict, line_number: int) -> list[dict
             errors.append({"line":line_number,"code":"SYNTHETIC_PROVENANCE_REQUIRED"})
     if label=="unknown" and not isinstance(record.get("unknown_reason"),str):
         errors.append({"line":line_number,"code":"UNKNOWN_REASON_REQUIRED"})
-    if "annotator_id" in record or "human_review" in record or "manual_correction" in record:
+    if any(field in record for field in ("annotator_id","human_review","manual_correction","manual_label_correction","human_annotated")):
         errors.append({"line":line_number,"code":"PROHIBITED_HUMAN_ANNOTATION_FIELD"})
     if record.get("pseudo_label") is True or record.get("model_prediction_as_ground_truth") is True:
         errors.append({"line":line_number,"code":"PROHIBITED_PSEUDO_LABEL_OR_MODEL_GROUND_TRUTH"})
