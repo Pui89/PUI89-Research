@@ -71,3 +71,21 @@ def test_s02_rejects_invalid_parameters():
         generate_s02_episode(1, 0, robot_fault="unknown")
     with pytest.raises(ValueError):
         generate_s02_episode(1, 0, sample_rate_hz=10)
+
+
+def test_s02_counterfactual_variants_share_one_split_family():
+    flat = generate_s02_episode(
+        42, 11, robot_fault="actuator_imbalance", terrain_type="flat"
+    )
+    step = generate_s02_episode(
+        42, 11, robot_fault="actuator_imbalance", terrain_type="step"
+    )
+    assert flat["episode_family_id"] == step["episode_family_id"]
+    assert flat["counterfactual_pair_id"] == step["counterfactual_pair_id"]
+    assert flat["episode_family_id"] == "S02-PAIR-42-000011"
+
+
+def test_s02_distinct_episode_pairs_do_not_share_family_id():
+    first = generate_s02_episode(42, 11)
+    second = generate_s02_episode(42, 12)
+    assert first["episode_family_id"] != second["episode_family_id"]
