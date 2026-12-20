@@ -38,6 +38,8 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
         rows = [json.loads(line) for line in (out / scene["sensor_trace"]).read_text().splitlines()]
         assert len(rows) == 3
         assert all(row["topic_code"] == topic for row in rows)
+        assert all(set(row["channels"]) == set(row["channel_units"]) for row in rows)
+        assert all(row["timestamp_s"] == round(i / 10.0, 3) for i, row in enumerate(rows))
         assert scene["owner_product"] == TOPIC_PRODUCTS[topic]
     for product, evidence in manifest["product_evidence"].items():
         assert len(evidence["owned_topics"]) == 2
