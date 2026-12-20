@@ -274,3 +274,7 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 ## Post-Patch Compromise Recovery
 
 [Post-Patch Compromise Assessment & Persistence Recovery](POST_PATCH_COMPROMISE_ASSESSMENT.md) — privileged-identity review, persistence hunting, secret rotation, downstream investigation, integrity restoration and evidence-based recovery. Documentation baseline; operational verification is separate.
+
+## Phase 2 Static Security Audit
+
+[PUI89 Phase 2 Static Security Audit](docs/security/PUI89_PHASE2_STATIC_SECURITY_AUDIT_20261220.md) — Static review of repository workflows and security controls; no Actions were run.
