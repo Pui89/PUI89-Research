@@ -34,6 +34,13 @@ class Q1DossierValidatorTests(unittest.TestCase):
         self.assertIn("fan energy Wh",n02["secondary"])
         self.assertIn("cooling degradation",n02["novelty"])
         self.assertNotIn("wheel slip",n02["question"].lower())
+        s02=next(r for r in self.data["topics"] if r["topic_id"]=="S02")
+        self.assertIn("vibration",s02["question"].lower())
+        self.assertIn("terrain",s02["question"].lower())
+        n01=next(r for r in self.data["topics"] if r["topic_id"]=="N01")
+        self.assertIn("handling events",n01["question"].lower())
+        m02=next(r for r in self.data["topics"] if r["topic_id"]=="M02")
+        self.assertIn("two-wheel stability",m02["question"].lower())
     def test_missing_topic_fails_closed(self):
         data=json.loads(json.dumps(self.data))
         data["topics"].pop()
