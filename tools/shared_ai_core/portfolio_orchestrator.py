@@ -44,7 +44,8 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 def write_json(path, obj):
     p=Path(path); p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+"
+", encoding="utf-8")
 def asset_ready(asset, quarantine_root=None):
     if asset.get("decision") != "PASS": return False, "asset decision is not PASS"
     missing=[k for k in REQUIRED if asset.get(k) is not True]
@@ -91,7 +92,9 @@ def build_plan(registry, assets=None, approvals=None, quarantine_root=None):
         if not ready_assets: blockers.append("no D2-D6 approved workstream asset")
         if not d7: blockers.append(d7_reason)
         if not model_ok: blockers.append("no approved adapter/trainer/model candidate")
-        topic_id=w.get("topic_id")\n        contract=CANONICAL_TOPIC_CONTRACTS.get(topic_id) or TOPIC_CONTRACTS.get(w.get("pipeline_contract_id") or w.get("legacy_pipeline_id") or topic_id,{})\n        contract_kind="CANONICAL_RESEARCH_TOPIC" if topic_id in CANONICAL_TOPIC_CONTRACTS else ("LEGACY_GENERIC_PIPELINE_ARCHETYPE" if topic_id in TOPIC_CONTRACTS else "UNMAPPED")
+        topic_id=w.get("topic_id")
+        contract=CANONICAL_TOPIC_CONTRACTS.get(topic_id) or TOPIC_CONTRACTS.get(w.get("pipeline_contract_id") or w.get("legacy_pipeline_id") or topic_id,{})
+        contract_kind="CANONICAL_RESEARCH_TOPIC" if topic_id in CANONICAL_TOPIC_CONTRACTS else ("LEGACY_GENERIC_PIPELINE_ARCHETYPE" if topic_id in TOPIC_CONTRACTS else "UNMAPPED")
         rows.append({
           "workstream_id":wid,"product_id":w.get("product_id"),"topic_id":w.get("topic_id"),
           "pipeline_family":contract.get("family","unmapped"),"evaluation_metrics":contract.get("metrics",[]),"topic_contract_kind":contract_kind,
