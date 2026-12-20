@@ -76,3 +76,40 @@ Generate a machine-readable plan for all 72 product-topic pairs:
 The CLI defaults to 12 workers and accepts 1–72. Use `--workers 72` to request the full workstream concurrency ceiling; reduce it when local CPU or memory is constrained. This command emits a plan only. It does not execute screening callbacks, download datasets, approve rights, render, train, or validate products. The output explicitly records `PLAN_GENERATED_NOT_EXECUTED`.
 
 A dedicated test module covers 72-pair coverage, 12/60 lane counts, exact canonical product names, topic-owner consistency, owner/applicability matching, worker limits, isolated screening failures and execution gates. Tests are authored; execution remains NOT YET VERIFIED.
+
+
+## Parallel evidence-readiness screening
+
+Run a fail-closed screen across all 72 product-topic packets:
+
+    python -m tools.shared_ai_core.screen_fast_track --workers 72 --output runs/pui89_fast_track/screening_report.json
+
+Optional input manifest: `runs/pui89_fast_track/evidence_manifest.json`. It must use this shape:
+
+    {
+      "workstreams": {
+        "WS-01-C01": {
+          "approvals": {
+            "rights_approved": true,
+            "provenance_verified": true,
+            "privacy_screened": true,
+            "dataset_hash_verified": true,
+            "ground_truth_method_approved": true
+          },
+          "evidence_refs": {
+            "rights_approved": "internal-review-reference",
+            "provenance_verified": "internal-review-reference",
+            "privacy_screened": "internal-review-reference",
+            "dataset_hash_verified": "internal-review-reference",
+            "ground_truth_method_approved": "internal-review-reference"
+          }
+        }
+      }
+    }
+
+A missing manifest or missing gate evidence remains blocked. A complete manifest is only
+a declaration requiring independent verification; it does not authorize training. The
+runner screens all 72 packets concurrently, keeps the 60 cross-product adaptations in
+their own review lane, and writes a deterministic-order JSON report atomically. It does
+not download data, verify external licence terms or file bytes, create labels, train, or
+validate physical products. The test suite is authored but must be run before claiming PASS.
