@@ -106,7 +106,7 @@ def _build_topic_task(task: tuple[str, int, int]) -> tuple[str, bytes, dict[str,
 
 
 def generate_all(
-    output_dir: Path, count: int, seed: int, workers: int = 1
+    output_dir: Path, count: int, seed: int, workers: int = 12
 ) -> dict[str, Any]:
     if count < 120:
         raise ValueError("count must be >=120 to support meaningful grouped splits")
@@ -235,7 +235,7 @@ def main() -> int:
     generate = sub.add_parser("generate")
     generate.add_argument("--count", type=int, default=1200)
     generate.add_argument("--seed", type=int, default=8901)
-    generate.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1), help="parallel topic processes (1-12; default capped at 4)")
+    generate.add_argument("--workers", type=int, default=12, help="parallel topic processes (1-12; default runs all 12 topics concurrently)")
     generate.add_argument("--output-dir", type=Path, default=Path("datasets/synthetic/pui89_12topic_v1"))
     audit = sub.add_parser("audit")
     audit.add_argument("--output-dir", type=Path, default=Path("datasets/synthetic/pui89_12topic_v1"))
