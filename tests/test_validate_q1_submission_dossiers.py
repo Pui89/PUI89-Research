@@ -19,6 +19,16 @@ class Q1DossierValidatorTests(unittest.TestCase):
         data["topics"][0]["title"]="Obsolete title"
         self.assertTrue(any("title does not match canonical registry" in e for e in validate(data)))
 
+    def test_missing_synthetic_data_protocol_fails(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][0]["synthetic_data"]=""
+        self.assertTrue(any("synthetic_data" in e for e in validate(data)))
+
+    def test_protocol_alignment_must_not_claim_execution(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][0]["protocol_alignment"]="IMPLEMENTED_AND_VALIDATED"
+        self.assertTrue(any("protocol alignment status" in e for e in validate(data)))
+
     def test_missing_topic_fails_closed(self):
         data=json.loads(json.dumps(self.data))
         data["topics"].pop()
