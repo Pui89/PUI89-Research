@@ -32,6 +32,22 @@ Save a report if desired:
 py -3 tools/cli_anything/preflight.py > cli-anything-preflight.json
 ```
 
+## Inspect already-installed Python package metadata
+
+This optional second read-only check reports metadata for CLI-Anything packages already present in the active Python environment:
+
+```powershell
+py -3 tools/cli_anything/package_metadata_screen.py
+```
+
+Save a report if needed:
+
+```powershell
+py -3 tools/cli_anything/package_metadata_screen.py > cli-anything-package-screen.json
+```
+
+See [package metadata screen guide](PACKAGE_METADATA_SCREEN.md). This does not import or execute packages, access the network, install dependencies, or prove licence/provenance compliance.
+
 ## Safety properties
 
 - Python standard library only.
