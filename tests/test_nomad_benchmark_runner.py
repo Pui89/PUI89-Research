@@ -16,6 +16,15 @@ class N02BenchmarkRunnerTests(unittest.TestCase):
         self.assertFalse(report["execution_boundary"]["network_used"])
         self.assertFalse(report["execution_boundary"]["training_started"])
         self.assertFalse(report["execution_boundary"]["physical_validation_performed"])
+        manifest = report["reproducibility"]
+        self.assertTrue(manifest["python_version"])
+        self.assertTrue(manifest["python_implementation"])
+        self.assertEqual(
+            set(manifest["source_sha256"]),
+            {"benchmark", "integrity_validator", "runner"},
+        )
+        for digest in manifest["source_sha256"].values():
+            self.assertRegex(digest, r"^[0-9a-f]{64}$")
 
     def test_cli_writes_machine_readable_report(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -26,6 +35,7 @@ class N02BenchmarkRunnerTests(unittest.TestCase):
             report = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(report["overall_result"], "PASS")
             self.assertTrue(report["integrity_validation"]["valid"])
+            self.assertIn("reproducibility", report)
 
     def test_invalid_benchmark_parameters_are_rejected(self):
         with self.assertRaises(ValueError):
