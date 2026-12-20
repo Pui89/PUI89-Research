@@ -86,7 +86,7 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             else:
                 rms = math.sqrt(sum(float(v)**2 for v in component)/len(component))
                 expected = "present" if rms >= .18 else "not_injected"
-                if gt.get("value", {}).get("robot_anomaly") != expected:
+                if (gt.get("value") or {}).get("robot_anomaly") != expected:
                     errors.append("S02_robot_anomaly_rule_mismatch")
 
     elif code == "H01":
@@ -106,7 +106,7 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
 
     elif code == "N01":
         event = x.get("simulator_event_state")
-        if gt.get("value", {}).get("event_type") != event:
+        if (gt.get("value") or {}).get("event_type") != event:
             errors.append("N01_event_reconstruction_label_mismatch")
         if x.get("contact_event") != (event in {"set_down", "impact"}):
             errors.append("N01_contact_event_physics_rule_mismatch")
@@ -156,13 +156,18 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("M02_unknown_fault_injection")
         if not x.get("wheel_speed_valid") and gt["status"] != "UNKNOWN":
             errors.append("M02_missing_wheel_speed_must_abstain")
-        if gt["status"] == "KNOWN" and gt.get("value", {}).get("yaw_residual_rad_s") is None:
+        if gt["status"] == "KNOWN" and (gt.get("value") or {}).get("yaw_residual_rad_s") is None:
             errors.append("M02_known_record_missing_yaw_residual")
     return errors
 
 def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
     errors = []
+    if not rows:
+        errors.append("dataset_empty")
     for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            errors.append(f"row_{index}:record_not_object")
+            continue
         for error in validate_semantic_record(row):
             errors.append(f"row_{index}:{error}")
     return {
