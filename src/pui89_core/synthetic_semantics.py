@@ -1,0 +1,180 @@
+"""Topic-aware semantic checks for deterministic PUI89 synthetic records.
+
+This audit checks internal consistency of generated labels and their declared
+simulator provenance. PASS is not evidence of physical validity or model skill.
+"""
+from __future__ import annotations
+import math
+from typing import Any
+
+EXPECTED_TARGETS = {
+    "C01": "external_appearance_group",
+    "C02": "3d_harvest_target_localization",
+    "S01": "robot_specific_traversability",
+    "S02": "terrain_vibration_vs_robot_anomaly_attribution",
+    "H01": "identity_free_occupancy_state",
+    "H02": "multimodal_home_hazard_evidence_state",
+    "N01": "luggage_handling_event_reconstruction",
+    "N02": "cooling_degradation_and_energy_aware_control",
+    "V01": "temporal_road_hazard_state",
+    "V02": "asynchronous_multimodal_vehicle_risk_evidence",
+    "M01": "rider_view_flood_hazard_assessment",
+    "M02": "two_wheel_stability_anomaly_under_sensor_faults",
+}
+
+def _close(a: Any, b: float, tol: float = 1e-3) -> bool:
+    return isinstance(a, (int, float)) and math.isfinite(float(a)) and abs(float(a)-b) <= tol
+
+def validate_semantic_record(row: dict[str, Any]) -> list[str]:
+    """Return topic-specific consistency errors for one generated record."""
+    errors: list[str] = []
+    code = row.get("topic_code")
+    x = row.get("inputs")
+    gt = row.get("ground_truth")
+    if code not in EXPECTED_TARGETS or not isinstance(x, dict) or not isinstance(gt, dict):
+        return ["record_missing_supported_topic_inputs_or_ground_truth"]
+    if gt.get("target") != EXPECTED_TARGETS[code]:
+        errors.append("ground_truth_target_does_not_match_canonical_topic")
+    if gt.get("status") not in {"KNOWN", "UNKNOWN"}:
+        return errors + ["invalid_ground_truth_status"]
+    if (gt.get("status") == "UNKNOWN") != (gt.get("value") is None):
+        errors.append("known_unknown_value_contract_violation")
+
+    if code == "C01":
+        score = x.get("appearance_score")
+        if not isinstance(score, (int, float)) or not 0 <= score <= 1:
+            errors.append("C01_appearance_score_out_of_range")
+        elif gt["status"] == "KNOWN":
+            expected = "appearance_group_" + str(1 + sum(score >= t for t in (.25,.5,.75)))
+            if gt.get("value") != expected:
+                errors.append("C01_appearance_group_rule_mismatch")
+        elif min(abs(score-t) for t in (.25,.5,.75)) >= .013:
+            errors.append("C01_unknown_not_near_declared_decision_boundary")
+
+    elif code == "C02":
+        mask = x.get("occlusion_mask", [])
+        visible = sum(v is False for v in mask) if isinstance(mask, list) else -1
+        if visible != x.get("visible_views"):
+            errors.append("C02_visible_view_count_mismatch")
+        if gt["status"] == "KNOWN":
+            if visible < 2 or not x.get("target_geometry_known") or not x.get("camera_calibration_known"):
+                errors.append("C02_known_target_without_geometry_and_multiview_visibility")
+            if not isinstance(gt.get("value"), dict) or gt["value"].get("localization_valid") is not True:
+                errors.append("C02_known_localization_flag_invalid")
+
+    elif code == "S01":
+        expected = (x.get("slope_deg", 999) <= 25 and x.get("roughness_index", 999) <= .55
+                    and x.get("step_height_m", 999) <= .18
+                    and x.get("footprint_clearance_m", -1) >= .18
+                    and x.get("friction_coefficient", 0) >= .35)
+        if not x.get("geometry_known") and gt["status"] != "UNKNOWN":
+            errors.append("S01_unknown_geometry_must_abstain")
+        if x.get("geometry_known") and gt["status"] == "KNOWN":
+            if gt.get("value") != ("traversable" if expected else "non_traversable"):
+                errors.append("S01_declared_robot_limit_rule_mismatch")
+
+    elif code == "S02":
+        valid = x.get("sample_valid_mask", [])
+        n = len(valid) if isinstance(valid, list) else 0
+        expected_known = n == 64 and sum(v is True for v in valid) >= int(.8*n)
+        if (gt["status"] == "KNOWN") != expected_known:
+            errors.append("S02_valid_sample_coverage_contract_mismatch")
+        if expected_known:
+            component = x.get("robot_component_simulator_mps2", [])
+            if len(component) != 64:
+                errors.append("S02_robot_component_length_mismatch")
+            else:
+                rms = math.sqrt(sum(float(v)**2 for v in component)/len(component))
+                expected = "present" if rms >= .18 else "not_injected"
+                if (gt.get("value") or {}).get("robot_anomaly") != expected:
+                    errors.append("S02_robot_anomaly_rule_mismatch")
+
+    elif code == "H01":
+        if x.get("identity_features_required") is not False or x.get("raw_identity_data_collected") is not False:
+            errors.append("H01_identity_free_input_policy_violation")
+        if gt.get("value") not in {"occupied", "unoccupied"}:
+            errors.append("H01_invalid_occupancy_label")
+
+    elif code == "H02":
+        faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
+        usable = sum(not faults.get(k, True) and ages.get(k, float("inf")) <= 1000 for k in
+                     ("water","smoke","temperature","electrical","humidity"))
+        if usable != x.get("usable_sensor_count"):
+            errors.append("H02_usable_sensor_count_mismatch")
+        if (gt["status"] == "KNOWN") != (usable >= 3):
+            errors.append("H02_evidence_threshold_contract_mismatch")
+
+    elif code == "N01":
+        event = x.get("simulator_event_state")
+        if (gt.get("value") or {}).get("event_type") != event:
+            errors.append("N01_event_reconstruction_label_mismatch")
+        if x.get("contact_event") != (event in {"set_down", "impact"}):
+            errors.append("N01_contact_event_physics_rule_mismatch")
+        if event in {"pickup","tilt","rolling","stationary"} and x.get("contact_impulse_ns") != 0:
+            errors.append("N01_noncontact_event_has_contact_impulse")
+
+    elif code == "N02":
+        if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
+            if gt["status"] != "UNKNOWN":
+                errors.append("N02_faulty_or_stale_temperature_must_abstain")
+        residual = x.get("thermal_model_residual_c")
+        measured, reference = x.get("temperature_telemetry_c"), x.get("healthy_reference_temperature_c")
+        if residual is None:
+            if measured is not None:
+                errors.append("N02_missing_residual_with_temperature_measurement")
+        elif measured is None or not _close(residual, measured-reference, .002):
+            errors.append("N02_thermal_residual_calculation_mismatch")
+        if not isinstance(x.get("fan_energy_wh"), (int,float)) or x["fan_energy_wh"] < 0:
+            errors.append("N02_invalid_fan_energy_integral")
+
+    elif code == "V01":
+        usable = sum(x.get(k, 0) >= .35 for k in
+                     ("camera_quality","radar_quality","wheel_speed_quality"))
+        if usable != x.get("usable_modality_count"):
+            errors.append("V01_usable_modality_count_mismatch")
+        if gt["status"] == "KNOWN" and usable < 2:
+            errors.append("V01_known_hazard_without_minimum_sensor_coverage")
+
+    elif code == "V02":
+        quality, age = x.get("modality_quality", {}), x.get("sensor_timestamp_age_s", {})
+        usable = [k for k in quality if quality[k] >= .5 and age.get(k, float("inf")) <= .2]
+        if len(usable) != x.get("usable_modality_count"):
+            errors.append("V02_asynchronous_modality_count_mismatch")
+        if gt["status"] == "KNOWN":
+            if len(usable) < 3 or x.get("estimate_spread") is None or x["estimate_spread"] > .2:
+                errors.append("V02_known_risk_without_sufficient_aligned_evidence")
+
+    elif code == "M01":
+        should_be_known = bool(x.get("water_surface_reference_known")) and x.get("camera_quality", 0) >= .25
+        if (gt["status"] == "KNOWN") != should_be_known:
+            errors.append("M01_reference_visibility_abstention_mismatch")
+        if not 8 <= x.get("depth_measurement_noise_sigma_mm", -1) <= 43:
+            errors.append("M01_visibility_noise_scale_out_of_range")
+
+    elif code == "M02":
+        if x.get("sensor_fault_injected") not in {"none","imu_bias","wheel_speed_dropout","friction_mismatch"}:
+            errors.append("M02_unknown_fault_injection")
+        if not x.get("wheel_speed_valid") and gt["status"] != "UNKNOWN":
+            errors.append("M02_missing_wheel_speed_must_abstain")
+        if gt["status"] == "KNOWN" and (gt.get("value") or {}).get("yaw_residual_rad_s") is None:
+            errors.append("M02_known_record_missing_yaw_residual")
+    return errors
+
+def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    errors = []
+    if not rows:
+        errors.append("dataset_empty")
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            errors.append(f"row_{index}:record_not_object")
+            continue
+        for error in validate_semantic_record(row):
+            errors.append(f"row_{index}:{error}")
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "records_checked": len(rows),
+        "topic_codes": sorted({r.get("topic_code") for r in rows if isinstance(r, dict)}),
+        "errors": errors,
+        "scope": "Topic-specific synthetic label/input consistency only; not model, real-world or physical validation.",
+        "training_authorized": False,
+    }
