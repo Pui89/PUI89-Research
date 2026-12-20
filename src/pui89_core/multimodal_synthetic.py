@@ -448,7 +448,7 @@ def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
                 video = {"status": "FFMPEG_NOT_AVAILABLE", "frames": frame_paths}
         artifacts.append({
             "scene_id": scene_id, "owner_product": TOPIC_PRODUCTS[topic],
-            "topic_code": topic, "scene_state": scene, "frames": frame_paths,
+            "topic_code": topic, "scene_state": scene, "sensor_model": SENSOR_MODEL_METADATA[topic], "frames": frame_paths,
             "segmentation_masks": mask_paths, "depth_maps": depth_paths,
             "frame_ground_truth": frame_ground_truth,
             "mesh": mesh.relative_to(output_dir).as_posix(),
