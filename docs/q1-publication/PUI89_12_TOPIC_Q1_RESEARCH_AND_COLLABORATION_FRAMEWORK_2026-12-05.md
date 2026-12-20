@@ -157,7 +157,7 @@ A Q1 target is not a guarantee. Never invent results, sample counts, novelty, ci
 | Workstream | Status |
 |---|---|
 | Twelve candidate topics mapped to six products | DOCUMENTED — PROPOSED |
-| Literature-gap confirmation for all 11 | NOT YET VERIFIED |
+| Literature-gap confirmation for all 12 | NOT YET VERIFIED |
 | Asset-level commercial + ML rights clearance | NOT YET VERIFIED |
 | Dataset acquisition and automatic label generation | NOT STARTED / NOT EVIDENCED |
 | Frozen train/validation/test splits | NOT STARTED |
@@ -167,18 +167,18 @@ A Q1 target is not a guarantee. Never invent results, sample counts, novelty, ci
 | Author order | NOT AGREED |
 | Q1 readiness or acceptance | NOT ESTABLISHED |
 
-**Next sequence:** literature screen all 11 → score feasibility/rights → choose one lead study → prepare one-page academic review brief → clear its data and freeze protocol → run a reproducible pilot only after all gates pass.
+**Next sequence:** literature screen all 12 → score feasibility/rights → choose one lead study → prepare one-page academic review brief → clear its data and freeze protocol → run a reproducible pilot only after all gates pass.
 
 ## 7. Governance and non-actions
 
 This framework does not download or approve datasets, grant licences, authorise paid services, purchase hardware, run training, claim physical validation, contact academics, send email, appoint co-authors, merge code or publish product claims. Continue to use feature branches and Draft PRs for review. Do not merge or deploy without explicit founder approval.
 
 
-## 7. PUI89 Automatic Label Generation Standard — all 11 active topics
+## 7. PUI89 Automatic Label Generation Standard — all 12 active topics
 
 Mandatory across C01–M02: automatic labels only; no human annotation, manual correction, expert-created labels, model-generated pseudo-labels, clustering-derived pseudo-labels or invented ground truth. Use only (1) direct sensor measurements, (2) calibrated geometry, (3) deterministic rules, (4) physics-based constraints/models, and (5) traceable metadata/reference records. Record provenance, calibration, synchronization, formula/rule version, timestamp, uncertainty and eligibility for every label. Assign UNKNOWN/abstain when evidence is insufficient.
 
-Independent ground truth must come from a separately measured reference, traceable physical outcome or independently governed reference record. If absent, report repeatability/consistency only; do not claim accuracy or physical validity. See [PUI89 Automatic Label Generation Matrix — 11 active topics](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md).
+Independent ground truth must come from a separately measured reference, traceable physical outcome or independently governed reference record. If absent, report repeatability/consistency only; do not claim accuracy or physical validity. See [PUI89 Automatic Label Generation Matrix — 12 active topics](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md).
 
 ## 8. Canonical 12-topic correction — 2026-12-20
 
@@ -197,4 +197,4 @@ The canonical registry dated 2026-12-19 supersedes earlier draft titles and scop
 | M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
 | M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
-In particular, AI NOMAD N01 is luggage handling-event reconstruction and N02 is thermal-model-residual cooling-degradation detection with energy-aware control. Remove all 11-topic language and do not use earlier N01 wheel-terrain/N02 mobility-failure definitions as current topics. Sentinel S02, AI HOME H02 and SUV V02 also follow the canonical registry above; the former “ECHO-Safe” V02 name is retired. This correction does not imply novelty clearance, implementation or validation.
+In particular, AI NOMAD N01 is luggage handling-event reconstruction and N02 is thermal-model-residual cooling-degradation detection with energy-aware control. Remove all 12-topic language and do not use earlier N01 wheel-terrain/N02 mobility-failure definitions as current topics. Sentinel S02, AI HOME H02 and SUV V02 also follow the canonical registry above; the former “ECHO-Safe” V02 name is retired. This correction does not imply novelty clearance, implementation or validation.
