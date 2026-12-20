@@ -1,0 +1,20 @@
+{
+  "asset_type": "model_checkpoint",
+  "name": "",
+  "version_or_revision": "",
+  "developer": "",
+  "origin_country": "",
+  "controlling_entity": "",
+  "controlling_entity_country": "",
+  "license": "",
+  "commercial_use": false,
+  "ai_training_or_adaptation": false,
+  "sha256": "",
+  "sha256_verified": false,
+  "source_url": "",
+  "provenance_verified": false,
+  "privacy_review": "HOLD",
+  "reviewer": "",
+  "reviewed_utc": "",
+  "notes": "Do not download or use until exact checkpoint, provenance, control, licence and rights are verified."
+}
