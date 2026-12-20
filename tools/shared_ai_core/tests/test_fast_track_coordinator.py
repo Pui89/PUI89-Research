@@ -6,6 +6,7 @@ from tools.shared_ai_core.fast_track_coordinator import (
     REQUIRED_EXECUTION_GATES, build_execution_blueprint, build_packets,
     execution_gate_report, run_parallel_screening, validate_portfolio,
 )
+from tools.shared_ai_core.pipeline_registry import PRODUCTS as PIPELINE_PRODUCTS
 
 ROOT = Path(__file__).resolve().parents[3]
 PORTFOLIO = ROOT / "tools" / "shared_ai_core" / "portfolio_12x6.json"
@@ -35,6 +36,28 @@ class FastTrackCoordinatorTests(unittest.TestCase):
         broken["workstreams"] = self.portfolio["workstreams"][:-1]
         with self.assertRaises(ValueError):
             validate_portfolio(broken)
+
+    def test_pipeline_registry_uses_exact_canonical_product_names(self):
+        self.assertEqual(tuple(self.portfolio["products"]), PIPELINE_PRODUCTS)
+
+    def test_rejects_incorrect_topic_owner_mapping(self):
+        broken = json.loads(json.dumps(self.portfolio))
+        broken["workstreams"][0]["topic_owner_product"] = "AI HOME"
+        with self.assertRaises(ValueError):
+            validate_portfolio(broken)
+
+    def test_rejects_owner_lane_mismatch(self):
+        broken = json.loads(json.dumps(self.portfolio))
+        non_owner = next(w for w in broken["workstreams"] if w["applicability"] == "ADAPTATION_REVIEW_REQUIRED")
+        non_owner["applicability"] = "PRIMARY"
+        with self.assertRaises(ValueError):
+            validate_portfolio(broken)
+
+    def test_rejects_worker_count_outside_72_ceiling(self):
+        with self.assertRaises(ValueError):
+            build_execution_blueprint(self.portfolio, max_workers=73)
+        with self.assertRaises(ValueError):
+            build_execution_blueprint(self.portfolio, max_workers=0)
 
     def test_all_execution_gates_are_required(self):
         report = execution_gate_report({})
