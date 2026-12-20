@@ -19,25 +19,25 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 ## Six research projects
 
 ### 01 — Coconut Harvest AI
-**Agricultural computer vision and automatic coconut appearance-group classification.** Studies image-based classification of defined maturity classes, dataset quality, automatic-ground-truth integrity, evaluation and lightweight CPU inference.
+**C01 — Automatic Coconut Appearance-Group Classification under Visual Variations.** Studies four operational groups of observable external appearance under lighting, viewpoint, texture and occlusion changes. This is not a biological-maturity, internal-quality, cultivar or harvest-readiness classifier. C02 studies occlusion-aware 3D coconut localization and geometric reconstruction with uncertainty; localization does not establish reachability or safe harvesting.
 
 ### 02 — PUI89 Sentinel — All-Terrain Inspection Robot Dog
-**Multimodal perception, evidence-aware AI and decision support.** Studies permitted information modalities, uncertainty communication, evidence provenance and human review. Each study must define its application scope and verify data rights before use.
+**S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation.** Evaluates terrain traversability within a declared quadruped geometry, gait and operating envelope. **S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies.** Separates external terrain excitation from robot/system anomalies using synchronized dynamics and sensor evidence. Synthetic results do not establish physical traversability or fault-diagnosis certification.
 
 **Scope exclusion:** Narcotics detection and screening, related datasets, X-ray screening and associated forensic spectral research are outside the active scope of this programme.
 
 ### 03 — PUI89 AI HOME — Indoor Assistance Robot
-**Indoor assistive robotics and reliable embodied AI.** Studies indoor perception, environmental understanding, human-aware assistance, safe action proposals and dependable operation for a compact mobile assistant.
+**H01 — Privacy-Preserving Identity-Free Occupancy Estimation.** Estimates occupancy without identity recognition or persistent cross-session identifiers. **H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment.** Distinguishes supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities. Neither topic claims certified home-safety performance.
 
 ### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
 **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.**  
 **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage.** PROPOSED / DOCUMENTED only; novelty remains HOLD pending claim-level patent and literature review. No implementation, training, testing or physical validation is claimed.
 
 ### 05 — PUI89 AI Global SUV
-**Smart mobility, vehicle perception and safety-aware intelligence.** Studies road-scene understanding, obstacle and hazard awareness, environmental context, warnings and reliable edge inference. This research does not imply autonomous steering, throttle or braking.
+**V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions.** Estimates road/water geometry and hazards under weather and visibility changes. **V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention.** Estimates risk while exposing timestamp uncertainty, sensor contradiction, faults and insufficient evidence. Neither topic grants autonomous steering, throttle or braking authority.
 
 ### 06 — PUI89 AI Step-Through Scooter
-**AI-assisted two-wheel mobility and road-safety intelligence.** Studies rider-support information, road and obstacle awareness, environmental warnings, vehicle condition monitoring and edge AI. This research does not imply autonomous throttle, steering or braking.
+**M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment.** Estimates water depth relative to rider-view road geometry. **M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults.** Detects incipient instability and distinguishes road disturbances from sensor faults within a declared two-wheel dynamics envelope. Neither topic implies autonomous vehicle control or riding-safety certification.
 
 ## Canonical product register
 
