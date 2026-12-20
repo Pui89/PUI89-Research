@@ -232,6 +232,20 @@ def validate_topic_records(rows):
   if gt.get("status")=="UNKNOWN" and gt.get("value") is not None: errors.append(f"{p}:unknown_value_must_be_null")
   if gt.get("status")=="KNOWN" and not gt.get("source"): errors.append(f"{p}:known_gt_requires_source")
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
+  forbidden_by_topic={
+   "C02":{"target_center_camera_m","range_m","reprojection_error_px"},
+   "S02":{"terrain_component_simulator_mps2","robot_component_simulator_mps2",
+    "robot_anomaly_amplitude_mps2","terrain_amplitude_mps2","terrain_excitation_hz","robot_fault_frequency_hz"},
+   "H02":{"simulator_hazard_state"},
+   "N01":{"simulator_event_state","peak_impact_exposure_index"},
+   "N02":{"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
+    "degradation_severity","fan_efficiency_factor","airflow_factor","simulator_true_temperature_c",
+    "thermal_model_residual_c"},
+   "V02":{"latent_hazard_score"},
+   "M02":{"surface_friction_true","simulator_true_yaw_rate_rad_s","sensor_fault_injected"}
+  }
+  if isinstance(row.get("inputs"),dict) and forbidden_by_topic.get(c,set()).intersection(row["inputs"]):
+   errors.append(f"{p}:{c.lower()}_simulator_oracle_leakage")
   if c=="N02" and isinstance(row.get("inputs"),dict):
    inputs=row["inputs"]
    forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
