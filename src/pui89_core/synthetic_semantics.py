@@ -39,6 +39,21 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         return errors + ["invalid_ground_truth_status"]
     if (gt.get("status") == "UNKNOWN") != (gt.get("value") is None):
         errors.append("known_unknown_value_contract_violation")
+    forbidden_inputs = {
+        "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
+        "S02": {"terrain_component_simulator_mps2", "robot_component_simulator_mps2",
+                "robot_anomaly_amplitude_mps2", "terrain_amplitude_mps2",
+                "terrain_excitation_hz", "robot_fault_frequency_hz"},
+        "H02": {"simulator_hazard_state"},
+        "N01": {"simulator_event_state", "peak_impact_exposure_index"},
+        "N02": {"simulator_thermal_resistance_k_per_w", "cooling_degradation_injected",
+                "degradation_severity", "fan_efficiency_factor", "airflow_factor",
+                "simulator_true_temperature_c", "thermal_model_residual_c"},
+        "V02": {"latent_hazard_score"},
+        "M02": {"surface_friction_true", "simulator_true_yaw_rate_rad_s", "sensor_fault_injected"},
+    }
+    if forbidden_inputs.get(code, set()).intersection(x):
+        errors.append(f"{code}_simulator_oracle_input_leakage")
 
     if code == "C01":
         score = x.get("appearance_score")
