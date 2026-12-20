@@ -70,7 +70,7 @@ def test_preflight_rejects_ai_pseudo_label_flag(tmp_path):
     row = json.loads(payload.splitlines()[0])
     row["ground_truth"]["ai_prediction_used_as_ground_truth"] = True
     rows = [row] + [json.loads(line) for line in payload.splitlines()[1:]]
-    encoded = "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows).encode()
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
     (data / "C01.jsonl").write_bytes(encoded)
     manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
     (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -86,7 +86,7 @@ def test_preflight_rejects_unknown_ground_truth_with_value(tmp_path):
     payload = (data / "C01.jsonl").read_text(encoding="utf-8")
     rows = [json.loads(line) for line in payload.splitlines()]
     rows[0]["ground_truth"]["status"] = "UNKNOWN"
-    encoded = "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows).encode()
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
     (data / "C01.jsonl").write_bytes(encoded)
     manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
     (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -102,7 +102,7 @@ def test_preflight_rejects_split_group_leakage(tmp_path):
     payload = (data / "C01.jsonl").read_text(encoding="utf-8")
     rows = [json.loads(line) for line in payload.splitlines()]
     rows[1]["sequence_id"] = rows[0]["sequence_id"]
-    encoded = "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows).encode()
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
     (data / "C01.jsonl").write_bytes(encoded)
     manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
     (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
