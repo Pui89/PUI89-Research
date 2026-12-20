@@ -298,3 +298,13 @@ The engine and nearest-centroid baseline are implemented as standard-library Pyt
 
 - [Operator guide](docs/execution/PUI89_LOCAL_Q1_EXECUTION_PIPELINE_OPERATOR_GUIDE_20261220.md)
 - [One-command local runner](research_tools/run_q1_local_pipeline.py) — generate all 12 structured synthetic datasets, audit them, and optionally run the classical baseline with explicit acknowledgement. Local CPU / standard library; no Actions, cloud or paid services.
+
+
+## Fast-Track Parallel Q1 Execution — 12 Topics
+
+- [Parallel execution guide](docs/execution/PUI89_FAST_TRACK_PARALLEL_EXECUTION_12_TOPICS_20261220.md)
+- [Parallel local runner](research_tools/run_q1_fasttrack_parallel.py)
+- [Parallel generator](research_tools/generate_audit_12topic_dataset_parallel.py)
+- [Parallel classical baseline](research_tools/integrated_synthetic_baseline_parallel.py)
+
+Twelve topic lanes use process-level parallelism on local CPU. Synthetic baseline fitting remains explicitly gated; no physical validation or Q1 readiness is implied.
