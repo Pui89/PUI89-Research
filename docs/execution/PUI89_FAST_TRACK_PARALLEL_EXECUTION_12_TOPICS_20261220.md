@@ -47,3 +47,20 @@ This fits a nearest-centroid classical baseline per topic on SYNTHETIC_ONLY data
 - Structured procedural records are not rendered RGB/video, CAD/mesh, physical sensor captures or simulator-fidelity evidence.
 - Synthetic metrics are not real-world accuracy, physical validation, product safety evidence, novelty clearance or Q1 readiness.
 - Tests are added but must be executed and logged before marking TESTED.
+
+## Fast-track invariant test suite
+
+A focused unittest suite is provided at `tests/test_fasttrack_12x6.py`. It checks:
+- Exactly 12 topic IDs across six canonical product owners, with two primary topics per product.
+- Deterministic synthetic generation and the prohibition on human labels, manual correction and AI pseudo-labels.
+- Topic-level structural and semantic consistency, including the `UNKNOWN`/null-value contract.
+- SHA-256 integrity metadata and scenario-group train/validation/test split coverage.
+- Exactly 72 portfolio cells: 12 primary owner assignments and 60 transfer-review-only cells. Transfer cells must remain unassigned, must not inherit ground truth, and must not authorize training.
+
+Run from the repository root:
+
+```bash
+python -m unittest discover -s tests -p "test_fasttrack_12x6.py" -v
+```
+
+**Evidence status:** test source is implemented; execution status remains **NOT YET RUN** until an actual test log is recorded. Passing tests only verify the listed software invariants; they do not establish physical fidelity, novelty, real-world performance, product safety, or Q1 readiness.
