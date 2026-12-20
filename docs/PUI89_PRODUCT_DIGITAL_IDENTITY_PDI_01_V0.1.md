@@ -1,6 +1,6 @@
 # PUI89 Product Digital Identity (PDI-01) — v0.1
 
-**Status:** DOCUMENTED + LOCAL VALIDATOR IMPLEMENTED; tests are provided but execution is NOT YET VERIFIED in this commit.  
+**Status:** DOCUMENTED + VALIDATOR IMPLEMENTED + 6/6 LOCAL UNIT TESTS PASSED (2026-12-20). No CI run is claimed.  
 **Scope:** Internal engineering identity and lifecycle traceability for the six PUI89 product lines.  
 **Owner:** PUI89 independent research initiative.  
 **Cost constraint:** Standard-library Python; no paid API, cloud, database, external service or CI required.
@@ -92,7 +92,7 @@ Official references:
 |---|---|---|
 | PDI-G1 | Identity schema and six-product mapping documented | DOCUMENTED |
 | PDI-G2 | Offline manifest validator implemented | IMPLEMENTED |
-| PDI-G3 | Unit tests executed successfully | NOT YET VERIFIED |
+| PDI-G3 | Unit tests executed successfully | PASS — 6/6 local tests (2026-12-20) |
 | PDI-G4 | Signed manifest/key custody design reviewed | NOT IMPLEMENTED |
 | PDI-G5 | QR/physical label/digital storage prototype | NOT IMPLEMENTED |
 | PDI-G6 | Real unit and lifecycle records | NOT AVAILABLE |
