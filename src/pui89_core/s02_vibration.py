@@ -262,7 +262,7 @@ def audit_s02_dataset(dataset: dict[str, Any]) -> dict[str, Any]:
         "unknown_policy_consistent": unknown_policy_valid,
     })
     canonical_jsonl = "".join(
-        json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\\n"
+        json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
         for row in records
     ).encode("utf-8")
     checks["sha256_matches"] = (
