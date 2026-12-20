@@ -43,6 +43,7 @@ The generator writes 12 JSONL files and a manifest under `datasets/synthetic/str
 
 - Training uses only rows in the `train` split; evaluation uses only the held-out `test` split. The generator groups variants by scenario before splitting.
 - Standardization parameters and categorical vocabularies are learned from the training split only.
+- Before training, the runner verifies the manifest contains exactly the 12 canonical topic files, validates each file's SHA-256 and record count, and records the manifest SHA-256, seed and total record count in the benchmark report.
 - The runner refuses mixed/non-synthetic evidence, physical-validation flags, forbidden label provenance, missing splits, and scenario-group leakage.
 - Ground truth must come from deterministic generator state/rules. Human annotation, manual correction and AI pseudo-labels are prohibited.
 - Keep generated data and benchmark outputs reproducible and hash-audited; record the seed and manifest.
@@ -54,4 +55,4 @@ The current generator creates structured numeric/geometry/sensor-state records o
 
 ## Verification status
 
-The source and test files are committed on the feature branch. No dataset has been generated, no audit has been run, and no baseline benchmark or test suite has been executed as part of this change. Report results only after actual execution and preserve the raw outputs.
+The source and test files are committed on the feature branch. The added tests cover successful 12-topic execution, manifest hash mismatch rejection and missing-manifest rejection. Tests have NOT been executed in this change; no benchmark PASS is claimed. Report results only after actual execution and preserve the raw outputs.

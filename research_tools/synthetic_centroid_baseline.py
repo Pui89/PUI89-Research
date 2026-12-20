@@ -5,7 +5,7 @@ This is classical ML, not deep-neural-network training. Outputs are SYNTHETIC_ON
 and must never be presented as physical validation or real-world performance.
 """
 from __future__ import annotations
-import argparse, json, math, time
+import argparse, hashlib, json, math, time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -66,6 +66,32 @@ def encode_features(train_rows, test_rows):
             matrix.append(vector)
         return matrix
     return encode(train_maps), encode(test_maps), columns
+
+def verify_manifest(root):
+    """Verify every topic file against the generator manifest before fitting."""
+    manifest_path = root / "manifest.json"
+    if not manifest_path.is_file():
+        raise ValueError(f"missing dataset manifest: {manifest_path}")
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    topics = manifest.get("topics", {})
+    if set(topics) != set(TARGETS):
+        raise ValueError("manifest topic registry does not match the 12 canonical topics")
+    verified = {}
+    for topic in TARGETS:
+        meta = topics[topic]
+        path = root / meta.get("path", f"{topic}.jsonl")
+        if not path.is_file():
+            raise ValueError(f"{topic}: dataset file missing: {path}")
+        raw = path.read_bytes()
+        actual_hash = hashlib.sha256(raw).hexdigest()
+        if actual_hash != meta.get("sha256"):
+            raise ValueError(f"{topic}: SHA-256 mismatch against manifest")
+        rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+        if len(rows) != meta.get("records"):
+            raise ValueError(f"{topic}: record count mismatch against manifest")
+        verified[topic] = rows
+    return manifest, hashlib.sha256(manifest_bytes).hexdigest(), verified
 
 def fit_predict(rows, topic):
     if not rows:
@@ -146,6 +172,7 @@ def main():
     args = parser.parse_args()
     root = Path(args.dataset_dir)
     started = time.perf_counter()
+    manifest, manifest_sha256, verified_rows = verify_manifest(root)
     result = {
         "schema_version": "1.1",
         "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -155,6 +182,9 @@ def main():
         "model": "standardized_nearest_centroid",
         "training": "fit class centroids on train split only; categorical values one-hot encoded",
         "evaluation_split": "test",
+        "dataset_seed": manifest.get("seed"),
+        "dataset_manifest_sha256": manifest_sha256,
+        "dataset_record_count": manifest.get("total_records"),
         "topics": {},
         "limitations": [
             "Classical ML baseline only; not a deep neural network.",
@@ -165,8 +195,7 @@ def main():
         ],
     }
     for topic in TARGETS:
-        rows = load_rows(root / f"{topic}.jsonl")
-        result["topics"][topic] = fit_predict(rows, topic)
+        result["topics"][topic] = fit_predict(verified_rows[topic], topic)
     result["duration_seconds"] = round(time.perf_counter() - started, 6)
     result["status"] = "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY"
     output = Path(args.output)
