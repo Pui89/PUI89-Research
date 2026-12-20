@@ -532,6 +532,26 @@ def audit_portfolio(output_dir: Path) -> dict[str, Any]:
                 for rel in paths:
                     if rel not in seen_paths:
                         problems.append(f"{topic}:unindexed_artifact:{rel}")
+            mesh_path = scene.get("mesh")
+            if mesh_path not in seen_paths:
+                problems.append(f"{topic}:mesh_unindexed")
+            elif mesh_path:
+                try:
+                    mesh_lines = (output_dir / mesh_path).read_text(encoding="utf-8").splitlines()
+                    vertex_count = sum(line.startswith("v ") for line in mesh_lines)
+                    face_lines = [line for line in mesh_lines if line.startswith("f ")]
+                    if vertex_count < 8 or not face_lines or not any(line == f"o {topic}_scene" for line in mesh_lines):
+                        problems.append(f"{topic}:mesh_geometry_invalid")
+                    for line in face_lines:
+                        indices = [int(token.split("/")[0]) for token in line.split()[1:]]
+                        if any(index < 1 or index > vertex_count for index in indices):
+                            problems.append(f"{topic}:mesh_face_index_out_of_range")
+                            break
+                except (OSError, ValueError):
+                    problems.append(f"{topic}:mesh_unreadable")
+            profile = scene.get("sensor_model", {})
+            if profile.get("calibrated") is not False or not profile.get("equations"):
+                problems.append(f"{topic}:sensor_model_profile_missing_or_overclaimed")
             sensor_path = scene.get("sensor_trace")
             if sensor_path not in seen_paths:
                 problems.append(f"{topic}:sensor_trace_unindexed")
@@ -542,6 +562,9 @@ def audit_portfolio(output_dir: Path) -> dict[str, Any]:
                         problems.append(f"{topic}:sensor_trace_schema_mismatch")
                     if any(set(row.get("channels", {})) != set(row.get("channel_units", {})) for row in rows):
                         problems.append(f"{topic}:sensor_units_mismatch")
+                    times = [row.get("timestamp_s") for row in rows]
+                    if any(not isinstance(t, (int, float)) for t in times) or times != sorted(times) or len(set(times)) != len(times):
+                        problems.append(f"{topic}:sensor_timebase_invalid")
                 except (OSError, json.JSONDecodeError):
                     problems.append(f"{topic}:sensor_trace_unreadable")
     if manifest.get("training_authorized") is not False:
