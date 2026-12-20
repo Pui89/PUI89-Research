@@ -1,6 +1,6 @@
-# PUI89 — Research Protocols for the Canonical 12 Topics
-**Version:** 1.0  
-**Date:** 16 December 2026  
+# PUI89 — Canonical Research Protocols for All 12 Topics
+**Version:** 1.1  
+**Date:** 20 December 2026  
 **Portfolio:** 12 proposed research topics across six products; topic allocation is product-specific  
 **Research mode:** synthetic-first, zero-cost/local-first, evidence-gated
 
@@ -40,6 +40,331 @@ Every generated record must retain: source scene/sequence ID, seed, generator ve
 A method in this document is a research plan, not evidence that code, training, tests or validation have been completed. Never advance a status without logs, hashes, artifacts and reproducible commands.
 
 ---
+
+# 2. Canonical active research protocols — all 12 topics
+
+The protocols in this section are the **only active topic specifications**. Titles and scopes match the canonical registry dated 2026-12-19. The older protocol drafts are retained in Appendix A for audit traceability and must not be used as current topic definitions.
+
+## 2.1 Coconut Harvest AI
+
+### C01 — Automatic Coconut Appearance-Group Classification under Visual Variations
+
+**Research question:** Can a reproducible visual classifier assign coconuts to four externally observable appearance groups under controlled changes in lighting, viewpoint, surface appearance and occlusion?
+
+**Synthetic data and automatic ground truth**
+- Generate procedural coconut-like objects and image sequences with known appearance parameters, camera pose, illumination, blur and occlusion.
+- Derive the four group labels only from versioned generator parameters and deterministic appearance rules. Ambiguous boundary cases are `UNKNOWN`.
+- Do not infer biological maturity, internal quality, cultivar or harvest readiness.
+
+**Protocol**
+1. Define measurable appearance-group boundaries before generation.
+2. Generate independent object identities and hold out combinations of appearance, lighting and camera parameters.
+3. Compare deterministic HSV/texture rules, SVM and Random Forest before learned image representations or temporal models.
+4. Calibrate confidence and add abstention for ambiguous or out-of-distribution samples.
+5. Run counterfactual tests that change lighting/viewpoint while preserving object appearance state.
+
+**Evaluation:** Macro-F1, per-group precision/recall, cross-view consistency, temporal flip rate, calibration, selective risk and UNKNOWN coverage. Report synthetic-to-real limitations separately.
+
+### C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
+
+**Research question:** Can known scene geometry and multi-view evidence support 3D coconut localization under partial occlusion, with calibrated position uncertainty?
+
+**Synthetic data and automatic ground truth**
+- Generate orchard scenes with coconut clusters, branches, fronds, camera poses and controlled occlusion.
+- Ground truth comes from object geometry, simulator transforms, camera calibration, depth buffers and deterministic projection into image/3D coordinates.
+- Fully occluded or geometrically unobservable targets remain `UNKNOWN`.
+
+**Protocol**
+1. Generate calibrated single- and multi-view RGB/depth observations.
+2. Compare 2D detection plus geometric reconstruction, RGB-D localization and multi-view triangulation/registration.
+3. Independently vary occlusion ratio, range, camera-pose error and calibration error.
+4. Propagate detection, depth and calibration uncertainty into the 3D position estimate.
+5. Compare against geometry-only and single-view baselines; conduct ablations for each sensor/view.
+
+**Evaluation:** Detection AP, 2D mask/box quality, 3D centre error, range error, uncertainty coverage/calibration and error by occlusion/range. Localization is not evidence of safe harvesting or reachability.
+
+## 2.2 PUI89 Sentinel
+
+### S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
+
+**Research question:** Can terrain geometry and perception estimate traversability conditional on a declared robot configuration and gait envelope, while abstaining when evidence is insufficient?
+
+**Synthetic data and automatic ground truth**
+- Generate terrain meshes/maps and synchronized synthetic RGB, depth, LiDAR and IMU observations.
+- Derive slope, roughness, step height, clearance, support/contact and traversability labels from geometry, simulator state and declared robot limits.
+- Labels must identify the robot footprint/configuration; there is no universally safe terrain label.
+
+**Protocol**
+1. Vary terrain type, geometry, friction, compliance, moisture and obstacle layout independently.
+2. Declare robot dimensions, centre-of-mass assumptions and gait limits.
+3. Compare geometry/physics rules and classical models before learned perception/fusion.
+4. Hold out terrain families and robot configurations.
+5. Inject sensor noise, dropout, timestamp delay and calibration drift; preserve missing-data indicators.
+
+**Evaluation:** Terrain macro-F1, traversability AUROC/AUPRC, false-safe rate, uncertainty calibration, UNKNOWN coverage and robustness by terrain/configuration. Synthetic results do not establish physical terrain safety.
+
+### S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies
+
+**Research question:** Can physically informed temporal features distinguish vibration caused by terrain contact from vibration caused by robot faults under changing operating conditions?
+
+**Synthetic data and automatic ground truth**
+- Generate robot-body, joint, actuator and IMU signals using a documented dynamics/contact simulator.
+- Independently vary terrain excitation/contact events and injected robot anomalies.
+- Ground truth is the known simulator source/intervention and fault state, not a model prediction.
+
+**Protocol**
+1. Establish a nominal robot/terrain dynamics model and document its assumptions.
+2. Create paired counterfactual episodes: same robot state with changed terrain excitation; same terrain with changed robot fault.
+3. Compare signal thresholds, spectral/physics features, classical classifiers and temporal models.
+4. Test confounders including speed, gait, payload, sensor mounting, sensor bias/dropout and actuator saturation.
+5. Use independent episode/terrain splits and pre-register fault thresholds.
+
+**Evaluation:** Source-attribution macro-F1, fault precision/recall, false-alarm rate, detection delay, robustness to unseen terrain and sensor faults, calibration and UNKNOWN coverage. Do not describe this as balance-loss prediction.
+
+## 2.3 AI HOME
+
+### H01 — Privacy-Preserving Identity-Free Occupancy Estimation
+
+**Research question:** Can occupancy state and coarse movement/room transitions be estimated without identifying or profiling residents?
+
+**Synthetic data and automatic ground truth**
+- Generate synthetic room layouts, anonymous agent trajectories and sensor observations such as binary motion, door, pressure, proximity and aggregate environmental signals.
+- Labels come from simulator occupancy states and deterministic room/zone membership.
+- Do not generate or infer face identity, names, biometric identity or persistent identity profiles.
+
+**Protocol**
+1. Vary room layout, furniture, occupancy count, agent paths and sensor placement.
+2. Compare single-sensor rules, classical temporal models and multimodal fusion.
+3. Test unseen layouts, sensor failures, overlapping occupants and ambiguous transitions.
+4. Measure privacy leakage from every retained feature and output; minimize stored data.
+5. Add UNKNOWN/abstention when sensor evidence cannot distinguish occupancy states.
+
+**Evaluation:** Occupancy precision/recall/F1, transition timing error, false-occupied/false-vacant rates, calibration, privacy leakage and robustness under layout/sensor shifts. Occupancy estimation is not identity recognition.
+
+### H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment
+
+**Research question:** Can a home-monitoring system distinguish supported hazard evidence, supported absence of a hazard and insufficient/contradictory evidence when sensors fail?
+
+**Synthetic data and automatic ground truth**
+- Generate home scenes and synchronized sensor streams for declared hazard classes.
+- Ground truth comes from simulator hazard state, physical scene state, sensor availability and deterministic injected-fault records.
+- Use `HAZARD_SUPPORTED`, `NO_HAZARD_SUPPORTED` and `INSUFFICIENT_EVIDENCE`; do not convert missing evidence into a negative label.
+
+**Protocol**
+1. Define hazard classes and evidence requirements before testing.
+2. Generate paired hazard/non-hazard counterfactuals.
+3. Inject sensor bias, dropout, delay, stuck-at values and cross-sensor contradiction.
+4. Compare single-sensor, multimodal and evidence-gated baselines.
+5. Evaluate false-safe outcomes separately and test calibrated abstention.
+
+**Evaluation:** Hazard recall, false-safe rate, unsupported-alert rate, precision, diagnosis delay, risk-coverage, fault tolerance and UNKNOWN coverage. No real-home safety claim without independent physical validation.
+
+## 2.4 AI NOMAD
+
+### N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
+
+**Research question:** Can multimodal luggage sensor signals reconstruct handling events and their temporal boundaries under varying payload, orientation and contact conditions?
+
+**Synthetic data and automatic ground truth**
+- Generate luggage handling episodes with known pose, motion, contact events, payload, support surface and applied forces.
+- Emit synchronized IMU and other justified sensor streams from simulator state.
+- Derive event labels and boundaries from deterministic contact/state transitions. Do not use wheel-terrain slip as the N01 target.
+
+**Protocol**
+1. Define a bounded event ontology (e.g. lift, set-down, tilt, roll, impact and carry) with explicit transition rules.
+2. Vary payload mass/distribution, orientation, handling sequence, contact surface and sensor placement.
+3. Compare threshold/state-machine, classical time-series and temporal neural baselines.
+4. Inject timestamp jitter, sensor bias, dropout and saturation.
+5. Hold out complete episodes and payload/contact combinations; quantify boundary uncertainty.
+
+**Evaluation:** Event macro-F1, per-event precision/recall, onset/offset error, sequence edit distance, impact-exposure estimation error, calibration and fault robustness. No physical luggage validation is implied.
+
+### N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage
+
+**Research question:** Can workload- and ambient-conditioned thermal-model residuals distinguish cooling-system degradation from normal operating variation, and support energy-aware thermal protection?
+
+**Synthetic data and automatic ground truth**
+- Build a documented lumped-parameter thermal network for compute, enclosure, heat spreader/heat sink, airflow and ambient boundary.
+- Generate traces from known heat inputs, workload/power profiles, thermal parameters, ambient conditions and deterministic fault injections.
+- Ground truth is the simulator's known thermal state and injected fault state. AI predictions are never ground truth. Unobservable cases are `UNKNOWN`.
+
+**Protocol**
+1. Specify thermal nodes, heat capacities, conductances, airflow assumptions, units and solver/time-step.
+2. Generate nominal traces across workload cycles and ambient conditions.
+3. Independently inject fan degradation/stall, blocked airflow, reduced thermal contact, workload changes, ambient shifts and temperature-sensor faults.
+4. Compare a calibrated thermal-model baseline, residual thresholds, state observers and temporal learned residual models.
+5. Separate cooling faults from workload/ambient variation using controlled counterfactual pairs.
+6. Evaluate energy-aware control in simulation only: passive cooling baseline, fan-on-demand policy, variable fan speed and load-reduction safety mode.
+7. Test sensor faults and uncertainty; abstain when residual evidence cannot distinguish fault from model mismatch.
+8. Keep the thermal-control simulator separate from any physical product claim.
+
+**Evaluation:** Thermal prediction MAE/RMSE, residual separability, fault precision/recall, false alarms, diagnosis delay, calibration/UNKNOWN coverage, energy consumption and peak/steady-state temperature. Report energy-temperature trade-offs and model mismatch. Status remains PROPOSED / DOCUMENTED until code and tests exist.
+
+## 2.5 PUI89 AI Global SUV
+
+### V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions
+
+**Research question:** Can vehicle-centric perception estimate road and water-hazard geometry with calibrated uncertainty under adverse visibility and surface conditions?
+
+**Synthetic data and automatic ground truth**
+- Generate road scenes with water regions, road edges, obstacles, weather, glare and occlusion.
+- Derive road/water geometry, object states and hazard labels from simulator geometry and state.
+- Keep unknown road-reference or water-surface regions explicitly UNKNOWN.
+
+**Protocol**
+1. Generate paired clear/adverse-weather scenes with controlled road and water geometry.
+2. Compare image segmentation/detection, geometric estimation and multimodal baselines.
+3. Vary water appearance, reflections, depth, road profile, weather and visibility independently.
+4. Evaluate generalization to held-out scene layouts and conditions.
+5. Quantify uncertainty and abstain where geometry is not observable.
+
+**Evaluation:** Hazard precision/recall, road/water segmentation IoU, geometric depth/range error, false alerts, missed hazards, calibration and robustness. No autonomous vehicle-control claim.
+
+### V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention
+
+**Research question:** Can vehicle risk be estimated at event time from asynchronous sensor streams while accounting for stale observations, timing uncertainty and sensor faults?
+
+**Synthetic data and automatic ground truth**
+- Generate synchronized ground-truth scene/vehicle states, then produce sensor streams with known timestamp offsets, jitter, latency, dropout and calibration perturbations.
+- Ground truth is event-time simulator state and declared risk rules; sensor observation age/fault state comes from injected metadata.
+
+**Protocol**
+1. Define event-time reference and risk targets before model development.
+2. Compare arrival-time fusion, timestamp-corrected/event-time fusion and single-sensor baselines.
+3. Independently vary sensor rates, delay, jitter, stale data, dropout, disagreement and calibration drift.
+4. Add fault-aware abstention and test whether it reduces unsupported risk estimates without concealing missed hazards.
+5. Use held-out combinations of timing and fault conditions.
+
+**Evaluation:** Risk classification/estimation error, calibration, risk-coverage, false-safe and false-alert rates, event-time alignment error and robustness to asynchronous faults. Retired “ECHO-Safe” wording is not an active topic name.
+
+## 2.6 AI Step-Through Scooter
+
+### M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment
+
+**Research question:** Can rider-view observations estimate floodwater depth relative to road geometry and assess two-wheel mobility hazards with explicit camera-pose and visibility uncertainty?
+
+**Synthetic data and automatic ground truth**
+- Generate rider-camera scenes with road profile, curb/edge references, water-surface height, reflections, turbidity, rain and camera pose.
+- Derive depth from simulator water-surface and road elevations at the same location in a shared coordinate frame.
+- Mark obscured or geometrically unobservable references UNKNOWN.
+
+**Protocol**
+1. Vary water depth, road geometry, camera pitch/height, reflection, turbidity and visibility independently.
+2. Compare geometric reference methods, segmentation and learned depth estimates.
+3. Treat monocular depth predictions as estimates, never as water-depth ground truth.
+4. Quantify camera-pose and road-reference uncertainty.
+5. Evaluate hazard decisions against a declared two-wheel operating envelope in simulation only.
+
+**Evaluation:** Water-depth MAE/RMSE, segmentation IoU, hazard precision/recall, false-safe rate, calibration and UNKNOWN coverage. No dangerous floodwater riding tests.
+
+### M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults
+
+**Research question:** Can physics-guided temporal monitoring distinguish two-wheel stability anomalies from road disturbances and sensor faults?
+
+**Synthetic data and automatic ground truth**
+- Generate a documented two-wheel dynamics simulator with declared mass, geometry, tyre/contact, suspension, rider input and road conditions.
+- Independently inject stability disturbances, road disturbances and IMU/other sensor faults.
+- Ground truth is simulator state plus known intervention labels, not model output.
+
+**Protocol**
+1. Define stability indicators and anomaly events from physical state before training.
+2. Generate counterfactual episodes varying one cause at a time, then combinations.
+3. Compare physics/rule thresholds, classical models and temporal residual models.
+4. Inject sensor bias, drift, delay, dropout and saturation.
+5. Hold out road/vehicle parameter combinations; use abstention outside the validated simulator envelope.
+
+**Evaluation:** Anomaly precision/recall, source-attribution accuracy, detection lead time, false alarms, calibration, fault robustness and UNKNOWN coverage. Predictions are advisory research outputs, not actuator commands.
+
+---
+
+# 8. Shared implementation order and deliverables
+
+## Fast-track order
+The order below maximizes reuse while preserving topic-specific validity.
+
+1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
+2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage-handling; N02 thermal-management; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
+3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
+4. **Classical/physics baselines:** run before pretrained model candidates.
+5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
+6. **Training runner:** reproducible config, deterministic seed, dataset hash, split manifest, baseline, checkpoint hash, logs and stop/resume support. Training remains blocked until every gate passes.
+7. **Temporal/fusion/uncertainty:** only for topics with justified temporal or multi-sensor inputs.
+8. **Evaluation:** locked split, per-condition reports, ablations, confidence intervals and failure analysis.
+9. **Edge profiling:** after a valid model artifact exists; record exact device/runtime, latency, memory, power and thermal conditions.
+10. **Safety/hardware validation:** separate hazard analysis, independent interlocks and controlled testing. Software metrics alone cannot pass this stage.
+
+## Shared machine-readable output contract
+Each topic generator should emit:
+- `manifest.json`: generator/version, seed, topic, product, units, coordinate frames, modality inventory, provenance, rights state, file hashes and split assignment.
+- `scenes/` or `episodes/`: source simulator states and scene parameters.
+- `observations/`: RGB/depth/point cloud/telemetry as applicable.
+- `labels/`: deterministic labels, formula/rule version, source state reference and known/unknown flag.
+- `validation.json`: checks, counts, failures and validator version.
+- `experiment_config.json`: model, seed, split hashes, hyperparameters and environment.
+- `metrics.json` and `failure_cases/` for evaluation.
+
+## Portfolio status at document creation
+all 12 topic protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 12 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
+
+## Publication readiness checklist (per topic)
+- [ ] Research question and operational target fixed.
+- [ ] Label ontology and `UNKNOWN` conditions defined.
+- [ ] Generator and GT formula versioned.
+- [ ] Split by independent scene/episode/entity.
+- [ ] Rights/provenance/privacy/origin screening complete for every real asset/model.
+- [ ] Classical/physics baseline run and logged.
+- [ ] Candidate model selected with license and compute evidence.
+- [ ] Training run reproducible with checkpoint hash.
+- [ ] Locked evaluation and ablations completed.
+- [ ] Failure analysis and limitations documented.
+- [ ] Independent validation and acceptance criteria passed.
+
+
+## PIRB — mandatory reliability evaluation for all 12 proposed topics
+
+PUI89 adopts the Physical Intelligence Reliability Benchmark (PIRB) as the shared evaluation protocol for all six products and twelve research topics. PIRB is not a new product or research topic. Every topic must consider P1 perception accuracy, P2 physical consistency, P3 counterfactual consistency, P4 uncertainty calibration, P5 fault tolerance, P6 generalization and P7 recovery/abstention. Applicability exclusions require written justification.
+
+The companion specifications define metric formulas and topic-specific test mappings. Thresholds must be pre-registered per task; there is no universal cross-topic score. Synthetic GT must remain separate from physical evidence. No human annotation or pseudo-labels are allowed. UNKNOWN must be retained when evidence is insufficient. No PASS may be declared without executed tests and independent review.
+
+**PIRB status:** DOCUMENTED / PROPOSED. Benchmark implementation, test execution and independent validation are NOT YET VERIFIED.
+
+See the eight PIRB documents linked in the repository README under “Physical Intelligence Reliability Benchmark (PIRB)”.
+
+
+## 9. Canonical 12-topic scope reconciliation — 2026-12-20
+
+The following registry is authoritative and supersedes conflicting legacy titles and scopes in Sections 2–7. Historical protocol text is retained for audit traceability only; it is not an active specification where it conflicts with this table.
+
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+### Mandatory corrections to legacy protocol interpretation
+- **N01:** luggage handling-event reconstruction. Remove wheel-terrain slip estimation from the active AI NOMAD N01 protocol.
+- **N02:** thermal-model-residual detection of cooling degradation and energy-aware control in mobile edge-AI luggage. This is PROPOSED / DOCUMENTED; novelty HOLD.
+- **S02:** physics-guided separation of terrain-induced vibration and robot anomalies; not balance-loss/recovery classification.
+- **H02:** sensor-fault-aware multimodal home-hazard detection and evidence assessment; not human-aware navigation.
+- **V02:** asynchronous multimodal vehicle-risk estimation with fault-aware abstention. The obsolete “ECHO-Safe” label is retired.
+- **C01/C02/S01/H01/V01/M01/M02:** use the exact canonical titles and boundaries in the table; legacy titles are descriptive history only.
+
+### N02 minimum protocol
+Generate thermal traces from declared thermal-network equations, known heat inputs, ambient boundary conditions, workload/power profiles and deterministic fault injection. Derive ground truth from simulator state and injected fault state—not model predictions. Compare calibrated thermal-model, residual-threshold and observer baselines. Independently vary fan degradation/stall, blocked airflow, workload, ambient temperature and sensor faults. Report residual error, fault precision/recall, diagnosis delay, uncertainty coverage and energy-temperature trade-offs. UNKNOWN is mandatory when evidence is insufficient. No human labels or pseudo-labels. Status remains PROPOSED / DOCUMENTED; no implementation, training, testing or physical validation claimed.
+
+
+---
+
+# Appendix A — Archived legacy protocol text (not active specifications)
+
+The following material is retained solely to preserve the historical development record. It contains superseded topic names and scopes. **Do not use these legacy sections as current research protocols.** The active definitions are Sections 2.1–2.6 above and the canonical registry in Section 9.
 
 # 2. Coconut Harvest AI
 
@@ -482,85 +807,3 @@ Physics-only vs learned-only vs hybrid; short vs long horizon; ideal vs noisy se
 A simplified simulator may omit tyre dynamics, rider behaviour and road interaction. State predictions are not control safety evidence. Do not connect outputs to vehicle actuators.
 
 ---
-
-# 8. Shared implementation order and deliverables
-
-## Fast-track order
-The order below maximizes reuse while preserving topic-specific validity.
-
-1. **Common synthetic contract:** generator metadata, deterministic seeds, scene/episode IDs, coordinate frames, timestamps, units and hash manifest.
-2. **Topic-specific generators:** C01 appearance/temporal; C02 orchard 3D; S01 terrain; S02 dynamics/contact; H01/H02 indoor occupancy/navigation; N01 luggage-handling; N02 thermal-management; V01/V02 driving/hazard counterfactuals; M01 flood geometry; M02 two-wheeler dynamics.
-3. **Topic-specific GT validators:** check geometry projections, physical equations, event rules, unknown states, temporal consistency and split leakage.
-4. **Classical/physics baselines:** run before pretrained model candidates.
-5. **Model candidate screening:** license, origin/control, commercial use, adaptation rights, local resource and model-hash checks.
-6. **Training runner:** reproducible config, deterministic seed, dataset hash, split manifest, baseline, checkpoint hash, logs and stop/resume support. Training remains blocked until every gate passes.
-7. **Temporal/fusion/uncertainty:** only for topics with justified temporal or multi-sensor inputs.
-8. **Evaluation:** locked split, per-condition reports, ablations, confidence intervals and failure analysis.
-9. **Edge profiling:** after a valid model artifact exists; record exact device/runtime, latency, memory, power and thermal conditions.
-10. **Safety/hardware validation:** separate hazard analysis, independent interlocks and controlled testing. Software metrics alone cannot pass this stage.
-
-## Shared machine-readable output contract
-Each topic generator should emit:
-- `manifest.json`: generator/version, seed, topic, product, units, coordinate frames, modality inventory, provenance, rights state, file hashes and split assignment.
-- `scenes/` or `episodes/`: source simulator states and scene parameters.
-- `observations/`: RGB/depth/point cloud/telemetry as applicable.
-- `labels/`: deterministic labels, formula/rule version, source state reference and known/unknown flag.
-- `validation.json`: checks, counts, failures and validator version.
-- `experiment_config.json`: model, seed, split hashes, hyperparameters and environment.
-- `metrics.json` and `failure_cases/` for evaluation.
-
-## Portfolio status at document creation
-all 12 topic protocols are **DOCUMENTED / PROPOSED** in this file. This does not mean all 12 generators, validators, models, training jobs or experiments have been implemented or run. Each topic must progress independently through the evidence states. The shared runtime primitives and earlier synthetic vertical slice are reusable foundations, not completed topic pipelines.
-
-## Publication readiness checklist (per topic)
-- [ ] Research question and operational target fixed.
-- [ ] Label ontology and `UNKNOWN` conditions defined.
-- [ ] Generator and GT formula versioned.
-- [ ] Split by independent scene/episode/entity.
-- [ ] Rights/provenance/privacy/origin screening complete for every real asset/model.
-- [ ] Classical/physics baseline run and logged.
-- [ ] Candidate model selected with license and compute evidence.
-- [ ] Training run reproducible with checkpoint hash.
-- [ ] Locked evaluation and ablations completed.
-- [ ] Failure analysis and limitations documented.
-- [ ] Independent validation and acceptance criteria passed.
-
-
-## PIRB — mandatory reliability evaluation for all 12 proposed topics
-
-PUI89 adopts the Physical Intelligence Reliability Benchmark (PIRB) as the shared evaluation protocol for all six products and twelve research topics. PIRB is not a new product or research topic. Every topic must consider P1 perception accuracy, P2 physical consistency, P3 counterfactual consistency, P4 uncertainty calibration, P5 fault tolerance, P6 generalization and P7 recovery/abstention. Applicability exclusions require written justification.
-
-The companion specifications define metric formulas and topic-specific test mappings. Thresholds must be pre-registered per task; there is no universal cross-topic score. Synthetic GT must remain separate from physical evidence. No human annotation or pseudo-labels are allowed. UNKNOWN must be retained when evidence is insufficient. No PASS may be declared without executed tests and independent review.
-
-**PIRB status:** DOCUMENTED / PROPOSED. Benchmark implementation, test execution and independent validation are NOT YET VERIFIED.
-
-See the eight PIRB documents linked in the repository README under “Physical Intelligence Reliability Benchmark (PIRB)”.
-
-
-## 9. Canonical 12-topic scope reconciliation — 2026-12-20
-
-The following registry is authoritative and supersedes conflicting legacy titles and scopes in Sections 2–7. Historical protocol text is retained for audit traceability only; it is not an active specification where it conflicts with this table.
-
-| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
-| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
-| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
-| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
-| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
-| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
-| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
-| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
-| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
-| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
-| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
-| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
-
-### Mandatory corrections to legacy protocol interpretation
-- **N01:** luggage handling-event reconstruction. Remove wheel-terrain slip estimation from the active AI NOMAD N01 protocol.
-- **N02:** thermal-model-residual detection of cooling degradation and energy-aware control in mobile edge-AI luggage. This is PROPOSED / DOCUMENTED; novelty HOLD.
-- **S02:** physics-guided separation of terrain-induced vibration and robot anomalies; not balance-loss/recovery classification.
-- **H02:** sensor-fault-aware multimodal home-hazard detection and evidence assessment; not human-aware navigation.
-- **V02:** asynchronous multimodal vehicle-risk estimation with fault-aware abstention. The obsolete “ECHO-Safe” label is retired.
-- **C01/C02/S01/H01/V01/M01/M02:** use the exact canonical titles and boundaries in the table; legacy titles are descriptive history only.
-
-### N02 minimum protocol
-Generate thermal traces from declared thermal-network equations, known heat inputs, ambient boundary conditions, workload/power profiles and deterministic fault injection. Derive ground truth from simulator state and injected fault state—not model predictions. Compare calibrated thermal-model, residual-threshold and observer baselines. Independently vary fan degradation/stall, blocked airflow, workload, ambient temperature and sensor faults. Report residual error, fault precision/recall, diagnosis delay, uncertainty coverage and energy-temperature trade-offs. UNKNOWN is mandatory when evidence is insufficient. No human labels or pseudo-labels. Status remains PROPOSED / DOCUMENTED; no implementation, training, testing or physical validation claimed.
