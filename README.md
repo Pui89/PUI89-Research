@@ -1,3 +1,4 @@
+- [PUI89 Synthetic Baseline Benchmark Runner](research_tools/synthetic_centroid_baseline.py) — standard-library CPU-only nearest-centroid training/evaluation across one defined classification target per topic; synthetic-only scores.
 - [PUI89 Synthetic Structured Dataset Engine v1](research_tools/parallel_synthetic_engine.py) — dependency-free deterministic synthetic records and automatic ground truth for all 12 topics, with scenario-group splits, SHA-256 manifests and integrity/leakage audit.
 - [PUI89 Governance Guard](research_tools/PUI89_GOVERNANCE_GUARD_README.md) — dependency-free local preflight for canonical topic identity, document links, evidence-stage records and dataset-rights manifests.
 - [Mandatory Topic Naming and Scope Lock Policy](docs/q1-publication/PUI89_TOPIC_NAMING_AND_SCOPE_LOCK_POLICY_20261219.md) — the canonical registry is the only naming/scope authority for all future documents, code, datasets, experiments and reports.
