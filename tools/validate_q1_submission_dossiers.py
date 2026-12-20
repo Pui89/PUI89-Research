@@ -7,14 +7,27 @@ experiments, journal quartile, peer review or acceptance.
 from __future__ import annotations
 import argparse
 import json
+import re
 from pathlib import Path
 
 TOPICS = ("C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02")
 TEXT_FIELDS = ("question","unit","novelty","gt","primary","independent","reviewer")
 LIST_FIELDS = ("baseline","secondary","ablations","shifts")
 PAIRS = ("V01_vs_M01","V01_vs_V02","S01_vs_S02","N01_vs_N02","H01_vs_H02")
+REGISTRY = Path("docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md")
+ROW = re.compile(r"^\|\s*(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)\s*\|(.+)\|$")
 
-def validate(data):
+def canonical_topics(path=REGISTRY):
+    result={}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        match=ROW.match(line)
+        if match:
+            cells=[cell.strip() for cell in match.group(2).split("|")]
+            if len(cells)>=3:
+                result[match.group(1)]={"product":cells[0],"title":cells[1]}
+    return result
+
+def validate(data, registry_path=REGISTRY):
     errors=[]
     if data.get("status") != "RESEARCH_DOSSIER_SPECIFIED_NOT_SUBMISSION_READY":
         errors.append("portfolio status must not imply submission readiness")
@@ -24,6 +37,12 @@ def validate(data):
     by_id={r.get("topic_id"):r for r in rows if isinstance(r,dict)}
     if set(by_id) != set(TOPICS) or len(rows) != len(TOPICS):
         errors.append("must contain each canonical topic exactly once")
+    try:
+        canonical=canonical_topics(registry_path)
+    except (OSError,UnicodeError) as exc:
+        return errors+[f"canonical registry unavailable: {exc}"]
+    if set(canonical) != set(TOPICS):
+        errors.append("canonical registry does not contain exactly twelve topics")
     for topic in TOPICS:
         row=by_id.get(topic)
         if row is None:
@@ -34,6 +53,11 @@ def validate(data):
         for field in LIST_FIELDS:
             if not isinstance(row.get(field),list) or not row[field]:
                 errors.append(f"{topic}: {field} must be a non-empty list")
+        if topic in canonical:
+            if row.get("product") != canonical[topic]["product"]:
+                errors.append(f"{topic}: product does not match canonical registry")
+            if row.get("title") != canonical[topic]["title"]:
+                errors.append(f"{topic}: title does not match canonical registry")
     policy=data.get("shared_standards",{})
     if policy.get("human_annotation") is not False:
         errors.append("human annotation must remain disabled")
@@ -54,11 +78,12 @@ def validate(data):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest",nargs="?",default="config/q1_topic_submission_dossiers.v1.json")
+    parser.add_argument("--registry",default=str(REGISTRY))
     args=parser.parse_args()
     data=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    errors=validate(data)
+    errors=validate(data,args.registry)
     print(json.dumps({"status":"STRUCTURE_PASS" if not errors else "HOLD",
-        "topic_count":len(data.get("topics",[])),"errors":errors,
+        "topic_count":len(data.get("topics",[])),"errors":errors,"canonical_alignment_checked":True,
         "scientific_validity_verified":False,"q1_acceptance_guaranteed":False},indent=2))
     return 0 if not errors else 2
 if __name__=="__main__":
