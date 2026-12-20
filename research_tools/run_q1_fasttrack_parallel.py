@@ -134,7 +134,7 @@ def run(output_dir, count, seed, workers, timeout, authorize):
     portfolio = None
     if stages[-1]["status"] == "PASS":
         stages.append(_run("STRUCTURAL_SEMANTIC_HASH_AND_SPLIT_AUDIT", [sys.executable,
-            str(AUDIT), "audit", "--output-dir", str(output_dir)], timeout))
+            str(AUDIT), "audit", "--output-dir", str(output_dir), "--workers", str(workers)], timeout))
         try:
             audit = json.loads(stages[-1]["stdout"])
             (output_dir / "audit_report.json").write_text(
@@ -177,6 +177,8 @@ def run(output_dir, count, seed, workers, timeout, authorize):
         "primary_topic_lanes": 12, "cross_product_transfer_screens": 60,
         "records_per_topic": count, "expected_total_records": count*12, "seed": seed,
         "workers": workers, "parallel_topic_lanes": 12,
+        "parallel_generation_workers": workers, "parallel_audit_workers": workers,
+        "training_authorized": False,
         "classical_baseline_authorized": authorize, "stages": stages, "artifacts": artifacts,
         "physical_validation": "NOT_PERFORMED", "real_world_validation": "NOT_PERFORMED",
         "deep_learning_training": "NOT_PERFORMED",

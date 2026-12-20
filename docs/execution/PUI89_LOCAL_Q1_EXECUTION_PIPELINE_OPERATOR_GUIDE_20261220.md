@@ -1,56 +1,37 @@
 # PUI89 Local Q1 Execution Pipeline — Operator Guide
 
-**Status:** IMPLEMENTED IN CODE / TESTS NOT YET EXECUTED.
+**Status:** IMPLEMENTED IN SOURCE / TESTS NOT YET EXECUTED.
 
-## Fast path
+## Maximum-speed local CPU path
 
-Generate 1,200 structured synthetic records per topic (14,400 total), then run
-the built-in structural, semantic, hash and group-split audit:
-
-```bash
-python research_tools/run_q1_local_pipeline.py --output-dir runs/pui89_12topic_local --count 1200 --seed 8901 --workers 12
-```
-
-This does not fit a model. It generates the 12 datasets, audits all 12 topic files in parallel,
-and records the execution evidence. Generation and audit each use twelve independent CPU
-worker processes by default, one per topic;
-use `--workers 1` for a serial reference run or `--workers 2` through `11` to
-adjust parallelism to the available machine. Each topic has a fixed independent
-seed, and outputs are written in canonical topic order. Parallel and serial generation runs with the same count and seed must be byte-identical.
-The audit stage also supports `--workers 1` through `12`; its report records the worker
-count and topic scheduling plan. Audit findings are collected in manifest order for
-reproducible reports.
-
-## Optional classical baseline
-
-Only with explicit acknowledgement to fit a classical model on SYNTHETIC_ONLY
-data:
+From the repository root:
 
 ```bash
-python research_tools/run_q1_local_pipeline.py --output-dir runs/pui89_12topic_baseline --count 1200 --seed 8901 --authorize-synthetic-baseline
+python research_tools/run_q1_fasttrack_parallel.py --output-dir runs/pui89_fasttrack_6x12 --count 1200 --seed 8901 --workers 12
 ```
 
-This runs the standardized nearest-centroid baseline. It is not deep-learning
-training and creates no neural checkpoint. It does not authorize physical
-deployment or product use.
+The pipeline schedules the 12 canonical topics concurrently (one process per topic) and audits all 12 artifacts concurrently. At 1,200 records per topic this is 14,400 deterministic synthetic records, not 72 separately trained models.
 
-## Outputs
+- 12 PRIMARY workstreams: one canonical topic artifact for its owner product.
+- 60 CROSS_PRODUCT_TRANSFER_SCREEN workstreams: review-only metadata; no dataset assignment, label inheritance or training.
+- 72 total evidence-matrix cells across six products.
 
-- `C01.jsonl` ... `M02.jsonl`: topic-specific structured datasets.
-- `manifest.json`: seed, generator version, splits, per-topic SHA-256 and
-  explicit training/physical-validation restrictions.
-- `audit_report.json`: structural, semantic, integrity and split audit.
-- `integrated_baseline_report.json`: only when explicitly authorized.
-- `pipeline_execution_report.json`: stage results, environment, artifact
-  hashes/sizes, duration, evidence class and limitations.
+Use `--workers 1` for serial reference or 2–11 to match local CPU/RAM limits. Twelve processes is the maximum requested parallelism, not a guarantee of maximum throughput on every machine. Generation and audit results remain in canonical topic order.
 
-The runner refuses a non-empty output directory; use a new directory per run.
+## Evidence outputs
 
-## Evidence boundaries
+- `C01.jsonl` through `M02.jsonl`: topic-specific synthetic records.
+- `manifest.json`: per-topic record counts, independent seeds, splits, label policy and SHA-256.
+- `audit_report.json`: structural, semantic, file-integrity and group-split checks.
+- `portfolio_6x12_evidence_matrix.json`: 12 primary assignments and 60 transfer-review-only cells.
+- `parallel_execution_report.json`: stages, worker count, runtime, artifact hashes and limitations.
 
-A successful run is SYNTHETIC_ONLY. PASS means artifact integrity, deterministic
-label/input consistency and scenario-group split isolation under implemented
-checks. It does not establish simulator fidelity, physical sensor accuracy,
-real-world generalization, novelty, Q1 readiness, safety or product validation.
-No human annotation, manual correction or AI pseudo-labels are used. Tests must
-be executed and recorded before marking this implementation TESTED.
+Use a new empty output directory for each run. Existing evidence is never overwritten.
+
+## Guardrails
+
+- No human annotation, manual label correction or AI pseudo-labels. Unsupported ground truth remains UNKNOWN.
+- Training remains unauthorized by default. No neural model training, real-data training, cloud/GPU, paid API, Kaggle, GitHub Actions or deployment is initiated by this pipeline.
+- A structural/semantic/hash/split PASS verifies only the implemented synthetic invariants. It does not establish simulator fidelity, real-world accuracy, physical validation, novelty, safety or Q1 readiness.
+- S02 uses a deterministic analytic signal pilot, not a calibrated quadruped dynamics simulator. All latent source components remain audit-only, outside model inputs.
+- Tests must be executed and actual logs recorded before marking TESTED.
