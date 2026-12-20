@@ -24,10 +24,11 @@
 
 ### 4) AI NOMAD — ผู้ช่วยเคลื่อนที่แนวตั้ง 4 ล้อ
 - **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data:** สร้างลำดับเหตุการณ์การยก เอียง ลาก วาง และกระแทกกระเป๋าจากข้อมูล IMU และเซนเซอร์สัมผัสที่ซิงโครไนซ์ โดยใช้สถานะ rigid-body simulator และ contact/impulse rules เป็น Automatic Ground Truth
+- **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage:** ตรวจจับการเสื่อมประสิทธิภาพการระบายความร้อนโดยเปรียบเทียบการตอบสนองทางความร้อนที่สังเกตได้หรือจำลองกับ thermal model ที่ประกาศสมมติฐานชัดเจน ภายใต้การเปลี่ยน workload, ambient conditions และ operating states พร้อมประเมินการควบคุมพัดลมและภาระงาน AI โดยคำนึงถึงพลังงานภายในขอบเขตความร้อนของกระเป๋าเคลื่อนที่ ใช้ deterministic thermal-network simulation, known heat inputs, thermal boundary conditions และ injected cooling faults เป็นแหล่ง Automatic Ground Truth แยกผลจำลองจากการวัดฮาร์ดแวร์อย่างชัดเจน **สถานะ PROPOSED / DOCUMENTED เท่านั้น; Novelty HOLD** จนกว่าจะผ่านการทบทวนวรรณกรรมและสิทธิบัตรระดับข้อกล่าวอ้าง ยังไม่อ้าง implementation, training, testing หรือ physical validation
 
 ### 5) PUI89 AI Global SUV — ระบบช่วยผู้ขับขี่
 - **V01 — Evidence-Grounded, Uncertainty-Aware Multimodal Temporal World Modeling for Predictive Road-Hazard Intelligence:** รวมข้อมูลถนนตามเวลาเพื่อคาดการณ์อันตรายและแจ้งเตือนผู้ขับขี่ ต้องมีข้อมูลหลายโมดัลที่มีสิทธิ์และแบ่งตามเส้นทาง/การขับ ประเมิน event recall, warning lead time, calibration และ false alerts ต่อชั่วโมง เป็นระบบเตือนเท่านั้น เป้าหมายลุยน้ำ 700 มม. ยังไม่ผ่านการยืนยัน
-- **V02 — ECHO-Safe: Evidence-Conditioned Self-Challenging Intelligence for Reliable Road-Hazard Warnings:** ให้โมเดลตรวจสอบความสอดคล้อง/ความเพียงพอของหลักฐานก่อนแจ้งเตือน ต้องมีข้อมูลกรณีเซนเซอร์ขัดแย้ง ขาดหาย และฉากกำกวม ประเมิน unsupported-alert rate, missed-event rate, calibration และ abstention coverage ห้ามอ้างความสามารถก่อนทดสอบ
+- **V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention:** ประเมินความเสี่ยงของรถโดยเปิดเผยความไม่แน่นอนของ timestamp, ความขัดแย้งของเซนเซอร์, sensor faults และหลักฐานที่ไม่เพียงพอ ใช้ simulator world/vehicle state, timestamp, calibration state และ injected sensor faults เป็นแหล่ง label แบบกำหนดแน่นอน ประเมิน risk/event metrics, calibration, abstention coverage และ failure cases; ไม่มีอำนาจควบคุมพวงมาลัยหรือเบรก และไม่อ้าง vehicle safety certification
 
 ### 6) PUI89 AI Step-Through Scooter — Mild Hybrid น้ำมันเป็นหลัก
 - **M01 — Uncertainty-Aware Multimodal Flood-Hazard Perception and Water-Depth Estimation for Rider Risk Assessment:** ตรวจจับอันตรายน้ำท่วมจาก rider-view และประมาณระดับน้ำเมื่อมีค่าที่วัดจริง ต้องเก็บข้อมูลอย่างปลอดภัยและมี ground truth ระดับน้ำ ประเมิน hazard precision/recall, depth MAE/RMSE, warning lead time และ false alerts ห้ามขับเข้าไปในน้ำท่วมอันตราย เป้าหมาย 20 ซม. ยังเป็นข้อเสนอ
@@ -40,8 +41,8 @@
 | Coconut | C01 ลักษณะภายนอก/ข้อมูลตามเวลา | C02 ตำแหน่ง/ระยะ | ภาพจริง + measured visual features/rules; ไม่ใช้ human annotation หรือ pseudo-labels |
 | Sentinel | S01 terrain perception/traversability | S02 สมดุล/ฟื้นตัว | telemetry หุ่นยนต์สี่ขา |
 | AI HOME | H01 privacy perception | H02 indoor navigation | ข้อมูลพื้นที่ส่วนกลางที่ผ่านการตรวจ |
-| NOMAD | N01 handling-event reconstruction | — | IMU/contact telemetry and simulator event states |
-| SUV | V01 temporal hazard | V02 ECHO-Safe | ข้อมูลหลายโมดัลแบ่งตามเส้นทาง |
+| NOMAD | N01 handling-event reconstruction | N02 thermal degradation detection and energy-aware control (PROPOSED / NOVELTY HOLD) | IMU/contact telemetry; thermal-network simulation, temperature/fan/power states and injected cooling faults |
+| SUV | V01 temporal hazard | V02 fault-aware risk estimation | ข้อมูลหลายโมดัลแบ่งตามเส้นทาง/การขับและ sensor-health telemetry |
 | Scooter | M01 flood perception | M02 hybrid world model | rider-view, ระดับน้ำจริง, vehicle-state |
 
 หัวข้อแรกของแต่ละคู่เป็นตัวเลือกเริ่มต้น ไม่ควรทำ 12 งานพร้อมกัน ให้ทบทวนวรรณกรรมและความเป็นไปได้ก่อนเลือกหนึ่งหัวข้อที่มีช่องว่างจริง เข้าถึงข้อมูลโดยชอบ มี ground truth วัดได้ ทำงานแบบไม่เสียค่าใช้จ่าย และตรวจสอบได้
@@ -139,6 +140,7 @@ The original execution rule remains: screen literature, feasibility, and rights,
 | H01 | object/occupancy location, bounding geometry และ occlusion state จาก simulator; ห้าม identity labels |
 | H02 | agent/person positions, route geometry, clearance, collision และ safe-hold state จาก simulator |
 | N01 | rigid-body state, contact events/impulses, orientation, acceleration/angular velocity และ deterministic handling-event rules |
+| N02 | deterministic thermal-network simulator states, known heat inputs, thermal boundary conditions, fan/airflow assumptions, injected cooling faults และ sensor/power telemetry ที่สอบเทียบ; thermal-model residual เป็นตัวชี้วัดความเบี่ยงเบน ไม่ใช่ ground truth ด้วยตัวเอง |
 | V01 | object states, trajectories, time-to-collision และ hazard events จาก simulator state ที่กำหนดไว้ |
 | V02 | sensor availability, sensor noise/disagreement และ hazard state ที่รู้ค่าจากฉากจำลอง; label ความเพียงพอของหลักฐานต้องมาจากกฎที่ประกาศล่วงหน้า |
 | M01 | water-surface level, road geometry และ reference water depth จาก simulator |
@@ -173,6 +175,7 @@ The original execution rule remains: screen literature, feasibility, and rights,
 | H01 | identity-free detection/occupancy feature encoder | occupancy/obstacle metrics, privacy leakage |
 | H02 | perception encoder หรือ navigation/safe-hold policy component | task completion, minimum clearance, near-miss, false safe-go |
 | N01 | IMU/contact temporal event-reconstruction model | event Macro-F1, onset/boundary error, impact impulse error and UNKNOWN coverage |
+| N02 | thermal time-series encoder, residual/fault-detection head หรือ energy-aware control component เมื่อ architecture รองรับ | cooling-degradation event F1/PR-AUC, detection delay, false alarms, thermal-limit violations, energy per inference/task, workload throughput และ UNKNOWN coverage |
 | V01 | multimodal temporal encoder หรือ hazard-event predictor | event recall, warning lead time, calibration, false alerts/hour |
 | V02 | evidence-fusion encoder หรือ abstention/decision component | unsupported-alert rate, missed-event rate, abstention coverage |
 | M01 | image/depth encoder, segmentation หรือ water-depth estimator | hazard precision/recall, depth MAE/RMSE, warning lead time |
@@ -211,6 +214,7 @@ LoRaWAN เป็นชั้นสื่อสาร IoT เสริม ไม
 | AI HOME | H01 | ส่ง occupancy/environment summaries และ sensor health โดยไม่ส่ง identity | ใช้ identity-free labels จาก geometry/occupancy state; ห้ามส่งภาพหรือข้อมูลระบุตัวบุคคล |
 | AI HOME | H02 | ส่ง device status และ non-sensitive navigation alerts | Navigation/safe-hold labels มาจาก simulator geometry/state; collision avoidance ต้อง local |
 | AI NOMAD | N01 | ส่ง luggage handling-event sequence และ impact exposure summary | Labels มาจาก rigid-body simulator state, contact events/impulses และ deterministic event rules |
+| AI NOMAD | N02 | ส่งเฉพาะ thermal status, fan/power summary และ cooling-degradation alert ที่จำเป็น; ห้ามใช้เครือข่ายภายนอกเป็น real-time thermal safety control | Labels มาจาก deterministic thermal-network simulator states, calibrated thermal/fan/power measurements และ injected cooling faults; แยก simulation กับ physical references |
 | AI Global SUV | V01 | รับ/ส่ง road-infrastructure hazard alerts แบบข้อความสั้น | Vehicle perception ใช้ onboard sensors; LoRaWAN เป็นข้อมูลเสริม ไม่ใช่ ADAS safety channel |
 | AI Global SUV | V02 | รับ hazard evidence metadata และสถานะความพร้อมของ roadside sensors | Evidence sufficiency labels มาจากกฎล่วงหน้าและ known simulator hazard state |
 | Step-Through Scooter | M01 | รับระดับน้ำ/สถานะสถานีตรวจวัดจากจุดตรวจน้ำท่วม | Water-depth reference มาจาก calibrated gauge/simulator; ตรวจอายุข้อมูลและตำแหน่งสถานี |
