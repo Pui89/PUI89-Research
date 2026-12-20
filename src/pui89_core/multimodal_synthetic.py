@@ -363,5 +363,85 @@ def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
         json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False)+"\n", encoding="utf-8")
     return manifest
 
+
+def audit_portfolio(output_dir: Path) -> dict[str, Any]:
+    """Verify artifact inventory, modality files and product/topic isolation."""
+    output_dir = Path(output_dir)
+    manifest_path = output_dir / "multimodal_manifest.json"
+    problems: list[str] = []
+    if not manifest_path.is_file():
+        return {"status": "FAIL", "problems": ["manifest_missing"], "files_checked": 0}
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"status": "FAIL", "problems": [f"manifest_unreadable:{exc}"], "files_checked": 0}
+    checked = 0
+    inventory = manifest.get("files", [])
+    seen_paths: set[str] = set()
+    for item in inventory:
+        rel = item.get("path", "")
+        if not rel or rel in seen_paths or Path(rel).is_absolute() or ".." in Path(rel).parts:
+            problems.append(f"invalid_or_duplicate_path:{rel}")
+            continue
+        seen_paths.add(rel)
+        target = output_dir / rel
+        if not target.is_file():
+            problems.append(f"file_missing:{rel}")
+            continue
+        if target.stat().st_size != item.get("bytes"):
+            problems.append(f"byte_count_mismatch:{rel}")
+            continue
+        if _sha(target) != item.get("sha256"):
+            problems.append(f"sha256_mismatch:{rel}")
+            continue
+        checked += 1
+    topics = manifest.get("topics", {})
+    if set(topics) != set(TOPIC_PRODUCTS):
+        problems.append("topic_registry_mismatch")
+    if len(manifest.get("product_evidence", {})) != 6:
+        problems.append("product_registry_mismatch")
+    workstreams = manifest.get("workstreams", [])
+    if len(workstreams) != 72:
+        problems.append("workstream_count_mismatch")
+    if sum(x.get("lane") == "OWNER_EVIDENCE" for x in workstreams) != 12:
+        problems.append("owner_lane_count_mismatch")
+    if sum(x.get("lane") == "TRANSFER_REVIEW_HOLD" for x in workstreams) != 60:
+        problems.append("transfer_hold_count_mismatch")
+    for topic, data in topics.items():
+        owner = TOPIC_PRODUCTS.get(topic)
+        if data.get("owner_product") != owner:
+            problems.append(f"{topic}:owner_mismatch")
+        for scene in data.get("scenes", []):
+            if scene.get("owner_product") != owner or scene.get("topic_code") != topic:
+                problems.append(f"{topic}:scene_owner_mismatch")
+            for field in ("frames", "segmentation_masks", "depth_maps"):
+                paths = scene.get(field, [])
+                if len(paths) != data.get("frames_per_scene"):
+                    problems.append(f"{topic}:{scene.get('scene_id')}:{field}_count")
+                for rel in paths:
+                    if rel not in seen_paths:
+                        problems.append(f"{topic}:unindexed_artifact:{rel}")
+            sensor_path = scene.get("sensor_trace")
+            if sensor_path not in seen_paths:
+                problems.append(f"{topic}:sensor_trace_unindexed")
+            elif sensor_path:
+                try:
+                    rows = [json.loads(line) for line in (output_dir / sensor_path).read_text(encoding="utf-8").splitlines()]
+                    if len(rows) != data.get("frames_per_scene") or any(row.get("topic_code") != topic for row in rows):
+                        problems.append(f"{topic}:sensor_trace_schema_mismatch")
+                    if any(set(row.get("channels", {})) != set(row.get("channel_units", {})) for row in rows):
+                        problems.append(f"{topic}:sensor_units_mismatch")
+                except (OSError, json.JSONDecodeError):
+                    problems.append(f"{topic}:sensor_trace_unreadable")
+    if manifest.get("training_authorized") is not False:
+        problems.append("training_must_remain_unauthorized")
+    if manifest.get("physical_validation") != "NOT_PERFORMED":
+        problems.append("physical_validation_status_mismatch")
+    return {"status": "PASS" if not problems else "FAIL",
+            "topics_checked": len(topics), "products_checked": len(manifest.get("product_evidence", {})),
+            "workstreams_checked": len(workstreams), "files_checked": checked,
+            "problems": problems,
+            "scope": "File integrity, modality inventory, sensor schema and product/topic ownership only; no physical or simulator-fidelity validation."}
+
 def _worker(task: tuple) -> dict[str, Any]:
     return generate_topic_scene(*task)
