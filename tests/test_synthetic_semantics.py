@@ -1,4 +1,3 @@
-import copy
 from pui89_core.topic_generators import TOPIC_PRODUCTS, generate_topic_records
 from pui89_core.synthetic_semantics import validate_semantic_records
 
@@ -25,9 +24,14 @@ def test_semantic_audit_detects_corrupted_sensor_coverage():
 
 def test_semantic_audit_detects_label_rule_corruption():
     row = generate_topic_records("S01", 1, 19)[0]
-    if row["ground_truth"]["status"] == "KNOWN":
-        row["ground_truth"]["value"] = "traversable" if row["ground_truth"]["value"] == "non_traversable" else "non_traversable"
-        assert validate_semantic_records([row])["status"] == "FAIL"
+    x = row["inputs"]
+    expected = (x["slope_deg"] <= 25 and x["roughness_index"] <= .55
+                and x["step_height_m"] <= .18 and x["footprint_clearance_m"] >= .18
+                and x["friction_coefficient"] >= .35)
+    x["geometry_known"] = True
+    row["ground_truth"]["status"] = "KNOWN"
+    row["ground_truth"]["value"] = "non_traversable" if expected else "traversable"
+    assert validate_semantic_records([row])["status"] == "FAIL"
 
 def test_unknown_remains_null_and_is_not_promoted():
     row = generate_topic_records("N02", 500, 20261220)[0]
