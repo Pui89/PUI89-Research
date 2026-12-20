@@ -35,7 +35,7 @@ def _hash(path):
     return digest.hexdigest()
 
 
-def run_pipeline(output_dir, count, seed, authorize_baseline, timeout, workers=1):
+def run_pipeline(output_dir, count, seed, authorize_baseline, timeout, workers=12):
     output_dir = Path(output_dir).resolve()
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"output directory is not empty: {output_dir}; choose a new run directory")
@@ -84,7 +84,7 @@ def run_pipeline(output_dir, count, seed, authorize_baseline, timeout, workers=1
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "python_version": platform.python_version(), "platform": platform.platform(),
         "records_per_topic": count, "expected_total_records": count * 12, "seed": seed,
-        "parallel_workers": workers,
+        "parallel_workers": workers,\n        "parallel_plan": {"products": 6, "topics": 12, "topics_per_product": 2, "scheduling_unit": "topic"},
         "classical_baseline_authorized": authorize_baseline,
         "physical_validation": "NOT_PERFORMED", "real_world_validation": "NOT_PERFORMED",
         "deep_learning_training": "NOT_PERFORMED", "stages": stages, "artifacts": artifacts,
@@ -107,8 +107,8 @@ def main():
     parser.add_argument("--count", type=int, default=1200)
     parser.add_argument("--seed", type=int, default=8901)
     parser.add_argument("--timeout", type=int, default=1800)
-    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1),
-        help="parallel topic processes (1-12; default capped at 4)")
+    parser.add_argument("--workers", type=int, default=12,
+        help="parallel topic processes (1-12; default runs all 12 topics concurrently)")
     parser.add_argument("--authorize-synthetic-baseline", action="store_true",
         help="explicitly authorize a classical nearest-centroid fit on SYNTHETIC_ONLY data")
     args = parser.parse_args()
