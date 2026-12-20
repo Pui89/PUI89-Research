@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "status": "ACTIVE_SYNTHETIC_GROUND_TRUTH_SCHEMA_DESIGN_ONLY",
+  "authority": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md",
+  "policy": {
+    "human_annotation": false,
+    "expert_created_labels": false,
+    "manual_label_correction": false,
+    "manual_box_or_mask_drawing": false,
+    "ai_pseudo_labels": false,
+    "clustering_derived_labels": false,
+    "model_predictions_as_ground_truth": false,
+    "allowed_ground_truth_sources": [
+      "deterministic_synthetic_scene_geometry",
+      "simulator_state",
+      "physics",
+      "independent_sensor_measurement",
+      "calibrated_geometry",
+      "versioned_deterministic_rule",
+      "traceable_metadata"
+    ],
+    "unsupported_or_unobservable": "UNKNOWN",
+    "synthetic_and_physical_ground_truth_must_remain_separate": true
+  },
+  "common_required_fields": [
+    "sample_id",
+    "topic_id",
+    "product_id",
+    "source_asset_sha256",
+    "generator_or_simulator_version",
+    "seed",
+    "capture_or_simulation_timestamp",
+    "coordinate_frame",
+    "units",
+    "calibration_ref",
+    "ground_truth_source",
+    "ground_truth_rule_version",
+    "uncertainty",
+    "split"
+  ],
+  "forbidden_record_fields": [
+    "annotator_id",
+    "reviewer_id",
+    "human_review_status",
+    "pseudo_label",
+    "model_prediction_as_ground_truth",
+    "manual_correction"
+  ],
+  "split_values": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "topics": [
+    {
+      "topic_id": "C01",
+      "product": "Coconut Harvest AI",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "task": "Can deterministic appearance features classify four operational external-appearance groups under controlled imaging variation?",
+      "synthetic_data_strategy": "Render coconut-like surfaces while varying colour, texture, illumination, shadows, specular response, viewpoint, distance, blur, occlusion and background. Hold out object identities and parameter combinations.",
+      "automatic_ground_truth_strategy": "Generator material/appearance parameters mapped by versioned deterministic rules. Calibrated colour targets may support separate physical checks; predictions never create labels.",
+      "independent_validation": "Second renderer or analytic colour target and held-out object families; later lawful orchard measurements.",
+      "reviewer_checks": "Synthetic-to-real validity and operational meaning of four groups; no maturity/harvest-readiness claims.",
+      "protocol_boundary": "Observable appearance only; not biological maturity, internal quality, cultivar, harvest readiness or harvesting safety.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "C02",
+      "product": "Coconut Harvest AI",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "task": "Can visible coconut targets be localized in 3D with calibrated uncertainty under occlusion and multi-view changes?",
+      "synthetic_data_strategy": "Procedural orchard scenes with known coconut geometry, clusters, branches/fronds, calibrated camera poses, depth rendering and controlled partial/full occlusion.",
+      "automatic_ground_truth_strategy": "Known 3D transforms, mesh geometry, camera calibration, depth buffer and deterministic projections. Fully unobservable targets are UNKNOWN.",
+      "independent_validation": "Second projection implementation and independently generated poses; later measured calibration targets.",
+      "reviewer_checks": "Must beat standard detection/geometry; localization does not prove reachability or safe harvesting.",
+      "protocol_boundary": "Localization is not arm reachability, collision-free manipulation or safe harvesting.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "S01",
+      "product": "PUI89 Sentinel",
+      "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
+      "task": "Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?",
+      "synthetic_data_strategy": "Terrain meshes/height maps with slope, roughness, steps, gaps, loose/wet surfaces and obstacles; vary robot geometry, gait, payload, clearance and contact parameters.",
+      "automatic_ground_truth_strategy": "Terrain mesh, local slope/roughness/step geometry, robot configuration, contact/support state and deterministic simulator outcomes.",
+      "independent_validation": "Independent geometry engine and second simulator or analytical support-polygon checks.",
+      "reviewer_checks": "Simulator validity and configuration-specific thresholds; no universal terrain-safety claim.",
+      "protocol_boundary": "No universal terrain-safe label; simulation is not physical traversal validation.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "S02",
+      "product": "PUI89 Sentinel",
+      "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
+      "task": "Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?",
+      "synthetic_data_strategy": "Simulate terrain excitation, gait harmonics, contact impulses and robot faults separately and jointly; vary speed, gait, terrain, payload and sensor timing/noise.",
+      "automatic_ground_truth_strategy": "Simulator excitation source, contact forces, joint/motor state, injected fault state and deterministic event rules. Physical references require separate calibrated IMU/joint/force telemetry.",
+      "independent_validation": "Independent dynamics stability computation and second simulator; physical trials separately safety-supervised.",
+      "reviewer_checks": "Avoid circular labels and do not claim hardware recovery success from simulation.",
+      "protocol_boundary": "Not certified fault diagnosis or autonomous recovery authority.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "H01",
+      "product": "AI HOME",
+      "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
+      "task": "Can occupancy be estimated without identity recognition or persistent cross-session identifiers?",
+      "synthetic_data_strategy": "Simulate room geometry, anonymous agent positions, occlusion, lighting, sensor fields of view and occupancy transitions; vary layouts and sensor placement.",
+      "automatic_ground_truth_strategy": "Simulator occupancy geometry, agent presence/position, obstacle geometry and sensor state. Physical evaluation uses separate privacy-safe instrumented references.",
+      "independent_validation": "Independent threat-model audit, storage/log inspection and second occupancy implementation.",
+      "reviewer_checks": "No identity labels do not prove non-identifying embeddings; adversarial/linkability audit required.",
+      "protocol_boundary": "No face recognition, identity inference, demographic inference or persistent tracking.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "H02",
+      "product": "AI HOME",
+      "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
+      "task": "Can the system distinguish supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities?",
+      "synthetic_data_strategy": "Simulate bounded water/leak, humidity, temperature, electrical-load and environmental events; add normal nuisance events, drift, dropout, stuck-at and cross-sensor conflict.",
+      "automatic_ground_truth_strategy": "Simulator hazard/event state, physical-source parameters, deterministic sensor response and injected fault states. Real-world references require independent calibrated instruments and controlled safe tests.",
+      "independent_validation": "Second collision/swept-volume checker and independent route layouts.",
+      "reviewer_checks": "Simulation cannot certify robot safety; stopping and interlock assumptions must be explicit.",
+      "protocol_boundary": "Not a substitute for certified safety detectors or emergency response.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "N01",
+      "product": "AI NOMAD",
+      "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
+      "task": "Can time-aligned inertial/contact telemetry reconstruct handling events and quantify impact exposure across payload and orientation changes?",
+      "synthetic_data_strategy": "Rigid-body luggage simulation with lift, tilt, pull/roll, set-down, drop/impact and handling transitions; vary payload, centre of mass, orientation, surface and sensor placement.",
+      "automatic_ground_truth_strategy": "Rigid-body pose/velocity/acceleration, contact events/impulses, sensor transforms and deterministic event rules.",
+      "independent_validation": "Independent kinematic reconstruction and second dynamics implementation.",
+      "reviewer_checks": "Publish exact slip convention and do not claim real traction from simulation.",
+      "protocol_boundary": "Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage GT.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "N02",
+      "product": "AI NOMAD",
+      "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
+      "task": "Can thermal-model residuals identify cooling degradation and support energy-aware fan/load control within a declared portable-luggage thermal envelope?",
+      "synthetic_data_strategy": "Deterministic multi-node thermal network with declared heat sources, thermal capacitances/resistances, ambient boundary conditions, enclosure assumptions, fan/airflow assumptions and workload profiles. Inject fan degradation/failure, airflow blockage, thermal-interface degradation, sensor drift/dropout and workload transients. Vary ambient temperature, payload, enclosure and workload; hold out parameter combinations.",
+      "automatic_ground_truth_strategy": "Known simulator node temperatures, heat inputs, boundary conditions, component parameters and injected fault states. Physical GT, when available, requires independent calibrated temperature references plus measured fan RPM/current and power telemetry. Model residuals and AI predictions are never GT.",
+      "independent_validation": "Independent clearance/kinematic checks and second simulator.",
+      "reviewer_checks": "Must show added value beyond N01 slip estimation and physics thresholds.",
+      "protocol_boundary": "Simulation is not hardware validation. No safe thermal-control claim before instrumented testing and hazard review. Reject or redesign if novelty cannot be defended.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOVELTY_HOLD"
+    },
+    {
+      "topic_id": "V01",
+      "product": "PUI89 AI Global SUV",
+      "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
+      "task": "Can vehicle-centric perception estimate road/water geometry and road hazards under adverse weather and visibility?",
+      "synthetic_data_strategy": "Generate road scenes with elevation, lane/edge geometry, obstacles, water surfaces, rain/fog/lighting and calibrated vehicle camera poses.",
+      "automatic_ground_truth_strategy": "Road meshes/elevation, water-surface geometry, object transforms, camera calibration and simulator hazard states.",
+      "independent_validation": "Independent trajectory/TTC calculation and second simulator or analytic trajectories.",
+      "reviewer_checks": "Prove temporal multimodal value beyond tracking/TTC; do not absorb V02 or M01 targets.",
+      "protocol_boundary": "No wading capability, roadworthiness or safe-crossing-depth claim.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "V02",
+      "product": "PUI89 AI Global SUV",
+      "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
+      "task": "Can vehicle risk be estimated while accounting for asynchronous timestamps, sensor contradiction, sensor faults and insufficient evidence?",
+      "synthetic_data_strategy": "Simulate synchronized world/vehicle state then perturb timestamps, sampling rates, latency, dropout, calibration, transforms and modality values; include hazard and non-hazard episodes.",
+      "automatic_ground_truth_strategy": "Simulator world/vehicle state, true event state, timestamps, calibration state and injected sensor-fault metadata.",
+      "independent_validation": "Independent fault injector and separate evidence-rule implementation.",
+      "reviewer_checks": "Avoid circular label/verification rules and report missed hazards with unsupported alerts.",
+      "protocol_boundary": "Advisory risk estimation only; no autonomous steering/braking or vehicle safety certification.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "M01",
+      "product": "AI Step-Through Scooter",
+      "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
+      "task": "Can calibrated rider-view geometry estimate observable floodwater depth and assess a two-wheel-specific hazard envelope?",
+      "synthetic_data_strategy": "Render road profiles, water surfaces, rider camera poses, waterline visibility, reflections and adverse lighting; vary road slope and water depth.",
+      "automatic_ground_truth_strategy": "Road elevation/profile, water-surface geometry, camera pose/calibration and simulated water depth. Physical references require independent gauges or calibrated depth instruments.",
+      "independent_validation": "Independent surveyed road profile/water level in safe controlled setting; never ride into floodwater.",
+      "reviewer_checks": "Road reference and optical water effects central; differentiate from V01 general road hazard.",
+      "protocol_boundary": "Images alone do not prove true depth. No dangerous flood riding or safe-riding guarantee.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "topic_id": "M02",
+      "product": "AI Step-Through Scooter",
+      "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
+      "task": "Can physics-guided state residuals detect incipient two-wheel instability and separate road disturbances from sensor faults within a declared dynamics envelope?",
+      "synthetic_data_strategy": "Simulate two-wheel vehicle/rider dynamics over declared speed, curvature, friction and disturbance ranges; inject IMU bias/drift/dropout, wheel-speed faults and timestamp faults.",
+      "automatic_ground_truth_strategy": "Simulator vehicle/rider state, wheel/contact state, inputs, physical parameters and deterministic instability/fault rules.",
+      "independent_validation": "Second dynamics implementation or analytic kinematic references; advisory outputs only.",
+      "reviewer_checks": "Simulator fidelity, tyre/rider assumptions and hybrid gain must be demonstrated.",
+      "protocol_boundary": "No autonomous actuation, riding safety certification or claim outside the declared simulation envelope.",
+      "allowed_ground_truth_source": "topic_specific_deterministic_synthetic_or_independent_physical_measurement",
+      "required_label_semantics": [
+        "label",
+        "uncertainty",
+        "unknown_reason"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    }
+  ]
+}
