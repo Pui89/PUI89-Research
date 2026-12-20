@@ -45,7 +45,8 @@ def validate_config(config: dict[str, Any]) -> None:
     if config.get("schema_version") != SCHEMA_VERSION:
         raise ConfigError(f"schema_version must be {SCHEMA_VERSION!r}")
     approval = config.get("founder_approval", {})
-    if approval.get("status") != "APPROVED" or not str(approval.get("approval_ref", "")).strip():
+    approval_ref = approval.get("approval_ref")
+    if approval.get("status") != "APPROVED" or not isinstance(approval_ref, str) or not approval_ref.strip():
         raise ConfigError("Founder approval is required before labelled sample generation")
 
     profiles = config.get("profiles")
@@ -99,6 +100,24 @@ def build_label_record(config: dict[str, Any], *, sample_id: str, group_id: str,
         raise ConfigError("sample_id must be non-empty")
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise ConfigError("seed must be an integer")
+    profile = config["profiles"][group_id]["features"]
+    if set(class_parameters) != set(profile):
+        raise ConfigError("class_parameters must exactly match the approved profile feature keys")
+    for name, value in class_parameters.items():
+        low, high = _validate_bounds(f"{group_id}.{name}", profile[name])
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not low <= value <= high):
+            raise ConfigError(f"class_parameters.{name} falls outside the approved {group_id} range")
+
+    nuisance_ranges = config["nuisance_ranges"]
+    if set(nuisance_parameters) != set(nuisance_ranges):
+        raise ConfigError("nuisance_parameters must exactly match the declared nuisance factor keys")
+    for name, value in nuisance_parameters.items():
+        low, high = _validate_bounds(f"nuisance_ranges.{name}", nuisance_ranges[name])
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not low <= value <= high):
+            raise ConfigError(f"nuisance_parameters.{name} falls outside its declared range")
+
     return {
         "sample_id": sample_id,
         "group_id": group_id,
