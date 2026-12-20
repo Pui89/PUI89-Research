@@ -1,3 +1,51 @@
+# PUI89 Portfolio — Canonical Six Products × Twelve Research Topics
+
+**Version:** 2.0 | **Date:** 2026-12-20  
+**Status:** Canonical mapping documented; research and product validation remain pending.
+
+> This section supersedes the legacy P01–P12 portfolio mapping below. The old content is retained only for traceability and must not be used as active topic scope.
+
+## Canonical product-to-topic assignment
+
+| Product | Topic 1 | Topic 2 |
+|---|---|---|
+| Coconut Harvest AI | C01 — Automatic Coconut Appearance-Group Classification under Visual Variations | C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| PUI89 Sentinel | S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| AI HOME | H01 — Privacy-Preserving Identity-Free Occupancy Estimation | H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| AI NOMAD | N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data | N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| PUI89 AI Global SUV | V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| AI Step-Through Scooter | M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+## Shared rules
+
+- Exactly 12 canonical topics, two per product. Shared AI Core is infrastructure, not a seventh product or extra topic.
+- The canonical registry is the naming authority. P01–P12 and P07/P08 are legacy identifiers, not substitutes for C01–M02.
+- Synthetic data is a common strategy; each topic requires its own synthetic generator and deterministic/physics-based automatic ground truth.
+- No human annotation, manual label correction or AI pseudo-labels. Unsupported states are UNKNOWN.
+- Separate synthetic, simulated, bench and physical evidence. Never claim real-world or product validation from simulation.
+- Dataset use requires file-level commercial-use and AI-training rights, provenance, privacy review and SHA-256 verification.
+- No paid services, Kaggle, unapproved Actions, merges or deployments.
+- Topic statuses remain subject to evidence gates; this mapping does not establish novelty, implementation, training or validation.
+
+## Product scope boundaries
+
+- Coconut Harvest AI: ground-based harvesting; C01 appearance-group classification; C02 occlusion-aware 3D localization/reconstruction.
+- PUI89 Sentinel: quadruped inspection; S01 robot-conditioned terrain traversability; S02 physics-guided vibration-source separation.
+- AI HOME: H01 identity-free occupancy; H02 sensor-fault-aware multimodal hazard/evidence assessment.
+- AI NOMAD: N01 luggage handling-event reconstruction; N02 thermal-model residual cooling-degradation detection and energy-aware control.
+- PUI89 AI Global SUV: V01 road/water hazard perception; V02 asynchronous multimodal risk estimation with fault-aware abstention.
+- AI Step-Through Scooter: M01 rider-view floodwater depth/two-wheel hazard assessment; M02 physics-guided two-wheel stability anomaly detection under sensor faults.
+
+## Status discipline
+
+PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED. No status is advanced without an inspectable evidence artifact.
+
+---
+
+## Appendix A — Archived legacy P01–P12 portfolio text
+
+The material below is retained for historical traceability only. Its P01–P12 IDs, product assignments, topic titles, P07/P08 NOMAD concepts and related scope statements are superseded by the canonical mapping above. Do not use it to define current work.
+
 # PUI89 Full Portfolio Options — Six Products × Twelve Research Topics
 **Version:** 1.0 | **Date:** 2026-12-09  
 **Status:** IMPLEMENTED — planning and evidence architecture; NOT training or product validation
