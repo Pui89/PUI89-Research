@@ -84,7 +84,7 @@ def _object_pixel(topic: str, x: int, y: int, cx: int, cy: int) -> bool:
     if topic == "N02":  # thermal electronics enclosure
         return abs(x-cx)<=10 and abs(y-cy)<=8 and ((y-cy)%4 != 0)
     if topic == "V01":  # vehicle side silhouette
-        return (abs(x-cx)<=12 and cy-5<=y<=cy+4) or _inside_circle(x,cx and cy+5 or cy+5,cx-7,cy+5,4,4) or _inside_circle(x,y,cx+7,cy+5,4,4)
+        return (abs(x-cx)<=12 and cy-5<=y<=cy+4) or _inside_circle(x,y,cx-7,cy+5,4,4) or _inside_circle(x,y,cx+7,cy+5,4,4)
     if topic == "V02":  # road vehicle / lane scene
         return abs(x-cx)<=9 and cy-5<=y<=cy+7
     if topic == "M01":  # flood waterline and road edge marker
