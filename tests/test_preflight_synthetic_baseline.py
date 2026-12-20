@@ -49,7 +49,7 @@ def rewrite_topic(root, code, mutate):
     path = root / f"{code}.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     mutate(rows)
-    encoded = "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows).encode()
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
     path.write_bytes(encoded)
     manifest["topics"][code]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
     (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
