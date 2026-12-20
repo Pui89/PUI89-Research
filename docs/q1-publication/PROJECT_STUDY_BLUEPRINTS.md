@@ -1,3 +1,134 @@
+# PUI89 Six Product — Canonical Twelve-Topic Study Blueprints
+
+**Status:** Candidate study designs for literature review and protocol development only. Not confirmed novelty, approved experiments or completed work.
+
+**Naming authority:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`
+
+## Active study map
+
+### C01 — Automatic Coconut Appearance-Group Classification under Visual Variations
+
+- **Product:** Coconut Harvest AI.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** synthetic appearance attributes, material properties and controlled illumination.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** macro_F1, balanced_accuracy, per_group_recall, calibration, risk_coverage; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
+
+- **Product:** Coconut Harvest AI.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** synthetic scene geometry, camera calibration and occlusion state.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** 3d_position_error, orientation_error, AP_by_occlusion, uncertainty_coverage; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
+
+- **Product:** PUI89 Sentinel.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** terrain geometry, robot footprint, gait/capability limits and simulator state.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** macro_F1, passability_precision_recall, calibration, risk_coverage; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies
+
+- **Product:** PUI89 Sentinel.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** known terrain excitation, actuator/structural fault injection and simulated sensor measurements.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** source_macro_F1, event_AUPRC, false_alarm_per_hour, attribution_calibration; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### H01 — Privacy-Preserving Identity-Free Occupancy Estimation
+
+- **Product:** AI HOME.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** synthetic occupancy state and scene geometry without identity labels.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** occupancy_IoU, occupancy_F1, privacy_leakage, calibration; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### H02 — Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment
+
+- **Product:** AI HOME.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** simulator hazard state, deterministic rules and injected sensor faults.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** hazard_recall, false_safe_rate, fault_detection_F1, risk_coverage; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
+
+- **Product:** AI NOMAD.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** simulated event state, motion/contact geometry and sensor traces.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** event_macro_F1, temporal_IoU, boundary_error, event_AUPRC; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage
+
+- **Product:** AI NOMAD.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** thermal-network physics, known heat inputs, ambient/workload state and simulated temperature/power measurements.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** temperature_MAE_C, residual_detection_AUPRC, fault_diagnosis_macro_F1, detection_delay_s, energy_Wh, thermal_constraint_violations, risk_coverage; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### V01 — Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions
+
+- **Product:** PUI89 AI Global SUV.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** synthetic road/water geometry, vehicle pose and controlled visibility/weather state.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** hazard_AP, water_depth_error, unsafe_hazard_recall, false_safe_rate, calibration; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### V02 — Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention
+
+- **Product:** PUI89 AI Global SUV.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** simulator event time, sensor timestamps, injected faults and deterministic risk state.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** risk_AUPRC, event_time_error, fault_detection_F1, false_safe_rate, selective_risk_coverage; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### M01 — Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment
+
+- **Product:** AI Step-Through Scooter.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** synthetic road-reference geometry, water surface/depth and camera pose.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** depth_MAE_cm, depth_interval_coverage, unsafe_hazard_recall, false_safe_rate; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+### M02 — Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults
+
+- **Product:** AI Step-Through Scooter.
+- **Research question:** Can the proposed method improve the topic-specific target under controlled variation, sensor faults and independent conditions while reporting calibrated uncertainty?
+- **Synthetic data:** two-wheel dynamics, road excitation, simulated vehicle state and injected IMU faults.
+- **Automatic ground truth:** Deterministic simulator state, geometry, physics, sensor measurement or metadata. No human annotation, manual correction or AI pseudo-labels; unsupported = UNKNOWN.
+- **Evaluation:** event_AUPRC, lead_time_s, false_alarm_per_hour, fault_discrimination_F1, calibration; include strong baselines, ablations, counterfactual tests and grouped leakage-resistant splits.
+- **Status:** PROPOSED; novelty, implementation, training and validation NOT YET VERIFIED.
+
+
+## N02 specific design
+
+For AI NOMAD N02, use a physics-based thermal network for mobile edge-AI luggage. Model ambient boundary conditions, compute workload/power, passive heat-sink behavior, fan actuation and temperature response. Independently inject cooling degradation, fan failure, temperature-sensor faults, workload variation and ambient variation. Compare residual threshold, model-based observer and temporal residual model. Include energy-aware fan control and thermal safety-mode simulation. Ground truth comes from simulator fault/state and physics equations, not AI predictions.
+
+## Common publication gates
+
+Novelty requires claim-level literature and patent review. Experiments require preregistered hypotheses, rejection criteria, strong baselines, ablations, uncertainty, robustness and reproducibility. Synthetic-only results must never be described as physical validation.
+
+---
+
+## Appendix A — Archived legacy six-study text
+
+The older six-study document below is retained for traceability only. Its product/topic descriptions and P01–P12 references are not authoritative where they conflict with the canonical registry.
+
 # Six Project — Q1-Oriented Study Blueprints
 
 **Status: Candidate study designs for literature review and protocol development. These are not confirmed research gaps, novelty claims, approved protocols, or completed experiments.**
