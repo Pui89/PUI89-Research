@@ -101,7 +101,6 @@ def main(argv=None):
             if x.get("privacy_review")=="NOT_APPLICABLE_WITH_REASON" and not x.get("privacy_review_reason"):
                 errors.append(f"asset[{i}] requires privacy_review_reason")
             if x.get("rights_status")!="APPROVED": errors.append(f"asset[{i}] rights not approved")
-            if x.get("source_control_status") in ("CHINA_CONTROLLED","UNKNOWN"): errors.append(f"asset[{i}] excluded/unknown source control")
             if x.get("file_path"):
                 local_file=(a.dataset_manifest.resolve().parent / x["file_path"]).resolve()
                 try: local_file.relative_to(root)
@@ -110,8 +109,15 @@ def main(argv=None):
                     if not local_file.is_file(): errors.append(f"asset[{i}] file_path does not exist")
                     elif hashlib.sha256(local_file.read_bytes()).hexdigest().lower()!=str(x.get("sha256","")).lower():
                         errors.append(f"asset[{i}] SHA-256 does not match file bytes")
-            if x.get("asset_type") in ("hardware","sensor","robotics","compute","model_weights","cloud","platform_dependency") and x.get("china_origin_or_control") is not False:
+            restricted_types=("hardware","sensor","robotics","compute","model_weights","cloud","platform_dependency")
+            if x.get("asset_type") in restricted_types and (
+                x.get("china_origin_or_control") is not False
+                or x.get("source_control_status") in ("CHINA_CONTROLLED","UNKNOWN")
+            ):
                 errors.append(f"asset[{i}] restricted technology origin/control must explicitly pass")
+            # Data/media are not rejected solely because their source is China-origin,
+            # China-controlled, or not yet classified. All file-level rights and privacy
+            # gates above remain mandatory.
     if errors:
         print(f"PUI89 GOVERNANCE GUARD: FAIL ({len(errors)} finding(s))")
         for x in errors: print("- "+x)
