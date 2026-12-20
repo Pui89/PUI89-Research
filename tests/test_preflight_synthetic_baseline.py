@@ -23,7 +23,7 @@ def make_dataset(root):
                 "sequence_id": f"{code}-group-{i}", "split": split,
                 "ground_truth": {"target": target, "status": "KNOWN",
                                  "value": "synthetic-value", "source": "deterministic-test",
-                                 "human_annotation": False, "pseudo_label": False},
+                                 "human_annotation": False, "manual_label_correction": False,\n                                 "pseudo_label": False,\n                                 "ai_prediction_used_as_ground_truth": False},
             })
         payload = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows).encode()
         filename = f"{code}.jsonl"
@@ -40,6 +40,17 @@ def make_dataset(root):
             "unsupported_ground_truth": "UNKNOWN",
         },
     }), encoding="utf-8")
+
+
+def rewrite_topic(root, code, mutate):
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    path = root / f"{code}.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    mutate(rows)
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows).encode()
+    path.write_bytes(encoded)
+    manifest["topics"][code]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
+    (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
 
 def test_preflight_holds_training_without_approval(tmp_path):
@@ -120,3 +131,40 @@ def test_preflight_rejects_manifest_path_escape(tmp_path):
     report = preflight(data)
     assert report["status"] == "FAIL"
     assert "C01:unsafe_or_unexpected_path" in report["problems"]
+
+
+def test_preflight_rejects_missing_manual_correction_flag(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    rewrite_topic(data, "C01", lambda rows: rows[0]["ground_truth"].pop(
+        "manual_label_correction"
+    ))
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:row_0_forbidden_label_source" in report["problems"]
+
+
+def test_preflight_rejects_ai_prediction_used_as_ground_truth(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    rewrite_topic(data, "C01", lambda rows: rows[0]["ground_truth"].update(
+        ai_prediction_used_as_ground_truth=True
+    ))
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:row_0_forbidden_label_source" in report["problems"]
+
+
+def test_preflight_rejects_symlink_escape(tmp_path):
+    data = tmp_path / "data"
+    make_dataset(data)
+    outside = tmp_path / "outside.jsonl"
+    outside.write_text((data / "C01.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    (data / "C01.jsonl").unlink()
+    try:
+        (data / "C01.jsonl").symlink_to(outside)
+    except (OSError, NotImplementedError):
+        return
+    report = preflight(data)
+    assert report["status"] == "FAIL"
+    assert "C01:path_escapes_dataset_directory" in report["problems"]
