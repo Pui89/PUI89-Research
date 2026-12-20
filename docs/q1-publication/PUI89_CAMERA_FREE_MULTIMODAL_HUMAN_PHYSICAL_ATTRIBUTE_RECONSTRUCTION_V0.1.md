@@ -1,8 +1,8 @@
 # Camera-Free Multimodal Human Physical Attribute Reconstruction
 
 **PUI89 research proposal and synthetic prototype specification**  
-**Version:** 0.1 · **Date:** 20 December 2026  
-**Status:** PROPOSED / DOCUMENTED; synthetic generator implementation follows in a separate file. No training, sensor capture, physical validation, novelty clearance or publication readiness is claimed.
+**Version:** 0.2 · **Date:** 20 December 2026  
+**Status:** PROPOSED / DOCUMENTED; synthetic generator implementation follows in a separate file. No training, sensor capture, physical validation, novelty clearance or publication readiness is claimed. A separate prior-art review (PUI89-XP-03) has identified direct 2026 mmWave body-shape, anthropometric and body-composition work; broad novelty claims are therefore rejected.
 
 ## 1. Research objective
 
@@ -69,7 +69,7 @@ The first software tranche is a **toy analytic signal proxy**, not a validated e
 
 ## 8. Existing research and novelty boundary
 
-Relevant prior art includes MM-Fi (NeurIPS 2023; multimodal wireless human sensing with Wi-Fi, mmWave and LiDAR), mmFree-Pose (visual-free mmWave pose dataset with instrument-derived motion-capture annotations), M4Human (CVPR 2026 accepted mmWave human-mesh benchmark with radar and MoCap annotations), and 2026 mmWave 3D pose-estimation work. These establish that camera-free wireless pose sensing and multimodal benchmarks already exist.
+Relevant prior art includes MM-Fi (NeurIPS 2023; multimodal wireless human sensing), mmFree-Pose (visual-free mmWave pose), 2026 mmWave anthropometric body measurement, MICCAI 2026 mmWave body-composition assessment using synthetic mmWave-like point clouds, 2026 full-body mmWave meshing, and synthetic Wi-Fi CSI generation. The broader claims of camera-free sensing, mmWave pose/mesh/shape reconstruction, anthropometric measurement, body-composition estimation and synthetic RF generation are already represented in prior art. See the separate PUI89-XP-03 Prior-Art Review and Novelty Risk Register.
 
 Selected references:
 - Yang et al., **MM-Fi: Multi-Modal Non-Intrusive 4D Human Dataset for Versatile Wireless Sensing**, NeurIPS 2023 Datasets and Benchmarks: https://proceedings.neurips.cc/paper_files/paper/2023/hash/3baf7a39d07e9f4f1e258a412df94521-Abstract-Datasets_and_Benchmarks.html
@@ -78,7 +78,7 @@ Selected references:
 - Su et al., **PoseGraphNet: Pose prior and graph structure for 3D human pose estimation using mmWave radar**, Measurement, available 15 January 2026: https://doi.org/10.1016/j.measurement.2025.118851
 - Liu et al., **Human Pose Estimation Using Millimeter-Wave Radar: Prototype, Dataset, and Method**, Engineering, available online 7 October 2026: https://doi.org/10.1016/j.eng.2026.10.001
 
-Therefore, novelty is **not** claimed for camera-free sensing, Wi-Fi CSI pose estimation, mmWave pose estimation, or sensor fusion alone. A defensible contribution may require a carefully bounded combination of (a) geometry/physical-attribute reconstruction, (b) synthetic-only deterministic GT and explicit non-identifiability, (c) cross-modal fusion under RF domain shifts, and (d) calibrated abstention. This is a hypothesis requiring a claim-level literature and patent review.
+Therefore, novelty is **not** claimed for camera-free sensing, mmWave pose/mesh/shape reconstruction, anthropometric measurement, body-composition estimation, synthetic RF generation, or sensor fusion alone. The current candidate is narrowed to uncertainty-calibrated multimodal RF sensing under cross-modal failure and domain shift, with a synthetic-only identifiability study. This remains a hypothesis requiring systematic claim-level literature and patent review. Direct body-weight estimation is not promised and may be non-identifiable.
 
 ## 9. Relationship to PUI89 portfolio
 
@@ -109,4 +109,4 @@ A separate research workstream should be added to the registry only after explic
 6. **G5 physical validation:** only with independently measured, consented, rights-cleared reference data and approved hardware.
 7. **G6 publication:** complete methods, results, limitations, reproducibility and journal/fee verification.
 
-**Current evidence status:** PROPOSED / DOCUMENTED. No trained model, measured accuracy, physical prototype, hardware test, novelty clearance or validated capability is claimed.
+**Current evidence status:** PROPOSED / DOCUMENTED + toy synthetic prototype IMPLEMENTED. Unit tests NOT YET RUN. Novelty HOLD; broad body-shape/mesh/anthropometric/body-composition novelty claims REJECTED. No trained model, measured accuracy, physical prototype, hardware test, novelty clearance or validated capability is claimed.
