@@ -3,7 +3,9 @@ import tempfile
 import unittest
 import uuid
 from pathlib import Path
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from validate_manifest import validate_manifest
 
 
@@ -54,7 +56,7 @@ class PDIManifestTests(unittest.TestCase):
         data["assets"] = [{"path": "../secret.txt", "sha256": "0" * 64}]
         with tempfile.TemporaryDirectory() as tmp:
             errors = validate_manifest(data, Path(tmp) / "manifest.json")
-        self.assertTrue(any("relative path" in error for error in errors))
+        self.assertTrue(any("stay within" in error for error in errors))
 
     def test_verifies_asset_hash(self):
         import hashlib
