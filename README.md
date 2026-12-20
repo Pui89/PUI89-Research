@@ -300,11 +300,11 @@ The engine and nearest-centroid baseline are implemented as standard-library Pyt
 - [One-command local runner](research_tools/run_q1_local_pipeline.py) — generate all 12 structured synthetic datasets, audit them, and optionally run the classical baseline with explicit acknowledgement. Local CPU / standard library; no Actions, cloud or paid services.
 
 
-## Fast-Track Parallel Q1 Execution — 12 Topics
+## Fast-Track Parallel Q1 Execution — 12 Topics × 6 Products
 
-- [Parallel execution guide](docs/execution/PUI89_FAST_TRACK_PARALLEL_EXECUTION_12_TOPICS_20261220.md)
-- [Parallel local runner](research_tools/run_q1_fasttrack_parallel.py)
-- [Parallel generator](research_tools/generate_audit_12topic_dataset_parallel.py)
-- [Parallel classical baseline](research_tools/integrated_synthetic_baseline_parallel.py)
+- [6×12 execution guide](docs/execution/PUI89_FAST_TRACK_PARALLEL_EXECUTION_12_TOPICS_20261220.md)
+- [Integrated 6×12 local runner](research_tools/run_q1_fasttrack_parallel.py)
+- [12-topic parallel generator](research_tools/generate_audit_12topic_dataset_parallel.py)
+- [12-topic parallel classical baseline](research_tools/integrated_synthetic_baseline_parallel.py)
 
-Twelve topic lanes use process-level parallelism on local CPU. Synthetic baseline fitting remains explicitly gated; no physical validation or Q1 readiness is implied.
+The local-CPU runner generates and audits all 12 canonical topic datasets, then creates a 72-cell evidence matrix: 12 primary topic-owner artifacts and 60 cross-product transfer-review lanes. Transfer lanes do not inherit labels or trigger duplicate training. Synthetic baseline fitting remains explicitly gated; no physical validation or Q1 readiness is implied.
