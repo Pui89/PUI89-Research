@@ -8,7 +8,7 @@ from pui89_core.multimodal_synthetic import TOPIC_PRODUCTS, generate_portfolio
 
 def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp_path):
     out = tmp_path / "multi"
-    manifest = generate_portfolio(out, count=1, seed=19, workers=1, frames_per_scene=3)
+    manifest = generate_portfolio(out, count=1, seed=19, workers=2, frames_per_scene=3)
     assert manifest["topic_count"] == 12
     assert manifest["product_count"] == 6
     assert manifest["workstream_count"] == 72
