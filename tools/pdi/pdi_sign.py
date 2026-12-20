@@ -57,6 +57,8 @@ def public_key_fingerprint(public_key: Path) -> str:
 
 
 def generate_keypair(private_key: Path, public_key: Path) -> None:
+    if private_key.resolve() == public_key.resolve():
+        raise ValueError("private-key and public-key paths must be different")
     if private_key.exists() or public_key.exists():
         raise FileExistsError("refusing to overwrite an existing key file")
     private_key.parent.mkdir(parents=True, exist_ok=True)
@@ -129,6 +131,8 @@ def verify_payload(payload_path: Path, public_key: Path, signature_path: Path) -
         )
     except (KeyError, ValueError, TypeError) as exc:
         raise ValueError("invalid base64 signature") from exc
+    if len(raw_signature) != 64:
+        raise ValueError("Ed25519 signatures must be exactly 64 bytes")
     with tempfile.TemporaryDirectory(prefix="pdi-verify-") as tmp:
         message_path = Path(tmp) / "payload.json"
         raw_signature_path = Path(tmp) / "signature.bin"
