@@ -55,6 +55,10 @@ Before generating or modifying a topic-related artifact, confirm:
 
 If any check fails, block the change and request a registry review. Do not proceed using a guessed correction.
 
-## 5. Status and evidence integrity
+## 5. Active protocol and audit
+
+The active methods are in [PUI89 Canonical 12-Topic Research Protocols v1.1](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). The previous protocol body is superseded and must not define active topic identity or scope. See [Full 12-Topic Consistency Audit — 20 December 2026](PUI89_FULL_12_TOPIC_CONSISTENCY_AUDIT_20261220.md) for findings and remaining checks.
+
+## 6. Status and evidence integrity
 
 Naming consistency does not establish scientific novelty or implementation. Keep Proposed, Discovered, Screened, Approved, Implemented, Trained, Tested and Validated as separate evidence stages. N02 remains Novelty HOLD until claim-level literature and patent review supports a defensible distinction.
