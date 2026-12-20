@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random
 from typing import Any
-GENERATOR_VERSION="0.3.0"
+GENERATOR_VERSION="0.5.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -32,7 +32,7 @@ def _scenario(c,r):
   err=_r((sum(residual_sq)/len(residual_sq))**.5,4) if residual_sq else None
   visible=views>=2 and err is not None and err<=1.0
   d=_r(sum(v*v for v in xyz)**.5)
-  return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
+  return {"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
  if c=="S01":
   s=_r(r.uniform(0,45),3); rough=_r(r.random()); step=_r(r.uniform(0,.35),3); clear=_r(r.uniform(0,.45),3); mu=_r(r.uniform(.1,1)); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
   return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,"footprint_clearance_m":clear,"friction_coefficient":mu,"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
@@ -61,7 +61,7 @@ def _scenario(c,r):
   enough=len(usable)>=3
   hazard=any(observed[name] for name in usable)
   value=("hazard_supported" if hazard else "no_hazard_supported") if enough else None
-  return {"simulator_hazard_state":latent,"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
+  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
@@ -80,7 +80,7 @@ def _scenario(c,r):
    orientation=r.uniform(-2,2); ax=r.uniform(-.08,.08); ay=r.uniform(-.08,.08); az=r.uniform(-.08,.08); omega=r.uniform(0,.05)
   accel=[_r(ax,4),_r(ay,4),_r(az,4)]
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
-  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4),"simulator_event_state":event,"peak_impact_exposure_index":_r(peak,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
+  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
  if c=="N02":
   # Simplified lumped thermal RC simulator. Hidden simulator state is reserved for
   # deterministic ground truth and MUST NOT be exposed as model input features.
@@ -154,7 +154,7 @@ def _scenario(c,r):
   spread=max(usable)-min(usable) if len(usable)>=2 else None
   enough=len(usable)>=3 and spread is not None and spread<=.2
   value={"risk_state":"hazard" if latent_hazard>=.5 else "no_declared_hazard","latent_hazard_score":_r(latent_hazard),"evidence_sufficient":True,"usable_modalities":len(usable),"estimate_spread":_r(spread)} if enough else None
-  return {"latent_hazard_score":_r(latent_hazard),"modality_quality":{k:_r(v) for k,v in quality.items()},"sensor_timestamp_age_s":timestamps,"normalized_hazard_estimates":estimates,"usable_modality_count":len(usable),"estimate_spread":_r(spread) if spread is not None else None},{"target":"asynchronous_multimodal_vehicle_risk_evidence","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_latent_hazard_state_sensor_observation_noise_timestamps_and_injected_quality_faults","rule":"use only modalities with quality>=0.5 and timestamp_age<=0.2s; require at least 3 usable modalities and estimate spread<=0.2; otherwise UNKNOWN and abstain"}
+  return {"modality_quality":{k:_r(v) for k,v in quality.items()},"sensor_timestamp_age_s":timestamps,"normalized_hazard_estimates":estimates,"usable_modality_count":len(usable),"estimate_spread":_r(spread) if spread is not None else None},{"target":"asynchronous_multimodal_vehicle_risk_evidence","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_latent_hazard_state_sensor_observation_noise_timestamps_and_injected_quality_faults","rule":"use only modalities with quality>=0.5 and timestamp_age<=0.2s; require at least 3 usable modalities and estimate spread<=0.2; otherwise UNKNOWN and abstain"}
  if c=="M01":
   water=r.uniform(0,450); current=r.uniform(0,2); vis=r.random(); edge=r.uniform(.05,.8)
   camera_q=r.random(); reference_known=r.random()>.05
@@ -180,7 +180,7 @@ def _scenario(c,r):
   residual=abs(observed_yaw-model_yaw) if imu_valid else None
   known=imu_valid and wheel_valid
   anomaly=(residual is not None and residual>.25)
-  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_true":_r(mu),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"simulator_true_yaw_rate_rad_s":_r(true_yaw,4),"sensor_fault_injected":fault,"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
+  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
  raise ValueError(f"unsupported topic: {c}")
 
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
@@ -220,6 +220,21 @@ def validate_topic_records(rows):
   if gt.get("status")=="UNKNOWN" and gt.get("value") is not None: errors.append(f"{p}:unknown_value_must_be_null")
   if gt.get("status")=="KNOWN" and not gt.get("source"): errors.append(f"{p}:known_gt_requires_source")
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
+  forbidden_by_topic={
+   "C02":{"target_center_camera_m","range_m","reprojection_error_px"},
+   "S02":{"simulator_latent_truth_audit_only","gait_component_mps2","terrain_component_mps2",
+    "robot_anomaly_component_mps2","sensor_noise_component_mps2","terrain_event_indices",
+    "robot_fault_type","terrain_type","sensor_fault_injected"},
+   "H02":{"simulator_hazard_state"},
+   "N01":{"simulator_event_state","peak_impact_exposure_index"},
+   "N02":{"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
+    "degradation_severity","fan_efficiency_factor","airflow_factor","simulator_true_temperature_c",
+    "thermal_model_residual_c"},
+   "V02":{"latent_hazard_score"},
+   "M02":{"surface_friction_true","simulator_true_yaw_rate_rad_s","sensor_fault_injected"}
+  }
+  if isinstance(row.get("inputs"),dict) and forbidden_by_topic.get(c,set()).intersection(row["inputs"]):
+   errors.append(f"{p}:{c.lower()}_simulator_oracle_leakage")
   if c=="N02" and isinstance(row.get("inputs"),dict):
    inputs=row["inputs"]
    forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
