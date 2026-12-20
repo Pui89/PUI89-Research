@@ -51,23 +51,25 @@
       "topic_id": "C01",
       "product": "Coconut Harvest AI",
       "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
-      "question": "Classify four predeclared observable appearance groups under visual nuisance shifts with calibrated abstention.",
+      "question": "Can deterministic appearance features classify four operational external-appearance groups under controlled imaging variation?",
       "unit": "fruit × view × sequence",
       "novelty": "Counterfactual nuisance robustness plus cross-view/temporal consistency and selective prediction; not biological maturity.",
-      "gt": "Procedural appearance/material state and deterministic mapping; independently verify with second renderer or analytic colour/texture references; ambiguous cases UNKNOWN.",
+      "gt": "Generator material/appearance parameters mapped by versioned deterministic rules. Calibrated colour targets may support separate physical checks; predictions never create labels.",
       "baseline": [
-        "HSV thresholds",
-        "GLCM+SVM",
+        "Colour/texture rules",
+        "HSV/GLCM",
+        "SVM",
         "Random Forest",
-        "frame-only visual baseline"
+        "Optional eligible compact visual model"
       ],
       "primary": "Locked object/family Macro-F1 plus selective risk at fixed coverage",
       "secondary": [
-        "per-class precision/recall",
-        "Brier/ECE",
-        "view consistency",
-        "temporal flips",
-        "worst-condition score"
+        "Macro-F1",
+        "Per-group precision/recall",
+        "Confusion matrix",
+        "View consistency",
+        "Calibration",
+        "UNKNOWN coverage"
       ],
       "ablations": [
         "RGB vs HSV",
@@ -77,36 +79,41 @@
         "calibration/abstention on/off"
       ],
       "shifts": [
-        "lighting/shadow",
+        "lighting/shadows",
+        "specular response",
         "viewpoint/distance",
-        "blur/occlusion",
+        "blur",
+        "occlusion",
         "background",
-        "unseen appearance parameters"
+        "unseen object identities and parameter combinations"
       ],
       "independent": "Second renderer or analytic colour target and held-out object families; later lawful orchard measurements.",
-      "reviewer": "Synthetic-to-real validity and operational meaning of four groups; no maturity/harvest-readiness claims."
+      "reviewer": "Synthetic-to-real validity and operational meaning of four groups; no maturity/harvest-readiness claims.",
+      "synthetic_data": "Render coconut-like surfaces while varying colour, texture, illumination, shadows, specular response, viewpoint, distance, blur, occlusion and background. Hold out object identities and parameter combinations.",
+      "protocol_boundary": "Observable appearance only; not biological maturity, internal quality, cultivar, harvest readiness or harvesting safety.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "C02",
       "product": "Coconut Harvest AI",
       "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
-      "question": "Estimate visible target 3D position and uncertainty under range, occlusion and calibration perturbations.",
+      "question": "Can visible coconut targets be localized in 3D with calibrated uncertainty under occlusion and multi-view changes?",
       "unit": "target × camera pose × scene",
       "novelty": "Propagate detection, depth and calibration uncertainty into 3D localization with visibility-conditioned abstention.",
-      "gt": "Known mesh transforms, camera calibration, z-buffer and independent projection/triangulation; occluded targets UNKNOWN.",
+      "gt": "Known 3D transforms, mesh geometry, camera calibration, depth buffer and deterministic projections. Fully unobservable targets are UNKNOWN.",
       "baseline": [
-        "2D detector+pinhole geometry",
-        "RGB-D lookup",
-        "multi-view triangulation",
-        "detector-only centre"
+        "Geometry/triangulation",
+        "RGB-D centroid",
+        "Optional eligible detector/segmenter"
       ],
       "primary": "3D centre localization error on locked scene/layout split",
       "secondary": [
-        "range MAE/RMSE",
-        "2D AP",
-        "mask IoU",
-        "interval coverage",
-        "error by range/occlusion"
+        "2D AP/IoU",
+        "3D centre/range MAE/RMSE",
+        "Reprojection error",
+        "Uncertainty coverage",
+        "Error by range/occlusion"
       ],
       "ablations": [
         "RGB vs RGB-D",
@@ -117,35 +124,40 @@
       ],
       "shifts": [
         "range",
-        "occlusion",
-        "lighting",
-        "calibration drift",
-        "cluster density"
+        "partial/full occlusion",
+        "camera pose",
+        "calibration perturbation",
+        "cluster density",
+        "unseen orchard layouts"
       ],
       "independent": "Second projection implementation and independently generated poses; later measured calibration targets.",
-      "reviewer": "Must beat standard detection/geometry; localization does not prove reachability or safe harvesting."
+      "reviewer": "Must beat standard detection/geometry; localization does not prove reachability or safe harvesting.",
+      "synthetic_data": "Procedural orchard scenes with known coconut geometry, clusters, branches/fronds, calibrated camera poses, depth rendering and controlled partial/full occlusion.",
+      "protocol_boundary": "Localization is not arm reachability, collision-free manipulation or safe harvesting.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "S01",
       "product": "PUI89 Sentinel",
       "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
-      "question": "Predict robot/gait-conditioned traversability and abstain under uncertain terrain or sensor faults.",
+      "question": "Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?",
       "unit": "terrain patch × robot config × episode",
       "novelty": "Robot-conditioned traversability with geometry/physics constraints, sensor-fault-aware uncertainty and counterfactual terrain interventions.",
-      "gt": "Terrain mesh, support geometry, declared footprint/gait, simulated contact outcomes and independent geometric checks.",
+      "gt": "Terrain mesh, local slope/roughness/step geometry, robot configuration, contact/support state and deterministic simulator outcomes.",
       "baseline": [
-        "slope/roughness/clearance rules",
-        "geometry classifier",
-        "single-modality model",
-        "late-fusion baseline"
+        "Geometric thresholds",
+        "Support-polygon checks",
+        "Clearance checks",
+        "Classical classifier/regressor"
       ],
       "primary": "False-safe rate at predeclared recall/coverage",
       "secondary": [
-        "terrain Macro-F1",
-        "AUROC/AUPRC",
-        "ECE",
-        "risk-coverage",
-        "fault recall"
+        "Traversability Macro-F1",
+        "False-safe rate",
+        "Simulated route/step success",
+        "Calibration",
+        "UNKNOWN coverage"
       ],
       "ablations": [
         "RGB/depth/LiDAR/IMU",
@@ -155,36 +167,42 @@
         "nominal vs perturbed calibration"
       ],
       "shifts": [
-        "terrain family",
         "slope/roughness",
-        "friction/compliance",
-        "sensor dropout",
-        "unseen gait"
+        "steps/gaps",
+        "loose/wet surfaces",
+        "obstacles",
+        "robot geometry/gait",
+        "payload/clearance/contact parameters"
       ],
       "independent": "Independent geometry engine and second simulator or analytical support-polygon checks.",
-      "reviewer": "Simulator validity and configuration-specific thresholds; no universal terrain-safety claim."
+      "reviewer": "Simulator validity and configuration-specific thresholds; no universal terrain-safety claim.",
+      "synthetic_data": "Terrain meshes/height maps with slope, roughness, steps, gaps, loose/wet surfaces and obstacles; vary robot geometry, gait, payload, clearance and contact parameters.",
+      "protocol_boundary": "No universal terrain-safe label; simulation is not physical traversal validation.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "S02",
       "product": "PUI89 Sentinel",
       "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
-      "question": "Forecast balance-loss events and separately estimate recovery state under disturbances, payload changes and sensor faults.",
+      "question": "Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?",
       "unit": "robot episode × horizon",
       "novelty": "Separate event-onset forecasting from recovery-state estimation with physics-consistent temporal evidence.",
-      "gt": "Simulator body/joint/contact/support-polygon states and pre-registered event transitions; independent dynamics cross-check.",
+      "gt": "Simulator excitation source, contact forces, joint/motor state, injected fault state and deterministic event rules. Physical references require separate calibrated IMU/joint/force telemetry.",
       "baseline": [
-        "tilt/angular-rate thresholds",
-        "support-polygon rule",
+        "Signal-statistics/frequency rules",
+        "Physics-residual thresholds",
         "Random Forest",
-        "TCN/LSTM"
+        "Temporal classifier"
       ],
       "primary": "Event recall at fixed false alarms per simulated hour plus warning lead-time distribution",
       "secondary": [
-        "PR-AUC",
-        "recovery Macro-F1",
-        "missed-event rate",
-        "calibration",
-        "transition confusion"
+        "Event macro-F1",
+        "Source-attribution accuracy",
+        "Detection delay",
+        "False alarms",
+        "Calibration",
+        "UNKNOWN coverage"
       ],
       "ablations": [
         "IMU vs IMU+joint vs all telemetry",
@@ -194,36 +212,42 @@
         "fault injection"
       ],
       "shifts": [
-        "unseen gait",
-        "payload/COM",
-        "disturbance",
-        "contact loss",
-        "sensor delay/dropout"
+        "terrain excitation",
+        "gait harmonics",
+        "contact impulses",
+        "fault type/severity",
+        "speed/gait",
+        "payload",
+        "sensor timing/noise"
       ],
       "independent": "Independent dynamics stability computation and second simulator; physical trials separately safety-supervised.",
-      "reviewer": "Avoid circular labels and do not claim hardware recovery success from simulation."
+      "reviewer": "Avoid circular labels and do not claim hardware recovery success from simulation.",
+      "synthetic_data": "Simulate terrain excitation, gait harmonics, contact impulses and robot faults separately and jointly; vary speed, gait, terrain, payload and sensor timing/noise.",
+      "protocol_boundary": "Not certified fault diagnosis or autonomous recovery authority.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "H01",
       "product": "AI HOME",
       "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
-      "question": "Retain occupancy/obstacle utility while reducing identity-bearing information and persistent linkability.",
+      "question": "Can occupancy be estimated without identity recognition or persistent cross-session identifiers?",
       "unit": "room × time window × occupant episode",
       "novelty": "Joint task-utility/privacy-risk evaluation with identity-free outputs and auditable ephemeral track lifecycle.",
-      "gt": "Simulator occupancy geometry and transient agent state; injected identity attributes and output/storage privacy audits.",
+      "gt": "Simulator occupancy geometry, agent presence/position, obstacle geometry and sensor state. Physical evaluation uses separate privacy-safe instrumented references.",
       "baseline": [
-        "occupancy grid",
-        "detection only",
-        "detection+ephemeral tracking",
-        "privacy-minimized input"
+        "Geometric occupancy counting",
+        "Depth/range thresholding",
+        "Classical state estimator"
       ],
       "primary": "Task utility under a predeclared privacy-leakage ceiling",
       "secondary": [
-        "occupancy IoU",
-        "obstacle recall",
-        "within-episode ID switches",
-        "cross-session linkability",
-        "retention/deletion audit"
+        "Occupancy precision/recall/F1",
+        "Count MAE",
+        "Transition delay",
+        "Calibration",
+        "UNKNOWN",
+        "Identity-leakage tests"
       ],
       "ablations": [
         "occupancy vs detection/tracking",
@@ -233,36 +257,43 @@
         "modality removal"
       ],
       "shifts": [
-        "lighting/occlusion",
-        "occupant density",
-        "mobility aids",
-        "camera placement",
-        "session boundary"
+        "room layouts",
+        "anonymous agent positions",
+        "occlusion",
+        "lighting",
+        "sensor fields of view",
+        "sensor placement"
       ],
       "independent": "Independent threat-model audit, storage/log inspection and second occupancy implementation.",
-      "reviewer": "No identity labels do not prove non-identifying embeddings; adversarial/linkability audit required."
+      "reviewer": "No identity labels do not prove non-identifying embeddings; adversarial/linkability audit required.",
+      "synthetic_data": "Simulate room geometry, anonymous agent positions, occlusion, lighting, sensor fields of view and occupancy transitions; vary layouts and sensor placement.",
+      "protocol_boundary": "No face recognition, identity inference, demographic inference or persistent tracking.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "H02",
       "product": "AI HOME",
       "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
-      "question": "Reduce unsafe go decisions while preserving navigation progress in dynamic indoor scenes.",
+      "question": "Can the system distinguish supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities?",
       "unit": "robot route × crowd episode",
       "novelty": "Evidence-gated safe-hold as a decision layer separate from planning and perception confidence.",
-      "gt": "Simulator trajectories, robot footprint, swept-volume collision, clearance and stale/conflicting sensor injections.",
+      "gt": "Simulator hazard/event state, physical-source parameters, deterministic sensor response and injected fault states. Real-world references require independent calibrated instruments and controlled safe tests.",
       "baseline": [
-        "A*",
-        "D* Lite",
-        "constant-velocity conflict",
-        "geometry safe-hold"
+        "Per-sensor thresholds",
+        "Rule-based evidence fusion",
+        "Logistic regression",
+        "Random Forest"
       ],
       "primary": "False-safe-go rate at a fixed route-completion target",
       "secondary": [
-        "route completion",
-        "minimum clearance",
-        "near-miss/collision",
-        "unnecessary hold duration",
-        "recovery after hold"
+        "Hazard precision/recall",
+        "False alarms",
+        "Detection lead time",
+        "Fault detection",
+        "Evidence-state accuracy",
+        "Calibration",
+        "UNKNOWN coverage"
       ],
       "ablations": [
         "planner vs planner+risk",
@@ -272,36 +303,42 @@
         "calibrated vs raw confidence"
       ],
       "shifts": [
-        "crowd density",
-        "narrow corridors",
-        "occlusion",
-        "localization drift",
-        "stale/dropout sensors"
+        "water/leak events",
+        "humidity/temperature/electrical-load events",
+        "normal nuisance events",
+        "drift",
+        "dropout",
+        "stuck-at",
+        "cross-sensor conflict"
       ],
       "independent": "Second collision/swept-volume checker and independent route layouts.",
-      "reviewer": "Simulation cannot certify robot safety; stopping and interlock assumptions must be explicit."
+      "reviewer": "Simulation cannot certify robot safety; stopping and interlock assumptions must be explicit.",
+      "synthetic_data": "Simulate bounded water/leak, humidity, temperature, electrical-load and environmental events; add normal nuisance events, drift, dropout, stuck-at and cross-sensor conflict.",
+      "protocol_boundary": "Not a substitute for certified safety detectors or emergency response.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "N01",
       "product": "AI NOMAD",
       "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
-      "question": "Estimate wheel slip and wheel-terrain interaction under changing payload and surface conditions.",
+      "question": "Can time-aligned inertial/contact telemetry reconstruct handling events and quantify impact exposure across payload and orientation changes?",
       "unit": "wheel × time window × terrain/payload episode",
       "novelty": "Physics-defined slip target with explicit low-speed/reverse handling and payload-conditioned generalization.",
-      "gt": "Simulator ground-relative velocity, wheel speed and effective radius under documented slip equation; undefined cases UNKNOWN.",
+      "gt": "Rigid-body pose/velocity/acceleration, contact events/impulses, sensor transforms and deterministic event rules.",
       "baseline": [
-        "physics slip equation",
-        "threshold model",
-        "Random Forest regression",
-        "TCN"
+        "Threshold/state-machine event detector",
+        "Signal-feature classifier",
+        "Temporal model only after baseline"
       ],
       "primary": "Slip-ratio MAE/RMSE on held-out terrain/payload groups",
       "secondary": [
-        "slip F1",
-        "odometry drift",
-        "interval coverage",
-        "worst-surface error",
-        "abstention"
+        "Event macro-F1",
+        "Sequence accuracy",
+        "Timing error",
+        "Impulse error",
+        "Calibration",
+        "UNKNOWN"
       ],
       "ablations": [
         "wheel only",
@@ -311,36 +348,44 @@
         "payload conditioning"
       ],
       "shifts": [
-        "unseen surface",
-        "payload/COM",
-        "wheel parameters",
-        "slope",
-        "sensor noise"
+        "payload/centre of mass",
+        "orientation",
+        "surface",
+        "sensor placement",
+        "lift/tilt/pull/roll/set-down/drop/impact",
+        "overlapping transitions"
       ],
       "independent": "Independent kinematic reconstruction and second dynamics implementation.",
-      "reviewer": "Publish exact slip convention and do not claim real traction from simulation."
+      "reviewer": "Publish exact slip convention and do not claim real traction from simulation.",
+      "synthetic_data": "Rigid-body luggage simulation with lift, tilt, pull/roll, set-down, drop/impact and handling transitions; vary payload, centre of mass, orientation, surface and sensor placement.",
+      "protocol_boundary": "Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage GT.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "N02",
       "product": "AI NOMAD",
       "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
-      "question": "Predict mobility failure early while separating traversable, non-traversable and unknown terrain.",
+      "question": "Can thermal-model residuals identify cooling degradation and support energy-aware fan/load control within a declared portable-luggage thermal envelope?",
       "unit": "route segment × robot config × episode",
-      "novelty": "Configuration-conditioned terrain risk plus mobility-failure prediction with false-safe and abstention accounting.",
-      "gt": "Terrain geometry, simulator friction/configuration, chassis clearance and deterministic stall/immobilization states.",
+      "novelty": "PROPOSED CLAIM ONLY — novelty HOLD; adjacent prior art in thermal observers/RC models, residual fault diagnosis, fan/airflow monitoring and energy-aware cooling requires claim-level review.",
+      "gt": "Known simulator node temperatures, heat inputs, boundary conditions, component parameters and injected fault states. Physical GT, when available, requires independent calibrated temperature references plus measured fan RPM/current and power telemetry. Model residuals and AI predictions are never GT.",
       "baseline": [
-        "geometry thresholds",
-        "physics mobility envelope",
-        "Random Forest/XGBoost",
-        "temporal failure model"
+        "Fixed temperature thresholds",
+        "First-principles thermal-network residual thresholds",
+        "EWMA/CUSUM residual detector",
+        "Rule-based controller"
       ],
       "primary": "Failure recall at fixed false-alarm rate and lead-time threshold",
       "secondary": [
-        "traversability Macro-F1",
-        "PR-AUC",
-        "false-safe rate",
-        "calibration",
-        "unknown coverage"
+        "Fault macro-F1/PR-AUC",
+        "Detection delay",
+        "False alarms",
+        "Thermal-limit violations",
+        "Energy per inference/task",
+        "Throughput",
+        "Calibration",
+        "UNKNOWN"
       ],
       "ablations": [
         "geometry vs geometry+telemetry",
@@ -350,36 +395,44 @@
         "payload/friction conditioning"
       ],
       "shifts": [
-        "terrain",
-        "payload/COM",
-        "friction",
-        "obstacle geometry",
-        "sensor dropout"
+        "ambient temperature",
+        "payload/enclosure",
+        "workload profiles/transients",
+        "fan degradation/failure",
+        "airflow blockage",
+        "thermal-interface degradation",
+        "sensor drift/dropout",
+        "held-out parameter combinations"
       ],
       "independent": "Independent clearance/kinematic checks and second simulator.",
-      "reviewer": "Must show added value beyond N01 slip estimation and physics thresholds."
+      "reviewer": "Must show added value beyond N01 slip estimation and physics thresholds.",
+      "synthetic_data": "Deterministic multi-node thermal network with declared heat sources, thermal capacitances/resistances, ambient boundary conditions, enclosure assumptions, fan/airflow assumptions and workload profiles. Inject fan degradation/failure, airflow blockage, thermal-interface degradation, sensor drift/dropout and workload transients. Vary ambient temperature, payload, enclosure and workload; hold out parameter combinations.",
+      "protocol_boundary": "Simulation is not hardware validation. No safe thermal-control claim before instrumented testing and hazard review. Reject or redesign if novelty cannot be defended.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "V01",
       "product": "PUI89 AI Global SUV",
       "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
-      "question": "Improve road-hazard forecasting and warning lead time over kinematic baselines under weather and sensor faults.",
+      "question": "Can vehicle-centric perception estimate road/water geometry and road hazards under adverse weather and visibility?",
       "unit": "road scene × hazard trajectory × horizon",
       "novelty": "Temporal world-state prediction with propagated timing/calibration uncertainty and counterfactual trajectories; separate from evidence sufficiency.",
-      "gt": "Simulator trajectories, ego/object states, road geometry and declared TTC; undefined TTC UNKNOWN.",
+      "gt": "Road meshes/elevation, water-surface geometry, object transforms, camera calibration and simulator hazard states.",
       "baseline": [
-        "constant-velocity TTC",
-        "physics trajectory",
-        "camera detector/tracker",
-        "late-fusion temporal"
+        "Geometric road/water estimation",
+        "Classical segmentation",
+        "Classical depth baselines",
+        "Eligible learned perception only after rights review"
       ],
       "primary": "Hazard recall at fixed false alerts per simulated hour/distance plus lead time",
       "secondary": [
-        "TTC MAE/RMSE",
-        "PR-AUC",
-        "calibration",
-        "risk-coverage",
-        "worst-weather score"
+        "Road/water IoU",
+        "Depth MAE/RMSE",
+        "Hazard precision/recall",
+        "Warning lead time",
+        "Calibration",
+        "UNKNOWN by condition"
       ],
       "ablations": [
         "single vs multimodal",
@@ -389,36 +442,42 @@
         "sync perturbation"
       ],
       "shifts": [
-        "rain/fog/glare",
-        "occlusion",
-        "rare trajectories",
-        "delay/dropout",
-        "unseen road"
+        "road elevation/lane/edge geometry",
+        "water surfaces",
+        "rain/fog",
+        "lighting",
+        "obstacles",
+        "vehicle camera pose"
       ],
       "independent": "Independent trajectory/TTC calculation and second simulator or analytic trajectories.",
-      "reviewer": "Prove temporal multimodal value beyond tracking/TTC; do not absorb V02 or M01 targets."
+      "reviewer": "Prove temporal multimodal value beyond tracking/TTC; do not absorb V02 or M01 targets.",
+      "synthetic_data": "Generate road scenes with elevation, lane/edge geometry, obstacles, water surfaces, rain/fog/lighting and calibrated vehicle camera poses.",
+      "protocol_boundary": "No wading capability, roadworthiness or safe-crossing-depth claim.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "V02",
       "product": "PUI89 AI Global SUV",
       "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
-      "question": "Reduce unsupported road-hazard warnings without unacceptable loss of hazard recall.",
+      "question": "Can vehicle risk be estimated while accounting for asynchronous timestamps, sensor contradiction, sensor faults and insufficient evidence?",
       "unit": "paired counterfactual scene × fault × warning",
       "novelty": "Auditable evidence sufficiency with matched hazard/non-hazard pairs, fault-aware abstention and selective-warning evaluation.",
-      "gt": "Simulator hazard state, injected faults/timing, sensor agreement and pre-registered evidence rules frozen before test.",
+      "gt": "Simulator world/vehicle state, true event state, timestamps, calibration state and injected sensor-fault metadata.",
       "baseline": [
-        "score threshold",
-        "uncertainty-only abstention",
-        "sensor agreement",
-        "same pipeline without evidence gate"
+        "Time-window alignment plus rule fusion",
+        "Late-fusion classifier",
+        "Uncertainty-aware risk baseline"
       ],
       "primary": "Unsupported-alert rate at a predeclared hazard-recall floor",
       "secondary": [
-        "missed-event rate",
-        "PR-AUC",
-        "risk-coverage",
-        "abstention reasons",
-        "fault recall"
+        "Risk/event F1",
+        "Calibration",
+        "Timestamp sensitivity",
+        "Fault detection",
+        "False alerts",
+        "Abstention coverage",
+        "Risk–coverage"
       ],
       "ablations": [
         "evidence gate",
@@ -428,36 +487,40 @@
         "calibration"
       ],
       "shifts": [
-        "sensor disagreement",
-        "stale timestamps",
-        "dropout/noise",
-        "lookalike non-hazards",
-        "calibration corruption"
+        "timestamp jitter",
+        "sampling-rate mismatch",
+        "latency",
+        "dropout",
+        "calibration/transform perturbation",
+        "modality-value corruption",
+        "hazard/non-hazard episodes"
       ],
       "independent": "Independent fault injector and separate evidence-rule implementation.",
-      "reviewer": "Avoid circular label/verification rules and report missed hazards with unsupported alerts."
+      "reviewer": "Avoid circular label/verification rules and report missed hazards with unsupported alerts.",
+      "synthetic_data": "Simulate synchronized world/vehicle state then perturb timestamps, sampling rates, latency, dropout, calibration, transforms and modality values; include hazard and non-hazard episodes.",
+      "protocol_boundary": "Advisory risk estimation only; no autonomous steering/braking or vehicle safety certification.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "M01",
       "product": "AI Step-Through Scooter",
       "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
-      "question": "Estimate rider-view water depth relative to local road elevation and abstain when reflections/turbidity hide the reference.",
+      "question": "Can calibrated rider-view geometry estimate observable floodwater depth and assess a two-wheel-specific hazard envelope?",
       "unit": "road sample × camera pose × flood episode",
       "novelty": "Co-located road-reference/water-surface geometry with visibility-conditioned depth uncertainty and rider-envelope risk mapping.",
-      "gt": "Water surface and road profile in shared vertical datum; co-located depth calculation; ambiguous reflections UNKNOWN.",
+      "gt": "Road elevation/profile, water-surface geometry, camera pose/calibration and simulated water depth. Physical references require independent gauges or calibrated depth instruments.",
       "baseline": [
-        "geometric road-reference depth",
-        "RGB-D lookup",
-        "segmentation+geometry",
-        "monocular depth as estimate only"
+        "Geometric waterline/road-plane method",
+        "Calibrated stereo/depth baseline where available"
       ],
       "primary": "Depth MAE/RMSE by depth band and visibility; false-safe rate mandatory",
       "secondary": [
-        "water-mask IoU",
-        "hazard precision/recall",
-        "interval coverage",
-        "abstention",
-        "warning lead time"
+        "Depth MAE/RMSE",
+        "Waterline localization",
+        "Hazard precision/recall",
+        "Calibration",
+        "UNKNOWN when references are occluded"
       ],
       "ablations": [
         "RGB vs RGB+depth",
@@ -467,36 +530,43 @@
         "uncertainty gate"
       ],
       "shifts": [
-        "reflection/refraction",
-        "turbidity/rain",
-        "night/glare",
-        "reference occlusion",
-        "camera pose"
+        "road slope/profile",
+        "water depth",
+        "rider camera pose",
+        "waterline visibility",
+        "reflections",
+        "adverse lighting",
+        "calibration perturbation"
       ],
       "independent": "Independent surveyed road profile/water level in safe controlled setting; never ride into floodwater.",
-      "reviewer": "Road reference and optical water effects central; differentiate from V01 general road hazard."
+      "reviewer": "Road reference and optical water effects central; differentiate from V01 general road hazard.",
+      "synthetic_data": "Render road profiles, water surfaces, rider camera poses, waterline visibility, reflections and adverse lighting; vary road slope and water depth.",
+      "protocol_boundary": "Images alone do not prove true depth. No dangerous flood riding or safe-riding guarantee.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     },
     {
       "topic_id": "M02",
       "product": "AI Step-Through Scooter",
       "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
-      "question": "Predict short-horizon two-wheeler state under action and parameter shifts while detecting out-of-envelope inputs.",
+      "question": "Can physics-guided state residuals detect incipient two-wheel instability and separate road disturbances from sensor faults within a declared dynamics envelope?",
       "unit": "simulated ride × action sequence × horizon",
       "novelty": "Action-conditioned physics-residual prediction with explicit OOD envelope and physical-constraint consistency.",
-      "gt": "Versioned two-wheeler simulator state, parameters, integrator/time-step and action sequence.",
+      "gt": "Simulator vehicle/rider state, wheel/contact state, inputs, physical parameters and deterministic instability/fault rules.",
       "baseline": [
-        "kinematic bicycle model",
-        "physics-only",
-        "learned-only TCN/GRU",
-        "hybrid without OOD"
+        "Physics residual thresholds",
+        "Kinematic/dynamic rules",
+        "Classical anomaly classifier"
       ],
       "primary": "Multi-horizon state RMSE for speed/yaw/lateral-longitudinal acceleration",
       "secondary": [
-        "interval coverage",
-        "constraint violation",
-        "OOD AUROC/AUPRC",
-        "false acceptance",
-        "runtime"
+        "Instability event F1",
+        "Warning lead time",
+        "False alarms",
+        "State error",
+        "Fault attribution",
+        "Calibration",
+        "UNKNOWN"
       ],
       "ablations": [
         "physics vs learned vs hybrid",
@@ -506,14 +576,20 @@
         "parameter shift"
       ],
       "shifts": [
-        "mass/geometry/tyre",
-        "friction/curvature",
-        "action sequence",
-        "sensor delay/noise",
-        "combined OOD"
+        "speed",
+        "curvature",
+        "friction",
+        "road disturbances",
+        "IMU bias/drift/dropout",
+        "wheel-speed faults",
+        "timestamp faults"
       ],
       "independent": "Second dynamics implementation or analytic kinematic references; advisory outputs only.",
-      "reviewer": "Simulator fidelity, tyre/rider assumptions and hybrid gain must be demonstrated."
+      "reviewer": "Simulator fidelity, tyre/rider assumptions and hybrid gain must be demonstrated.",
+      "synthetic_data": "Simulate two-wheel vehicle/rider dynamics over declared speed, curvature, friction and disturbance ranges; inject IMU bias/drift/dropout, wheel-speed faults and timestamp faults.",
+      "protocol_boundary": "No autonomous actuation, riding safety certification or claim outside the declared simulation envelope.",
+      "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
+      "protocol_alignment": "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE"
     }
   ],
   "canonical_registry": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
