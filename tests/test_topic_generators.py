@@ -102,20 +102,17 @@ def test_C02_targets_stay_inside_calibrated_frustum_and_residual_is_measured():
    assert x["reprojection_error_px"] is not None
    assert x["reprojection_error_px"] < 2.0
 
-def test_S02_matches_canonical_terrain_vs_robot_vibration_attribution():
+def test_S02_uses_canonical_source_attribution_and_abstains_on_sensor_faults():
+ from pui89_core.s02_vibration import generate_s02_episode
  rows=generate_topic_records("S02",300,20261220)
- assert all(r["ground_truth"]["target"]=="terrain_vibration_vs_robot_anomaly_attribution" for r in rows)
- for row in rows:
-  x=row["inputs"]; gt=row["ground_truth"]
-  assert len(x["terrain_component_simulator_mps2"])==64
-  assert len(x["robot_component_simulator_mps2"])==64
-  assert len(x["measured_chassis_acceleration_mps2"])==64
-  assert gt["status"] in {"KNOWN","UNKNOWN"}
-  if gt["status"]=="UNKNOWN":
-   assert gt["value"] is None
-  else:
-   rms=(sum(v*v for v in x["robot_component_simulator_mps2"])/64)**.5
-   assert gt["value"]["robot_anomaly"]==("present" if rms>=.18 else "not_injected")
+ assert all(r["ground_truth"]["target"]=="terrain_induced_vs_robot_originated_vibration_source_attribution" for r in rows)
+ assert all("simulator_latent_truth_audit_only" in r["ground_truth"] for r in rows)
+ assert all("terrain_component_mps2" not in r["inputs"] for r in rows)
+ assert all("robot_anomaly_component_mps2" not in r["inputs"] for r in rows)
+ for mode in ("bias","drift","dropout","saturation"):
+  row=generate_s02_episode(7,3,sensor_fault=mode)
+  assert row["ground_truth"]["status"]=="UNKNOWN"
+  assert row["ground_truth"]["value"] is None
 
 def test_H02_distinct_hazard_modalities_are_not_false_conflicts():
  rows=generate_topic_records("H02",300,20261220)
