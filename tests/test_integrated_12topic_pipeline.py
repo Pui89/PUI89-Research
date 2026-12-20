@@ -19,6 +19,7 @@ def test_integrated_pipeline_generates_and_audits_all_12_topics(tmp_path):
     assert manifest["topic_count"] == 12
     assert manifest["total_records"] == 1440
     assert manifest["training_authorized"] is False
+    assert manifest["label_policy"]["manual_label_correction"] is False
     assert set(manifest["topics"]) == {
         "C01", "C02", "S01", "S02", "H01", "H02",
         "N01", "N02", "V01", "V02", "M01", "M02",
@@ -30,6 +31,10 @@ def test_integrated_pipeline_generates_and_audits_all_12_topics(tmp_path):
         assert metadata["training_authorized"] is False
         rows = [json.loads(line) for line in (output / metadata["path"]).read_text().splitlines()]
         assert {row["split"] for row in rows} == {"train", "validation", "test"}
+        assert all(
+            row["ground_truth"]["manual_label_correction"] is False
+            for row in rows
+        )
         groups = {}
         for row in rows:
             groups.setdefault(row["sequence_id"], set()).add(row["split"])
