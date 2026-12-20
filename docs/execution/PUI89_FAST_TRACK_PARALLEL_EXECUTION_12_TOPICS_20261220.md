@@ -48,6 +48,24 @@ This fits a nearest-centroid classical baseline per topic on SYNTHETIC_ONLY data
 - Synthetic metrics are not real-world accuracy, physical validation, product safety evidence, novelty clearance or Q1 readiness.
 - Tests are added but must be executed and logged before marking TESTED.
 
+## Cross-topic synthetic oracle-leakage controls
+
+Generator version 0.4.0 removes simulator-only answer fields from model-facing
+inputs across C02, S02, H02, N01, N02, V02, and M02. These include hidden target
+coordinates/range/residuals, separated simulator vibration components, latent
+home-hazard state, injected handling-event labels, latent vehicle-risk score,
+and true scooter dynamics/fault metadata. The observable sensor channels remain
+in inputs; simulator-derived targets remain in ground truth only.
+
+Both structural and semantic validators now reject the declared forbidden
+simulator-oracle input fields. Regression tests generate 1,000 records for each
+of the 12 topics and check structural and semantic consistency, alongside the
+existing N02 residual and sensor-fault abstention checks.
+
+This is an input/label separation control for the current synthetic generators.
+It does not establish realistic sensor physics, model performance, or physical
+validity. Tests remain **NOT YET RUN** until an actual execution log is recorded.
+
 ## N02 synthetic input/ground-truth separation
 
 N02 generator version 0.3.0 keeps simulator-only degradation parameters and true
