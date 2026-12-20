@@ -111,3 +111,51 @@ def test_parallel_audit_rejects_invalid_worker_count(tmp_path):
     result = run("audit", "--output-dir", tmp_path / "missing", "--workers", "13")
     assert result.returncode == 2
     assert "workers must be between 1 and 12" in result.stderr
+
+
+def test_parallel_audit_rejects_manifest_path_traversal(tmp_path):
+    output = tmp_path / "synthetic"
+    generated = run("generate", "--count", "120", "--seed", "81",
+                    "--workers", "12", "--output-dir", output)
+    assert generated.returncode == 0, generated.stderr + generated.stdout
+    manifest_path = output / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["topics"]["C01"]["path"] = "../../outside.jsonl"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    audited = run("audit", "--output-dir", output, "--workers", "12")
+    assert audited.returncode == 1
+    assert "C01:invalid_artifact_path" in audited.stdout
+
+
+def test_parallel_audit_rejects_symlinked_topic_artifact(tmp_path):
+    output = tmp_path / "synthetic"
+    generated = run("generate", "--count", "120", "--seed", "82",
+                    "--workers", "12", "--output-dir", output)
+    assert generated.returncode == 0, generated.stderr + generated.stdout
+    outside = tmp_path / "outside.jsonl"
+    outside.write_bytes((output / "C01.jsonl").read_bytes())
+    (output / "C01.jsonl").unlink()
+    try:
+        (output / "C01.jsonl").symlink_to(outside)
+    except (OSError, NotImplementedError):
+        return
+    audited = run("audit", "--output-dir", output, "--workers", "12")
+    assert audited.returncode == 1
+    assert "C01:file_missing_or_unsafe" in audited.stdout
+
+
+def test_parallel_audit_reports_corrupt_jsonl_without_worker_crash(tmp_path):
+    output = tmp_path / "synthetic"
+    generated = run("generate", "--count", "120", "--seed", "83",
+                    "--workers", "12", "--output-dir", output)
+    assert generated.returncode == 0, generated.stderr + generated.stdout
+    path = output / "C01.jsonl"
+    path.write_bytes(path.read_bytes() + b"not-json\\n")
+    manifest_path = output / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    import hashlib
+    manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    audited = run("audit", "--output-dir", output, "--workers", "12")
+    assert audited.returncode == 1
+    assert "C01:invalid_jsonl" in audited.stdout
