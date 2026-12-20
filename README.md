@@ -216,7 +216,8 @@ All 12 topics use automatic labels only: no human annotation, manual correction 
 
 ## CLI-Anything Agentic Software-Control Integration — v0.1
 
-- [PUI89 CLI-Anything Integration Plan](docs/PUI89_CLI_ANYTHING_AGENTIC_SOFTWARE_CONTROL_INTEGRATION_V0.1.md) — proposed zero-cost screening and controlled pilot plan for Coconut Harvest AI, PUI89 Sentinel, AI NOMAD and Shared AI Core using FreeCAD, Blender, GIMP and LibreOffice.
+- [PUI89 CLI-Anything Integration Plan](docs/PUI89_CLI_ANYTHING_AGENTIC_SOFTWARE_CONTROL_INTEGRATION_V0.1.md) — proposed zero-cost screening and controlled pilot plan for Coconut Harvest AI, PUI89 Sentinel, AI NOMAD and Shared AI Core.
+- [CLI-Anything Upstream Compatibility Screen v0.2](docs/PUI89_CLI_ANYTHING_UPSTREAM_COMPATIBILITY_SCREEN_V0.2.md) — Blender/GIMP are conditional pilot candidates; FreeCAD/LibreOffice remain HOLD pending evidence.
 - Status: DOCUMENTED only. Licence/dependency/origin/security screening, founder approval, installation, pilots and independent validation are NOT YET VERIFIED / NOT APPROVED. No software operation or product artifact is claimed.
 
 ### CLI-Anything — executable preflight scaffold
