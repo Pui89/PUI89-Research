@@ -11,6 +11,10 @@ from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
 EXPECTED_PRODUCTS = 6
 EXPECTED_TOPICS = 12
 EXPECTED_WORKSTREAMS = EXPECTED_PRODUCTS * EXPECTED_TOPICS
+CANONICAL_PRODUCTS = (
+    "Coconut Harvest AI", "PUI89 Sentinel", "AI HOME", "AI NOMAD",
+    "PUI89 AI Global SUV", "PUI89 AI Step-Through Scooter",
+)
 PIPELINE_WAVES = {
     1: ("video", "segmentation", "temporal"),
     2: ("depth", "lidar", "ros_bag"),
@@ -37,11 +41,14 @@ def validate_portfolio(portfolio: Mapping[str, Any]) -> None:
         portfolio.get("products", []), portfolio.get("topics", []),
         portfolio.get("workstreams", []),
     )
-    if len(products) != EXPECTED_PRODUCTS or len(set(products)) != EXPECTED_PRODUCTS:
-        raise ValueError("Portfolio must contain exactly six unique products")
+    if tuple(products) != CANONICAL_PRODUCTS:
+        raise ValueError("Portfolio products must match the six canonical PUI89 product names and order")
     topic_ids = [t.get("id") for t in topics]
     if len(topic_ids) != EXPECTED_TOPICS or len(set(topic_ids)) != EXPECTED_TOPICS:
         raise ValueError("Portfolio must contain exactly twelve unique canonical topics")
+    topic_owners = {t["id"]: t.get("product") for t in topics}
+    if any(owner not in products for owner in topic_owners.values()):
+        raise ValueError("Every canonical topic must name one of the six portfolio products")
     expected_ids = {"C01", "C02", "S01", "S02", "H01", "H02",
                     "N01", "N02", "V01", "V02", "M01", "M02"}
     if set(topic_ids) != expected_ids:
@@ -52,6 +59,17 @@ def validate_portfolio(portfolio: Mapping[str, Any]) -> None:
     expected = {(p, t) for p in products for t in topic_ids}
     if len(set(keys)) != EXPECTED_WORKSTREAMS or set(keys) != expected:
         raise ValueError("Workstreams must cover every product × topic pair exactly once")
+    for item in workstreams:
+        topic_id, product = item["topic_id"], item["product"]
+        owner = topic_owners[topic_id]
+        if item.get("topic_owner_product") != owner:
+            raise ValueError(f"{topic_id} has an inconsistent topic_owner_product")
+        expected_applicability = "PRIMARY" if product == owner else "ADAPTATION_REVIEW_REQUIRED"
+        if item.get("applicability") != expected_applicability:
+            raise ValueError(
+                f"{product} × {topic_id} must use {expected_applicability}; "
+                "owner-product status cannot be reassigned silently"
+            )
 
 def build_packets(portfolio: Mapping[str, Any]) -> List[WorkstreamPacket]:
     """Create all 72 packets; adaptation review is never silently bypassed."""
@@ -106,6 +124,8 @@ def run_parallel_screening(
     }
 
 def build_execution_blueprint(portfolio: Mapping[str, Any], max_workers: int = 12) -> Dict[str, Any]:
+    if not 1 <= max_workers <= EXPECTED_WORKSTREAMS:
+        raise ValueError("max_workers must be between 1 and 72")
     packets = build_packets(portfolio)
     lanes = {
         name: sum(p.lane == name for p in packets)
