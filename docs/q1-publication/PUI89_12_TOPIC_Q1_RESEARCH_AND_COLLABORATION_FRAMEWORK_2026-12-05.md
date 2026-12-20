@@ -109,7 +109,7 @@ These are research candidates, not completed experiments. Review literature and 
 | SUV | V01 temporal hazard world model | V02 evidence-conditioned self-challenge | Route-separated multimodal data and event labels |
 | Scooter | M01 flood hazard/depth | M02 action-conditioned hybrid world model | Safe rider-view data, measured depth and vehicle-state telemetry |
 
-The first topic in each pair is the recommended initial candidate. Do not run all 11 in parallel. Screen literature and feasibility across all candidates, then select one lead study with a genuine gap, lawful data access, measurable ground truth, a cost-free implementation path and feasible validation.
+The first topic in each pair is the recommended initial candidate. Do not run all 12 in parallel. Screen literature and feasibility across all candidates, then select one lead study with a genuine gap, lawful data access, measurable ground truth, a cost-free implementation path and feasible validation.
 
 ## 4. Academic collaboration and authorship
 
@@ -138,7 +138,7 @@ He should not be expected to acquire all data, run all experiments or guarantee 
 - Never list a person or institution as collaborator, supervisor or author without consent.
 
 ### First collaboration milestone
-Offer one bounded task, not all 11 active topics at once: ask for review of a one-page brief on the strongest candidate, focusing on (a) research gap, (b) novelty against recent work, (c) methodology and (d) publication suitability. If interested, agree the next contribution and authorship expectations in writing.
+Offer one bounded task, not all 12 active topics at once: ask for review of a one-page brief on the strongest candidate, focusing on (a) research gap, (b) novelty against recent work, (c) methodology and (d) publication suitability. If interested, agree the next contribution and authorship expectations in writing.
 
 ## 5. Mandatory evidence gates for every topic
 
@@ -179,3 +179,22 @@ This framework does not download or approve datasets, grant licences, authorise 
 Mandatory across C01–M02: automatic labels only; no human annotation, manual correction, expert-created labels, model-generated pseudo-labels, clustering-derived pseudo-labels or invented ground truth. Use only (1) direct sensor measurements, (2) calibrated geometry, (3) deterministic rules, (4) physics-based constraints/models, and (5) traceable metadata/reference records. Record provenance, calibration, synchronization, formula/rule version, timestamp, uncertainty and eligibility for every label. Assign UNKNOWN/abstain when evidence is insufficient.
 
 Independent ground truth must come from a separately measured reference, traceable physical outcome or independently governed reference record. If absent, report repeatability/consistency only; do not claim accuracy or physical validity. See [PUI89 Automatic Label Generation Matrix — 11 active topics](PUI89_AUTOMATIC_LABEL_GENERATION_STANDARD_12_TOPICS_V1.0.md).
+
+## 8. Canonical 12-topic correction — 2026-12-20
+
+The canonical registry dated 2026-12-19 supersedes earlier draft titles and scopes in this historical framework. The exact active portfolio is:
+
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+In particular, AI NOMAD N01 is luggage handling-event reconstruction and N02 is thermal-model-residual cooling-degradation detection with energy-aware control. Remove all 11-topic language and do not use earlier N01 wheel-terrain/N02 mobility-failure definitions as current topics. Sentinel S02, AI HOME H02 and SUV V02 also follow the canonical registry above; the former “ECHO-Safe” V02 name is retired. This correction does not imply novelty clearance, implementation or validation.
