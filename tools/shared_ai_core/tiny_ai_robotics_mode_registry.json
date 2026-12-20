@@ -1,11 +1,25 @@
 {
-  "schema_version": "1.0",
-  "updated": "2026-12-19",
+  "schema_version": "1.1",
+  "updated": "2026-12-20",
   "status": "DISCOVERED_PROPOSED_NOT_APPROVED",
   "portfolio": {
     "products": 6,
-    "active_research_topics": 11,
-    "shared_ai_core_is_product": false
+    "active_research_topics": 12,
+    "shared_ai_core_is_product": false,
+    "topic_ids": [
+      "C01",
+      "C02",
+      "S01",
+      "S02",
+      "H01",
+      "H02",
+      "N01",
+      "N02",
+      "V01",
+      "V02",
+      "M01",
+      "M02"
+    ]
   },
   "modes": [
     {
@@ -223,6 +237,12 @@
     "no_direct_model_to_motor_path": true,
     "unknown_never_maps_to_safe": true,
     "founder_approval_required_before_download_training_or_deployment": true,
-    "github_actions_disabled_unless_approved": true
+    "github_actions_disabled_unless_approved": true,
+    "human_annotation": false,
+    "manual_label_correction": false,
+    "pseudo_labels": false,
+    "model_predictions_as_ground_truth": false,
+    "unknown_for_unsupported_targets": true,
+    "synthetic_and_physical_ground_truth_separate": true
   }
 }
