@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 TOPICS = ("C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02")
-TEXT_FIELDS = ("question","unit","novelty","gt","primary","independent","reviewer")
+TEXT_FIELDS = ("question","unit","novelty","gt","primary","independent","reviewer","synthetic_data","protocol_boundary","protocol_reference","protocol_alignment")
 LIST_FIELDS = ("baseline","secondary","ablations","shifts")
 PAIRS = ("V01_vs_M01","V01_vs_V02","S01_vs_S02","N01_vs_N02","H01_vs_H02")
 REGISTRY = Path("docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md")
@@ -50,6 +50,8 @@ def validate(data, registry_path=REGISTRY):
         for field in TEXT_FIELDS:
             if not isinstance(row.get(field),str) or not row[field].strip():
                 errors.append(f"{topic}: missing {field}")
+        if row.get("protocol_alignment") != "ALIGNED_TO_CANONICAL_PROTOCOL_TEXT_NOT_EXECUTION_EVIDENCE":
+            errors.append(f"{topic}: protocol alignment status missing or invalid")
         for field in LIST_FIELDS:
             if not isinstance(row.get(field),list) or not row[field]:
                 errors.append(f"{topic}: {field} must be a non-empty list")
