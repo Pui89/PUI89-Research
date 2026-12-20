@@ -61,8 +61,40 @@ def _sha(path: Path) -> str:
             h.update(block)
     return h.hexdigest()
 
+def _inside_circle(x: int, y: int, cx: int, cy: int, rx: int, ry: int) -> bool:
+    return ((x-cx)/max(1,rx))**2 + ((y-cy)/max(1,ry))**2 <= 1.0
+
+def _object_pixel(topic: str, x: int, y: int, cx: int, cy: int) -> bool:
+    # Low-resolution topic-specific silhouettes; these are visualization proxies,
+    # not photorealistic imagery or semantic segmentation ground truth.
+    if topic == "C01":  # coconut appearance proxy
+        return _inside_circle(x,y,cx,cy,10,9)
+    if topic == "C02":  # calibrated multi-view target marker
+        return abs(x-cx)<=2 or abs(y-cy)<=2 or _inside_circle(x,y,cx,cy,8,8)
+    if topic == "S01":  # terrain rock
+        return _inside_circle(x,y,cx,cy,12,8) and not (y<cy-6 and x<cx-5)
+    if topic == "S02":  # vibration sensor / chassis block
+        return abs(x-cx)<=10 and abs(y-cy)<=6 and ((y-cy)%3 != 0)
+    if topic == "H01":  # doorway plus identity-free occupancy indicator
+        return (abs(x-cx)<=8 and cy-10<=y<=cy+10) or _inside_circle(x,y,cx,cy-5,3,3)
+    if topic == "H02":  # water droplet / hazard marker
+        return _inside_circle(x,y,cx,cy+3,7,7) or (abs(x-cx)<=3 and cy-10<=y<cy+3)
+    if topic == "N01":  # luggage case and handle
+        return (abs(x-cx)<=9 and cy-7<=y<=cy+9) or (abs(y-(cy-10))<=1 and abs(x-cx)<=5)
+    if topic == "N02":  # thermal electronics enclosure
+        return abs(x-cx)<=10 and abs(y-cy)<=8 and ((y-cy)%4 != 0)
+    if topic == "V01":  # vehicle side silhouette
+        return (abs(x-cx)<=12 and cy-5<=y<=cy+4) or _inside_circle(x,cx and cy+5 or cy+5,cx-7,cy+5,4,4) or _inside_circle(x,y,cx+7,cy+5,4,4)
+    if topic == "V02":  # road vehicle / lane scene
+        return abs(x-cx)<=9 and cy-5<=y<=cy+7
+    if topic == "M01":  # flood waterline and road edge marker
+        return abs(y-cy)<=2 and cx-13<=x<=cx+13
+    # M02: scooter profile with two wheels and a handlebar.
+    return (_inside_circle(x,y,cx-7,cy+6,4,4) or _inside_circle(x,y,cx+8,cy+6,4,4)
+            or (cx-7<=x<=cx+8 and cy<=y<=cy+2) or (cx+5<=x<=cx+7 and cy-8<=y<=cy))
+
 def _write_ppm(path: Path, topic: str, frame: int, frames: int, scene: dict[str, Any]) -> None:
-    # Simple raster renderer: horizon, ground, and a topic-coded moving object.
+    # Procedural RGB renderer. Temporal motion is deterministic and topic-coded.
     w, h = 160, 120
     base = PALETTES[topic]
     shift = frame / max(1, frames - 1)
@@ -75,13 +107,14 @@ def _write_ppm(path: Path, topic: str, frame: int, frames: int, scene: dict[str,
                 c = (min(255, 110 + y // 3), min(255, 155 + y // 4), min(255, 190 + y // 5))
             else:
                 c = (max(0, base[0] - (y - 62) // 3), max(0, base[1] - (y - 62) // 3), max(0, base[2] - (y - 62) // 3))
-            # A visible object silhouette; location changes deterministically by frame.
-            if abs(x - obj_x) <= 11 and abs(y - obj_y) <= 9:
+            if _object_pixel(topic, x, y, obj_x, obj_y):
                 c = base
+            if topic in ("V01","V02") and y >= 62 and abs(x-80)<=1:
+                c = (205,205,185) if (y//8)%2 == 0 else c
             if y == 61:
                 c = (45, 55, 60)
             pixels.extend(c)
-    path.write_bytes(f"P6\n{w} {h}\n255\n".encode("ascii") + pixels)
+    path.write_bytes(f"P6\\n{w} {h}\\n255\\n".encode("ascii") + pixels)
 
 def _write_obj(path: Path, scene: dict[str, Any]) -> None:
     # Two deterministic cuboids: ground patch and scene object.
