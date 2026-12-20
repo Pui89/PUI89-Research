@@ -77,6 +77,11 @@ def screen_portfolio(portfolio: Mapping[str, Any], manifest: Mapping[str, Any],
                      workers: int = 72) -> Dict[str, Any]:
     if not 1 <= workers <= 72:
         raise ValueError("workers must be between 1 and 72")
+    if not isinstance(manifest, Mapping):
+        raise ValueError("evidence manifest must be a JSON object")
+    records = manifest.get("workstreams", {})
+    if not isinstance(records, Mapping):
+        raise ValueError("manifest workstreams must be a JSON object keyed by workstream ID")
     packets = build_packets(portfolio)
     results = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
