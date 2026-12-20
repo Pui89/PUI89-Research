@@ -280,3 +280,11 @@ PIRB is the shared reliability-evaluation standard for all six products and twel
 ## Phase 2 Static Security Audit
 
 [PUI89 Phase 2 Static Security Audit](docs/security/PUI89_PHASE2_STATIC_SECURITY_AUDIT_20261220.md) — static review of workflows and security controls; no Actions were run.
+
+
+## Synthetic Dataset Engine and Classical Baseline — 12 topics
+
+- [Synthetic Dataset Engine v1](docs/execution/PUI89_SYNTHETIC_STRUCTURED_DATASET_ENGINE_V1_20261220.md)
+- [Synthetic Classical Baseline and Benchmark v1.1](docs/execution/PUI89_SYNTHETIC_CENTROID_BASELINE_V1_20261220.md)
+
+The engine and nearest-centroid baseline are implemented as standard-library Python tools. They produce structured synthetic records and synthetic-only classification metrics; they do not constitute deep-network training, real-data evaluation, or physical validation. Execution and tests remain NOT YET VERIFIED until recorded outputs exist.
