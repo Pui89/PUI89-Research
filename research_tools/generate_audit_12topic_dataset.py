@@ -177,15 +177,22 @@ def audit_existing(output_dir: Path) -> dict[str, Any]:
         audited += len(rows)
         structural = validate_topic_records(rows)
         semantic = validate_semantic_records(rows)
+        if len(rows) != metadata.get("record_count"):
+            problems.append(f"{topic}:record_count_mismatch")
         if structural["status"] != "PASS":
             problems.extend(f"{topic}:structural:{item}" for item in structural["errors"][:10])
         if semantic["status"] != "PASS":
             problems.extend(f"{topic}:semantic:{item}" for item in semantic["errors"][:10])
         groups: dict[str, set[str]] = {}
+        split_counts = Counter()
         for row in rows:
-            groups.setdefault(row["sequence_id"], set()).add(row.get("split"))
+            split = row.get("split")
+            split_counts[split] += 1
+            groups.setdefault(row["sequence_id"], set()).add(split)
         if any(len(splits) != 1 for splits in groups.values()):
             problems.append(f"{topic}:scenario_group_split_leakage")
+        if set(split_counts) != {"train", "validation", "test"}:
+            problems.append(f"{topic}:missing_or_invalid_split")
     return {
         "status": "PASS" if not problems else "FAIL",
         "topics_expected": len(TOPIC_PRODUCTS),
