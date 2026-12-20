@@ -22,7 +22,8 @@ FORBIDDEN_FEATURE_TOKENS = (
     "target_geometry", "cooling_degradation_injected", "event_state",
     "event_timestamp", "scene_water_depth", "scene_friction",
     "scene_current", "scene_visibility", "robot_component_simulator",
-    "terrain_component_simulator",
+    "terrain_component_simulator", "appearance_score", "robot_anomaly_amplitude",
+    "degradation_severity", "fan_efficiency_factor", "airflow_factor", "_true",
 )
 FORBIDDEN_LABEL_FLAGS = ("human_annotation", "pseudo_label", "ai_prediction_used_as_ground_truth")
 EXPECTED_TOPICS = set(TARGET_FIELDS)
