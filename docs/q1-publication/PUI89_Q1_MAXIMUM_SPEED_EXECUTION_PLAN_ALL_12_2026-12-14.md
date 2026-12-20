@@ -1,5 +1,7 @@
 # PUI89 Q1 Maximum-Speed Execution Plan — All 12 proposed topics
 
+> **Scope-control notice (20 December 2026):** This is a historical execution-planning document. Abbreviated or older topic descriptions below do not override the [Canonical 12-Topic Registry](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) or [active Canonical 12-Topic Protocols v1.1](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). N01/N02 and every topic scope must follow the registry. No stale label in this plan is an approved alternate title.
+
 **Decision:** Founder-approved Strategy A — MAXIMUM Q1 SPEED  
 **Approval date:** 2026-12-14  
 **Implementation status:** IMPLEMENTED (this execution-plan document on a non-main branch)  
