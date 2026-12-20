@@ -4,8 +4,23 @@
   "status": "DISCOVERED_PROPOSED_NOT_APPROVED",
   "portfolio": {
     "products": 6,
-    "active_research_topics": 11,
-    "shared_ai_core_is_product": false
+    "active_research_topics": 12,
+    "shared_ai_core_is_product": false,
+    "canonical_topic_ids": [
+      "C01",
+      "C02",
+      "S01",
+      "S02",
+      "H01",
+      "H02",
+      "N01",
+      "N02",
+      "V01",
+      "V02",
+      "M01",
+      "M02"
+    ],
+    "canonical_registry": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
   },
   "modes": [
     {
