@@ -1,184 +1,97 @@
 {
-  "version": "1.0",
-  "status": "PROPOSED_SCHEMA_NOT_DATASET_APPROVAL",
+  "version": "2.0",
+  "status": "CANONICAL_SYNTHETIC_GROUND_TRUTH_SCHEMA_PROPOSED_NOT_DATASET_APPROVAL",
+  "canonical_registry": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md",
   "common": {
-    "sample_id": "string_unique",
+    "sample_id": "unique_string",
+    "canonical_topic_id": "C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02",
     "product_id": "one_of_six_product_ids",
-    "workstream_id": "P01_to_P12",
-    "source_asset_id": "immutable_source_reference",
-    "capture_group_id": "site_session_sequence_or_subject_group",
-    "capture_timestamp": "ISO-8601_or_null_if_unavailable",
-    "source_country": "required",
-    "rights_record_id": "required_written_permission_reference",
-    "annotation_version": "semver",
-    "annotator_id": "pseudonymous_id",
-    "review_status": "unreviewed|single_review|adjudicated",
-    "uncertainty": "0_to_1_or_null",
+    "source_asset_id": "immutable_source_reference_or_synthetic_asset_id",
+    "capture_group_id": "independent_scene_run_or_simulation_group",
+    "source_country": "required_for_real_assets; not applicable to pure synthetic assets",
+    "rights_record_id": "required_for_real_assets",
+    "generation_config_hash": "SHA-256_of_synthetic_generation_config_or_null_for_physical",
+    "simulator_version": "version_or_null",
+    "random_seed": "integer_or_null",
+    "gt_source_type": "synthetic_geometry|simulator_state|physics|sensor_measurement|deterministic_rule|metadata",
+    "ground_truth_version": "semver",
+    "uncertainty": "numeric_interval_or_null",
+    "unknown_reason": "required_when_ground_truth_is_unknown",
     "split": "train|validation|test"
   },
-  "workstreams": {
-    "P01": {
-      "task": "coconut_four_stage_maturity",
+  "ground_truth_policy": {
+    "allowed_sources": [
+      "synthetic_scene_geometry",
+      "simulator_states",
+      "physics_equations",
+      "simulated_or_measured_sensor_values",
+      "deterministic_rules",
+      "metadata"
+    ],
+    "prohibited": [
+      "human_annotation",
+      "manual_label_correction",
+      "AI_pseudo_labels",
+      "AI_predictions_as_ground_truth"
+    ],
+    "unsupported": "UNKNOWN",
+    "separation": "synthetic, simulated, bench and physical ground truth must remain separately identified"
+  },
+  "canonical_topics": {
+    "C01": {
+      "task": "appearance_group_classification",
       "labels": [
-        "young_green",
-        "mature_green",
-        "yellow",
-        "brown",
-        "uncertain",
-        "not_visible"
+        "appearance_group_1",
+        "appearance_group_2",
+        "appearance_group_3",
+        "appearance_group_4",
+        "unknown"
       ],
       "fields": [
-        "fruit_instance_id",
-        "bbox_or_mask",
-        "maturity_label",
-        "occlusion",
-        "view_quality",
-        "expert_confidence"
+        "object_instance_id",
+        "appearance_attributes_ref",
+        "illumination_state",
+        "viewpoint",
+        "surface_condition",
+        "visibility",
+        "synthetic_scene_geometry_ref"
       ],
       "metrics": [
         "macro_F1",
-        "per_class_recall",
-        "confusion_matrix",
-        "ECE",
-        "abstention_risk_coverage"
+        "balanced_accuracy",
+        "per_group_recall",
+        "calibration",
+        "risk_coverage"
       ]
     },
-    "P02": {
-      "task": "coconut_instance_count_and_3d_harvest_target",
+    "C02": {
+      "task": "occlusion_aware_3d_localization",
       "labels": [
-        "coconut_fruit",
-        "bunch",
-        "stalk",
-        "occluded_fruit",
-        "non_target"
+        "localized",
+        "partially_occluded",
+        "fully_occluded",
+        "not_present",
+        "unknown"
       ],
       "fields": [
         "instance_id",
-        "bbox_or_mask",
-        "count_visibility",
         "camera_intrinsics_ref",
+        "camera_pose_ref",
+        "occlusion_fraction",
         "depth_or_pointcloud_ref",
-        "3d_position_m",
-        "localisation_uncertainty_m"
+        "ground_truth_3d_position_m",
+        "ground_truth_orientation",
+        "localization_uncertainty"
       ],
       "metrics": [
-        "AP50_95",
-        "count_MAE",
-        "3D_position_error_m",
-        "recall_by_occlusion"
+        "3d_position_error",
+        "orientation_error",
+        "AP_by_occlusion",
+        "uncertainty_coverage"
       ]
     },
-    "P03": {
-      "task": "identity_free_indoor_hazard_perception",
-      "labels": [
-        "person_presence_no_identity",
-        "door",
-        "stair",
-        "obstacle",
-        "spill",
-        "smoke",
-        "blocked_exit",
-        "safe_floor",
-        "unknown"
-      ],
-      "fields": [
-        "bbox_or_mask",
-        "hazard_severity",
-        "spatial_zone",
-        "identity_data_prohibited"
-      ],
-      "metrics": [
-        "class_mAP_or_mIoU",
-        "hazard_recall",
-        "false_alarm_rate",
-        "privacy_audit_pass"
-      ]
-    },
-    "P04": {
-      "task": "human_aware_navigation_and_safe_hold",
-      "labels": [
-        "free_space",
-        "occupied_space",
-        "dynamic_obstacle",
-        "doorway",
-        "restricted_zone",
-        "uncertain_space"
-      ],
-      "fields": [
-        "timestamp",
-        "pose_ref",
-        "occupancy_or_costmap_ref",
-        "planned_path_ref",
-        "near_miss",
-        "safe_hold_trigger",
-        "operator_intervention"
-      ],
-      "metrics": [
-        "collision_rate",
-        "minimum_clearance",
-        "navigation_success",
-        "safe_hold_precision_recall",
-        "intervention_rate"
-      ]
-    },
-    "P05": {
-      "task": "quadruped_terrain_obstacle_slip_perception",
-      "labels": [
-        "flat",
-        "rough",
-        "loose",
-        "wet",
-        "mud",
-        "gravel",
-        "grass",
-        "step",
-        "slope",
-        "drop_off",
-        "obstacle",
-        "unknown"
-      ],
-      "fields": [
-        "rgb_ref",
-        "depth_ref",
-        "pointcloud_ref",
-        "terrain_patch",
-        "slip_event",
-        "surface_confidence"
-      ],
-      "metrics": [
-        "mIoU",
-        "obstacle_recall",
-        "slip_AUPRC",
-        "terrain_calibration"
-      ]
-    },
-    "P06": {
-      "task": "quadruped_stability_and_balance_loss_prediction",
-      "labels": [
-        "stable",
-        "recoverable_disturbance",
-        "balance_loss_risk",
-        "fall_event",
-        "unknown"
-      ],
-      "fields": [
-        "imu_window_ref",
-        "joint_state_ref",
-        "contact_state_ref",
-        "disturbance_type",
-        "prediction_horizon_ms",
-        "recovery_outcome"
-      ],
-      "metrics": [
-        "AUROC",
-        "AUPRC",
-        "false_alarm_per_hour",
-        "lead_time_ms",
-        "recovery_success_rate"
-      ]
-    },
-    "P07": {
-      "task": "nomad_free_space_and_traversability",
+    "S01": {
+      "task": "robot_conditioned_traversability",
       "labels": [
         "traversable",
         "conditional",
@@ -186,150 +99,576 @@
         "unknown"
       ],
       "fields": [
-        "rgbd_ref",
-        "lidar_ref",
-        "floor_region",
+        "terrain_patch_geometry_ref",
+        "robot_configuration_ref",
+        "footprint_or_gait_envelope",
         "slope_deg",
-        "step_height_mm",
-        "surface_type",
-        "clearance_mm"
+        "step_height_m",
+        "surface_parameters",
+        "traversability_margin"
       ],
       "metrics": [
-        "mIoU",
-        "traversability_macro_F1",
-        "obstacle_recall",
-        "calibration_error"
+        "macro_F1",
+        "passability_precision_recall",
+        "calibration",
+        "risk_coverage"
       ]
     },
-    "P08": {
-      "task": "four_wheel_terrain_interaction_and_failure_prediction",
+    "S02": {
+      "task": "terrain_excitation_vs_robot_anomaly_attribution",
       "labels": [
-        "normal_motion",
-        "wheel_slip",
-        "wheel_blocked",
-        "traction_loss",
-        "stuck",
+        "terrain_induced",
+        "actuator_anomaly",
+        "structural_anomaly",
+        "mixed_source",
+        "normal",
         "unknown"
       ],
       "fields": [
-        "wheel_odom_ref",
-        "imu_window_ref",
-        "motor_current_ref_if_available",
-        "terrain_context",
-        "failure_horizon_s",
-        "operator_recovery"
+        "vibration_window_ref",
+        "terrain_excitation_state_ref",
+        "actuator_fault_state_ref",
+        "structural_fault_state_ref",
+        "robot_operating_state_ref",
+        "sensor_noise_state"
       ],
       "metrics": [
+        "source_macro_F1",
         "event_AUPRC",
-        "failure_lead_time_s",
         "false_alarm_per_hour",
-        "recovery_precision"
+        "attribution_calibration"
       ]
     },
-    "P09": {
-      "task": "multimodal_temporal_road_hazard_world_model",
+    "H01": {
+      "task": "identity_free_occupancy_estimation",
       "labels": [
-        "pothole",
+        "unoccupied",
+        "occupied",
+        "uncertain",
+        "unknown"
+      ],
+      "fields": [
+        "occupancy_grid_ref",
+        "scene_geometry_ref",
+        "sensor_observation_refs",
+        "privacy_transform_config",
+        "identity_fields_excluded"
+      ],
+      "metrics": [
+        "occupancy_IoU",
+        "occupancy_F1",
+        "privacy_leakage",
+        "calibration"
+      ]
+    },
+    "H02": {
+      "task": "sensor_fault_aware_home_hazard_evidence",
+      "labels": [
+        "hazard_supported",
+        "no_hazard_supported",
+        "conflicting_evidence",
+        "sensor_fault",
+        "unknown"
+      ],
+      "fields": [
+        "hazard_state_ref",
+        "sensor_observation_refs",
+        "fault_injection_state_ref",
+        "evidence_consistency",
+        "missing_modalities",
+        "abstention_reason"
+      ],
+      "metrics": [
+        "hazard_recall",
+        "false_safe_rate",
+        "fault_detection_F1",
+        "risk_coverage"
+      ]
+    },
+    "N01": {
+      "task": "multimodal_luggage_handling_event_reconstruction",
+      "labels": [
+        "lift",
+        "carry",
+        "roll",
+        "tilt",
+        "impact",
+        "set_down",
+        "stationary",
+        "unknown"
+      ],
+      "fields": [
+        "event_start_end",
+        "imu_trace_ref",
+        "motion_state_ref",
+        "contact_state_ref",
+        "orientation_ref",
+        "payload_state_ref",
+        "event_boundary_uncertainty"
+      ],
+      "metrics": [
+        "event_macro_F1",
+        "temporal_IoU",
+        "boundary_error",
+        "event_AUPRC"
+      ]
+    },
+    "N02": {
+      "task": "thermal_model_residual_cooling_degradation_detection_and_energy_aware_control",
+      "labels": [
+        "healthy_cooling",
+        "cooling_degradation",
+        "fan_failure",
+        "thermal_sensor_fault",
+        "ambient_or_workload_variation",
+        "unknown"
+      ],
+      "fields": [
+        "thermal_network_parameters_ref",
+        "ambient_boundary_state_ref",
+        "workload_power_trace_ref",
+        "fan_command_and_speed_ref",
+        "temperature_sensor_trace_ref",
+        "healthy_reference_trajectory_ref",
+        "thermal_residual",
+        "fault_injection_state_ref",
+        "energy_integral_wh",
+        "thermal_constraint_state",
+        "control_action_ref"
+      ],
+      "metrics": [
+        "temperature_MAE_C",
+        "residual_detection_AUPRC",
+        "fault_diagnosis_macro_F1",
+        "detection_delay_s",
+        "energy_Wh",
+        "thermal_constraint_violations",
+        "risk_coverage"
+      ]
+    },
+    "V01": {
+      "task": "vehicle_centric_road_and_water_hazard_perception",
+      "labels": [
+        "road_clear",
+        "road_obstacle",
         "standing_water",
         "flooded_road",
-        "debris",
-        "lane_blockage",
-        "low_visibility",
-        "safe_road",
+        "unsafe_passability",
         "unknown"
       ],
       "fields": [
-        "camera_sequence_ref",
-        "weather_context",
-        "vehicle_state_ref",
-        "hazard_track_id",
-        "future_horizon_s",
-        "risk_level",
-        "evidence_refs"
+        "road_geometry_ref",
+        "water_surface_and_depth_ref",
+        "vehicle_pose_ref",
+        "visibility_weather_state",
+        "hazard_region_mask",
+        "passability_interval"
       ],
       "metrics": [
-        "mAP",
-        "track_IDF1",
-        "forecast_ADE_FDE",
-        "Brier_score",
-        "ECE",
-        "risk_recall"
+        "hazard_AP",
+        "water_depth_error",
+        "unsafe_hazard_recall",
+        "false_safe_rate",
+        "calibration"
       ]
     },
-    "P10": {
-      "task": "evidence_conditioned_self_challenging_risk_assessment",
+    "V02": {
+      "task": "asynchronous_multimodal_vehicle_risk_estimation",
       "labels": [
-        "supported_low_risk",
-        "supported_elevated_risk",
-        "insufficient_evidence",
-        "contradictory_evidence",
-        "out_of_distribution"
+        "low_risk_supported",
+        "elevated_risk_supported",
+        "sensor_fault",
+        "stale_observation",
+        "conflicting_evidence",
+        "unknown"
       ],
       "fields": [
-        "claim",
-        "supporting_evidence_refs",
-        "counter_evidence_refs",
-        "missing_evidence",
-        "risk_decision",
-        "abstain_reason"
+        "event_time",
+        "sensor_timestamps",
+        "observation_age_s",
+        "modality_refs",
+        "fault_injection_state_ref",
+        "calibration_state_ref",
+        "risk_estimate",
+        "abstention_reason"
       ],
       "metrics": [
-        "selective_risk",
-        "coverage",
-        "contradiction_detection_F1",
-        "calibration",
-        "false_safe_rate"
+        "risk_AUPRC",
+        "event_time_error",
+        "fault_detection_F1",
+        "false_safe_rate",
+        "selective_risk_coverage"
       ]
     },
-    "P11": {
-      "task": "scooter_flood_hazard_and_water_depth_estimation",
+    "M01": {
+      "task": "rider_view_floodwater_depth_and_two_wheel_hazard",
       "labels": [
         "dry",
         "wet_surface",
         "shallow_water",
-        "unsafe_water",
+        "unsafe_depth",
         "unknown"
       ],
       "fields": [
-        "road_region_mask",
+        "rider_camera_pose_ref",
+        "road_reference_geometry_ref",
         "waterline_ref",
-        "depth_estimate_cm_or_null",
-        "depth_reference_method",
-        "vehicle_speed_context",
-        "visibility_condition"
+        "ground_truth_depth_cm",
+        "visibility_state",
+        "two_wheel_hazard_state"
       ],
       "metrics": [
-        "mIoU",
         "depth_MAE_cm",
+        "depth_interval_coverage",
         "unsafe_hazard_recall",
-        "calibration_by_weather"
+        "false_safe_rate"
       ]
     },
-    "P12": {
-      "task": "action_conditioned_two_wheeler_future_state_prediction",
+    "M02": {
+      "task": "physics_guided_two_wheel_stability_anomaly_detection",
       "labels": [
         "stable",
-        "reduced_grip",
-        "braking_risk",
-        "lateral_instability_risk",
+        "road_disturbance",
+        "incipient_instability",
+        "stability_anomaly",
+        "sensor_fault",
         "unknown"
       ],
       "fields": [
-        "past_state_window_ref",
-        "action_context_ref",
-        "road_surface",
-        "weather",
-        "prediction_horizon_s",
-        "future_state_ref",
-        "uncertainty"
+        "two_wheel_state_trace_ref",
+        "road_excitation_state_ref",
+        "imu_measurement_ref",
+        "imu_fault_injection_ref",
+        "tire_contact_state_ref",
+        "stability_margin",
+        "anomaly_time"
       ],
       "metrics": [
-        "ADE_FDE",
-        "state_RMSE",
-        "risk_AUPRC",
-        "calibration",
-        "OOD_abstention"
+        "event_AUPRC",
+        "lead_time_s",
+        "false_alarm_per_hour",
+        "fault_discrimination_F1",
+        "calibration"
       ]
+    }
+  },
+  "legacy_archive": {
+    "warning": "P01-P12 workstream schemas are historical and are not active canonical topic definitions. Do not train or label from this archive.",
+    "original_workstreams": {
+      "P01": {
+        "task": "coconut_four_stage_maturity",
+        "labels": [
+          "young_green",
+          "mature_green",
+          "yellow",
+          "brown",
+          "uncertain",
+          "not_visible"
+        ],
+        "fields": [
+          "fruit_instance_id",
+          "bbox_or_mask",
+          "maturity_label",
+          "occlusion",
+          "view_quality",
+          "expert_confidence"
+        ],
+        "metrics": [
+          "macro_F1",
+          "per_class_recall",
+          "confusion_matrix",
+          "ECE",
+          "abstention_risk_coverage"
+        ]
+      },
+      "P02": {
+        "task": "coconut_instance_count_and_3d_harvest_target",
+        "labels": [
+          "coconut_fruit",
+          "bunch",
+          "stalk",
+          "occluded_fruit",
+          "non_target"
+        ],
+        "fields": [
+          "instance_id",
+          "bbox_or_mask",
+          "count_visibility",
+          "camera_intrinsics_ref",
+          "depth_or_pointcloud_ref",
+          "3d_position_m",
+          "localisation_uncertainty_m"
+        ],
+        "metrics": [
+          "AP50_95",
+          "count_MAE",
+          "3D_position_error_m",
+          "recall_by_occlusion"
+        ]
+      },
+      "P03": {
+        "task": "identity_free_indoor_hazard_perception",
+        "labels": [
+          "person_presence_no_identity",
+          "door",
+          "stair",
+          "obstacle",
+          "spill",
+          "smoke",
+          "blocked_exit",
+          "safe_floor",
+          "unknown"
+        ],
+        "fields": [
+          "bbox_or_mask",
+          "hazard_severity",
+          "spatial_zone",
+          "identity_data_prohibited"
+        ],
+        "metrics": [
+          "class_mAP_or_mIoU",
+          "hazard_recall",
+          "false_alarm_rate",
+          "privacy_audit_pass"
+        ]
+      },
+      "P04": {
+        "task": "human_aware_navigation_and_safe_hold",
+        "labels": [
+          "free_space",
+          "occupied_space",
+          "dynamic_obstacle",
+          "doorway",
+          "restricted_zone",
+          "uncertain_space"
+        ],
+        "fields": [
+          "timestamp",
+          "pose_ref",
+          "occupancy_or_costmap_ref",
+          "planned_path_ref",
+          "near_miss",
+          "safe_hold_trigger",
+          "operator_intervention"
+        ],
+        "metrics": [
+          "collision_rate",
+          "minimum_clearance",
+          "navigation_success",
+          "safe_hold_precision_recall",
+          "intervention_rate"
+        ]
+      },
+      "P05": {
+        "task": "quadruped_terrain_obstacle_slip_perception",
+        "labels": [
+          "flat",
+          "rough",
+          "loose",
+          "wet",
+          "mud",
+          "gravel",
+          "grass",
+          "step",
+          "slope",
+          "drop_off",
+          "obstacle",
+          "unknown"
+        ],
+        "fields": [
+          "rgb_ref",
+          "depth_ref",
+          "pointcloud_ref",
+          "terrain_patch",
+          "slip_event",
+          "surface_confidence"
+        ],
+        "metrics": [
+          "mIoU",
+          "obstacle_recall",
+          "slip_AUPRC",
+          "terrain_calibration"
+        ]
+      },
+      "P06": {
+        "task": "quadruped_stability_and_balance_loss_prediction",
+        "labels": [
+          "stable",
+          "recoverable_disturbance",
+          "balance_loss_risk",
+          "fall_event",
+          "unknown"
+        ],
+        "fields": [
+          "imu_window_ref",
+          "joint_state_ref",
+          "contact_state_ref",
+          "disturbance_type",
+          "prediction_horizon_ms",
+          "recovery_outcome"
+        ],
+        "metrics": [
+          "AUROC",
+          "AUPRC",
+          "false_alarm_per_hour",
+          "lead_time_ms",
+          "recovery_success_rate"
+        ]
+      },
+      "P07": {
+        "task": "nomad_free_space_and_traversability",
+        "labels": [
+          "traversable",
+          "conditional",
+          "non_traversable",
+          "unknown"
+        ],
+        "fields": [
+          "rgbd_ref",
+          "lidar_ref",
+          "floor_region",
+          "slope_deg",
+          "step_height_mm",
+          "surface_type",
+          "clearance_mm"
+        ],
+        "metrics": [
+          "mIoU",
+          "traversability_macro_F1",
+          "obstacle_recall",
+          "calibration_error"
+        ]
+      },
+      "P08": {
+        "task": "four_wheel_terrain_interaction_and_failure_prediction",
+        "labels": [
+          "normal_motion",
+          "wheel_slip",
+          "wheel_blocked",
+          "traction_loss",
+          "stuck",
+          "unknown"
+        ],
+        "fields": [
+          "wheel_odom_ref",
+          "imu_window_ref",
+          "motor_current_ref_if_available",
+          "terrain_context",
+          "failure_horizon_s",
+          "operator_recovery"
+        ],
+        "metrics": [
+          "event_AUPRC",
+          "failure_lead_time_s",
+          "false_alarm_per_hour",
+          "recovery_precision"
+        ]
+      },
+      "P09": {
+        "task": "multimodal_temporal_road_hazard_world_model",
+        "labels": [
+          "pothole",
+          "standing_water",
+          "flooded_road",
+          "debris",
+          "lane_blockage",
+          "low_visibility",
+          "safe_road",
+          "unknown"
+        ],
+        "fields": [
+          "camera_sequence_ref",
+          "weather_context",
+          "vehicle_state_ref",
+          "hazard_track_id",
+          "future_horizon_s",
+          "risk_level",
+          "evidence_refs"
+        ],
+        "metrics": [
+          "mAP",
+          "track_IDF1",
+          "forecast_ADE_FDE",
+          "Brier_score",
+          "ECE",
+          "risk_recall"
+        ]
+      },
+      "P10": {
+        "task": "evidence_conditioned_self_challenging_risk_assessment",
+        "labels": [
+          "supported_low_risk",
+          "supported_elevated_risk",
+          "insufficient_evidence",
+          "contradictory_evidence",
+          "out_of_distribution"
+        ],
+        "fields": [
+          "claim",
+          "supporting_evidence_refs",
+          "counter_evidence_refs",
+          "missing_evidence",
+          "risk_decision",
+          "abstain_reason"
+        ],
+        "metrics": [
+          "selective_risk",
+          "coverage",
+          "contradiction_detection_F1",
+          "calibration",
+          "false_safe_rate"
+        ]
+      },
+      "P11": {
+        "task": "scooter_flood_hazard_and_water_depth_estimation",
+        "labels": [
+          "dry",
+          "wet_surface",
+          "shallow_water",
+          "unsafe_water",
+          "unknown"
+        ],
+        "fields": [
+          "road_region_mask",
+          "waterline_ref",
+          "depth_estimate_cm_or_null",
+          "depth_reference_method",
+          "vehicle_speed_context",
+          "visibility_condition"
+        ],
+        "metrics": [
+          "mIoU",
+          "depth_MAE_cm",
+          "unsafe_hazard_recall",
+          "calibration_by_weather"
+        ]
+      },
+      "P12": {
+        "task": "action_conditioned_two_wheeler_future_state_prediction",
+        "labels": [
+          "stable",
+          "reduced_grip",
+          "braking_risk",
+          "lateral_instability_risk",
+          "unknown"
+        ],
+        "fields": [
+          "past_state_window_ref",
+          "action_context_ref",
+          "road_surface",
+          "weather",
+          "prediction_horizon_s",
+          "future_state_ref",
+          "uncertainty"
+        ],
+        "metrics": [
+          "ADE_FDE",
+          "state_RMSE",
+          "risk_AUPRC",
+          "calibration",
+          "OOD_abstention"
+        ]
+      }
     }
   }
 }
