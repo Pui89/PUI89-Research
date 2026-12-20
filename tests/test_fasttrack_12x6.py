@@ -50,6 +50,42 @@ class FastTrackPortfolioTests(unittest.TestCase):
                     else:
                         self.assertTrue(gt.get("source"))
 
+    def test_n02_hides_simulator_oracle_state_and_abstains_on_sensor_faults(self):
+        rows = generate_topic_records("N02", count=1000, seed=8901)
+        forbidden_inputs = {
+            "simulator_thermal_resistance_k_per_w",
+            "cooling_degradation_injected",
+            "degradation_severity",
+            "fan_efficiency_factor",
+            "airflow_factor",
+            "simulator_true_temperature_c",
+            "thermal_model_residual_c",
+        }
+        unknown_count = 0
+        for row in rows:
+            inputs = row["inputs"]
+            gt = row["ground_truth"]
+            self.assertTrue(forbidden_inputs.isdisjoint(inputs))
+            self.assertIn("healthy_reference_temperature_c", inputs)
+            if gt["status"] == "UNKNOWN":
+                unknown_count += 1
+                self.assertIsNone(gt["value"])
+                self.assertTrue(inputs["temperature_sensor_fault"] or inputs["temperature_sensor_stale"])
+            else:
+                value = gt["value"]
+                expected_residual = round(
+                    inputs["temperature_telemetry_c"] - inputs["healthy_reference_temperature_c"], 4
+                )
+                self.assertEqual(value["thermal_model_residual_c"], expected_residual)
+                self.assertEqual(value["fan_energy_wh"], inputs["fan_energy_wh"])
+                self.assertEqual(
+                    value["degradation_detectable_from_telemetry"],
+                    expected_residual > 1.0,
+                )
+        self.assertGreater(unknown_count, 0)
+        self.assertTrue(any(r["inputs"]["temperature_sensor_fault"] for r in rows))
+        self.assertTrue(any(r["inputs"]["temperature_sensor_stale"] for r in rows))
+
     def test_6x12_matrix_has_12_primary_and_60_review_only_cells(self):
         manifest_topics = {}
         for topic in TOPIC_PRODUCTS:
