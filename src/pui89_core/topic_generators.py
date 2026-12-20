@@ -37,22 +37,10 @@ def _scenario(c,r):
   s=_r(r.uniform(0,45),3); rough=_r(r.random()); step=_r(r.uniform(0,.35),3); clear=_r(r.uniform(0,.45),3); mu=_r(r.uniform(.1,1)); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
   return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,"footprint_clearance_m":clear,"friction_coefficient":mu,"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
  if c=="S02":
-  # Separate terrain-excited chassis vibration from a robot-origin fault using
-  # simulator-known component signals; measurements include noise and dropouts.
-  n=64; dt=.01; terrain_amp=r.uniform(.05,1.2); anomaly_amp=r.choice((0.0,0.0,0.0,r.uniform(.25,1.0)))
-  terrain_hz=r.uniform(3,18); robot_hz=r.uniform(22,45); phase=r.uniform(0,6.283)
-  terrain=[]; robot=[]; measured=[]; valid=[]
-  for i in range(n):
-   t=i*dt
-   tv=terrain_amp*__import__("math").sin(2*3.141592653589793*terrain_hz*t+phase)
-   rv=anomaly_amp*__import__("math").sin(2*3.141592653589793*robot_hz*t)
-   ok=r.random()>.025
-   terrain.append(_r(tv,5)); robot.append(_r(rv,5))
-   measured.append(_r(tv+rv+r.gauss(0,.025),5) if ok else None); valid.append(ok)
-  known=sum(valid)>=int(.8*n)
-  rms_robot=(sum(v*v for v in robot)/n)**.5
-  anomaly_detected=rms_robot>=.18
-  return {"sample_rate_hz":100.0,"sample_count":n,"terrain_excitation_hz":_r(terrain_hz,4),"robot_fault_frequency_hz":_r(robot_hz,4),"terrain_component_simulator_mps2":terrain,"robot_component_simulator_mps2":robot,"measured_chassis_acceleration_mps2":measured,"sample_valid_mask":valid,"sensor_dropout_fraction":_r(1-sum(valid)/n),"terrain_amplitude_mps2":_r(terrain_amp,4),"robot_anomaly_amplitude_mps2":_r(anomaly_amp,4)},{"target":"terrain_vibration_vs_robot_anomaly_attribution","value":{"robot_anomaly":"present" if anomaly_detected else "not_injected","terrain_rms_mps2":_r((sum(v*v for v in terrain)/n)**.5,5),"robot_component_rms_mps2":_r(rms_robot,5)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"simulator_separated_terrain_and_robot_component_signals_with_injected_sensor_dropout","rule":"component attribution from simulator-known source signals; robot anomaly if robot-component RMS>=0.18m/s2; UNKNOWN when fewer than 80% of samples are valid; synthetic component separation is not a field-validated vibration model"}
+  from .s02_vibration import generate_s02_episode
+  sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
+  episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
+  return episode["inputs"],episode["ground_truth"]
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
   # Identity-free synthetic sensor channels; no face, voice, biometric or persistent ID fields.
