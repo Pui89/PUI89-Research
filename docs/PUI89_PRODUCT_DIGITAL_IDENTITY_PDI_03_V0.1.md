@@ -1,7 +1,7 @@
 # PUI89 Product Digital Identity (PDI-03) v0.1
 ## Public-Key Digital Signatures with Ed25519
 
-**Status:** IMPLEMENTED (offline prototype) · TESTED (local isolated tests) · NOT YET VERIFIED on target devices or production infrastructure.
+**Status:** IMPLEMENTED (offline prototype) · OpenSSL primitive smoke test PASS · Python unit suite NOT YET RUN · NOT YET VERIFIED on target devices or production infrastructure.
 
 ### Purpose
 PDI-03 adds detached public-key signatures for PDI JSON manifests. A verifier can authenticate a manifest using a trusted public key without possessing the signing private key. This is distinct from PDI-02's HMAC-SHA256 shared-secret authentication.
@@ -45,7 +45,7 @@ Keep the private key in a protected offline location with backups and restricted
 - [x] Ed25519 key generation and detached signing/verification implemented.
 - [x] Canonical JSON and payload/public-key SHA-256 binding implemented.
 - [x] Refuse to overwrite existing key and signature files.
-- [ ] Run local unit tests and record exact result.
+- [ ] Run all 7 Python unit tests and record exact result. The OpenSSL primitive smoke test passed locally (OpenSSL 3.5.5): valid signature accepted; modified payload rejected.
 - [ ] Review key custody, recovery, rotation, revocation, and public-key trust onboarding.
 - [ ] Verify on supported Windows/Linux target devices and OpenSSL versions.
 - [ ] Security review before any production use.
