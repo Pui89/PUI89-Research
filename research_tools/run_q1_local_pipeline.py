@@ -83,7 +83,8 @@ def run_pipeline(output_dir, count, seed, authorize_baseline, timeout, workers=1
         "schema_version": "1.0", "status": status, "evidence_class": "SYNTHETIC_ONLY",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "python_version": platform.python_version(), "platform": platform.platform(),
-        "records_per_topic": count, "expected_total_records": count * 12, "seed": seed,\n        "parallel_workers": workers,
+        "records_per_topic": count, "expected_total_records": count * 12, "seed": seed,
+        "parallel_workers": workers,
         "classical_baseline_authorized": authorize_baseline,
         "physical_validation": "NOT_PERFORMED", "real_world_validation": "NOT_PERFORMED",
         "deep_learning_training": "NOT_PERFORMED", "stages": stages, "artifacts": artifacts,
@@ -106,7 +107,8 @@ def main():
     parser.add_argument("--count", type=int, default=1200)
     parser.add_argument("--seed", type=int, default=8901)
     parser.add_argument("--timeout", type=int, default=1800)
-    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1),\n        help="parallel topic processes (1-12; default capped at 4)")
+    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1),
+        help="parallel topic processes (1-12; default capped at 4)")
     parser.add_argument("--authorize-synthetic-baseline", action="store_true",
         help="explicitly authorize a classical nearest-centroid fit on SYNTHETIC_ONLY data")
     args = parser.parse_args()
@@ -119,7 +121,8 @@ def main():
         print(json.dumps({"status": "HOLD", "error": str(exc)}), file=sys.stderr)
         return 2
     print(json.dumps({"status": report["status"],
-        "expected_total_records": report["expected_total_records"],\n        "workers": args.workers,
+        "expected_total_records": report["expected_total_records"],
+        "workers": args.workers,
         "stages": [{"stage": s["stage"], "status": s["status"]} for s in report["stages"]],
         "report": str(args.output_dir / "pipeline_execution_report.json"),
         "evidence_class": report["evidence_class"]}, indent=2))
