@@ -202,7 +202,7 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  rng=random.Random(seed); rows=[]
  for i in range(count):
   inputs,gt=_scenario(c,rng)
-  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"sequence_id":f"{c}-seq-{seed}-{i//10:05d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
+  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"sequence_id":f"{c}-seq-{seed}-{i//10:05d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
  return rows
 
 def canonical_jsonl(rows):
@@ -225,7 +225,8 @@ def validate_topic_records(rows):
   if row["data_class"]!="SYNTHETIC": errors.append(f"{p}:data_class_must_be_SYNTHETIC")
   gt=row["ground_truth"]
   if not isinstance(gt,dict): errors.append(f"{p}:ground_truth_not_object"); continue
-  if gt.get("human_annotation") is not False or gt.get("pseudo_label") is not False: errors.append(f"{p}:label_policy_violation")
+  if (gt.get("human_annotation") is not False or gt.get("manual_label_correction") is not False
+          or gt.get("pseudo_label") is not False): errors.append(f"{p}:label_policy_violation")
   if gt.get("ai_prediction_used_as_ground_truth") is not False: errors.append(f"{p}:ai_prediction_gt_forbidden")
   if gt.get("status") not in {"KNOWN","UNKNOWN"}: errors.append(f"{p}:invalid_status")
   if gt.get("status")=="UNKNOWN" and gt.get("value") is not None: errors.append(f"{p}:unknown_value_must_be_null")
