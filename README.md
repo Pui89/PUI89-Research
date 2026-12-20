@@ -1,3 +1,5 @@
+**Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
+
 - [PUI89 Synthetic Baseline Benchmark Runner](research_tools/synthetic_centroid_baseline.py) — standard-library CPU-only nearest-centroid training/evaluation across one defined classification target per topic; synthetic-only scores.
 - [PUI89 Synthetic Structured Dataset Engine v1](research_tools/parallel_synthetic_engine.py) — dependency-free deterministic synthetic records and automatic ground truth for all 12 topics, with scenario-group splits, SHA-256 manifests and integrity/leakage audit.
 - [PUI89 Governance Guard](research_tools/PUI89_GOVERNANCE_GUARD_README.md) — dependency-free local preflight for canonical topic identity, document links, evidence-stage records and dataset-rights manifests.
