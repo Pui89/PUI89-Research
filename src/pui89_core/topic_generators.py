@@ -8,8 +8,8 @@ TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI
 def _r(v,n=5): return round(float(v),n)
 def _scenario(c,r):
  if c=="C01":
-  h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=h/360*.45+s*.30+b*.15+t*.10; known=min(abs(q-z) for z in (.25,.5,.75))>=.012
-  return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":_r(q),"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
+  h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=_r(h/360*.45+s*.30+b*.15+t*.10); known=min(abs(q-z) for z in (.25,.5,.75))>=.012
+  return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":q,"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
  if c=="C02":
   z=_r(r.uniform(4.0,12.0),4)
   # Keep the synthetic target inside the common calibrated image frustum.
@@ -33,8 +33,8 @@ def _scenario(c,r):
   d=_r(sum(v*v for v in xyz)**.5)
   return {"target_center_camera_m":xyz,"range_m":d,"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"reprojection_error_px":err,"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
  if c=="S01":
-  s=r.uniform(0,45); rough=r.random(); step=r.uniform(0,.35); clear=r.uniform(0,.45); mu=r.uniform(.1,1); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
-  return {"slope_deg":_r(s,3),"roughness_index":_r(rough),"step_height_m":_r(step,3),"footprint_clearance_m":_r(clear,3),"friction_coefficient":_r(mu),"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
+  s=_r(r.uniform(0,45),3); rough=_r(r.random()); step=_r(r.uniform(0,.35),3); clear=_r(r.uniform(0,.45),3); mu=_r(r.uniform(.1,1)); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
+  return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,"footprint_clearance_m":clear,"friction_coefficient":mu,"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
  if c=="S02":
   # Separate terrain-excited chassis vibration from a robot-origin fault using
   # simulator-known component signals; measurements include noise and dropouts.
