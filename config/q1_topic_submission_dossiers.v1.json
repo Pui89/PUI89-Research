@@ -173,32 +173,32 @@
       "novelty": "Causal source attribution using independently varied terrain excitation and robot fault interventions, with UNKNOWN when causes are not separable.",
       "gt": "Known terrain excitation, injected actuator/structural fault states, physics simulator states and deterministic sensor traces.",
       "baseline": [
-        "tilt/angular-rate thresholds",
-        "support-polygon rule",
-        "Random Forest",
-        "TCN/LSTM"
+        "terrain-excitation-only physics model",
+        "robot actuator/structural fault-only model",
+        "IMU spectral features with Random Forest",
+        "temporal source-attribution model"
       ],
-      "primary": "Event recall at fixed false alarms per simulated hour plus warning lead-time distribution",
+      "primary": "Source-attribution Macro-F1 and false-attribution rate under independently controlled terrain and robot fault interventions",
       "secondary": [
-        "PR-AUC",
-        "recovery Macro-F1",
-        "missed-event rate",
+        "event AUPRC",
+        "source confusion matrix",
+        "detection delay",
         "calibration",
-        "transition confusion"
+        "UNKNOWN coverage"
       ],
       "ablations": [
-        "IMU vs IMU+joint vs all telemetry",
-        "rules vs temporal",
-        "window length",
+        "terrain-only vs robot-fault-only vs mixed interventions",
+        "IMU vs IMU+joint/actuator telemetry",
         "physics features on/off",
-        "fault injection"
+        "temporal context length",
+        "sensor-fault gate on/off"
       ],
       "shifts": [
-        "unseen gait",
-        "payload/COM",
-        "disturbance",
-        "contact loss",
-        "sensor delay/dropout"
+        "unseen terrain excitation",
+        "unseen actuator/structural fault severity",
+        "payload/configuration",
+        "sensor bias/dropout/delay",
+        "mixed-source vibration"
       ],
       "independent": "Independent dynamics stability computation and second simulator; physical trials separately safety-supervised.",
       "reviewer": "Independently vary terrain and robot faults; avoid circular labels and do not claim hardware diagnosis from simulation."
@@ -251,32 +251,33 @@
       "novelty": "Sensor-fault-aware hazard evidence assessment that distinguishes supported hazard, supported no-hazard and UNKNOWN.",
       "gt": "Simulator hazard state, deterministic hazard rules, known sensor states and independently injected bias/dropout/delay/contradiction.",
       "baseline": [
-        "A*",
-        "D* Lite",
-        "constant-velocity conflict",
-        "geometry safe-hold"
+        "single-sensor threshold rules",
+        "per-modality hazard classifier",
+        "late-fusion classifier",
+        "evidence-rule baseline"
       ],
-      "primary": "False-safe-go rate at a fixed route-completion target",
+      "primary": "Hazard detection AUPRC and false-safe rate under predeclared sensor-fault conditions",
       "secondary": [
-        "route completion",
-        "minimum clearance",
-        "near-miss/collision",
-        "unnecessary hold duration",
-        "recovery after hold"
+        "hazard Macro-F1",
+        "false-safe rate",
+        "risk-coverage",
+        "UNKNOWN coverage",
+        "detection delay",
+        "evidence consistency"
       ],
       "ablations": [
-        "planner vs planner+risk",
-        "tracking on/off",
-        "geometry vs temporal",
-        "fault gate",
-        "calibrated vs raw confidence"
+        "single vs multimodal sensing",
+        "fault injection on/off",
+        "evidence consistency gate on/off",
+        "temporal vs frame-level evidence",
+        "uncertainty calibration on/off"
       ],
       "shifts": [
-        "crowd density",
-        "narrow corridors",
-        "occlusion",
-        "localization drift",
-        "stale/dropout sensors"
+        "sensor bias",
+        "dropout",
+        "stale observations",
+        "contradictory modalities",
+        "unseen hazard combinations"
       ],
       "independent": "Second collision/swept-volume checker and independent route layouts.",
       "reviewer": "Measure false-safe decisions and risk–coverage; do not conflate with indoor navigation or claim certified home safety."
@@ -290,32 +291,32 @@
       "novelty": "Contact- and pose-aware event reconstruction with uncertainty in event boundaries and impact exposure.",
       "gt": "Simulated event state, rigid-body/contact geometry, known handling sequence and deterministic IMU/force/impact sensor traces.",
       "baseline": [
-        "physics slip equation",
-        "threshold model",
-        "Random Forest regression",
-        "TCN"
+        "deterministic event-state rules",
+        "IMU-only temporal classifier",
+        "contact/force-only classifier",
+        "multimodal temporal model"
       ],
-      "primary": "Slip-ratio MAE/RMSE on held-out terrain/payload groups",
+      "primary": "Handling-event Macro-F1 with event-boundary error on held-out payload/orientation/contact groups",
       "secondary": [
-        "slip F1",
-        "odometry drift",
-        "interval coverage",
-        "worst-surface error",
-        "abstention"
+        "event precision/recall",
+        "boundary MAE seconds",
+        "impact-exposure estimation error",
+        "calibration",
+        "UNKNOWN coverage"
       ],
       "ablations": [
-        "wheel only",
-        "wheel+IMU",
-        "wheel+motor current",
-        "full telemetry",
-        "payload conditioning"
+        "IMU only vs contact only vs fused",
+        "pose conditioning on/off",
+        "payload conditioning on/off",
+        "temporal context length",
+        "uncertainty gate on/off"
       ],
       "shifts": [
-        "unseen surface",
-        "payload/COM",
-        "wheel parameters",
-        "slope",
-        "sensor noise"
+        "payload mass/distribution",
+        "luggage orientation",
+        "contact surface/compliance",
+        "handling speed",
+        "sensor dropout/delay"
       ],
       "independent": "Independent kinematic reconstruction and second dynamics implementation.",
       "reviewer": "Separate event reconstruction from thermal management; no wheel-slip or route-mobility prediction."
@@ -370,32 +371,32 @@
       "novelty": "Vehicle-centric road/water geometry and hazard perception with uncertainty under adverse conditions.",
       "gt": "Synthetic road/water geometry, vehicle pose, controlled weather/visibility state and deterministic hazard rules.",
       "baseline": [
-        "constant-velocity TTC",
-        "physics trajectory",
-        "camera detector/tracker",
-        "late-fusion temporal"
+        "road/water geometry rules",
+        "camera-only perception",
+        "depth/geometry baseline",
+        "multimodal late fusion"
       ],
-      "primary": "Hazard recall at fixed false alerts per simulated hour/distance plus lead time",
+      "primary": "Road/water hazard Macro-F1 and geometry error under adverse visibility and sensor degradation",
       "secondary": [
-        "TTC MAE/RMSE",
-        "PR-AUC",
+        "hazard precision/recall",
+        "water-boundary/depth error where defined",
         "calibration",
         "risk-coverage",
-        "worst-weather score"
+        "worst-condition score"
       ],
       "ablations": [
-        "single vs multimodal",
+        "camera vs depth vs other available modalities",
+        "geometry vs learned features",
         "early vs late fusion",
-        "physics vs learned vs hybrid",
-        "frame vs temporal",
-        "sync perturbation"
+        "weather conditioning on/off",
+        "uncertainty gate on/off"
       ],
       "shifts": [
         "rain/fog/glare",
-        "occlusion",
-        "rare trajectories",
-        "delay/dropout",
-        "unseen road"
+        "standing water/reflections",
+        "road profile",
+        "visibility degradation",
+        "sensor dropout/calibration drift"
       ],
       "independent": "Independent trajectory/TTC calculation and second simulator or analytic trajectories.",
       "reviewer": "Keep general vehicle road/water hazard perception distinct from V02 evidence sufficiency and M01 rider-view flood-depth estimation."
@@ -409,32 +410,32 @@
       "novelty": "Event-time multimodal risk estimation with explicit timestamp-age and fault-aware abstention.",
       "gt": "Simulator event time, sensor timestamps, injected jitter/dropout/staleness/calibration faults and deterministic risk state.",
       "baseline": [
-        "score threshold",
-        "uncertainty-only abstention",
-        "sensor agreement",
-        "same pipeline without evidence gate"
+        "arrival-time multimodal fusion",
+        "event-time fusion without fault gate",
+        "sensor-agreement rule",
+        "uncertainty-only abstention"
       ],
-      "primary": "Unsupported-alert rate at a predeclared hazard-recall floor",
+      "primary": "Risk-estimation AUPRC and false-safe rate under asynchronous observations and injected sensor faults",
       "secondary": [
-        "missed-event rate",
-        "PR-AUC",
-        "risk-coverage",
-        "abstention reasons",
-        "fault recall"
+        "event-time alignment error",
+        "risk calibration",
+        "abstention coverage",
+        "fault recall",
+        "warning delay"
       ],
       "ablations": [
-        "evidence gate",
-        "counterfactual challenge",
-        "sensor count",
-        "OOD gate",
-        "calibration"
+        "arrival-time vs event-time fusion",
+        "observation-age feature on/off",
+        "fault gate on/off",
+        "sensor agreement on/off",
+        "uncertainty calibration on/off"
       ],
       "shifts": [
-        "sensor disagreement",
-        "stale timestamps",
-        "dropout/noise",
-        "lookalike non-hazards",
-        "calibration corruption"
+        "timestamp jitter",
+        "stale observations",
+        "dropout",
+        "calibration drift",
+        "cross-sensor contradiction"
       ],
       "independent": "Independent fault injector and separate evidence-rule implementation.",
       "reviewer": "Compare event-time and arrival-time fusion; do not reuse retired names or collapse into V01 hazard perception."
@@ -487,32 +488,32 @@
       "novelty": "Physics-guided attribution of instability, road excitation and sensor faults with measurable lead time and false-alarm control.",
       "gt": "Two-wheel dynamics simulator state, road excitation, injected IMU/sensor faults and deterministic stability constraints.",
       "baseline": [
-        "kinematic bicycle model",
-        "physics-only",
-        "learned-only TCN/GRU",
-        "hybrid without OOD"
+        "two-wheel physics stability envelope",
+        "IMU threshold rules",
+        "road-disturbance-only model",
+        "temporal anomaly classifier"
       ],
-      "primary": "Multi-horizon state RMSE for speed/yaw/lateral-longitudinal acceleration",
+      "primary": "Stability-anomaly AUPRC and detection lead time at a predeclared false-alarm rate",
       "secondary": [
-        "interval coverage",
-        "constraint violation",
-        "OOD AUROC/AUPRC",
-        "false acceptance",
-        "runtime"
+        "fault-attribution Macro-F1",
+        "false alarm rate",
+        "risk-coverage",
+        "calibration",
+        "UNKNOWN coverage"
       ],
       "ablations": [
-        "physics vs learned vs hybrid",
-        "action conditioning",
-        "horizon",
-        "OOD gate",
-        "parameter shift"
+        "physics features on/off",
+        "road disturbance conditioning on/off",
+        "IMU fault gate on/off",
+        "temporal context length",
+        "uncertainty gate on/off"
       ],
       "shifts": [
-        "mass/geometry/tyre",
+        "road excitation profile",
         "friction/curvature",
-        "action sequence",
-        "sensor delay/noise",
-        "combined OOD"
+        "mass/geometry parameters",
+        "IMU bias/dropout",
+        "combined instability and sensor faults"
       ],
       "independent": "Second dynamics implementation or analytic kinematic references; advisory outputs only.",
       "reviewer": "Keep two-wheel stability distinct from M01 water-depth estimation; no unsafe road testing or autonomous actuation claims."
