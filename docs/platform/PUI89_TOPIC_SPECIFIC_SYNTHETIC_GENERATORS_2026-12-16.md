@@ -1,36 +1,58 @@
-# PUI89 Topic-Specific Synthetic Generators
+# PUI89 Topic-Specific Synthetic Generators — Current Implementation Contract
 
-**Status:** IMPLEMENTED IN SOURCE; TEST EXECUTION NOT YET VERIFIED  
-**Scope:** C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02  
-**Dependencies:** Python standard library only
+**Updated:** 20 December 2026  
+**Canonical authority:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`  
+**Source:** `src/pui89_core/topic_generators.py`  
+**CLI:** `src/pui89_core/topic_cli.py`  
+**Tests:** `tests/test_topic_generators.py` and `tests/test_topic_registry.py`  
+**Status:** GENERATOR SOURCE PRESENT FOR ALL 12 TOPICS; TEST EXECUTION NOT YET VERIFIED.
 
-## What this adds
+## Portfolio coverage
 
-The topic_generators module creates reproducible, topic-specific structured scenarios and deterministic targets for all 12 current research topics. It complements the generic synthetic baseline and the RGB/depth/geometry vertical slice.
+| ID | Canonical target | Synthetic ground-truth source | Current source-level boundary |
+|---|---|---|---|
+| C01 | Four observable external-appearance groups | Generator appearance parameters and deterministic four-bin rules | Not biological maturity, internal quality, cultivar or harvest readiness |
+| C02 | Occlusion-aware 3D target localization | Known 3D target geometry, calibrated pinhole projection, visibility and injected pixel noise | Simplified camera; no physical camera calibration or manipulation-safety claim |
+| S01 | Robot-specific terrain traversability | Terrain geometry and declared robot limits | Simplified terrain thresholds; no universal or physical-safe label |
+| S02 | Terrain-vibration vs robot-anomaly attribution | Separate simulator-known excitation components, noisy measurements and injected dropout | Simplified vibration model; not field-validated diagnosis |
+| H01 | Identity-free occupancy state | Anonymous simulator occupancy state and identity-free noisy channels | No face/biometric/persistent identity data; privacy threat-model testing remains open |
+| H02 | Multimodal home-hazard evidence state | Simulator hazard state, sensor-response thresholds, freshness and injected faults | Distinct hazard families are not false sensor conflicts; redundant-sensor conflict model remains open |
+| N01 | Luggage handling-event reconstruction | Rigid-body event state, contact impulse and event-conditioned inertial measurements | Simplified event episodes; impact is not proof of damage |
+| N02 | Cooling degradation and energy-aware control | Lumped thermal-RC simulator, injected cooling faults, transient healthy reference, fan energy and sensor faults | Uncalibrated thermal model; no product thermal-safety or physical-performance claim |
+| V01 | Temporal road-hazard state | Latent road/water geometry and noisy camera/radar/wheel-speed observations | Simplified observation model; no wading or safe-crossing claim |
+| V02 | Asynchronous multimodal vehicle-risk evidence | Latent hazard state, modality quality, source timestamps and injected faults | Simplified asynchronous fusion; advisory only, no steering/braking authority |
+| M01 | Rider-view flood-hazard assessment | Latent water/road geometry and visibility-dependent camera measurement noise | UNKNOWN when reference/quality is insufficient; never authorizes riding |
+| M02 | Two-wheel stability anomaly under sensor faults | Declared simplified two-wheel yaw dynamics and injected sensor faults | Not a validated vehicle model or riding-safety certification |
 
-- C01: four observable external-appearance groups only; no maturity or harvest-readiness claim.
-- C02: known 3D target coordinates, range, multi-view visibility and reprojection-based localization target.
-- S01: terrain slope, roughness, step, clearance and friction against a declared Sentinel configuration.
-- S02: body roll/pitch/rate and foot-contact/support state for balance assessment.
-- H01: identity-free privacy action from synthetic sensitive-region visibility.
-- H02: water-leak, smoke, temperature, current and humidity sensor state.
-- N01: rigid-body luggage handling events, contact impulses, payload/orientation and time-aligned inertial measurements.
-- N02: simplified lumped thermal-RC trajectories, injected heat-sink/fan/airflow degradation, fan energy and sensor-fault-aware UNKNOWN targets.
-- V01: temporal road hazard variables including TTC, water depth and friction.
-- V02: modality quality/agreement and evidence sufficiency with abstention.
-- M01: flood depth/current/visibility hazard assessment; it never authorizes riding.
-- M02: action-conditioned one-step dynamics target for prediction research only; no actuator command is emitted.
+## Generate and validate locally
 
-## Run locally
+From the repository root, using Python 3.10+ and the standard library:
 
-From the repository root:
+```bash
+python -m pui89_core.topic_cli generate-all --count 100 --seed 89 --out artifacts/topic_synthetic
+python -m pui89_core.topic_cli validate-all --input artifacts/topic_synthetic --seed 89
+python -m pytest -q tests/test_topic_generators.py tests/test_topic_registry.py
+```
 
-    py -m pytest -q tests/test_topic_generators.py
-    py -m pui89_core.topic_cli generate-all --count 100 --seed 89 --out artifacts/topic_synthetic
-    py -m pui89_core.topic_cli validate-all --input artifacts/topic_synthetic --seed 89
+The generator writes one JSONL dataset and SHA-256 manifest per topic. The validator checks topic identity, record integrity, explicit synthetic data class, ground-truth provenance, forbidden label fields and UNKNOWN/null consistency. Generation does not authorize training.
 
-The CLI writes JSONL records and SHA-256 manifests for each topic. validate-all reports a per-topic result. It never authorizes training.
+## Mandatory label and evidence rules
 
-## Ground-truth and evidence limits
+- No human annotation, expert-created labels, manual label correction, manual boxes/masks, AI pseudo-labels or clustering-derived labels.
+- Permitted ground truth is limited to deterministic synthetic geometry, simulator states, physics, independently defined sensor measurements, calibrated geometry, versioned deterministic rules and traceable metadata.
+- AI predictions are never ground truth. If a target is unobservable, calibration is inadequate or evidence conflicts, emit `UNKNOWN` with a null value.
+- Keep synthetic ground truth, independent physical measurements and operational labels in separate evidence strata.
+- Record generator version, seed, coordinate frames, units, calibration, assumptions, formula/rule version, provenance and SHA-256.
+- Split by independent scene/object/episode/site/route, not adjacent frames. Lock test sets before model selection.
 
-Labels are generated only from declared synthetic parameters, deterministic rules, geometry-like values or the stated simplified dynamics equation. Human annotation and pseudo-labels are false by construction; AI predictions are not ground truth. UNKNOWN targets have a null value. Thresholds are illustrative and must be reviewed before research claims. The structured generator does not yet produce photorealistic imagery, calibrated sensors, ROS bags, physical measurements or a validated simulator. Synthetic results do not establish real-world accuracy, product safety or physical readiness.
+## Evidence status — do not overstate
+
+The source and tests exist in the repository. The current batch records focused tests as added but not executed. Therefore:
+- Generator source: **IMPLEMENTED IN SOURCE**.
+- Test execution: **NOT YET VERIFIED**.
+- Dataset rights approval: **NOT YET VERIFIED** for external assets; synthetic generator code is not a substitute for third-party asset rights.
+- Model training: **NOT STARTED / NOT CLAIMED**.
+- Novelty: **HOLD** pending topic-specific claim-level literature and patent review.
+- Physical validation: **NOT STARTED / NOT CLAIMED**.
+
+A passing software test would verify only the encoded software invariants. It would not establish simulator physical validity, real-world accuracy, scientific novelty, product safety or Q1 publication readiness.
