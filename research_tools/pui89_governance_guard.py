@@ -109,7 +109,7 @@ def main(argv=None):
                     if not local_file.is_file(): errors.append(f"asset[{i}] file_path does not exist")
                     elif hashlib.sha256(local_file.read_bytes()).hexdigest().lower()!=str(x.get("sha256","")).lower():
                         errors.append(f"asset[{i}] SHA-256 does not match file bytes")
-            restricted_types=("hardware","sensor","robotics","compute","model_weights","cloud","platform_dependency")
+            restricted_types=("hardware","component","sensor","robotics","compute","compute_infrastructure","model","ai_model","model_weights","cloud","infrastructure","platform","platform_dependency")
             if x.get("asset_type") in restricted_types and (
                 x.get("china_origin_or_control") is not False
                 or x.get("source_control_status") in ("CHINA_CONTROLLED","UNKNOWN")
