@@ -9,6 +9,7 @@
 - Reconciles the product and title fields for all 12 machine-readable Q1 dossiers against the canonical registry.
 - Adds a fail-closed validator that checks exact canonical product/title alignment, not merely topic-ID coverage.
 - Adds a regression test proving that a stale topic title is rejected.
+- This batch does **not** certify that every legacy question, novelty statement, baseline, GT description or metric in the dossier is fully scope-aligned. Those fields require a separate protocol-to-dossier review before scientific use.
 - Preserves the current Q1 gate as BLOCKED_UNTIL_EVIDENCE_COMPLETE, the no-human-annotation/no-pseudo-label rule, and separation of synthetic, simulator and physical evidence.
 
 ## Coverage
@@ -33,7 +34,7 @@
 | Gate | Evidence required | Current status |
 |---|---|---|
 | G1 novelty | Reproducible literature search, closest-work claim matrix, claim-level patent review, independent second pass | HOLD for all 12; N02 particularly high collision risk |
-| G2 method | Frozen hypotheses, protocol, primary endpoint, independent GT design and statistical plan | Protocols documented; implementation/evidence alignment NOT YET VERIFIED |
+| G2 method | Frozen hypotheses, protocol, primary endpoint, independent GT design and statistical plan | Legacy dossier fields require full protocol alignment review; NOT YET VERIFIED |
 | G3 rights/data | Exact-asset commercial-use and AI-training rights, provenance, privacy, origin and SHA-256 | NOT YET VERIFIED |
 | G4 implementation | Executable generator/validator, configuration, local run instructions and dependencies | Mixed repository coverage; no full runtime verification in this batch |
 | G5 experiments | Repeated seeds, grouped splits, baselines, ablations, OOD/fault/counterfactual tests, locked test, uncertainty and failures | NOT RUN / NOT YET VERIFIED |
