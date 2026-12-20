@@ -30,7 +30,7 @@ def make_dataset(root):
                     "ai_prediction_used_as_ground_truth": False,
                 },
             })
-        payload = "".join(json.dumps(row, sort_keys=True) + "\\n" for row in rows).encode()
+        payload = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows).encode()
         filename = f"{code}.jsonl"
         (root / filename).write_bytes(payload)
         topics[code] = {"path": filename, "record_count": len(rows),
@@ -52,7 +52,7 @@ def rewrite_topic(root, code, mutate):
     path = root / f"{code}.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     mutate(rows)
-    encoded = "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows).encode()
+    encoded = "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows).encode()
     path.write_bytes(encoded)
     manifest["topics"][code]["sha256_jsonl"] = hashlib.sha256(encoded).hexdigest()
     (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -71,7 +71,7 @@ def test_preflight_fails_on_hash_tampering(tmp_path):
     data = tmp_path / "data"
     make_dataset(data)
     with (data / "C01.jsonl").open("a", encoding="utf-8") as stream:
-        stream.write("{}\\n")
+        stream.write("{}\n")
     report = preflight(data)
     assert report["status"] == "FAIL"
     assert "C01:sha256_mismatch" in report["problems"]
