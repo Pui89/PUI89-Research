@@ -146,7 +146,7 @@ def run(output_dir: Path, count: int, seed: int, workers: int, timeout: int, gen
     }
     target = output_dir / "portfolio_72_workstreams.json"
     temporary = output_dir / ".portfolio_72_workstreams.json.tmp"
-    temporary.write_text(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     os.replace(temporary, target)
     return report
 
