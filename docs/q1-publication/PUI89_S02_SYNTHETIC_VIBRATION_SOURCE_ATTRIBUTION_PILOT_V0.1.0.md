@@ -57,3 +57,21 @@ If sensor bias, drift, dropout or saturation is injected, source attribution is 
 ## Evidence status
 
 Source: IMPLEMENTED. Tests: WRITTEN / NOT YET EXECUTED. Dataset generation: NOT YET RUN. Training: NOT AUTHORIZED. Physical validation: NOT PERFORMED. Novelty: HOLD. Q1 readiness: NOT READY.
+
+
+## v0.1.1 integrity hardening — 21 December 2026
+
+The pilot implementation now assigns a stable counterfactual-pair identifier from the generation seed and episode index. All terrain/fault variants generated from the same pair key must remain in one episode family and therefore one data split. Distinct episode indices receive distinct family identifiers. This replaces the earlier coarse family key, which could group unrelated episodes and did not explicitly preserve matched counterfactual siblings.
+
+A new `audit_s02_dataset(dataset)` helper checks:
+- record count and S02 identity;
+- training remains unauthorized;
+- valid record structure and split names;
+- family-level split consistency;
+- no simulator latent-truth keys copied into model inputs;
+- KNOWN/UNKNOWN target consistency; and
+- canonical JSONL SHA-256 integrity.
+
+The audit is structural and policy-oriented only. A structural PASS does not establish simulator fidelity, source identifiability, model performance, external-data rights, novelty, or Q1 readiness.
+
+**Status:** code and regression tests committed to the existing S02 PR branch; tests have not been executed in this environment.
