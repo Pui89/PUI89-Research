@@ -23,7 +23,9 @@ def make_dataset(root):
                 "sequence_id": f"{code}-group-{i}", "split": split,
                 "ground_truth": {"target": target, "status": "KNOWN",
                                  "value": "synthetic-value", "source": "deterministic-test",
-                                 "human_annotation": False, "manual_label_correction": False,\n                                 "pseudo_label": False,\n                                 "ai_prediction_used_as_ground_truth": False},
+                                 "human_annotation": False, "manual_label_correction": False,
+                                 "pseudo_label": False,
+                                 "ai_prediction_used_as_ground_truth": False},
             })
         payload = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows).encode()
         filename = f"{code}.jsonl"
