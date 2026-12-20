@@ -2,9 +2,10 @@
 import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tools.shared_ai_core.fast_track_coordinator import REQUIRED_EXECUTION_GATES
-from tools.shared_ai_core.screen_fast_track import screen_portfolio
+from tools.shared_ai_core.screen_fast_track import screen_portfolio, write_atomic
 
 ROOT = Path(__file__).resolve().parents[3]
 PORTFOLIO = ROOT / "tools" / "shared_ai_core" / "portfolio_12x6.json"
@@ -46,6 +47,16 @@ class FastTrackEvidenceScreenTests(unittest.TestCase):
         adaptation = [r for r in report["results"] if r["lane"] == "ADAPTATION_GATE"]
         self.assertEqual(60, len(adaptation))
         self.assertTrue(all(r["status"] == "ADAPTATION_REVIEW_REQUIRED" for r in adaptation))
+
+
+    def test_atomic_writer_emits_parseable_json_with_real_newline(self):
+        payload = {"status": "SCREENING_COMPLETE", "workstreams": 72}
+        with TemporaryDirectory() as directory:
+            target = Path(directory) / "nested" / "screening.json"
+            write_atomic(target, payload)
+            raw = target.read_bytes()
+            self.assertTrue(raw.endswith(b"\n"))
+            self.assertEqual(payload, json.loads(raw.decode("utf-8")))
 
     def test_worker_limit_is_enforced(self):
         with self.assertRaises(ValueError):
