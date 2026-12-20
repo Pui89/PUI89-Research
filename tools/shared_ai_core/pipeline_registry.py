@@ -20,7 +20,7 @@ FAMILIES: Tuple[PipelineFamily, ...] = (
 )
 PRODUCTS: Tuple[str, ...] = (
     "Coconut Harvest AI", "PUI89 Sentinel", "AI HOME", "AI NOMAD",
-    "PUI89 AI Global SUV", "PUI89 AI Step-Through Scooter",
+    "PUI89 AI Global SUV", "AI Step-Through Scooter",
 )
 TOPICS: Tuple[str, ...] = ("C01", "C02", "S01", "S02", "H01", "H02", "N01", "N02", "V01", "V02", "M01", "M02")
 
