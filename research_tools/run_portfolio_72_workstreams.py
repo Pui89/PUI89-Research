@@ -67,7 +67,10 @@ def validate_registry(records: list[dict]) -> None:
             raise ValueError("primary lane does not match topic owner")
 
 
-def run(output_dir: Path, count: int, seed: int, workers: int, timeout: int, generate: bool) -> dict:
+def run(output_dir: Path, count: int, seed: int, workers: int, timeout: int, generate: bool,
+        authorize_synthetic_baseline: bool = False) -> dict:
+    if authorize_synthetic_baseline and not generate:
+        raise ValueError("--authorize-synthetic-baseline requires --generate-synthetic-data")
     output_dir = output_dir.resolve()
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"output directory is not empty: {output_dir}")
@@ -82,6 +85,8 @@ def run(output_dir: Path, count: int, seed: int, workers: int, timeout: int, gen
             "--count", str(count), "--seed", str(seed), "--workers", str(workers),
             "--timeout", str(timeout),
         ]
+        if authorize_synthetic_baseline:
+            command.append("--authorize-synthetic-baseline")
         completed = subprocess.run(
             command, cwd=ROOT, capture_output=True, text=True,
             encoding="utf-8", errors="replace", timeout=timeout + 30,
@@ -129,6 +134,7 @@ def run(output_dir: Path, count: int, seed: int, workers: int, timeout: int, gen
             "ai_pseudo_labels": False,
             "unsupported_ground_truth": "UNKNOWN",
             "training_authorized": False,
+            "classical_synthetic_baseline_authorized": authorize_synthetic_baseline,
             "deep_learning_training": "NOT_PERFORMED",
             "physical_validation": "NOT_PERFORMED",
             "adaptation_approval_required": True,
@@ -141,7 +147,8 @@ def run(output_dir: Path, count: int, seed: int, workers: int, timeout: int, gen
             "One canonical dataset is generated per topic and referenced by workstreams; no false multiplication into 72 datasets.",
             "Only the topic-owner product is primary; cross-product use remains gated.",
             "Synthetic structured records do not establish real-world performance or simulator fidelity.",
-            "No model training, hardware integration, safety certification, or physical validation.",
+            "No deep-learning training, hardware integration, safety certification, or physical validation.",
+            "If explicitly enabled, the optional classical baseline measures agreement with synthetic generator labels only; it is not real-world validation.",
         ],
     }
     target = output_dir / "portfolio_72_workstreams.json"
@@ -159,13 +166,16 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=min(12, os.cpu_count() or 1))
     parser.add_argument("--timeout", type=int, default=3600)
     parser.add_argument("--generate-synthetic-data", action="store_true",
-                        help="run 12-topic synthetic generator and audit; no model training")
+                        help="run 12-topic synthetic generator and audit")
+    parser.add_argument("--authorize-synthetic-baseline", action="store_true",
+                        help="also run the optional 12-topic classical baseline on synthetic labels")
     args = parser.parse_args()
     if args.count < 120 or not 1 <= args.workers <= 12 or args.timeout < 1:
         parser.error("count >=120, workers 1-12, timeout >=1 required")
     try:
         report = run(args.output_dir, args.count, args.seed, args.workers,
-                     args.timeout, args.generate_synthetic_data)
+                     args.timeout, args.generate_synthetic_data,
+                     args.authorize_synthetic_baseline)
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
         print(json.dumps({"status": "HOLD", "error": str(exc)}), file=sys.stderr)
         return 2
@@ -177,7 +187,11 @@ def main() -> int:
         "lanes": report["lane_counts"],
         "mode": report["execution_mode"],
         "report": str(args.output_dir / "portfolio_72_workstreams.json"),
-        "model_training": "NOT_PERFORMED",
+        "classical_synthetic_baseline": (
+            "AUTHORIZED" if report["policy"]["classical_synthetic_baseline_authorized"]
+            else "NOT_AUTHORIZED"
+        ),
+        "deep_learning_training": "NOT_PERFORMED",
         "physical_validation": "NOT_PERFORMED",
     }, indent=2))
     return 0
