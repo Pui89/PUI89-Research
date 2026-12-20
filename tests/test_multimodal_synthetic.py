@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -34,6 +35,17 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
             assert gt["status"] == "KNOWN"
             assert gt["bbox_xyxy"]["visible_pixels"] > 0
         assert (out / scene["mesh"]).is_file()
+        mesh_text = (out / scene["mesh"]).read_text()
+        mesh_lines = mesh_text.splitlines()
+        vertices = [tuple(float(v) for v in line.split()[1:]) for line in mesh_lines if line.startswith("v ")]
+        faces = [[int(v) for v in line.split()[1:]] for line in mesh_lines if line.startswith("f ")]
+        assert mesh_lines[1] == f"o {topic}_scene"
+        assert len(vertices) >= 8 and len(faces) > 0
+        assert all(math.isfinite(v) for vertex in vertices for v in vertex)
+        assert all(1 <= idx <= len(vertices) for face in faces for idx in face)
+        assert scene["scene_state"]["geometry_profile"]["units"] == "metre"
+        assert scene["scene_state"]["sensor_model"]["calibrated"] is False
+        assert scene["sensor_model"]["equations"]
         assert (out / scene["sensor_trace"]).is_file()
         rows = [json.loads(line) for line in (out / scene["sensor_trace"]).read_text().splitlines()]
         assert len(rows) == 3
