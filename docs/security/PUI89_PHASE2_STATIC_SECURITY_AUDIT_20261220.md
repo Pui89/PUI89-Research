@@ -8,7 +8,7 @@
 
 - Workflow files discovered in the repository trees: **112 total** across 11 repositories.
 - Selected workflows reviewed by source inspection: security, CodeQL, dependency review, Pages deployment, and media intake.
-- A workflow-input shell-interpolation hardening change is prepared in the accompanying PR branch for Research.
+- A workflow-input shell-interpolation hardening change is included in Draft PR #316.
 - No evidence was found in this review that PUI89 operates FortiWeb. The FortiWeb incident is used as a defensive design case, not as a claim that PUI89 was affected or compromised.
 
 ## Repository workflow inventory
@@ -35,7 +35,7 @@ Counts are file-tree observations, not proof that workflows are enabled, success
 
 The original workflow interpolated dispatch inputs directly into a shell command. The Python program validates them as integers and enforces hard caps, but validation occurs only after the shell has parsed the command. This is an avoidable command-injection boundary.
 
-**Change prepared:** pass dispatch values through step-level environment variables, then quote the environment-variable expansions in the command. Python's integer parsing and hard caps remain the second validation layer. This change does not enable downloads; the workflow remains manual-only and the intake program's default behavior remains metadata-only unless its explicit download flag and exact-asset approval requirements are met.
+**Change included in Draft PR #316:** pass dispatch values through step-level environment variables, then quote the environment-variable expansions in the command. Python's integer parsing and hard caps remain the second validation layer. This change does not enable downloads; the workflow remains manual-only and the intake program's default behavior remains metadata-only unless its explicit download flag and exact-asset approval requirements are met.
 
 ### 2. Mutable GitHub Actions references
 
@@ -67,9 +67,9 @@ The intake code fails closed on missing provenance and requires an exact-asset P
 | Priority | Area | Required action | Status |
 |---|---|---|---|
 | P0 | FortiWeb, only if present in an actual PUI89 environment | Inventory product/version and management exposure; apply vendor-fixed release; preserve logs; reconcile administrator accounts and config; rotate exposed credentials/keys; review downstream access | NOT APPLICABLE unless asset inventory finds FortiWeb |
-| P1 | Research media intake | Pass dispatch values through environment variables; preserve numeric bounds and metadata-only default | IMPLEMENTED IN THIS PR BRANCH; NOT TESTED |
+| P1 | Research media intake | Pass dispatch values through environment variables; preserve numeric bounds and metadata-only default | IMPLEMENTED IN Draft PR #316; NOT TESTED |
 | P1 | GitHub organization/repository administration | Review owners/admins, collaborators, GitHub Apps, OAuth grants, deploy keys, PATs, branch rules, environment protection, Actions settings and secret scopes | NOT YET VERIFIED |
-| P1 | Mutable action refs | Resolve and pin every third-party action to a verified full SHA | REVIEW REQUIRED |
+| P1 | Mutable action refs | Resolve and pin every third-party action to a verified full SHA | PARTIAL: checkout pinned in Draft PR #415 (Coconut) and #295 (Sentinel); remaining refs REVIEW REQUIRED |
 | P1 | CodeQL pins | Review and update old CodeQL pins in Coconut, Sentinel and NOMAD after verifying upstream SHAs | REVIEW REQUIRED |
 | P1 | Secret exposure | Run approved secret scanning including history; if any real credential is exposed, revoke/rotate it and inspect downstream use | NOT RUN |
 | P2 | Dependency health | Review Dependabot alerts/PRs and lockfile coverage in each repository; produce an SBOM where feasible | NOT YET VERIFIED |
