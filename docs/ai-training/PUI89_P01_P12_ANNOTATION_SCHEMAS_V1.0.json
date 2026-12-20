@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "status": "PROPOSED_SCHEMA_NOT_DATASET_APPROVAL",
+  "status": "DEPRECATED_DO_NOT_USE_FOR_ACTIVE_RESEARCH",
   "common": {
     "sample_id": "string_unique",
     "product_id": "one_of_six_product_ids",
@@ -331,5 +331,8 @@
         "OOD_abstention"
       ]
     }
-  }
+  },
+  "deprecated": true,
+  "superseded_by": "docs/ai-training/PUI89_CANONICAL_C01_M02_SYNTHETIC_GROUND_TRUTH_SCHEMA_V1.0.json",
+  "deprecation_reason": "Legacy P01-P12 human-annotation schema conflicts with canonical C01-M02 taxonomy and the approved no-human-annotation/no-pseudo-label policy. Retained only for historical traceability; not valid for current data intake or training."
 }
