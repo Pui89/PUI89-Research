@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "registry_date": "2026-12-19",
+  "policy": {
+    "zero_cost_only": true,
+    "human_annotation_allowed": false,
+    "manual_label_correction_allowed": false,
+    "ai_pseudo_labels_allowed": false,
+    "china_controlled_models_or_infrastructure_allowed": false,
+    "unsupported_ground_truth": "UNKNOWN"
+  },
+  "topics": [
+    {"id":"C01","project":"Coconut Harvest AI","title":"Automatic Coconut Appearance-Group Classification under Visual Variations","synthetic":"Procedural coconut-like instances with controlled appearance, illumination, viewpoint, occlusion and background variation.","ground_truth":"Generator state and deterministic appearance-group rules; no biological maturity or harvest-readiness inference."},
+    {"id":"C02","project":"Coconut Harvest AI","title":"Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction","synthetic":"Calibrated multi-view scenes with known camera poses, object geometry, depth and occlusion.","ground_truth":"Exact simulator object transforms, mesh geometry, camera intrinsics/extrinsics and visibility masks."},
+    {"id":"S01","project":"PUI89 Sentinel","title":"Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation","synthetic":"Terrain geometry/material/friction/slope variation paired with robot configuration and motion state.","ground_truth":"Simulator contact, slope, friction, collision and robot stability state; unknown when not observable."},
+    {"id":"S02","project":"PUI89 Sentinel","title":"Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies","synthetic":"Rigid-body and terrain excitation signals with independently controlled injected component states.","ground_truth":"Known simulator excitation, component health state, IMU/force traces and deterministic signal decomposition."},
+    {"id":"H01","project":"AI HOME","title":"Privacy-Preserving Identity-Free Occupancy Estimation","synthetic":"Identity-free room occupancy scenes using silhouettes, depth/range and occlusion without face or identity attributes.","ground_truth":"Simulator agent count and room-zone occupancy state; no identity labels or biometric inference."},
+    {"id":"H02","project":"AI HOME","title":"Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment","synthetic":"Time-aligned water, humidity, electrical, vibration and proximity signals with controlled faults and hazard states.","ground_truth":"Simulator hazard state, sensor fault injection, physical threshold rules and event timestamps."},
+    {"id":"N01","project":"AI NOMAD","title":"Luggage Handling-Event Reconstruction from Multimodal Sensor Data","synthetic":"Rigid-body luggage trajectories with carry, roll, lift, drop-like safe simulation and handling transitions.","ground_truth":"Simulator pose/velocity, contact events, IMU measurements and exact event-state transitions."},
+    {"id":"N02","project":"AI NOMAD","title":"Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage","synthetic":"Thermal RC networks with ambient/load/fan variation, sensor noise and controlled cooling degradation.","ground_truth":"Known thermal parameters, injected degradation, simulated temperatures, fan state and energy/load state."},
+    {"id":"V01","project":"PUI89 AI Global SUV","title":"Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions","synthetic":"Vehicle-view road/water scenes with calibrated camera geometry, rain, glare, reflections and visibility shifts.","ground_truth":"Scene geometry, water surface/depth state, road masks and camera calibration from simulator."},
+    {"id":"V02","project":"PUI89 AI Global SUV","title":"Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention","synthetic":"Asynchronous camera/range/vehicle-state streams with clock drift, missing packets, sensor faults and hazards.","ground_truth":"Simulator hazard/risk state, source timestamps, injected faults and valid/invalid modality masks."},
+    {"id":"M01","project":"AI Step-Through Scooter","title":"Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment","synthetic":"Rider-view road and water scenes with known water surface, road plane, camera pose and visibility changes.","ground_truth":"Simulator water depth relative to road plane, camera geometry and deterministic mobility hazard thresholds."},
+    {"id":"M02","project":"AI Step-Through Scooter","title":"Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults","synthetic":"Two-wheel dynamics with manoeuvre, road disturbance, load, speed and injected IMU faults.","ground_truth":"Known simulated dynamics, stability margins, sensor fault state and physical model residuals."}
+  ]
+}
