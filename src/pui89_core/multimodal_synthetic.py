@@ -1,0 +1,322 @@
+"""Deterministic, dependency-free multimodal synthetic scenes for PUI89.
+
+Produces RGB PPM frames, Wavefront OBJ geometry and topic-specific sensor traces.
+These are procedural simulation artifacts, not physically validated sensor data.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+import struct
+import zlib
+from pathlib import Path
+from typing import Any
+
+TOPIC_PRODUCTS = {
+    "C01": "Coconut Harvest AI", "C02": "Coconut Harvest AI",
+    "S01": "PUI89 Sentinel", "S02": "PUI89 Sentinel",
+    "H01": "AI HOME", "H02": "AI HOME",
+    "N01": "AI NOMAD", "N02": "AI NOMAD",
+    "V01": "PUI89 AI Global SUV", "V02": "PUI89 AI Global SUV",
+    "M01": "AI Step-Through Scooter", "M02": "AI Step-Through Scooter",
+}
+VERSION = "0.1.0"
+LABEL_POLICY = {
+    "human_annotation": False, "manual_label_correction": False,
+    "ai_pseudo_labels": False, "ai_predictions_are_ground_truth": False,
+    "unsupported_ground_truth": "UNKNOWN",
+}
+
+# Each profile declares its own sensor channels and units. Values are synthetic.
+SENSOR_CHANNELS = {
+    "C01": {"rgb_mean": "normalized_intensity", "surface_hue": "degree", "surface_reflectance": "ratio"},
+    "C02": {"left_camera_u": "pixel", "right_camera_u": "pixel", "depth": "metre", "disparity": "pixel"},
+    "S01": {"imu_accel_z": "m/s2", "foot_contact_count": "count", "terrain_slope": "degree"},
+    "S02": {"chassis_accel_x": "m/s2", "chassis_accel_y": "m/s2", "chassis_accel_z": "m/s2", "motor_current": "ampere"},
+    "H01": {"pir_motion": "normalized_signal", "thermal_presence": "normalized_signal", "door_contact": "boolean"},
+    "H02": {"water_leak": "boolean", "smoke": "normalized_signal", "temperature": "celsius", "current": "ampere", "humidity": "percent"},
+    "N01": {"imu_accel_x": "m/s2", "imu_accel_y": "m/s2", "imu_accel_z": "m/s2", "angular_speed": "rad/s", "contact_impulse": "N s"},
+    "N02": {"temperature": "celsius", "fan_rpm": "rpm", "fan_power": "watt", "battery_state": "percent"},
+    "V01": {"camera_range": "metre", "radar_range": "metre", "wheel_speed": "m/s", "water_depth": "millimetre"},
+    "V02": {"camera_risk": "ratio", "radar_risk": "ratio", "imu_yaw": "rad/s", "wheel_speed": "m/s", "timestamp_age": "second"},
+    "M01": {"water_depth": "millimetre", "water_current": "m/s", "visibility": "ratio", "edge_clearance": "metre"},
+    "M02": {"imu_yaw": "rad/s", "wheel_speed": "m/s", "steering": "ratio", "friction_estimate": "ratio"},
+}
+
+PALETTES = {
+    "C01": (56, 126, 68), "C02": (174, 132, 67),
+    "S01": (91, 108, 115), "S02": (78, 95, 112),
+    "H01": (87, 145, 180), "H02": (174, 112, 73),
+    "N01": (38, 84, 132), "N02": (68, 102, 146),
+    "V01": (102, 116, 128), "V02": (72, 103, 137),
+    "M01": (55, 126, 164), "M02": (105, 116, 128),
+}
+
+def _sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def _inside_circle(x: int, y: int, cx: int, cy: int, rx: int, ry: int) -> bool:
+    return ((x-cx)/max(1,rx))**2 + ((y-cy)/max(1,ry))**2 <= 1.0
+
+def _object_pixel(topic: str, x: int, y: int, cx: int, cy: int) -> bool:
+    # Low-resolution topic-specific silhouettes; these are visualization proxies,
+    # not photorealistic imagery or semantic segmentation ground truth.
+    if topic == "C01":  # coconut appearance proxy
+        return _inside_circle(x,y,cx,cy,10,9)
+    if topic == "C02":  # calibrated multi-view target marker
+        return abs(x-cx)<=2 or abs(y-cy)<=2 or _inside_circle(x,y,cx,cy,8,8)
+    if topic == "S01":  # terrain rock
+        return _inside_circle(x,y,cx,cy,12,8) and not (y<cy-6 and x<cx-5)
+    if topic == "S02":  # vibration sensor / chassis block
+        return abs(x-cx)<=10 and abs(y-cy)<=6 and ((y-cy)%3 != 0)
+    if topic == "H01":  # doorway plus identity-free occupancy indicator
+        return (abs(x-cx)<=8 and cy-10<=y<=cy+10) or _inside_circle(x,y,cx,cy-5,3,3)
+    if topic == "H02":  # water droplet / hazard marker
+        return _inside_circle(x,y,cx,cy+3,7,7) or (abs(x-cx)<=3 and cy-10<=y<cy+3)
+    if topic == "N01":  # luggage case and handle
+        return (abs(x-cx)<=9 and cy-7<=y<=cy+9) or (abs(y-(cy-10))<=1 and abs(x-cx)<=5)
+    if topic == "N02":  # thermal electronics enclosure
+        return abs(x-cx)<=10 and abs(y-cy)<=8 and ((y-cy)%4 != 0)
+    if topic == "V01":  # vehicle side silhouette
+        return (abs(x-cx)<=12 and cy-5<=y<=cy+4) or _inside_circle(x,y,cx-7,cy+5,4,4) or _inside_circle(x,y,cx+7,cy+5,4,4)
+    if topic == "V02":  # road vehicle / lane scene
+        return abs(x-cx)<=9 and cy-5<=y<=cy+7
+    if topic == "M01":  # flood waterline and road edge marker
+        return abs(y-cy)<=2 and cx-13<=x<=cx+13
+    # M02: scooter profile with two wheels and a handlebar.
+    return (_inside_circle(x,y,cx-7,cy+6,4,4) or _inside_circle(x,y,cx+8,cy+6,4,4)
+            or (cx-7<=x<=cx+8 and cy<=y<=cy+2) or (cx+5<=x<=cx+7 and cy-8<=y<=cy))
+
+def _write_ppm(path: Path, topic: str, frame: int, frames: int, scene: dict[str, Any]) -> None:
+    # Procedural RGB renderer. Temporal motion is deterministic and topic-coded.
+    w, h = 160, 120
+    base = PALETTES[topic]
+    shift = frame / max(1, frames - 1)
+    obj_x = int(22 + 105 * shift + scene["motion_phase"] * 8) % 145
+    obj_y = int(43 + scene["object_height"] * 24)
+    pixels = bytearray()
+    for y in range(h):
+        for x in range(w):
+            if y < 62:
+                c = (min(255, 110 + y // 3), min(255, 155 + y // 4), min(255, 190 + y // 5))
+            else:
+                c = (max(0, base[0] - (y - 62) // 3), max(0, base[1] - (y - 62) // 3), max(0, base[2] - (y - 62) // 3))
+            if _object_pixel(topic, x, y, obj_x, obj_y):
+                c = base
+            if topic in ("V01","V02") and y >= 62 and abs(x-80)<=1:
+                c = (205,205,185) if (y//8)%2 == 0 else c
+            if y == 61:
+                c = (45, 55, 60)
+            pixels.extend(c)
+    path.write_bytes(f"P6\n{w} {h}\n255\n".encode("ascii") + pixels)
+
+def _write_obj(path: Path, scene: dict[str, Any]) -> None:
+    # Two deterministic cuboids: ground patch and scene object.
+    x, y, z = scene["object_xyz_m"]
+    sx, sy, sz = scene["object_size_m"]
+    verts = [
+        (-2, 0, -2), (2, 0, -2), (2, 0, 2), (-2, 0, 2),
+        (x-sx/2, y, z-sz/2), (x+sx/2, y, z-sz/2),
+        (x+sx/2, y+sy, z+sz/2), (x-sx/2, y+sy, z+sz/2),
+    ]
+    faces = [(1,2,3,4), (5,6,7,8), (1,5,8,4), (2,6,7,3),
+             (1,2,6,5), (4,3,7,8)]
+    lines = ["# PUI89 procedural geometry; metres; synthetic only", "o scene"]
+    lines += [f"v {a:.6f} {b:.6f} {c:.6f}" for a,b,c in verts]
+    lines += ["f " + " ".join(map(str, face)) for face in faces]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+def _sensor_trace(topic: str, rng: random.Random, scene: dict[str, Any], frames: int) -> list[dict[str, Any]]:
+    rows = []
+    for i in range(frames):
+        t = i / 10.0
+        noise = lambda sigma: rng.gauss(0.0, sigma)
+        if topic == "C01":
+            v = {"rgb_mean": round(max(0,min(1,.55+noise(.03))),5),
+                 "surface_hue": round((scene["latent_state"]*87+noise(2))%360,4),
+                 "surface_reflectance": round(max(0,min(1,.45+noise(.04))),5)}
+        elif topic == "C02":
+            z = scene["object_xyz_m"][2]
+            disparity = 24.0 / max(.1,z)
+            v = {"left_camera_u": round(80+noise(.3),3), "right_camera_u": round(80-disparity+noise(.3),3),
+                 "depth": round(z+noise(.025),4), "disparity": round(disparity+noise(.2),4)}
+        elif topic in ("S01","S02"):
+            freq = 2.0 if topic == "S01" else 18.0
+            a = math.sin(2*math.pi*freq*t)
+            v = {"imu_accel_z": round(9.81+a*.4+noise(.04),5),
+                 "foot_contact_count": int(scene["latent_state"]*4)%5,
+                 "terrain_slope": round(scene["latent_state"]*30+noise(.5),4)}
+            if topic == "S02":
+                v.update({"chassis_accel_x": round(a*.7+noise(.03),5),
+                          "chassis_accel_y": round(math.cos(2*math.pi*freq*t)*.5+noise(.03),5),
+                          "chassis_accel_z": round(9.81+a+noise(.04),5),
+                          "motor_current": round(2+scene["latent_state"]*4+noise(.08),4)})
+        elif topic == "H01":
+            v = {"pir_motion": round(max(0,min(1,scene["latent_state"]+noise(.04))),5),
+                 "thermal_presence": round(max(0,min(1,scene["latent_state"]*.9+noise(.05))),5),
+                 "door_contact": bool(i == 0 and scene["latent_state"] > .5)}
+        elif topic == "H02":
+            v = {"water_leak": scene["latent_state"] > .8, "smoke": round(max(0,min(1,scene["latent_state"]*.7+noise(.03))),5),
+                 "temperature": round(22+scene["latent_state"]*38+noise(.2),3),
+                 "current": round(1+scene["latent_state"]*10+noise(.1),3),
+                 "humidity": round(35+scene["latent_state"]*55+noise(.5),3)}
+        elif topic == "N01":
+            v = {"imu_accel_x": round(noise(.12),5), "imu_accel_y": round(noise(.12),5),
+                 "imu_accel_z": round(9.81+scene["latent_state"]*3+noise(.15),5),
+                 "angular_speed": round(scene["latent_state"]*.8+noise(.02),5),
+                 "contact_impulse": round((scene["latent_state"]*8 if i == frames//2 else 0)+noise(.03),5)}
+        elif topic == "N02":
+            temp = 28+scene["latent_state"]*25+0.2*i
+            v = {"temperature": round(temp+noise(.15),3), "fan_rpm": round(max(0,(temp-40)*110),2),
+                 "fan_power": round(max(0,(temp-40)*.04),4), "battery_state": round(90-i*.05,3)}
+        elif topic == "V01":
+            distance = max(.5,scene["object_xyz_m"][2])
+            v = {"camera_range": round(distance+noise(.08),4), "radar_range": round(distance+noise(.04),4),
+                 "wheel_speed": round(8+noise(.12),4), "water_depth": round(scene["latent_state"]*350+noise(4),2)}
+        elif topic == "V02":
+            v = {"camera_risk": round(max(0,min(1,scene["latent_state"]+noise(.04))),5),
+                 "radar_risk": round(max(0,min(1,scene["latent_state"]+noise(.03))),5),
+                 "imu_yaw": round(scene["latent_state"]*.15+noise(.01),5),
+                 "wheel_speed": round(12+noise(.1),4), "timestamp_age": round(i*.003,5)}
+        elif topic == "M01":
+            v = {"water_depth": round(scene["latent_state"]*300+noise(5),2),
+                 "water_current": round(scene["latent_state"]*.9+noise(.03),4),
+                 "visibility": round(max(0,min(1,1-scene["latent_state"]*.5+noise(.02))),5),
+                 "edge_clearance": round(0.6-scene["latent_state"]*.2+noise(.01),4)}
+        else:  # M02
+            v = {"imu_yaw": round(scene["latent_state"]*.2+noise(.015),5),
+                 "wheel_speed": round(6+noise(.08),4), "steering": round(noise(.02),5),
+                 "friction_estimate": round(max(.05,1-scene["latent_state"]*.6+noise(.02)),5)}
+        rows.append({"timestamp_s": round(t,3), "topic_code": topic, "channels": v,
+                     "channel_units": SENSOR_CHANNELS[topic]})
+    return rows
+
+def generate_topic_scene(topic: str, count: int, seed: int, output_dir: Path,
+                         frames_per_scene: int = 4, encode_video: bool = False) -> dict[str, Any]:
+    topic = topic.upper()
+    if topic not in TOPIC_PRODUCTS:
+        raise ValueError(f"unsupported topic: {topic}")
+    if count < 1 or frames_per_scene < 2 or frames_per_scene > 120:
+        raise ValueError("count >=1 and frames_per_scene 2..120 required")
+    rng = random.Random(seed)
+    root = output_dir / topic
+    root.mkdir(parents=True, exist_ok=False)
+    artifacts = []
+    for index in range(count):
+        scene_seed = seed + index * 1009
+        srng = random.Random(scene_seed)
+        latent = srng.random()
+        scene_id = f"{topic}-scene-{seed}-{index:05d}"
+        scene = {
+            "scene_id": scene_id, "topic_code": topic, "owner_product": TOPIC_PRODUCTS[topic],
+            "latent_state": round(latent, 8),
+            "object_xyz_m": [round(srng.uniform(-1,1),4), 0.0, round(srng.uniform(2,12),4)],
+            "object_size_m": [round(srng.uniform(.2,1.2),4), round(srng.uniform(.3,1.8),4), round(srng.uniform(.2,1.2),4)],
+            "object_height": round(srng.random(),5), "motion_phase": round(srng.random(),5),
+            "ground_truth_source": "procedural_scene_state_and_declared_geometry",
+            "ground_truth_status": "KNOWN",
+        }
+        scene_dir = root / scene_id
+        scene_dir.mkdir()
+        frame_paths = []
+        for frame in range(frames_per_scene):
+            p = scene_dir / f"frame_{frame:04d}.ppm"
+            _write_ppm(p, topic, frame, frames_per_scene, scene)
+            frame_paths.append(p.relative_to(output_dir).as_posix())
+        mesh = scene_dir / "scene.obj"
+        _write_obj(mesh, scene)
+        sensors = scene_dir / "sensors.jsonl"
+        trace = _sensor_trace(topic, random.Random(scene_seed ^ 0x89A5), scene, frames_per_scene)
+        sensors.write_text("".join(json.dumps(x, sort_keys=True, allow_nan=False)+"\n" for x in trace), encoding="utf-8")
+        video = {"status": "FRAME_SEQUENCE_ONLY_NOT_ENCODED", "frames": frame_paths}
+        if encode_video:
+            # Optional ffmpeg path; deterministic source frames are retained.
+            import shutil, subprocess
+            ffmpeg = shutil.which("ffmpeg")
+            if ffmpeg:
+                target = scene_dir / "sequence.mp4"
+                proc = subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", "10",
+                    "-i", str(scene_dir / "frame_%04d.ppm"), "-pix_fmt", "yuv420p", str(target)],
+                    capture_output=True, text=True, check=False)
+                if proc.returncode == 0:
+                    video = {"status": "ENCODED_WITH_LOCAL_FFMPEG", "path": target.relative_to(output_dir).as_posix()}
+                else:
+                    video = {"status": "ENCODING_FAILED", "error": proc.stderr[-1000:], "frames": frame_paths}
+            else:
+                video = {"status": "FFMPEG_NOT_AVAILABLE", "frames": frame_paths}
+        artifacts.append({
+            "scene_id": scene_id, "owner_product": TOPIC_PRODUCTS[topic],
+            "topic_code": topic, "scene_state": scene, "frames": frame_paths,
+            "mesh": mesh.relative_to(output_dir).as_posix(),
+            "sensor_trace": sensors.relative_to(output_dir).as_posix(),
+            "video": video,
+        })
+    return {"topic_code": topic, "owner_product": TOPIC_PRODUCTS[topic],
+            "scene_count": count, "frames_per_scene": frames_per_scene,
+            "sensor_channels": SENSOR_CHANNELS[topic], "scenes": artifacts}
+
+def generate_portfolio(output_dir: Path, count: int = 2, seed: int = 8901,
+                       workers: int = 12, frames_per_scene: int = 4,
+                       encode_video: bool = False) -> dict[str, Any]:
+    from concurrent.futures import ProcessPoolExecutor
+    if not 1 <= workers <= 12:
+        raise ValueError("workers must be 1..12")
+    output_dir = Path(output_dir)
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise FileExistsError(f"output directory must be empty: {output_dir}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    tasks = [(topic, count, seed+i*100003, output_dir, frames_per_scene, encode_video)
+             for i, topic in enumerate(TOPIC_PRODUCTS)]
+    if workers == 1:
+        results = [_worker(task) for task in tasks]
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(_worker, tasks))
+    topics = {r["topic_code"]: r for r in results}
+    product_evidence = {}
+    for product in dict.fromkeys(TOPIC_PRODUCTS.values()):
+        owned = [code for code, owner in TOPIC_PRODUCTS.items() if owner == product]
+        product_evidence[product] = {
+            "owned_topics": owned, "status": "SYNTHETIC_ONLY_NOT_VALIDATED",
+            "artifacts": {code: topics[code] for code in owned},
+            "cross_product_transfer": "HOLD_PRODUCT_SPECIFIC_VALIDATION_REQUIRED",
+        }
+    workstreams = []
+    for product in product_evidence:
+        for topic, owner in TOPIC_PRODUCTS.items():
+            is_owner = product == owner
+            workstreams.append({"product": product, "topic_code": topic,
+                "lane": "OWNER_EVIDENCE" if is_owner else "TRANSFER_REVIEW_HOLD",
+                "status": "SYNTHETIC_ONLY_NOT_VALIDATED" if is_owner else "HOLD",
+                "evidence_inherited": False})
+    files = []
+    for path in sorted(output_dir.rglob("*")):
+        if path.is_file():
+            files.append({"path": path.relative_to(output_dir).as_posix(),
+                          "bytes": path.stat().st_size, "sha256": _sha(path)})
+    manifest = {
+        "schema_version": "pui89.multimodal.synthetic.v1", "generator_version": VERSION,
+        "seed": seed, "product_count": 6, "topic_count": 12, "workstream_count": 72,
+        "records_per_topic": count, "frames_per_scene": frames_per_scene,
+        "execution": {"workers": min(workers,12), "parallel_topics": True},
+        "modalities": ["RGB_PPM_IMAGES", "TEMPORAL_FRAME_SEQUENCES", "WAVEFRONT_OBJ_GEOMETRY", "TOPIC_SPECIFIC_SENSOR_TRACES"],
+        "video_encoding": "OPTIONAL_FFMPEG; FRAME_SEQUENCE_RETAINED",
+        "topics": topics, "product_evidence": product_evidence, "workstreams": workstreams,
+        "label_policy": LABEL_POLICY,
+        "evidence_boundary": "Procedural synthetic artifacts only; no real-world data, simulator-fidelity evidence, model training, physical validation, or safety claims.",
+        "training_authorized": False, "model_training": "NOT_PERFORMED",
+        "physical_validation": "NOT_PERFORMED", "simulator_fidelity": "NOT_VALIDATED",
+        "files": files,
+    }
+    (output_dir / "multimodal_manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False)+"\n", encoding="utf-8")
+    return manifest
+
+def _worker(task: tuple) -> dict[str, Any]:
+    return generate_topic_scene(*task)

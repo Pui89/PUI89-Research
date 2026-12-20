@@ -1,0 +1,54 @@
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from pui89_core.multimodal_synthetic import TOPIC_PRODUCTS, generate_portfolio
+
+def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp_path):
+    out = tmp_path / "multi"
+    manifest = generate_portfolio(out, count=1, seed=19, workers=2, frames_per_scene=3)
+    assert manifest["topic_count"] == 12
+    assert manifest["product_count"] == 6
+    assert manifest["workstream_count"] == 72
+    assert set(manifest["topics"]) == set(TOPIC_PRODUCTS)
+    for topic, data in manifest["topics"].items():
+        assert data["scene_count"] == 1
+        scene = data["scenes"][0]
+        assert len(scene["frames"]) == 3
+        assert all((out / p).is_file() for p in scene["frames"])
+        assert (out / scene["mesh"]).is_file()
+        assert (out / scene["sensor_trace"]).is_file()
+        rows = [json.loads(line) for line in (out / scene["sensor_trace"]).read_text().splitlines()]
+        assert len(rows) == 3
+        assert all(row["topic_code"] == topic for row in rows)
+        assert scene["owner_product"] == TOPIC_PRODUCTS[topic]
+    for product, evidence in manifest["product_evidence"].items():
+        assert len(evidence["owned_topics"]) == 2
+        assert evidence["cross_product_transfer"] == "HOLD_PRODUCT_SPECIFIC_VALIDATION_REQUIRED"
+    assert sum(x["lane"] == "OWNER_EVIDENCE" for x in manifest["workstreams"]) == 12
+    assert sum(x["lane"] == "TRANSFER_REVIEW_HOLD" for x in manifest["workstreams"]) == 60
+    assert manifest["training_authorized"] is False
+    assert manifest["physical_validation"] == "NOT_PERFORMED"
+
+def test_multimodal_generation_is_deterministic(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    ma = generate_portfolio(a, count=1, seed=23, workers=1, frames_per_scene=2)
+    mb = generate_portfolio(b, count=1, seed=23, workers=1, frames_per_scene=2)
+    # Byte-identical modality files; manifests include identical relative paths and hashes.
+    assert ma["files"] == mb["files"]
+    for item in ma["files"]:
+        assert (a / item["path"]).read_bytes() == (b / item["path"]).read_bytes()
+
+def test_multimodal_generation_refuses_nonempty_output(tmp_path):
+    out = tmp_path / "existing"
+    out.mkdir()
+    (out / "keep.txt").write_text("do not overwrite")
+    try:
+        generate_portfolio(out, count=1, workers=1)
+    except FileExistsError:
+        pass
+    else:
+        raise AssertionError("non-empty output directory must be rejected")
+    assert (out / "keep.txt").read_text() == "do not overwrite"
