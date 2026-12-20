@@ -63,7 +63,7 @@ The first software tranche is a **toy analytic signal proxy**, not a validated e
 
 **Metrics:** height MAE/RMSE (cm), body-dimension MAE (cm), pose MPJPE (mm), trajectory error (m), velocity MAE (m/s), mass MAE/RMSE (kg) only after identifiability gate, calibration error, interval coverage, risk–coverage, abstention precision, and performance by orientation/range/occlusion/environment.
 
-**Splits:** group by generated subject identity and scene/session, never adjacent frames. Keep a locked test split. No leakage of subject geometry, scene seeds or repeated trajectories across splits. Report all random seeds and generator versions.
+**Splits:** primary split is subject-disjoint (all frames/scenes for a generated subject remain in one split); a separate scene-held-out robustness protocol should be added for environmental generalization. Never split adjacent frames independently. Keep a locked test split. Report all random seeds and generator versions.
 
 **Ablations:** Wi-Fi only; mmWave only; UWB only; Wi-Fi+mmWave; Wi-Fi+UWB; mmWave+UWB; all modalities; no temporal context; no uncertainty/abstention; sensor dropout; multipath; calibration and clock perturbations.
 
