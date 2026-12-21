@@ -36,6 +36,9 @@ def _maps(topic, state, frame, frames):
                 cy=int(state.get("object_y",state.get("robot_y",state.get("person_y",70))))
                 hit=(x-cx)**2+(y-cy)**2 < int((9*state.get("scale",1))**2)
             if state.get("obstacle",False) and 105<x<132 and 65<y<94: hit=True
+            if topic=="H02" and state.get("leak_present",False) and 48<x<92 and 92<y<112:
+                mask[idx]=2
+                z=max(1,z-15)
             if hit:
                 mask[idx]=1
                 z=max(1,z-45)
