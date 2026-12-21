@@ -18,9 +18,10 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=8901)
     parser.add_argument("--noise-scale", type=float, default=1.0)
     parser.add_argument("--dropout-rate", type=float, default=0.0)
+    parser.add_argument("--max-workers", type=int, default=12)
     parser.add_argument("--output", type=Path, default=Path("section1_sensor_experiments"))
     args = parser.parse_args()
-    result = run_portfolio_experiments(args.samples, args.seed, args.noise_scale, args.dropout_rate)
+    result = run_portfolio_experiments(args.samples, args.seed, args.noise_scale, args.dropout_rate, args.max_workers)
     analysis = analyze_experiment_portfolio(result)
     audit = audit_experiment_portfolio(result)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -33,6 +34,8 @@ def main() -> int:
         "audit_status": audit["status"],
         "products_checked": audit["products_checked"],
         "topics_checked": audit["topics_checked"],
+        "matrix_cells_checked": audit["matrix_cells_checked"],
+        "workstream_count": result["workstream_count"],
         "records_checked": audit["records_checked"],
         "output": str(args.output),
         "evidence_status": "SYNTHETIC_PROXY_ONLY_NOT_PHYSICALLY_VALIDATED",
