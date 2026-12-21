@@ -13,6 +13,19 @@
 - The 60 non-owner cells are marked NOT ASSIGNED; they are not extra research workstreams.
 - Each product owns exactly two topics. Shared AI Core is infrastructure, not a seventh product.
 
+## Explicit 6 × 12 ownership grid
+
+| Product | C01 | C02 | S01 | S02 | H01 | H02 | N01 | N02 | V01 | V02 | M01 | M02 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Coconut Harvest AI | OWNER | OWNER | — | — | — | — | — | — | — | — | — | — |
+| PUI89 Sentinel | — | — | OWNER | OWNER | — | — | — | — | — | — | — | — |
+| AI HOME | — | — | — | — | OWNER | OWNER | — | — | — | — | — | — |
+| AI NOMAD | — | — | — | — | — | — | OWNER | OWNER | — | — | — | — |
+| PUI89 AI Global SUV | — | — | — | — | — | — | — | — | OWNER | OWNER | — | — |
+| AI Step-Through Scooter | — | — | — | — | — | — | — | — | — | — | OWNER | OWNER |
+
+**OWNER** = canonical topic assignment. **—** = not assigned to that product. Every topic has one owner; every product owns two topics.
+
 ## Complete topic inventory
 
 | Product | Topic | Canonical research focus | Existing Section 1 baseline signal families | New candidate intake | Synthetic GT status |
