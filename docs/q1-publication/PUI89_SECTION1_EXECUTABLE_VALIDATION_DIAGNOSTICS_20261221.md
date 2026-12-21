@@ -35,3 +35,5 @@ The default suite evaluates 12 topics over 16 noise/dropout conditions (4 × 4),
 Binary fixed-rule proxy outputs now report TP/TN/FP/FN, confusion matrix, positive/negative support, accuracy, balanced accuracy, precision, recall, specificity, F1, false-positive rate and false-negative rate. Range proxies retain MAE and maximum absolute error in metres. These metrics are only computed where the current deterministic rule has a directly matched synthetic target; unsupported modality/topic pairs remain availability-only.
 
 Regression tests assert that the binary metric fields are internally consistent. Tests are authored but have not been executed in this environment.
+
+5. **Synthetic feature-distribution shift:** compares clean and higher-noise procedural runs with matched topic seeds; reports per-channel means, standardized mean differences and standard-deviation ratios across all 12 topics. This is a synthetic distribution diagnostic, not a physical out-of-distribution detector.
