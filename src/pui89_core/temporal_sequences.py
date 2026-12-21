@@ -2,7 +2,7 @@
 Exports ROS 2-friendly JSONL/CSV records, not rosbag2. Sensor proxies are idealized.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, random
+import csv, hashlib, io, json, math, random
 from pathlib import Path
 from typing import Any
 from .topic_generators import TOPIC_PRODUCTS, generate_topic_records
@@ -39,13 +39,13 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
                               frame_period_s=0.1, sync_tolerance_s=0.025):
     code=topic_code.upper()
     if code not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic: {topic_code}")
-    if not 1 <= count <= 10000: raise ValueError("count must be between 1 and 10000")
-    if not 0.001 <= frame_period_s <= 10: raise ValueError("frame_period_s must be between 0.001 and 10")
-    if not 0 <= sync_tolerance_s <= frame_period_s/2: raise ValueError("sync_tolerance_s must be between 0 and half the frame period")
+    if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 10000: raise ValueError("count must be an integer between 1 and 10000")
+    if isinstance(frame_period_s, bool) or not isinstance(frame_period_s, (int, float)) or not math.isfinite(frame_period_s) or not 0.001 <= frame_period_s <= 10: raise ValueError("frame_period_s must be finite and between 0.001 and 10")
+    if isinstance(sync_tolerance_s, bool) or not isinstance(sync_tolerance_s, (int, float)) or not math.isfinite(sync_tolerance_s) or not 0 <= sync_tolerance_s <= frame_period_s/2: raise ValueError("sync_tolerance_s must be finite and between 0 and half the frame period")
     root=Path(out_dir)/code/f"seed_{seed}"; root.mkdir(parents=True,exist_ok=True)
     records=generate_topic_records(code,count,seed)
     rng=random.Random(seed ^ 0x89A5)
-    offsets={name:[rng.uniform(-0.02,0.02) for _ in records] for name in SENSOR_NAMES}
+    # Keep clock jitter below 20% of the frame period so each sensor stream\n    # remains strictly ordered even at the minimum supported frame period.\n    offset_limit=min(0.02, frame_period_s*0.2)\n    offsets={name:[rng.uniform(-offset_limit,offset_limit) for _ in records] for name in SENSOR_NAMES}
     sync_rows=[]; point_rows=[]; file_entries=[]; frame_file_entries=[]
     for i,record in enumerate(records):
         base_t=round(0.02+i*frame_period_s,9); sample_dir=root/f"sample_{i:06d}"; sample_dir.mkdir(parents=True,exist_ok=True)
@@ -64,7 +64,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
             "max_abs_offset_s":round(max_delta,9),"within_tolerance":max_delta<=sync_tolerance_s,
             "tolerance_s":sync_tolerance_s})
         topic_rows.append({"schema_version":SCHEMA_VERSION,"topic":f"/pui89/{code.lower()}/camera",
-            "timestamp_s":times["camera"],"timestamp_ns":int(times["camera"]*1_000_000_000),
+            "timestamp_s":times["camera"],"timestamp_ns":round(times["camera"]*1_000_000_000),
             "frame_id":f"{code.lower()}_camera","sequence_id":record["sequence_id"],"sample_index":i,
             "encoding":"PPM_P6","data_class":"SYNTHETIC","payload_file":sample_files["rgb.ppm"]["path"]})
         for j,point in enumerate(payloads["lidar_proxy"]["points"]):
@@ -81,7 +81,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
             else: payload=proxy["imu_proxy"]
             t=row[f"{sensor}_timestamp_s"]
             streams.append({"schema_version":SCHEMA_VERSION,"topic":f"/pui89/{code.lower()}/{sensor}",
-                "timestamp_s":t,"timestamp_ns":int(t*1_000_000_000),"frame_id":f"{code.lower()}_{sensor}",
+                "timestamp_s":t,"timestamp_ns":round(t*1_000_000_000),"frame_id":f"{code.lower()}_{sensor}",
                 "sequence_id":rec["sequence_id"],"sample_index":i,"data_class":"SYNTHETIC","payload":payload})
     def write(name,data):
         path=root/name; path.write_bytes(data)
