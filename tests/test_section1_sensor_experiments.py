@@ -1,6 +1,6 @@
 import unittest
 from pui89_core.section1_sensor_experiments import (
-    TOPIC_CANDIDATES, audit_experiment_portfolio,
+    TOPIC_CANDIDATES, analyze_experiment_portfolio, audit_experiment_portfolio,
     generate_topic_experiment, run_portfolio_experiments,
 )
 
@@ -39,6 +39,15 @@ class Section1SensorExperimentTests(unittest.TestCase):
             self.assertFalse(exp["manual_label_correction"])
             self.assertFalse(exp["ai_pseudo_labels"])
             self.assertFalse(exp["training_authorized"])
+
+    def test_analysis_reports_proxy_metrics_without_claiming_validation(self):
+        result = run_portfolio_experiments(samples=30, seed=77)
+        analysis = analyze_experiment_portfolio(result)
+        self.assertEqual(analysis["topic_count"], 12)
+        self.assertEqual(analysis["decision"], "NO_SENSOR_ADOPTION_AUTHORIZED")
+        self.assertEqual(analysis["analysis"]["H01"]["candidate_modalities"]["WIFI_CSI"]["status"],
+                         "PROXY_RULE_EVALUATED")
+        self.assertIn("not calibrated", " ".join(analysis["limitations"]).lower())
 
     def test_invalid_inputs_rejected(self):
         with self.assertRaises(ValueError):
