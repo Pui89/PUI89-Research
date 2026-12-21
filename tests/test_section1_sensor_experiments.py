@@ -35,6 +35,31 @@ class Section1SensorExperimentTests(unittest.TestCase):
         self.assertIn("appearance_group", result["topics"]["C01"]["records"][0]["ground_truth"]["value"])
         self.assertIn("cooling_fault_injected", result["topics"]["N02"]["records"][0]["ground_truth"]["value"])
 
+    def test_topic_specific_ground_truth_has_valid_class_coverage(self):
+        c01 = generate_topic_experiment("C01", samples=40, seed=11)
+        self.assertEqual(
+            {r["ground_truth"]["value"]["appearance_group"] for r in c01["records"]},
+            {0, 1, 2, 3},
+        )
+        h02 = generate_topic_experiment("H02", samples=40, seed=11)
+        water_states = {r["ground_truth"]["value"]["water_present"] for r in h02["records"]}
+        self.assertEqual(water_states, {True, False})
+        n01 = generate_topic_experiment("N01", samples=20, seed=11)
+        self.assertEqual(
+            {r["ground_truth"]["value"]["handling_event"] for r in n01["records"]},
+            {"lift", "tilt", "roll", "set_down", "impact"},
+        )
+        n02 = generate_topic_experiment("N02", samples=20, seed=11)
+        self.assertEqual(
+            {r["ground_truth"]["value"]["cooling_fault_injected"] for r in n02["records"]},
+            {True, False},
+        )
+        m02 = generate_topic_experiment("M02", samples=20, seed=11)
+        self.assertEqual(
+            {r["ground_truth"]["value"]["stability_anomaly"] for r in m02["records"]},
+            {True, False},
+        )
+
     def test_parallel_and_sequential_runs_are_reproducible(self):
         a = run_portfolio_experiments(samples=8, seed=123, max_workers=1)
         b = run_portfolio_experiments(samples=8, seed=123, max_workers=12)
