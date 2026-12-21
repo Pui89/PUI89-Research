@@ -24,7 +24,7 @@
 
 ## 1. Introduction
 
-See dossier.
+Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?
 
 The research is scoped to the following boundary: See dossier.
 
@@ -42,7 +42,7 @@ The claimed research gap is **not yet established**. A claim-level literature an
 
 ### 1.2 Research questions and hypotheses
 
-**Research question:** See dossier.
+**Research question:** Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?
 
 - **H0:** Robot-conditioned geometry/contact features do not reduce false-safe rate or improve traversability discrimination over geometric threshold baselines.
 - **H1:** Robot-conditioned features reduce false-safe rate while maintaining or improving discrimination and calibrated abstention within the declared simulated envelope.
