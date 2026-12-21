@@ -35,4 +35,11 @@ Default output: `build/section1/physics_v21`. The generator uses only the Python
 - Latent audit files must never be concatenated into model inputs. Perform feature-target leakage checks before training.
 - Physical validation, model training, statistical validity, novelty, and Q1 readiness are not established by generator output.
 
+
+## v2.1.1 corrective refinement
+
+- H02 now has an explicit `leak_present` latent variable independent of `obstacle`; the humidity/leak proxy and deterministic event label are driven by the leak state, not by an obstacle surrogate.
+- The test suite now includes an H02 independence check and checks that segmentation values remain within the declared semantic IDs and depth proxy values remain in the valid 8-bit range.
+- The inherited v2 renderer still draws obstacle geometry separately. H02 leak visual appearance is not yet rendered as a physically distinct wet-surface pattern; this remains a known modality-consistency gap.
+
 This implementation is a reproducible synthetic research prototype. Mark TESTED only after the supplied tests are actually executed in a supported Python environment.
