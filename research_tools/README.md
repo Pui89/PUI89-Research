@@ -107,3 +107,14 @@ python -m unittest discover -s research_tools -p 'test_single_image_3d.py' -v
 ```
 
 The generator uses only the Python standard library. It creates simple box primitives, not arbitrary CAD parts or photorealistic smartphone imagery. Run the split-leakage audit on the resulting manifest before any model experiment. Do not treat synthetic results as physical metrology evidence.
+
+## Section 1 multimodal + physics/geometry synthetic generator v2.1
+
+The v2.1 extension adds synchronized procedural RGB frames, semantic PGM masks, normalized inverse-depth proxy maps, topic-specific analytic time-series signals, and per-frame deterministic labels for all 12 Section 1 topics. Latent scenario state is written separately from the model-facing index.
+
+```bash
+python research_tools/generate_section1_physics_v21.py --scenarios 10 --frames 20 --fps 10 --seed 89
+python -m unittest research_tools.test_generate_section1_physics_v21 -v
+```
+
+Source and tests are implemented on the research branch. Execution and generated outputs remain NOT YET VERIFIED. RGB is procedural, depth is an 8-bit inverse-depth proxy (not metric depth), and analytic dynamics are not calibrated physical simulation. See [v2.1 technical specification](../docs/q1-publication/PUI89_SECTION1_PHYSICS_GEOMETRY_LAYER_V21_20261221.md).
