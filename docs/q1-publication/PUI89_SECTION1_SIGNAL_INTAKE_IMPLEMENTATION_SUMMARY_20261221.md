@@ -68,7 +68,7 @@ The implementation is limited to deterministic procedural feature proxies and so
 
 ## 7. Follow-on implementation update
 
-Four follow-on commits improved the Section 1 evidence path. Two source/test commits hardened the candidate-sensor audit against silent record tampering. The audit now compares each declared ground-truth field with the corresponding independent scenario-state field, checks topic/product and record/scenario identifiers, and validates candidate-channel types and finite numeric values. A regression test deliberately recomputes record hashes after tampering, ensuring the semantic checks—not only SHA-256 integrity—detect the altered evidence.
+Seven follow-on commits improved the Section 1 evidence path. Two source/test commits hardened the candidate-sensor audit against silent record tampering. The audit now compares each declared ground-truth field with the corresponding independent scenario-state field, checks topic/product and record/scenario identifiers, and validates candidate-channel types and finite numeric values. A regression test deliberately recomputes record hashes after tampering, ensuring the semantic checks—not only SHA-256 integrity—detect the altered evidence.
 
 **Commit 1:** `33778ef8fbc12b96d38c758cc9886a590b41bcc0` — audit hardening.
 
@@ -78,4 +78,10 @@ Four follow-on commits improved the Section 1 evidence path. Two source/test com
 
 **Commit 4:** `0e2528ccd99c4dd0a6a75d6d6f7c5d790c40ba31` — made the validation CLI return a nonzero process exit when the validation suite reports FAIL, so automation or local scripts cannot mistake a failed audit for a successful run.
 
-**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. Audit hardening, regression-test repair, and fail-closed CLI behavior are IMPLEMENTED but NOT YET TESTED. The governance guard was not executed. Physical validation, merge and hardware adoption remain NOT DONE. No GitHub Actions workflow was invoked.
+**Commit 5:** `b082504ee03a86fdd484d2e5722c3d8cb3b32e3c` — repaired a second literal escaped-newline syntax defect in the temporal dataset generator, which prevented that Python module from parsing.
+
+**Commit 6:** `633cf50f0ab60845bb6aed82ba62e0fbff06252f` — made the approximate physics fixture robust to the actual per-topic input schemas. The prior configuration referenced absent fields for several topics (including thermal, vehicle, scooter and luggage cases); it now uses available observed fields where present and explicit declared defaults otherwise, without reading hidden ground truth to invent sensor inputs.
+
+**Commit 7:** `ccd9f5aecf748227c3a871ceee0be1925c47baad` — strengthened the 12-topic physics regression assertions for ground-truth source, positive declared assumptions, state-vector shape and training authorization.
+
+**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. Audit hardening, two syntax repairs, fail-closed CLI behavior, physics schema compatibility and regression-test strengthening are IMPLEMENTED but NOT YET TESTED. The governance guard was not executed. Physical validation, merge and hardware adoption remain NOT DONE. The temporal generator syntax and physics-fixture topic-schema fixes have been confirmed by fetching the updated source from GitHub; this is source inspection, not Python execution. No GitHub Actions workflow was invoked.
