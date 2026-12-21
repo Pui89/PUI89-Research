@@ -69,7 +69,7 @@ def _trajectory(topic, s, t, rng):
         return {"occupancy":int(s["person_present"]),"range_m":2.2+.15*math.sin(phase),
                 "thermal_contrast":.8 if s["person_present"] else .03}
     if topic=="H02":
-        leak=float(s["obstacle"]); return {"humidity_pct":48+12*leak+2*math.sin(phase),
+        leak=float(s["leak_present"]); return {"humidity_pct":48+12*leak+2*math.sin(phase),
                 "temperature_c":23+.5*math.sin(phase),"leak_proxy":leak,
                 "power_w":85+10*leak,"sensor_health":0 if s["sensor_fault"] else 1}
     if topic=="N01":
@@ -120,7 +120,7 @@ def _label(topic,s,x):
     if topic=="S01": return "challenging_terrain" if s["slope"]>22 or s["roughness"]>.72 else "candidate_traversable"
     if topic=="S02": return "balance_degraded" if x["contact_ratio"]<.65 else "stable_motion"
     if topic=="H01": return "person_present" if x["occupancy"] else "no_person_detected"
-    if topic=="H02": return "sensor_fault" if x["sensor_health"]==0 else ("leak_or_obstacle_event" if x["leak_proxy"] else "normal")
+    if topic=="H02": return "sensor_fault" if x["sensor_health"]==0 else ("water_leak_event" if x["leak_proxy"] else "normal")
     if topic=="N01": return "impact_event" if x["impact_g"]>1 else "nominal_handling"
     if topic=="N02": return "thermal_overload_risk" if x["device_temp_c"]>s["ambient_c"]+20 else "thermal_nominal"
     if topic=="V01": return "water_hazard" if x["water_depth_m"]>=.3 else ("closing_hazard" if x["ttc_s"]<3 else "no_immediate_hazard")
