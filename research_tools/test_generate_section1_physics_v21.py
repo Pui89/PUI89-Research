@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 
 try:
-    from .generate_section1_physics_v21 import TOPICS, run
+    from .generate_section1_physics_v21 import TOPICS, run, _trajectory, _label
 except ImportError:
-    from generate_section1_physics_v21 import TOPICS, run
+    from generate_section1_physics_v21 import TOPICS, run, _trajectory, _label
 
 class PhysicsV21Tests(unittest.TestCase):
     def test_all_topics_create_aligned_modalities(self):
@@ -43,6 +43,26 @@ class PhysicsV21Tests(unittest.TestCase):
             for topic in TOPICS:
                 self.assertEqual(ra["topics"][topic]["sha256_rendered_modalities"],
                                  rb["topics"][topic]["sha256_rendered_modalities"])
+
+    def test_h02_leak_is_independent_of_obstacle(self):
+        state={"leak_present":True,"obstacle":False,"sensor_fault":False}
+        signal=_trajectory("H02",state,0.0,__import__("random").Random(89))
+        self.assertEqual(signal["leak_proxy"],1.0)
+        self.assertEqual(_label("H02",state,signal),"water_leak_event")
+        state={"leak_present":False,"obstacle":True,"sensor_fault":False}
+        signal=_trajectory("H02",state,0.0,__import__("random").Random(89))
+        self.assertEqual(signal["leak_proxy"],0.0)
+        self.assertEqual(_label("H02",state,signal),"normal")
+
+    def test_segmentation_ids_and_depth_range(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run(tmp,scenarios=1,frames=1,fps=1,seed=89)
+            for topic in TOPICS:
+                mask=next((Path(tmp)/topic.lower()/"segmentation").glob("*/*.pgm")).read_bytes()
+                depth=next((Path(tmp)/topic.lower()/"depth").glob("*/*.pgm")).read_bytes()
+                header=b"P5\\n192 128\\n255\\n"
+                self.assertTrue(set(mask[len(header):]).issubset({0,1,2}))
+                self.assertTrue(all(1 <= value <= 255 for value in depth[len(header):]))
 
     def test_invalid_counts_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
