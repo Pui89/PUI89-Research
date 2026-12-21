@@ -154,7 +154,7 @@ def labels(topic,s):
     if topic=="S01": return "challenging_terrain" if s["slope"]>22 or s["roughness"]>.72 else "candidate_traversable"
     if topic=="S02": return "sensor_fault_present" if s["fault"] else "nominal_motion"
     if topic=="H01": return "person_present" if s["person_present"] else "no_person_detected"
-    if topic=="H02": return "sensor_fault_present" if s["sensor_fault"] else ("obstacle_present" if s["obstacle"] else "clear"
+    if topic=="H02": return "sensor_fault_present" if s["sensor_fault"] else ("obstacle_present" if s["obstacle"] else "clear")
     if topic=="N01": return "impact_event" if s["impact"] else "nominal_motion"
     if topic=="N02": return "cooling_degraded" if s["cooling_efficiency"]<.6 else "cooling_nominal"
     if topic=="V01": return "water_hazard" if s["water_depth_m"]>=.3 else ("obstacle_present" if s["obstacle"] else "no_synthetic_hazard")
