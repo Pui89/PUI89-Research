@@ -1,85 +1,75 @@
-# PUI89 Q1 Novelty Screening Register — All Active Topics
+# PUI89 Q1 Novelty Screening Register — Canonical 12 Topics
 
-**Date:** 2026-12-19  
-**Purpose:** Parallel, topic-by-topic novelty screening and Q1 evidence planning.  
-**Status:** PRELIMINARY DESK SCREEN; NOT A SYSTEMATIC REVIEW; NO TOPIC HAS NOVELTY PASS.
+**Date:** 21 December 2026  
+**Authority:** `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md` (Version 1.2).  
+**Status:** PRELIMINARY DESK SCREEN; NOT A SYSTEMATIC REVIEW; NO TOPIC HAS NOVELTY PASS.  
+**Scope:** Exactly 12 active topics across six products. Canonical titles and boundaries below reproduce the registry; this file must not redefine them.
 
-## 1. Scope control
+## 1. Canonical scope and preliminary decision
 
-This register follows the Canonical 12-Topic Registry dated 19 December 2026. It covers 12 proposed research topics across six products. AI NOMAD includes N01 and proposed N02; N02 uses the thermal-model-residual cooling-degradation and energy-aware-control scope. N02 is included in screening but remains Novelty HOLD / NOT CLEARED.
+| ID | Product | Canonical working title | Preliminary decision | Main collision / unresolved question |
+|---|---|---|---|---|
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations | HOLD | Coconut visual sorting and quality/appearance classification exist. Must prove the four operational appearance groups, view/sequence consistency and UNKNOWN boundary are technically distinct; do not imply maturity or harvest readiness. |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | HOLD | Coconut cluster detection under occlusion and orchard 3D localization exist. Need claim-level distinction for visible-target 3D geometry, calibrated uncertainty and partial/full unobservability; not picking-point safety. |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | HOLD | Quadruped terrain mapping, state estimation and traversability are established. Need a specific robot/gait-conditioned estimand, physical constraints and calibrated abstention contribution. |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | HOLD | Proprioceptive terrain sensing, slip detection, gait instability and fault diagnosis overlap. Need source attribution separating terrain excitation from robot faults, with simulator-state GT and falsifiable lead-time/false-alarm trade-off. |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation | HOLD | Device-free Wi-Fi CSI occupancy detection is patented and widely studied. Occupancy classification alone is not novel; define and test identity-leakage threat model jointly with occupancy utility and cross-session non-linkability. |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment | HOLD | Home hazard alarms, sensor fusion and fault detection are established. Need a distinct evidence contract for hazard / no-hazard / insufficient evidence under contradictory, stale and failed sensors; no certified detector claim. |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data | HOLD | Baggage/luggage monitoring, IMU event classification and baggage-system fault diagnosis exist. Need distinguish personal-luggage handling-event reconstruction from conveyor/equipment fault diagnosis; impact exposure is not damage. |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage | HOLD — PROPOSED | Thermal observers, residual fault detection, fan monitoring and energy-aware cooling are adjacent. Must demonstrate a defensible portable-luggage envelope and fault-identifiability/energy trade-off. N02 remains proposed; no implementation or physical result is implied. |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | HOLD | Road/water perception and adverse-weather hazard detection exist. Need calibrated vehicle-centric water geometry and range-aware false-safe analysis under optical degradation. |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | HOLD | Asynchronous fusion, sensor fault diagnosis and risk estimation exist. Need event-time fusion plus calibrated stale/conflicting-data abstention and risk–coverage evidence beyond generic fusion. |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | HOLD | Floodwater depth estimation and road-water perception exist. Need rider-view geometry, mount/pitch variation, independent scale reference and two-wheel-specific hazard boundary. |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | HOLD | Motorcycle stability estimation, IMU anomaly detection and vehicle fault diagnosis exist. Need two-wheel lean/yaw/roll dynamics and separation of road excitation from sensor/vehicle faults under a declared envelope. |
 
-Working IDs and scopes from the active Q1 protocols:
-- C01 — observable coconut appearance-group classification (not biological maturity or harvest readiness).
-- C02 — occlusion-aware 3D coconut target localization / range estimation.
-- S01 — robot-conditioned terrain traversability with uncertainty.
-- S02 — quadruped balance-loss prediction and recovery-state assessment.
-- H01 — privacy-preserving identity-free occupancy perception.
-- H02 — human-aware indoor navigation with uncertainty-triggered safe-hold.
-- N01 — luggage handling-event reconstruction from multimodal sensor data.
-- N02 — thermal-model-residual detection of cooling degradation and energy-aware control in mobile edge-AI luggage (PROPOSED; Novelty HOLD).
-- V01 — adverse-condition road and water-hazard perception.
-- V02 — asynchronous multimodal vehicle-risk estimation with fault-aware abstention.
-- M01 — rider-view floodwater depth / two-wheel mobility hazard assessment.
-- M02 — physics-guided two-wheel stability anomaly detection under sensor faults.
+**Decision meaning:** HOLD means unresolved collision or incomplete search—not proof of non-novelty and not rejection. N02 remains PROPOSED / DOCUMENTED and HOLD.
 
-**Naming gate:** these are short working scopes, not a replacement canonical title registry. Where a title differs from the founder's latest approved registry, reconcile before manuscript submission.
+## 2. Corrected scope authority
 
-## 2. Novelty decision vocabulary
+The Canonical Registry controls ID, owner, title, scope, automatic ground truth and exclusions. In particular:
+- S02 is terrain-induced vibration versus robot/system anomaly source separation; do not substitute the superseded “balance-loss prediction and recovery-state assessment” scope.
+- H02 is sensor-fault-aware multimodal home hazard detection and evidence assessment; do not substitute the superseded “human-aware indoor navigation / safe-hold” scope.
+- N02 is the thermal-model-residual cooling-degradation and energy-aware control topic in the registry, not structural fatigue.
+- All other IDs and titles must match the registry verbatim.
+- The historical 16 December protocol is superseded by Canonical Protocols v1.1 and must not be used as an authority.
 
-- **HOLD:** a relevant collision or unresolved search gap exists; no defensible novelty claim yet.
-- **NARROW:** the broad task is established; a specific, falsifiable contribution may remain after claim-level comparison.
-- **REJECT:** no sufficiently distinct contribution remains after a documented comprehensive comparison.
-- **PASS:** only after claim-level review of relevant peer-reviewed literature, patents and families, datasets, baselines and negative evidence. A web search or abstract scan cannot grant PASS.
+## 3. Initial collision evidence (retrieval leads; not exhaustive)
 
-## 3. Preliminary collision register
-
-| ID | Closest-work collision / established field | Initial decision | Required narrowing before any PASS |
+| Topic(s) | Retrieved lead | What it establishes | What it does not establish |
 |---|---|---|---|
-| C01 | Coconut visual sorting, coconut quality classification, maturity/appearance classification and generic colour/texture classifiers already exist. | HOLD | Four objective observable appearance groups; synthetic-to-real shift; group consistency across views/sequences; uncertainty/UNKNOWN boundary. Explicitly exclude maturity, internal quality and harvest-readiness claims. |
-| C02 | Orchard RGB-D detection, fruit localization, point-cloud reconstruction, multi-view triangulation and 3D picking-point localization are established. | HOLD | Quantified uncertainty under partial occlusion and camera-pose/calibration perturbation; separate visible-surface localization from fully occluded unknown targets; geometry-only and RGB-D baselines. |
-| S01 | Quadruped traversability maps, policy-conditioned traversability, terrain probing and uncertainty-aware navigation are active research areas. | HOLD | Robot configuration and gait-conditioned physical constraints; independent terrain-property factors; calibrated abstention under sensor degradation; avoid generic terrain classification. |
-| S02 | Quadruped fall prediction, balance control and recovery learning already exist. | HOLD | Distinguish early event prediction from post-event classification; simulator-state ground truth; lead-time vs false-alarm budget; explicit recovery-state transitions and sensor-fault robustness. |
-| H01 | Device-free occupancy sensing using Wi-Fi, BLE, depth and privacy-preserving sensing already exists. | HOLD | Define a strict identity-free output/storage threat model; test privacy leakage and utility jointly; avoid claiming occupancy sensing itself is novel. |
-| H02 | Human-aware service-robot navigation, social navigation, collision prediction and safe-stop/fail-safe navigation are established. | HOLD | Safe-hold release logic under stale/conflicting sensors; uncertainty/clearance evidence contract; episode-level risk–coverage and false-release metrics; no autonomous actuation claim. |
-| N01 | Smart-luggage tracking, IMU activity recognition, baggage handling detection and multimodal event classification are established. | HOLD | Cross-handling-domain generalization; event-boundary uncertainty; impact exposure vs damage; energy-constrained sensing and explicit UNKNOWN when sensor evidence conflicts. |
-| N02 | Thermal observers/RC models, residual-based fault diagnosis, fan/airflow monitoring, workload-aware cooling and energy-aware fan/load control are established adjacent areas. | HOLD | Demonstrate a defensible distinction in residual construction, fault identifiability, uncertainty, energy/thermal trade-off and declared portable-luggage envelope; compare against calibrated thermal-model and rule-based baselines. |
-| V01 | Adverse-weather road perception, water/flood detection, road-surface segmentation and vehicle hazard perception are established. | HOLD | Vehicle-centric depth/extent uncertainty for water hazards under optical degradation; calibration and range-aware false-safe analysis; separate road-water detection from generic segmentation. |
-| V02 | Asynchronous sensor fusion, fault diagnosis, uncertainty-aware risk estimation and abstaining safety systems are established. | HOLD | Event-time rather than arrival-time fusion; fault isolation vs missingness; risk calibration under asynchronous dropout; explicit stale-data abstention and bounded recovery. |
-| M01 | Monocular water-depth estimation, flood perception and road-water hazard detection exist. | HOLD | Rider-view geometry, camera pitch/mount variation, water-surface ambiguity and two-wheel-specific hazard decision boundary; independent scale reference; no unsupported depth claims. |
-| M02 | Motorcycle/vehicle IMU anomaly detection, stability estimation, fault diagnosis and physics-informed dynamics models exist. | HOLD | Two-wheel lean/yaw/roll dynamics, road excitation vs vehicle fault attribution, sensor-fault injection, physically grounded event labels and false-alert/lead-time analysis. |
+| C01 | AI-Driven Coconut Quality Assessment Using GLCM and SVM for Automated Sorting (IEEE, 2024), https://ieeexplore.ieee.org/document/10701239 | Coconut image-based quality/sorting classification is already published. | Does not test PUI89's four appearance-only groups or establish identity-independent group consistency. |
+| C02 | Detection of multi-class coconut clusters for robotic picking under occlusion (2025), https://www.sciopen.com/article/10.25165/j.ijabe.20251801.9031; Detection of Coconut Clusters Based on Occlusion Condition (Foods, 2022), https://doi.org/10.3390/foods11233903 | Coconut cluster detection and occlusion categories are established; the 2022 study manually annotated images. | Does not by itself settle 3D geometric reconstruction under calibrated uncertainty. |
+| S01 | State estimation and traversability map construction on soft uneven terrain (Journal of Field Robotics, 2023), https://doi.org/10.1002/rob.22175 | Quadruped traversability maps using IMU, laser, camera and leg odometry with simulation and experiments are established. | Does not decide the exact PUI89 robot-conditioned uncertainty contribution. |
+| S02 | On Slip Detection for Quadruped Robots (Sensors, 2022), https://doi.org/10.3390/s22082967 | Proprioceptive terrain awareness and multi-leg slip detection are established. | Does not establish or refute terrain-excitation versus robot-anomaly source attribution. |
+| H01 | US12044789B2, Systems and methods for occupancy detection using WiFi sensing technologies, https://patents.google.com/patent/US12044789B2/en | Device-free Wi-Fi CSI occupancy detection is disclosed in a patent. | Does not resolve the precise privacy threat model or all patent-family claims/jurisdictions. |
+| N01 | CN120597025A, airport luggage transmission system fault diagnosis using machine learning, https://patents.google.com/patent/CN120597025A/en | Sensor-based baggage conveyor/equipment fault diagnosis is disclosed. | Conveyor equipment diagnosis is not automatically equivalent to personal luggage handling-event reconstruction. |
+| V02 | US20220315052A1, continuous safety adaptation for vehicle hazard/risk analysis, https://patents.google.com/patent/US20220315052A1/en; CN119099640B, vehicle safety hazard warning based on multisensor fusion, https://eureka.patsnap.com/patent/CN119099640B | Multisensor perception-quality/risk assessment and time/spatial alignment are patent search leads. | Does not resolve event-time fusion with explicit abstention under stale/conflicting evidence. |
 
-## 4. Minimum claim-level review required for each topic
+No adequate claim-level source set was retrieved in this initial pass for H02, N02, V01, M01 or M02. This is a search gap, not a clean field or novelty evidence.
 
-For every candidate contribution:
-1. Break the proposed contribution into atomic claims (problem, assumptions, method, labels, model, deployment constraint, evaluation).
-2. Search peer-reviewed papers, preprints, theses, standards, datasets and patents in multiple terminology variants.
-3. Search patent claims and patent families—not titles alone. Record publication/grant number, priority date, applicant, independent claim text, family members, legal status and jurisdiction. Do not infer legal freedom to operate from novelty screening.
-4. Compare against the closest three to ten works in a feature-by-feature matrix. Include negative and contradictory evidence.
-5. Check benchmark/dataset duplication and whether the proposed result is merely a known method on a new product label.
-6. State what is technically different, why the difference matters, and which experiment can falsify the claimed benefit.
-7. Record exact search strings, databases, search date, inclusion/exclusion criteria, full-text availability and reviewer decisions.
+## 4. Required claim-level review procedure
 
-## 5. Cross-topic Q1 gates
+For each topic, freeze a versioned contribution statement and split it into atomic limitations: target state, operating context, input signals, temporal/spatial relationships, GT source, inference/decision logic, uncertainty/abstention, constraints and claimed technical effect.
 
-- **G1 Novelty:** claim-level literature and patent-family comparison; no unresolved fatal collision.
-- **G2 Rights/ethics:** lawful commercial and AI-training rights, privacy, provenance, ethics and permitted publication.
-- **G3 Ground truth:** permitted direct sensor measurements, calibrated geometry, deterministic rules, physics constraints or traceable metadata only. No human annotation, manual correction or pseudo-labels. Unknown = UNKNOWN.
-- **G4 Protocol:** predeclared hypotheses, primary endpoint, baselines, grouped splits, sample-size/precision rationale and statistical plan.
-- **G5 Implementation:** pinned code/data/model/runtime, unit tests and independent reproducibility.
-- **G6 Experiments:** baselines, proposed method, ablations, OOD/fault robustness, resource use and failure analysis.
-- **G7 Statistics:** effect sizes, confidence intervals, paired/grouped analysis and multiplicity control.
-- **G8 Claims:** claim-to-evidence matrix; synthetic, simulated and physical results separated.
-- **G9 Independent review:** methodological review and contribution/conflict declarations.
-- **G10 Journal fit:** current journal scope and Q1 category/year verified from authoritative source before submission.
-- **G11 Submission:** complete manuscript, data/code statements, ethics, references, supplement and checklist.
+Search non-patent literature and patent records independently using synonyms, older terminology, functional descriptions and relevant CPC/IPC classes. Record exact query, database, date, result count, export, screening reasons and source URL. For patents:
+1. preserve publication number, jurisdiction, priority/filing/publication dates and legal status;
+2. consolidate family members without discarding the individual documents;
+3. inspect independent and dependent claims separately, plus description and figures;
+4. map each proposed limitation to exact claim text/paragraph/figure as express, inherent, partial, absent or uncertain;
+5. compare the closest references feature-by-feature; distinguish single-reference novelty from multi-reference inventive-step concerns;
+6. record negative evidence and unresolved family/legal-status questions.
+
+Similarity scores, titles and abstracts are retrieval aids only. They cannot produce PASS. Novelty screening is not a legal patentability opinion or freedom-to-operate analysis.
+
+## 5. Gate outcomes and next batch
+
+- G1 Novelty: HOLD for all 12; no claim-level PASS.
+- G2 Rights/ethics: PENDING for any external dataset not yet verified at file level.
+- G3 Ground truth: methods are documented; execution and correctness remain unverified.
+- G4–G11: not cleared; require predeclared protocol, implementation, experiments, statistics, claims, independent review, journal fit and submission evidence.
+
+Next search batches: C01/C02/S01/S02; H01/H02/N01/N02; V01/V02/M01/M02. Each batch must produce a query log and claim chart, not only a bibliography.
 
 ## 6. Current decision
 
-All 12 active Q1 topics: **NOVELTY HOLD / NOT CLEARED**. This is not a finding that all topics are non-novel; it means no topic has passed the required claim-level screen. Prioritize the next search by potential differentiating evidence, not by optimistic wording. Submit each paper independently only after its own gates pass.
-
-## 7. Next batch
-
-- Batch A: complete claim-level search and patent-family matrix for C01, C02, S01, S02.
-- Batch B: H01, H02, N01, N02.
-- Batch C: V01, V02, M01, M02.
-- For each batch, record query strings, sources, collision analysis, novelty decision and remaining unknowns.
+**All 12: NOVELTY HOLD / NOT CLEARED.** This register is now aligned to the canonical topic IDs, titles and scope boundaries. The evidence listed above is a preliminary collision sample only. No topic is rejected or approved for training on the basis of this document.
