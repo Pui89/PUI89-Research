@@ -110,16 +110,16 @@ class Section1SensorExperimentTests(unittest.TestCase):
             analysis["analysis"]["V02"]["candidate_modalities"]["FMCW_MMWAVE_RADAR"]["status"],
             "PROXY_RULE_EVALUATED",
         )
-        radar_metrics = analysis["analysis"]["V02"]["candidate_modalities"]["FMCW_MMWAVE_RADAR"]
-        self.assertIn("balanced_accuracy", radar_metrics)
-        self.assertIn("specificity", radar_metrics)
-        self.assertIn("f1_score", radar_metrics)
+        occupancy_metrics = analysis["analysis"]["H01"]["candidate_modalities"]["WIFI_CSI"]
+        self.assertIn("balanced_accuracy", occupancy_metrics)
+        self.assertIn("specificity", occupancy_metrics)
+        self.assertIn("f1_score", occupancy_metrics)
         self.assertEqual(
-            sum(radar_metrics["confusion_matrix"].values()),
-            radar_metrics["evaluated_count"],
+            sum(occupancy_metrics["confusion_matrix"].values()),
+            occupancy_metrics["evaluated_count"],
         )
-        self.assertGreaterEqual(radar_metrics["positive_support"], 1)
-        self.assertGreaterEqual(radar_metrics["negative_support"], 1)
+        self.assertGreaterEqual(occupancy_metrics["positive_support"], 1)
+        self.assertGreaterEqual(occupancy_metrics["negative_support"], 1)
         self.assertIn("mae", analysis["analysis"]["N01"]["candidate_modalities"]["UWB"])
         self.assertIn("mae", analysis["analysis"]["M01"]["candidate_modalities"]["FMCW_MMWAVE_RADAR"])
         self.assertEqual(analysis["analysis"]["C01"]["candidate_modalities"], {})
