@@ -1,0 +1,53 @@
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+try:
+    from .generate_section1_physics_v21 import TOPICS, run
+except ImportError:
+    from generate_section1_physics_v21 import TOPICS, run
+
+class PhysicsV21Tests(unittest.TestCase):
+    def test_all_topics_create_aligned_modalities(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result=run(tmp,scenarios=2,frames=4,fps=2,seed=89)
+            self.assertEqual(set(result["topics"]),set(TOPICS))
+            for topic in TOPICS:
+                root=Path(tmp)/topic.lower()
+                frames=list((root/"frames").glob("*/*.ppm"))
+                masks=list((root/"segmentation").glob("*/*.pgm"))
+                depths=list((root/"depth").glob("*/*.pgm"))
+                signals=list((root/"signals").glob("*.csv"))
+                self.assertEqual((len(frames),len(masks),len(depths),len(signals)),(8,8,8,2))
+                image=frames[0].read_bytes()
+                self.assertTrue(image.startswith(b"P6\n192 128\n255\n"))
+                self.assertTrue(masks[0].read_bytes().startswith(b"P5\n192 128\n255\n"))
+                self.assertEqual(len(masks[0].read_bytes()),len(b"P5\n192 128\n255\n")+192*128)
+                with signals[0].open() as f:
+                    rows=list(csv.DictReader(f))
+                self.assertEqual(len(rows),4)
+                self.assertIn("ground_truth",rows[0])
+                index=[json.loads(x) for x in (root/"model_index.jsonl").read_text().splitlines()]
+                audit=[json.loads(x) for x in (root/"latent_audit.jsonl").read_text().splitlines()]
+                self.assertEqual(len(index),2)
+                self.assertEqual(len(audit),2)
+                self.assertNotIn("latent_state",index[0])
+                self.assertIn("latent_state",audit[0])
+
+    def test_reproducible_rendered_hash(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            ra=run(a,scenarios=1,frames=3,fps=3,seed=7)
+            rb=run(b,scenarios=1,frames=3,fps=3,seed=7)
+            for topic in TOPICS:
+                self.assertEqual(ra["topics"][topic]["sha256_rendered_modalities"],
+                                 rb["topics"][topic]["sha256_rendered_modalities"])
+
+    def test_invalid_counts_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                run(tmp,scenarios=0)
+
+if __name__=="__main__":
+    unittest.main()
