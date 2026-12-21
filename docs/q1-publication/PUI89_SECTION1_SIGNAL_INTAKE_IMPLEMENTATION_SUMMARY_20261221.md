@@ -149,3 +149,18 @@ Three additional files were added to this feature branch:
 A preliminary web discovery scan was recorded in `docs/q1-publication/PUI89_SECTION1_RAPID_PRIOR_ART_SIGNAL_SCAN_20261221.md` (commit `688080c3cec7d5770e1b3b7e05e970eb7c30b93a`). It identifies direct prior-art pressure on generic coconut classification, fruit 3D reconstruction, quadruped traversability, Wi-Fi occupancy, thermal RC/fan control, road/flood perception and asynchronous probabilistic vehicle fusion. It also records targeted search gaps for H02, N01 and M02.
 
 This is not a systematic review or novelty clearance. G1 remains HOLD for all 12 topics. The scan is intended to prevent weak novelty claims and prioritize claim-level literature/patent review. No publication readiness is claimed.
+
+
+## 12. Frozen three-way experiment protocol and targeted prior-art follow-up (21 December 2026)
+
+Added:
+- `src/pui89_core/frozen_protocol.py` — deterministic, dataset-fingerprinted train/validation/test manifest generation. It requires one canonical topic, unique record IDs, at least three independent groups, finite positive fractions summing to one, and whole-group assignment. It records exact partition IDs, counts, dataset SHA-256, split algorithm, and explicit no-training/no-tuning authorization.
+- `tests/test_frozen_protocol.py` — tests for repeatability, record/group isolation, data fingerprint changes, seed sensitivity, invalid fractions, duplicate IDs, mixed topics and insufficient groups.
+- Extended the rapid prior-art scan with targeted H02, N01 and M02 literature signals and revised G1 dispositions. The search absence for N01 is explicitly not treated as evidence of novelty.
+
+**Commits:**
+- `a69c754515d1ce8b8ba9cff394cd76ceac291223` — frozen three-way group-isolated experiment protocol.
+- `b7d979657c117488eeb8e9de66ea9fde895c83b9` — frozen protocol regression tests.
+- `0c2d7922a3478cb02b07bf12b6ee0bb1e2b8399e` — H02/N01/M02 prior-art follow-up.
+
+**Verification:** commits were accepted by GitHub. Runtime execution remains NOT YET VERIFIED. The protocol does not prove class balance, distribution representativeness, external validity, or correctness of the caller's sequence_id semantics. It does not authorize model training or hyperparameter selection. Novelty remains HOLD for all 12 topics.
