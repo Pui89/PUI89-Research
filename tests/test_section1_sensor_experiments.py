@@ -48,12 +48,17 @@ class Section1SensorExperimentTests(unittest.TestCase):
         self.assertEqual(analysis["analysis"]["H01"]["candidate_modalities"]["WIFI_CSI"]["status"],
                          "PROXY_RULE_EVALUATED")
         self.assertIn("not calibrated", " ".join(analysis["limitations"]).lower())
+        self.assertEqual(analysis["analysis"]["V02"]["candidate_modalities"]["FMCW_MMWAVE_RADAR"]["status"],
+                         "PROXY_RULE_EVALUATED")
+        self.assertIn("mae", analysis["analysis"]["N01"]["candidate_modalities"]["UWB"])
 
     def test_invalid_inputs_rejected(self):
         with self.assertRaises(ValueError):
             generate_topic_experiment("BAD")
         with self.assertRaises(ValueError):
             generate_topic_experiment("H01", dropout_rate=1.5)
+        with self.assertRaises(ValueError):
+            generate_topic_experiment("H01", noise_scale=float("nan"))
 
 if __name__ == "__main__":
     unittest.main()
