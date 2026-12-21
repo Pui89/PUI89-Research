@@ -13,6 +13,7 @@ def test_temporal_export_is_complete(tmp_path, topic):
     assert (root/"lidar_geometry_proxy.jsonl").exists() and (root/"ground_truth.jsonl").exists()
     assert manifest["human_annotation"] is False and manifest["pseudo_labels"] is False
     assert manifest["sequence_semantics"] == "independent_single_sample_scenes_not_temporal_trajectories"
+    assert manifest["clock_offset_bound_s"] <= manifest["frame_period_s"] * 0.2
     gt_rows = [json.loads(line) for line in (root/"ground_truth.jsonl").read_text().splitlines()]
     assert len({row["sequence_id"] for row in gt_rows}) == 3
     assert len(manifest["files"])==4
@@ -52,6 +53,7 @@ def test_sensor_stream_timestamps_remain_monotonic_at_minimum_frame_period(tmp_p
     {"sync_tolerance_s": float("inf")},
     {"frame_period_s": True},
     {"sync_tolerance_s": False},
+    {"seed": True},
 ])
 def test_invalid_temporal_parameters_are_rejected(tmp_path, kwargs):
     with pytest.raises(ValueError):
