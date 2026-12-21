@@ -1,0 +1,120 @@
+# PUI89 topic experiment configuration — V02
+# Status: specification only; values marked TBD must be approved before execution.
+schema_version: "1.0"
+topic:
+  id: "V02"
+  product: "PUI89 AI Global SUV"
+  canonical_title: "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention"
+  registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
+  protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
+  dossier: "docs/q1-publication/research_dossiers/V02.md"
+  status: "DOCUMENTED"
+  novelty_status: "NOT_YET_CLEARED"
+research:
+  question: "Can vehicle risk be estimated while accounting for asynchronous timestamps, sensor contradiction, sensor faults and insufficient evidence?"
+  null_hypothesis: "Explicit time alignment and fault-aware abstention do not improve risk estimation/calibration over synchronous or late-fusion baselines."
+  alternative_hypothesis: "They improve calibrated risk estimation and appropriate abstention under timestamp/fault perturbations on held-out episodes."
+  primary_endpoint: "TBD — freeze before test evaluation"
+  practical_significance_threshold: "TBD — justify before test evaluation"
+  scope_boundary: "Advisory risk estimation only; no autonomous steering/braking or vehicle safety certification."
+data:
+  evidence_class: "SYNTHETIC_SPECIFIED"
+  modalities:
+    - Asynchronous vehicle/world sensor streams with timestamps and health metadata; simulator state is GT only.
+  generator_revision: "TBD"
+  seed_policy: "Explicit deterministic seeds; record every seed"
+  ground_truth:
+    source: "Simulator world/vehicle state, true event state, timestamps, calibration state and injected sensor-fault metadata."
+    method_revision: "TBD"
+    human_annotation: false
+    manual_label_correction: false
+    pseudo_labels: false
+    ai_predictions_as_ground_truth: false
+    unknown_policy: "UNKNOWN when target is unobservable or rule preconditions fail"
+  rights:
+    status: "NOT_YET_VERIFIED"
+    commercial_use_and_ai_training: "Must pass asset-level review before use"
+    provenance_and_sha256: "Required"
+    privacy_and_origin_control_screen: "Required"
+split:
+  strategy: "GROUP_DISJOINT"
+  group_key: "vehicle/road scenario × event episode × sensor timing/fault seed."
+  train_fraction: "TBD"
+  validation_fraction: "TBD"
+  test_fraction: "TBD"
+  random_frame_split_as_primary: false
+  test_set_sealed: true
+model:
+  family: "TBD after baseline screening"
+  architecture: "TBD"
+  checkpoint: "None approved"
+  checkpoint_sha256: "TBD if admitted"
+  weight_licence_and_provenance: "NOT_YET_VERIFIED"
+  features_must_exclude:
+    - simulator-only latent ground truth
+    - target-derived metadata
+    - future information
+    - split identifiers and label-encoding filenames
+baselines:
+  - name: "Time-window alignment plus rule fusion"
+    status: "CANDIDATE_NOT_RUN"
+  - name: "late-fusion classifier"
+    status: "CANDIDATE_NOT_RUN"
+  - name: "uncertainty-aware risk baseline."
+    status: "CANDIDATE_NOT_RUN"
+evaluation:
+  metrics:
+    - "Risk/event F1"
+    - "calibration"
+    - "timestamp sensitivity"
+    - "fault detection"
+    - "false alerts"
+    - "abstention coverage and risk–coverage."
+  ablations:
+    - "Synchronous vs asynchronous"
+    - "alignment method"
+    - "modality dropout"
+    - "sensor conflict"
+    - "abstention on/off."
+  negative_controls:
+    design: "Nominal no-risk driving episodes, isolated sensor glitches and contradictory low-quality observations. Must abstain when evidence is insufficient rather than force a risk class."
+    status: "PLANNED_NOT_RUN"
+  ood_robustness:
+    design: "Held-out latency/jitter, sampling-rate mismatch, calibration drift, sensor faults, weather and hazard combinations."
+    status: "PLANNED_NOT_RUN"
+  uncertainty:
+    calibration_metric: "TBD by output type"
+    selective_metric: "Risk-coverage or task-appropriate equivalent"
+    abstention_policy: "TBD and freeze before evaluation"
+statistics:
+  independent_unit: "Independent unit is a vehicle episode. Use paired episode-level comparisons and cluster bootstrap; report risk calibration and coverage jointly."
+  confidence_intervals: "Required"
+  effect_sizes: "Required"
+  paired_comparison: "Use when scenarios are matched"
+  multiple_comparison_policy: "TBD before confirmatory analysis"
+  sample_size_rationale: "TBD before final dataset/test generation"
+mathematical_model:
+  state: "world/vehicle state x(t); event/risk state z(t); sensor timestamp τ_i and health f_i"
+  equations: "Observation i: y_i=h_i(x(τ_i))+ε_i. Align to reference t using declared estimator x̂_i(t)=A_i(y_i,τ_i,t); risk score R_t=g({x̂_i},health). Simulator event state defines synthetic GT; do not expose future state or true event labels as features."
+  sensor_forward_model: "Each channel y_i(t_k)=h_i(x(t_k))+b_i+ε_i, observed at τ_i=t_k+δ_i with declared latency, jitter, sample rate, calibration and dropout. Timestamp uncertainty is a first-class input."
+  parameter_sources_and_units: "TBD; distinguish assumed, analytic, literature, manufacturer and measured values"
+reproducibility:
+  repository_commit: "TBD"
+  environment_lock: "TBD"
+  run_command: "TBD"
+  dataset_manifest_sha256: "TBD"
+  split_manifest_sha256: "TBD"
+  experiment_record: "Required"
+  logs_and_outputs: "Required"
+physical_validation:
+  status: "NOT_YET_VERIFIED"
+  separate_protocol_required: true
+  synthetic_results_are_physical_evidence: false
+release_gates:
+  G0_scope_and_protocol: "DOCUMENTED"
+  G1_data_rights_integrity: "NOT_YET_VERIFIED"
+  G2_generator_and_ground_truth: "NOT_YET_VERIFIED"
+  G3_benchmark_and_statistics: "NOT_YET_VERIFIED"
+  G4_independent_verification: "NOT_YET_VERIFIED"
+  G5_physical_evidence: "NOT_YET_VERIFIED"
+  G6_novelty_and_publication: "NOT_YET_VERIFIED"
