@@ -22,7 +22,7 @@ class Q1ExperimentConfigTests(unittest.TestCase):
     def test_human_annotation_or_pseudo_labels_cannot_be_enabled(self):
         canonical = canonical_registry(ROOT / "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md")
         text = (ROOT / "config/q1_experiments/C01.yaml").read_text(encoding="utf-8")
-        text = text.replace("      pseudo_labels: false", "      pseudo_labels: true", 1)
+        text = text.replace("    pseudo_labels: false", "    pseudo_labels: true", 1)
         errors = validate_config("C01", text, canonical)
         self.assertTrue(any("pseudo_labels must be false" in error for error in errors))
 
