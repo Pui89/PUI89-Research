@@ -32,6 +32,18 @@ for topic in ("N01", "N02"):
     ) + "\\n")
 ```
 
+## Build datasets with frozen trajectory-level splits
+
+The module now includes `build_temporal_trajectory_portfolio()`, which writes N01 and N02 JSONL trajectories, per-topic manifests, SHA-256 digests and train/validation/test splits grouped by complete `sequence_id`.
+
+```python
+from pui89_core.section1_temporal_trajectories import build_temporal_trajectory_portfolio
+result = build_temporal_trajectory_portfolio(
+    "artifacts/section1_trajectories", count=300, seed=89
+)
+assert result["status"] == "PASS"
+```
+
 ## Scientific boundaries
 
 These are controlled simulator trajectories, not measured physical luggage. The N02 thermal model is a declared simplified RC proxy; the N01 rigid-body event model is not calibrated to a suitcase. No physical performance, damage prevention, thermal safety, model training or novelty is claimed. The generator does not authorize training.
