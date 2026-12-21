@@ -26,7 +26,7 @@ class MultimodalV2Tests(unittest.TestCase):
                 self.assertTrue(all("latent_state" not in x for x in rows))
                 self.assertTrue(all(x["ground_truth"] for x in rows))
                 image=next((root/"images").glob("*.ppm")).read_bytes()
-                self.assertTrue(image.startswith(b"P6\\n192 128\\n255\\n"))
+                self.assertTrue(image.startswith(b"P6\n192 128\n255\n"))
                 with (root/"signals"/(rows[0]["scenario_id"]+".csv")).open() as f:
                     self.assertEqual(len(list(csv.reader(f))),7)
 
