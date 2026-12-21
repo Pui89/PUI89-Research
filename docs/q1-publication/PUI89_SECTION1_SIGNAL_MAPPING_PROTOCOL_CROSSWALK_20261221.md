@@ -2,7 +2,6 @@
 
 **Date:** 21 December 2026  
 **Status:** DOCUMENTED / REVIEWED — design-level crosswalk only. No runtime, sensor, dataset, training, or physical-validation result is claimed.  
-**Branch:** `docs/full-spectrum-section1-camera-free-section2-policy-20261221`
 
 ## 1. Authority and review method
 
@@ -11,8 +10,8 @@ The canonical topic registry controls topic ID, owner, title, scope, automatic g
 Reviewed against:
 - `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`
 - `PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md` (active v1.1 content)
-- `PUI89_SECTION1_CANONICAL_12_TOPIC_SIGNAL_MAPPING_20261221.md`
-- `PUI89_SECTION_SIGNAL_ARCHITECTURE_FULL_SPECTRUM_VS_CAMERA_FREE_20261221.md`
+- `PUI89 canonical 12-topic signal mapping`
+- `PUI89 signal architecture: Full-Spectrum vs Camera-Free`
 
 Review rule: a protocol that does not name a sensor is not interpreted as forbidding that sensor. A mapped optional sensor is not an approved requirement. Any added modality must preserve the canonical estimand and GT, have a defensible forward/measurement model, and earn inclusion through ablation.
 
@@ -37,7 +36,7 @@ Review rule: a protocol that does not name a sensor is not interpreted as forbid
 
 1. **No canonical scope conflict found in the signal mapping.** The twelve mappings preserve the protocol questions and registry boundaries at the documentation level.
 2. **The protocol is intentionally more modality-neutral than the mapping.** This is acceptable: the mapping adds candidate input roles, not new mandatory instrumentation.
-3. **Primary visual topics remain visual where the canonical protocol depends on camera geometry:** C01, C02, V01 and M01. V02 remains multimodal/asynchronous. Non-camera topics do not need a camera merely because The Full-Spectrum stream permits camera and non-camera inputs.
+3. **Primary visual topics remain visual where the canonical protocol depends on camera geometry:** C01, C02, V01 and M01. V02 remains multimodal/asynchronous. Non-camera topics do not need a camera merely because the Full-Spectrum stream permits camera and non-camera inputs.
 4. **The Full-Spectrum and Camera-Free research streams may share non-camera signal families.** The Camera-Free stream excludes camera imagery/video from model inputs; the Full-Spectrum stream may use camera and/or non-camera signals. Shared modality names do not establish duplicate research.
 5. **Optional sensor intake is not adoption.** Radar, RF/Wi-Fi CSI, UWB, capacitive/dielectric, inductive, acoustic, thermal imaging and other candidates require topic-specific forward models, calibration/provenance, rights where applicable, and ablation. No hardware purchase or BOM change is authorized.
 6. **The canonical registry and protocol are not modified by this crosswalk.** Topic IDs, titles, product ownership, GT definitions and boundaries remain unchanged.
