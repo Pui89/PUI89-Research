@@ -89,9 +89,12 @@ def _metric_summary(analysis: dict[str, Any]) -> dict[str, Any]:
         for modality, metric in topic_result.get("candidate_modalities", {}).items():
             modalities[modality] = {
                 key: metric[key] for key in (
-                    "valid_count", "coverage", "status", "accuracy", "precision",
-                    "recall", "false_negative_rate", "false_positive_count",
-                    "false_negative_count", "mae", "max_absolute_error",
+                    "valid_count", "coverage", "status", "accuracy", "balanced_accuracy",
+                    "precision", "recall", "specificity", "f1_score",
+                    "false_negative_rate", "false_positive_rate",
+                    "positive_support", "negative_support", "confusion_matrix",
+                    "false_positive_count", "false_negative_count",
+                    "mae", "max_absolute_error",
                 ) if key in metric
             }
         summary[topic] = modalities
