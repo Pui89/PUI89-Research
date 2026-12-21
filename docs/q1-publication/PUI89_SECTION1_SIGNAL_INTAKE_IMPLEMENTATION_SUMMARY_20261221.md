@@ -68,10 +68,14 @@ The implementation is limited to deterministic procedural feature proxies and so
 
 ## 7. Follow-on implementation update
 
-Two source/test commits hardened the Section 1 candidate-sensor audit against silent record tampering. The audit now compares each declared ground-truth field with the corresponding independent scenario-state field, checks topic/product and record/scenario identifiers, and validates candidate-channel types and finite numeric values. A regression test deliberately recomputes record hashes after tampering, ensuring the semantic checks—not only SHA-256 integrity—detect the altered evidence.
+Four follow-on commits improved the Section 1 evidence path. Two source/test commits hardened the candidate-sensor audit against silent record tampering. The audit now compares each declared ground-truth field with the corresponding independent scenario-state field, checks topic/product and record/scenario identifiers, and validates candidate-channel types and finite numeric values. A regression test deliberately recomputes record hashes after tampering, ensuring the semantic checks—not only SHA-256 integrity—detect the altered evidence.
 
 **Commit 1:** `33778ef8fbc12b96d38c758cc9886a590b41bcc0` — audit hardening.
 
 **Commit 2:** `50ed6cf59b228d7ed00d925a24bde4b1b91494d0` — tampering regression tests.
 
-**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. Audit hardening and regression tests are IMPLEMENTED but NOT YET TESTED. The governance guard was not executed. Physical validation, merge and hardware adoption remain NOT DONE. No GitHub Actions workflow was invoked.
+**Commit 3:** `f3e0e3cc1a345bb53e8dbef1319c048e6a80eb72` — corrected a literal escaped-newline syntax defect in the validation test module.
+
+**Commit 4:** `0e2528ccd99c4dd0a6a75d6d6f7c5d790c40ba31` — made the validation CLI return a nonzero process exit when the validation suite reports FAIL, so automation or local scripts cannot mistake a failed audit for a successful run.
+
+**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. Audit hardening, regression-test repair, and fail-closed CLI behavior are IMPLEMENTED but NOT YET TESTED. The governance guard was not executed. Physical validation, merge and hardware adoption remain NOT DONE. No GitHub Actions workflow was invoked.
