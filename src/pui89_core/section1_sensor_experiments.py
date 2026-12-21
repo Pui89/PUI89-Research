@@ -48,16 +48,16 @@ UNITS = {
 GROUND_TRUTH_FIELDS = {
     "C01": ("appearance_group", "appearance_hue_deg", "surface_texture_index", "surface_reflectance"),
     "C02": ("target_range_m", "target_visible"),
-    "S01": ("obstacle_range_m", "obstacle_present"),
-    "S02": ("component_fault", "fault_severity"),
+    "S01": ("terrain_slope_deg", "terrain_roughness_index", "robot_support_margin", "traversable", "obstacle_range_m", "obstacle_present"),
+    "S02": ("terrain_excitation_level", "robot_anomaly_injected", "component_fault", "fault_severity"),
     "H01": ("occupancy_present", "room_zone", "anchor_range_m"),
-    "H02": ("water_present", "leak_location"),
-    "N01": ("handling_event", "luggage_zone", "luggage_anchor_range_m"),
-    "N02": ("cooling_fault_injected", "thermal_residual_c", "fan_rpm", "fan_power_w"),
-    "V01": ("obstacle_range_m", "obstacle_present"),
-    "V02": ("hazard_present", "hazard_time_s", "hazard_range_m"),
+    "H02": ("home_hazard_present", "home_hazard_type", "water_present", "sensor_fault_injected", "leak_location"),
+    "N01": ("handling_event", "luggage_zone", "luggage_anchor_range_m", "impact_impulse"),
+    "N02": ("cooling_fault_injected", "thermal_residual_c", "fan_rpm", "fan_power_w", "ambient_temperature_c", "workload_w"),
+    "V01": ("obstacle_range_m", "obstacle_present", "water_depth_mm", "water_surface_range_m", "road_plane_range_m"),
+    "V02": ("hazard_present", "hazard_time_s", "hazard_range_m", "sensor_fault_injected"),
     "M01": ("water_surface_range_m", "road_plane_range_m", "water_depth_mm"),
-    "M02": ("component_fault", "fault_severity"),
+    "M02": ("stability_anomaly", "sensor_fault_injected", "stability_margin", "steering_input"),
 }
 RISK_TOPICS = {"S01", "V01", "V02", "M01"}
 
@@ -69,7 +69,13 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
     present = bool(index % 3 != 0)
     range_m = 1.0 + (index % 9) * 0.65
     fault = bool(index % 4 == 0)
-    water_mm = (index % 6) * 35 if topic == "M01" else 0
+    water_mm = (index % 6) * 35 if topic in ("M01", "V01") else 0
+    terrain_slope = float((index % 7) * 6)
+    terrain_roughness = (index % 5) / 4.0
+    support_margin = max(0.05, 0.8 - terrain_slope / 60.0 - terrain_roughness * 0.25)
+    stability_anomaly = bool(index % 5 == 0)
+    sensor_fault = bool(index % 7 == 0)
+    home_hazard_type = ("water", "smoke", "electrical")[index % 3] if present else "none"
     state = {
         "appearance_group": index % 4,
         "appearance_hue_deg": (index % 4) * 72.0 + rng.uniform(-4, 4),
@@ -78,12 +84,20 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "target_range_m": range_m, "target_visible": present,
         "obstacle_range_m": range_m, "obstacle_present": present,
         "component_fault": fault, "fault_severity": 0.8 if fault else 0.05,
+        "terrain_slope_deg": terrain_slope, "terrain_roughness_index": terrain_roughness,
+        "robot_support_margin": support_margin,
+        "traversable": bool(terrain_slope <= 24 and terrain_roughness <= 0.75 and support_margin > 0.2),
+        "terrain_excitation_level": (index % 6) * 0.15,
+        "robot_anomaly_injected": fault,
         "occupancy_present": present, "room_zone": f"zone_{index % 3}",
-        "water_present": present, "leak_location": f"sector_{index % 2}",
+        "water_present": bool(index % 4 in (1, 2)),
+        "home_hazard_present": present, "home_hazard_type": home_hazard_type,
+        "sensor_fault_injected": sensor_fault, "leak_location": f"sector_{index % 2}",
         "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
         "handling_event": ("lift", "tilt", "roll", "set_down", "impact")[index % 5],
         "luggage_zone": f"zone_{index % 3}", "luggage_anchor_range_m": 0.5 + (index % 6) * 0.3,
-        "hazard_present": present, "hazard_time_s": index * 0.1,
+        "impact_impulse": 1.1 if index % 5 == 4 else 0.08,
+        "hazard_present": present, "hazard_time_s": index * 0.1, "sensor_fault_injected": sensor_fault,
         "hazard_range_m": 1.5 + (index % 7) * 0.55,
         "anchor_range_m": 1.0 + (index % 5) * 0.4,
         "tagged_item_range_m": 0.5 + (index % 6) * 0.3,
@@ -91,8 +105,11 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "thermal_residual_c": 1.2 if index % 4 == 0 else 0.08,
         "fan_rpm": 1500 if index % 4 == 0 else 2100,
         "fan_power_w": 3.8 if index % 4 == 0 else 4.4,
+        "ambient_temperature_c": 25.0 + (index % 5), "workload_w": 8.0 + (index % 4) * 2.0,
         "water_surface_range_m": 1.2 + water_mm / 1000.0,
         "road_plane_range_m": 1.2, "water_depth_mm": water_mm,
+        "stability_anomaly": stability_anomaly, "stability_margin": 0.75 if not stability_anomaly else 0.12,
+        "steering_input": 0.1 + (index % 3) * 0.05,
         "scenario_id": f"{topic}-scenario-{index:05d}",
     }
     return state
@@ -192,7 +209,7 @@ def _measure_baseline(topic: str, state: dict[str, Any], rng: random.Random,
         elif channel == "foot_contact_count":
             value = int(2 + (state.get("obstacle_present", False)))
         elif channel == "terrain_slope":
-            value = 5.0 + (state.get("scenario_id", "x").count("x")) + noise
+            value = float(state.get("terrain_slope_deg", 5.0)) + noise
         elif channel in ("imu_accel_z", "chassis_accel_z"):
             value = 9.81 + noise
         elif channel in ("imu_accel_x", "imu_accel_y", "chassis_accel_x", "chassis_accel_y"):
@@ -200,7 +217,7 @@ def _measure_baseline(topic: str, state: dict[str, Any], rng: random.Random,
         elif channel == "motor_current":
             value = 2.0 + float(state.get("fault_severity", 0)) + noise
         elif channel == "contact_impulse":
-            value = 0.4 + (0.8 if state.get("handling_event") in ("set_down", "impact") else 0.0) + noise
+            value = float(state.get("impact_impulse", 0.4)) + noise
         elif channel == "angular_speed":
             value = 0.2 + noise
         elif channel == "water_current":
@@ -214,7 +231,7 @@ def _measure_baseline(topic: str, state: dict[str, Any], rng: random.Random,
         elif channel == "imu_yaw":
             value = 0.02 + noise
         elif channel == "steering":
-            value = 0.1 + noise
+            value = float(state.get("steering_input", 0.1)) + noise
         elif channel == "friction_estimate":
             value = 0.65 + noise
         elif channel == "camera_risk":
