@@ -1,0 +1,91 @@
+schema_version: "1.0"
+topic:
+  id: "M02"
+  product: "AI Step-Through Scooter"
+  canonical_title: "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults"
+  status: "DOCUMENTED"
+  novelty_status: "NOT_YET_CLEARED"
+research:
+  question: "Can physics-guided state residuals detect incipient two-wheel instability and separate road disturbances from sensor faults within a declared dynamics envelope?"
+  null_hypothesis: "Physics-guided residuals do not improve instability detection or fault attribution over kinematic/dynamic rule baselines."
+  alternative_hypothesis: "They improve instability detection or fault attribution on held-out dynamics/fault conditions without increasing unacceptable false alarms."
+  primary_endpoint: "TBD — freeze before test evaluation"
+  practical_effect_threshold: "TBD — justify before test evaluation"
+data:
+  evidence_class: "SYNTHETIC_SPECIFIED"
+  modalities:
+    - Simulated IMU
+    - wheel-speed
+    - steering and contact telemetry; simulator state is GT only.
+  generator_revision: "TBD"
+  ground_truth:
+    source: "Simulator vehicle/rider state, wheel/contact state, inputs, physical parameters and deterministic instability/fault rules."
+    rule_revision: "TBD"
+    human_annotation: false
+    manual_correction: false
+    pseudo_labels: false
+    ai_prediction_as_ground_truth: false
+    unknown_policy: "UNKNOWN when unobservable or rule preconditions fail"
+  rights_status: "NOT_YET_VERIFIED"
+split:
+  strategy: "GROUP_DISJOINT"
+  group_key: "vehicle/rider parameter set × road condition × speed/curvature episode × injected-fault seed"
+  fractions: "TBD — freeze before generation"
+  test_set_sealed: true
+  frame_random_split_as_primary: false
+model:
+  family: "TBD after baseline screening"
+  checkpoint: "None approved"
+  weight_rights_provenance_origin_security: "NOT_YET_VERIFIED"
+baselines:
+  - name: "Physics residual thresholds"
+    status: "CANDIDATE_NOT_RUN"
+  - name: "kinematic/dynamic rules"
+    status: "CANDIDATE_NOT_RUN"
+  - name: "classical anomaly classifier."
+    status: "CANDIDATE_NOT_RUN"
+evaluation:
+  metrics:
+    - "Instability event F1"
+    - "warning lead time"
+    - "false alarms"
+    - "state error"
+    - "fault attribution"
+    - "calibration and UNKNOWN."
+  ablations:
+    - "Physics residual on/off"
+    - "sensor modality"
+    - "fault severity"
+    - "speed/curvature/friction shift"
+    - "temporal context."
+  negative_controls: "Stable nominal envelope; road disturbance without instability; sensor-only fault; stationary controls. Distinguish disturbance from instability; abstain if sensor integrity is inadequate."
+  ood_robustness: "Held-out speed, curvature, friction assumptions, disturbance severity, IMU bias/drift/dropout, wheel-speed faults and timestamp offsets."
+  uncertainty: "Calibration plus risk-coverage or task-appropriate selective metric; thresholds TBD"
+statistics:
+  independent_unit: "Independent unit is a complete dynamics episode. Use paired episode comparisons and group-bootstrap CIs; report warning lead time and false alarms with event-level denominators."
+  confidence_intervals: "REQUIRED"
+  effect_sizes: "REQUIRED"
+  sample_size_rationale: "TBD before final test generation"
+mathematical_model:
+  state: "vehicle lean φ, roll rate φ̇, yaw rate r, speed v, steering δ, wheel/contact state and sensor fault f"
+  equations: "Use a declared two-wheel dynamics model ẋ=f(x,u,θ)+w; y=h(x)+v_n. Residual r_t=y_t−h(x̂_t). Instability GT is a deterministic simulator rule over a declared state/constraint envelope, never a learned label."
+sensor_forward_model:
+  description: "IMU a_m=Rᵀ(a−g)+b_a+ε_a; gyro ω_m=ω+b_g+ε_g; wheel-speed and steering channels include scale/bias, quantisation, latency and dropout. State coordinates and mounting transforms are mandatory."
+reproducibility:
+  commit: "TBD"
+  dataset_manifest_sha256: "TBD"
+  split_manifest_sha256: "TBD"
+  environment_and_run_command: "TBD"
+  immutable_experiment_record: true
+physical_validation:
+  status: "NOT_YET_VERIFIED"
+  separate_protocol_required: true
+  synthetic_is_not_physical: true
+release_gates:
+  G0_protocol: "DOCUMENTED"
+  G1_rights_and_integrity: "NOT_YET_VERIFIED"
+  G2_generator_and_ground_truth: "NOT_YET_VERIFIED"
+  G3_benchmark: "NOT_YET_VERIFIED"
+  G4_independent_verification: "NOT_YET_VERIFIED"
+  G5_physical_evidence: "NOT_YET_VERIFIED"
+  G6_novelty_and_publication: "NOT_YET_VERIFIED"
