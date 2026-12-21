@@ -76,6 +76,7 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
     stability_anomaly = bool(index % 5 == 0)
     sensor_fault = bool(index % 7 == 0)
     home_hazard_type = ("water", "smoke", "electrical")[index % 3] if present else "none"
+    water_present = bool(present and home_hazard_type == "water")
     state = {
         "appearance_group": index % 4,
         "appearance_hue_deg": (index % 4) * 72.0 + rng.uniform(-4, 4),
@@ -90,14 +91,14 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "terrain_excitation_level": (index % 6) * 0.15,
         "robot_anomaly_injected": fault,
         "occupancy_present": present, "room_zone": f"zone_{index % 3}",
-        "water_present": bool(index % 4 in (1, 2)),
+        "water_present": water_present,
         "home_hazard_present": present, "home_hazard_type": home_hazard_type,
         "sensor_fault_injected": sensor_fault, "leak_location": f"sector_{index % 2}",
         "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
         "handling_event": ("lift", "tilt", "roll", "set_down", "impact")[index % 5],
         "luggage_zone": f"zone_{index % 3}", "luggage_anchor_range_m": 0.5 + (index % 6) * 0.3,
         "impact_impulse": 1.1 if index % 5 == 4 else 0.08,
-        "hazard_present": present, "hazard_time_s": index * 0.1, "sensor_fault_injected": sensor_fault,
+        "hazard_present": present, "hazard_time_s": index * 0.1,
         "hazard_range_m": 1.5 + (index % 7) * 0.55,
         "anchor_range_m": 1.0 + (index % 5) * 0.4,
         "tagged_item_range_m": 0.5 + (index % 6) * 0.3,
@@ -373,8 +374,11 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
         if len(exp.get("records", [])) != exp.get("sample_count"):
             errors.append(f"{topic}:sample_count_mismatch")
         for row in exp.get("records", []):
-            if row.get("ground_truth", {}).get("source") != "independent_deterministic_scenario_state":
+            gt = row.get("ground_truth", {})
+            if gt.get("source") != "independent_deterministic_scenario_state":
                 errors.append(f"{topic}:ground_truth_not_independent")
+            if gt.get("status") != "KNOWN" or set(gt.get("value") or {}) != set(GROUND_TRUTH_FIELDS[topic]):
+                errors.append(f"{topic}:ground_truth_fields_or_status_mismatch")
             if set(row.get("baseline_signals", {})) != set(SENSOR_CHANNELS[topic]):
                 errors.append(f"{topic}:baseline_channel_coverage_mismatch")
             if not isinstance(row.get("baseline_valid"), bool):
@@ -426,10 +430,7 @@ def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                 elif topic == "H02" and modality == "MICROWAVE_DIELECTRIC":
                     actual = bool(gt.get("water_present"))
                     predicted = signal.get("permittivity_proxy", 0) >= 4.0
-                elif topic == "N01" and modality == "RFID_NFC":
-                    actual = bool(gt.get("tagged_item_present"))
-                    predicted = bool(signal.get("tag_detected"))
-                elif topic in ("S02", "M02") and modality == "INDUCTIVE_EDDY_CURRENT":
+                elif topic == "S02" and modality == "INDUCTIVE_EDDY_CURRENT":
                     actual = bool(gt.get("component_fault"))
                     predicted = signal.get("impedance_delta", 0) >= 0.25
                 elif topic in ("C02", "S01", "V01", "V02", "M01", "H01", "N01") and modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
