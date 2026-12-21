@@ -207,6 +207,86 @@ def run_sensor_availability_ablation(
     }
 
 
+def analyze_synthetic_distribution_shift(
+    samples: int = 100,
+    seed: int = 8901,
+    reference_noise_scale: float = 0.0,
+    shifted_noise_scale: float = 3.0,
+    max_workers: int = 12,
+) -> dict[str, Any]:
+    """Measure numeric feature-distribution shifts between two synthetic conditions.
+
+    Reports standardized mean difference and standard-deviation ratio. These
+    diagnostics are not a real-world OOD detector and do not establish coverage
+    of unseen physical environments.
+    """
+    for name, value in (("reference_noise_scale", reference_noise_scale),
+                        ("shifted_noise_scale", shifted_noise_scale)):
+        _finite_values([value], name, 0.0, 100.0)
+    if reference_noise_scale == shifted_noise_scale:
+        raise ValueError("reference and shifted noise scales must differ")
+    reference = run_portfolio_experiments(
+        samples=samples, seed=seed, noise_scale=reference_noise_scale,
+        dropout_rate=0.0, max_workers=max_workers)
+    shifted = run_portfolio_experiments(
+        samples=samples, seed=seed, noise_scale=shifted_noise_scale,
+        dropout_rate=0.0, max_workers=max_workers)
+
+    def collect(experiment: dict[str, Any]) -> dict[str, list[float]]:
+        columns: dict[str, list[float]] = {}
+        for row in experiment["records"]:
+            for channel, value in row.get("baseline_signals", {}).items():
+                if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+                    columns.setdefault("baseline." + channel, []).append(float(value))
+            for modality, values in row.get("signals", {}).items():
+                for channel, value in values.items():
+                    if channel == "valid":
+                        continue
+                    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+                        columns.setdefault(modality + "." + channel, []).append(float(value))
+        return columns
+
+    topics = {}
+    for topic in TOPIC_PRODUCTS:
+        left = collect(reference["topics"][topic])
+        right = collect(shifted["topics"][topic])
+        channels = {}
+        for channel in sorted(set(left) & set(right)):
+            a, b = left[channel], right[channel]
+            if not a or not b:
+                continue
+            mean_a, mean_b = sum(a) / len(a), sum(b) / len(b)
+            var_a = sum((x - mean_a) ** 2 for x in a) / len(a)
+            var_b = sum((x - mean_b) ** 2 for x in b) / len(b)
+            pooled_sd = math.sqrt((var_a + var_b) / 2.0)
+            smd = (mean_b - mean_a) / pooled_sd if pooled_sd > 1e-12 else (
+                0.0 if abs(mean_b - mean_a) <= 1e-12 else None)
+            channels[channel] = {
+                "reference_count": len(a),
+                "shifted_count": len(b),
+                "reference_mean": mean_a,
+                "shifted_mean": mean_b,
+                "standardized_mean_difference": smd,
+                "standard_deviation_ratio": (
+                    math.sqrt(var_b / var_a) if var_a > 1e-12
+                    else (1.0 if var_b <= 1e-12 else None)
+                ),
+            }
+        topics[topic] = {
+            "channel_count_compared": len(channels),
+            "channels": channels,
+        }
+    return {
+        "schema_version": "pui89.section1.synthetic_distribution_shift.v1",
+        "reference_noise_scale": reference_noise_scale,
+        "shifted_noise_scale": shifted_noise_scale,
+        "dropout_rate": 0.0,
+        "topics": topics,
+        "interpretation": "Synthetic numeric feature-shift diagnostics only; not a physical OOD detector.",
+        "physical_ood_validated": False,
+    }
+
+
 def run_section1_validation_suite(
     samples: int = 100,
     seed: int = 8901,
