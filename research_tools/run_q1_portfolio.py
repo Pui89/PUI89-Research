@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         "Q1_EXPERIMENT_CONFIGS": [sys.executable, str(CONFIG_VALIDATOR)],
     }
     stages: list[dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {
             pool.submit(run_stage, name, command, ROOT, min(args.timeout, 600)): name
             for name, command in preflight_commands.items()
