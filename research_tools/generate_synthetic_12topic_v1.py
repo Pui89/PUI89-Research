@@ -10,7 +10,7 @@ from pathlib import Path
 TOPICS = ("C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02")
 VERSION = "1.0.0"
 
-def noise( value, fraction=.02, floor=1e-5):
+def _noise(rng, value, fraction=.02, floor=1e-5):
     return float(value) + rng.gauss(0.0, max(abs(float(value))*fraction, floor))
 
 def _clip(x, lo, hi):
@@ -18,7 +18,7 @@ def _clip(x, lo, hi):
 
 def _sample(topic, rng, noise_fraction):
     u = rng.uniform
-    noise = lambda value: noise( value, noise_fraction)
+    noise = lambda value: _noise(rng, value, noise_fraction)
     if topic == "C01":
         stage = rng.randrange(4)
         pigment = (0.18, 0.38, 0.66, 0.84)[stage] + u(-.06,.06)
