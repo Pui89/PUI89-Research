@@ -11,6 +11,10 @@ def test_deterministic_policy_safe_sequences(tmp_path,topic):
     manifest=json.loads((root/"manifest.json").read_text())
     assert len(rows)==5 and manifest["human_annotation"] is False and manifest["pseudo_labels"] is False
     assert all(r["data_class"]=="SYNTHETIC" and r["ground_truth"]["ai_prediction_used_as_ground_truth"] is False for r in rows)
+    assert all(r["ground_truth"]["source"] == "deterministic_semi_implicit_euler_dynamics_and_contact_rule" for r in rows)
+    assert all(r["assumptions"]["mass_kg"] > 0 and r["assumptions"]["friction_coefficient"] > 0 for r in rows)
+    assert all(len(r["state"]["position_xy_m"]) == 2 and len(r["state"]["velocity_xy_mps"]) == 2 for r in rows)
+    assert manifest["training_authorized"] is False
 
 def test_finite_state_with_small_timestep(tmp_path):
     r=simulate_physics_sequence("M02",4,123,.01,8,tmp_path)
