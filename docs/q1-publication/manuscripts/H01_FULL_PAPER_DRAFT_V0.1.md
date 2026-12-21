@@ -1,4 +1,4 @@
-# # H01 — Privacy-Preserving Identity-Free Occupancy Estimation
+# Privacy-Preserving Identity-Free Occupancy Estimation
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** H01  
@@ -10,7 +10,7 @@
 
 ## Abstract
 
-**Background:** See dossier.
+**Background:** Can occupancy be estimated without identity recognition or persistent cross-session identifiers?
 
 **Objective:** To define and evaluate a reproducible, uncertainty-aware method for the stated task using synthetic scenarios with deterministic, traceable ground truth.
 
