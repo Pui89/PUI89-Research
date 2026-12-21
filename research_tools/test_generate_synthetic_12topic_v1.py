@@ -17,7 +17,7 @@ class PortfolioSyntheticTests(unittest.TestCase):
         self.assertEqual(generate("C01",20,12),generate("C01",20,12))
     def test_seed_changes_data(self):
         self.assertNotEqual(generate("S01",20,12),generate("S01",20,13))
-    def test_group_ids_support_disjoint_split(self):
+    def test_noise_fraction_is_configurable(self):\n        clean=generate("C01",10,4,0.0)\n        noisy=generate("C01",10,4,0.2)\n        self.assertNotEqual(clean[0]["features"],noisy[0]["features"])\n    def test_group_ids_support_disjoint_split(self):
         rows=generate("N01",41,9)
         self.assertEqual(rows[0]["group_id"],rows[19]["group_id"])
         self.assertNotEqual(rows[19]["group_id"],rows[20]["group_id"])
