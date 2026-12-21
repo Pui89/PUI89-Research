@@ -2,7 +2,7 @@
 Exports ROS 2-friendly JSONL/CSV records, not rosbag2. Sensor proxies are idealized.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, random
+import csv, hashlib, io, json, math, random
 from pathlib import Path
 from typing import Any
 from .topic_generators import TOPIC_PRODUCTS, generate_topic_records
@@ -39,13 +39,17 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
                               frame_period_s=0.1, sync_tolerance_s=0.025):
     code=topic_code.upper()
     if code not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic: {topic_code}")
-    if not 1 <= count <= 10000: raise ValueError("count must be between 1 and 10000")
-    if not 0.001 <= frame_period_s <= 10: raise ValueError("frame_period_s must be between 0.001 and 10")
-    if not 0 <= sync_tolerance_s <= frame_period_s/2: raise ValueError("sync_tolerance_s must be between 0 and half the frame period")
+    if not isinstance(seed, int) or isinstance(seed, bool): raise ValueError("seed must be an integer")
+    if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 10000: raise ValueError("count must be an integer between 1 and 10000")
+    if isinstance(frame_period_s, bool) or not isinstance(frame_period_s, (int, float)) or not math.isfinite(frame_period_s) or not 0.001 <= frame_period_s <= 10: raise ValueError("frame_period_s must be finite and between 0.001 and 10")
+    if isinstance(sync_tolerance_s, bool) or not isinstance(sync_tolerance_s, (int, float)) or not math.isfinite(sync_tolerance_s) or not 0 <= sync_tolerance_s <= frame_period_s/2: raise ValueError("sync_tolerance_s must be finite and between 0 and half the frame period")
     root=Path(out_dir)/code/f"seed_{seed}"; root.mkdir(parents=True,exist_ok=True)
     records=generate_topic_records(code,count,seed)
     rng=random.Random(seed ^ 0x89A5)
-    offsets={name:[rng.uniform(-0.02,0.02) for _ in records] for name in SENSOR_NAMES}
+    # Keep clock jitter below 20% of the frame period so each sensor stream
+    # remains strictly ordered even at the minimum supported frame period.
+    offset_limit=min(0.02, frame_period_s*0.2)
+    offsets={name:[rng.uniform(-offset_limit,offset_limit) for _ in records] for name in SENSOR_NAMES}
     sync_rows=[]; point_rows=[]; file_entries=[]; frame_file_entries=[]
     for i,record in enumerate(records):
         base_t=round(0.02+i*frame_period_s,9); sample_dir=root/f"sample_{i:06d}"; sample_dir.mkdir(parents=True,exist_ok=True)
@@ -53,7 +57,8 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
         sample_files={}
         for filename,data in rendered.items():
             path=sample_dir/filename; path.write_bytes(data)
-            sample_files[filename]={"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}\n            frame_file_entries.append({"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
+            sample_files[filename]={"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}
+            frame_file_entries.append({"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
         times={name:round(base_t+offsets[name][i],9) for name in SENSOR_NAMES}
         deltas={name:round(times[name]-base_t,9) for name in SENSOR_NAMES}
         max_delta=max(abs(v) for v in deltas.values())
@@ -63,7 +68,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
             "max_abs_offset_s":round(max_delta,9),"within_tolerance":max_delta<=sync_tolerance_s,
             "tolerance_s":sync_tolerance_s})
         topic_rows.append({"schema_version":SCHEMA_VERSION,"topic":f"/pui89/{code.lower()}/camera",
-            "timestamp_s":times["camera"],"timestamp_ns":int(times["camera"]*1_000_000_000),
+            "timestamp_s":times["camera"],"timestamp_ns":round(times["camera"]*1_000_000_000),
             "frame_id":f"{code.lower()}_camera","sequence_id":record["sequence_id"],"sample_index":i,
             "encoding":"PPM_P6","data_class":"SYNTHETIC","payload_file":sample_files["rgb.ppm"]["path"]})
         for j,point in enumerate(payloads["lidar_proxy"]["points"]):
@@ -80,7 +85,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
             else: payload=proxy["imu_proxy"]
             t=row[f"{sensor}_timestamp_s"]
             streams.append({"schema_version":SCHEMA_VERSION,"topic":f"/pui89/{code.lower()}/{sensor}",
-                "timestamp_s":t,"timestamp_ns":int(t*1_000_000_000),"frame_id":f"{code.lower()}_{sensor}",
+                "timestamp_s":t,"timestamp_ns":round(t*1_000_000_000),"frame_id":f"{code.lower()}_{sensor}",
                 "sequence_id":rec["sequence_id"],"sample_index":i,"data_class":"SYNTHETIC","payload":payload})
     def write(name,data):
         path=root/name; path.write_bytes(data)
@@ -91,10 +96,11 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
     write("ground_truth.jsonl",_jsonl(records))
     manifest={"manifest_version":1,"topic_code":code,"product":TOPIC_PRODUCTS[code],"seed":seed,
         "record_count":count,"frame_period_s":frame_period_s,"sync_tolerance_s":sync_tolerance_s,
-        "sensor_names":list(SENSOR_NAMES),"sensor_offsets_are_synthetic":True,"lidar_is_geometry_proxy":True,
+        "sensor_names":list(SENSOR_NAMES),"sensor_offsets_are_synthetic":True,"clock_offset_bound_s":offset_limit,"lidar_is_geometry_proxy":True,
         "imu_is_idealized_input_proxy":True,"ros2_bag_created":False,"human_annotation":False,
         "pseudo_labels":False,"ai_predictions_are_ground_truth":False,"training_authorized":False,
-        "sequence_boundary_rule":"sequence_id changes every 10 records; do not build windows across boundaries",
+        "sequence_semantics":"independent_single_sample_scenes_not_temporal_trajectories",
+        "sequence_count":count,"sequence_boundary_rule":"each independently sampled scene has a unique sequence_id; temporal windows and cross-sample trajectory claims are prohibited until correlated trajectory generation is implemented",
         "sync_pass_count":sum(x["within_tolerance"] for x in sync_rows),
         "sync_fail_count":sum(not x["within_tolerance"] for x in sync_rows),"files":file_entries,"frame_files":frame_file_entries,
         "evidence_status":"TEMPORAL_SYNTHETIC_EXPORT_NOT_CALIBRATED_NOT_PHYSICALLY_VALIDATED"}

@@ -7,26 +7,66 @@ from .topic_generators import TOPIC_PRODUCTS, generate_topic_records
 G=9.80665
 
 def _cfg(code, a):
-    slope=float(a.get("slope_deg",0.0)); mu=float(a.get("friction_coefficient",a.get("surface_friction",0.65)))
-    if code=="M01": mu=max(.05,.75-float(a["water_depth_mm"])/900)
-    if code=="N02": mu=max(.08,min(.95,float(a["free_space_fraction"])))
-    if code=="V01": mu=float(a["road_friction"])
-    mass={"C01":1.,"C02":1.,"S01":42.,"S02":42.,"H01":65.,"H02":18.,"N01":float(a.get("payload_mass_kg",8))+7,"N02":28.,"V01":1800.,"V02":1800.,"M01":115.,"M02":115.}[code]
-    speed={"C01":0.,"C02":0.,"S01":.2,"S02":.2,"H01":.25,"H02":.2,"N01":.8,"N02":.5,"V01":float(a.get("ego_speed_mps",12)),"V02":8.,"M01":2.,"M02":float(a.get("speed_mps",5))}[code]
-    drive=0.
-    if code=="N01" and a.get("simulator_event_state")=="rolling": drive=12.
-    elif code=="N02": drive=18.
-    elif code=="M02": drive=mass*(2*float(a["throttle_fraction"])-4*float(a["brake_fraction"]))
-    elif code=="M01": drive=35.
-    elif code in ("H01","H02"): drive=3.
-    elif code in ("S01","S02"): drive=10.
-    obstacle=math.inf; radius=0.
-    if code=="N02":
-        ox,oy=a["obstacle_position_camera_m"]; obstacle=max(1.,math.hypot(float(ox),float(oy))); radius=.35
-    elif code=="S01": obstacle=1.5+float(a["step_height_m"]); radius=.25
-    elif code=="V01": obstacle=max(1.,float(a["hazard_distance_m"])); radius=.5
-    elif code=="M01": obstacle=1.+float(a["road_edge_clearance_m"]); radius=.2
-    return {"mass":mass,"speed":speed,"drive":drive,"slope":slope,"mu":max(.03,min(1.2,mu)),"obstacle":obstacle,"radius":radius}
+    """Build a defensive approximate-dynamics configuration from topic observations.
+
+    Fields absent from a topic are deliberately not inferred from hidden ground truth.
+    This shared 2D fixture is not a topic-specific physical model.
+    """
+    def number(*keys, default):
+        for key in keys:
+            value = a.get(key)
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+                return float(value)
+        return float(default)
+
+    slope = number("slope_deg", default=0.0)
+    friction_by_topic = {
+        "S01": ("friction_coefficient",),
+        "S02": ("surface_friction", "friction_coefficient"),
+        "M02": ("surface_friction_estimate",),
+        "V01": ("road_friction_estimate",),
+    }
+    mu = number(*friction_by_topic.get(code, ()), default=0.65)
+    if code == "M01":
+        # No friction measurement is generated for M01; keep a declared neutral
+        # fixture assumption rather than inventing it from water-depth ground truth.
+        mu = 0.65
+
+    mass = {
+        "C01": 1.0, "C02": 1.0, "S01": 42.0, "S02": 42.0,
+        "H01": 65.0, "H02": 18.0,
+        "N01": number("payload_mass_kg", default=8.0) + 7.0,
+        "N02": 28.0, "V01": 1800.0, "V02": 1800.0,
+        "M01": 115.0, "M02": 115.0,
+    }[code]
+    speed = {
+        "C01": 0.0, "C02": 0.0, "S01": 0.2, "S02": 0.2,
+        "H01": 0.25, "H02": 0.2, "N01": 0.8, "N02": 0.5,
+        "V01": number("ego_speed_measurement_mps", default=12.0),
+        "V02": 8.0, "M01": 2.0,
+        "M02": number("speed_mps", default=5.0),
+    }[code]
+
+    # Longitudinal drive is intentionally zero unless a topic input explicitly
+    # supplies a supported longitudinal control. Do not fabricate throttle/brake
+    # or hidden event-state values for topics that do not expose them.
+    drive = number("longitudinal_drive_force_n", default=0.0)
+    obstacle = math.inf
+    radius = 0.0
+    if code == "S01":
+        obstacle = 1.5 + number("step_height_m", default=0.0)
+        radius = 0.25
+    elif code == "V01":
+        obstacle = max(1.0, number("hazard_distance_measurement_m", default=120.0))
+        radius = 0.5
+    elif code == "M01":
+        obstacle = 1.0 + number("road_edge_clearance_estimate_m", default=0.8)
+        radius = 0.2
+
+    return {
+        "mass": mass, "speed": speed, "drive": drive, "slope": slope,
+        "mu": max(0.03, min(1.2, mu)), "obstacle": obstacle, "radius": radius,
+    }
 
 def simulate_physics_sequence(topic_code,count=30,seed=89,dt_s=.02,substeps=4,out_dir="artifacts/physics_synthetic"):
     code=topic_code.upper()

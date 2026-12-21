@@ -51,7 +51,8 @@ class Section1ValidationTests(unittest.TestCase):
         result = run_section1_validation_suite(samples=3, seed=9, max_workers=12)
         self.assertEqual(result["status"], "PASS")
         self.assertFalse(result["training_authorized"])
-        self.assertFalse(result["hardware_adoption_authorized"])\n        self.assertIn("synthetic_distribution_shift", result)
+        self.assertFalse(result["hardware_adoption_authorized"])
+        self.assertIn("synthetic_distribution_shift", result)
 
     def test_invalid_sweep_parameters_rejected(self):
         with self.assertRaises(ValueError):

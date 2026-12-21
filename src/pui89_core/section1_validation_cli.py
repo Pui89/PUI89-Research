@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .section1_validation import run_section1_validation_suite
@@ -29,6 +30,8 @@ def main() -> None:
         "topics": result["ground_truth_invariance"]["topics_checked"],
         "stress_conditions": result["robustness_sweep"]["condition_count"],
     }, indent=2))
+    if result["status"] != "PASS":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

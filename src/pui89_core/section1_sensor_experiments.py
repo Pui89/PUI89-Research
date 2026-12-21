@@ -411,28 +411,62 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
         if hashlib.sha256(payload.encode("utf-8")).hexdigest() != exp.get("sha256"):
             errors.append(f"{topic}:sha256_integrity_mismatch")
         for row in exp.get("records", []):
+            if not isinstance(row, dict):
+                errors.append(f"{topic}:record_not_object")
+                continue
+            scenario = row.get("scenario_state")
+            if not isinstance(scenario, dict):
+                errors.append(f"{topic}:scenario_state_missing_or_invalid")
+                scenario = {}
+            if row.get("topic_code") != topic or row.get("product") != TOPIC_PRODUCTS[topic]:
+                errors.append(f"{topic}:record_topic_or_product_mismatch")
+            if row.get("record_id") != scenario.get("scenario_id"):
+                errors.append(f"{topic}:record_id_scenario_id_mismatch")
             gt = row.get("ground_truth", {})
+            if not isinstance(gt, dict):
+                errors.append(f"{topic}:ground_truth_not_object")
+                gt = {}
+            gt_value = gt.get("value")
             if gt.get("source") != "independent_deterministic_scenario_state":
                 errors.append(f"{topic}:ground_truth_not_independent")
-            if gt.get("status") != "KNOWN" or set(gt.get("value") or {}) != set(GROUND_TRUTH_FIELDS[topic]):
+            if gt.get("status") != "KNOWN" or not isinstance(gt_value, dict) or set(gt_value) != set(GROUND_TRUTH_FIELDS[topic]):
                 errors.append(f"{topic}:ground_truth_fields_or_status_mismatch")
-            if set(row.get("baseline_signals", {})) != set(SENSOR_CHANNELS[topic]):
+            else:
+                for field in GROUND_TRUTH_FIELDS[topic]:
+                    if field not in scenario or gt_value[field] != scenario[field]:
+                        errors.append(f"{topic}:ground_truth_scenario_state_mismatch:{field}")
+            baseline = row.get("baseline_signals", {})
+            if not isinstance(baseline, dict) or set(baseline) != set(SENSOR_CHANNELS[topic]):
                 errors.append(f"{topic}:baseline_channel_coverage_mismatch")
+                baseline = baseline if isinstance(baseline, dict) else {}
             if not isinstance(row.get("baseline_valid"), bool):
                 errors.append(f"{topic}:baseline_valid_flag_missing")
             for channel, unit in SENSOR_CHANNELS[topic].items():
-                value = row.get("baseline_signals", {}).get(channel)
+                value = baseline.get(channel)
                 if unit == "boolean" and not isinstance(value, bool):
                     errors.append(f"{topic}:{channel}:expected_boolean")
                 elif unit != "boolean" and (not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value)):
                     errors.append(f"{topic}:{channel}:expected_finite_numeric")
-            if set(row.get("signals", {})) != set(TOPIC_CANDIDATES[topic]):
+            signals = row.get("signals", {})
+            if not isinstance(signals, dict) or set(signals) != set(TOPIC_CANDIDATES[topic]):
                 errors.append(f"{topic}:candidate_signal_set_mismatch")
-            for modality, channels in row.get("signals", {}).items():
+                signals = signals if isinstance(signals, dict) else {}
+            for modality, channels in signals.items():
+                if modality not in UNITS or not isinstance(channels, dict):
+                    errors.append(f"{topic}:{modality}:invalid_modality_record")
+                    continue
                 if set(channels) != set(UNITS[modality]):
                     errors.append(f"{topic}:{modality}:channel_schema_mismatch")
                 if not isinstance(channels.get("valid"), bool):
                     errors.append(f"{topic}:{modality}:valid_flag_missing")
+                for channel, unit in UNITS[modality].items():
+                    if channel == "valid":
+                        continue
+                    value = channels.get(channel)
+                    if unit == "boolean" and not isinstance(value, bool):
+                        errors.append(f"{topic}:{modality}:{channel}:expected_boolean")
+                    elif unit != "boolean" and (not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value)):
+                        errors.append(f"{topic}:{modality}:{channel}:expected_finite_numeric")
     return {"status": "PASS" if not errors else "FAIL",
             "products_checked": len(products), "topics_checked": len(topics),
             "matrix_cells_checked": sum(len(row) for row in matrix.values()),
