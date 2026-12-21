@@ -145,3 +145,36 @@ For each candidate that passes Stage A:
 | Training / physical validation / Q1 clearance | NOT PERFORMED / NOT CLEARED |
 
 **Bottom line:** Intake is implemented as a controlled assessment on a feature branch. The strongest candidates for actual next experiments are H01 (Wi-Fi CSI and UWB), H02 (capacitive), V01/V02/M01 (radar comparisons), and C02/S01 (radar comparators). No modality is yet approved for canonical adoption.
+
+
+## 8. Six-product technology intake mapping
+
+This section translates the topic-level intake into product-level candidate evaluation. It is **not a product hardware specification or approval to install sensors**. Product relevance is conditional on the corresponding topic experiment passing its evidence gates. No sensor is required on every product.
+
+| Product | Relevant Section 1 topic(s) | Candidate technologies to evaluate | Potential product-level capability | Decision / boundary |
+|---|---|---|---|---|
+| Coconut Harvest AI | C01, C02 | FMCW/mmWave radar for target range/obstacle comparison in C02; UWB only for explicitly instrumented positioning trials. Microwave/THz remain outside current C01 appearance scope. | Improve target range/position awareness and obstacle awareness around the ground-based harvesting arm. | Radar comparator EVALUATE. UWB CONDITIONAL. No harvest-readiness, internal coconut-quality or cultivar inference. Must preserve operator confirmation and mechanical safety interlocks. |
+| PUI89 Sentinel | S01, S02 | FMCW/mmWave radar for terrain/obstacle range in S01; inductive/eddy-current only for a defined metallic component condition in S02. GPR deferred. | Complement surface-terrain perception in poor visibility; optionally monitor a specific metallic component state. | Radar EVALUATE. Inductive CONDITIONAL. GPR DEFERRED because subsurface mapping is not yet the S01 estimand. No autonomous safe-traversal claim from radar alone. |
+| AI HOME | H01, H02 | Wi-Fi CSI and UWB as primary occupancy/ranging candidates; BLE and radar as comparators only if distinct; capacitive water sensing; microwave dielectric moisture sensing conditional. | Identity-free room/zone occupancy and water-leak/presence alerts, with local privacy-preserving processing. | Wi-Fi CSI/UWB PRIORITY EVALUATION; capacitive PRIORITY EVALUATION; BLE/radar/microwave CONDITIONAL. No identity, emotion, demographic or covert monitoring inference. Preserve privacy pause/control. |
+| AI NOMAD | N01, N02 | UWB for consented luggage location; RFID/NFC for explicitly tagged luggage/accessory presence. | Consented luggage location and tagged-item presence/event support; complement existing handling-event and impact evidence. | UWB/RFID CONDITIONAL EVALUATION under N01. No arbitrary hidden-content detection, no identity tracking, and no automatic expansion of N02 thermal research into material spectroscopy. |
+| PUI89 AI Global SUV | V01, V02 | Automotive FMCW/mmWave radar for obstacle/range and adverse-weather comparisons; UWB only if a distinct localization variable is justified; inductive/eddy-current only for a defined metallic component-health study. | Complement road-obstacle and water-hazard perception; support timestamp-aware risk estimation and optional component inspection. | Radar PRIORITY EVALUATION; UWB/inductive CONDITIONAL. No radar-only water-depth or wading-safety guarantee; no direct safety-critical actuator authority. |
+| AI Step-Through Scooter | M01, M02 | FMCW/mmWave radar for water-surface range compared with surveyed road plane in M01; inductive/eddy-current only if a specific component-state variable is justified in M02. | Improve water-surface/road-reference estimation and potentially monitor a defined metallic component. | Radar EVALUATE. Inductive HOLD pending a stability-relevant estimand. Radar range alone is not flood depth; no autonomous crossing or braking claim. |
+
+### 8.1 Product-level intake priority
+
+1. **AI HOME:** Wi-Fi CSI + UWB occupancy/ranging comparison, plus capacitive water sensing. This has the clearest distinct product use cases, provided privacy and independent GT are addressed.
+2. **PUI89 AI Global SUV:** FMCW/mmWave radar evaluation for V01/V02, with separate estimands and event-time fault tests.
+3. **AI Step-Through Scooter:** radar water-surface range experiment for M01, explicitly referenced to a surveyed road plane.
+4. **PUI89 Sentinel:** radar comparison for S01; keep GPR deferred until a separate subsurface research question is justified.
+5. **Coconut Harvest AI:** radar comparison for C02 target range/occlusion; do not confuse target ranging with coconut appearance classification.
+6. **AI NOMAD:** UWB/RFID only for consented location or explicitly tagged-item presence; no hidden-content inference.
+
+### 8.2 Product implementation boundary
+
+- A candidate listed for a product is not an approved BOM item, procurement request, product feature, or safety function.
+- No product-level integration may be claimed until its topic-level model, calibration, independent reference, environmental robustness, failure detection, privacy/security and system tests pass.
+- Prototype results must not be presented as production readiness. Safety-related outputs remain advisory until independently validated under an appropriate safety process.
+- Shared AI Core may eventually host reusable software abstractions only after evidence and explicit Founder approval; research datasets, models and pipelines remain governed by their topic's provenance and independence requirements.
+- Section 2's prior separation policy must be revised only through explicit Founder-approved architecture change. This intake document does not silently authorize cross-section asset reuse.
+- Product-level status remains **PROPOSED / NOT IMPLEMENTED / NOT PHYSICALLY TESTED** for every candidate in this table.
+
