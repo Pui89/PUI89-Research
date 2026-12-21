@@ -105,3 +105,22 @@ The generator now assigns a unique sequence ID to each independently sampled sce
 **Branch comparison at source/test verification (before this summary update):** 15 commits ahead of `main`, 1 behind, diverged; 11 changed files reported by GitHub compare. The summary update itself adds another commit. Do not merge/rebase without explicit Founder approval.
 
 **Final status:** Signal intake and temporal packaging code are implemented on this feature branch. Source-level integrity review has corrected false sequence grouping. All runtime tests, local CLI, and governance guard remain NOT YET VERIFIED. No real dataset download/rights approval, training, physical validation, hardware adoption, merge, deployment, or GitHub Actions execution has occurred.
+
+
+## 9. Temporal clock integrity hardening (21 December 2026)
+
+A second review of the temporal export found that independent per-frame clock offsets sampled from a fixed ±20 ms range could reorder timestamps when users selected short frame periods. The exporter now bounds synthetic clock jitter to the smaller of 20 ms and 20% of the frame period, preserving strict per-sensor timestamp order over the supported frame-period range. Nanosecond timestamps use rounding rather than truncation. The manifest records the applied offset bound.
+
+Input validation now rejects boolean/non-integer counts, boolean seeds, non-finite frame periods and non-finite synchronization tolerances, in addition to the existing range checks. Regression tests cover minimum-period monotonic timestamps, invalid numeric parameters, seed typing, and manifest jitter-bound disclosure.
+
+**Commit:** `acee0eed19528f318192db48490f6a41517af4d7` — bound clock jitter and validate temporal parameters.
+
+**Commit:** `8e0decdabd09ca31317acd4a594a11bb68b03ec4` — add monotonic-clock and invalid-parameter regression tests.
+
+**Commit:** `c375f7507c9914546e83dea137f7c07ffed1d1b8` — repair source line breaks in the clock-jitter implementation before verification.
+
+**Commit:** `cedf2f5a8b64bb23f7038767ab571cf27a3aa279` — include the actual jitter bound in the manifest and validate seed type.
+
+**Commit:** `fee308fa413138e07cb90a8bbec213ded641633e` — test jitter-bound metadata and boolean-seed rejection.
+
+**Verification:** updated source and tests were fetched back from GitHub. Runtime tests remain NOT YET VERIFIED; no claim of passing tests is made.
