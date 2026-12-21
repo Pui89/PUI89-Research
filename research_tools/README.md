@@ -7,7 +7,7 @@ These tools are intentionally dependency-free and CPU-friendly.
 The PUI89-authored analytical generator creates synthetic records for C01–M02, with deterministic latent-state labels, noisy sensor-like observations, scenario-group IDs and SHA-256 manifests. It does not ingest external datasets or claim physical validation.
 
 ```bash
-python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89 --noise-fraction 0.02
+python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89 --noise-fraction 0.02 --workers 12
 python -m unittest discover -s research_tools -p 'test_generate_synthetic_12topic_v1.py' -v
 ```
 
