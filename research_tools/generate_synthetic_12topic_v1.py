@@ -139,10 +139,10 @@ def _write_one(job):
     topic, out, n, seed, noise_fraction = job
     rows=generate(topic,n,seed,noise_fraction); m=manifest(rows,seed,noise_fraction)
     data=out/(topic.lower()+"_synthetic.jsonl")
-    with data.open("w",encoding="utf-8",newline="\\n") as f:
-        for row in rows: f.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\\n")
+    with data.open("w",encoding="utf-8",newline="\n") as f:
+        for row in rows: f.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
     mp=out/(topic.lower()+"_manifest.json")
-    mp.write_text(json.dumps(m,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    mp.write_text(json.dumps(m,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     return {"topic_id":topic,"records":len(rows),"groups":m["group_count"],"sha256":m["sha256_canonical_rows"]}
 
 def write_all(out, n, seed, noise_fraction, workers=1):
@@ -157,7 +157,7 @@ def write_all(out, n, seed, noise_fraction, workers=1):
     summary={"generator_version":VERSION,"topic_count":len(TOPICS),"workers":min(workers,len(TOPICS)),
              "topics":results,"total_records":sum(x["records"] for x in results),
              "data_origin":"PUI89_GENERATED_SYNTHETIC"}
-    (out/"portfolio_manifest.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    (out/"portfolio_manifest.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     return summary
 
 def main():
