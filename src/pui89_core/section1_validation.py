@@ -297,6 +297,8 @@ def run_section1_validation_suite(
     sweep = run_robustness_sweep(samples=samples, seed=seed, max_workers=max_workers)
     ablation = run_sensor_availability_ablation(
         samples=samples, seed=seed, max_workers=max_workers)
+    distribution_shift = analyze_synthetic_distribution_shift(
+        samples=samples, seed=seed, max_workers=max_workers)
     audits_pass = (
         invariance["status"] == "PASS"
         and all(c["audit_status"] == "PASS" for c in sweep["conditions"])
@@ -309,6 +311,7 @@ def run_section1_validation_suite(
         "ground_truth_invariance": invariance,
         "robustness_sweep": sweep,
         "sensor_availability_ablation": ablation,
+        "synthetic_distribution_shift": distribution_shift,
         "evidence_boundary": "Synthetic software diagnostics only; physical validation and model training remain NOT PERFORMED.",
         "training_authorized": False,
         "hardware_adoption_authorized": False,
