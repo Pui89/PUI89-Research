@@ -26,7 +26,7 @@ def main() -> int:
     args.output.mkdir(parents=True, exist_ok=True)
     for name, payload in (("experiments.json", result), ("analysis.json", analysis), ("audit.json", audit)):
         (args.output / name).write_text(
-            json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\\n",
+            json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
             encoding="utf-8",
         )
     print(json.dumps({
