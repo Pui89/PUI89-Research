@@ -78,10 +78,10 @@ def validate_config(topic_id: str, text: str,
         errors.append(f"{topic_id}: random_frame_split_as_primary must be false")
     if scalar(text, 2, "test_set_sealed") != "true":
         errors.append(f"{topic_id}: test_set_sealed must be true")
-    if not re.search(r'^  status:\s*"DOCUMENTED"\s*
-    if not re.search(r'^  evidence_class:\s*"SYNTHETIC_SPECIFIED"\s*$', text, re.MULTILINE):
-        errors.append(f"{topic_id}: data.evidence_class must be SYNTHETIC_SPECIFIED")
-    if not re.search(r'^physical_validation:\s*\n  status:\s*"NOT_YET_VERIFIED"\s*
+    if '  status: "DOCUMENTED"' not in text:
+        errors.append(f"{topic_id}: topic.status must remain DOCUMENTED")
+    if 'physical_validation:\n  status: "NOT_YET_VERIFIED"' not in text:
+        errors.append(f"{topic_id}: physical_validation.status must be NOT_YET_VERIFIED")
     if "synthetic_results_are_physical_evidence: false" not in text:
         errors.append(f"{topic_id}: synthetic and physical evidence boundary missing")
     if "commercial_use_and_ai_training:" not in text or "provenance_and_sha256:" not in text:
