@@ -220,3 +220,100 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
             "records_checked": sum(len(x.get("records", [])) for x in topics.values()),
             "errors": errors,
             "scope": "Schema, deterministic GT provenance, candidate coverage and policy checks only."}
+
+
+def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
+    """Apply transparent fixed rules and report proxy-level metrics only.
+
+    This is not a trained classifier or sensor benchmark. Rules are deliberately
+    simple and must not be interpreted as calibrated detection thresholds.
+    """
+    analyses = {}
+    for topic, exp in result.get("topics", {}).items():
+        modality_rows = {}
+        for modality in TOPIC_CANDIDATES.get(topic, ()):
+            rows = [r for r in exp.get("records", [])
+                    if r.get("signals", {}).get(modality, {}).get("valid") is True]
+            if not rows:
+                modality_rows[modality] = {
+                    "valid_count": 0, "coverage": 0.0,
+                    "status": "NO_VALID_SENSOR_SAMPLES",
+                }
+                continue
+            pairs = []
+            absolute_errors = []
+            for row in rows:
+                gt = row.get("ground_truth", {}).get("value") or {}
+                signal = row.get("signals", {}).get(modality, {})
+                actual = predicted = None
+                if topic == "H01" and modality == "WIFI_CSI":
+                    actual = bool(gt.get("occupancy_present"))
+                    predicted = signal.get("amplitude_var", 0) >= 0.45
+                elif topic == "H02" and modality == "CAPACITIVE":
+                    actual = bool(gt.get("water_present"))
+                    predicted = signal.get("delta_pf", 0) >= 9.0
+                elif topic == "H02" and modality == "MICROWAVE_DIELECTRIC":
+                    actual = bool(gt.get("water_present"))
+                    predicted = signal.get("permittivity_proxy", 0) >= 4.0
+                elif topic == "N01" and modality == "RFID_NFC":
+                    actual = bool(gt.get("tagged_item_present"))
+                    predicted = bool(signal.get("tag_detected"))
+                elif topic in ("S02", "M02") and modality == "INDUCTIVE_EDDY_CURRENT":
+                    actual = bool(gt.get("component_fault"))
+                    predicted = signal.get("impedance_delta", 0) >= 0.25
+                elif topic in ("C02", "S01", "V01", "M01") and modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
+                    field = {
+                        "C02": "target_range_m", "S01": "obstacle_range_m",
+                        "V01": "obstacle_range_m", "M01": "water_surface_range_m",
+                    }[topic]
+                    actual = gt.get(field)
+                    predicted = signal.get("range_m")
+                if isinstance(actual, bool) and isinstance(predicted, bool):
+                    pairs.append((actual, predicted))
+                elif isinstance(actual, (int, float)) and isinstance(predicted, (int, float)):
+                    absolute_errors.append(abs(float(actual) - float(predicted)))
+            item = {
+                "valid_count": len(rows),
+                "coverage": len(rows) / max(1, exp.get("sample_count", 0)),
+                "status": "PROXY_RULE_EVALUATED" if pairs or absolute_errors else "AVAILABILITY_ONLY",
+                "method": "fixed_threshold_rule" if pairs else ("absolute_error" if absolute_errors else "none"),
+                "interpretation": "Synthetic proxy diagnostic only; thresholds are not calibrated.",
+            }
+            if pairs:
+                tp = sum(a and p for a, p in pairs)
+                tn = sum((not a) and (not p) for a, p in pairs)
+                fp = sum((not a) and p for a, p in pairs)
+                fn = sum(a and (not p) for a, p in pairs)
+                item.update({
+                    "evaluated_count": len(pairs),
+                    "accuracy": (tp + tn) / len(pairs),
+                    "precision": tp / (tp + fp) if tp + fp else 0.0,
+                    "recall": tp / (tp + fn) if tp + fn else 0.0,
+                    "false_negative_rate": fn / (fn + tp) if fn + tp else 0.0,
+                    "false_positive_count": fp, "false_negative_count": fn,
+                })
+            if absolute_errors:
+                item.update({
+                    "evaluated_count": len(absolute_errors),
+                    "mae": sum(absolute_errors) / len(absolute_errors),
+                    "max_absolute_error": max(absolute_errors),
+                    "error_unit": "metre",
+                })
+            modality_rows[modality] = item
+        analyses[topic] = {
+            "product": TOPIC_PRODUCTS.get(topic),
+            "candidate_modalities": modality_rows,
+            "status": "SYNTHETIC_PROXY_ANALYSIS_ONLY",
+        }
+    return {
+        "schema_version": "pui89.section1.sensor_proxy_analysis.v1",
+        "topic_count": len(analyses),
+        "analysis": analyses,
+        "decision": "NO_SENSOR_ADOPTION_AUTHORIZED",
+        "limitations": [
+            "Fixed rules are not trained models or calibrated detection thresholds.",
+            "Idealized signals are not physical propagation or transducer models.",
+            "Metrics do not establish real-world accuracy, safety, range or product readiness.",
+            "Ablation, OOD, interference, multipath and hardware validation remain pending.",
+        ],
+    }
