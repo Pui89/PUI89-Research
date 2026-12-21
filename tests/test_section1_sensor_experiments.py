@@ -18,6 +18,8 @@ class Section1SensorExperimentTests(unittest.TestCase):
         self.assertEqual(result["topic_count"], 12)
         self.assertEqual(result["workstream_count"], 12)
         self.assertEqual(result["matrix_cell_count"], 72)
+        self.assertEqual(result["coverage"]["canonical_topic_assignments"], 12)
+        self.assertEqual(result["coverage"]["baseline_only_topics"], ["C01", "N02", "M02"])
         self.assertEqual(set(result["topics"]), set(TOPIC_PRODUCTS))
         self.assertEqual(set(result["products"]), set(TOPIC_PRODUCTS.values()))
         self.assertEqual(audit["status"], "PASS", audit["errors"])
@@ -91,6 +93,8 @@ class Section1SensorExperimentTests(unittest.TestCase):
             self.assertFalse(exp["human_annotation"])
             self.assertFalse(exp["manual_label_correction"])
             self.assertFalse(exp["ai_pseudo_labels"])
+            self.assertFalse(exp["ai_predictions_are_ground_truth"])
+            self.assertEqual(exp["unsupported_ground_truth"], "UNKNOWN")
             self.assertFalse(exp["training_authorized"])
 
     def test_proxy_analysis_and_scope_boundaries(self):
@@ -112,6 +116,13 @@ class Section1SensorExperimentTests(unittest.TestCase):
         self.assertEqual(analysis["analysis"]["N02"]["candidate_modalities"], {})
         self.assertEqual(analysis["analysis"]["C01"]["baseline_signal_coverage"]["total_records"], 30)
         self.assertIn("not calibrated", " ".join(analysis["limitations"]).lower())
+
+    def test_audit_detects_record_hash_tampering(self):
+        result = run_portfolio_experiments(samples=3, seed=19)
+        result["topics"]["C01"]["records"][0]["baseline_signals"]["rgb_mean"] = 999
+        audit = audit_experiment_portfolio(result)
+        self.assertEqual(audit["status"], "FAIL")
+        self.assertIn("C01:sha256_integrity_mismatch", audit["errors"])
 
     def test_invalid_inputs_rejected(self):
         with self.assertRaises(ValueError):
