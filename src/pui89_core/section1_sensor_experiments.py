@@ -24,12 +24,12 @@ TOPIC_CANDIDATES = {
     "S02": ("INDUCTIVE_EDDY_CURRENT",),
     "H01": ("WIFI_CSI", "UWB", "BLE_CHANNEL_SOUNDING", "FMCW_MMWAVE_RADAR"),
     "H02": ("CAPACITIVE", "MICROWAVE_DIELECTRIC"),
-    "N01": ("UWB", "RFID_NFC"),
+    "N01": ("UWB",),
     "N02": (),
     "V01": ("FMCW_MMWAVE_RADAR",),
     "V02": ("FMCW_MMWAVE_RADAR", "UWB"),
     "M01": ("FMCW_MMWAVE_RADAR",),
-    "M02": ("INDUCTIVE_EDDY_CURRENT",),
+    "M02": (),
 }
 UNITS = {
     "FMCW_MMWAVE_RADAR": {"range_m": "metre", "snr_db": "dB", "valid": "boolean"},
@@ -52,7 +52,7 @@ GROUND_TRUTH_FIELDS = {
     "S02": ("component_fault", "fault_severity"),
     "H01": ("occupancy_present", "room_zone", "anchor_range_m"),
     "H02": ("water_present", "leak_location"),
-    "N01": ("tagged_item_present", "tagged_item_zone", "tagged_item_range_m"),
+    "N01": ("handling_event", "luggage_zone", "luggage_anchor_range_m"),
     "N02": ("cooling_fault_injected", "thermal_residual_c", "fan_rpm", "fan_power_w"),
     "V01": ("obstacle_range_m", "obstacle_present"),
     "V02": ("hazard_present", "hazard_time_s", "hazard_range_m"),
@@ -81,6 +81,8 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "occupancy_present": present, "room_zone": f"zone_{index % 3}",
         "water_present": present, "leak_location": f"sector_{index % 2}",
         "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
+        "handling_event": ("lift", "tilt", "roll", "set_down", "impact")[index % 5],
+        "luggage_zone": f"zone_{index % 3}", "luggage_anchor_range_m": 0.5 + (index % 6) * 0.3,
         "hazard_present": present, "hazard_time_s": index * 0.1,
         "hazard_range_m": 1.5 + (index % 7) * 0.55,
         "anchor_range_m": 1.0 + (index % 5) * 0.4,
@@ -102,7 +104,7 @@ def _measure(modality: str, state: dict[str, Any], topic: str,
         if topic == "H01":
             target = state["anchor_range_m"]
         elif topic == "N01":
-            target = state["tagged_item_range_m"]
+            target = state["luggage_anchor_range_m"]
         elif topic == "V02":
             target = state["hazard_range_m"]
         elif topic == "M01":
@@ -194,11 +196,11 @@ def _measure_baseline(topic: str, state: dict[str, Any], rng: random.Random,
         elif channel in ("imu_accel_z", "chassis_accel_z"):
             value = 9.81 + noise
         elif channel in ("imu_accel_x", "imu_accel_y", "chassis_accel_x", "chassis_accel_y"):
-            value = noise
+            value = (0.9 if state.get("handling_event") == "impact" else 0.0) + noise
         elif channel == "motor_current":
             value = 2.0 + float(state.get("fault_severity", 0)) + noise
         elif channel == "contact_impulse":
-            value = 0.4 + (0.8 if state.get("component_fault", False) else 0.0) + noise
+            value = 0.4 + (0.8 if state.get("handling_event") in ("set_down", "impact") else 0.0) + noise
         elif channel == "angular_speed":
             value = 0.2 + noise
         elif channel == "water_current":
@@ -410,7 +412,7 @@ def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                         "C02": "target_range_m", "S01": "obstacle_range_m",
                         "V01": "obstacle_range_m", "V02": "hazard_range_m",
                         "M01": "water_surface_range_m", "H01": "anchor_range_m",
-                        "N01": "tagged_item_range_m",
+                        "N01": "luggage_anchor_range_m",
                     }[topic]
                     actual = gt.get(field)
                     predicted = signal.get("range_m")
