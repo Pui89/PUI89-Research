@@ -34,3 +34,16 @@ Use `run_portfolio_experiments(samples, seed, noise_scale, dropout_rate)` from `
 3. Run baseline, ablation, OOD, multipath/interference, dropout, stale timestamp and false-safe analyses.
 4. Verify dataset rights/provenance and privacy before any real data intake.
 5. Require explicit Founder approval before hardware procurement, training authorization, product BOM changes or Section 2 asset reuse.
+
+
+## Local execution and outputs
+
+Install the repository in an available local Python 3.10+ environment, then run:
+
+```bash
+pui89-section1-sensors --samples 100 --seed 8901 --noise-scale 1.0 --dropout-rate 0.05 --output section1_sensor_experiments
+```
+
+The command writes `experiments.json`, `analysis.json` and `audit.json`. The analysis reports sample coverage, fixed-rule proxy classification metrics (where a matching independent target exists), false-negative/false-positive counts, and range MAE for directly comparable range channels. It does not rank or approve hardware.
+
+The implemented experiment generator currently emits topic-specific proxies only for modalities in `TOPIC_CANDIDATES`. THz and GPR are defined as screened/deferred modality families, not currently generated or evaluated in the active 12-topic run. BLE is generated only where listed (H01) and is not assumed to be a UWB replacement.
