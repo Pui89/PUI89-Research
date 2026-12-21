@@ -4,7 +4,8 @@ PUI89-authored analytical proxies; no third-party data or learned pseudo-labels.
 Not a calibrated sensor simulator or evidence of physical performance.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, random
+import argparse, hashlib, json, math, random, os
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 TOPICS = ("C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02")
@@ -134,24 +135,34 @@ def manifest(rows, seed, noise_fraction):
             "sha256_canonical_rows":hashlib.sha256(payload).hexdigest(),
             "evidence_limit":"analytical synthetic proxy only; not calibrated physical simulation"}
 
-def write_all(out, n, seed, noise_fraction):
-    out.mkdir(parents=True,exist_ok=True); results=[]
-    for topic in TOPICS:
-        rows=generate(topic,n,seed,noise_fraction); m=manifest(rows,seed,noise_fraction)
-        data=out/(topic.lower()+"_synthetic.jsonl")
-        with data.open("w",encoding="utf-8",newline="\n") as f:
-            for row in rows: f.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
-        mp=out/(topic.lower()+"_manifest.json")
-        mp.write_text(json.dumps(m,indent=2,sort_keys=True)+"\n",encoding="utf-8")
-        results.append({"topic_id":topic,"records":len(rows),"groups":m["group_count"],"sha256":m["sha256_canonical_rows"]})
-    summary={"generator_version":VERSION,"topic_count":len(TOPICS),"topics":results,
-             "total_records":sum(x["records"] for x in results),"data_origin":"PUI89_GENERATED_SYNTHETIC"}
-    (out/"portfolio_manifest.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+def _write_one(job):
+    topic, out, n, seed, noise_fraction = job
+    rows=generate(topic,n,seed,noise_fraction); m=manifest(rows,seed,noise_fraction)
+    data=out/(topic.lower()+"_synthetic.jsonl")
+    with data.open("w",encoding="utf-8",newline="\\n") as f:
+        for row in rows: f.write(json.dumps(row,sort_keys=True,separators=(",",":"))+"\\n")
+    mp=out/(topic.lower()+"_manifest.json")
+    mp.write_text(json.dumps(m,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    return {"topic_id":topic,"records":len(rows),"groups":m["group_count"],"sha256":m["sha256_canonical_rows"]}
+
+def write_all(out, n, seed, noise_fraction, workers=1):
+    out.mkdir(parents=True,exist_ok=True)
+    jobs=[(topic,out,n,seed,noise_fraction) for topic in TOPICS]
+    if workers < 1: raise ValueError("workers must be >= 1")
+    if workers == 1:
+        results=[_write_one(job) for job in jobs]
+    else:
+        with ProcessPoolExecutor(max_workers=min(workers,len(jobs))) as pool:
+            results=list(pool.map(_write_one,jobs))
+    summary={"generator_version":VERSION,"topic_count":len(TOPICS),"workers":min(workers,len(TOPICS)),
+             "topics":results,"total_records":sum(x["records"] for x in results),
+             "data_origin":"PUI89_GENERATED_SYNTHETIC"}
+    (out/"portfolio_manifest.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
     return summary
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--n",type=int,default=1000)
     p.add_argument("--seed",type=int,default=89); p.add_argument("--noise-fraction",type=float,default=.02)
-    p.add_argument("--out",type=Path,default=Path("build/section1/synthetic")); a=p.parse_args()
-    print(json.dumps(write_all(a.out,a.n,a.seed,a.noise_fraction),indent=2,sort_keys=True))
+    p.add_argument("--out",type=Path,default=Path("build/section1/synthetic")); p.add_argument("--workers",type=int,default=min(12,os.cpu_count() or 1)); a=p.parse_args()
+    print(json.dumps(write_all(a.out,a.n,a.seed,a.noise_fraction,a.workers),indent=2,sort_keys=True))
 if __name__=="__main__": main()
