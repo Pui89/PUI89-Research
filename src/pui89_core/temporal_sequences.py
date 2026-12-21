@@ -95,7 +95,8 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
         "sensor_names":list(SENSOR_NAMES),"sensor_offsets_are_synthetic":True,"lidar_is_geometry_proxy":True,
         "imu_is_idealized_input_proxy":True,"ros2_bag_created":False,"human_annotation":False,
         "pseudo_labels":False,"ai_predictions_are_ground_truth":False,"training_authorized":False,
-        "sequence_boundary_rule":"sequence_id changes every 10 records; do not build windows across boundaries",
+        "sequence_semantics":"independent_single_sample_scenes_not_temporal_trajectories",
+        "sequence_count":count,"sequence_boundary_rule":"each independently sampled scene has a unique sequence_id; temporal windows and cross-sample trajectory claims are prohibited until correlated trajectory generation is implemented",
         "sync_pass_count":sum(x["within_tolerance"] for x in sync_rows),
         "sync_fail_count":sum(not x["within_tolerance"] for x in sync_rows),"files":file_entries,"frame_files":frame_file_entries,
         "evidence_status":"TEMPORAL_SYNTHETIC_EXPORT_NOT_CALIBRATED_NOT_PHYSICALLY_VALIDATED"}
