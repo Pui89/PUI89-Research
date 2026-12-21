@@ -3,7 +3,7 @@
 schema_version: "1.0"
 topic:
   id: "N02"
-  product: "PUI89 AI NOMAD"
+  product: "AI NOMAD"
   canonical_title: "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage"
   registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
   protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
