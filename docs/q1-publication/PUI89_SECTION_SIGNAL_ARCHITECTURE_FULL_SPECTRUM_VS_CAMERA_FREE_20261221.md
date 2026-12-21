@@ -1,21 +1,21 @@
-# PUI89 — Section Signal Architecture: Full-Spectrum vs Camera-Free
+# PUI89 — Signal Architecture: Full-Spectrum vs Camera-Free
 
 **Date:** 21 December 2026  
 **Status:** DOCUMENTED / PROPOSED — architecture clarification for Founder review; not a canonical topic reassignment, sensor procurement approval, implementation, experiment, or validation.  
-**Applies to:** PUI89 research sections and the six-product / twelve-topic research portfolio.
+**Applies to:** PUI89 research streams and the six-product / twelve-topic research portfolio.
 
 ## 1. Architecture decision
 
 PUI89 distinguishes the sections by their **research identity and camera-input policy**, not by exclusive ownership of every sensor type.
 
-- **Section 1 — Full-Spectrum Multimodal Vision & Physical Intelligence:** may use cameras and any relevant visual or non-visual sensor signals. Camera input is allowed and may be central, but is not mandatory for every topic.
-- **Section 2 — Camera-Free Physical & Material Intelligence:** studies perception and inference without camera image/video input. It may use one or many non-camera physical signals, including signals that are also used by Section 1.
+- **Full-Spectrum Multimodal Vision & Physical Intelligence Research:** may use cameras and any relevant visual or non-visual sensor signals. Camera input is allowed and may be central, but is not mandatory for every topic.
+- **Camera-Free Physical & Material Intelligence Research:** studies perception and inference without camera image/video input. It may use one or many non-camera physical signals, including signals that are also used by Full-Spectrum Research.
 
-**Signal overlap is allowed.** No sensor family is reserved exclusively for one section. The distinction is whether camera-derived image/video is part of the Section 2 model input and what scientific question the experiment answers.
+**Signal overlap is allowed.** No sensor family is reserved exclusively for one section. The distinction is whether camera-derived image/video is part of the Camera-Free Research model input and what scientific question the experiment answers.
 
-## 2. Section 1 — Full-spectrum signal envelope
+## 2. Full-Spectrum Research — Full-spectrum signal envelope
 
-Section 1 may combine any task-relevant modalities, including but not limited to:
+Full-Spectrum Research may combine any task-relevant modalities, including but not limited to:
 
 | Signal family | Examples |
 |---|---|
@@ -30,11 +30,11 @@ Section 1 may combine any task-relevant modalities, including but not limited to
 | Environmental / process | Temperature, humidity, pressure, force, strain, current, voltage, power, flow, water level |
 | Position / navigation | GNSS/GPS, UWB positioning, wheel/joint encoders |
 
-Section 1 may be camera-led, sensor-led, or genuinely multimodal. Each topic must declare its primary signal(s), auxiliary signals, synchronization/calibration requirements, and ablation plan. Do not add a modality merely because it is available; justify it against the research question and measurable benefit.
+Full-Spectrum Research may be camera-led, sensor-led, or genuinely multimodal. Each topic must declare its primary signal(s), auxiliary signals, synchronization/calibration requirements, and ablation plan. Do not add a modality merely because it is available; justify it against the research question and measurable benefit.
 
-## 3. Section 2 — Camera-free signal envelope
+## 3. Camera-Free Research — Camera-free signal envelope
 
-Section 2 uses non-camera physical measurements as model inputs. Candidate signal families include:
+Camera-Free Research uses non-camera physical measurements as model inputs. Candidate signal families include:
 
 - RF and wireless channel measurements: RF, Wi-Fi CSI, UWB, RFID, BLE channel sounding.
 - Radar and ranging: FMCW, mmWave, radar range/Doppler/point measurements, non-imaging ranging.
@@ -45,13 +45,13 @@ Section 2 uses non-camera physical measurements as model inputs. Candidate signa
 - Environmental and electrical: temperature, humidity, pressure, current, voltage, power, flow and water-level measurements.
 - Position and motion: GNSS/GPS, UWB position, odometry and encoder telemetry.
 
-Section 2 may combine multiple non-camera modalities. It must not use RGB, grayscale, stereo, thermal-camera frames, camera video, optical flow, or image-derived depth as model input. If a study uses camera data as a model input, it belongs to Section 1 or must be explicitly re-scoped and approved.
+Camera-Free Research may combine multiple non-camera modalities. It must not use RGB, grayscale, stereo, thermal-camera frames, camera video, optical flow, or image-derived depth as model input. If a study uses camera data as a model input, it belongs to Full-Spectrum Research or must be explicitly re-scoped and approved.
 
 ## 4. Shared modalities and source-of-signal rules
 
 A modality can appear in both sections where scientifically justified. Examples:
 
-| Modality | Section 1 use | Section 2 use |
+| Modality | Full-Spectrum Research use | Camera-Free Research use |
 |---|---|---|
 | LiDAR | Fuse range/geometry with camera perception | Camera-free geometry or physical-scene inference |
 | IMU / vibration | Support visual-motion or multimodal state estimation | Infer motion, events, or anomalies without camera input |
@@ -72,11 +72,11 @@ Always record the physical source and processing lineage. Examples:
 
 Every topic dossier and experiment configuration must specify:
 
-1. **Research section** and the reason for assignment.
+1. **Research stream** and the reason for assignment.
 2. **Research question / estimand** — what is inferred, predicted or reconstructed.
 3. **Primary signals** — minimum required inputs.
 4. **Auxiliary signals** — optional inputs and their expected contribution.
-5. **Camera policy** — camera input allowed (Section 1) or prohibited as model input (Section 2).
+5. **Camera policy** — camera input allowed (Full-Spectrum Research) or prohibited as model input (Camera-Free Research).
 6. **Signal provenance** — sensor type, raw measurement, units, sampling rate, field of view/range, coordinate frame and calibration.
 7. **Synchronization** — timestamp source, alignment tolerance, missing-data and latency policy.
 8. **Automatic ground truth** — deterministic simulator state, geometry, physics, direct independent measurement or traceable metadata; never AI predictions or pseudo-labels.
@@ -100,7 +100,7 @@ If these elements are materially the same, consolidate or redesign the studies r
 
 This document does **not** change the canonical IDs, titles, product ownership, scope, ground-truth definitions or boundaries in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. It also does not automatically reassign C01–M02 between sections. The current 12-topic registry remains authoritative until a separate, Founder-approved change-control update is made.
 
-Existing Section 1 multimodal coverage and sensor-intake artifacts remain valid as topic-specific designs subject to their own scope, rights and evidence gates. A Section 2 portfolio, if maintained separately, must have its own approved topic registry and camera-free input contracts.
+Existing Full-Spectrum Research multimodal coverage and sensor-intake artifacts remain valid as topic-specific designs subject to their own scope, rights and evidence gates. A Camera-Free Research portfolio, if maintained separately, must have its own approved topic registry and camera-free input contracts.
 
 ## 8. Evidence and governance constraints
 
@@ -113,6 +113,6 @@ Existing Section 1 multimodal coverage and sensor-intake artifacts remain valid 
 
 ## Decision summary
 
-**Section 1 = full spectrum, camera included and all relevant sensor modalities allowed.**  
-**Section 2 = camera-free model inputs, with all relevant non-camera physical modalities allowed.**  
+**Full-Spectrum Research = full spectrum, camera included and all relevant sensor modalities allowed.**  
+**Camera-Free Research = camera-free model inputs, with all relevant non-camera physical modalities allowed.**  
 **Signals may overlap across sections; research identity, input policy, scientific question and evidence must remain distinct.**
