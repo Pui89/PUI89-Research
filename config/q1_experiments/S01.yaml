@@ -1,0 +1,121 @@
+# PUI89 topic experiment configuration — S01
+# Status: specification only; values marked TBD must be approved before execution.
+schema_version: "1.0"
+topic:
+  id: "S01"
+  product: "PUI89 Sentinel"
+  canonical_title: "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation"
+  registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
+  protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
+  dossier: "docs/q1-publication/research_dossiers/S01.md"
+  status: "DOCUMENTED"
+  novelty_status: "NOT_YET_CLEARED"
+research:
+  question: "Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?"
+  null_hypothesis: "Robot-conditioned geometry/contact features do not reduce false-safe rate or improve traversability discrimination over geometric threshold baselines."
+  alternative_hypothesis: "Robot-conditioned features reduce false-safe rate while maintaining or improving discrimination and calibrated abstention within the declared simulated envelope."
+  primary_endpoint: "TBD — freeze before test evaluation"
+  practical_significance_threshold: "TBD — justify before test evaluation"
+  scope_boundary: "No universal terrain-safe label; simulation is not physical traversal validation."
+data:
+  evidence_class: "SYNTHETIC_SPECIFIED"
+  modalities:
+    - Terrain mesh/height map
+    - depth/LiDAR-like geometry
+    - robot configuration
+    - gait and simulator contact/support telemetry.
+  generator_revision: "TBD"
+  seed_policy: "Explicit deterministic seeds; record every seed"
+  ground_truth:
+    source: "Terrain mesh, local slope/roughness/step geometry, declared robot configuration, contact/support state and deterministic simulator outcomes."
+    method_revision: "TBD"
+    human_annotation: false
+    manual_label_correction: false
+    pseudo_labels: false
+    ai_predictions_as_ground_truth: false
+    unknown_policy: "UNKNOWN when target is unobservable or rule preconditions fail"
+  rights:
+    status: "NOT_YET_VERIFIED"
+    commercial_use_and_ai_training: "Must pass asset-level review before use"
+    provenance_and_sha256: "Required"
+    privacy_and_origin_control_screen: "Required"
+split:
+  strategy: "GROUP_DISJOINT"
+  group_key: "terrain mesh family × robot configuration × gait/episode seed; all temporal frames from an episode remain together."
+  train_fraction: "TBD"
+  validation_fraction: "TBD"
+  test_fraction: "TBD"
+  random_frame_split_as_primary: false
+  test_set_sealed: true
+model:
+  family: "TBD after baseline screening"
+  architecture: "TBD"
+  checkpoint: "None approved"
+  checkpoint_sha256: "TBD if admitted"
+  weight_licence_and_provenance: "NOT_YET_VERIFIED"
+  features_must_exclude:
+    - simulator-only latent ground truth
+    - target-derived metadata
+    - future information
+    - split identifiers and label-encoding filenames
+baselines:
+  - name: "Geometric thresholds"
+    status: "CANDIDATE_NOT_RUN"
+  - name: "support-polygon and clearance checks"
+    status: "CANDIDATE_NOT_RUN"
+  - name: "classical classifier/regressor on the same eligible features."
+    status: "CANDIDATE_NOT_RUN"
+evaluation:
+  metrics:
+    - "Traversability macro-F1"
+    - "false-safe rate"
+    - "simulated route/step success"
+    - "calibration"
+    - "UNKNOWN coverage and stratified results by terrain/robot configuration."
+  ablations:
+    - "Geometry-only vs contact-aware"
+    - "robot-conditioned vs generic"
+    - "sensor dropout"
+    - "gait, payload, clearance and friction shifts."
+  negative_controls:
+    design: "Flat/known traversable control and deliberately invalid/unsupported configurations; no positive hazard claim when evidence is absent. Include non-hazard terrain to measure false-safe and false-alarm behaviour."
+    status: "PLANNED_NOT_RUN"
+  ood_robustness:
+    design: "Held-out terrain families, slopes, roughness, steps, gaps, friction assumptions, payload/gait combinations and depth/IMU dropout."
+    status: "PLANNED_NOT_RUN"
+  uncertainty:
+    calibration_metric: "TBD by output type"
+    selective_metric: "Risk-coverage or task-appropriate equivalent"
+    abstention_policy: "TBD and freeze before evaluation"
+statistics:
+  independent_unit: "Independent unit is a terrain-episode/configuration group. Report false-safe confidence intervals and paired scenario effects; predefine the simulator acceptance rule and practical false-safe bound."
+  confidence_intervals: "Required"
+  effect_sizes: "Required"
+  paired_comparison: "Use when scenarios are matched"
+  multiple_comparison_policy: "TBD before confirmatory analysis"
+  sample_size_rationale: "TBD before final dataset/test generation"
+mathematical_model:
+  state: "terrain height/mesh H; robot configuration q; gait γ; contact/support state c"
+  equations: "Derive local terrain descriptors φ(H) (slope, roughness, step/gap and clearance) and a robot-conditioned constraint score J(φ(H),q,γ,μ). Define simulated traversability only from declared simulator success/constraint rules; no universal terrain-safe label."
+  sensor_forward_model: "Depth/height observation z_t = h(H,T_sensor)+ε_z; optional IMU/contact observations y_t=h(q,γ,c)+ε_t. Declare frame transforms, sampling, quantisation, noise, friction and missing-return assumptions."
+  parameter_sources_and_units: "TBD; distinguish assumed, analytic, literature, manufacturer and measured values"
+reproducibility:
+  repository_commit: "TBD"
+  environment_lock: "TBD"
+  run_command: "TBD"
+  dataset_manifest_sha256: "TBD"
+  split_manifest_sha256: "TBD"
+  experiment_record: "Required"
+  logs_and_outputs: "Required"
+physical_validation:
+  status: "NOT_YET_VERIFIED"
+  separate_protocol_required: true
+  synthetic_results_are_physical_evidence: false
+release_gates:
+  G0_scope_and_protocol: "DOCUMENTED"
+  G1_data_rights_integrity: "NOT_YET_VERIFIED"
+  G2_generator_and_ground_truth: "NOT_YET_VERIFIED"
+  G3_benchmark_and_statistics: "NOT_YET_VERIFIED"
+  G4_independent_verification: "NOT_YET_VERIFIED"
+  G5_physical_evidence: "NOT_YET_VERIFIED"
+  G6_novelty_and_publication: "NOT_YET_VERIFIED"
