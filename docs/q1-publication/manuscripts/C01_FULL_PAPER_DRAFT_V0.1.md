@@ -1,4 +1,4 @@
-# # C01 — Automatic Coconut Appearance-Group Classification under Visual Variations
+# Automatic Coconut Appearance-Group Classification under Visual Variations
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** C01  
@@ -10,7 +10,7 @@
 
 ## Abstract
 
-**Background:** See dossier.
+**Background:** Can deterministic appearance features classify four operational external-appearance groups under controlled imaging variation and held-out object/appearance conditions?
 
 **Objective:** To define and evaluate a reproducible, uncertainty-aware method for the stated task using synthetic scenarios with deterministic, traceable ground truth.
 
