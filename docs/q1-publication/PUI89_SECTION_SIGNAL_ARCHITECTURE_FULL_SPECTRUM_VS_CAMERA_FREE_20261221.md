@@ -1,4 +1,4 @@
-# PUI89 — Signal Architecture: Full-Spectrum vs Camera-Free
+# PUI89 — Full-Spectrum and Camera-Free Research Architecture
 
 **Date:** 21 December 2026  
 **Status:** DOCUMENTED / PROPOSED — architecture clarification for Founder review; not a canonical topic reassignment, sensor procurement approval, implementation, experiment, or validation.  
@@ -6,12 +6,12 @@
 
 ## 1. Architecture decision
 
-PUI89 distinguishes the sections by their **research identity and camera-input policy**, not by exclusive ownership of every sensor type.
+PUI89 distinguishes the two research streams by their **research identity and camera-input policy**, not by exclusive ownership of every sensor type.
 
 - **Full-Spectrum Multimodal Vision & Physical Intelligence Research:** may use cameras and any relevant visual or non-visual sensor signals. Camera input is allowed and may be central, but is not mandatory for every topic.
 - **Camera-Free Physical & Material Intelligence Research:** studies perception and inference without camera image/video input. It may use one or many non-camera physical signals, including signals that are also used by Full-Spectrum Research.
 
-**Signal overlap is allowed.** No sensor family is reserved exclusively for one section. The distinction is whether camera-derived image/video is part of the Camera-Free Research model input and what scientific question the experiment answers.
+**Signal overlap is allowed.** No sensor family is reserved exclusively for one stream. The distinction is whether camera-derived image/video is part of the Camera-Free Research model input and what scientific question the experiment answers.
 
 ## 2. Full-Spectrum Research — Full-spectrum signal envelope
 
@@ -49,7 +49,7 @@ Camera-Free Research may combine multiple non-camera modalities. It must not use
 
 ## 4. Shared modalities and source-of-signal rules
 
-A modality can appear in both sections where scientifically justified. Examples:
+A modality can appear in both research streams where scientifically justified. Examples:
 
 | Modality | Full-Spectrum Research use | Camera-Free Research use |
 |---|---|---|
@@ -94,11 +94,11 @@ Shared signals do not make two studies duplicates by themselves. To remain disti
 - baselines, ablations and evaluation metrics;
 - operating conditions, failure modes and intended application.
 
-If these elements are materially the same, consolidate or redesign the studies rather than claiming novelty from a different section label.
+If these elements are materially the same, consolidate or redesign the studies rather than claiming novelty from a different stream label.
 
 ## 7. Relationship to the canonical 12 topics
 
-This document does **not** change the canonical IDs, titles, product ownership, scope, ground-truth definitions or boundaries in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. It also does not automatically reassign C01–M02 between sections. The current 12-topic registry remains authoritative until a separate, Founder-approved change-control update is made.
+This document does **not** change the canonical IDs, titles, product ownership, scope, ground-truth definitions or boundaries in `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. It also does not automatically reassign C01–M02 between research streams. The current 12-topic registry remains authoritative until a separate, Founder-approved change-control update is made.
 
 Existing Full-Spectrum Research multimodal coverage and sensor-intake artifacts remain valid as topic-specific designs subject to their own scope, rights and evidence gates. A Camera-Free Research portfolio, if maintained separately, must have its own approved topic registry and camera-free input contracts.
 
@@ -115,4 +115,4 @@ Existing Full-Spectrum Research multimodal coverage and sensor-intake artifacts 
 
 **Full-Spectrum Research = full spectrum, camera included and all relevant sensor modalities allowed.**  
 **Camera-Free Research = camera-free model inputs, with all relevant non-camera physical modalities allowed.**  
-**Signals may overlap across sections; research identity, input policy, scientific question and evidence must remain distinct.**
+**Signals may overlap across research streams; research identity, input policy, scientific question and evidence must remain distinct.**
