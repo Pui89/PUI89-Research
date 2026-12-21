@@ -1,5 +1,8 @@
 import unittest
-try:\n    from .generate_synthetic_12topic_v1 import TOPICS, generate, manifest\nexcept ImportError:\n    from generate_synthetic_12topic_v1 import TOPICS, generate, manifest
+try:
+    from .generate_synthetic_12topic_v1 import TOPICS, generate, manifest
+except ImportError:
+    from generate_synthetic_12topic_v1 import TOPICS, generate, manifest
 
 class PortfolioSyntheticTests(unittest.TestCase):
     def test_all_topics_generate(self):
