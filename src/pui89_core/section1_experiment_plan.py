@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from .section1_protocol_registry import PROTOCOLS, validate_protocol_registry
+from .synthetic_semantics import validate_semantic_records
+from .topic_generators import TOPIC_PRODUCTS, validate_topic_records
 
 PLAN_SCHEMA = "pui89.section1.experiment_plan.v1"
 
@@ -72,6 +74,20 @@ def audit_synthetic_portfolio(portfolio_dir: str | Path) -> dict[str, Any]:
             continue
         if manifest.get("topic_code") != code or manifest.get("record_count") != len(rows):
             errors.append(f"{code}:topic_identity_or_record_count_mismatch")
+        if manifest.get("product") != TOPIC_PRODUCTS.get(code):
+            errors.append(f"{code}:product_identity_mismatch")
+        if manifest.get("protocol") != PROTOCOLS[code]:
+            errors.append(f"{code}:protocol_snapshot_mismatch")
+        if validate_topic_records(rows).get("status") != "PASS":
+            errors.append(f"{code}:structural_record_validation_failed")
+        if validate_semantic_records(rows).get("status") != "PASS":
+            errors.append(f"{code}:semantic_ground_truth_policy_validation_failed")
+        for flag in ("human_annotation", "manual_label_correction", "pseudo_labels",
+                     "ai_predictions_are_ground_truth", "training_authorized",
+                     "experiments_executed", "novelty_cleared"):
+            expected_flag = False
+            if manifest.get(flag) is not expected_flag:
+                errors.append(f"{code}:policy_flag_invalid:{flag}")
         if len(rows) != portfolio.get("records_per_topic_requested"):
             errors.append(f"{code}:record_count_differs_from_portfolio_request")
         ids = [r.get("record_id") for r in rows if isinstance(r, dict)]
@@ -94,6 +110,14 @@ def audit_synthetic_portfolio(portfolio_dir: str | Path) -> dict[str, Any]:
                 errors.append(f"{code}:group_split_leakage")
             if set.union(*id_sets) != set(ids):
                 errors.append(f"{code}:split_record_coverage_mismatch")
+            expected_counts = {p: len(split_ids[p]) for p in partitions}
+            if split.get("partition_record_counts") != expected_counts:
+                errors.append(f"{code}:split_partition_count_mismatch")
+            canonical_rows = ("".join(json.dumps(row, sort_keys=True, separators=(",", ":"),
+                                                  ensure_ascii=False, allow_nan=False) + "\\n"
+                                      for row in sorted(rows, key=lambda item: item["record_id"]))).encode("utf-8")
+            if split.get("dataset_sha256") != _sha256(canonical_rows):
+                errors.append(f"{code}:frozen_dataset_fingerprint_mismatch")
         if manifest.get("training_authorized") is not False or manifest.get("experiments_executed") is not False:
             errors.append(f"{code}:topic_authorization_or_execution_flags_invalid")
         verified[code] = {
