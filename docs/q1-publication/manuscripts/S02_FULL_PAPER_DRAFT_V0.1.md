@@ -24,7 +24,7 @@
 
 ## 1. Introduction
 
-See dossier.
+Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?
 
 The research is scoped to the following boundary: See dossier.
 
@@ -42,7 +42,7 @@ The claimed research gap is **not yet established**. A claim-level literature an
 
 ### 1.2 Research questions and hypotheses
 
-**Research question:** See dossier.
+**Research question:** Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?
 
 - **H0:** Physics-residual features do not improve source attribution or detection delay over signal-statistics/frequency baselines.
 - **H1:** Physics-residual features improve source attribution or detection delay at a prespecified false-alarm rate on held-out terrain/gait/fault groups.
