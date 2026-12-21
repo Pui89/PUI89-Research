@@ -73,7 +73,8 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "occupancy_present": present, "room_zone": f"zone_{index % 3}",
         "water_present": present, "leak_location": f"sector_{index % 2}",
         "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
-        "hazard_present": present, "hazard_time_s": index * 0.1,\n        "hazard_range_m": 1.5 + (index % 7) * 0.55,\n        "anchor_range_m": 1.0 + (index % 5) * 0.4,\n        "tagged_item_range_m": 0.5 + (index % 6) * 0.3,
+        "hazard_present": present, "hazard_time_s": index * 0.1,\n        "hazard_range_m": 1.5 + (index % 7) * 0.55,
+        "anchor_range_m": 1.0 + (index % 5) * 0.4,\n        "tagged_item_range_m": 0.5 + (index % 6) * 0.3,
         "water_surface_range_m": 1.2 + water_mm / 1000.0,
         "road_plane_range_m": 1.2, "water_depth_mm": water_mm,
         "scenario_id": f"{topic}-scenario-{index:05d}",
@@ -85,7 +86,8 @@ def _measure(modality: str, state: dict[str, Any], topic: str,
     valid = not dropout
     if modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
         target = state.get("obstacle_range_m", state.get("target_range_m",
-                 state.get("water_surface_range_m", state.get("hazard_range_m",\n                 state.get("anchor_range_m", state.get("tagged_item_range_m", 2.0))))))
+                 state.get("water_surface_range_m", state.get("hazard_range_m",
+                 state.get("anchor_range_m", state.get("tagged_item_range_m", 2.0))))))
         noise = rng.gauss(0, noise_scale * (0.02 if modality != "FMCW_MMWAVE_RADAR" else 0.05))
         if modality == "FMCW_MMWAVE_RADAR":
             return {"range_m": round(_clip(target + noise, 0.05, 100), 5),
