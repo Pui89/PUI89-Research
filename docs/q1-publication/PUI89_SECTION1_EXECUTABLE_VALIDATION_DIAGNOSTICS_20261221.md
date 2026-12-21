@@ -29,3 +29,9 @@ The default suite evaluates 12 topics over 16 noise/dropout conditions (4 × 4),
 - Availability ablation is not predictive-performance ablation.
 - OOD distribution testing, physics-based sensor simulation, simulator-fidelity studies, real sensor calibration, training, and physical/product validation remain separate future gates.
 - No human annotation, manual label correction, AI pseudo-labels, or prediction-as-GT are introduced.
+
+## Expanded evaluation reporting
+
+Binary fixed-rule proxy outputs now report TP/TN/FP/FN, confusion matrix, positive/negative support, accuracy, balanced accuracy, precision, recall, specificity, F1, false-positive rate and false-negative rate. Range proxies retain MAE and maximum absolute error in metres. These metrics are only computed where the current deterministic rule has a directly matched synthetic target; unsupported modality/topic pairs remain availability-only.
+
+Regression tests assert that the binary metric fields are internally consistent. Tests are authored but have not been executed in this environment.
