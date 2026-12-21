@@ -84,4 +84,24 @@ Seven follow-on commits improved the Section 1 evidence path. Two source/test co
 
 **Commit 7:** `ccd9f5aecf748227c3a871ceee0be1925c47baad` — strengthened the 12-topic physics regression assertions for ground-truth source, positive declared assumptions, state-vector shape and training authorization.
 
-**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. Audit hardening, two syntax repairs, fail-closed CLI behavior, physics schema compatibility and regression-test strengthening are IMPLEMENTED but NOT YET TESTED. The governance guard was not executed. Physical validation, merge and hardware adoption remain NOT DONE. The temporal generator syntax and physics-fixture topic-schema fixes have been confirmed by fetching the updated source from GitHub; this is source inspection, not Python execution. No GitHub Actions workflow was invoked.
+
+
+## 8. Temporal-sequence integrity correction (21 December 2026)
+
+A source review found that the synthetic topic generator assigned one `sequence_id` to each block of ten records even though every record was independently sampled by `_scenario`. That grouping could be misread as a correlated temporal trajectory and could contaminate temporal-window experiments with false sequence semantics.
+
+The generator now assigns a unique sequence ID to each independently sampled scene. The temporal export manifest explicitly declares `independent_single_sample_scenes_not_temporal_trajectories`, records the sequence count, and prohibits temporal windows or cross-sample trajectory claims until a correlated trajectory generator is implemented. Regression tests now assert unique sequence IDs and preserve the declaration in exported manifests.
+
+**Commit 8:** `2a9a3370525f5bbbf98e723b234330592c887b8f` — unique sequence IDs for independent scenes.
+
+**Commit 9:** `4e2202b259ecc6604f3123f4a8971e866d59bff6` — explicit single-sample temporal export semantics.
+
+**Commit 10:** `9525a03247c6f60a260cdfbcee0aa8d638c43763` — regression test for unique independent-scene sequence IDs.
+
+**Commit 11:** `909cb4f43c641c664643b23ef2120266d3731417` — regression test for temporal export sequence-boundary integrity.
+
+**Verification:** all four changed files were fetched back from the feature branch and their updated contents/SHAs confirmed. Python tests were not run; no test-pass claim is made.
+
+**Current branch comparison:** 15 commits ahead of `main`, 1 behind, diverged; 11 changed files reported by GitHub compare. Do not merge/rebase without explicit Founder approval.
+
+**Final status:** Signal intake and temporal packaging code are implemented on this feature branch. Source-level integrity review has corrected false sequence grouping. All runtime tests, local CLI, and governance guard remain NOT YET VERIFIED. No real dataset download/rights approval, training, physical validation, hardware adoption, merge, deployment, or GitHub Actions execution has occurred.
