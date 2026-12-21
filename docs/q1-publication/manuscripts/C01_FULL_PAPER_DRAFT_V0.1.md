@@ -2,7 +2,7 @@
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** C01  
-**Product:** See canonical registry  
+**Product:** Coconut Harvest AI  
 **Evidence class:** Synthetic research design; no experimental results are claimed.  
 **Author information:** To be completed by the Founder before submission.
 
