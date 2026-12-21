@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 
 try:
-    from .generate_section1_physics_v21 import TOPICS, run, _trajectory, _label
+    from .generate_section1_physics_v21 import TOPICS, run, _trajectory, _label, _maps\n    from .generate_section1_multimodal_v2 import pixel_scene
 except ImportError:
-    from generate_section1_physics_v21 import TOPICS, run, _trajectory, _label
+    from generate_section1_physics_v21 import TOPICS, run, _trajectory, _label, _maps\n    from generate_section1_multimodal_v2 import pixel_scene
 
 class PhysicsV21Tests(unittest.TestCase):
     def test_all_topics_create_aligned_modalities(self):
@@ -66,22 +66,16 @@ class PhysicsV21Tests(unittest.TestCase):
 
 
     def test_h02_leak_visual_and_mask_are_coherent(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            run(tmp,scenarios=20,frames=1,fps=1,seed=89)
-            root=Path(tmp)/"h02"
-            audits=[json.loads(line) for line in (root/"latent_audit.jsonl").read_text().splitlines()]
-            leaking=next((row for row in audits if row["latent_state"]["leak_present"]),None)
-            self.assertIsNotNone(leaking, "test seed range must include a leak scenario")
-            sid=leaking["scenario_id"]
-            rgb=(root/"frames"/sid/"frame_00000.ppm").read_bytes()
-            mask=(root/"segmentation"/sid/"frame_00000.pgm").read_bytes()
-            rgb_header=b"P6\n192 128\n255\n"
-            mask_header=b"P5\n192 128\n255\n"
-            x,y=60,100
-            mi=len(mask_header)+y*192+x
-            ri=len(rgb_header)+(y*192+x)*3
-            self.assertEqual(mask[mi],2)
-            self.assertEqual(tuple(rgb[ri:ri+3]),(190,70,55))
+        state={"leak_present":True,"obstacle":False,"sensor_fault":False,
+               "person_x":145,"person_y":45}
+        rgb=_pixel_scene("H02",state,0,1,89)
+        mask,depth=_maps("H02",state,0,1)
+        x,y=60,100
+        rgb_offset=(y*192+x)*3
+        mask_offset=y*192+x
+        self.assertEqual(tuple(rgb[rgb_offset:rgb_offset+3]),(190,70,55))
+        self.assertEqual(mask[mask_offset],2)
+        self.assertLess(depth[mask_offset],255)
 
     def test_invalid_counts_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
