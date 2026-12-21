@@ -1,0 +1,222 @@
+"""Deterministic candidate-sensor experiments for Section 1.
+
+All outputs are idealized procedural proxies, not RF/EM propagation, radar,
+material-property, or calibrated hardware simulations. Ground truth is generated
+from independent scenario state, never from sensor readings or model predictions.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+from typing import Any
+
+from .multimodal_synthetic import TOPIC_PRODUCTS
+
+VERSION = "0.1.0"
+TOPIC_CANDIDATES = {
+    "C01": (),
+    "C02": ("FMCW_MMWAVE_RADAR", "UWB"),
+    "S01": ("FMCW_MMWAVE_RADAR",),
+    "S02": ("INDUCTIVE_EDDY_CURRENT",),
+    "H01": ("WIFI_CSI", "UWB", "BLE_CHANNEL_SOUNDING", "FMCW_MMWAVE_RADAR"),
+    "H02": ("CAPACITIVE", "MICROWAVE_DIELECTRIC"),
+    "N01": ("UWB", "RFID_NFC"),
+    "N02": (),
+    "V01": ("FMCW_MMWAVE_RADAR",),
+    "V02": ("FMCW_MMWAVE_RADAR", "UWB"),
+    "M01": ("FMCW_MMWAVE_RADAR",),
+    "M02": ("INDUCTIVE_EDDY_CURRENT",),
+}
+UNITS = {
+    "FMCW_MMWAVE_RADAR": {"range_m": "metre", "snr_db": "dB", "valid": "boolean"},
+    "UWB": {"range_m": "metre", "range_std_m": "metre", "valid": "boolean"},
+    "WIFI_CSI": {"amplitude_var": "normalized_variance", "phase_var_rad": "rad2", "valid": "boolean"},
+    "BLE_CHANNEL_SOUNDING": {"range_m": "metre", "quality": "ratio", "valid": "boolean"},
+    "RFID_NFC": {"tag_detected": "boolean", "rssi_dbm": "dBm", "valid": "boolean"},
+    "CAPACITIVE": {"capacitance_pf": "pF", "delta_pf": "pF", "valid": "boolean"},
+    "INDUCTIVE_EDDY_CURRENT": {"impedance_delta": "ratio", "conductivity_proxy": "ratio", "valid": "boolean"},
+    "MICROWAVE_DIELECTRIC": {"permittivity_proxy": "ratio", "loss_proxy": "ratio", "valid": "boolean"},
+    "THZ": {"spectral_contrast_proxy": "ratio", "valid": "boolean"},
+    "GPR": {"subsurface_reflection_proxy": "ratio", "valid": "boolean"},
+}
+# These variables define simulated scenario state; no sensor output is used to
+# construct them. Topic-specific target is explicit to prevent claim drift.
+GROUND_TRUTH_FIELDS = {
+    "C02": ("target_range_m", "target_visible"),
+    "S01": ("obstacle_range_m", "obstacle_present"),
+    "S02": ("component_fault", "fault_severity"),
+    "H01": ("occupancy_present", "room_zone"),
+    "H02": ("water_present", "leak_location"),
+    "N01": ("tagged_item_present", "tagged_item_zone"),
+    "V01": ("obstacle_range_m", "obstacle_present"),
+    "V02": ("hazard_present", "hazard_time_s"),
+    "M01": ("water_surface_range_m", "road_plane_range_m", "water_depth_mm"),
+    "M02": ("component_fault", "fault_severity"),
+}
+RISK_TOPICS = {"S01", "V01", "V02", "M01"}
+
+def _clip(x: float, lo: float, hi: float) -> float:
+    return min(hi, max(lo, x))
+
+def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
+    # Independent latent state; values are deliberately generic and synthetic.
+    present = bool(index % 3 != 0)
+    range_m = 1.0 + (index % 9) * 0.65
+    fault = bool(index % 4 == 0)
+    water_mm = (index % 6) * 35 if topic == "M01" else 0
+    state = {
+        "target_range_m": range_m, "target_visible": present,
+        "obstacle_range_m": range_m, "obstacle_present": present,
+        "component_fault": fault, "fault_severity": 0.8 if fault else 0.05,
+        "occupancy_present": present, "room_zone": f"zone_{index % 3}",
+        "water_present": present, "leak_location": f"sector_{index % 2}",
+        "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
+        "hazard_present": present, "hazard_time_s": index * 0.1,
+        "water_surface_range_m": 1.2 + water_mm / 1000.0,
+        "road_plane_range_m": 1.2, "water_depth_mm": water_mm,
+        "scenario_id": f"{topic}-scenario-{index:05d}",
+    }
+    return state
+
+def _measure(modality: str, state: dict[str, Any], topic: str,
+             rng: random.Random, noise_scale: float, dropout: bool) -> dict[str, Any]:
+    valid = not dropout
+    if modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
+        target = state.get("obstacle_range_m", state.get("target_range_m",
+                 state.get("water_surface_range_m", 2.0)))
+        noise = rng.gauss(0, noise_scale * (0.02 if modality != "FMCW_MMWAVE_RADAR" else 0.05))
+        if modality == "FMCW_MMWAVE_RADAR":
+            return {"range_m": round(_clip(target + noise, 0.05, 100), 5),
+                    "snr_db": round(_clip(25 - noise_scale * 8 + rng.gauss(0, 1), -10, 40), 3),
+                    "valid": valid}
+        if modality == "UWB":
+            return {"range_m": round(_clip(target + noise, 0.05, 100), 5),
+                    "range_std_m": round(abs(noise) + 0.005, 5), "valid": valid}
+        return {"range_m": round(_clip(target + noise * 1.5, 0.05, 100), 5),
+                "quality": round(_clip(1 - noise_scale * 0.4, 0, 1), 4), "valid": valid}
+    if modality == "WIFI_CSI":
+        occ = float(state.get("occupancy_present", False))
+        return {"amplitude_var": round(max(0, 0.1 + occ * 0.7 + rng.gauss(0, noise_scale * .1)), 5),
+                "phase_var_rad": round(max(0, 0.05 + occ * .4 + rng.gauss(0, noise_scale * .05)), 5),
+                "valid": valid}
+    if modality == "RFID_NFC":
+        detected = bool(state.get("tagged_item_present", False)) and rng.random() > noise_scale * .2
+        return {"tag_detected": detected, "rssi_dbm": round(-55 + rng.gauss(0, 4 + noise_scale * 5), 3),
+                "valid": valid}
+    if modality == "CAPACITIVE":
+        wet = float(state.get("water_present", False))
+        delta = wet * 18.0 + rng.gauss(0, noise_scale * 1.2)
+        return {"capacitance_pf": round(22 + delta, 5), "delta_pf": round(delta, 5), "valid": valid}
+    if modality == "INDUCTIVE_EDDY_CURRENT":
+        severity = float(state.get("fault_severity", 0))
+        delta = severity * .5 + rng.gauss(0, noise_scale * .03)
+        return {"impedance_delta": round(delta, 5),
+                "conductivity_proxy": round(_clip(1 - delta, 0, 1), 5), "valid": valid}
+    if modality == "MICROWAVE_DIELECTRIC":
+        wet = float(state.get("water_present", False))
+        return {"permittivity_proxy": round(2 + wet * 4 + rng.gauss(0, noise_scale * .2), 5),
+                "loss_proxy": round(0.1 + wet * .3 + rng.gauss(0, noise_scale * .03), 5), "valid": valid}
+    if modality == "THZ":
+        return {"spectral_contrast_proxy": round(rng.random(), 5), "valid": valid}
+    if modality == "GPR":
+        return {"subsurface_reflection_proxy": round(rng.random(), 5), "valid": valid}
+    raise ValueError(f"unsupported modality: {modality}")
+
+def generate_topic_experiment(topic: str, samples: int = 100, seed: int = 8901,
+                              noise_scale: float = 1.0, dropout_rate: float = 0.0) -> dict[str, Any]:
+    if topic not in TOPIC_PRODUCTS:
+        raise ValueError(f"unknown topic: {topic}")
+    if samples < 1 or noise_scale < 0 or not 0 <= dropout_rate <= 1:
+        raise ValueError("samples >= 1, noise_scale >= 0 and dropout_rate in [0,1] required")
+    rng = random.Random(seed)
+    rows = []
+    for i in range(samples):
+        state = _scenario(topic, i, rng)
+        signals = {}
+        for modality in TOPIC_CANDIDATES[topic]:
+            dropped = rng.random() < dropout_rate
+            signals[modality] = _measure(modality, state, topic, rng, noise_scale, dropped)
+        gt = {k: state[k] for k in GROUND_TRUTH_FIELDS.get(topic, ())}
+        rows.append({
+            "record_id": state["scenario_id"], "topic_code": topic,
+            "product": TOPIC_PRODUCTS[topic], "scenario_state": state,
+            "ground_truth": {"status": "KNOWN" if gt else "UNKNOWN",
+                             "value": gt if gt else None,
+                             "source": "independent_deterministic_scenario_state"},
+            "signals": signals,
+        })
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return {
+        "schema_version": "pui89.section1.candidate_sensor_experiment.v1",
+        "generator_version": VERSION, "topic_code": topic,
+        "product": TOPIC_PRODUCTS[topic], "sample_count": samples, "seed": seed,
+        "noise_scale": noise_scale, "dropout_rate": dropout_rate,
+        "candidate_modalities": list(TOPIC_CANDIDATES[topic]),
+        "channel_units": {m: UNITS[m] for m in TOPIC_CANDIDATES[topic]},
+        "records": rows, "sha256": hashlib.sha256(payload.encode("utf-8")).hexdigest(),
+        "evidence_status": "PROCEDURAL_SYNTHETIC_PROXY_NOT_PHYSICALLY_VALIDATED",
+        "calibration": "NOT_PERFORMED", "hardware_test": "NOT_PERFORMED",
+        "model_training": "NOT_PERFORMED", "training_authorized": False,
+        "human_annotation": False, "manual_label_correction": False,
+        "ai_pseudo_labels": False,
+    }
+
+def run_portfolio_experiments(samples: int = 100, seed: int = 8901,
+                              noise_scale: float = 1.0,
+                              dropout_rate: float = 0.0) -> dict[str, Any]:
+    """Run all 12 topic experiments; each topic receives a deterministic seed."""
+    topics = {}
+    for offset, topic in enumerate(TOPIC_PRODUCTS):
+        topics[topic] = generate_topic_experiment(
+            topic, samples, seed + offset * 1009, noise_scale, dropout_rate)
+    products = {}
+    for product in dict.fromkeys(TOPIC_PRODUCTS.values()):
+        owned = [t for t, owner in TOPIC_PRODUCTS.items() if owner == product]
+        products[product] = {
+            "topics": owned, "sample_count_per_topic": samples,
+            "status": "PROCEDURAL_SYNTHETIC_PROXY_NOT_PHYSICALLY_VALIDATED",
+            "candidate_modalities": sorted({m for t in owned for m in TOPIC_CANDIDATES[t]}),
+        }
+    return {
+        "schema_version": "pui89.section1.six_product_sensor_intake.v1",
+        "products": products, "topics": topics,
+        "topic_count": len(topics), "product_count": len(products),
+        "workstream_count": len(topics) * len(products),
+        "decision": "NO_SENSOR_ADOPTION_AUTHORIZED",
+        "evidence_boundary": "Idealized procedural proxies only; no physical propagation, calibration, training, or product validation.",
+    }
+
+def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
+    errors = []
+    topics = result.get("topics", {})
+    products = result.get("products", {})
+    if set(topics) != set(TOPIC_PRODUCTS):
+        errors.append("canonical_topic_set_mismatch")
+    if len(products) != 6:
+        errors.append("six_product_set_mismatch")
+    for topic, exp in topics.items():
+        if exp.get("product") != TOPIC_PRODUCTS.get(topic):
+            errors.append(f"{topic}:product_owner_mismatch")
+        if exp.get("training_authorized") is not False:
+            errors.append(f"{topic}:training_must_remain_unauthorized")
+        if exp.get("ai_pseudo_labels") is not False or exp.get("human_annotation") is not False:
+            errors.append(f"{topic}:label_policy_violation")
+        if exp.get("evidence_status") != "PROCEDURAL_SYNTHETIC_PROXY_NOT_PHYSICALLY_VALIDATED":
+            errors.append(f"{topic}:evidence_overclaim")
+        if len(exp.get("records", [])) != exp.get("sample_count"):
+            errors.append(f"{topic}:sample_count_mismatch")
+        for row in exp.get("records", []):
+            if row.get("ground_truth", {}).get("source") != "independent_deterministic_scenario_state":
+                errors.append(f"{topic}:ground_truth_not_independent")
+            if set(row.get("signals", {})) != set(TOPIC_CANDIDATES[topic]):
+                errors.append(f"{topic}:candidate_signal_set_mismatch")
+            for modality, channels in row.get("signals", {}).items():
+                if set(channels) != set(UNITS[modality]):
+                    errors.append(f"{topic}:{modality}:channel_schema_mismatch")
+    return {"status": "PASS" if not errors else "FAIL",
+            "products_checked": len(products), "topics_checked": len(topics),
+            "records_checked": sum(len(x.get("records", [])) for x in topics.values()),
+            "errors": errors,
+            "scope": "Schema, deterministic GT provenance, candidate coverage and policy checks only."}
