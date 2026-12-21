@@ -102,7 +102,7 @@ def _sample(topic, rng, noise_fraction):
         return {"latent":{"speed_mps":speed,"turn_radius_m":turn,"friction":mu,"lateral_accel":ay,"utilization":utilization},
                 "features":{"commanded_speed_mps":noise(speed),"yaw_rate_rps":noise(speed/turn),
                             "lateral_accel_mps2":noise(ay),"lean_angle_rad":noise(math.atan2(ay,9.80665))},
-                "label":"high_stability_demand" if utilization>=.75 else "nominal_stability_demand"}
+                "label":"high_lateral_acceleration_demand" if ay>=5.0 else "moderate_lateral_acceleration_demand"}
     raise ValueError("unknown topic: "+str(topic))
 
 def generate(topic, n=1000, seed=89, noise_fraction=.02):
