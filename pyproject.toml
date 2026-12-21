@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 pui89-section1-sensors = "pui89_core.section1_sensor_cli:main"
+pui89-section1-validate = "pui89_core.section1_validation_cli:main"
 pui89-core = "pui89_core.cli:main"
 pui89-visual-synthetic = "pui89_core.visual_cli:main"
 pui89-temporal-synthetic = "pui89_core.temporal_cli:main"
