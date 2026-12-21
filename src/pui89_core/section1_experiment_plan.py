@@ -114,7 +114,7 @@ def audit_synthetic_portfolio(portfolio_dir: str | Path) -> dict[str, Any]:
             if split.get("partition_record_counts") != expected_counts:
                 errors.append(f"{code}:split_partition_count_mismatch")
             canonical_rows = ("".join(json.dumps(row, sort_keys=True, separators=(",", ":"),
-                                                  ensure_ascii=False, allow_nan=False) + "\\n"
+                                                  ensure_ascii=False, allow_nan=False) + "\n"
                                       for row in sorted(rows, key=lambda item: item["record_id"]))).encode("utf-8")
             if split.get("dataset_sha256") != _sha256(canonical_rows):
                 errors.append(f"{code}:frozen_dataset_fingerprint_mismatch")
