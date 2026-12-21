@@ -41,6 +41,10 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 
 The register defines the six active product identities, shared platform boundaries, retired historical scope and evidence-status rules. It does not claim that any product is built or validated.
 
+## Founder-directed synthetic-only research policy — 21 December 2026
+
+- [PUI89 Synthetic-Only Research Policy — Section 1](docs/q1-publication/PUI89_SYNTHETIC_ONLY_RESEARCH_POLICY_SECTION1_20261221.md) — all 12 canonical topics use PUI89-controlled synthetic data for research datasets and experiments; third-party real-world images, videos, sensor recordings, measurements and datasets are not research inputs. Literature and standards remain available for prior-art and scientific context only. Topic-specific generators, deterministic automatic ground truth, lineage, hashes, leakage controls and synthetic-only claim limits are mandatory.
+
 ## Shared research method
 
 Each project is expected to document:
