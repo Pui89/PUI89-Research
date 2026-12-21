@@ -2,6 +2,17 @@
 
 These tools are intentionally dependency-free and CPU-friendly.
 
+## Founder-directed synthetic-only 12-topic generator
+
+The PUI89-authored analytical generator creates synthetic records for C01–M02, with deterministic latent-state labels, noisy sensor-like observations, scenario-group IDs and SHA-256 manifests. It does not ingest external datasets or claim physical validation.
+
+```bash
+python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89 --noise-fraction 0.02
+python -m unittest discover -s research_tools -p 'test_generate_synthetic_12topic_v1.py' -v
+```
+
+Source implemented; local execution and tests remain NOT YET VERIFIED.
+
 ## Dataset leakage audit
 
 Prepare a CSV manifest with required columns `sample_id,split` and optional columns `sha256,group_id,source_id`.
