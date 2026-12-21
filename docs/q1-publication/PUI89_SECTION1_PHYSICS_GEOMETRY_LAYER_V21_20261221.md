@@ -43,3 +43,13 @@ Default output: `build/section1/physics_v21`. The generator uses only the Python
 - The inherited v2 renderer still draws obstacle geometry separately. H02 leak visual appearance is not yet rendered as a physically distinct wet-surface pattern; this remains a known modality-consistency gap.
 
 This implementation is a reproducible synthetic research prototype. Mark TESTED only after the supplied tests are actually executed in a supported Python environment.
+
+
+## v2.1.2 modality-consistency refinement
+
+- H02 leak state is now rendered as a distinct wet-surface region in RGB and semantic mask (ID 2), with the same region represented in the depth proxy.
+- The legacy v2 H02 sensor proxy and scenario label now use `leak_present`, rather than incorrectly using the independent obstacle variable.
+- Segmentation/depth overlap priority now follows the RGB renderer's draw order for water and obstacle geometry.
+- Tests now assert a leak scenario's RGB wet-surface pixel and corresponding semantic water-mask pixel, in addition to deterministic leak/obstacle independence, modality file counts, reproducibility, valid semantic IDs, and depth range.
+
+**Remaining limitations:** this is still a small procedural raster renderer. A few visual cues (e.g. sensor-fault markers and terrain appearance) are not represented as separate semantic classes; depth remains a relative proxy. The test suite has been authored and committed but has **NOT YET BEEN EXECUTED** in this environment. Dataset generation and all model/physical validation remain **NOT YET VERIFIED**.
