@@ -55,6 +55,24 @@ def test_multimodal_portfolio_emits_all_modalities_and_owner_scoped_evidence(tmp
         assert all(row["topic_code"] == topic for row in rows)
         assert all(set(row["channels"]) == set(row["channel_units"]) for row in rows)
         assert all(row["timestamp_s"] == round(i / 10.0, 3) for i, row in enumerate(rows))
+        assert all(row["sample_interval_s"] == 0.1 for row in rows)
+        assert all(row["model_profile"] == scene["sensor_model"]["model"] for row in rows)
+        for row in rows:
+            for value in row["channels"].values():
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    assert math.isfinite(value)
+        if topic == "C02":
+            for row in rows:
+                assert row["channels"]["disparity"] > 0
+                assert row["channels"]["depth"] > 0
+        if topic == "N02":
+            for row in rows:
+                assert row["channels"]["fan_rpm"] >= 0
+                assert row["channels"]["fan_power"] >= 0
+                assert 0 <= row["channels"]["battery_state"] <= 100
+        if topic == "M02":
+            for row in rows:
+                assert 0.05 <= row["channels"]["friction_estimate"] <= 1.0
         assert scene["owner_product"] == TOPIC_PRODUCTS[topic]
     assert len(mesh_hashes) == 12, "each topic must emit a distinct geometry profile"
     for product, evidence in manifest["product_evidence"].items():
@@ -90,3 +108,21 @@ def test_multimodal_generation_refuses_nonempty_output(tmp_path):
     else:
         raise AssertionError("non-empty output directory must be rejected")
     assert (out / "keep.txt").read_text() == "do not overwrite"
+
+
+def test_full_12_topic_parallel_sensor_profiles_are_bounded_and_owned(tmp_path):
+    out = tmp_path / "parallel12"
+    manifest = generate_portfolio(out, count=1, seed=8901, workers=12, frames_per_scene=4)
+    assert manifest["execution"]["workers"] == 12
+    assert len(manifest["topics"]) == 12
+    for topic, data in manifest["topics"].items():
+        scene = data["scenes"][0]
+        rows = [json.loads(line) for line in (out / scene["sensor_trace"]).read_text().splitlines()]
+        assert len(rows) == 4
+        assert all(row["topic_code"] == topic for row in rows)
+        assert all(row["sample_interval_s"] == 0.1 for row in rows)
+        assert all(row["model_profile"] == data["sensor_model"]["model"] for row in rows)
+        assert all(set(row["channels"]) == set(data["sensor_channels"]) for row in rows)
+    audit = audit_portfolio(out)
+    assert audit["status"] == "PASS", audit["problems"]
+    assert audit["workstreams_checked"] == 72
