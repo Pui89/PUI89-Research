@@ -256,9 +256,12 @@ def generate_topic_experiment(topic: str, samples: int = 100, seed: int = 8901,
                               noise_scale: float = 1.0, dropout_rate: float = 0.0) -> dict[str, Any]:
     if topic not in TOPIC_PRODUCTS:
         raise ValueError(f"unknown topic: {topic}")
-    if (samples < 1 or not math.isfinite(noise_scale) or noise_scale < 0
-            or not math.isfinite(dropout_rate) or not 0 <= dropout_rate <= 1):
-        raise ValueError("samples >= 1, noise_scale >= 0 and dropout_rate in [0,1] required")
+    if not isinstance(samples, int) or isinstance(samples, bool) or samples < 1:
+        raise ValueError("samples must be a positive integer")
+    if not isinstance(noise_scale, (int, float)) or isinstance(noise_scale, bool) or not math.isfinite(noise_scale) or not 0 <= noise_scale <= 100:
+        raise ValueError("noise_scale must be finite and in [0,100]")
+    if not isinstance(dropout_rate, (int, float)) or isinstance(dropout_rate, bool) or not math.isfinite(dropout_rate) or not 0 <= dropout_rate <= 1:
+        raise ValueError("dropout_rate must be finite and in [0,1]")
     rng = random.Random(seed)
     rows = []
     for i in range(samples):
@@ -299,8 +302,8 @@ def run_portfolio_experiments(samples: int = 100, seed: int = 8901,
                               dropout_rate: float = 0.0,
                               max_workers: int = 12) -> dict[str, Any]:
     """Run all 12 topic experiments; each topic receives a deterministic seed."""
-    if max_workers < 1:
-        raise ValueError("max_workers must be >= 1")
+    if not isinstance(max_workers, int) or isinstance(max_workers, bool) or max_workers < 1:
+        raise ValueError("max_workers must be a positive integer")
     topic_seeds = {
         topic: seed + offset * 1009
         for offset, topic in enumerate(TOPIC_PRODUCTS)
@@ -325,6 +328,14 @@ def run_portfolio_experiments(samples: int = 100, seed: int = 8901,
         "topic_count": len(topics), "product_count": len(products),
         "workstream_count": len(topics),
         "matrix_cell_count": len(topics) * len(products),
+        "coverage": {
+            "products": len(products), "topics": len(topics),
+            "matrix_cells": len(products) * len(topics),
+            "canonical_topic_assignments": len(topics),
+            "topics_per_product": 2,
+            "baseline_only_topics": [t for t in TOPIC_PRODUCTS if not TOPIC_CANDIDATES[t]],
+            "deferred_modalities": ["RFID_NFC", "THZ", "GPR"],
+        },
         "product_topic_matrix": {
             product: {topic: ("OWNER" if TOPIC_PRODUCTS[topic] == product else "NOT_ASSIGNED")
                       for topic in TOPIC_PRODUCTS}
@@ -363,6 +374,9 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                 if matrix[product].get(topic) != expected_cell:
                     errors.append(f"{product}:{topic}:matrix_owner_cell_mismatch")
     for topic, exp in topics.items():
+        if topic not in TOPIC_PRODUCTS:
+            errors.append(f"{topic}:unknown_topic")
+            continue
         if exp.get("product") != TOPIC_PRODUCTS.get(topic):
             errors.append(f"{topic}:product_owner_mismatch")
         if exp.get("training_authorized") is not False:
@@ -487,6 +501,8 @@ def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
     return {
         "schema_version": "pui89.section1.sensor_proxy_analysis.v1",
         "topic_count": len(analyses),
+        "product_count": len(result.get("products", {})),
+        "coverage": result.get("coverage", {}),
         "analysis": analyses,
         "decision": "NO_SENSOR_ADOPTION_AUTHORIZED",
         "limitations": [
