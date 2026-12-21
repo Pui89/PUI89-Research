@@ -201,3 +201,25 @@ Implemented a single local/offline entry point to generate and audit independent
 
 This is a reproducible data-generation and audit entry point, not a completed experiment or Q1 paper result.
 
+## 15. Integrity-gated experiment-plan compiler
+
+Implemented on the active feature branch:
+
+- `src/pui89_core/section1_experiment_plan.py` audits all 12 generated topic folders, topic-manifest and JSONL SHA-256 digests, record identity/counts, frozen split coverage, and pairwise record/group isolation.
+- Plan compilation fails closed if the portfolio audit fails.
+- Deterministic experiment IDs are derived from each topic's frozen dataset fingerprint and protocol.
+- The compiler schedules all registered baseline and ablation specifications, with required metrics and prohibited claims.
+- Every run is explicitly `NOT_RUN`; results are null. No training, tuning, performance scoring, novelty clearance, or physical validation is authorized or claimed.
+
+Files:
+- `src/pui89_core/section1_experiment_plan.py`
+- `tests/test_section1_experiment_plan.py`
+- `docs/q1-publication/PUI89_SECTION1_EXPERIMENT_PLAN_COMPILER_20261221.md`
+
+Run after generating the synthetic portfolio:
+
+```bash
+python -m pui89_core.section1_experiment_plan --portfolio-dir artifacts/section1_portfolio --output artifacts/section1_experiment_plan.json
+```
+
+**Evidence status:** source, tests and documentation committed and fetched back from GitHub. Runtime tests and local artifact generation remain NOT YET VERIFIED. This is experiment planning and integrity auditing, not Q1 results.
