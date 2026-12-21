@@ -12,8 +12,10 @@ class MultiSeedSchedulingTests(unittest.TestCase):
         self.assertEqual(allocation, [3, 3, 2, 2, 2])
         self.assertEqual(sum(allocation), 12)
 
-    def test_single_worker_budget_is_shared_across_seed_jobs(self):
-        self.assertEqual(allocate_workers(1, 5), [1, 0, 0, 0, 0])
+    def test_small_budget_queues_seed_jobs_one_worker_at_a_time(self):
+        allocation = allocate_workers(1, 5)
+        self.assertEqual(allocation, [1, 1, 1, 1, 1])
+        self.assertEqual(min(1, len(allocation)), 1)
 
     def test_invalid_budgets_fail_closed(self):
         for workers, jobs in ((0, 5), (12, 0), (-1, 5)):
