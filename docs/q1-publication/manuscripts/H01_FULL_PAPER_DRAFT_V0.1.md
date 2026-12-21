@@ -2,7 +2,7 @@
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** H01  
-**Product:** See canonical registry  
+**Product:** AI HOME  
 **Evidence class:** Synthetic research design; no experimental results are claimed.  
 **Author information:** To be completed by the Founder before submission.
 
