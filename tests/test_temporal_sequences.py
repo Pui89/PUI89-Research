@@ -12,6 +12,9 @@ def test_temporal_export_is_complete(tmp_path, topic):
     assert (root/"sensor_sync.csv").exists() and (root/"ros2_compatible_topics.jsonl").exists()
     assert (root/"lidar_geometry_proxy.jsonl").exists() and (root/"ground_truth.jsonl").exists()
     assert manifest["human_annotation"] is False and manifest["pseudo_labels"] is False
+    assert manifest["sequence_semantics"] == "independent_single_sample_scenes_not_temporal_trajectories"
+    gt_rows = [json.loads(line) for line in (root/"ground_truth.jsonl").read_text().splitlines()]
+    assert len({row["sequence_id"] for row in gt_rows}) == 3
     assert len(manifest["files"])==4
 
 def test_sync_failures_are_reported(tmp_path):
