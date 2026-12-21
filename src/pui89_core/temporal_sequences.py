@@ -39,6 +39,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
                               frame_period_s=0.1, sync_tolerance_s=0.025):
     code=topic_code.upper()
     if code not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic: {topic_code}")
+    if not isinstance(seed, int) or isinstance(seed, bool): raise ValueError("seed must be an integer")
     if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 10000: raise ValueError("count must be an integer between 1 and 10000")
     if isinstance(frame_period_s, bool) or not isinstance(frame_period_s, (int, float)) or not math.isfinite(frame_period_s) or not 0.001 <= frame_period_s <= 10: raise ValueError("frame_period_s must be finite and between 0.001 and 10")
     if isinstance(sync_tolerance_s, bool) or not isinstance(sync_tolerance_s, (int, float)) or not math.isfinite(sync_tolerance_s) or not 0 <= sync_tolerance_s <= frame_period_s/2: raise ValueError("sync_tolerance_s must be finite and between 0 and half the frame period")
@@ -95,7 +96,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
     write("ground_truth.jsonl",_jsonl(records))
     manifest={"manifest_version":1,"topic_code":code,"product":TOPIC_PRODUCTS[code],"seed":seed,
         "record_count":count,"frame_period_s":frame_period_s,"sync_tolerance_s":sync_tolerance_s,
-        "sensor_names":list(SENSOR_NAMES),"sensor_offsets_are_synthetic":True,"lidar_is_geometry_proxy":True,
+        "sensor_names":list(SENSOR_NAMES),"sensor_offsets_are_synthetic":True,"clock_offset_bound_s":offset_limit,"lidar_is_geometry_proxy":True,
         "imu_is_idealized_input_proxy":True,"ros2_bag_created":False,"human_annotation":False,
         "pseudo_labels":False,"ai_predictions_are_ground_truth":False,"training_authorized":False,
         "sequence_semantics":"independent_single_sample_scenes_not_temporal_trajectories",
