@@ -47,11 +47,11 @@ GROUND_TRUTH_FIELDS = {
     "C02": ("target_range_m", "target_visible"),
     "S01": ("obstacle_range_m", "obstacle_present"),
     "S02": ("component_fault", "fault_severity"),
-    "H01": ("occupancy_present", "room_zone"),
+    "H01": ("occupancy_present", "room_zone", "anchor_range_m"),
     "H02": ("water_present", "leak_location"),
-    "N01": ("tagged_item_present", "tagged_item_zone"),
+    "N01": ("tagged_item_present", "tagged_item_zone", "tagged_item_range_m"),
     "V01": ("obstacle_range_m", "obstacle_present"),
-    "V02": ("hazard_present", "hazard_time_s"),
+    "V02": ("hazard_present", "hazard_time_s", "hazard_range_m"),
     "M01": ("water_surface_range_m", "road_plane_range_m", "water_depth_mm"),
     "M02": ("component_fault", "fault_severity"),
 }
@@ -73,7 +73,7 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "occupancy_present": present, "room_zone": f"zone_{index % 3}",
         "water_present": present, "leak_location": f"sector_{index % 2}",
         "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
-        "hazard_present": present, "hazard_time_s": index * 0.1,
+        "hazard_present": present, "hazard_time_s": index * 0.1,\n        "hazard_range_m": 1.5 + (index % 7) * 0.55,\n        "anchor_range_m": 1.0 + (index % 5) * 0.4,\n        "tagged_item_range_m": 0.5 + (index % 6) * 0.3,
         "water_surface_range_m": 1.2 + water_mm / 1000.0,
         "road_plane_range_m": 1.2, "water_depth_mm": water_mm,
         "scenario_id": f"{topic}-scenario-{index:05d}",
@@ -85,7 +85,7 @@ def _measure(modality: str, state: dict[str, Any], topic: str,
     valid = not dropout
     if modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
         target = state.get("obstacle_range_m", state.get("target_range_m",
-                 state.get("water_surface_range_m", 2.0)))
+                 state.get("water_surface_range_m", state.get("hazard_range_m",\n                 state.get("anchor_range_m", state.get("tagged_item_range_m", 2.0))))))
         noise = rng.gauss(0, noise_scale * (0.02 if modality != "FMCW_MMWAVE_RADAR" else 0.05))
         if modality == "FMCW_MMWAVE_RADAR":
             return {"range_m": round(_clip(target + noise, 0.05, 100), 5),
@@ -128,7 +128,7 @@ def generate_topic_experiment(topic: str, samples: int = 100, seed: int = 8901,
                               noise_scale: float = 1.0, dropout_rate: float = 0.0) -> dict[str, Any]:
     if topic not in TOPIC_PRODUCTS:
         raise ValueError(f"unknown topic: {topic}")
-    if samples < 1 or noise_scale < 0 or not 0 <= dropout_rate <= 1:
+    if (samples < 1 or not math.isfinite(noise_scale) or noise_scale < 0\n            or not math.isfinite(dropout_rate) or not 0 <= dropout_rate <= 1):
         raise ValueError("samples >= 1, noise_scale >= 0 and dropout_rate in [0,1] required")
     rng = random.Random(seed)
     rows = []
@@ -261,10 +261,10 @@ def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                 elif topic in ("S02", "M02") and modality == "INDUCTIVE_EDDY_CURRENT":
                     actual = bool(gt.get("component_fault"))
                     predicted = signal.get("impedance_delta", 0) >= 0.25
-                elif topic in ("C02", "S01", "V01", "M01") and modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
+                elif topic in ("C02", "S01", "V01", "V02", "M01", "H01", "N01") and modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
                     field = {
                         "C02": "target_range_m", "S01": "obstacle_range_m",
-                        "V01": "obstacle_range_m", "M01": "water_surface_range_m",
+                        "V01": "obstacle_range_m", "V02": "hazard_range_m",\n                        "M01": "water_surface_range_m", "H01": "anchor_range_m",\n                        "N01": "tagged_item_range_m",
                     }[topic]
                     actual = gt.get(field)
                     predicted = signal.get("range_m")
