@@ -64,7 +64,24 @@ class PhysicsV21Tests(unittest.TestCase):
                 self.assertTrue(set(mask[len(header):]).issubset({0,1,2}))
                 self.assertTrue(all(1 <= value <= 255 for value in depth[len(header):]))
 
-    def test_invalid_counts_rejected(self):
+
+    def test_h02_leak_visual_and_mask_are_coherent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run(tmp,scenarios=1,frames=1,fps=1,seed=89)
+            root=Path(tmp)/"h02"
+            rgb=(next((root/"frames").glob("*/*.ppm"))).read_bytes()
+            mask=(next((root/"segmentation").glob("*/*.pgm"))).read_bytes()
+            rgb_header=b"P6\\n192 128\\n255\\n"
+            mask_header=b"P5\\n192 128\\n255\\n"
+            # The deterministic seed is checked against the generated latent audit.
+            audit=json.loads((root/"latent_audit.jsonl").read_text().splitlines()[0])
+            if audit["latent_state"]["leak_present"]:
+                x,y=60,100
+                mi=len(mask_header)+y*192+x
+                ri=len(rgb_header)+(y*192+x)*3
+                self.assertEqual(mask[mi],2)
+                self.assertEqual(tuple(rgb[ri:ri+3]),(190,70,55))
+\n    def test_invalid_counts_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
                 run(tmp,scenarios=0)
