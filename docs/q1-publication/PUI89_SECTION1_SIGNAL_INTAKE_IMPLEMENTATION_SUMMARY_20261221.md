@@ -124,3 +124,21 @@ Input validation now rejects boolean/non-integer counts, boolean seeds, non-fini
 **Commit:** `fee308fa413138e07cb90a8bbec213ded641633e` — test jitter-bound metadata and boolean-seed rejection.
 
 **Verification:** updated source and tests were fetched back from GitHub. Runtime tests remain NOT YET VERIFIED; no claim of passing tests is made.
+
+
+## 10. Parallel Q1 execution scaffold and leakage-resistant splitting (21 December 2026)
+
+Three additional files were added to this feature branch:
+
+- `src/pui89_core/group_split.py` — deterministic SHA-256 group assignment for train/test partitions. All records sharing a sequence_id remain in one partition; one topic per split is enforced; invalid parameters, empty inputs and single-group datasets are rejected. Both partitions are guaranteed when at least two groups exist. Training authorization remains false.
+- `tests/test_group_split.py` — regression tests for determinism, whole-group isolation, seed sensitivity, invalid parameters, mixed-topic rejection and insufficient groups.
+- `docs/q1-publication/PUI89_SECTION1_PARALLEL_Q1_EXPERIMENT_MATRIX_20261221.md` — 12 independent experiment lanes with proposed baselines, ablations, stress conditions, metrics and shared evidence gates.
+
+**Commits:**
+- `bc47434818d5b9d4129d735d150106ef139e05cc` — deterministic group-wise split utility.
+- `8ba1f3afe5557c7863c9be430169f65dda31c8a5` — group split regression tests.
+- `8a207a88c76851da5e74c33bd7c6c85a8acf1fe4` — 12-topic parallel Q1 experiment matrix.
+
+**Important limitation:** current topic generator scenes are independently sampled single-sample scenes. The split utility correctly keeps any shared sequence_id together, but this does not create correlated trajectories. A future trajectory generator must assign one sequence_id to each complete trajectory before temporal learning experiments are valid.
+
+**Verification:** all three files were committed to the named feature branch. Runtime Python tests were not executed in this session; source-level commit presence is not a PASS. Model training, real-data rights approval, external validation, novelty clearance and physical validation remain NOT YET VERIFIED / HOLD. No GitHub Actions were run. No merge, rebase, deployment, procurement or hardware adoption was performed.
