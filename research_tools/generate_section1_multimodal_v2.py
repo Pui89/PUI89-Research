@@ -101,6 +101,8 @@ def pixel_scene(topic, state, frame, frames, seed):
                 rgb=list(p2)
             if topic in ("S01","S02") and y > 84 + int(8*math.sin(x/11+state.get("roughness",.3)*8)):
                 rgb=list(p2)
+            if topic=="H02" and state.get("leak_present",False) and 48<x<92 and 92<y<112:
+                rgb=list(p2)
             if state.get("obstacle",False) and 105<x<132 and 65<y<94:
                 rgb=list(p3)
             # simple sensor-fault visual marker
@@ -139,7 +141,7 @@ def make_signals(topic, state, frames, samples_per_frame, seed):
         elif topic=="C02": vals=[state["camera_yaw"],rng.uniform(1,8)+n(.04),1-state["occlusion"]+n(.02),state["occlusion"]+n(.02)]
         elif topic in ("S01","S02"): vals=[9.81+n(.2),state["slope"]/100+n(.02),state["slope"]+n(1),20+state["roughness"]*50+n(2),state["roughness"]*4+n(.1)]
         elif topic=="H01": vals=[rng.uniform(.5,5),float(state["person_present"])+n(.03),22+n(.4),0.0 if state["sensor_fault"] else 1.0]
-        elif topic=="H02": vals=[rng.uniform(35,80),22+n(.5),float(state["obstacle"])+n(.02),rng.uniform(20,500),0.0 if state["sensor_fault"] else 1.0]
+        elif topic=="H02": vals=[48+12*float(state["leak_present"])+n(2),23+n(.5),float(state["leak_present"])+n(.02),85+10*float(state["leak_present"])+n(3),0.0 if state["sensor_fault"] else 1.0]
         elif topic=="N01": vals=[n(1),n(.2),20+state["load"]*80+n(3),rng.uniform(0,2),4.0 if state["impact"] else abs(n(.1))]
         elif topic=="N02":
             temp=state["ambient_c"]+state["load"]*30*(1-state["cooling_efficiency"])
