@@ -1,4 +1,4 @@
-# PUI89 Section 1 — Signal Mapping / Canonical Protocol Crosswalk
+# PUI89 Full-Spectrum Signal Mapping / Canonical Protocol Crosswalk
 
 **Date:** 21 December 2026  
 **Status:** DOCUMENTED / REVIEWED — design-level crosswalk only. No runtime, sensor, dataset, training, or physical-validation result is claimed.  
@@ -6,7 +6,7 @@
 
 ## 1. Authority and review method
 
-The canonical topic registry controls topic ID, owner, title, scope, automatic ground truth and prohibited claims. The topic-specific protocol document controls the research question, synthetic-data design, GT construction, baselines, metrics, ablations and boundaries. The Section 1 signal mapping is subordinate: it proposes sensor/input roles and may not silently alter either authority.
+The canonical topic registry controls topic ID, owner, title, scope, automatic ground truth and prohibited claims. The topic-specific protocol document controls the research question, synthetic-data design, GT construction, baselines, metrics, ablations and boundaries. The Full-Spectrum signal mapping is subordinate: it proposes sensor/input roles and may not silently alter either authority.
 
 Reviewed against:
 - `PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`
@@ -37,8 +37,8 @@ Review rule: a protocol that does not name a sensor is not interpreted as forbid
 
 1. **No canonical scope conflict found in the signal mapping.** The twelve mappings preserve the protocol questions and registry boundaries at the documentation level.
 2. **The protocol is intentionally more modality-neutral than the mapping.** This is acceptable: the mapping adds candidate input roles, not new mandatory instrumentation.
-3. **Primary visual topics remain visual where the canonical protocol depends on camera geometry:** C01, C02, V01 and M01. V02 remains multimodal/asynchronous. Non-camera topics do not need a camera merely because Section 1 permits full-spectrum inputs.
-4. **Section 1 and Section 2 may share non-camera signal families.** Section 2 remains camera-free at model input; Section 1 may include camera and/or non-camera signals. Shared modality names do not establish duplicate research.
+3. **Primary visual topics remain visual where the canonical protocol depends on camera geometry:** C01, C02, V01 and M01. V02 remains multimodal/asynchronous. Non-camera topics do not need a camera merely because The Full-Spectrum stream permits camera and non-camera inputs.
+4. **The Full-Spectrum and Camera-Free research streams may share non-camera signal families.** The Camera-Free stream excludes camera imagery/video from model inputs; the Full-Spectrum stream may use camera and/or non-camera signals. Shared modality names do not establish duplicate research.
 5. **Optional sensor intake is not adoption.** Radar, RF/Wi-Fi CSI, UWB, capacitive/dielectric, inductive, acoustic, thermal imaging and other candidates require topic-specific forward models, calibration/provenance, rights where applicable, and ablation. No hardware purchase or BOM change is authorized.
 6. **The canonical registry and protocol are not modified by this crosswalk.** Topic IDs, titles, product ownership, GT definitions and boundaries remain unchanged.
 
@@ -70,4 +70,4 @@ Do not use human annotation, manual label correction, pseudo-labels, or AI predi
 | Novelty clearance | HOLD; no topic cleared |
 | Independent or product physical validation | NOT YET VERIFIED |
 
-**Conclusion:** The Section 1 signal mapping can be retained as a candidate-input layer over the existing canonical protocols. The next technical gate is not to add more signal names; it is to implement and verify topic-specific observation models, automatic-GT invariants, modality ablations and runtime tests without changing canonical scope.
+**Conclusion:** The Full-Spectrum signal mapping can be retained as a candidate-input layer over the existing canonical protocols. The next technical gate is not to add more signal names; it is to implement and verify topic-specific observation models, automatic-GT invariants, modality ablations and runtime tests without changing canonical scope.
