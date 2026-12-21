@@ -164,3 +164,21 @@ Added:
 - `0c2d7922a3478cb02b07bf12b6ee0bb1e2b8399e` — H02/N01/M02 prior-art follow-up.
 
 **Verification:** commits were accepted by GitHub. Runtime execution remains NOT YET VERIFIED. The protocol does not prove class balance, distribution representativeness, external validity, or correctness of the caller's sequence_id semantics. It does not authorize model training or hyperparameter selection. Novelty remains HOLD for all 12 topics.
+
+## 13. Machine-readable protocol registry for all 12 Section 1 topics (21 December 2026)
+
+Added a fail-closed protocol contract layer covering all 12 canonical topics and their six owning products:
+
+- `src/pui89_core/section1_protocol_registry.py` — topic-specific experimental unit, estimand, automatic-ground-truth source, baseline set, ablations/stress tests, metrics and prohibited claims. The structural validator checks exact topic coverage, required fields, non-empty values and duplicate entries. It explicitly reports that training is not authorized, experiments have not been executed, and novelty is not cleared.
+- `tests/test_section1_protocol_registry.py` — regression tests for 12-topic / 6-product coverage, topic contract completeness, missing topics, missing baselines, malformed lists, duplicate metrics and empty estimands.
+- `docs/q1-publication/PUI89_SECTION1_MACHINE_READABLE_PROTOCOL_REGISTRY_20261221.md` — implementation and evidence-boundary documentation.
+
+**Commits:**
+- `87b3135eb6348a64baca688a69c0b25e8b5a7652` — protocol registry implementation.
+- `c27150a6ef540b2e261583fe816ca129dea375c5` — registry regression tests.
+- `558d6151607d5e05e551772abb324a9850858e9d` — registry documentation.
+
+**Source verification:** all three paths were fetched back from the feature branch; source, tests and documentation are present. GitHub compare reports 36 commits ahead, 1 behind, diverged, with 20 changed files. Runtime Python tests remain NOT YET VERIFIED; the structural validator has not been executed. This addition does not authorize training, hyperparameter selection, hardware adoption, merge, rebase, deployment or GitHub Actions.
+
+**Next critical work:** correlated topic-specific trajectory generation with explicit latent-state continuity and observation models; then runtime verification, baseline execution, counterfactual/ablation runs, uncertainty and robustness analysis, and claim-level systematic prior-art review. The current single-sample generator remains unsuitable for temporal learning claims.
+
