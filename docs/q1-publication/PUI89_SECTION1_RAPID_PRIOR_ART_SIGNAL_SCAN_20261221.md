@@ -47,3 +47,30 @@
 ## Evidence boundary
 
 This rapid scan is a discovery artifact, not a PRISMA review, exhaustive bibliometric search, patent landscape, independent verification of reported results, or novelty opinion. Search-result snippets may omit methodological detail. Verify each primary paper, its references, corrections, publication venue, data/code availability, and exact claims before using it in a manuscript.
+
+
+## Targeted follow-up: H02, N01, M02 (21 December 2026)
+
+The following sources narrow the previously unfilled search areas. They increase the prior-art burden; they do not establish novelty.
+
+### H02 — multimodal home hazard evidence and sensor faults
+- A 2026 review of multimodal hazard detection and risk assessment discusses the trade-offs between data-, feature- and decision-level fusion, with synchronization, calibration, sensor failure and uncertainty as persistent issues: https://link.springer.com/article/10.1007/s44443-026-01269-2
+- A 2023 Bayesian uncertainty method addresses fault diagnosis of intelligent IoT instruments: https://doi.org/10.3390/app13095380
+- A 2026 smart-home sensor benchmark/fault-diagnosis study explicitly covers occupancy/sensor faults, calibration and leakage auditing: https://www.mdpi.com/1424-8220/26/16/5025
+- Implication: broad "multimodal home hazard detection" or "fault-aware fusion" is too broad to claim. H02 needs hazard-family-specific observability analysis, explicit sensor-age/fault mechanisms, evidence sufficiency/UNKNOWN policy, and tests that distinguish true hazard absence from unavailable evidence. Verify the 2026 source and its publication metadata carefully before relying on it.
+
+### N01 — luggage handling-event reconstruction
+- The current targeted search did not identify a sufficiently close, high-confidence luggage-specific primary study. Adjacent work in inertial activity recognition and package/parcel handling must be searched systematically.
+- Implication: do not treat the absence of a retrieved luggage-specific paper as a novelty gap. Search suitcase/luggage IMU, package handling, impact monitoring, event segmentation, temporal localization, and human activity recognition; include patents and commercial tracking/condition-monitoring systems.
+
+### M02 — two-wheel stability and sensor faults
+- A 2023 IEEE paper estimates motorcycle longitudinal/lateral states using an Unscented Kalman Filter and IMU/wheel encoders under noisy sensors, model mismatch and unknown initial conditions: https://doi.org/10.1109/MetroAutomotive57488.2023.10219133
+- Motorcycle roll-angle estimation using inertial measurements and wheel speed is established: https://www.mdpi.com/1424-8220/21/19/6626
+- A 2022 two-wheeled single-track vehicle study estimates yaw rate and roll angle with a Kalman filter and IMU measurements: https://www.mdpi.com/1424-8220/22/22/8991
+- A 2026 lean-angle estimation study discusses inertial drift and sensor non-idealities: https://doi.org/10.1080/00423114.2026.2682933
+- Implication: M02 cannot claim generic IMU/wheel-speed stability estimation or Kalman filtering. A potential gap must be narrowly tested around distinguishing actual stability anomalies from sensor faults under explicit friction/model mismatch, with abstention when observability is insufficient.
+
+## Updated G1 disposition
+- H02: prior-art signals found; G1 HOLD pending exact hazard-family and evidence-sufficiency comparison.
+- N01: closest-prior-art search incomplete; G1 HOLD (no novelty inference from search absence).
+- M02: strong adjacent prior art found; G1 HOLD pending fault-vs-dynamics distinction review.
