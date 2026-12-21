@@ -166,11 +166,25 @@ def run_sensor_availability_ablation(
                 1 for row in records
                 if row["signals"][modality].get("valid") is True
             )
+            remaining_counts = [
+                sum(
+                    1 for other in TOPIC_CANDIDATES[topic]
+                    if other != modality
+                    and row["signals"][other].get("valid") is True
+                )
+                for row in records
+            ]
             candidates[modality] = {
                 "available_records": valid,
                 "masked_records": len(records) - valid,
                 "availability": valid / max(1, len(records)),
-                "ablation": "MASKED_ONE_MODALITY_AT_A_TIME",
+                "remaining_candidate_modalities_per_record_mean": (
+                    sum(remaining_counts) / max(1, len(remaining_counts))
+                ),
+                "records_with_no_remaining_candidate_channel": sum(
+                    count == 0 for count in remaining_counts
+                ),
+                "ablation": "ONE_CANDIDATE_MODALITY_EXCLUDED_FROM_AVAILABILITY_COUNT",
             }
         baseline_valid = sum(bool(row["baseline_valid"]) for row in records)
         results[topic] = {
