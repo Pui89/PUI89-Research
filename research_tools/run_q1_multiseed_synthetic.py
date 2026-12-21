@@ -27,6 +27,10 @@ DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901)
 def allocate_workers(total_workers: int, jobs: int) -> list[int]:
     if total_workers < 1 or jobs < 1:
         raise ValueError("total_workers and jobs must be positive")
+    if total_workers < jobs:
+        # The executor is capped at total_workers, so these one-worker jobs
+        # are queued rather than run concurrently; the global CPU budget holds.
+        return [1] * jobs
     quotient, remainder = divmod(total_workers, jobs)
     return [quotient + (1 if index < remainder else 0) for index in range(jobs)]
 
@@ -133,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
     worker_allocations = allocate_workers(args.workers, len(args.seeds))
     started = time.perf_counter()
     results: dict[int, dict[str, Any]] = {}
-    with ThreadPoolExecutor(max_workers=len(args.seeds)) as pool:
+    with ThreadPoolExecutor(max_workers=min(args.workers, len(args.seeds))) as pool:
         futures = {}
         for index, seed in enumerate(args.seeds):
             seed_dir = root / f"seed_{seed}"
