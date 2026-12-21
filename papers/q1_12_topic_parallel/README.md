@@ -51,3 +51,11 @@ Each of the 12 topic drafts now includes a topic-specific formalization or signa
 - Some current generators emit structured feature vectors rather than raw images or full continuous sensor waveforms. Manuscripts must not imply image-CNN or continuous-signal experiments unless the generator is extended and actually run.
 - Reference lists are preliminary, not exhaustive. Verify complete author metadata, page ranges, DOI resolution and relevance during final literature review.
 - Results sections remain empty until the local CPU execution, audits, baselines, ablations and robustness tests are completed and independently reproduced.
+
+
+## Additional programme artifacts
+
+- [Experimental protocol](EXPERIMENTAL_PROTOCOL.md)
+- [Literature review and positioning matrix](LITERATURE_REVIEW_MATRIX.md)
+- [Canonical scope reconciliation audit](SCOPE_RECONCILIATION.md)
+- [Portfolio status and evidence gates](PORTFOLIO_STATUS.md)
