@@ -41,7 +41,7 @@ Use `run_portfolio_experiments(samples, seed, noise_scale, dropout_rate, max_wor
 Install the repository in an available local Python 3.10+ environment, then run:
 
 ```bash
-pui89-section1-sensors --samples 100 --seed 8901 --noise-scale 1.0 --dropout-rate 0.05 --output section1_sensor_experiments
+pui89-section1-sensors --samples 100 --seed 8901 --noise-scale 1.0 --dropout-rate 0.05 --max-workers 12 --output section1_sensor_experiments
 ```
 
 The command writes `experiments.json`, `analysis.json` and `audit.json`. The analysis reports sample coverage, fixed-rule proxy classification metrics (where a matching independent target exists), false-negative/false-positive counts, and range MAE for directly comparable range channels. It does not rank or approve hardware.
