@@ -1,4 +1,4 @@
-# # S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
+# Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** S01  
@@ -10,7 +10,7 @@
 
 ## Abstract
 
-**Background:** See dossier.
+**Background:** Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?
 
 **Objective:** To define and evaluate a reproducible, uncertainty-aware method for the stated task using synthetic scenarios with deterministic, traceable ground truth.
 
