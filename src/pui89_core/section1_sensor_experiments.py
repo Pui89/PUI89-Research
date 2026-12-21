@@ -296,6 +296,8 @@ def generate_topic_experiment(topic: str, samples: int = 100, seed: int = 8901,
         "model_training": "NOT_PERFORMED", "training_authorized": False,
         "human_annotation": False, "manual_label_correction": False,
         "ai_pseudo_labels": False,
+        "ai_predictions_are_ground_truth": False,
+        "unsupported_ground_truth": "UNKNOWN",
     }
 
 def run_portfolio_experiments(samples: int = 100, seed: int = 8901,
@@ -361,10 +363,21 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
         errors.append("six_by_twelve_matrix_cell_count_mismatch")
     if result.get("workstream_count") != 12:
         errors.append("canonical_topic_assignment_count_mismatch")
+    coverage = result.get("coverage", {})
+    if (coverage.get("products") != 6 or coverage.get("topics") != 12
+            or coverage.get("matrix_cells") != 72
+            or coverage.get("canonical_topic_assignments") != 12
+            or coverage.get("topics_per_product") != 2):
+        errors.append("coverage_metadata_mismatch")
+    if coverage.get("baseline_only_topics") != ["C01", "N02", "M02"]:
+        errors.append("baseline_only_topic_scope_mismatch")
     for product in expected_products:
         owned = [t for t, owner in TOPIC_PRODUCTS.items() if owner == product]
         if len(owned) != 2 or products.get(product, {}).get("topics") != owned:
             errors.append(f"{product}:topic_ownership_coverage_mismatch")
+        expected_candidates = sorted({m for t in owned for m in TOPIC_CANDIDATES[t]})
+        if products.get(product, {}).get("candidate_modalities") != expected_candidates:
+            errors.append(f"{product}:candidate_summary_mismatch")
     matrix = result.get("product_topic_matrix", {})
     if set(matrix) != expected_products or any(set(row) != set(TOPIC_PRODUCTS) for row in matrix.values()):
         errors.append("product_topic_matrix_shape_mismatch")
@@ -382,12 +395,21 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
             errors.append(f"{topic}:product_owner_mismatch")
         if exp.get("training_authorized") is not False:
             errors.append(f"{topic}:training_must_remain_unauthorized")
-        if exp.get("ai_pseudo_labels") is not False or exp.get("human_annotation") is not False:
+        if (exp.get("ai_pseudo_labels") is not False or exp.get("human_annotation") is not False
+                or exp.get("manual_label_correction") is not False
+                or exp.get("ai_predictions_are_ground_truth") is not False):
             errors.append(f"{topic}:label_policy_violation")
+        if exp.get("candidate_modalities") != list(TOPIC_CANDIDATES[topic]):
+            errors.append(f"{topic}:candidate_manifest_mismatch")
+        if exp.get("channel_units") != {m: UNITS[m] for m in TOPIC_CANDIDATES[topic]}:
+            errors.append(f"{topic}:candidate_unit_manifest_mismatch")
         if exp.get("evidence_status") != "PROCEDURAL_SYNTHETIC_PROXY_NOT_PHYSICALLY_VALIDATED":
             errors.append(f"{topic}:evidence_overclaim")
         if len(exp.get("records", [])) != exp.get("sample_count"):
             errors.append(f"{topic}:sample_count_mismatch")
+        payload = json.dumps(exp.get("records", []), sort_keys=True, separators=(",", ":"), allow_nan=False)
+        if hashlib.sha256(payload.encode("utf-8")).hexdigest() != exp.get("sha256"):
+            errors.append(f"{topic}:sha256_integrity_mismatch")
         for row in exp.get("records", []):
             gt = row.get("ground_truth", {})
             if gt.get("source") != "independent_deterministic_scenario_state":
@@ -398,11 +420,19 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                 errors.append(f"{topic}:baseline_channel_coverage_mismatch")
             if not isinstance(row.get("baseline_valid"), bool):
                 errors.append(f"{topic}:baseline_valid_flag_missing")
+            for channel, unit in SENSOR_CHANNELS[topic].items():
+                value = row.get("baseline_signals", {}).get(channel)
+                if unit == "boolean" and not isinstance(value, bool):
+                    errors.append(f"{topic}:{channel}:expected_boolean")
+                elif unit != "boolean" and (not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value)):
+                    errors.append(f"{topic}:{channel}:expected_finite_numeric")
             if set(row.get("signals", {})) != set(TOPIC_CANDIDATES[topic]):
                 errors.append(f"{topic}:candidate_signal_set_mismatch")
             for modality, channels in row.get("signals", {}).items():
                 if set(channels) != set(UNITS[modality]):
                     errors.append(f"{topic}:{modality}:channel_schema_mismatch")
+                if not isinstance(channels.get("valid"), bool):
+                    errors.append(f"{topic}:{modality}:valid_flag_missing")
     return {"status": "PASS" if not errors else "FAIL",
             "products_checked": len(products), "topics_checked": len(topics),
             "matrix_cells_checked": sum(len(row) for row in matrix.values()),
