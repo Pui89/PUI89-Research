@@ -6,6 +6,7 @@ from pui89_core.section1_temporal_trajectories import (
     canonical_temporal_jsonl,
     generate_temporal_trajectories,
     temporal_dataset_manifest,
+    build_temporal_trajectory_portfolio,
     validate_temporal_trajectories,
 )
 
@@ -31,6 +32,8 @@ def test_temporal_generator_rejects_unsupported_topics_and_bad_counts():
         generate_temporal_trajectories("C01", count=3)
     with pytest.raises(ValueError):
         generate_temporal_trajectories("N01", count=2)
+    with pytest.raises(ValueError):
+        generate_temporal_trajectories("N01", count=3, steps=2)
 
 
 def test_n01_contact_ground_truth_matches_impulse():
@@ -42,7 +45,20 @@ def test_n01_contact_ground_truth_matches_impulse():
 
 def test_n02_faulted_trajectory_abstains():
     # Search a bounded deterministic seed range for a simulator-injected fault/stale case.
-    rows = [generate_temporal_trajectories("N02", count=1, seed=seed)[0] for seed in range(100)]
+    rows = [row for seed in range(100)
+            for row in generate_temporal_trajectories("N02", count=3, seed=seed)]
     faulted = [row for row in rows if row["ground_truth"]["status"] == "UNKNOWN"]
     assert faulted
     assert all(row["ground_truth"]["degradation_state"] is None for row in faulted)
+
+
+def test_temporal_portfolio_writes_frozen_group_splits(tmp_path):
+    result = build_temporal_trajectory_portfolio(str(tmp_path), count=6, seed=89)
+    assert result["status"] == "PASS"
+    assert result["topic_count"] == 2
+    for code in ("N01", "N02"):
+        manifest = json.loads((tmp_path / code / "manifest.json").read_text())
+        assert manifest["frozen_split"]["split_leakage_check"] == "PASS"
+        assert manifest["frozen_split"]["group_count"] == 6
+        assert manifest["training_authorized"] is False
+        assert manifest["experiments_executed"] is False
