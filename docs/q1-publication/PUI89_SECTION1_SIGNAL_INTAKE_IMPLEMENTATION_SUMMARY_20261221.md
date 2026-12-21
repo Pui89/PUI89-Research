@@ -40,7 +40,10 @@ The implementation is limited to deterministic procedural feature proxies and so
 - `docs/q1-publication/PUI89_SECTION1_6_PRODUCT_12_TOPIC_COVERAGE_MATRIX_20261221.md` — 6 × 12 ownership/coverage display, candidate mapping, topic-specific GT and boundaries.
 - `docs/q1-publication/PUI89_SECTION1_SIX_PRODUCT_SENSOR_EXPERIMENT_PROTOCOL_20261221.md` — deterministic parallel synthetic-proxy experiment protocol and run instructions.
 - `docs/q1-publication/PUI89_SECTION1_EXECUTABLE_VALIDATION_DIAGNOSTICS_20261221.md` — GT invariance, noise × dropout robustness, availability ablation, distribution-shift diagnostics.
-- The branch README references these artifacts. Source code and regression tests are reported as added on the branch; their local execution is not evidenced here.
+- The branch README references these artifacts.
+- `src/pui89_core/section1_sensor_experiments.py` — fail-closed audit now checks record/topic/product identity, record-to-scenario identity, exact GT-to-latent-state equality, baseline channel types, candidate channel schemas, finite numeric values and boolean validity flags.
+- `tests/test_section1_sensor_experiments.py` — regression coverage added for re-hashed scenario/ground-truth tampering and malformed numeric sensor values.
+- These two hardening changes were committed directly to this feature branch. They have not yet been executed in a Python environment.
 
 ## 5. Research and evidence safeguards
 
@@ -52,6 +55,7 @@ The implementation is limited to deterministic procedural feature proxies and so
 6. A generated proxy or passing schema audit cannot establish physical sensor fidelity, calibration, accuracy, novelty, safety, product readiness, or hardware adoption.
 7. No training, procurement, BOM change, physical testing, product integration, or hardware adoption is authorized by this intake.
 8. Local CLI execution, regression tests, and resulting output artifacts remain NOT YET VERIFIED until actually run and recorded.
+9. The repository-mandated governance guard was inspected but NOT RUN because this session does not have a checked-out repository filesystem; no PASS is claimed.
 
 ## 6. Next evidence gates
 
@@ -62,4 +66,12 @@ The implementation is limited to deterministic procedural feature proxies and so
 - Verify lawful data rights, provenance and privacy before any real-data intake.
 - Require explicit Founder approval before hardware procurement, training authorization, BOM changes, physical testing or product integration.
 
-**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. It is not yet tested, physically validated, merged, or adopted as product hardware. No GitHub Actions workflow was invoked.
+## 7. Follow-on implementation update
+
+Two source/test commits hardened the Section 1 candidate-sensor audit against silent record tampering. The audit now compares each declared ground-truth field with the corresponding independent scenario-state field, checks topic/product and record/scenario identifiers, and validates candidate-channel types and finite numeric values. A regression test deliberately recomputes record hashes after tampering, ensuring the semantic checks—not only SHA-256 integrity—detect the altered evidence.
+
+**Commit 1:** `33778ef8fbc12b96d38c758cc9886a590b41bcc0` — audit hardening.
+
+**Commit 2:** `50ed6cf59b228d7ed00d925a24bde4b1b91494d0` — tampering regression tests.
+
+**Final status:** Technology signal intake is mapped and represented in a synthetic-proxy software design on this feature branch. Audit hardening and regression tests are IMPLEMENTED but NOT YET TESTED. The governance guard was not executed. Physical validation, merge and hardware adoption remain NOT DONE. No GitHub Actions workflow was invoked.
