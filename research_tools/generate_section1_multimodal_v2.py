@@ -48,8 +48,12 @@ def make_scene(topic, rng):
     if topic in ("S01","S02"):
         return {"terrain":rng.randrange(4),"slope":rng.uniform(0,38),"roughness":rng.random(),
                 "robot_x":rng.uniform(15,165),"robot_y":rng.uniform(55,95),"fault":rng.random()<.12}
-    if topic in ("H01","H02"):
+    if topic == "H01":
         return {"room":rng.randrange(3),"person_present":rng.random()<.5,
+                "obstacle":rng.random()<.35,"sensor_fault":rng.random()<.12,
+                "person_x":rng.randint(35,155),"person_y":rng.randint(45,90)}
+    if topic == "H02":
+        return {"room":rng.randrange(3),"leak_present":rng.random()<.25,
                 "obstacle":rng.random()<.35,"sensor_fault":rng.random()<.12,
                 "person_x":rng.randint(35,155),"person_y":rng.randint(45,90)}
     if topic in ("N01","N02"):
