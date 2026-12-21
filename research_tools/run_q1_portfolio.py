@@ -23,6 +23,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 GOVERNANCE = ROOT / "research_tools" / "pui89_governance_guard.py"
 DOSSIER_VALIDATOR = ROOT / "tools" / "validate_q1_submission_dossiers.py"
+CONFIG_VALIDATOR = ROOT / "tools" / "validate_q1_experiment_configs.py"
 PLAN_RUNNER = ROOT / "tools" / "shared_ai_core" / "run_fast_track_plan.py"
 SCREEN_RUNNER = ROOT / "tools" / "shared_ai_core" / "screen_fast_track.py"
 MULTISEED_RUNNER = ROOT / "research_tools" / "run_q1_multiseed_synthetic.py"
@@ -97,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("count >=120, workers >=1, workstream-workers 1-72 and timeout >=1 required")
     if not args.seeds or len(set(args.seeds)) != len(args.seeds):
         parser.error("provide at least one unique seed")
-    required = (GOVERNANCE, DOSSIER_VALIDATOR, PLAN_RUNNER, SCREEN_RUNNER, MULTISEED_RUNNER)
+    required = (GOVERNANCE, DOSSIER_VALIDATOR, CONFIG_VALIDATOR, PLAN_RUNNER, SCREEN_RUNNER, MULTISEED_RUNNER)
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
     if missing:
         parser.error("required tools missing: " + ", ".join(missing))
@@ -112,9 +113,10 @@ def main(argv: list[str] | None = None) -> int:
     preflight_commands = {
         "GOVERNANCE_PREFLIGHT": [sys.executable, str(GOVERNANCE), "--root", str(ROOT)],
         "Q1_DOSSIER_STRUCTURE": [sys.executable, str(DOSSIER_VALIDATOR)],
+        "Q1_EXPERIMENT_CONFIGS": [sys.executable, str(CONFIG_VALIDATOR)],
     }
     stages: list[dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {
             pool.submit(run_stage, name, command, ROOT, min(args.timeout, 600)): name
             for name, command in preflight_commands.items()
@@ -134,7 +136,15 @@ def main(argv: list[str] | None = None) -> int:
         and dossier_json.get("topic_count") == 12
     )
 
-    if governance_pass:
+    config_json = parse_json_stdout(preflight["Q1_EXPERIMENT_CONFIGS"])
+    config_pass = (
+        preflight["Q1_EXPERIMENT_CONFIGS"]["status"] == "PASS"
+        and config_json is not None
+        and config_json.get("status") == "STRUCTURE_PASS"
+        and config_json.get("topic_count") == 12
+    )
+
+    if governance_pass and dossier_pass and config_pass:
         plan_dir = output / "workstream_plan"
         screen_dir = output / "workstream_screen"
         multiseed_dir = output / "multiseed"
@@ -179,7 +189,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         stages.append({
             "stage": "PORTFOLIO_EXECUTION", "status": "BLOCKED",
-            "reason": "Governance preflight failed; no workstream execution or synthetic generation started.",
+            "reason": "Governance, dossier, or experiment-config preflight failed; no workstream execution or synthetic generation started.",
+            "governance_pass": governance_pass,
+            "dossier_structure_pass": dossier_pass,
+            "experiment_config_pass": config_pass,
         })
 
     plan_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_PLAN"), None)
@@ -201,6 +214,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if not governance_pass:
         portfolio_status = "HOLD_GOVERNANCE"
+    elif not dossier_pass or not config_pass:
+        portfolio_status = "HOLD_Q1_SPECIFICATIONS"
     elif args.plan_only and plan_pass and screen_pass:
         portfolio_status = "PLAN_AND_SCREEN_COMPLETE_NOT_EXECUTED"
     elif plan_pass and screen_pass and seed_pass and dossier_pass:
@@ -228,7 +243,8 @@ def main(argv: list[str] | None = None) -> int:
             "synthetic_classical_baseline_authorized": args.authorize_synthetic_baseline,
         },
         "preflight": {"governance_pass": governance_pass, "dossier_structure_pass": dossier_pass,
-                      "dossier_result": dossier_json},
+                      "dossier_result": dossier_json, "experiment_config_pass": config_pass,
+                      "experiment_config_result": config_json},
         "workstream_plan": plan_json,
         "workstream_screen": screen_json,
         "multiseed_summary": seed_json,
@@ -256,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
         "portfolio_status": portfolio_status,
         "products": 6, "topics": 12, "workstreams": 72,
         "governance_pass": governance_pass, "dossier_structure_pass": dossier_pass,
-        "plan_pass": plan_pass, "screen_pass": screen_pass, "five_seed_execution_pass": seed_pass,
+        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass, "five_seed_execution_pass": seed_pass,
         "expected_synthetic_records": report["execution"]["expected_synthetic_records"],
         "report": str(report_path),
         "q1_readiness": report["q1_readiness"],
