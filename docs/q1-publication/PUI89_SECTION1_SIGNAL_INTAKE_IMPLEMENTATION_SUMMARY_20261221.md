@@ -182,3 +182,22 @@ Added a fail-closed protocol contract layer covering all 12 canonical topics and
 
 **Next critical work:** correlated topic-specific trajectory generation with explicit latent-state continuity and observation models; then runtime verification, baseline execution, counterfactual/ablation runs, uncertainty and robustness analysis, and claim-level systematic prior-art review. The current single-sample generator remains unsuitable for temporal learning claims.
 
+## 14. Zero-cost all-topic synthetic portfolio builder (21 December 2026)
+
+Implemented a single local/offline entry point to generate and audit independent synthetic datasets for all 12 Section 1 topics:
+
+- `src/pui89_core/section1_portfolio.py` — validates the 12-topic registry; generates each topic independently; runs structural and semantic label-policy checks; preserves UNKNOWN; freezes train/validation/test splits by complete scene group; writes per-topic JSONL, SHA-256 manifests and one portfolio manifest. Fail-closed if registry or record audits fail.
+- `tests/test_section1_portfolio.py` — covers all 12 topics / six products, structural and semantic audit results, split leakage status, invalid arguments and same-seed reproducibility.
+- `docs/q1-publication/PUI89_SECTION1_SYNTHETIC_PORTFOLIO_BUILDER_20261221.md` — documents local execution and evidence limitations.
+
+**Commits:**
+- `0ed537d61479d07c451dbd75f61ec0d53ee6bafb` — portfolio builder.
+- `9b0f3e77081f36abbe9aa96d4197c0be123202a3` — regression tests.
+- `7e2d762c80e45c13bac26f7cfdbece0e4635310b` — documentation.
+
+**Usage:** `python -m pui89_core.section1_portfolio --output-dir artifacts/section1_portfolio --records-per-topic 300 --seed 89`.
+
+**Source verification:** all three paths fetched back from the feature branch. The builder deliberately preserves the existing independent-scene semantics; it does not manufacture temporal trajectories. It does not train, tune, authorize data use, clear novelty or validate physical performance. Runtime execution and tests remain NOT YET VERIFIED; no portfolio artifacts have been generated in this GitHub-only implementation step.
+
+This is a reproducible data-generation and audit entry point, not a completed experiment or Q1 paper result.
+
