@@ -108,7 +108,7 @@ def pixel_scene(topic, state, frame, frames, seed):
 def ppm(path, pixels):
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open("wb") as f:
-        f.write(f"P6\\n{W} {H}\\n255\\n".encode("ascii"))
+        f.write(f"P6\n{W} {H}\n255\n".encode("ascii"))
         f.write(pixels)
 
 def make_signals(topic, state, frames, samples_per_frame, seed):
@@ -193,13 +193,13 @@ def run(out, scenarios=20, frames=12, samples_per_frame=10, seed=89):
             topic_hash.update(still); topic_hash.update(json.dumps(state,sort_keys=True).encode())
         for name,rows in (("model_index.jsonl",model_rows),("latent_audit.jsonl",latent_rows)):
             with (root/name).open("w",encoding="utf-8") as f:
-                for row in rows: f.write(json.dumps(row,sort_keys=True)+"\\n")
+                for row in rows: f.write(json.dumps(row,sort_keys=True)+"\n")
         summary["topics"][topic]={"scenarios":scenarios,"frames_per_video":frames,
             "signal_samples_per_video":frames*samples_per_frame,"image_format":"PPM P6",
             "video_format":"ordered PPM frame sequence (not MP4)","signal_channels":channels,
             "sha256_images_and_latent":topic_hash.hexdigest(),"label_counts":{
                 label:sum(x["ground_truth"]==label for x in model_rows) for label in sorted({x["ground_truth"] for x in model_rows})}}
-    (out/"portfolio_manifest.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    (out/"portfolio_manifest.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     return summary
 
 def main():
