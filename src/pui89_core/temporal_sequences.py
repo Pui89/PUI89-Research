@@ -53,7 +53,8 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
         sample_files={}
         for filename,data in rendered.items():
             path=sample_dir/filename; path.write_bytes(data)
-            sample_files[filename]={"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}\n            frame_file_entries.append({"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
+            sample_files[filename]={"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}
+            frame_file_entries.append({"path":str(path.relative_to(root)),"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)})
         times={name:round(base_t+offsets[name][i],9) for name in SENSOR_NAMES}
         deltas={name:round(times[name]-base_t,9) for name in SENSOR_NAMES}
         max_delta=max(abs(v) for v in deltas.values())
