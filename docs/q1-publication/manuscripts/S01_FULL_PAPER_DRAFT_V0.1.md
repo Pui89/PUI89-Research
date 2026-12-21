@@ -2,7 +2,7 @@
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** S01  
-**Product:** See canonical registry  
+**Product:** PUI89 Sentinel  
 **Evidence class:** Synthetic research design; no experimental results are claimed.  
 **Author information:** To be completed by the Founder before submission.
 
