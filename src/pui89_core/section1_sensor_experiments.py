@@ -85,9 +85,15 @@ def _measure(modality: str, state: dict[str, Any], topic: str,
              rng: random.Random, noise_scale: float, dropout: bool) -> dict[str, Any]:
     valid = not dropout
     if modality in ("FMCW_MMWAVE_RADAR", "UWB", "BLE_CHANNEL_SOUNDING"):
-        target = state.get("obstacle_range_m", state.get("target_range_m",
-                 state.get("water_surface_range_m", state.get("hazard_range_m",
-                 state.get("anchor_range_m", state.get("tagged_item_range_m", 2.0))))))
+        if topic == "H01":
+            target = state["anchor_range_m"]
+        elif topic == "N01":
+            target = state["tagged_item_range_m"]
+        elif topic == "V02":
+            target = state["hazard_range_m"]
+        else:
+            target = state.get("obstacle_range_m", state.get("target_range_m",
+                     state.get("water_surface_range_m", 2.0)))
         noise = rng.gauss(0, noise_scale * (0.02 if modality != "FMCW_MMWAVE_RADAR" else 0.05))
         if modality == "FMCW_MMWAVE_RADAR":
             return {"range_m": round(_clip(target + noise, 0.05, 100), 5),
