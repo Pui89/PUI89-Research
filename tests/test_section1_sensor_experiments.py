@@ -1,3 +1,5 @@
+import hashlib
+import json
 import unittest
 
 from pui89_core.multimodal_synthetic import SENSOR_CHANNELS, TOPIC_PRODUCTS
@@ -133,6 +135,34 @@ class Section1SensorExperimentTests(unittest.TestCase):
         audit = audit_experiment_portfolio(result)
         self.assertEqual(audit["status"], "FAIL")
         self.assertIn("C01:sha256_integrity_mismatch", audit["errors"])
+
+    def test_audit_rejects_rehashed_ground_truth_and_sensor_value_tampering(self):
+        def rehash(experiment):
+            payload = json.dumps(
+                experiment["records"], sort_keys=True, separators=(",", ":"), allow_nan=False
+            )
+            experiment["sha256"] = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+        ground_truth_case = run_portfolio_experiments(samples=3, seed=31)
+        row = ground_truth_case["topics"]["H01"]["records"][0]
+        row["scenario_state"]["occupancy_present"] = not row["scenario_state"]["occupancy_present"]
+        rehash(ground_truth_case["topics"]["H01"])
+        gt_audit = audit_experiment_portfolio(ground_truth_case)
+        self.assertEqual(gt_audit["status"], "FAIL")
+        self.assertIn(
+            "H01:ground_truth_scenario_state_mismatch:occupancy_present",
+            gt_audit["errors"],
+        )
+
+        signal_case = run_portfolio_experiments(samples=3, seed=32)
+        signal_case["topics"]["C02"]["records"][0]["signals"]["FMCW_MMWAVE_RADAR"]["range_m"] = "invalid"
+        rehash(signal_case["topics"]["C02"])
+        signal_audit = audit_experiment_portfolio(signal_case)
+        self.assertEqual(signal_audit["status"], "FAIL")
+        self.assertIn(
+            "C02:FMCW_MMWAVE_RADAR:range_m:expected_finite_numeric",
+            signal_audit["errors"],
+        )
 
     def test_invalid_inputs_rejected(self):
         with self.assertRaises(ValueError):
