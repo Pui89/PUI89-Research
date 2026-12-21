@@ -102,6 +102,6 @@ The generator now assigns a unique sequence ID to each independently sampled sce
 
 **Verification:** all four changed files were fetched back from the feature branch and their updated contents/SHAs confirmed. Python tests were not run; no test-pass claim is made.
 
-**Current branch comparison:** 15 commits ahead of `main`, 1 behind, diverged; 11 changed files reported by GitHub compare. Do not merge/rebase without explicit Founder approval.
+**Branch comparison at source/test verification (before this summary update):** 15 commits ahead of `main`, 1 behind, diverged; 11 changed files reported by GitHub compare. The summary update itself adds another commit. Do not merge/rebase without explicit Founder approval.
 
 **Final status:** Signal intake and temporal packaging code are implemented on this feature branch. Source-level integrity review has corrected false sequence grouping. All runtime tests, local CLI, and governance guard remain NOT YET VERIFIED. No real dataset download/rights approval, training, physical validation, hardware adoption, merge, deployment, or GitHub Actions execution has occurred.
