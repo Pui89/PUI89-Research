@@ -1,3 +1,6 @@
+- [Q1 Experiment Config Validator](tools/validate_q1_experiment_configs.py) — dependency-free, fail-closed structural check of all 12 YAML specifications against the canonical registry and labeling/evidence policies.
+- [Q1 Portfolio Fast-Track Runner](research_tools/run_q1_portfolio.py) — local CPU-only orchestrator for governance, dossier/config preflight, 72-workstream planning/screening and five-seed synthetic-only execution. No GitHub Actions or paid compute is started.
+
 **Engineering standard:** [PUI89 AI-First Engineering Adoption Profile](docs/PUI89_AI_FIRST_ENGINEERING_ADOPTION_V1_2026-12-20.md)
 
 - [PUI89 Integrated 12-Topic Synthetic Baseline](research_tools/integrated_synthetic_baseline.py) — schema-aligned, leakage-aware nearest-centroid baseline for the canonical integrated generator; UNKNOWN labels remain excluded and model fitting requires explicit SYNTHETIC_ONLY acknowledgement.
