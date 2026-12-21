@@ -51,6 +51,7 @@ class Section1SensorExperimentTests(unittest.TestCase):
         self.assertEqual(analysis["analysis"]["V02"]["candidate_modalities"]["FMCW_MMWAVE_RADAR"]["status"],
                          "PROXY_RULE_EVALUATED")
         self.assertIn("mae", analysis["analysis"]["N01"]["candidate_modalities"]["UWB"])
+        self.assertIn("mae", analysis["analysis"]["M01"]["candidate_modalities"]["FMCW_MMWAVE_RADAR"])
 
     def test_invalid_inputs_rejected(self):
         with self.assertRaises(ValueError):
