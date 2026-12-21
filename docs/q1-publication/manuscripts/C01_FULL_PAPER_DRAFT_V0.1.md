@@ -24,7 +24,7 @@
 
 ## 1. Introduction
 
-See dossier.
+Can deterministic appearance features classify four operational external-appearance groups under controlled imaging variation and held-out object/appearance conditions?
 
 The research is scoped to the following boundary: See dossier.
 
@@ -42,7 +42,7 @@ The claimed research gap is **not yet established**. A claim-level literature an
 
 ### 1.2 Research questions and hypotheses
 
-**Research question:** See dossier.
+**Research question:** Can deterministic appearance features classify four operational external-appearance groups under controlled imaging variation and held-out object/appearance conditions?
 
 - **H0:** The proposed appearance representation does not improve held-out-group macro-F1 over the strongest prespecified classical baseline.
 - **H1:** The proposed representation improves held-out-group macro-F1 over that baseline without unacceptable calibration or abstention degradation.
