@@ -24,7 +24,7 @@
 
 ## 1. Introduction
 
-See dossier.
+Can visible coconut targets be localized in 3D with calibrated uncertainty under occlusion and multi-view changes?
 
 The research is scoped to the following boundary: See dossier.
 
@@ -42,7 +42,7 @@ The claimed research gap is **not yet established**. A claim-level literature an
 
 ### 1.2 Research questions and hypotheses
 
-**Research question:** See dossier.
+**Research question:** Can visible coconut targets be localized in 3D with calibrated uncertainty under occlusion and multi-view changes?
 
 - **H0:** The proposed estimator does not reduce 3D centre/range error or improve uncertainty coverage over geometry/RGB-D baselines on held-out scenes.
 - **H1:** The proposed estimator reduces 3D centre/range error and improves uncertainty coverage over the strongest fair baseline on held-out scenes.
