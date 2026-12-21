@@ -223,3 +223,9 @@ python -m pui89_core.section1_experiment_plan --portfolio-dir artifacts/section1
 ```
 
 **Evidence status:** source, tests and documentation committed and fetched back from GitHub. Runtime tests and local artifact generation remain NOT YET VERIFIED. This is experiment planning and integrity auditing, not Q1 results.
+
+### 15.1 Integrity audit hardening
+
+The experiment-plan compiler's portfolio audit was strengthened to re-run structural and topic-specific semantic validation against the JSONL records; compare product identity and protocol snapshots with the canonical registry; require explicit no-human-annotation/no-manual-correction/no-pseudo-label/no-AI-ground-truth policy flags; verify partition counts and recompute the frozen dataset fingerprint. A canonical newline encoding defect in the fingerprint recomputation was corrected. Source was fetched back from GitHub after the correction.
+
+Runtime tests remain NOT YET VERIFIED. The audit code and tests have been committed, but no Python execution or experiment results are claimed.
