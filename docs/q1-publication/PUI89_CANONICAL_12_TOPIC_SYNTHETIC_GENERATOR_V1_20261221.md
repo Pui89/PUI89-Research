@@ -1,8 +1,8 @@
-# Section 1 — Twelve-topic Synthetic Generator v1
+# PUI89 Canonical 12 Research Topics — Synthetic Data Generator v1
 
 **Status: IMPLEMENTED in source; execution and tests NOT YET VERIFIED.**
 
-The generator creates independent synthetic records for the canonical topics C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02. It uses only the Python standard library and PUI89-authored analytic scenario rules. No third-party datasets, real personal data, human annotations or AI pseudo-labels are used.
+The generator creates independent synthetic records for the canonical research topics C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02, using the exact topic identities and research questions defined in the [PUI89 Twelve-Topic Q1 Research Portfolio & Academic Collaboration Framework](PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md). It uses only the Python standard library and PUI89-authored analytic scenario rules. No third-party datasets, real personal data, human annotations or AI pseudo-labels are used.
 
 ## Design
 

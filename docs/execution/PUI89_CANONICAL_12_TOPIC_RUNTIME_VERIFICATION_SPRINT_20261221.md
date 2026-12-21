@@ -1,11 +1,11 @@
-# Section 1 Runtime Verification Sprint — 21 December 2026
+# PUI89 Canonical 12 Research Topics — Runtime Verification Sprint (21 December 2026)
 
-**Implementation status:** test coverage expanded on branch `execution/section1-runtime-evidence-20261221`.
-**Runtime status:** NOT YET VERIFIED. No test result or generated dataset is claimed by this commit.
+**Implementation status:** test coverage expanded on the execution branch.
+**Runtime status:** NOT YET VERIFIED. No test result or generated dataset is claimed by this document.
 
 ## Scope
 
-This sprint builds on the existing Section 1 synthetic-only generator v1. It does not replace the generator or alter the canonical 12 topics, synthetic-only policy, or automatic-ground-truth policy.
+This sprint builds on the existing canonical 12-topic synthetic-only generator v1. It does not replace the generator or alter the canonical research topics, synthetic-only policy, or automatic-ground-truth policy.
 
 The expanded unit suite checks:
 - all 12 topics produce records with finite numeric features;
@@ -21,7 +21,7 @@ Run from the repository root using Python 3 standard library only:
 
 ```bash
 python -m unittest research_tools.test_generate_synthetic_12topic_v1 -v
-python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89 --workers 12 --out build/section1/synthetic
+python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89 --workers 12 --out build/synthetic/12-topic
 ```
 
 Then independently inspect the artifacts:
@@ -30,7 +30,7 @@ Then independently inspect the artifacts:
 python -m unittest discover -s research_tools -p 'test_generate_synthetic_12topic_v1.py' -v
 ```
 
-Expected generator output at `build/section1/synthetic/`:
+Expected generator output at `build/synthetic/12-topic/`:
 - 12 topic JSONL files;
 - 12 topic manifest JSON files;
 - one portfolio manifest JSON file;
