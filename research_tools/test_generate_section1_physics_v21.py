@@ -5,9 +5,11 @@ import unittest
 from pathlib import Path
 
 try:
-    from .generate_section1_physics_v21 import TOPICS, run, _trajectory, _label, _maps\n    from .generate_section1_multimodal_v2 import pixel_scene
+    from .generate_section1_physics_v21 import TOPICS, run, _trajectory, _label, _maps
+    from .generate_section1_multimodal_v2 import pixel_scene
 except ImportError:
-    from generate_section1_physics_v21 import TOPICS, run, _trajectory, _label, _maps\n    from generate_section1_multimodal_v2 import pixel_scene
+    from generate_section1_physics_v21 import TOPICS, run, _trajectory, _label, _maps
+    from generate_section1_multimodal_v2 import pixel_scene
 
 class PhysicsV21Tests(unittest.TestCase):
     def test_all_topics_create_aligned_modalities(self):
@@ -68,7 +70,7 @@ class PhysicsV21Tests(unittest.TestCase):
     def test_h02_leak_visual_and_mask_are_coherent(self):
         state={"leak_present":True,"obstacle":False,"sensor_fault":False,
                "person_x":145,"person_y":45}
-        rgb=_pixel_scene("H02",state,0,1,89)
+        rgb=pixel_scene("H02",state,0,1,89)
         mask,depth=_maps("H02",state,0,1)
         x,y=60,100
         rgb_offset=(y*192+x)*3
