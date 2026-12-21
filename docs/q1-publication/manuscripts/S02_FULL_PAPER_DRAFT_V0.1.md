@@ -1,4 +1,4 @@
-# # S02 — Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies
+# Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** S02  
@@ -10,7 +10,7 @@
 
 ## Abstract
 
-**Background:** See dossier.
+**Background:** Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?
 
 **Objective:** To define and evaluate a reproducible, uncertainty-aware method for the stated task using synthetic scenarios with deterministic, traceable ground truth.
 
