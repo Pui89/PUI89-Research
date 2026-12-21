@@ -91,9 +91,12 @@ def _measure(modality: str, state: dict[str, Any], topic: str,
             target = state["tagged_item_range_m"]
         elif topic == "V02":
             target = state["hazard_range_m"]
+        elif topic == "M01":
+            target = state["water_surface_range_m"]
+        elif topic == "C02":
+            target = state["target_range_m"]
         else:
-            target = state.get("obstacle_range_m", state.get("target_range_m",
-                     state.get("water_surface_range_m", 2.0)))
+            target = state["obstacle_range_m"]
         noise = rng.gauss(0, noise_scale * (0.02 if modality != "FMCW_MMWAVE_RADAR" else 0.05))
         if modality == "FMCW_MMWAVE_RADAR":
             return {"range_m": round(_clip(target + noise, 0.05, 100), 5),
