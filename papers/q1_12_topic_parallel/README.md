@@ -38,3 +38,13 @@ The implementation-aligned generator and Shared AI Core registry do not currentl
 ## Evidence boundary
 
 The current repository has a fast-track runner and synthetic topic generators, but this manuscript-pack change does not execute them. No training, experimental result, physical calibration, field validation, product safety claim or journal submission is asserted. Synthetic-only results must be labelled as such.
+
+
+## Expanded manuscript programme artifacts
+
+- [Cross-paper experimental protocol](EXPERIMENTAL_PROTOCOL.md)
+- [Preliminary literature review matrix](LITERATURE_REVIEW_MATRIX.md)
+- [Canonical scope reconciliation audit](SCOPE_RECONCILIATION.md)
+- [Portfolio evidence status](PORTFOLIO_STATUS.md)
+
+All 12 manuscript files have topic-specific methods supplements. These are proposed methods and literature positioning, not completed experiments. See PORTFOLIO_STATUS for evidence boundaries.
