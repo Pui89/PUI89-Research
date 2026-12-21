@@ -16,7 +16,7 @@ The generator creates independent synthetic records for the canonical topics C01
 ## Run
 
 ```bash
-python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89
+python research_tools/generate_synthetic_12topic_v1.py --n 1000 --seed 89 --workers 12
 python -m unittest discover -s research_tools -p 'test_generate_synthetic_12topic_v1.py' -v
 ```
 
