@@ -69,7 +69,7 @@ def validate_config(topic_id: str, text: str,
 
     for flag in REQUIRED_FALSE_FLAGS:
         # Ground-truth policy keys are nested exactly one level below ground_truth.
-        if not re.search(r"^      " + re.escape(flag) + r":\s*false\s*(?:#.*)?$",
+        if not re.search(r"^    " + re.escape(flag) + r":\s*false\s*(?:#.*)?$",
                          text, re.MULTILINE):
             errors.append(f"{topic_id}: data.ground_truth.{flag} must be false")
     if scalar(text, 2, "strategy") != "GROUP_DISJOINT":
