@@ -229,3 +229,27 @@ python -m pui89_core.section1_experiment_plan --portfolio-dir artifacts/section1
 The experiment-plan compiler's portfolio audit was strengthened to re-run structural and topic-specific semantic validation against the JSONL records; compare product identity and protocol snapshots with the canonical registry; require explicit no-human-annotation/no-manual-correction/no-pseudo-label/no-AI-ground-truth policy flags; verify partition counts and recompute the frozen dataset fingerprint. A canonical newline encoding defect in the fingerprint recomputation was corrected. Source was fetched back from GitHub after the correction.
 
 Runtime tests remain NOT YET VERIFIED. The audit code and tests have been committed, but no Python execution or experiment results are claimed.
+
+## 16. Correlated temporal trajectories for AI NOMAD N01 and N02
+
+Implemented supplemental temporal sequence generation for the two topics with currently specified simulator dynamics:
+
+- N01 complete luggage-handling event trajectories include synchronized IMU acceleration, angular speed, contact and impulse observations, event onset/offset and frame-level event states.
+- N02 complete thermal trajectories include a lumped RC plant, healthy-reference trajectory, time-series temperature telemetry, fan command/power, integrated energy and injected sensor fault/stale abstention.
+- Every trajectory has a stable `record_id`, `sequence_id` and `trajectory_id`; frozen splits group complete trajectories, not frames.
+- The temporal portfolio writer creates topic JSONL, manifests, SHA-256 digests and frozen train/validation/test splits.
+- Regression tests cover deterministic generation, sequence shape, contact/impulse consistency, N02 fault abstention and trajectory-level split creation.
+
+Files:
+- `src/pui89_core/section1_temporal_trajectories.py`
+- `tests/test_section1_temporal_trajectories.py`
+- `docs/q1-publication/PUI89_SECTION1_TEMPORAL_TRAJECTORY_GENERATOR_20261221.md`
+
+Run:
+
+```python
+from pui89_core.section1_temporal_trajectories import build_temporal_trajectory_portfolio
+build_temporal_trajectory_portfolio("artifacts/section1_trajectories", count=300, seed=89)
+```
+
+**Boundaries:** this temporal generator covers N01 and N02 only. The remaining ten topics remain independent-scene datasets; no artificial temporal continuity is asserted. Both models are simplified synthetic proxies, not physical suitcase or cooling-system validation. Runtime tests, actual generated files, training and performance results remain NOT YET VERIFIED.
