@@ -338,6 +338,12 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
     matrix = result.get("product_topic_matrix", {})
     if set(matrix) != expected_products or any(set(row) != set(TOPIC_PRODUCTS) for row in matrix.values()):
         errors.append("product_topic_matrix_shape_mismatch")
+    else:
+        for product in expected_products:
+            for topic, owner in TOPIC_PRODUCTS.items():
+                expected_cell = "OWNER" if owner == product else "NOT_ASSIGNED"
+                if matrix[product].get(topic) != expected_cell:
+                    errors.append(f"{product}:{topic}:matrix_owner_cell_mismatch")
     for topic, exp in topics.items():
         if exp.get("product") != TOPIC_PRODUCTS.get(topic):
             errors.append(f"{topic}:product_owner_mismatch")
@@ -363,6 +369,8 @@ def audit_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                     errors.append(f"{topic}:{modality}:channel_schema_mismatch")
     return {"status": "PASS" if not errors else "FAIL",
             "products_checked": len(products), "topics_checked": len(topics),
+            "matrix_cells_checked": sum(len(row) for row in matrix.values()),
+            "canonical_topic_assignments_checked": len(topics),
             "records_checked": sum(len(x.get("records", [])) for x in topics.values()),
             "errors": errors,
             "scope": "Schema, deterministic GT provenance, candidate coverage and policy checks only."}
