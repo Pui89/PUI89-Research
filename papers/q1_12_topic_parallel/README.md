@@ -38,3 +38,16 @@ The implementation-aligned generator and Shared AI Core registry do not currentl
 ## Evidence boundary
 
 The current repository has a fast-track runner and synthetic topic generators, but this manuscript-pack change does not execute them. No training, experimental result, physical calibration, field validation, product safety claim or journal submission is asserted. Synthetic-only results must be labelled as such.
+
+
+## Manuscript expansion update (2026-12-21)
+
+Each of the 12 topic drafts now includes a topic-specific formalization or signal model, falsifiable hypotheses, experiment matrix, baseline/ablation plan and selected related-work references with DOI links. A shared experimental protocol is available in [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md). These additions are proposed methods and literature positioning; they are not executed results.
+
+### Scope and evidence caveats
+
+- C01 is explicitly observable appearance grouping, not biological maturity classification.
+- Several registry/generator mismatches remain unresolved and are HOLD before title freeze: C01, S02, H02, N01 and M02; H01, S01 and V02 need tighter scope wording.
+- Some current generators emit structured feature vectors rather than raw images or full continuous sensor waveforms. Manuscripts must not imply image-CNN or continuous-signal experiments unless the generator is extended and actually run.
+- Reference lists are preliminary, not exhaustive. Verify complete author metadata, page ranges, DOI resolution and relevance during final literature review.
+- Results sections remain empty until the local CPU execution, audits, baselines, ablations and robustness tests are completed and independently reproduced.
