@@ -1,4 +1,4 @@
-# # C02 — Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
+# Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
 **Topic:** C02  
@@ -10,7 +10,7 @@
 
 ## Abstract
 
-**Background:** See dossier.
+**Background:** Can visible coconut targets be localized in 3D with calibrated uncertainty under occlusion and multi-view changes?
 
 **Objective:** To define and evaluate a reproducible, uncertainty-aware method for the stated task using synthetic scenarios with deterministic, traceable ground truth.
 
