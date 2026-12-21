@@ -75,8 +75,9 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
     support_margin = max(0.05, 0.8 - terrain_slope / 60.0 - terrain_roughness * 0.25)
     stability_anomaly = bool(index % 5 == 0)
     sensor_fault = bool(index % 7 == 0)
-    home_hazard_type = ("water", "smoke", "electrical")[index % 3] if present else "none"
-    water_present = bool(present and home_hazard_type == "water")
+    home_hazard_present = bool(index % 4 != 0)
+    home_hazard_type = ("water", "smoke", "electrical")[index % 3] if home_hazard_present else "none"
+    water_present = bool(home_hazard_present and home_hazard_type == "water")
     state = {
         "appearance_group": index % 4,
         "appearance_hue_deg": (index % 4) * 72.0 + rng.uniform(-4, 4),
@@ -92,7 +93,7 @@ def _scenario(topic: str, index: int, rng: random.Random) -> dict[str, Any]:
         "robot_anomaly_injected": fault,
         "occupancy_present": present, "room_zone": f"zone_{index % 3}",
         "water_present": water_present,
-        "home_hazard_present": present, "home_hazard_type": home_hazard_type,
+        "home_hazard_present": home_hazard_present, "home_hazard_type": home_hazard_type,
         "sensor_fault_injected": sensor_fault, "leak_location": f"sector_{index % 2}",
         "tagged_item_present": present, "tagged_item_zone": f"zone_{index % 3}",
         "handling_event": ("lift", "tilt", "roll", "set_down", "impact")[index % 5],
