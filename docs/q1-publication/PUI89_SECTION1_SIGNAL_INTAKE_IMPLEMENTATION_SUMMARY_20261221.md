@@ -142,3 +142,10 @@ Three additional files were added to this feature branch:
 **Important limitation:** current topic generator scenes are independently sampled single-sample scenes. The split utility correctly keeps any shared sequence_id together, but this does not create correlated trajectories. A future trajectory generator must assign one sequence_id to each complete trajectory before temporal learning experiments are valid.
 
 **Verification:** all three files were committed to the named feature branch. Runtime Python tests were not executed in this session; source-level commit presence is not a PASS. Model training, real-data rights approval, external validation, novelty clearance and physical validation remain NOT YET VERIFIED / HOLD. No GitHub Actions were run. No merge, rebase, deployment, procurement or hardware adoption was performed.
+
+
+## 11. Rapid prior-art discovery (21 December 2026)
+
+A preliminary web discovery scan was recorded in `docs/q1-publication/PUI89_SECTION1_RAPID_PRIOR_ART_SIGNAL_SCAN_20261221.md` (commit `688080c3cec7d5770e1b3b7e05e970eb7c30b93a`). It identifies direct prior-art pressure on generic coconut classification, fruit 3D reconstruction, quadruped traversability, Wi-Fi occupancy, thermal RC/fan control, road/flood perception and asynchronous probabilistic vehicle fusion. It also records targeted search gaps for H02, N01 and M02.
+
+This is not a systematic review or novelty clearance. G1 remains HOLD for all 12 topics. The scan is intended to prevent weak novelty claims and prioritize claim-level literature/patent review. No publication readiness is claimed.
