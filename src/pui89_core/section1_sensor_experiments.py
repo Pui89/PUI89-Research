@@ -27,7 +27,7 @@ TOPIC_CANDIDATES = {
     "N01": ("UWB",),
     "N02": (),
     "V01": ("FMCW_MMWAVE_RADAR",),
-    "V02": ("FMCW_MMWAVE_RADAR", "UWB"),
+    "V02": ("FMCW_MMWAVE_RADAR",),
     "M01": ("FMCW_MMWAVE_RADAR",),
     "M02": (),
 }
