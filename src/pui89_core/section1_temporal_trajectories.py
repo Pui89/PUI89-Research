@@ -79,6 +79,8 @@ def generate_n01_trajectory(seed: int, trajectory_index: int, *, steps: int = 12
         "topic_code": "N01",
         "product": TOPIC_PRODUCTS["N01"],
         "trajectory_id": _record_id("N01", seed, trajectory_index),
+        "record_id": _record_id("N01", seed, trajectory_index),
+        "sequence_id": _record_id("N01", seed, trajectory_index),
         "seed": seed,
         "data_class": "SYNTHETIC",
         "sample_period_s": dt_s,
@@ -166,6 +168,9 @@ def generate_n02_trajectory(seed: int, trajectory_index: int, *, steps: int = 18
         "topic_code": "N02",
         "product": TOPIC_PRODUCTS["N02"],
         "trajectory_id": _record_id("N02", seed, trajectory_index),
+        "record_id": _record_id("N02", seed, trajectory_index),
+        "sequence_id": _record_id("N02", seed, trajectory_index),
+        "time_s": [_round(i * dt_s, 5) for i in range(steps)],
         "seed": seed,
         "data_class": "SYNTHETIC",
         "sample_period_s": dt_s,
@@ -211,6 +216,8 @@ def generate_temporal_trajectories(topic_code: str, count: int = 100, seed: int 
         raise ValueError("count must be an integer between 3 and 100000")
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise ValueError("seed must be an integer")
+    if steps is not None and (not isinstance(steps, int) or isinstance(steps, bool) or steps < 3 or steps > 100000):
+        raise ValueError("steps must be an integer between 3 and 100000")
     output = []
     for index in range(count):
         if code == "N01":
@@ -259,7 +266,20 @@ def validate_temporal_trajectories(rows: list[dict[str, Any]]) -> dict[str, Any]
                      "fan_rpm", "fan_power_w")
             if any(not isinstance(inputs.get(k), list) or len(inputs[k]) != n for k in names):
                 errors.append(f"row_{i}:n02_series_length_mismatch")
+            times = row.get("time_s")
+            if not isinstance(times, list) or len(times) != n or any(times[j] <= times[j-1] for j in range(1, n)):
+                errors.append(f"row_{i}:n02_timestamps_invalid")
             gt = row.get("ground_truth", {})
+            if gt.get("status") == "KNOWN":
+                residual = gt.get("residual_observed_c")
+                if not isinstance(residual, list) or len(residual) != n:
+                    errors.append(f"row_{i}:n02_residual_series_length_mismatch")
+                else:
+                    observed = inputs.get("temperature_telemetry_c", [])
+                    reference = inputs.get("healthy_reference_temperature_c", [])
+                    if any(t is None or abs(float(residual[j]) - (float(t) - float(reference[j]))) > 0.001
+                           for j, t in enumerate(observed)):
+                        errors.append(f"row_{i}:n02_residual_observation_consistency_error")
             if gt.get("status") == "UNKNOWN" and gt.get("degradation_state") is not None:
                 errors.append(f"row_{i}:n02_unknown_must_not_expose_degradation_label")
             if gt.get("status") == "KNOWN" and gt.get("degradation_state") not in {
@@ -308,4 +328,64 @@ def temporal_dataset_manifest(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "training_authorized": False,
         "experiments_executed": False,
         "physical_validation_completed": False,
+    }
+
+
+
+def build_temporal_trajectory_portfolio(output_dir: str, *, count: int = 300,
+                                        seed: int = 89) -> dict[str, Any]:
+    """Write audited N01/N02 trajectories with frozen trajectory-level splits."""
+    from pathlib import Path
+    from .frozen_protocol import build_frozen_experiment_manifest
+
+    root = Path(output_dir)
+    root.mkdir(parents=True, exist_ok=True)
+    results: dict[str, Any] = {}
+    for code in TEMPORAL_TOPICS:
+        rows = generate_temporal_trajectories(code, count=count, seed=seed)
+        audit = validate_temporal_trajectories(rows)
+        if audit["status"] != "PASS":
+            raise ValueError(f"{code} trajectory audit failed: {audit['errors']}")
+        split = build_frozen_experiment_manifest(rows, seed=seed)
+        raw = canonical_temporal_jsonl(rows)
+        manifest = temporal_dataset_manifest(rows)
+        manifest["frozen_split"] = split
+        manifest["validation"] = audit
+        manifest["training_authorized"] = False
+        manifest["experiments_executed"] = False
+        folder = root / code
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "trajectories.jsonl").write_bytes(raw)
+        manifest_raw = (json.dumps(manifest, sort_keys=True, indent=2,
+                                   ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+        (folder / "manifest.json").write_bytes(manifest_raw)
+        results[code] = {
+            "trajectory_count": len(rows),
+            "frame_count_total": manifest["frame_count_total"],
+            "dataset_sha256": manifest["dataset_sha256"],
+            "records_sha256": hashlib.sha256(raw).hexdigest(),
+            "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+            "split_leakage_check": split["split_leakage_check"],
+        }
+    portfolio = {
+        "schema_version": "pui89.section1.temporal_portfolio.v1",
+        "seed": seed,
+        "trajectory_count_per_topic": count,
+        "topics": results,
+        "topic_count": len(results),
+        "training_authorized": False,
+        "experiments_executed": False,
+        "physical_validation_completed": False,
+    }
+    raw = (json.dumps(portfolio, sort_keys=True, indent=2,
+                      ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    (root / "temporal_portfolio_manifest.json").write_bytes(raw)
+    return {
+        "status": "PASS",
+        "topic_count": len(results),
+        "trajectory_count_per_topic": count,
+        "portfolio_manifest_sha256": hashlib.sha256(raw).hexdigest(),
+        "topics": results,
+        "training_authorized": False,
+        "experiments_executed": False,
     }
