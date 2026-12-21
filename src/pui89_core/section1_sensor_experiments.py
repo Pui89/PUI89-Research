@@ -503,13 +503,27 @@ def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
                 tn = sum((not a) and (not p) for a, p in pairs)
                 fp = sum((not a) and p for a, p in pairs)
                 fn = sum(a and (not p) for a, p in pairs)
+                precision = tp / (tp + fp) if tp + fp else 0.0
+                recall = tp / (tp + fn) if tp + fn else 0.0
+                specificity = tn / (tn + fp) if tn + fp else 0.0
+                f1 = (2 * precision * recall / (precision + recall)
+                      if precision + recall else 0.0)
                 item.update({
                     "evaluated_count": len(pairs),
+                    "positive_support": tp + fn,
+                    "negative_support": tn + fp,
+                    "true_positive_count": tp,
+                    "true_negative_count": tn,
                     "accuracy": (tp + tn) / len(pairs),
-                    "precision": tp / (tp + fp) if tp + fp else 0.0,
-                    "recall": tp / (tp + fn) if tp + fn else 0.0,
+                    "balanced_accuracy": (recall + specificity) / 2,
+                    "precision": precision,
+                    "recall": recall,
+                    "specificity": specificity,
+                    "f1_score": f1,
                     "false_negative_rate": fn / (fn + tp) if fn + tp else 0.0,
+                    "false_positive_rate": fp / (fp + tn) if fp + tn else 0.0,
                     "false_positive_count": fp, "false_negative_count": fn,
+                    "confusion_matrix": {"tp": tp, "tn": tn, "fp": fp, "fn": fn},
                 })
             if absolute_errors:
                 item.update({
