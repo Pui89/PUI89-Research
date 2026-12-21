@@ -24,7 +24,7 @@
 
 ## 1. Introduction
 
-See dossier.
+Can occupancy be estimated without identity recognition or persistent cross-session identifiers?
 
 The research is scoped to the following boundary: See dossier.
 
@@ -42,7 +42,7 @@ The claimed research gap is **not yet established**. A claim-level literature an
 
 ### 1.2 Research questions and hypotheses
 
-**Research question:** See dossier.
+**Research question:** Can occupancy be estimated without identity recognition or persistent cross-session identifiers?
 
 - **H0:** The proposed privacy-preserving representation does not improve occupancy/count error over geometric occupancy baselines on held-out room layouts.
 - **H1:** It improves occupancy/count estimation on held-out layouts while passing predefined identity-leakage and cross-session non-linkability tests.
