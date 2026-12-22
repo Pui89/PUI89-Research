@@ -27,3 +27,8 @@
 
 ## Current maturity
 All 12 dossiers/configs are DOCUMENTED specifications. Generator execution, dataset creation, rights approval, model admission, training, benchmarking, independent verification, physical validation and publication readiness remain NOT YET VERIFIED.
+
+
+## PUI89 360° Engineering integration
+
+The [PUI89 360° Engineering Standard](../../PUI89_360_DEGREE_ENGINEERING_STANDARD_V1_2026-12-22.md) adds a lifecycle-wide, non-regression engineering layer to the six products and overlays relevant tests onto the same twelve canonical topics. Each of the 12 dossiers now includes a topic-specific 360° experiment overlay. No thirteenth topic is created. All overlays are PROPOSED / NOT RUN until executable test evidence is recorded. Safety, cybersecurity, privacy and reliability are hard gates; efficiency improvements cannot compensate for degraded task quality or failed hard constraints.
