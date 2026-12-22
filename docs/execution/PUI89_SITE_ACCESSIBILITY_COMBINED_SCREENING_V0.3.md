@@ -23,6 +23,10 @@ Only pass the CRS flag after checking the DEM metadata independently. GeoJSON ro
 - Known-cell fraction.
 - Explicit integration limits and next evidence requirements.
 
+## Test evidence
+
+A local isolated working copy reconstructed from the branch source files was exercised with 17 synthetic unit/CLI checks: **17 passed, 0 failed**. This is local verification, not a GitHub Actions run or independent review. The test report is [PUI89_SITE_ACCESSIBILITY_TEST_REPORT_V0.3.md](PUI89_SITE_ACCESSIBILITY_TEST_REPORT_V0.3.md).
+
 ## Evidence and safety boundary
 
 This is **SCREENING_ONLY**. Straight-line road proximity is not network travel distance, legal access or road passability. DEM slope is not a vehicle/robot capability model. No coordinate transformation, spatial overlay, DEM footprint check, routing, flood/soil/vegetation assessment or field validation is performed. The tool does not produce a single accessibility score or deployment recommendation. Do not use it as an operational safety decision.
