@@ -9,10 +9,33 @@ import json
 from pathlib import Path
 
 from research_tools.site_accessibility_gis import analyse as analyze_roads
-from research_tools.dem_slope import analyze_dem, slope_class
+from research_tools.dem_slope import analyze_dem
+
+PRODUCT_PROFILES = {
+    "general": {
+        "name": "General site screening",
+        "focus": "Initial mapped road proximity and DEM slope context.",
+        "additional_evidence": ["Site boundary and intended operating area.", "Ground truth for access and terrain conditions."],
+    },
+    "coconut_harvest_ai": {
+        "name": "Coconut Harvest AI",
+        "focus": "Orchard and machine approach accessibility.",
+        "additional_evidence": ["Orchard row spacing and headland turning area.", "Machine footprint, ground bearing capacity and local grade.", "Ditches, drainage, wet ground, obstacles and seasonal access.", "Verified machine operating envelope and field trials."],
+    },
+    "sentinel": {
+        "name": "PUI89 Sentinel",
+        "focus": "Quadruped robot deployment terrain context.",
+        "additional_evidence": ["Local roughness, steps, loose surfaces and obstacle geometry.", "Water depth, temperature, vibration and communications conditions.", "Robot footprint, stability envelope, payload and battery limits.", "Instrumented field trials across representative terrain."],
+    },
+    "global_suv": {
+        "name": "PUI89 AI Global SUV",
+        "focus": "Vehicle route and site approach context.",
+        "additional_evidence": ["Connected drivable road network, road width and surface condition.", "Gradient, turning radius, bridge/load limits and legal restrictions.", "Flood depth, water flow, clearance and seasonal closures.", "Vehicle-specific limits and controlled route validation."],
+    },
+}
 
 
-def build_site_report(geojson_path, dem_path, *, projected_metric_crs_confirmed=False):
+def build_site_report(geojson_path, dem_path, *, projected_metric_crs_confirmed=False, product="general"):
     if not projected_metric_crs_confirmed:
         raise ValueError(
             "Confirm the DEM uses a projected CRS with metre units before running combined screening."
