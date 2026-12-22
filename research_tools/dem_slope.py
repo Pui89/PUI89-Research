@@ -20,14 +20,16 @@ def read_ascii_grid(path):
     i = 0
     keys = {"ncols", "nrows", "cellsize", "xllcorner", "yllcorner",
             "xllcenter", "yllcenter", "nodata_value"}
-    while i < len(lines) and not {"ncols", "nrows", "cellsize"} <= header.keys():
+    while i < len(lines):
         parts = lines[i].split()
-        i += 1
         if len(parts) >= 2 and parts[0].lower() in keys:
             try:
                 header[parts[0].lower()] = float(parts[1])
             except ValueError as exc:
                 raise GridError(f"Invalid numeric header value: {parts[0]}") from exc
+            i += 1
+        else:
+            break
     if not {"ncols", "nrows", "cellsize"} <= header.keys():
         raise GridError("Missing ncols, nrows or cellsize.")
     if not ({"xllcorner", "xllcenter"} & header.keys()) or not (
