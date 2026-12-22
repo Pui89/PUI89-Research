@@ -108,3 +108,19 @@
 ## Review decision
 
 **No topic is novelty-cleared by this register.** C01, C02, S01, S02, H01, H02, V01, V02, M01 and M02 require narrower claim-level differentiation against identified prior work. N01 and N02 remain HOLD. All 12 require further systematic searches and a documented closest-work table before journal submission.
+
+
+## Cross-topic evaluation and synthetic-data benchmark sources (added 2026-12-22)
+
+- **Dong et al. (2024).** *MultiOOD: Scaling Out-of-Distribution Detection for Multiple Modalities.* NeurIPS 2024. https://papers.nips.cc/paper_files/paper/2024/file/e969483cbae5a24df038fb5847f5b8b0-Paper-Conference.pdf
+  - **Relevance:** Multimodal OOD benchmark and modality discrepancy/outlier synthesis. Supports explicit modality-shift and OOD testing; also means generic multimodal OOD detection is not a novel contribution by itself.
+- **Liao et al. (2025).** *Benchmarking Multi-modal Semantic Segmentation under Sensor Failures: Missing and Noisy Modality Robustness.* CVPR Workshops 2025. https://www.openaccess.thecvf.com/content/CVPR2025W/TMM-OpenWorld/papers/Liao_Benchmarking_Multi-modal_Semantic_Segmentation_under_Sensor_Failures_Missing_and_Noisy_CVPRW_2025_paper.pdf
+  - **Relevance:** Explicit entire/random missing-modality and noisy-modality tests. Apply the same distinction to H02/V02 and relevant multimodal topics; do not claim novelty for simple sensor-dropout evaluation.
+- **Ge et al. (2024).** *BEHAVIOR Vision Suite: Customizable Dataset Generation via Simulation.* CVPR 2024. https://openaccess.thecvf.com/content/CVPR2024/papers/Ge_BEHAVIOR_Vision_Suite_Customizable_Dataset_Generation_via_Simulation_CVPR_2024_paper.pdf
+  - **Relevance:** Configurable simulation across scene/object/camera parameters and controlled domain shift. Supports documenting controllable factors and simulation realism limits; simulation itself is not novel.
+- **Singh et al. (2024).** *Is Synthetic Data all We Need? Benchmarking the Robustness of Models Trained with Synthetic Images.* CVPR Workshop 2024. https://openaccess.thecvf.com/content/CVPR2024W/SyntaGen/papers/Singh_Is_Synthetic_Data_all_We_Need_Benchmarking_the_Robustness_of_CVPRW_2024_paper.pdf
+  - **Relevance:** Reports synthetic-trained models' robustness trade-offs and sensitivity to real-world noise. Supports explicit synthetic-only claim boundaries and a separate physical transfer evaluation.
+- **Kahl et al. (2024).** *ValUES: A Framework for Systematic Validation of Uncertainty Estimation in Semantic Segmentation.* arXiv:2401.08501. https://arxiv.org/abs/2401.08501
+  - **Relevance:** Controlled ambiguity and shift, ablations, calibration, failure detection, OOD and risk-oriented uncertainty evaluation. Supports treating calibration/abstention as measured endpoints, not merely adding an uncertainty head.
+
+These sources inform evaluation design across the portfolio; they do not establish topic-specific novelty. Full author/venue/page/DOI metadata and the exact claim supported must be checked before submission.
