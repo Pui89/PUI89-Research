@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Embedded processor thermal modelling is established, including black-box methods applicable when processor implementation details are unavailable. RC thermal networks are also a well-established modelling abstraction. Thus a generic thermal model, temperature prediction or fan controller is not novel. A narrower candidate would require a demonstrable method to separate cooling-path degradation from ambient and workload shifts, using identifiable parameters and independently validated fault injections, then quantify energy/temperature trade-offs under constraints. The model must not transfer to the separate luggage product-design initiative without an explicit decision; this paper remains its own research workstream.
+
+**Gap status: HOLD.** Search specifically for fan degradation diagnosis, thermal resistance drift, embedded AI workloads, fan telemetry and constrained thermal control; source all thermal parameters and validate identifiability.
+
 ## 3. Problem formulation and mathematical model
 
 For thermal nodes T, use C dT/dt = P_work + P_loss − G(T−T_amb) − Q_fan(ω,T), where C is effective heat capacity, G conductance and ω fan speed. The observation is T_m=T+b_T+ε_T. A grey-box predictor yields residual r_T=T_m−T̂; degradation is an injected change in G or Q_fan response. Control minimizes E_fan subject to T_j≤T_max and slew/rate constraints. All parameters are symbolic or explicitly assumed until sourced/measured.
@@ -193,7 +199,9 @@ This manuscript specifies a bounded, testable, synthetic-first study of Thermal-
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Thermal analysis and modeling of embedded processors. (2010). *Computers & Electrical Engineering*, 36(1), 142–154. https://doi.org/10.1016/j.compeleceng.2009.07.001
 
 ## Submission checklist
 
