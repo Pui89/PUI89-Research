@@ -30,8 +30,8 @@ class TestDemSlope(unittest.TestCase):
         )
 
     def test_ascii_and_crs_gate(self):
-        raw = ("ncols 3\\nnrows 3\\nxllcorner 500000\\nyllcorner 1500000\\n"
-               "cellsize 10\\nNODATA_value -9999\\n1 2 3\\n1 2 3\\n1 2 3\\n")
+        raw = ("ncols 3\nnrows 3\nxllcorner 500000\nyllcorner 1500000\n"
+               "cellsize 10\nNODATA_value -9999\n1 2 3\n1 2 3\n1 2 3\n")
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "dem.asc"
             p.write_text(raw)
@@ -51,7 +51,7 @@ class TestDemSlope(unittest.TestCase):
             horn_slope_degrees([[1] * 3 for _ in range(3)], float("nan"))
 
     def test_rejects_non_numeric_grid(self):
-        raw = "ncols 3\\nnrows 3\\nxllcorner 0\\nyllcorner 0\\ncellsize 1\\n1 2 x\\n1 2 3\\n1 2 3\\n"
+        raw = "ncols 3\nnrows 3\nxllcorner 0\nyllcorner 0\ncellsize 1\n1 2 x\n1 2 3\n1 2 3\n"
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "bad.asc"
             p.write_text(raw)
@@ -59,7 +59,7 @@ class TestDemSlope(unittest.TestCase):
                 read_ascii_grid(p)
 
     def test_cli_requires_crs_confirmation(self):
-        raw = "ncols 3\\nnrows 3\\nxllcorner 0\\nyllcorner 0\\ncellsize 1\\n1 1 1\\n1 1 1\\n1 1 1\\n"
+        raw = "ncols 3\nnrows 3\nxllcorner 0\nyllcorner 0\ncellsize 1\n1 1 1\n1 1 1\n1 1 1\n"
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "dem.asc"
             p.write_text(raw)
@@ -71,7 +71,7 @@ class TestDemSlope(unittest.TestCase):
             self.assertIn("verify projected CRS", run.stderr)
 
     def test_cli_json_output(self):
-        raw = "ncols 3\\nnrows 3\\nxllcorner 0\\nyllcorner 0\\ncellsize 1\\n1 1 1\\n1 1 1\\n1 1 1\\n"
+        raw = "ncols 3\nnrows 3\nxllcorner 0\nyllcorner 0\ncellsize 1\n1 1 1\n1 1 1\n1 1 1\n"
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "dem.asc"
             out = Path(d) / "result.json"
