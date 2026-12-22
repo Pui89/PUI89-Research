@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Residential occupancy estimation with multimodal fusion is established, including environmental, image and acoustic modalities and transfer evaluation across multiple houses. Physics-based PIR sensor fault diagnosis is also established. The candidate gap must therefore be more precise than camera-free occupancy detection: a privacy threat model with no identity-bearing representation, bounded transient retention, anonymous occupancy state/count, sensor-fault robustness and calibrated abstention. A rigorous paper must define what information is retained, for how long, what an adversary can infer, and how privacy leakage is measured. 'Identity-free' is a design constraint, not proof of anonymity.
+
+**Gap status: NOT CLEARED.** Add privacy attack models, data minimisation analysis and fair multimodal occupancy baselines.
+
 ## 3. Problem formulation and mathematical model
 
 Let n_t be the number of anonymous occupants in a room and y_i,t=h_i(s_t)+ε_i,t be transient PIR, doorway, pressure or non-identifying environmental observations. Estimate p(n_t|y_1:t) with a bounded temporal window. The data pipeline discards raw identity-bearing content by design; no face or voice identity representation is admitted. Privacy exposure is measured as retained fields, duration and re-identification attack surface.
@@ -193,7 +199,10 @@ This manuscript specifies a bounded, testable, synthetic-first study of Privacy-
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Tan, S. Y., Jacoby, M., Saha, H., Florita, A., Henze, G., & Sarkar, S. (2022). Multimodal sensor fusion framework for residential building occupancy detection. *Energy and Buildings*, 258, 111828. https://doi.org/10.1016/j.enbuild.2021.111828
+- Kashinath, A., Mohan, S., Nambi, A., & Marathe, S. (2021). PIRMedic: A Physics-based Fault Diagnosis for Passive Infra-Red (PIR) Sensors. *ACM BuildSys 2021*. https://www.microsoft.com/en-us/research/publication/pirmedic-a-physics-based-fault-diagnosis-for-passive-infra-red-pir-sensors/
 
 ## Submission checklist
 
