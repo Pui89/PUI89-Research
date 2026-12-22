@@ -257,3 +257,17 @@ Partition by complete independent groups (scene/object/trajectory/room/run as ap
 
 ### 13.7 Results and claim gate
 All result cells remain **NOT RUN** until raw outputs, manifests and analysis scripts exist. Synthetic performance supports only claims within the declared simulator envelope. Any claim about physical-world effectiveness requires separately approved real data or physical experiments and an explicit transfer evaluation. A topic remains HOLD if closest-work differentiation, rights, patent review (where relevant), or independent reproduction is unresolved.
+
+
+## 13. Topic-specific executable protocol (v0.2)
+
+**Status: SPECIFIED — NOT EXECUTED.** The shared protocol, statistical controls and integrity gates are in [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md).
+
+- **Experimental unit:** Rigid-body luggage handling episode.
+- **Controlled factors:** Carry/roll/lift/tilt/place/impact states, wheel/handle configuration, surface, speed, orientation, sensor mounting, sampling rate, bias/noise and vibration.
+- **Deterministic ground truth:** Rigid-body pose/velocity/angular rate/contact and event state from simulator kinematics/physics; no human activity labels or pseudo-labels.
+- **Prespecified primary endpoints:** Event macro-F1, segment-boundary tolerance, event-time error, sequence edit distance, false events/hour and calibration/UNKNOWN.
+- **Baseline set:** Threshold state machine; IMU features+SVM; change-point segmentation; IMU temporal model; proposed physics-constrained sequence model.
+- **Ablations and OOD:** Remove gravity compensation/angular rate/contact/temporal constraints; hold out luggage geometry, payload, wheel/handle setup, floor and mounting. Novelty/patent gate remains HOLD.
+
+Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
