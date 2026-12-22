@@ -51,6 +51,10 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+A 2025 study already estimates urban flood depth by projecting LiDAR DEM into calibrated surveillance imagery; a vehicle flood-risk patent also exists. Do not claim generic camera flood-depth or vehicle flood-risk novelty. Candidate distinction is dynamic rider-mounted viewpoint and two-wheel-specific road geometry, if it adds measurable value beyond stationary-camera methods. If no defensible difference survives review, merge or retire rather than split a contribution artificially. **Novelty NOT CLEARED; patent review required.**
+
 ## 3. Problem formulation and mathematical model
 
 Let z_r(x) be road elevation and z_w(x) water-surface elevation in a shared datum; local depth d_w(x)=z_w(x)−z_r(x). Calibrated camera rays r(λ)=C+λK⁻¹ũ intersect road and water surfaces under declared geometry. Propagate pose/surface uncertainty to d_w; image appearance alone is not metric depth.
@@ -193,7 +197,10 @@ This manuscript specifies a bounded, testable, synthetic-first study of Rider-Vi
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+Verified literature seeds checked during the initial search; not an exhaustive bibliography. Verify complete metadata and claim support before submission.
+
+- Zamanizadeh et al. (2025). *Environmental Modelling & Software*, 192, 106572. https://doi.org/10.1016/j.envsoft.2025.106572
+- US Patent Application US20250033658A1. https://patents.google.com/patent/US20250033658A1/en
 
 ## Submission checklist
 
