@@ -73,3 +73,8 @@ This profile records the rollout requirements; it does not assert that code has 
 ## 9. Change control
 
 Use a feature branch and Draft Pull Request. Do not merge, deploy, publish, spend money or activate a physical system without the required explicit approval. The canonical registries and existing gates remain authoritative.
+
+
+## 10. PUI89 360° Engineering lifecycle integration
+
+This adoption profile is supplemented by [PUI89 360° Engineering](PUI89_360_DEGREE_ENGINEERING_STANDARD_V1_2026-12-22.md), which governs the full product lifecycle across all six products. AI-assisted development and optimization must preserve primary task quality and satisfy the non-regression contract. Safety, cybersecurity, privacy and reliability are hard gates; energy, latency or cost improvements cannot compensate for a failed hard gate. Product-specific experiment overlays are maintained in the existing twelve canonical research dossiers. This link documents the policy only; adoption and validation remain NOT YET VERIFIED.
