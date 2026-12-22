@@ -3,6 +3,9 @@
 
 - [Zero-cost GeoJSON road-proximity screening prototype](research_tools/site_accessibility_gis.py) and [unit tests](research_tools/test_site_accessibility_gis.py).
 - [MVP specification, run instructions and evidence limits](docs/execution/PUI89_SITE_ACCESSIBILITY_GIS_MVP_20261222.md). **Code committed; GIS-data testing and field validation remain pending.**
+
+- [Combined road + DEM screening runner](research_tools/site_accessibility_report.py) and [tests](research_tools/test_site_accessibility_report.py) — produces one JSON report from GeoJSON road proximity and DEM slope summaries; spatial overlay and passability remain explicitly unverified.
+- [Combined screening v0.3 guide](docs/execution/PUI89_SITE_ACCESSIBILITY_COMBINED_SCREENING_V0.3.md) and [synthetic road fixture](examples/synthetic_site_roads.geojson). **Implementation and local synthetic tests: 17 PASS; no real GIS dataset or field validation.**
 \n- [Canonical 12-Topic Technical Implementation Blueprint](docs/q1-publication/PUI89_12_TOPIC_TECHNICAL_IMPLEMENTATION_BLUEPRINT_20261221.md) — implementation map for C01–M02, existing generator/GT modules, dataset contracts, parallel execution and evidence gates; source/test execution is explicitly not claimed.
 - [Q1 Experiment Config Validator](tools/validate_q1_experiment_configs.py) — dependency-free, fail-closed structural check of all 12 YAML specifications against the canonical registry and labeling/evidence policies.
 - [Q1 Portfolio Fast-Track Runner](research_tools/run_q1_portfolio.py) — local CPU-only orchestrator for governance, dossier/config preflight, 72-workstream planning/screening and five-seed synthetic-only execution. No GitHub Actions or paid compute is started.
