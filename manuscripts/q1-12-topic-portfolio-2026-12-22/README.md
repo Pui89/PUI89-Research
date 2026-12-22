@@ -19,6 +19,11 @@
 | M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | [M01 manuscript](./M01_manuscript_v0.1.md) |
 | M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | [M02 manuscript](./M02_manuscript_v0.1.md) |
 
+## Literature review upgrade — 2026-12-22
+A preliminary source-checked literature review and references have now been inserted into all 12 manuscripts. The shared [Literature Evidence Register](./LITERATURE_EVIDENCE_REGISTER_v0.1.md) records the verified seed sources, implications for novelty, and remaining topic-specific review gaps. These are seed references, not a completed systematic review.
+
+**Updated novelty decisions:** C01/C02/S01/S02/H01/H02/V01/V02/M01/M02 = NOT CLEARED; S02 = HIGH OVERLAP; N01/N02 = HOLD. V01/M01 require patent claim review. Do not describe any paper as novelty-cleared or ready to submit.
+
 ## What is included in every manuscript
 Abstract; introduction and hypotheses; related-work/novelty framework; mathematical formulation; sensor observation model; synthetic data and deterministic automatic ground truth; method and fair baselines; ablations and negative controls; group-disjoint experimental design; OOD/robustness; uncertainty and UNKNOWN; statistical plan; results tables explicitly marked NOT RUN; discussion framework; limitations; reproducibility, ethics and declarations; reference and submission checklists.
 
