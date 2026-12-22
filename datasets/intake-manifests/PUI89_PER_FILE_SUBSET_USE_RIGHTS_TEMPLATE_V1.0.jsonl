@@ -1,0 +1,2 @@
+# Empty JSONL template: one record per asset_id × subset_id × use_type
+# Fields are enforced by tools/data_intake/validate_asset_use_rights.py. Do not add raw media or private rights documents to Git.

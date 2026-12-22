@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "policy": "PUI89_COMMERCIAL_USE_ONLY",
+  "record_type": "D0_D0_5_SOURCE_DISCOVERY_ONLY",
+  "generated_on": "2026-12-13",
+  "notice": "Metadata discovery is not permission to download, annotate, train, benchmark, redistribute or deploy. China-origin real-world media is eligible for the same rights, privacy, provenance and quality review as media from any country. China-origin or China-controlled technology dependencies remain excluded. No candidate below has been downloaded or approved for training.",
+  "candidates": [
+    {
+      "id": "ROB-004",
+      "name": "DROID — Large-Scale In-the-Wild Robot Manipulation Dataset",
+      "publisher": "DROID Dataset Team; multi-institution collaboration",
+      "capture_region": "Multiple countries / 13 institutions; exact per-file geography to verify",
+      "media": "Real robot RGB video/images, depth, robot state, actions and language",
+      "reported_scale": "76,000 trajectories; approximately 350 hours; 564 scenes; 86 tasks",
+      "source_page": "https://droid-dataset.github.io/",
+      "data_license": "CC BY 4.0",
+      "license_evidence": "Official project paper states the full dataset is released under CC BY 4.0; verify release-specific terms and notices before any file use.",
+      "pui89_fit": [
+        "AI HOME",
+        "AI NOMAD",
+        "PUI89 Sentinel"
+      ],
+      "fit_limit": "Manipulation and scene-context transfer only; not mobile navigation, four-legged locomotion or product-specific safety ground truth.",
+      "intake_state": "D0_DISCOVERED",
+      "download_state": "NOT_DOWNLOADED",
+      "gate_state": "CONDITIONAL_HOLD_D2_D3_D4_D5_D6",
+      "next_action": "Verify release version, exact object-store terms, privacy/consent and file-level provenance; select a lawful small sample only after named human review."
+    },
+    {
+      "id": "ROB-005",
+      "name": "BridgeData V2",
+      "publisher": "UC Berkeley Robot AI & Learning Lab",
+      "capture_region": "United States; 24 environments; exact file-level locations to verify",
+      "media": "Real robot manipulation RGB images/video, depth where available, language instructions and trajectories",
+      "reported_scale": "60,096 trajectories across 24 environments",
+      "source_page": "https://rail-berkeley.github.io/bridgedata/",
+      "data_license": "CC BY 4.0",
+      "license_evidence": "Official project page states all data is provided under CC BY 4.0.",
+      "pui89_fit": [
+        "AI HOME",
+        "AI NOMAD"
+      ],
+      "fit_limit": "Manipulation/object interaction transfer only; not navigation or product-specific action authorization.",
+      "intake_state": "D0_DISCOVERED",
+      "download_state": "NOT_DOWNLOADED",
+      "gate_state": "CONDITIONAL_HOLD_D2_D3_D4_D5_D6",
+      "next_action": "Verify data archive's exact licence scope, third-party media and privacy; obtain a small lawful sample after named human review."
+    },
+    {
+      "id": "AV-004",
+      "name": "Zenseact Open Dataset (ZOD)",
+      "publisher": "Zenseact AB",
+      "capture_region": "14 European countries",
+      "media": "Real multi-camera driving images/video, LiDAR, radar, vehicle signals and localization data",
+      "reported_scale": "100,000 curated frames; 1,473 sequences; 29 drives",
+      "source_page": "https://zod.zenseact.com/",
+      "access_page": "https://zod.zenseact.com/download/",
+      "data_license": "CC BY-SA 4.0",
+      "license_evidence": "Official Zenseact repository identifies dataset as CC BY-SA 4.0; official download page requires an access request or Academic Torrents route.",
+      "pui89_fit": [
+        "PUI89 AI Global SUV",
+        "PUI89 AI Step-Through Scooter"
+      ],
+      "fit_limit": "Road perception transfer; vehicle-view domain gap for scooter rider-view must be measured.",
+      "intake_state": "D0_DISCOVERED",
+      "download_state": "NOT_DOWNLOADED",
+      "gate_state": "HOLD_SHAREALIKE_AND_ACCESS_REVIEW",
+      "next_action": "Legal review of share-alike implications for model weights/derivatives and verify current access terms; do not download until approved."
+    },
+    {
+      "id": "AV-005",
+      "name": "Audi Autonomous Driving Dataset (A2D2)",
+      "publisher": "Audi authors",
+      "capture_region": "Germany",
+      "media": "Real multi-camera images/video, LiDAR, semantic labels and 3D boxes",
+      "reported_scale": "41,277 annotated frames; 392,556 sequential frames with registered LiDAR depth",
+      "source_page": "https://a2d2-dataset.github.io/",
+      "data_license": "CC BY-ND 4.0",
+      "license_evidence": "Official dataset page states commercial use is permitted under CC BY-ND 4.0.",
+      "pui89_fit": [
+        "PUI89 AI Global SUV",
+        "PUI89 AI Step-Through Scooter"
+      ],
+      "fit_limit": "Road perception transfer; no product-specific scooter rider-view ground truth.",
+      "intake_state": "D0_DISCOVERED",
+      "download_state": "NOT_DOWNLOADED",
+      "gate_state": "HOLD_NODERIVATIVES_AND_MODEL_TRAINING_REVIEW",
+      "next_action": "Obtain legal interpretation of ND restrictions for internal ML training, model derivatives and intended product use before any download or model use."
+    },
+    {
+      "id": "AGR-006",
+      "name": "DeepWeeds",
+      "publisher": "Original dataset authors",
+      "capture_region": "Northern Australia",
+      "media": "Real in-situ RGB weed images with neighbouring flora",
+      "reported_scale": "17,509 images; eight weed species plus negative class",
+      "source_page": "https://github.com/AlexOlsen/DeepWeeds",
+      "data_license": "CC BY 4.0 claimed in original README; conflicting secondary catalogue reports require resolution",
+      "license_evidence": "Original README states images and annotations are CC BY 4.0; secondary catalogue records a conflicting CC BY-SA source citation.",
+      "pui89_fit": [
+        "Coconut Harvest AI",
+        "PUI89 Sentinel",
+        "AI NOMAD"
+      ],
+      "fit_limit": "Vegetation/background robustness only; not coconut bunch or maturity ground truth.",
+      "intake_state": "D0_DISCOVERED",
+      "download_state": "NOT_DOWNLOADED",
+      "gate_state": "HOLD_CONFLICTING_LICENCE_EVIDENCE",
+      "next_action": "Resolve conflicting licence evidence with original rights holder and verify exact image files and privacy before sample intake."
+    }
+  ],
+  "totals": {
+    "candidates": 5,
+    "discovered": 5,
+    "metadata_recorded": 5,
+    "downloaded": 0,
+    "approved_for_annotation": 0,
+    "approved_for_training": 0
+  }
+}

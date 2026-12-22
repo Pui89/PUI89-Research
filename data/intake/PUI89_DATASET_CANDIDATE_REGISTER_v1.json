@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "notice": "Candidate discovery only. These are not cleared training assets. Verify original source terms, constituent files, privacy, provenance, checksums, annotations and exact commercial training scope before acquisition.",
+  "candidates": [
+    {
+      "candidate_id": "SRC-AGHRI-001",
+      "name": "AGHRI Agricultural Human-Robot Interaction Dataset",
+      "source_url": "https://agri-opencore.org/software-stacks/datasets/",
+      "media_types": [
+        "RGB",
+        "RGB-D",
+        "fisheye",
+        "LiDAR",
+        "2D boxes",
+        "3D boxes"
+      ],
+      "license_claim": "CC BY 4.0",
+      "screening_status": "CONDITIONAL",
+      "priority": "HIGH",
+      "relevant_products": [
+        "PR01",
+        "PR02"
+      ],
+      "topics": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P10",
+        "P11"
+      ],
+      "use_note": "Agricultural robot/human detection and tracking transfer; not coconut harvest ground truth.",
+      "blockers": [
+        "Confirm original dataset DOI landing page and file-level licence",
+        "Review participant privacy/consent and release scope",
+        "Verify download integrity and annotation terms"
+      ],
+      "technology_origin_review": "PENDING"
+    },
+    {
+      "candidate_id": "SRC-ZOD-001",
+      "name": "Zenseact Open Dataset",
+      "source_url": "https://zod.zenseact.com/",
+      "media_types": [
+        "camera",
+        "multimodal",
+        "sequences",
+        "drives"
+      ],
+      "license_claim": "CC BY-SA 4.0",
+      "screening_status": "CONDITIONAL",
+      "priority": "HIGH",
+      "relevant_products": [
+        "PR05",
+        "PR06",
+        "PR04"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12"
+      ],
+      "use_note": "Road-scene perception and temporal/sensor-fusion transfer; share-alike obligations need legal review.",
+      "blockers": [
+        "Confirm exact current licence for each subset and SDK",
+        "Review privacy, vehicle/person data and map-derived terms",
+        "Determine share-alike impact on trained weights and product distribution"
+      ],
+      "technology_origin_review": "PENDING"
+    },
+    {
+      "candidate_id": "SRC-FZIAURA-001",
+      "name": "FZI-AURA",
+      "source_url": "https://huggingface.co/datasets/fzi-forschungszentrum-informatik/FZI-AURA",
+      "media_types": [
+        "8 cameras",
+        "LiDAR",
+        "radar",
+        "IMU",
+        "GNSS",
+        "3D boxes",
+        "semantic LiDAR"
+      ],
+      "license_claim": "CC BY-SA 4.0",
+      "screening_status": "CONDITIONAL",
+      "priority": "HIGH",
+      "relevant_products": [
+        "PR02",
+        "PR05",
+        "PR06"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12"
+      ],
+      "use_note": "Large multimodal road dataset; share-alike and constituent OSM/weather terms require review.",
+      "blockers": [
+        "Review CC BY-SA implications for model weights/derivatives",
+        "Review OSM-derived map and weather metadata terms",
+        "Pin dataset revision and verify file manifest/hashes"
+      ],
+      "technology_origin_review": "PENDING"
+    },
+    {
+      "candidate_id": "SRC-GRANDTOUR-001",
+      "name": "ANYmal GrandTour Dataset",
+      "source_url": "https://grand-tour.leggedrobotics.com/",
+      "media_types": [
+        "10 cameras",
+        "3 LiDAR",
+        "RGB-D",
+        "depth",
+        "IMU",
+        "proprioception",
+        "RTK-GPS"
+      ],
+      "license_claim": "CC BY-SA 4.0",
+      "screening_status": "CONDITIONAL",
+      "priority": "HIGH",
+      "relevant_products": [
+        "PR02",
+        "PR04"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P12"
+      ],
+      "use_note": "Legged-robot terrain, sensor fusion, calibration and locomotion context; not PUI89 hardware-specific validation.",
+      "blockers": [
+        "Review share-alike and derivative/model-weight implications",
+        "Confirm individual media/data and calibration file terms",
+        "Check access/registration conditions"
+      ],
+      "technology_origin_review": "PENDING"
+    },
+    {
+      "candidate_id": "SRC-FRUITS-001",
+      "name": "Fruits (Apples/Carrots/Oranges) YOLO Annotations",
+      "source_url": "https://huggingface.co/datasets/johnatanvq/fruits-dataset",
+      "media_types": [
+        "RGB images",
+        "2D detection annotations"
+      ],
+      "license_claim": "CC BY 4.0",
+      "screening_status": "CONDITIONAL",
+      "priority": "MEDIUM",
+      "relevant_products": [
+        "PR01"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P08",
+        "P11"
+      ],
+      "use_note": "Small transfer/prototype set only; not coconut maturity or harvest labels.",
+      "blockers": [
+        "Verify original creator ownership and every file's scope",
+        "Check images for third-party/person/background rights",
+        "Verify labels, hashes and train/test leakage"
+      ],
+      "technology_origin_review": "PENDING"
+    },
+    {
+      "candidate_id": "SRC-A2D2-001",
+      "name": "Audi Autonomous Driving Dataset (A2D2)",
+      "source_url": "https://a2d2-dataset.github.io/",
+      "media_types": [
+        "camera",
+        "LiDAR",
+        "semantic segmentation",
+        "3D boxes"
+      ],
+      "license_claim": "CC BY-ND 4.0",
+      "screening_status": "HOLD",
+      "priority": "LOW",
+      "relevant_products": [
+        "PR05",
+        "PR06"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P06",
+        "P11"
+      ],
+      "use_note": "ND restriction creates unresolved adaptation/derivative and model-training questions; do not train pending legal interpretation/permission.",
+      "blockers": [
+        "No-derivatives restriction unresolved for preprocessing/annotation/derived model weights",
+        "Confirm original file scope and third-party rights"
+      ],
+      "technology_origin_review": "PENDING"
+    },
+    {
+      "candidate_id": "SRC-NUSCENES-001",
+      "name": "nuScenes / nuImages",
+      "source_url": "https://www.nuscenes.org/",
+      "media_types": [
+        "camera",
+        "LiDAR",
+        "radar",
+        "IMU",
+        "GPS",
+        "2D/3D annotations"
+      ],
+      "license_claim": "Custom non-commercial terms",
+      "screening_status": "REJECT",
+      "priority": "NONE",
+      "relevant_products": [
+        "PR05",
+        "PR06"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "use_note": "Official source explicitly restricts to non-commercial use; incompatible with PUI89 commercial training.",
+      "blockers": [
+        "Non-commercial restriction"
+      ],
+      "technology_origin_review": "PASS"
+    },
+    {
+      "candidate_id": "SRC-CVP-001",
+      "name": "Plant Phenotyping LSC/LCC",
+      "source_url": "https://www.plant-phenotyping.org/datasets-terms-and-conditions",
+      "media_types": [
+        "RGB plant images",
+        "segmentation"
+      ],
+      "license_claim": "Custom academic/non-commercial terms",
+      "screening_status": "REJECT",
+      "priority": "NONE",
+      "relevant_products": [
+        "PR01"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P08"
+      ],
+      "use_note": "Official terms prohibit commercial use.",
+      "blockers": [
+        "Commercial use expressly prohibited"
+      ],
+      "technology_origin_review": "PASS"
+    },
+    {
+      "candidate_id": "SRC-DIML-001",
+      "name": "DIML / CVLAB RGB+D Dataset",
+      "source_url": "https://dimlrgbd.github.io/",
+      "media_types": [
+        "RGB",
+        "RGB-D",
+        "stereo",
+        "depth"
+      ],
+      "license_claim": "Custom non-commercial terms",
+      "screening_status": "REJECT",
+      "priority": "NONE",
+      "relevant_products": [
+        "PR03",
+        "PR04"
+      ],
+      "topics": [
+        "P02",
+        "P03",
+        "P04",
+        "P06"
+      ],
+      "use_note": "Official terms prohibit commercial use.",
+      "blockers": [
+        "Commercial use expressly prohibited"
+      ],
+      "technology_origin_review": "PASS"
+    }
+  ]
+}

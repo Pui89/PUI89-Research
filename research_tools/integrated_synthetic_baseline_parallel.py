@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Run leakage-aware classical baseline concurrently across the 12 topics."""
+from __future__ import annotations
+import argparse, json, os, sys, time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from research_tools.integrated_synthetic_baseline import EXPECTED_TOPICS, _load_and_verify, _score_topic
+
+def _worker(task):
+    topic, rows = task
+    return topic, _score_topic(rows, topic)
+
+def run(dataset_dir, output, workers, authorized):
+    if not authorized:
+        raise PermissionError("explicit --authorize-synthetic-baseline required")
+    started = time.perf_counter()
+    manifest, manifest_sha, rows_by_topic = _load_and_verify(dataset_dir)
+    results = {}
+    with ProcessPoolExecutor(max_workers=min(workers, len(EXPECTED_TOPICS))) as pool:
+        futures = {pool.submit(_worker, item): item[0] for item in rows_by_topic.items()}
+        for future in as_completed(futures):
+            topic, result = future.result()
+            results[topic] = result
+    results = {topic: results[topic] for topic in sorted(results)}
+    report = {
+        "schema_version": "1.0", "created_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
+        "evidence_class": "SYNTHETIC_ONLY", "physical_validated": False,
+        "model": "standardized_nearest_centroid", "execution": "parallel_per_topic",
+        "workers": min(workers, len(EXPECTED_TOPICS)), "manifest_sha256": manifest_sha,
+        "dataset_seed": manifest.get("seed"), "dataset_record_count": manifest.get("total_records"),
+        "topic_count": len(results), "topics": results,
+        "limitations": [
+            "Classical ML only; no deep-learning weights or checkpoint.",
+            "Synthetic-label agreement is not real-world accuracy or simulator-fidelity evidence.",
+            "UNKNOWN labels remain excluded from supervised scoring and coverage is reported.",
+            "No physical validation, safety evidence, novelty clearance or Q1 readiness."],
+        "duration_seconds": round(time.perf_counter() - started, 6)}
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return report
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--dataset-dir", type=Path, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--workers", type=int, default=min(12, os.cpu_count() or 1))
+    p.add_argument("--authorize-synthetic-baseline", action="store_true")
+    a = p.parse_args()
+    if a.workers < 1:
+        p.error("--workers must be >=1")
+    try:
+        r = run(a.dataset_dir, a.output, a.workers, a.authorize_synthetic_baseline)
+    except (OSError, ValueError, KeyError, PermissionError) as exc:
+        print(json.dumps({"status": "HOLD", "error": str(exc)}), file=sys.stderr)
+        return 2
+    print(json.dumps({"status": r["status"], "topic_count": r["topic_count"],
+        "workers": r["workers"], "output": str(a.output),
+        "evidence_class": r["evidence_class"]}, indent=2))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

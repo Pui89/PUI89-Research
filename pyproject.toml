@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pui89-shared-ai-core"
+version = "0.1.0"
+description = "Zero-cost-first synthetic research and deterministic ground-truth utilities for PUI89"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pui89-section1-sensors = "pui89_core.section1_sensor_cli:main"
+pui89-section1-validate = "pui89_core.section1_validation_cli:main"
+pui89-core = "pui89_core.cli:main"
+pui89-visual-synthetic = "pui89_core.visual_cli:main"
+pui89-temporal-synthetic = "pui89_core.temporal_cli:main"
+pui89-physics-synthetic = "pui89_core.physics_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,5 @@
+candidate_id,record_id,doi,record_version,license_id,file_key,expected_md5,role,product_fit,notes
+W65-MDD-001,15340287,10.5281/zenodo.15340287,v3,cc-by-4.0,DataSet_RobotPiCamera_RGB_train.zip,b72462cbac63b97264b3d0eefef177da,TRAIN_CANDIDATE,"AI HOME; AI NOMAD","Robot-mounted RGB sequence archive; preserve original sequence grouping"
+W65-MDD-002,15340287,10.5281/zenodo.15340287,v3,cc-by-4.0,DataSet_RobotPiCamera_RGB_test1.zip,b8d0cdbf8b803db3eedda9aee553896a,TEST_1,"AI HOME; AI NOMAD","Publisher-defined held-out sequence subset"
+W65-MDD-003,15340287,10.5281/zenodo.15340287,v3,cc-by-4.0,DataSet_RobotPiCamera_RGB_test2.zip,d2991b524ae0064a0f596b0f25c8db41,TEST_2,"AI HOME; AI NOMAD","Publisher-defined harder activity/occlusion subset"
+W65-MDD-004,15340287,10.5281/zenodo.15340287,v3,cc-by-4.0,DataSet_RobotPiCamera_RGB_test3.zip,130c4bab2ada535d44a93cf593aef41e,TEST_3,"AI HOME; AI NOMAD","Publisher-defined domain-shift subset"

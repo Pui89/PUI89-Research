@@ -1,0 +1,8 @@
+# Example only — local machine scan; do not add remote hosts.
+# Confirm compatibility with the installed Vuls release and official docs.
+[servers]
+
+[servers.localhost]
+host = "localhost"
+port = "local"
+scanMode = ["fast"]
