@@ -220,3 +220,17 @@ Verified literature seeds checked during the initial search; not an exhaustive b
 - [ ] Journal formatting, declarations, authorship approvals and cover letter completed.
 
 **Current decision:** HOLD — substantive manuscript draft, not ready to submit.
+
+
+## 13. Topic-specific executable protocol (v0.2)
+
+**Status: SPECIFIED — NOT EXECUTED.** The shared protocol, statistical controls and integrity gates are in [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md).
+
+- **Experimental unit:** Road-water cross-section from moving two-wheel platform.
+- **Controlled factors:** Road camber/crown, wheel-track, water depth/flow, pitch/roll/lean, suspension, camera pose, speed, reflection and sensor loss.
+- **Deterministic ground truth:** Road/water geometry projected from simulated two-wheel trajectory; depth relative to local road surface and distinct from wheel immersion or flood risk.
+- **Prespecified primary endpoints:** Metric depth error, wheel-track error, interval coverage, valid coverage and false-safe/UNKNOWN risk decisions.
+- **Baseline set:** Static plane; monocular scale; depth sensor; road-profile geometry; proposed lean-aware rider-viewpoint estimator.
+- **Ablations and OOD:** Remove lean/camber, fixed vs dynamic pose, camera vs depth, disable uncertainty; hold out camber, lean, posture, suspension, reflectance and speed. Compare with V01; merge/retire if distinct contribution cannot be shown. Patent review required.
+
+Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
