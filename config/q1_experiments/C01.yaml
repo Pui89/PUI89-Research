@@ -126,7 +126,8 @@ engineering_360:
   non_regression:
     preserve_primary_task_quality: true
     safety_security_privacy_reliability_are_hard_gates: true
-    acceptance_margin: "ZERO_REGRESSION on primary task-quality endpoints; one-sided confidence interval must rule out degradation; no positive regression margin"\n    if_non_regression_not_demonstrated: "HOLD"
+    acceptance_margin: "ZERO_REGRESSION on primary task-quality endpoints; one-sided confidence interval must rule out degradation; no positive regression margin"
+    if_non_regression_not_demonstrated: "HOLD"
     reference: "Strongest prespecified fair baseline under matched conditions"
   robustness_and_fault_experiments:
     - "Camera illumination/colour drift, lens contamination, blur, occlusion, compression and temperature-related sensor drift"
