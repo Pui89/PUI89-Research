@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+The closest prior art is particularly strong: outdoor mobile-robot condition-monitoring studies already distinguish system-generated from terrain-induced vibration using IMU and motor-current signals, and a related framework uses 3D LiDAR motion features. Earlier work also classifies terrain from vibration induced by robot–terrain interaction. Accordingly, the paper cannot claim first separation of terrain and robot vibration. A potential narrower research question is whether physics residuals and counterfactual simulator interventions can identify source attribution under independently varied gait, terrain and injected fault states, with causal observability and calibrated abstention. This is only a hypothesis for a gap, not a cleared novelty claim.
+
+**Gap status: HIGH OVERLAP / NOT CLEARED.** The experimental protocol must compare directly with the outdoor robot condition-monitoring literature and should not reuse its task framing without a demonstrable methodological difference.
+
 ## 3. Problem formulation and mathematical model
 
 A reduced robot dynamics model is M(q)q̈+C(q,q̇)q̇+g(q)=τ+J(q)^T F_contact+τ_fault. The observation model is a_m=Rᵀ(a−g)+b_a+ε_a and ω_m=ω+b_ω+ε_ω. Residual r_t=y_t−h(x̂_t) is computed without exposing simulator source labels to the predictor. Time alignment is explicit.
@@ -193,7 +199,11 @@ This manuscript specifies a bounded, testable, synthetic-first study of Physics-
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Pookkuttath, S., et al. (2023). AI-Enabled Vibrotactile Feedback-Based Condition Monitoring Framework for Outdoor Mobile Robots. *Mathematics*, 11(18), 3804. https://doi.org/10.3390/math11183804
+- Pookkuttath, S., et al. (2023). AI-Enabled Condition Monitoring Framework for Outdoor Mobile Robots Using 3D LiDAR Sensor. *Mathematics*, 11(16), 3594. https://doi.org/10.3390/math11163594
+- Brooks, C., Iagnemma, K., & Dubowsky, S. (2005). Vibration-based Terrain Analysis for Mobile Robots. *IEEE International Conference on Robotics and Automation*. https://www.cds.caltech.edu/~murray/dgc05/upload/d/dd/Terrain_Classification_Vibration.pdf
 
 ## Submission checklist
 
