@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Street-scale flood depth estimation using calibrated surveillance imagery and high-resolution LiDAR/DEM projection is already reported. A vehicle flood-risk patent also describes camera/ToF sensing and risk notifications. Do not claim first camera-based flood-depth estimation. Candidate scope: dynamic moving-vehicle viewpoint, ego-pose and observability with calibrated UNKNOWN, if differentiated empirically and against patent claims. **Novelty NOT CLEARED; patent review required.**
+
+### 2.1 Topic-specific evidence review
+
 Street-scale floodwater depth estimation from surveillance imagery and high-resolution LiDAR/DEM projection is already reported, including validation against ground truth. A vehicle floodwater risk-assessment patent also describes camera and time-of-flight sensing with depth/flow-based risk notifications. Therefore the paper cannot claim first camera-based flood-depth estimation or first vehicle flood-risk alert. A possible narrower scope is depth observability from a moving vehicle-mounted viewpoint under ego-motion, changing camera pose and dynamic road geometry, with calibrated UNKNOWN decisions. It must be compared against stationary-camera/DEM methods and patent claims. The SUV-specific operating boundary must be explicit and cannot be converted into wading safety claims.
 
 **Gap status: NOT CLEARED; patent review required.**
