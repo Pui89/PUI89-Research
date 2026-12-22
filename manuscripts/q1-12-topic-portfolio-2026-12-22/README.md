@@ -41,3 +41,10 @@ These are substantive research drafts, not fabricated completed studies. No expe
 8. Complete authorship, declarations, formatting and journal-specific cover letters.
 
 **Submission decision:** HOLD for all 12. This is a deliberate evidence-integrity decision, not a claim that the drafts are complete studies.
+
+
+## Experimental protocol supplement (v0.2)
+
+The portfolio now includes [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md), a topic-specific experiment matrix for all 12 papers. It defines experimental units, controllable factors, deterministic ground-truth contracts, baseline families, primary endpoints, ablations, OOD/fault tests, leakage controls, statistical requirements and release gates. **It is a protocol, not completed experiments.** No data generation, training, evaluation, physical validation or independent rerun is claimed.
+
+The literature register also contains cross-topic sources on multimodal OOD, sensor-failure robustness, configurable synthetic benchmarks and uncertainty validation. These strengthen evaluation design but do not clear topic novelty.
