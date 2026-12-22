@@ -233,3 +233,9 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 ## รายงานตรวจสอบความปลอดภัยระยะที่ 2
 
 [รายงานตรวจสอบความปลอดภัย PUI89 ระยะที่ 2](docs/security/PUI89_PHASE2_STATIC_SECURITY_AUDIT_20261220.th.md) — ตรวจสอบ workflow และมาตรการจาก source โดยไม่รัน Actions
+
+
+## มาตรฐานวิศวกรรมตลอดวงจรชีวิตผลิตภัณฑ์
+
+- [PUI89 360° Engineering](docs/PUI89_360_DEGREE_ENGINEERING_STANDARD_V1_2026-12-22.md) — มาตรฐานร่วมสำหรับผลิตภัณฑ์ทั้ง 6 ตั้งแต่ Research → Design → Simulation → Prototype → Testing → Manufacturing → Maintenance → End of Life โดยยึดหลัก **ห้ามลดประสิทธิภาพหรือคุณภาพเพื่อแลกกับความเร็ว ต้นทุน หรือพลังงานที่ลดลง** และกำหนด Safety, Cybersecurity, Privacy และ Reliability เป็นเงื่อนไขบังคับ
+- มีการเพิ่มชุดการทดลองด้านความทนทาน ความผิดพลาด ความปลอดภัย ความเป็นส่วนตัว และประสิทธิภาพทรัพยากรลงใน 12 Research Topics เดิม โดยไม่เพิ่มหัวข้อที่ 13 สถานะยังเป็น PROPOSED / NOT RUN จนกว่าจะทดสอบจริง
