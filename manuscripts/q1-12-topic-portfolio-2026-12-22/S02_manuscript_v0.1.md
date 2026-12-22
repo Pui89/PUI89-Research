@@ -263,3 +263,17 @@ Partition by complete independent groups (scene/object/trajectory/room/run as ap
 
 ### 13.7 Results and claim gate
 All result cells remain **NOT RUN** until raw outputs, manifests and analysis scripts exist. Synthetic performance supports only claims within the declared simulator envelope. Any claim about physical-world effectiveness requires separately approved real data or physical experiments and an explicit transfer evaluation. A topic remains HOLD if closest-work differentiation, rights, patent review (where relevant), or independent reproduction is unresolved.
+
+
+## 13. Topic-specific executable protocol (v0.2)
+
+**Status: SPECIFIED — NOT EXECUTED.** The shared protocol, statistical controls and integrity gates are in [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md).
+
+- **Experimental unit:** Robot run with known terrain excitation and injected fault.
+- **Controlled factors:** Terrain profile/compliance, gait/speed, payload, motor/gear/bearing fault, impacts, IMU mounting, jitter, clipping, bias and missing segments.
+- **Deterministic ground truth:** Simulator intervention flags and independently logged excitation/fault channels; factorial counterfactuals change one cause at a time plus combined causes.
+- **Prespecified primary endpoints:** Source macro-F1/confusion, event delay, false alarms per run/hour, AUROC/AUPRC, calibration and UNKNOWN.
+- **Baseline set:** Time/frequency features + classifier; spectral rules; one-class anomaly detection; IMU-only and IMU+current fusion.
+- **Ablations and OOD:** Remove physics residual/current/gait/counterfactual training/temporal context; hold out terrain×gait×fault combinations and mounting/timing shifts.
+
+Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
