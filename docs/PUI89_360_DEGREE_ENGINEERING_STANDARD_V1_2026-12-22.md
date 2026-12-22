@@ -21,7 +21,7 @@ For every proposed optimization, compare the candidate against a named, versione
 - **Primary task-quality endpoints have a ZERO-REGRESSION acceptance rule.** Orient each metric so higher is better; the candidate must meet or exceed the reference. Use a prespecified one-sided confidence interval to rule out degradation. If available evidence cannot demonstrate non-regression, the change is HOLD—not accepted. No positive regression margin is allowed for primary task quality.
 - For secondary engineering metrics, define practical thresholds before testing; never choose them after seeing results. A statistically non-significant difference is not proof of equivalence.
 - For safety-critical, cybersecurity, privacy and reliability controls, no compensating trade is allowed. A gain in speed, accuracy, cost or energy cannot offset a failed hard gate.
-- Where a metric is stochastic, require confidence intervals and worst-case/critical-stratum analysis; a non-significant difference is not proof of equivalence.
+- Where a metric is stochastic, require confidence intervals and worst-case/critical-stratum analysis.
 - Optimization claims require matched workload, environmental conditions, hardware, software, calibration, data and test protocol. Report both absolute values and normalized values.
 - If a candidate cannot demonstrate non-regression, retain the safer/better-performing reference design or HOLD the change.
 - A deliberate change to an approved requirement requires documented rationale, hazard/security/privacy impact analysis and explicit Founder approval. It is not a silent relaxation.
