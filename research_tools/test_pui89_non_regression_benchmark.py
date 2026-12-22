@@ -87,6 +87,13 @@ class NonRegressionTests(unittest.TestCase):
         with self.assertRaises(BenchmarkInputError):
             compare(report(), candidate)
 
+    def test_invalid_baseline_safety_gate_cannot_be_used(self):
+        baseline = report()
+        candidate = report(energy=8.0)
+        baseline["topics"]["S02"]["safety_gate"] = "FAIL"
+        with self.assertRaises(BenchmarkInputError):
+            compare(baseline, candidate)
+
     def test_not_applicable_safety_gate_is_allowed_if_unchanged(self):
         baseline = report()
         candidate = report(energy=8.0)
