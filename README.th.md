@@ -1,3 +1,11 @@
+## มาตรฐาน Benchmark ห้ามประสิทธิภาพและคุณภาพลดลง — 12 หัวข้อ
+
+- [ระเบียบวิธี Benchmark 12 หัวข้อ](docs/engineering/PUI89_12_TOPIC_NON_REGRESSION_BENCHMARK_PROTOCOL_V1.0_20261222.md) และ [เครื่องมือเปรียบเทียบ Baseline/Candidate](research_tools/pui89_non_regression_benchmark.py) — ตรวจหัวข้อวิจัยเดิมครบ 12 รหัส หากคุณภาพลดลงหรือ Safety Gate ไม่ผ่านให้ REJECT; หากหลักฐานเปรียบเทียบไม่ครบหรือไม่มีประโยชน์ด้านทรัพยากรที่วัดได้ให้ HOLD พร้อม [Unit Tests](research_tools/test_pui89_non_regression_benchmark.py) เครื่องมือนี้เปรียบเทียบค่าที่ป้อนให้เท่านั้น ไม่ได้พิสูจน์ Statistical Non-Inferiority หรือการ Validate ผลิตภัณฑ์จริง
+
+## PUI89 360° Engineering — มาตรฐานวิศวกรรม 360 องศา
+
+- [มาตรฐาน PUI89 360° Engineering v1.0 — รักษาประสิทธิภาพ คุณภาพ ความปลอดภัย และการบูรณาการ SDR](docs/engineering/PUI89_360_DEGREE_ENGINEERING_SDR_NONREGRESSION_STANDARD_V1.0_20261222.md) — ใช้ร่วมกับผลิตภัณฑ์ 6 รายการและหัวข้อวิจัยเดิม 12 หัวข้อ กำหนดหลักห้ามลดประสิทธิภาพ/คุณภาพเพื่อแลกกับการลดทรัพยากร พร้อมเกณฑ์ Safety, Cybersecurity, Efficiency, Fault Tolerance, Reliability, Privacy, Repairability, Sustainability, Interoperability และ Affordability; SDR เป็นเทคโนโลยีทางเลือกตามความจำเป็น ไม่บังคับทุกผลิตภัณฑ์ **สถานะ DOCUMENTED / PROPOSED ยังไม่มีการติดตั้ง SDR หรือทดสอบ/Validate ผลิตภัณฑ์**
+
 # PUI89-Research
 
 **โครงการวิจัยอิสระ | English · ภาษาไทย**
