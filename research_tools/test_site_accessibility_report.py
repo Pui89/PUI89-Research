@@ -49,6 +49,23 @@ class CombinedReportTests(unittest.TestCase):
         self.assertEqual(report["integration_limits"]["spatial_overlay"], "NOT_PERFORMED")
         self.assertEqual(report["integration_limits"]["passability"], "NOT_ASSESSED")
 
+    def test_product_profiles(self):
+        for product in ("coconut_harvest_ai", "sentinel", "global_suv"):
+            report = build_site_report(
+                self.roads, self.dem, projected_metric_crs_confirmed=True,
+                product=product
+            )
+            self.assertEqual(report["application_profile"]["id"], product)
+            self.assertTrue(report["application_profile"]["additional_evidence"])
+            self.assertEqual(report["integration_limits"]["passability"], "NOT_ASSESSED")
+
+    def test_unknown_product_profile_rejected(self):
+        with self.assertRaises(ValueError):
+            build_site_report(
+                self.roads, self.dem, projected_metric_crs_confirmed=True,
+                product="invented_product"
+            )
+
     def test_cli_writes_json(self):
         out = self.root / "report.json"
         run = subprocess.run(
