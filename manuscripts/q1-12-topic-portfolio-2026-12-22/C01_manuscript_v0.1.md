@@ -263,3 +263,17 @@ Partition by complete independent groups (scene/object/trajectory/room/run as ap
 
 ### 13.7 Results and claim gate
 All result cells remain **NOT RUN** until raw outputs, manifests and analysis scripts exist. Synthetic performance supports only claims within the declared simulator envelope. Any claim about physical-world effectiveness requires separately approved real data or physical experiments and an explicit transfer evaluation. A topic remains HOLD if closest-work differentiation, rights, patent review (where relevant), or independent reproduction is unresolved.
+
+
+## 13. Topic-specific executable protocol (v0.2)
+
+**Status: SPECIFIED — NOT EXECUTED.** The shared protocol, statistical controls and integrity gates are in [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md).
+
+- **Experimental unit:** Coconut instance within a generated scene.
+- **Controlled factors:** Appearance-group state, fruit surface/geometry, illumination spectrum, exposure, viewpoint, blur, occlusion, background clutter and sensor noise.
+- **Deterministic ground truth:** Four observable external appearance groups derived from explicit appearance parameters and frozen deterministic rules; never biological maturity or harvest readiness.
+- **Prespecified primary endpoints:** Macro-F1 and balanced accuracy; per-group precision/recall, view consistency, calibration and abstention risk.
+- **Baseline set:** Class prior; colour histogram + linear classifier; texture + SVM; geometry/colour features; CNN; proposed representation.
+- **Ablations and OOD:** Remove geometry, colour, texture, nuisance augmentation and view-consistency; hold out base fruit, scene seed, camera response, lighting and occlusion.
+
+Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
