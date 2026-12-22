@@ -220,3 +220,17 @@ Verified literature seeds checked during the initial search; not an exhaustive b
 - [ ] Journal formatting, declarations, authorship approvals and cover letter completed.
 
 **Current decision:** HOLD — substantive manuscript draft, not ready to submit.
+
+
+## 13. Topic-specific executable protocol (v0.2)
+
+**Status: SPECIFIED — NOT EXECUTED.** The shared protocol, statistical controls and integrity gates are in [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md).
+
+- **Experimental unit:** Vehicle manoeuvre episode with roll dynamics and sensor health.
+- **Controlled factors:** Speed/steering, road bank/camber, bumps/crosswind, tyre/friction, roll inertia/damping, IMU bias/scale/misalignment, delay and actuator faults.
+- **Deterministic ground truth:** True roll and disturbance/fault causes from deterministic single-track dynamics and injected impairments; distinguish true roll, estimate and fault labels.
+- **Prespecified primary endpoints:** Roll MAE/RMSE, fault/source macro-F1, detection delay, false alarms, uncertainty coverage and stability-risk false negatives.
+- **Baseline set:** Complementary filter; Kalman roll estimator; estimator+residual threshold; IMU fault detector; proposed physics-residual attribution.
+- **Ablations and OOD:** Remove dynamics/disturbance/health residual/speed-steering; hold out manoeuvres, road bank, disturbances, sensor faults and parameter mismatch.
+
+Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
