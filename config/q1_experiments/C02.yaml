@@ -123,7 +123,7 @@ engineering_360:
   non_regression:
     preserve_primary_task_quality: true
     safety_security_privacy_reliability_are_hard_gates: true
-    acceptance_margin: "TBD; justify and freeze before confirmatory evaluation; never choose after observing test results"
+    acceptance_margin: "ZERO_REGRESSION on primary task-quality endpoints; one-sided confidence interval must rule out degradation; no positive regression margin"\n    if_non_regression_not_demonstrated: "HOLD"
     reference: "Strongest prespecified fair baseline under matched conditions"
   robustness_and_fault_experiments:
     - "Camera intrinsic/extrinsic drift, boom vibration, multi-view desynchronization, occlusion and depth dropout"
