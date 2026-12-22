@@ -18,8 +18,9 @@ PUI89 360° Engineering is the common product-lifecycle engineering framework fo
 For every proposed optimization, compare the candidate against a named, versioned reference design or strongest fair baseline under matched operating conditions.
 
 - Preserve every mandatory functional requirement and safety constraint.
-- Do not accept a statistically or practically meaningful regression in a primary performance endpoint. Define the smallest effect of practical importance and non-inferiority margin before testing; never choose it after seeing results.
-- For safety-critical, security, privacy and fault-tolerance controls, no compensating trade is allowed. A gain in speed, accuracy, cost or energy cannot offset a failed hard gate.
+- **Primary task-quality endpoints have a ZERO-REGRESSION acceptance rule.** Orient each metric so higher is better; the candidate must meet or exceed the reference. Use a prespecified one-sided confidence interval to rule out degradation. If available evidence cannot demonstrate non-regression, the change is HOLD—not accepted. No positive regression margin is allowed for primary task quality.
+- For secondary engineering metrics, define practical thresholds before testing; never choose them after seeing results. A statistically non-significant difference is not proof of equivalence.
+- For safety-critical, cybersecurity, privacy and reliability controls, no compensating trade is allowed. A gain in speed, accuracy, cost or energy cannot offset a failed hard gate.
 - Where a metric is stochastic, require confidence intervals and worst-case/critical-stratum analysis; a non-significant difference is not proof of equivalence.
 - Optimization claims require matched workload, environmental conditions, hardware, software, calibration, data and test protocol. Report both absolute values and normalized values.
 - If a candidate cannot demonstrate non-regression, retain the safer/better-performing reference design or HOLD the change.
