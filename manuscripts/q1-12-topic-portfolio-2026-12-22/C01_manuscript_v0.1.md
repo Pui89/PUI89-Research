@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Coconut maturity recognition and occlusion-aware cluster detection are established. Divyanth et al. (2022) study occlusion-conditioned cluster detection; a 2021 *Biosystems Engineering* paper studies maturity stages; Fu et al. (2026) report multi-target cluster/stalk/leaf segmentation and picking-point location. Generic coconut perception, maturity classification or occlusion handling is therefore not novel. The only candidate distinction is the strictly bounded four-group external-appearance taxonomy with deterministic labels and view/nuisance invariance; it must be shown distinct from grading/maturity labels. **Novelty NOT CLEARED.**
+
+### 2.1 Topic-specific evidence review
+
 Coconut visual perception and maturity recognition are established. Divyanth et al. (2022) specifically evaluate occlusion-conditioned coconut-cluster detection for robotic harvesting, while a 2021 *Biosystems Engineering* paper addresses maturity-stage detection in complex backgrounds. A 2026 *Computers and Electronics in Agriculture* study extends to multi-target coconut cluster/stalk/leaf segmentation and picking-point localization. These results make generic claims such as 'first AI coconut appearance recognition', 'first occlusion-aware coconut detection' or 'first coconut picking perception' indefensible without much stronger evidence. The defensible C01 boundary is narrower: four operational external-appearance groups, explicitly not maturity or harvest readiness, with deterministic label provenance and invariance/abstention analysis. The review must test whether this taxonomy is genuinely distinct from existing grade/appearance categories and whether the synthetic mapping is scientifically meaningful.
 
 **Gap status: NOT CLEARED.** Closest-work table and a search of fruit grading, appearance categorisation, domain shift and synthetic data validity remain mandatory.
