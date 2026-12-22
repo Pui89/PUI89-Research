@@ -299,3 +299,8 @@ Templates and validators may be shared, but each topic's values and evidence mus
 ---
 
 **Adoption rule:** This standard is the common quality floor for all 12 PUI89 research topics. It does not promise Q1 publication. Q1 suitability can only be assessed after the relevant research is executed, independently checked, compared with prior work and submitted to an appropriate journal.
+
+
+## 12. PUI89 360° Engineering quality overlay
+
+All twelve topic dossiers and their experiment configurations also follow [PUI89 360° Engineering](../../PUI89_360_DEGREE_ENGINEERING_STANDARD_V1_2026-12-22.md). Research quality endpoints must be evaluated alongside robustness, fault tolerance, privacy/security where applicable, energy, compute, thermal behaviour and lifecycle durability. The non-regression rule requires preservation of primary task quality against a prespecified fair baseline; safety, cybersecurity, privacy and reliability remain hard constraints. This overlay adds engineering tests to the existing topics and does not create a new topic. All new checks remain PROPOSED_NOT_RUN until evidence is retained.
