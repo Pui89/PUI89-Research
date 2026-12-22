@@ -1,9 +1,9 @@
 # PUI89 Site Accessibility GIS — Local Test Report v0.3
 
-**Result: 17 PASS / 0 FAIL**
+**Result: 19 PASS / 0 FAIL**
 
 - Execution: local isolated Python working copy reconstructed from the current branch source files.
-- Test scope: road-proximity unit checks, DEM parsing/slope/NoData/CRS-gate checks, combined-report checks and CLI JSON output.
+- Test scope: road-proximity unit checks, DEM parsing/slope/NoData/CRS-gate checks, combined-report checks, product-profile checks and CLI JSON output.
 - Fixtures: synthetic GeoJSON road/site and synthetic ESRI ASCII Grid DEM.
 - External services: none.
 - GitHub Actions: not run.
