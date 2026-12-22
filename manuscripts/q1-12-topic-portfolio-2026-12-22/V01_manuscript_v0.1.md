@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Street-scale floodwater depth estimation from surveillance imagery and high-resolution LiDAR/DEM projection is already reported, including validation against ground truth. A vehicle floodwater risk-assessment patent also describes camera and time-of-flight sensing with depth/flow-based risk notifications. Therefore the paper cannot claim first camera-based flood-depth estimation or first vehicle flood-risk alert. A possible narrower scope is depth observability from a moving vehicle-mounted viewpoint under ego-motion, changing camera pose and dynamic road geometry, with calibrated UNKNOWN decisions. It must be compared against stationary-camera/DEM methods and patent claims. The SUV-specific operating boundary must be explicit and cannot be converted into wading safety claims.
+
+**Gap status: NOT CLEARED; patent review required.**
+
 ## 3. Problem formulation and mathematical model
 
 A calibrated camera ray is r(λ)=C+λK⁻¹ũ. Intersections with declared road and water surface models produce geometry estimates; depth residual is |d̂−d| and surface consistency is measured by reprojection/point-to-surface error. RGB observation I=Q{Render(S_r,S_w,O,T_vc,K,L)+ε}; optional depth d=Q_z(z+ε_z).
@@ -193,7 +199,10 @@ This manuscript specifies a bounded, testable, synthetic-first study of Vehicle-
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Zamanizadeh, M., Cetin, M., Shahabi, A., & Tahvildari, N. (2025). Depth estimation in urban flooding using surveillance cameras and high-resolution LiDAR data. *Environmental Modelling & Software*, 192, 106572. https://doi.org/10.1016/j.envsoft.2025.106572
+- US Patent Application US20250033658A1. Floodwater risk assessment system for a vehicle. https://patents.google.com/patent/US20250033658A1/en
 
 ## Submission checklist
 
