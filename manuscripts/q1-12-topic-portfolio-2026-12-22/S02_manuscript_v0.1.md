@@ -227,3 +227,39 @@ The following are verified literature seeds checked during the initial search. T
 - [ ] Journal formatting, declarations, authorship approvals and cover letter completed.
 
 **Current decision:** HOLD — substantive manuscript draft, not ready to submit.
+
+
+## 13. Executable experimental specification (v0.2)
+
+**Status:** PROTOCOL SPECIFICATION — NOT EXECUTED. The following matrix makes the planned study operational; it is not a report of generated data or completed experiments.
+
+### 13.1 Experimental unit and controlled factors
+- **Experimental unit:** robot run with known terrain excitation and injected component fault.
+- **Factors to parameterize and record:** terrain profile and compliance; gait frequency/speed; payload; motor/gear/bearing fault signatures; impact events; IMU placement/orientation; sampling jitter, clipping, bias and missing segments.
+- Freeze parameter ranges only after sourcing the operating envelope or documenting a justified simulator envelope. Store units, distribution, seed, simulator version and parameter provenance. Do not silently choose convenient ranges after inspecting test outcomes.
+
+### 13.2 Deterministic ground-truth contract
+causal source labels from simulator intervention flags and independently logged excitation/fault channels. Use factorial counterfactual runs changing one cause at a time and combined-cause runs; do not derive labels from model predictions. Every sample must carry a stable scenario ID, group ID, seed, simulator/configuration version, native-unit state variables, validity flags and a label-rule version. Recompute labels independently from saved state; assert physical/geometric invariants and reject inconsistent samples. Keep synthetic truth distinct from any later physical reference measurements.
+
+### 13.3 Baseline and comparison matrix
+time/frequency statistical features plus classifier; spectral peak/rule baseline; one-class anomaly detector; IMU-only and IMU-plus-current fusion. Tune every learned baseline on the same development partition and budget; report preprocessing, feature extraction, parameter count where applicable and runtime environment. No test-set tuning or future information is permitted.
+
+### 13.4 Endpoints and reporting
+- **Primary endpoints:** macro-F1/source confusion; event detection delay; false alarms per run/hour; AUROC/AUPRC; calibration and UNKNOWN rate.
+- Report denominators, missing/invalid cases, per-condition strata and uncertainty intervals. Define all units and thresholds before the confirmatory run. Report both aggregate and worst-group results; do not hide failures in a single mean.
+- **Ablations:** remove physics residual; remove motor current; remove gait conditioning; remove counterfactual training; remove temporal context.
+- **Out-of-distribution and fault tests:** unseen terrain × gait × fault combinations, sensor mounting shifts, sampling jitter and compound faults; group by full run and simulator seed. Keep OOD conditions out of model selection; document severity levels and whether adaptation is allowed.
+
+### 13.5 Split, leakage and statistical controls
+Partition by complete independent groups (scene/object/trajectory/room/run as appropriate), not random frames or windows. No shared base geometry, seed-derived scene, trajectory, physical object, room, or overlapping temporal segment may cross train/development/test. Publish split manifests and hashes. Use development data only for model selection and calibration; freeze the model, thresholds and analysis before the final test. Use paired comparisons on matched groups, report effect sizes and confidence intervals, correct for multiple primary comparisons, and include all preregistered runs. Determine sample size by simulation-based power/precision analysis using a stated smallest effect of practical interest; do not invent a convenient sample count.
+
+### 13.6 Required negative controls and integrity checks
+1. Label-permutation control must collapse performance toward chance or the appropriate null baseline.
+2. Metadata-only and nuisance-only controls must expose shortcut leakage.
+3. Group-ID/seed prediction audit must not reveal split leakage.
+4. Ground-truth recomputation must match stored labels exactly within declared numerical tolerances.
+5. Missing, corrupted, clipped and out-of-envelope inputs must trigger the defined invalid/UNKNOWN pathway rather than confident unsupported outputs.
+6. Re-run from a clean environment using immutable manifests; record software versions, commands, seeds, hashes, hardware and failures.
+
+### 13.7 Results and claim gate
+All result cells remain **NOT RUN** until raw outputs, manifests and analysis scripts exist. Synthetic performance supports only claims within the declared simulator envelope. Any claim about physical-world effectiveness requires separately approved real data or physical experiments and an explicit transfer evaluation. A topic remains HOLD if closest-work differentiation, rights, patent review (where relevant), or independent reproduction is unresolved.
