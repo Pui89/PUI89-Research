@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Prior coconut robotics already covers occlusion-conditioned cluster detection and, in 2026, canopy multi-target segmentation plus picking-point localization. Separately, Zhang et al. (2023) present non-invasive 3D coconut quantification using X-ray/CT for internal fruit structure. Consequently, neither occlusion-aware coconut detection nor generic 3D coconut modelling is a defensible novelty claim. A narrower candidate is metric external target-centre reconstruction from orchard views with calibrated camera geometry, uncertainty intervals, observability tests and scene/object-disjoint evaluation. The manuscript must directly compare its output and task assumptions with 2026 picking-point localization; it must explain why a centre/covariance estimate solves a distinct problem and cannot imply cutting-point or manipulation safety.
+
+**Gap status: NOT CLEARED.** Conduct a direct technical comparison of camera configuration, target definition, metric 3D ground truth, occlusion handling, uncertainty and physical evaluation.
+
 ## 3. Problem formulation and mathematical model
 
 For world point p_w and camera pose T_wc, p_c=T_cw p_w and image projection u~Kp_c/z_c. Depth is d(u,v)=Q_z(z(u,v)+ε_z). Estimate centre ĉ and covariance Σ; evaluate e_3D=||ĉ−c||₂ and reprojection error e_2D=||π(K,T_cw,ĉ)−u||₂. Multi-view estimates combine calibrated rays with visibility weights; fully unobservable targets are UNKNOWN.
@@ -193,7 +199,11 @@ This manuscript specifies a bounded, testable, synthetic-first study of Occlusio
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Fu, Y., et al. (2026). Multi-target recognition and picking point location for intelligent coconut picking. *Computers and Electronics in Agriculture*, 243, 111429. https://doi.org/10.1016/j.compag.2026.111429
+- Zhang, Y., et al. (2023). Developing non-invasive 3D quantificational imaging for intelligent coconut analysis system with X-ray. *Plant Methods*, 19, 24. https://doi.org/10.1186/s13007-023-01002-4
+- Divyanth, L. G., et al. (2022). Detection of Coconut Clusters Based on Occlusion Condition Using Attention-Guided Faster R-CNN for Robotic Harvesting. *Foods*, 11(23), 3903. https://doi.org/10.3390/foods11233903
 
 ## Submission checklist
 
