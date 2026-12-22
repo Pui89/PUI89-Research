@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Embedded processor thermal modelling and RC thermal networks are established. Generic thermal prediction or fan control is not novel. Candidate gap requires distinguishing cooling-path degradation from ambient/workload shifts using identifiable parameters and independently validated fault injection, then measuring energy/temperature trade-offs. Keep this research workstream separate from product-design initiatives. **HOLD.**
+
+### 2.1 Topic-specific evidence review
+
 Embedded processor thermal modelling is established, including black-box methods applicable when processor implementation details are unavailable. RC thermal networks are also a well-established modelling abstraction. Thus a generic thermal model, temperature prediction or fan controller is not novel. A narrower candidate would require a demonstrable method to separate cooling-path degradation from ambient and workload shifts, using identifiable parameters and independently validated fault injections, then quantify energy/temperature trade-offs under constraints. The model must not transfer to the separate luggage product-design initiative without an explicit decision; this paper remains its own research workstream.
 
 **Gap status: HOLD.** Search specifically for fan degradation diagnosis, thermal resistance drift, embedded AI workloads, fan telemetry and constrained thermal control; source all thermal parameters and validate identifiability.
