@@ -1,0 +1,18 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"role": "site", "name": "Synthetic Site A"},
+      "geometry": {"type": "Point", "coordinates": [100.5, 13.7]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"kind": "road", "name": "Synthetic Road A"},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[100.5001, 13.699], [100.5001, 13.701]]
+      }
+    }
+  ]
+}
