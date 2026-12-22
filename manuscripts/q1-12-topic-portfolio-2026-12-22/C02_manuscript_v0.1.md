@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Coconut canopy perception and picking-point location are established (Fu et al., 2026); internal 3D coconut quantification using X-ray/CT is also established (Zhang et al., 2023). Generic occlusion-aware detection or 3D coconut modelling cannot be claimed as novel. Candidate scope must be metric external orchard-view centre reconstruction with calibrated uncertainty and observability, directly differentiated from 2026 picking-point localization. **Novelty NOT CLEARED.**
+
+### 2.1 Topic-specific evidence review
+
 Prior coconut robotics already covers occlusion-conditioned cluster detection and, in 2026, canopy multi-target segmentation plus picking-point localization. Separately, Zhang et al. (2023) present non-invasive 3D coconut quantification using X-ray/CT for internal fruit structure. Consequently, neither occlusion-aware coconut detection nor generic 3D coconut modelling is a defensible novelty claim. A narrower candidate is metric external target-centre reconstruction from orchard views with calibrated camera geometry, uncertainty intervals, observability tests and scene/object-disjoint evaluation. The manuscript must directly compare its output and task assumptions with 2026 picking-point localization; it must explain why a centre/covariance estimate solves a distinct problem and cannot imply cutting-point or manipulation safety.
 
 **Gap status: NOT CLEARED.** Conduct a direct technical comparison of camera configuration, target definition, metric 3D ground truth, occlusion handling, uncertainty and physical evaluation.
