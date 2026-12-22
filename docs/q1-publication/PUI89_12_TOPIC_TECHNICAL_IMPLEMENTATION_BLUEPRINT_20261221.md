@@ -144,3 +144,8 @@ The final command generates synthetic evidence only; it does not authorize model
 ## 9. Scope exclusions
 
 This blueprint does not approve hardware purchases, sensors, robotics trials, paid compute, cloud services, package installation, model downloads, dataset downloads, GitHub Actions, merges or deployments. It does not claim that any topic is Q1-ready, novel, trained, tested, physically validated or commercially ready.
+
+
+## 10. PUI89 360° Engineering overlay
+
+Apply [PUI89 360° Engineering](../../PUI89_360_DEGREE_ENGINEERING_STANDARD_V1_2026-12-22.md) to the existing C01–M02 generators, configurations and dossiers. It introduces no new research IDs. Each topic dossier contains its own product-relevant robustness, fault, privacy/security, resource/energy and durability experiment overlay. Extend the machine-readable topic configurations with the `engineering_360` block and keep its status PROPOSED_NOT_RUN until execution evidence is retained. The shared non-regression rule forbids sacrificing primary task quality or any safety/security/privacy/reliability hard gate to reduce cost, latency or energy.

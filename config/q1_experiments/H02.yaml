@@ -121,3 +121,32 @@ release_gates:
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
+
+
+# PUI89 360° Engineering — overlay on this existing canonical topic; not a new topic.
+engineering_360:
+  status: "PROPOSED_NOT_RUN"
+  non_regression:
+    preserve_primary_task_quality: true
+    safety_security_privacy_reliability_are_hard_gates: true
+    acceptance_margin: "ZERO_REGRESSION on primary task-quality endpoints; one-sided confidence interval must rule out degradation; no positive regression margin"
+    if_non_regression_not_demonstrated: "HOLD"
+    reference: "Strongest prespecified fair baseline under matched conditions"
+  robustness_and_fault_experiments:
+    - "Single/correlated sensor faults, simultaneous hazards, power/network outage, latency and replay/spoofed readings"
+  quality_and_safety_endpoints:
+    - "Missed-hazard rate, false alarms per exposure hour, detection delay and safe alert/fallback"
+  resource_efficiency_endpoints:
+    - "Backup-power budget, compute/energy and event-log storage"
+  product_specific_hard_gate:
+    - "Missing or corrupted evidence must never silently become 'no hazard'"
+  shared_measurements:
+    - "p50/p95/p99 latency and deadline misses where applicable"
+    - "Peak RAM/VRAM, CPU/NPU utilization, storage and network transfer"
+    - "Energy per completed task/inference and peak/steady thermal state"
+    - "Worst-condition and compound-fault results; UNKNOWN/abstention coverage"
+    - "Matched baseline comparison, confidence intervals and complete failure log"
+  evidence_boundary:
+    synthetic_is_not_physical_validation: true
+    safety_or_certification_claims_without_independent_evidence: false
+    test_status: "NOT_RUN"

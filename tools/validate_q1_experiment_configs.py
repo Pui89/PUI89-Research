@@ -21,7 +21,7 @@ ROW = re.compile(r"^\|\s*(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)\s*\|(
 REQUIRED_SECTIONS = (
     "topic", "research", "data", "split", "model", "baselines",
     "evaluation", "statistics", "mathematical_model", "reproducibility",
-    "physical_validation", "release_gates",
+    "physical_validation", "release_gates", "engineering_360",
 )
 REQUIRED_FALSE_FLAGS = (
     "human_annotation", "manual_label_correction",
@@ -98,6 +98,25 @@ def validate_config(
         or "provenance_and_sha256:" not in text
     ):
         errors.append(f"{topic_id}: asset-level rights/provenance gate missing")
+    engineering_contract = (
+        'engineering_360:\n  status: "PROPOSED_NOT_RUN"',
+        "  non_regression:\n    preserve_primary_task_quality: true",
+        "    safety_security_privacy_reliability_are_hard_gates: true",
+        '    acceptance_margin: "ZERO_REGRESSION on primary task-quality endpoints; one-sided confidence interval must rule out degradation; no positive regression margin"',
+        '    if_non_regression_not_demonstrated: "HOLD"',
+        "  evidence_boundary:\n    synthetic_is_not_physical_validation: true",
+        '    test_status: "NOT_RUN"',
+    )
+    for required in engineering_contract:
+        if required not in text:
+            errors.append(f"{topic_id}: 360-degree engineering contract missing: {required.splitlines()[0]}")
+    if not re.search(r"^  robustness_and_fault_experiments:\s*\n    - .+", text, re.MULTILINE):
+        errors.append(f"{topic_id}: 360-degree robustness/fault experiment missing")
+    if not re.search(r"^  resource_efficiency_endpoints:\s*\n    - .+", text, re.MULTILINE):
+        errors.append(f"{topic_id}: 360-degree resource/efficiency endpoint missing")
+    if not re.search(r"^  product_specific_hard_gate:\s*\n    - .+", text, re.MULTILINE):
+        errors.append(f"{topic_id}: 360-degree product-specific hard gate missing")
+
     if topic_id == "N02" and scalar(text, 2, "novelty_status") != "HOLD":
         errors.append("N02: novelty_status must remain HOLD until claim-level review")
     return errors
