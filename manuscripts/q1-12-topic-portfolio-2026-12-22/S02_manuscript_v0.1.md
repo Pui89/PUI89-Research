@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Outdoor mobile-robot condition-monitoring studies already distinguish system-generated from terrain-induced vibration using IMU/current and, separately, LiDAR motion cues. Earlier vibration terrain classification also exists. The paper cannot claim first source separation. A possible narrow contribution is physics-residual/counterfactual attribution under independent gait, terrain and injected-fault shifts, with calibrated abstention. **HIGH OVERLAP / NOT CLEARED.**
+
+### 2.1 Topic-specific evidence review
+
 The closest prior art is particularly strong: outdoor mobile-robot condition-monitoring studies already distinguish system-generated from terrain-induced vibration using IMU and motor-current signals, and a related framework uses 3D LiDAR motion features. Earlier work also classifies terrain from vibration induced by robot–terrain interaction. Accordingly, the paper cannot claim first separation of terrain and robot vibration. A potential narrower research question is whether physics residuals and counterfactual simulator interventions can identify source attribution under independently varied gait, terrain and injected fault states, with causal observability and calibrated abstention. This is only a hypothesis for a gap, not a cleared novelty claim.
 
 **Gap status: HIGH OVERLAP / NOT CLEARED.** The experimental protocol must compare directly with the outdoor robot condition-monitoring literature and should not reuse its task framing without a demonstrable methodological difference.
