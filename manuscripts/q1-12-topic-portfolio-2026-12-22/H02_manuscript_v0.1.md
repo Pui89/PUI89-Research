@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Multimodal residential occupancy fusion and physics-based PIR fault diagnosis are established. Neither sensor fusion nor PIR fault detection alone is a contribution. Candidate gap: joint hazard evidence assessment with explicit sensor-health variables, correlated-failure analysis, modality validity and calibrated abstention; compare with late fusion and fault-diagnosis baselines. **Novelty NOT CLEARED.**
+
+### 2.1 Topic-specific evidence review
+
 Multimodal residential occupancy fusion and physics-based PIR sensor diagnosis are already established. These works indicate that neither sensor fusion nor PIR fault detection alone is a contribution. The candidate gap is joint hazard-state evidence assessment with explicit sensor-health latent variables, correlated failure analysis, modality validity and abstention when the evidence is insufficient. It must be shown that the formulation improves calibrated decision quality over ordinary late fusion and explicit fault-diagnosis baselines, not merely that a new fusion architecture can be trained.
 
 **Gap status: NOT CLEARED.** Broaden review to fire, water-leak, electrical anomaly and intrusion sensing, fault-tolerant sensor fusion and selective classification.
