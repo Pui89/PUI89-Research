@@ -57,3 +57,24 @@ The acquisition runner writes only to private quarantine outside Git, verifies p
 | Real-data evaluation | NOT STARTED |
 
 This is an execution log, not a claim of successful acquisition or model training.
+
+
+## Expanded intake attempt — Wave 79
+
+The candidate intake was expanded to five official sources: Baby Broccoli RGB-D, WE3DS, VCD, BDRS2025 road-surface data, and the Husky UAL LiDAR-inertial dataset. A machine-readable registry and metadata-only source probe were added.
+
+A second live DNS check from this execution environment returned name-resolution failures for:
+- `api.data.mendeley.com`
+- `data.mendeley.com`
+- `zenodo.org`
+- `w3.ual.es`
+
+A separate connectivity probe to `api.figshare.com` also failed DNS resolution; it is not currently in the five-candidate registry.
+
+The two Wave 78 datasets remain the only sources with bounded sample-first acquisition permission. Wave 79 VCD, BDRS2025, and Husky are metadata-only candidates and are **not authorized for download** by this change. Their public licence labels do not replace asset-level rights and privacy review.
+
+Added:
+- `docs/intake/PUI89_WAVE79_CANDIDATE_INTAKE_REGISTRY_2026-12-13.json`
+- `tools/data_intake/probe_wave79_candidate_sources.py`
+
+The Wave 79 probe has been implemented in the repository branch but has not been executed here because the runtime cannot resolve the official hosts. It performs metadata-only requests and cannot start downloads. No additional data bytes were acquired.

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "policy": "PUI89_WAVE79_CANDIDATE_DISCOVERY_ONLY",
+  "created_utc": "2026-12-13",
+  "media_origin": "Any country permitted subject to per-asset provenance, rights, privacy and quarantine gates.",
+  "technology_origin": "China-origin or China-controlled models, weights, software, hardware, sensors, compute and suppliers remain excluded unless separately approved.",
+  "candidates": [
+    {
+      "id": "W78-001",
+      "name": "Field-Acquired Baby Broccoli RGB-D",
+      "source": "Mendeley Data",
+      "version": "3",
+      "record_url": "https://data.mendeley.com/datasets/px5p6zdk6k/3",
+      "metadata_url": "https://api.data.mendeley.com/datasets/px5p6zdk6k?version=3",
+      "license_expected": "CC BY 4.0",
+      "acquisition_permission": "WAVE74_SAMPLE_FIRST_APPROVED",
+      "download_policy": "WAVE78_RUNNER_ONLY",
+      "products": [
+        "Coconut Harvest AI"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P06",
+        "P08"
+      ],
+      "use_limit": "Transfer-only; not coconut maturity ground truth. The 94 diameter measurements remain validation/test only."
+    },
+    {
+      "id": "W78-002",
+      "name": "WE3DS RGB-D agriculture dataset",
+      "source": "Zenodo",
+      "version": "1",
+      "record_url": "https://zenodo.org/records/7457983",
+      "metadata_url": "https://zenodo.org/api/records/7457983",
+      "license_expected": "CC BY 4.0",
+      "acquisition_permission": "WAVE74_SAMPLE_FIRST_APPROVED",
+      "download_policy": "WAVE78_RUNNER_ONLY",
+      "products": [
+        "Coconut Harvest AI"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P03",
+        "P06",
+        "P08"
+      ],
+      "use_limit": "Transfer-only; not coconut maturity or orchard validation."
+    },
+    {
+      "id": "W79-001",
+      "name": "Vegetable Crops Dataset for Proximal Sensing (VCD)",
+      "source": "Mendeley Data",
+      "version": "1",
+      "record_url": "https://data.mendeley.com/datasets/d7kbzjr83k/1",
+      "metadata_url": "https://api.data.mendeley.com/datasets/d7kbzjr83k?version=1",
+      "license_expected": "CC BY 4.0",
+      "acquisition_permission": "CONDITIONAL_NO_DOWNLOAD_AUTHORIZATION",
+      "download_policy": "METADATA_ONLY",
+      "products": [
+        "Coconut Harvest AI"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "use_limit": "Bean, maize and leek RGB; transfer-only; verify file-level rights, provenance and annotations before any acquisition."
+    },
+    {
+      "id": "W79-002",
+      "name": "Bangladesh Road Surface (BDRS2025)",
+      "source": "Mendeley Data",
+      "version": "1",
+      "record_url": "https://data.mendeley.com/datasets/n6cvjnx3b6/1",
+      "metadata_url": "https://api.data.mendeley.com/datasets/n6cvjnx3b6?version=1",
+      "license_expected": "CC BY 4.0",
+      "acquisition_permission": "CONDITIONAL_NO_DOWNLOAD_AUTHORIZATION",
+      "download_policy": "METADATA_ONLY",
+      "products": [
+        "PUI89 AI Global SUV",
+        "PUI89 AI Step-Through Scooter"
+      ],
+      "topics": [
+        "P01",
+        "P02",
+        "P08"
+      ],
+      "use_limit": "Road-surface transfer only; not vehicle-specific flood-depth, handling or safety validation."
+    },
+    {
+      "id": "W79-003",
+      "name": "Husky UAL LiDAR-Inertial Dataset",
+      "source": "University of Almeria",
+      "version": "2026-11-16",
+      "record_url": "https://w3.ual.es/~jlblanco/datasets/husky-ual-lidar-inertial-dataset/",
+      "metadata_url": "https://w3.ual.es/~jlblanco/datasets/husky-ual-lidar-inertial-dataset/",
+      "license_expected": "CC BY 4.0",
+      "acquisition_permission": "CONDITIONAL_NO_DOWNLOAD_AUTHORIZATION",
+      "download_policy": "METADATA_ONLY",
+      "products": [
+        "PUI89 Sentinel",
+        "AI HOME",
+        "AI NOMAD"
+      ],
+      "topics": [
+        "P03",
+        "P05",
+        "P06",
+        "P08"
+      ],
+      "use_limit": "Wheeled-platform localization and sensor-fusion transfer only; not quadruped gait/terrain-recovery validation."
+    }
+  ]
+}
