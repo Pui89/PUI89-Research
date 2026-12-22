@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Coconut visual perception and maturity recognition are established. Divyanth et al. (2022) specifically evaluate occlusion-conditioned coconut-cluster detection for robotic harvesting, while a 2021 *Biosystems Engineering* paper addresses maturity-stage detection in complex backgrounds. A 2026 *Computers and Electronics in Agriculture* study extends to multi-target coconut cluster/stalk/leaf segmentation and picking-point localization. These results make generic claims such as 'first AI coconut appearance recognition', 'first occlusion-aware coconut detection' or 'first coconut picking perception' indefensible without much stronger evidence. The defensible C01 boundary is narrower: four operational external-appearance groups, explicitly not maturity or harvest readiness, with deterministic label provenance and invariance/abstention analysis. The review must test whether this taxonomy is genuinely distinct from existing grade/appearance categories and whether the synthetic mapping is scientifically meaningful.
+
+**Gap status: NOT CLEARED.** Closest-work table and a search of fruit grading, appearance categorisation, domain shift and synthetic data validity remain mandatory.
+
 ## 3. Problem formulation and mathematical model
 
 Let a denote renderer appearance parameters and g=f_v(a)∈{1,…,4,UNKNOWN} the versioned deterministic mapping to four operational external-appearance groups. The image observation is I=Q[R(a,L,V,B)+ε], where L,V,B denote illumination, viewpoint and background, Q sampling/quantisation and ε image noise. The estimator returns pθ(g|I); it never estimates latent biological maturity.
@@ -193,7 +199,11 @@ This manuscript specifies a bounded, testable, synthetic-first study of Automati
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Divyanth, L. G., et al. (2022). Detection of Coconut Clusters Based on Occlusion Condition Using Attention-Guided Faster R-CNN for Robotic Harvesting. *Foods*, 11(23), 3903. https://doi.org/10.3390/foods11233903
+- Detection of maturity stages of coconuts in complex background using Faster R-CNN model. (2021). *Biosystems Engineering*, 202, 119–132. https://doi.org/10.1016/j.biosystemseng.2020.12.002
+- Fu, Y., et al. (2026). Multi-target recognition and picking point location for intelligent coconut picking. *Computers and Electronics in Agriculture*, 243, 111429. https://doi.org/10.1016/j.compag.2026.111429
 
 ## Submission checklist
 
