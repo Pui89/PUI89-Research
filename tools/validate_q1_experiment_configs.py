@@ -108,11 +108,11 @@ def validate_config(
     for required in engineering_contract:
         if required not in text:
             errors.append(f"{topic_id}: 360-degree engineering contract missing: {required.splitlines()[0]}")
-    if not re.search(r"^  robustness_and_fault_experiments:\\s*\\n    - .+", text, re.MULTILINE):
+    if not re.search(r"^  robustness_and_fault_experiments:\s*\n    - .+", text, re.MULTILINE):
         errors.append(f"{topic_id}: 360-degree robustness/fault experiment missing")
-    if not re.search(r"^  resource_efficiency_endpoints:\\s*\\n    - .+", text, re.MULTILINE):
+    if not re.search(r"^  resource_efficiency_endpoints:\s*\n    - .+", text, re.MULTILINE):
         errors.append(f"{topic_id}: 360-degree resource/efficiency endpoint missing")
-    if not re.search(r"^  product_specific_hard_gate:\\s*\\n    - .+", text, re.MULTILINE):
+    if not re.search(r"^  product_specific_hard_gate:\s*\n    - .+", text, re.MULTILINE):
         errors.append(f"{topic_id}: 360-degree product-specific hard gate missing")
 
     if topic_id == "N02" and scalar(text, 2, "novelty_status") != "HOLD":
