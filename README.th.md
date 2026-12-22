@@ -1,3 +1,7 @@
+## PUI89 360° Engineering — มาตรฐานวิศวกรรม 360 องศา
+
+- [มาตรฐาน PUI89 360° Engineering v1.0 — รักษาประสิทธิภาพ คุณภาพ ความปลอดภัย และการบูรณาการ SDR](docs/engineering/PUI89_360_DEGREE_ENGINEERING_SDR_NONREGRESSION_STANDARD_V1.0_20261222.md) — ใช้ร่วมกับผลิตภัณฑ์ 6 รายการและหัวข้อวิจัยเดิม 12 หัวข้อ กำหนดหลักห้ามลดประสิทธิภาพ/คุณภาพเพื่อแลกกับการลดทรัพยากร พร้อมเกณฑ์ Safety, Cybersecurity, Efficiency, Fault Tolerance, Reliability, Privacy, Repairability, Sustainability, Interoperability และ Affordability; SDR เป็นเทคโนโลยีทางเลือกตามความจำเป็น ไม่บังคับทุกผลิตภัณฑ์ **สถานะ DOCUMENTED / PROPOSED ยังไม่มีการติดตั้ง SDR หรือทดสอบ/Validate ผลิตภัณฑ์**
+
 # PUI89-Research
 
 **โครงการวิจัยอิสระ | English · ภาษาไทย**
