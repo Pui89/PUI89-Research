@@ -5,13 +5,13 @@
 1. WGS84 GeoJSON site-to-road straight-line proximity.
 2. ESRI ASCII Grid DEM terrain slope using Horn 3×3.
 
-It produces one JSON report, but deliberately does **not** perform a spatial overlay or assert that the DEM covers the site/road corridor.
+It produces one JSON report with an optional application profile for **Coconut Harvest AI**, **PUI89 Sentinel**, or **PUI89 AI Global SUV**. Product profiles list evidence still required; they do not invent operating thresholds. The runner deliberately does **not** perform a spatial overlay or assert that the DEM covers the site/road corridor.
 
 ## Run
 
 ```bash
 python -m unittest discover -s research_tools -p 'test_site_accessibility_report.py' -v
-python -m research_tools.site_accessibility_report roads.geojson terrain.asc --confirm-projected-metre-crs --output site_report.json
+python -m research_tools.site_accessibility_report roads.geojson terrain.asc --confirm-projected-metre-crs --product coconut_harvest_ai --output site_report.json
 ```
 
 Only pass the CRS flag after checking the DEM metadata independently. GeoJSON road coordinates are assumed WGS84 longitude/latitude. The DEM must use a projected CRS with metre units.
@@ -25,7 +25,7 @@ Only pass the CRS flag after checking the DEM metadata independently. GeoJSON ro
 
 ## Test evidence
 
-A local isolated working copy reconstructed from the branch source files was exercised with 17 synthetic unit/CLI checks: **17 passed, 0 failed**. This is local verification, not a GitHub Actions run or independent review. The test report is [PUI89_SITE_ACCESSIBILITY_TEST_REPORT_V0.3.md](PUI89_SITE_ACCESSIBILITY_TEST_REPORT_V0.3.md).
+A local isolated working copy reconstructed from the branch source files was exercised with 19 synthetic unit/CLI checks: **19 passed, 0 failed**. This is local verification, not a GitHub Actions run or independent review. The test report is [PUI89_SITE_ACCESSIBILITY_TEST_REPORT_V0.3.md](PUI89_SITE_ACCESSIBILITY_TEST_REPORT_V0.3.md).
 
 ## Evidence and safety boundary
 
