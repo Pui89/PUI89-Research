@@ -51,6 +51,10 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Inertial event spotting, temporal segmentation and IMU-based handling-task classification are mature. A luggage-mounted rigid-body setting may differ from body-worn human activity recognition, but that alone is not novelty. Formalise rigid-body luggage states using motion, wheel and contact cues; test asynchronous streams and trajectory generalisation; do not infer user identity/intent. Existing patent/claim overlap remains a separate gate. **HOLD.**
+
 ## 3. Problem formulation and mathematical model
 
 Let x_t=[p_t,v_t,q_t] be luggage motion state and u_t external interaction. Sensor i observes y_i,k=h_i(x(τ_i))+b_i+ε_i at τ_i=t_k+δ_i. A temporal state estimator maps asynchronous observations to event posterior p(e_t|y_1:t). The event vocabulary is restricted to observable handling states; it does not infer user identity or intent.
@@ -193,7 +197,11 @@ This manuscript specifies a bounded, testable, synthetic-first study of Luggage 
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+Verified literature seeds checked during the initial search; not an exhaustive bibliography. Verify complete metadata and claim support before submission.
+
+- Junker et al. (2008). *Pattern Recognition*, 41(6), 2010–2024. https://doi.org/10.1016/j.patcog.2007.11.016
+- *Classifying diverse manual material handling tasks using a single wearable sensor* (2021). *Applied Ergonomics*, 93, 103386. https://doi.org/10.1016/j.apergo.2021.103386
+- Niemann et al. (2022). *Sensors*, 22(1), 134. https://doi.org/10.3390/s22010134
 
 ## Submission checklist
 
