@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Multimodal residential occupancy fusion and physics-based PIR sensor diagnosis are already established. These works indicate that neither sensor fusion nor PIR fault detection alone is a contribution. The candidate gap is joint hazard-state evidence assessment with explicit sensor-health latent variables, correlated failure analysis, modality validity and abstention when the evidence is insufficient. It must be shown that the formulation improves calibrated decision quality over ordinary late fusion and explicit fault-diagnosis baselines, not merely that a new fusion architecture can be trained.
+
+**Gap status: NOT CLEARED.** Broaden review to fire, water-leak, electrical anomaly and intrusion sensing, fault-tolerant sensor fusion and selective classification.
+
 ## 3. Problem formulation and mathematical model
 
 Let hazard state z_t and sensor health f_i,t be latent states. Each modality y_i,t=h_i(z_t)+b_i,t+ε_i,t, with fault-dependent bias, dropout and latency. The estimator computes p(z_t|{y_i,t}, {f_i,t}) and a validity score v_t; if sensor-health or evidence thresholds fail, output UNKNOWN rather than a confident hazard class. No actuation is part of this study.
@@ -193,7 +199,10 @@ This manuscript specifies a bounded, testable, synthetic-first study of Sensor-F
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Kashinath, A., Mohan, S., Nambi, A., & Marathe, S. (2021). PIRMedic: A Physics-based Fault Diagnosis for Passive Infra-Red (PIR) Sensors. *ACM BuildSys 2021*. https://www.microsoft.com/en-us/research/publication/pirmedic-a-physics-based-fault-diagnosis-for-passive-infra-red-pir-sensors/
+- Tan, S. Y., et al. (2022). Multimodal sensor fusion framework for residential building occupancy detection. *Energy and Buildings*, 258, 111828. https://doi.org/10.1016/j.enbuild.2021.111828
 
 ## Submission checklist
 
