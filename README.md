@@ -1,3 +1,7 @@
+## PUI89 12-Topic Performance Non-Regression Benchmark
+
+- [12-topic benchmark protocol](docs/engineering/PUI89_12_TOPIC_NON_REGRESSION_BENCHMARK_PROTOCOL_V1.0_20261222.md) and [dependency-free comparator](research_tools/pui89_non_regression_benchmark.py) — strict baseline/candidate comparison for all canonical IDs. Any task-quality regression or failed safety gate rejects; missing comparability evidence or no measured resource benefit holds. [Unit tests](research_tools/test_pui89_non_regression_benchmark.py). The comparator tests supplied point estimates only; statistical non-inferiority, product performance and physical validation remain separate evidence gates.
+
 ## PUI89 360° Engineering — Performance-Preserving & SDR Integration
 
 - [PUI89 360° Engineering — Performance-Preserving, Safety-First & SDR Integration Standard v1.0](docs/engineering/PUI89_360_DEGREE_ENGINEERING_SDR_NONREGRESSION_STANDARD_V1.0_20261222.md) — portfolio-wide lifecycle engineering for six products and the existing twelve canonical topics. Non-negotiable quality/performance non-regression gate; safety, cybersecurity, efficiency, fault tolerance, reliability, privacy, repairability, sustainability, interoperability, affordability and manufacturability. SDR is optional and requirement-led, never mandatory across products. **DOCUMENTED / PROPOSED; no SDR hardware integration, test execution, product validation or certification is claimed.**
