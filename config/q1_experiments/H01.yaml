@@ -118,3 +118,31 @@ release_gates:
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
+
+
+# PUI89 360° Engineering — overlay on this existing canonical topic; not a new topic.
+engineering_360:
+  status: "PROPOSED_NOT_RUN"
+  non_regression:
+    preserve_primary_task_quality: true
+    safety_security_privacy_reliability_are_hard_gates: true
+    acceptance_margin: "TBD; justify and freeze before confirmatory evaluation; never choose after observing test results"
+    reference: "Strongest prespecified fair baseline under matched conditions"
+  robustness_and_fault_experiments:
+    - "Stationary occupancy, pets/thermal disturbance, stuck/drifting sensors, network loss and local-only operation"
+  quality_and_safety_endpoints:
+    - "Identity leakage, cross-session linkability, retention/deletion and unauthorized access alongside occupancy accuracy"
+  resource_efficiency_endpoints:
+    - "Storage and energy per monitored hour"
+  product_specific_hard_gate:
+    - "Reject identity features or persistent tracking; verify privacy-preserving fallback"
+  shared_measurements:
+    - "p50/p95/p99 latency and deadline misses where applicable"
+    - "Peak RAM/VRAM, CPU/NPU utilization, storage and network transfer"
+    - "Energy per completed task/inference and peak/steady thermal state"
+    - "Worst-condition and compound-fault results; UNKNOWN/abstention coverage"
+    - "Matched baseline comparison, confidence intervals and complete failure log"
+  evidence_boundary:
+    synthetic_is_not_physical_validation: true
+    safety_or_certification_claims_without_independent_evidence: false
+    test_status: "NOT_RUN"
