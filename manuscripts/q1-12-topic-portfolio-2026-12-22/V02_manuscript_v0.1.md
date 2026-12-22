@@ -51,6 +51,10 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Autonomous-vehicle fusion literature already covers spatial/temporal calibration, sampling mismatch, latency, synchronization, jitter, clock drift, stale data and graceful degradation. Asynchronous fusion alone is not novel. Demonstrate causal health-aware risk estimation with uncertainty propagation from timing errors and predeclared abstention against standard synchronization/fault-tolerant baselines. **Novelty NOT CLEARED.**
+
 ## 3. Problem formulation and mathematical model
 
 Sensor i provides y_i,k=h_i(x(τ_i))+b_i+ε_i at τ_i=t_k+δ_i. Alignment produces x̂_i(t)=A_i(y_i,k,τ_i,t) with uncertainty propagated from δ_i. Risk R_t=g({x̂_i},health_i); simulator event state is GT only and future state/event labels are prohibited as inputs.
@@ -193,7 +197,10 @@ This manuscript specifies a bounded, testable, synthetic-first study of Asynchro
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+Verified literature seeds checked during the initial search; not an exhaustive bibliography. Verify complete metadata and claim support before submission.
+
+- *Sensor and Sensor Fusion Technology in Autonomous Vehicles: A Review* (2021). *Sensors*. https://pmc.ncbi.nlm.nih.gov/articles/PMC8003231/
+- *From Modality Performance to Graceful Degradation: A PRISMA 2020 Systematic Review of Sensor Architectures for Autonomous Vehicles* (2026). *Sensors*, 26(16), 5316. https://www.mdpi.com/1424-8220/26/16/5316
 
 ## Submission checklist
 
