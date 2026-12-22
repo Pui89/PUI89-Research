@@ -261,3 +261,17 @@ Partition by complete independent groups (scene/object/trajectory/room/run as ap
 
 ### 13.7 Results and claim gate
 All result cells remain **NOT RUN** until raw outputs, manifests and analysis scripts exist. Synthetic performance supports only claims within the declared simulator envelope. Any claim about physical-world effectiveness requires separately approved real data or physical experiments and an explicit transfer evaluation. A topic remains HOLD if closest-work differentiation, rights, patent review (where relevant), or independent reproduction is unresolved.
+
+
+## 13. Topic-specific executable protocol (v0.2)
+
+**Status: SPECIFIED — NOT EXECUTED.** The shared protocol, statistical controls and integrity gates are in [EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md](./EXECUTABLE_EXPERIMENTAL_SPECIFICATION_v0.2.md).
+
+- **Experimental unit:** Thermal transient episode under workload and ambient conditions.
+- **Controlled factors:** Workload/power trace, ambient temperature, airflow, fan speed, heatsink/contact resistance, blockage, thermal mass, sensor lag/noise and throttling.
+- **Deterministic ground truth:** RC/energy-balance simulator state and injected cooling-path parameter changes; workload/ambient separately observed; distinguish parameter truth from estimated state.
+- **Prespecified primary endpoints:** Temperature MAE/RMSE, degradation parameter error, detection delay, false degradation alarms, interval coverage and energy/thermal constraint violations.
+- **Baseline set:** First-order RC; multi-node RC; workload/ambient regression; residual threshold; proposed degradation-aware parameter estimator.
+- **Ablations and OOD:** Remove ambient/workload, fixed vs adaptive parameters, single vs multi-node, disable residual diagnostics; hold out workload cycles, ambient ramps, degradation rates, airflow blockage and sensor lag. Novelty/patent gate remains HOLD.
+
+Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
