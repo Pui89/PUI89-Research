@@ -102,6 +102,8 @@ def validate_config(
         'engineering_360:\n  status: "PROPOSED_NOT_RUN"',
         "  non_regression:\n    preserve_primary_task_quality: true",
         "    safety_security_privacy_reliability_are_hard_gates: true",
+        '    acceptance_margin: "ZERO_REGRESSION on primary task-quality endpoints; one-sided confidence interval must rule out degradation; no positive regression margin"',
+        '    if_non_regression_not_demonstrated: "HOLD"',
         "  evidence_boundary:\n    synthetic_is_not_physical_validation: true",
         '    test_status: "NOT_RUN"',
     )
