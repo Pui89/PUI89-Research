@@ -181,3 +181,10 @@ Use local/offline and free resources where possible. No paid API, paid cloud/GPU
 ## 10. Adoption decision
 
 This standard is a proposed portfolio-wide engineering baseline for Founder review. The non-regression rule is mandatory for future design decisions once adopted. SDR remains an optional candidate subject to requirements, legal authorization, risk review and measured benefit. No hardware selection, purchase, radio transmission, repository-wide code refactor, experiment execution, test pass, product validation or certification is implied by this document.
+
+
+## 11. Executable 12-topic non-regression gate
+
+The executable comparison protocol is maintained in [PUI89 12-Topic Performance Non-Regression Benchmark Protocol](PUI89_12_TOPIC_NON_REGRESSION_BENCHMARK_PROTOCOL_V1.0_20261222.md). The dependency-free comparator is [pui89_non_regression_benchmark.py](../../research_tools/pui89_non_regression_benchmark.py), with [unit tests](../../research_tools/test_pui89_non_regression_benchmark.py).
+
+The comparator checks the twelve canonical topic IDs independently, requires paired evaluation/split manifests and a fixed hardware profile, rejects any declared quality regression or failed safety gate, and holds if no measured resource improvement is demonstrated. It compares supplied point estimates only; repeated paired runs, statistical uncertainty, independent review and physical validation remain mandatory where applicable. The unit tests have been authored but are not reported as executed until actual test output is retained.
