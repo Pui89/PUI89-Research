@@ -277,3 +277,27 @@ All result cells remain **NOT RUN** until raw outputs, manifests and analysis sc
 - **Ablations and OOD:** Remove robot/gait/compliance/friction/uncertainty; hold out terrain families, robot geometry, payload, gait, compound obstacles and sensor dropout.
 
 Freeze parameter ranges from sourced operating envelopes before confirmatory runs. Split by independent groups, never random adjacent frames. Report per-condition and worst-group results, uncertainty intervals, calibration, abstention/UNKNOWN and all invalid cases. Sample size must follow simulation-based power/precision analysis; no arbitrary sample count. All results remain NOT RUN until raw outputs, manifests, code and independent rerun exist. Synthetic conclusions are limited to the declared simulator envelope.
+
+## PUI89 360° Engineering integration — supplementary experiment overlay (PROPOSED; NOT RUN)
+
+This section applies the existing PUI89 360° Engineering lifecycle and hard gates to this canonical manuscript. It is an overlay on the existing research question—not a new topic, a scope expansion, or permission to weaken the primary scientific objective. The governing standard is [PUI89 360° Engineering Standard](https://github.com/Pui89/PUI89-MOS/pull/535) (draft); research implementation is tracked in [Research PR #403](https://github.com/Pui89/PUI89-Research/pull/403) (draft).
+
+### Zero-regression and non-compensable gates
+- Preserve every prespecified primary task-quality endpoint. Candidate changes must demonstrate **zero regression** against the strongest fair, prespecified reference under matched conditions; use paired independent-group comparisons and a prespecified one-sided confidence interval that rules out degradation. No positive regression margin is allowed. If evidence cannot rule out degradation, status is **HOLD**.
+- Safety, cybersecurity, privacy and reliability are hard gates; gains in accuracy, speed, cost or energy cannot compensate for a failed hard gate.
+- Freeze the independent experimental unit, group-disjoint split, baseline/tuning budget, sample-size rationale, statistical analysis and acceptance thresholds before opening the sealed test set. Report effect sizes, confidence intervals, worst-stratum performance and all failures; no selective reporting.
+- Keep synthetic, simulated, bench and physical evidence separate. Synthetic or simulated success is not physical validation, certification, product readiness or permission for real-world operation.
+- Continue to exclude human annotation, manual label correction, pseudo-labels and AI-prediction-derived ground truth. Use only approved deterministic/physical/sensor/metadata authorities; emit UNKNOWN when evidence is insufficient.
+
+### Topic-specific robustness and fault overlay
+- Vary slope, step, gap, surface friction, payload and gait; inject contact-sensor dropout, IMU bias/drift, communication loss and actuator degradation. Measure false-safe rate, support/stability margin, detection-to-safe-stop latency, recovery success and worst-condition traversability. Out-of-envelope terrain must be UNKNOWN/unsafe, not silently extrapolated.
+
+### Resource and energy efficiency endpoints
+Energy per route distance/task, p95/p99 perception-to-control latency, peak compute/memory and safe-stop deadline misses.
+
+Measure resource efficiency only at matched task quality, hardware, runtime, workload and environmental conditions. Any efficiency optimization that fails the zero-regression or a hard safety/security/privacy/reliability gate is rejected or held.
+
+### Evidence status
+- Overlay status: PROPOSED / NOT RUN.
+- No new data acquisition, training, experiment, statistical result, physical test, certification, novelty clearance or publication claim is made by this section.
+- Execution remains blocked until applicable data/model rights, provenance, SHA-256, privacy/origin controls, protocol freeze and independent verification gates pass.
