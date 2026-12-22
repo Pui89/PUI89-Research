@@ -51,6 +51,10 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Kalman-filter roll-angle estimation for two-wheeled vehicles is established, and prior work explicitly studies fault detection in roll-angle estimates. M02 cannot claim novelty for IMU roll estimation or generic motorcycle stability estimation. Candidate contribution: physics-residual attribution between road disturbance, instability and sensor faults under controlled parameter shifts, with strict simulation/physical evidence boundaries. **Novelty NOT CLEARED.**
+
 ## 3. Problem formulation and mathematical model
 
 Use ẋ=f(x,u,θ)+w for a declared two-wheel model with lean φ, roll rate φ̇, yaw rate r, speed v, steering δ and contact state. Observations y=h(x)+b+ε; residual r_t=y_t−h(x̂_t). IMU channels use a_m=Rᵀ(a−g)+b_a+ε_a and ω_m=ω+b_g+ε_g. Simulator constraints define instability GT only within the declared parameter envelope.
@@ -193,7 +197,10 @@ This manuscript specifies a bounded, testable, synthetic-first study of Physics-
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+Verified literature seeds checked during the initial search; not an exhaustive bibliography. Verify complete metadata and claim support before submission.
+
+- Chuang, T.-Y., Zhang, X.-D., & Chen, C.-K. (2022). *Sensors*, 22(22), 8991. https://doi.org/10.3390/s22228991
+- Lisanti, P., Formentin, S., Spelta, C., & Boniolo, I. (2012). Fault detection in roll angle estimation for two-wheeled vehicles. https://www.mobility-compass.eu/?detail-publ=https%3A%2F%2Fwww.mobility-compass.eu%2Fwork%2Fftunivbergamo_oai_aisberg.unibg.it_1044628620&person=https%3A%2F%2Fwww.mobility-compass.eu%2Fperson%2F0000-0001-6889-6219&view=detail
 
 ## Submission checklist
 
