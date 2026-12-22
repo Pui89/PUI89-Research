@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Quadruped traversability already combines geometric/semantic mapping and physical probing/collapsibility; physics-informed tactile terrain classification and digital-double anomaly perception are also established. Generic terrain classification or AI traversability is not novel. Candidate contribution must be robot/gait-conditioned risk with calibrated false-safe and UNKNOWN behaviour under held-out robot/terrain combinations, compared against contact-aware and probing baselines. Synthetic results cannot establish field safety. **Novelty NOT CLEARED.**
+
+### 2.1 Topic-specific evidence review
+
 Legged-robot traversability already includes geometric and semantic mapping, physical terrain probing and collapsibility estimation, with quadruped simulation and physical demonstrations. Physics-informed tactile terrain classification is also established, as is digital-double terrain anomaly perception. Therefore 'robot terrain classification' or 'AI traversability estimation' is not a novelty claim. The candidate distinction is robot/gait-conditioned decision risk with a prespecified false-safe objective, calibration and UNKNOWN behaviour under held-out robot/terrain combinations. The study must compare with contact-aware/probing baselines and explain why a simulator-only label corresponds to the declared operating envelope.
 
 **Gap status: NOT CLEARED.** Synthetic-only work can establish controlled algorithm behaviour but not field traversability or safe navigation.
