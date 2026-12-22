@@ -27,12 +27,12 @@ def extract(video: Path, output: Path, interval: float=2.0, max_frames: int=120)
         subprocess.run([ffmpeg,"-v","error","-ss",str(ts),"-i",str(video),"-frames:v","1","-q:v","2","-y",str(dest)],
                        check=True,capture_output=True)
         if dest.exists():
-            rows.append({"image_path":dest.name,"timestamp_s":f"{ts:.3f}","frame_sha256":sha256(dest),
-                         "source_video":video.name,"source_video_sha256":sha256(video),
+            rows.append({"image_path":dest.name,"timestamp_s":f"{ts:.3f}","image_sha256":sha256(dest),
+                         "source_video":video.name,"source_sha256":sha256(video),
                          "annotation_status":"UNANNOTATED","split":"","capture_group_id":video.stem})
     manifest=output/"cvat_frame_manifest.csv"
     with manifest.open("w",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ["image_path","timestamp_s","frame_sha256","source_video","source_video_sha256","annotation_status","split","capture_group_id"])
+        w=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ["image_path","timestamp_s","image_sha256","source_video","source_sha256","annotation_status","split","capture_group_id"])
         w.writeheader();w.writerows(rows)
     return {"status":"FRAMES_EXTRACTED_FOR_HUMAN_ANNOTATION","frames":len(rows),"manifest":str(manifest),
             "auto_labels_created":0,"training_authorized":False}
