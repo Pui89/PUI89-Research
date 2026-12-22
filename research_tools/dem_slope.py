@@ -40,8 +40,8 @@ def read_ascii_grid(path):
     nc, nr, cell = int(header["ncols"]), int(header["nrows"]), header["cellsize"]
     if nc < 3 or nr < 3 or cell <= 0:
         raise GridError("Grid must be at least 3x3 with positive cellsize.")
-    x = header.get("xllcorner", header.get("xllcenter") - cell / 2)
-    y = header.get("yllcorner", header.get("yllcenter") - cell / 2)
+    x = header["xllcorner"] if "xllcorner" in header else header["xllcenter"] - cell / 2
+    y = header["yllcorner"] if "yllcorner" in header else header["yllcenter"] - cell / 2
     nd = header.get("nodata_value", -9999.0)
     try:
         vals = [float(v) for line in lines[i:] if line.strip() for v in line.split()]
