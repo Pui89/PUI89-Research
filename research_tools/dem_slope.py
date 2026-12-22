@@ -127,7 +127,7 @@ def main(argv=None):
     result = analyze_dem(args.dem, projected_metric_crs_confirmed=True)
     rendered = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
     if args.output:
-        args.output.write_text(rendered + "\\n", encoding="utf-8")
+        args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
     return 0
 
