@@ -137,6 +137,10 @@ def compare(baseline: dict[str, Any], candidate: dict[str, Any]) -> dict[str, An
     for topic in TOPIC_IDS:
         old_topic, new_topic = baseline["topics"][topic], candidate["topics"][topic]
         old_safety, new_safety = old_topic["safety_gate"], new_topic["safety_gate"]
+        if old_safety not in ALLOWED_SAFETY:
+            raise BenchmarkInputError(
+                f"{topic}: baseline safety_gate must be PASS or NOT_APPLICABLE"
+            )
         if old_safety != new_safety:
             raise BenchmarkInputError(f"{topic}: safety_gate classification changed")
         if new_safety not in ALLOWED_SAFETY:
