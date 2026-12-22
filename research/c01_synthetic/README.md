@@ -33,3 +33,27 @@ pre-registered study protocol and independent review.
 Source implementation is committed. Test files are authored; execution status must be
 reported separately. No renderer, image generator, image generation, dataset, model,
 training, real-world transfer or physical validation is claimed.
+
+## Renderer-neutral adapter (implemented; renderer not selected)
+
+- `renderer_adapter.py` defines an injected `RendererAdapter` contract. A separately
+  screened renderer can implement `render(scene, destination)`; no rendering package
+  is imported, installed, or selected by this scaffold.
+- Ground truth is constructed from approved pre-render scene configuration before the
+  renderer is called. After a non-empty output file exists, the adapter computes its
+  SHA-256 and writes an atomic JSONL manifest binding the label to that file.
+- The adapter rejects unapproved profiles, duplicate/unsafe sample IDs, unsupported
+  output extensions, missing outputs and empty outputs. A failed batch does not publish
+  a completion manifest.
+- Test doubles write fixture bytes only; they are not image files and do not demonstrate
+  actual rendering.
+
+### Run adapter contract tests
+
+From this directory:
+
+    python -m unittest discover -s tests -p "test_renderer_adapter.py" -v
+
+Tests are authored but must be run and their result recorded separately. No real renderer,
+image generation, dataset generation, training, evaluation or physical validation is
+claimed. G0-G3 definitions remain Founder-controlled and `NOT_APPROVED` in the example.
