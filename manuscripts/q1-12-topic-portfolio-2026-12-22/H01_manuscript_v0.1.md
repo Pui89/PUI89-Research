@@ -53,6 +53,10 @@ No reference has been fabricated to populate this table.
 
 ### 2.1 Topic-specific evidence review
 
+Residential multimodal occupancy fusion is established, including environmental, image and acoustic sensing and cross-building evaluation. Physics-based PIR fault diagnosis is also established. The contribution must exceed camera-free sensing: define a privacy threat model, no identity representation, bounded transient retention, anonymous count/state, fault robustness and measurable privacy leakage. Identity-free design alone does not prove anonymity. **Novelty NOT CLEARED.**
+
+### 2.1 Topic-specific evidence review
+
 Residential occupancy estimation with multimodal fusion is established, including environmental, image and acoustic modalities and transfer evaluation across multiple houses. Physics-based PIR sensor fault diagnosis is also established. The candidate gap must therefore be more precise than camera-free occupancy detection: a privacy threat model with no identity-bearing representation, bounded transient retention, anonymous occupancy state/count, sensor-fault robustness and calibrated abstention. A rigorous paper must define what information is retained, for how long, what an adversary can infer, and how privacy leakage is measured. 'Identity-free' is a design constraint, not proof of anonymity.
 
 **Gap status: NOT CLEARED.** Add privacy attack models, data minimisation analysis and fair multimodal occupancy baselines.
