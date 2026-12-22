@@ -327,3 +327,9 @@ The engine and nearest-centroid baseline are implemented as standard-library Pyt
 - [12-topic parallel classical baseline](research_tools/integrated_synthetic_baseline_parallel.py)
 
 The local-CPU runner generates and audits all 12 canonical topic datasets, then creates a 72-cell evidence matrix: 12 primary topic-owner artifacts and 60 cross-product transfer-review lanes. Transfer lanes do not inherit labels or trigger duplicate training. Synthetic baseline fitting remains explicitly gated; no physical validation or Q1 readiness is implied.
+
+
+## Project Site Accessibility Intelligence — GIS MVP
+
+- [Zero-cost GeoJSON road-proximity screening prototype](research_tools/site_accessibility_gis.py) and [unit tests](research_tools/test_site_accessibility_gis.py).
+- [MVP specification, run instructions and evidence limits](docs/execution/PUI89_SITE_ACCESSIBILITY_GIS_MVP_20261222.md). **Code committed; GIS-data testing and field validation remain pending.**
