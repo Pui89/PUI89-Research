@@ -51,6 +51,12 @@ A defensible novelty claim cannot be inferred from a broad topic label. The fina
 
 No reference has been fabricated to populate this table.
 
+### 2.1 Topic-specific evidence review
+
+Legged-robot traversability already includes geometric and semantic mapping, physical terrain probing and collapsibility estimation, with quadruped simulation and physical demonstrations. Physics-informed tactile terrain classification is also established, as is digital-double terrain anomaly perception. Therefore 'robot terrain classification' or 'AI traversability estimation' is not a novelty claim. The candidate distinction is robot/gait-conditioned decision risk with a prespecified false-safe objective, calibration and UNKNOWN behaviour under held-out robot/terrain combinations. The study must compare with contact-aware/probing baselines and explain why a simulator-only label corresponds to the declared operating envelope.
+
+**Gap status: NOT CLEARED.** Synthetic-only work can establish controlled algorithm behaviour but not field traversability or safe navigation.
+
 ## 3. Problem formulation and mathematical model
 
 Let H(x,y) be a terrain height field, q robot configuration, γ gait, and μ declared contact parameters. Compute φ(H)=[slope, roughness, step height, gap width, local clearance]. A simulator constraint score J(φ,q,γ,μ) and contact/support state define y_trav only within a frozen operating envelope. The estimator returns p(y_trav|z,q,γ) and uncertainty; no universal safe label is defined.
@@ -193,7 +199,11 @@ This manuscript specifies a bounded, testable, synthetic-first study of Robot-Co
 
 ## References
 
-**Not yet populated.** Insert only verified primary sources with complete author, title, venue, year, DOI/URL and a checked claim-to-source mapping. The final bibliography must be topic-specific and include the closest competing methods, relevant datasets, evaluation methodology and uncertainty/statistical foundations. Never cite a source that has not been opened and checked.
+The following are verified literature seeds checked during the initial search. They are not an exhaustive bibliography. Verify complete author lists, metadata, peer-review status, exact claims and reference formatting before submission.
+
+- Haddeler, G., et al. (2022). Traversability analysis with vision and terrain probing for safe legged robot navigation. *Frontiers in Robotics and AI*. https://pmc.ncbi.nlm.nih.gov/articles/PMC9441904/
+- Pressing and Rubbing: Physics-Informed Features Facilitate Haptic Terrain Classification for Legged Robots. (2022). *IEEE Robotics and Automation Letters*, 7(3), 5990–5997. https://doi.org/10.1109/LRA.2022.3160833
+- Haddeler, G., et al. (2023). Real-time terrain anomaly perception for safe robot locomotion using a digital double framework. *Robotics and Autonomous Systems*, 169, 104512. https://doi.org/10.1016/j.robot.2023.104512
 
 ## Submission checklist
 
