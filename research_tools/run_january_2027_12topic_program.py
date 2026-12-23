@@ -8,6 +8,7 @@ SYNTHETIC_ONLY classical baseline runner. No network, paid services, or Actions.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -58,6 +59,101 @@ def execute(stage: str, command: list[str], timeout: int) -> dict:
             "command": command, "stdout": clean(exc.stdout), "stderr": clean(exc.stderr),
             "duration_seconds": round(time.perf_counter() - started, 6),
         }
+
+
+
+TOPICS = ("C01", "C02", "S01", "S02", "H01", "H02",
+          "N01", "N02", "V01", "V02", "M01", "M02")
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_pipeline_artifacts(output_dir: Path, count: int) -> dict:
+    """Independently verify persisted files after the pipeline process exits."""
+    errors: list[str] = []
+    required = ("manifest.json", "audit_report.json",
+                "portfolio_6x12_evidence_matrix.json", "parallel_execution_report.json")
+    for name in required:
+        if not (output_dir / name).is_file():
+            errors.append(f"required_artifact_missing:{name}")
+    if errors:
+        return {"status": "FAIL", "errors": errors, "verified_file_count": 0}
+
+    try:
+        manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+        audit = json.loads((output_dir / "audit_report.json").read_text(encoding="utf-8"))
+        matrix = json.loads((output_dir / "portfolio_6x12_evidence_matrix.json").read_text(encoding="utf-8"))
+        run_report = json.loads((output_dir / "parallel_execution_report.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {"status": "FAIL", "errors": [f"artifact_json_unreadable:{exc}"],
+                "verified_file_count": 0}
+
+    topics = manifest.get("topics", {})
+    if set(topics) != set(TOPICS):
+        errors.append("manifest_topic_registry_mismatch")
+    if manifest.get("topic_count") != 12 or manifest.get("records_per_topic") != count:
+        errors.append("manifest_topic_or_record_count_mismatch")
+    if manifest.get("total_records") != count * 12:
+        errors.append("manifest_total_record_count_mismatch")
+    for topic in TOPICS:
+        meta = topics.get(topic, {})
+        rel = meta.get("path")
+        if not isinstance(rel, str) or Path(rel).name != rel:
+            errors.append(f"{topic}:invalid_or_missing_artifact_path")
+            continue
+        artifact = output_dir / rel
+        if not artifact.is_file():
+            errors.append(f"{topic}:dataset_file_missing")
+            continue
+        if meta.get("record_count") != count:
+            errors.append(f"{topic}:record_count_mismatch")
+        if meta.get("sha256_jsonl") != sha256_file(artifact):
+            errors.append(f"{topic}:manifest_sha256_mismatch")
+
+    if audit.get("status") != "PASS":
+        errors.append("audit_report_not_PASS")
+    if audit.get("records_audited") != count * 12:
+        errors.append("audit_record_count_mismatch")
+    if matrix.get("product_count") != 6 or matrix.get("topic_count") != 12:
+        errors.append("portfolio_matrix_scope_mismatch")
+    if matrix.get("workstream_count") != 72 or len(matrix.get("workstreams", [])) != 72:
+        errors.append("portfolio_matrix_not_72_cells")
+
+    artifacts = run_report.get("artifacts", {})
+    if not artifacts:
+        errors.append("execution_report_has_no_artifact_hash_inventory")
+    verified = 0
+    for name, metadata in artifacts.items():
+        candidate = output_dir / name
+        if Path(name).name != name or not candidate.is_file():
+            errors.append(f"execution_report_artifact_missing_or_unsafe_path:{name}")
+            continue
+        if candidate.stat().st_size != metadata.get("bytes"):
+            errors.append(f"execution_report_artifact_size_mismatch:{name}")
+            continue
+        if sha256_file(candidate) != metadata.get("sha256"):
+            errors.append(f"execution_report_artifact_sha256_mismatch:{name}")
+            continue
+        verified += 1
+
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "errors": errors,
+        "verified_file_count": verified,
+        "topic_count": len(topics),
+        "records_per_topic": count,
+        "total_records": manifest.get("total_records"),
+        "workstream_count": matrix.get("workstream_count"),
+        "audit_status": audit.get("status"),
+        "training_authorized": manifest.get("training_authorized"),
+        "physical_validation": manifest.get("physical_validation"),
+    }
 
 
 def main() -> int:
@@ -162,12 +258,20 @@ def main() -> int:
             args.timeout * 4,
         )
         stages.append(pipeline)
+        if pipeline["status"] == "PASS":
+            verification = verify_pipeline_artifacts(output_dir, args.count)
+            verification["stage"] = "PERSISTED_ARTIFACT_AND_SHA256_VERIFICATION"
+            stages.append(verification)
     else:
         stages.append({"stage": "PARALLEL_12_TOPIC_GENERATE_AUDIT_MATRIX_AND_SYNTHETIC_BASELINE",
                        "status": "BLOCKED_BY_PRIOR_GATE"})
 
     pipeline_stage = next((s for s in stages if s["stage"].startswith("PARALLEL_12_TOPIC")), None)
-    overall = "PASS_SYNTHETIC_ONLY_PIPELINE" if pipeline_stage and pipeline_stage["status"] == "PASS" else "HOLD"
+    verification_stage = next((s for s in stages if s.get("stage") == "PERSISTED_ARTIFACT_AND_SHA256_VERIFICATION"), None)
+    overall = ("PASS_SYNTHETIC_ONLY_PIPELINE"
+               if pipeline_stage and pipeline_stage["status"] == "PASS"
+               and verification_stage and verification_stage["status"] == "PASS"
+               else "HOLD")
     report = {
         "schema_version": "1.0",
         "programme": "PUI89_JANUARY_2027_12_TOPIC_FULL_PAPER",
