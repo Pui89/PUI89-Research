@@ -181,7 +181,52 @@
     "deep_learning_training": "NOT_PERFORMED",
     "physical_validation": "NOT_PERFORMED",
     "real_world_validation": "NOT_PERFORMED",
-    "manuscript_structure_audit": "SCRIPT_COMMITTED_NOT_EXECUTED_IN_VERIFIED_RUNTIME",
+    "manuscript_structure_audit": "SCRIPT_COMMITTED_NOT_EXECUTED; REQUIRED_HEADINGS_MANUALLY_CHECKED_12_OF_12",
     "topic_specific_protocols": "ADDED_TO_ALL_12_MANUSCRIPTS"
+  },
+  "manuscript_static_review": {
+    "required_sections_checked": [
+      "Abstract",
+      "Introduction",
+      "Research gap and questions",
+      "Contributions",
+      "Methodology",
+      "Results",
+      "Discussion",
+      "Limitations and validity threats",
+      "Reproducibility and data governance",
+      "Conclusion",
+      "References",
+      "Topic-specific experimental specification"
+    ],
+    "topics_with_all_required_headings": [
+      "C01",
+      "C02",
+      "S01",
+      "S02",
+      "H01",
+      "H02",
+      "N01",
+      "N02",
+      "V01",
+      "V02",
+      "M01",
+      "M02"
+    ],
+    "approximate_word_counts": {
+      "C01": 2087,
+      "C02": 2091,
+      "S01": 1979,
+      "S02": 1937,
+      "H01": 1962,
+      "H02": 1987,
+      "N01": 1998,
+      "N02": 2049,
+      "V01": 1893,
+      "V02": 1958,
+      "M01": 1904,
+      "M02": 1929
+    },
+    "interpretation": "Static heading review completed from repository contents. Rough page counts depend on journal template. This is not execution of the committed audit script, scientific peer review, citation verification, or submission-readiness approval."
   }
 }
