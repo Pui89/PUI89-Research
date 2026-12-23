@@ -85,6 +85,8 @@ For every channel, the implementation record must state units, coordinate frame,
 - Synthetic GT and any future physical measured GT must use distinct namespaces and evidence classes.
 - Validate label invariants and physically/geometrically plausible parameter ranges before model fitting.
 
+**Current generator boundary:** `src/pui89_core/topic_generators.py` currently emits structured procedural JSON records with inputs and deterministic ground truth. The current pipeline does not emit rendered RGB/video, CAD/mesh files or physical sensor captures. Therefore these artifacts support structured synthetic-protocol and baseline checks only; they do not establish image-based perception performance, sensor fidelity or real-world accuracy. Any modality-specific claim beyond the emitted fields requires a separate modality-faithful generator or rights-approved measured data, plus its own audit. Synthetic nearest-centroid scores, when run, measure agreement with generator labels only.
+
 The generator must persist scenario state, parameter provenance, units, coordinate frames, timestamps, random seed, generator version, label-rule version and per-record evidence class. Unsupported targets are assigned `UNKNOWN`. Synthetic ground truth and any future physical measured ground truth must remain in separate namespaces.
 
 ### 3.3 Baselines and fair comparison
