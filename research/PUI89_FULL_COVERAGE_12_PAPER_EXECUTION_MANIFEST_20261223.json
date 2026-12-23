@@ -166,7 +166,8 @@
     "Added five-seed aggregation to the C02/N02 physics benchmark and deterministic regression tests for both topic-specific simulators.",
     "Added traceable initial related-work leads and initial bibliographies across all 12 manuscripts, with explicit prior-art boundaries and outstanding systematic-review/patent tasks.",
     "Added separate temporal sequence simulators for S02 (three-axis vibration mixtures with source-waveform oracle), H02 (hazard and sensor-fault sequences), N01 (variable-duration event sequences with exact simulator boundaries), V02 (asynchronous timestamped sensor streams and time-varying hazard intervals), and M02 (simplified two-wheel roll/yaw proxy with IMU faults).",
-    "Added temporal dataset SHA-256/provenance/split/schema/sequence-length audit and regression tests; these are committed but not executed."
+    "Added temporal dataset SHA-256/provenance/split/schema/sequence-length audit and regression tests; these are committed but not executed.",
+    "Added a consolidated evidence index linking all 12 manuscripts, the canonical registry, related-work leads, reproducibility tools, commands and explicit execution limitations."
   ],
   "integration_blockers": [
     "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision.",
@@ -205,7 +206,8 @@
     "N02_dynamic_thermal_diagnosis_control": "IMPLEMENTED_FIVE_SEED_RUNNER_TESTS_COMMITTED_NOT_EXECUTED",
     "related_work": "INITIAL_TRACEABLE_LEADS_AND_BIBLIOGRAPHY_ADDED_TO_12_DRAFTS_NOT_SYSTEMATIC_REVIEW",
     "temporal_simulators": "FIVE_TOPIC_SEQUENCE_GENERATORS_AND_AUDIT_COMMITTED_TESTS_NOT_EXECUTED",
-    "H01_baseline": "OCCUPANCY_COUNT_CLASSIFICATION_WITH_NUMERIC_MAE_AND_OCCUPIED_F1_ADDED_TESTS_NOT_EXECUTED"
+    "H01_baseline": "OCCUPANCY_COUNT_CLASSIFICATION_WITH_NUMERIC_MAE_AND_OCCUPIED_F1_ADDED_TESTS_NOT_EXECUTED",
+    "evidence_index": "COMMITTED"
   },
   "manuscript_static_review": {
     "required_sections_checked": [
@@ -264,7 +266,8 @@
     "research_tools/test_topic_specific_physics_benchmarks.py",
     "docs/q1-publication/PUI89_12_TOPIC_VERIFIED_RELATED_WORK_LEADS_20261224.md",
     "research_tools/advanced_temporal_simulators.py",
-    "research_tools/test_advanced_temporal_simulators.py"
+    "research_tools/test_advanced_temporal_simulators.py",
+    "docs/q1-publication/PUI89_12_PAPER_EVIDENCE_INDEX_20261224.md"
   ],
   "updated_files_this_revision": [
     "research_tools/parallel_synthetic_engine.py",
