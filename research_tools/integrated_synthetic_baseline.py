@@ -11,11 +11,21 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Categorical screening targets emitted by parallel_synthetic_engine.py.
+# These do not replace topic-specific regression, geometry, control or safety metrics.
 TARGET_FIELDS = {
-    "C01": None, "C02": "localization_valid", "S01": None,
-    "S02": "robot_anomaly", "H01": None, "H02": None,
-    "N01": "event_type", "N02": "degradation_state", "V01": "hazard_state",
-    "V02": "risk_state", "M01": "hazard_state", "M02": "anomaly",
+    "C01": "appearance_group",
+    "C02": "visibility_state",
+    "S01": "traversability",
+    "S02": "vibration_source",
+    "H01": "zone_occupied",
+    "H02": "hazard_state",
+    "N01": "handling_event",
+    "N02": "cooling_state",
+    "V01": "water_hazard",
+    "V02": "risk_state",
+    "M01": "mobility_hazard",
+    "M02": "stability_state",
 }
 FORBIDDEN_FEATURE_TOKENS = (
     "simulator", "latent", "ground_truth", "true_", "target_center",
@@ -46,7 +56,9 @@ def _flatten(value, prefix=""):
     return out
 
 def _features(row):
-    flat = _flatten(row.get("inputs", {}))
+    # Native structured-v1 records use "features"; legacy integrated records use "inputs".
+    source = row.get("features", row.get("inputs", {}))
+    flat = _flatten(source)
     return {key: value for key, value in flat.items()
             if not any(token in key.lower() for token in FORBIDDEN_FEATURE_TOKENS)}
 
@@ -58,9 +70,12 @@ def _label(row, topic):
     field = TARGET_FIELDS[topic]
     if field is None:
         return value if isinstance(value, (str, int, float, bool)) else None
-    if not isinstance(value, dict) or field not in value:
+    if isinstance(gt, dict) and field in gt:
+        selected = gt[field]  # Native structured-v1 generator schema.
+    elif isinstance(value, dict) and field in value:
+        selected = value[field]  # Legacy integrated schema.
+    else:
         return None
-    selected = value[field]
     return selected if isinstance(selected, (str, int, float, bool)) else None
 
 def _load_and_verify(root: Path):
@@ -69,11 +84,80 @@ def _load_and_verify(root: Path):
         raise ValueError("manifest.json is missing")
     raw_manifest = manifest_path.read_bytes()
     manifest = json.loads(raw_manifest)
-    if manifest.get("training_authorized") is not False:
-        raise ValueError("unexpected manifest training gate; expected false for synthetic-only data")
     topics = manifest.get("topics")
     if not isinstance(topics, dict) or set(topics) != EXPECTED_TOPICS:
         raise ValueError("manifest must contain exactly the canonical C01-M02 topic set")
+
+    # Native structured-v1 generator output is accepted directly after strict
+    # hash, provenance, schema, identity and group-split checks.
+    native = manifest.get("schema") == "pui89.synthetic.structured.v1"
+    if native:
+        rows_by_topic = {}
+        for topic in sorted(EXPECTED_TOPICS):
+            meta = topics[topic]
+            relative = Path(meta.get("path", ""))
+            if not meta.get("path") or relative.is_absolute() or ".." in relative.parts:
+                raise ValueError(f"{topic}: unsafe or missing manifest path")
+            path = root / relative
+            if not path.is_file():
+                raise ValueError(f"{topic}: dataset file is missing")
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != meta.get("sha256"):
+                raise ValueError(f"{topic}: SHA-256 mismatch")
+            source_rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+            if len(source_rows) != meta.get("records"):
+                raise ValueError(f"{topic}: record count mismatch")
+            normalized, seen_ids, group_splits = [], set(), defaultdict(set)
+            for index, row in enumerate(source_rows):
+                if row.get("schema") != "pui89.synthetic.structured.v1" or row.get("topic_id") != topic:
+                    raise ValueError(f"{topic}: row {index} has invalid native schema or topic id")
+                if row.get("evidence_class") != "SYNTHETIC_ONLY" or row.get("physical_validated") is not False:
+                    raise ValueError(f"{topic}: row {index} has invalid evidence class")
+                sid, group, split = row.get("sample_id"), row.get("scenario_group_id"), row.get("split")
+                if not isinstance(sid, str) or sid in seen_ids:
+                    raise ValueError(f"{topic}: missing or duplicate sample id at row {index}")
+                seen_ids.add(sid)
+                if not isinstance(group, str) or split not in ("train", "validation", "test"):
+                    raise ValueError(f"{topic}: missing group id or invalid split at row {index}")
+                group_splits[group].add(split)
+                provenance = row.get("ground_truth_provenance", {})
+                if provenance.get("source") != "deterministic_generator_state_and_rules":
+                    raise ValueError(f"{topic}: unsupported ground-truth provenance at row {index}")
+                if any(provenance.get(flag) is not False for flag in
+                       ("human_annotation", "manual_correction", "ai_pseudo_label")):
+                    raise ValueError(f"{topic}: forbidden label source at row {index}")
+                gt = row.get("ground_truth")
+                if not isinstance(gt, dict):
+                    raise ValueError(f"{topic}: invalid ground-truth object at row {index}")
+                target = TARGET_FIELDS[topic]
+                if target not in gt:
+                    raise ValueError(f"{topic}: target field {target!r} missing at row {index}")
+                label = gt[target]
+                normalized.append({
+                    "topic_code": topic,
+                    "data_class": "SYNTHETIC",
+                    "inputs": row.get("features", {}),
+                    "ground_truth": {
+                        "status": "KNOWN" if label is not None else "UNKNOWN",
+                        "value": label,
+                        "human_annotation": False,
+                        "pseudo_label": False,
+                        "ai_prediction_used_as_ground_truth": False,
+                    },
+                    "sequence_id": group,
+                    "split": split,
+                    "sample_id": sid,
+                })
+            if any(len(splits) != 1 for splits in group_splits.values()):
+                raise ValueError(f"{topic}: scenario-group split leakage")
+            if {row["split"] for row in normalized} != {"train", "validation", "test"}:
+                raise ValueError(f"{topic}: missing one or more required splits")
+            rows_by_topic[topic] = normalized
+        return manifest, hashlib.sha256(raw_manifest).hexdigest(), rows_by_topic
+
+    # Legacy integrated schema remains supported for existing datasets.
+    if manifest.get("training_authorized") is not False:
+        raise ValueError("unexpected manifest training gate; expected false for synthetic-only data")
     rows_by_topic = {}
     for topic in sorted(EXPECTED_TOPICS):
         meta = topics[topic]
@@ -181,7 +265,7 @@ def _score_topic(rows, topic):
                                  "precision": round(precision, 6),
                                  "recall": round(recall, 6), "f1": round(f1, 6)}
         f1_values.append(f1)
-    raw_feature_keys = set().union(*(_flatten(row.get("inputs", {})).keys() for row in rows))
+    raw_feature_keys = set().union(*(_flatten(row.get("features", row.get("inputs", {}))).keys() for row in rows))
     return {
         "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
         "target_field": TARGET_FIELDS[topic] or "ground_truth.value",
@@ -214,12 +298,17 @@ def run(root: Path, output: Path, authorize: bool):
         "manifest_sha256": manifest_sha,
         "dataset_seed": manifest.get("seed"),
         "dataset_record_count": manifest.get("total_records"),
+        "target_fields_by_topic": TARGET_FIELDS,
+        "input_schema": manifest.get("schema", "legacy_integrated_schema"),
         "topic_count": len(results), "topics": results,
         "limitations": [
             "Classical ML only; no deep-learning weights or model checkpoint.",
             "Simulator/latent/true-state feature fields are excluded from model inputs.",
             "UNKNOWN ground truth remains UNKNOWN and is excluded from supervised scoring; coverage is reported.",
             "Scores measure agreement with synthetic generator rules, not real-world accuracy or simulator fidelity.",
+            "Categorical screening targets do not replace geometric regression, continuous-state estimation, control evaluation or safety metrics required by the topic.",
+            "C02 visibility classification does not validate 3D localization or reconstruction accuracy.",
+            "N02 cooling-state classification does not validate energy-aware control performance.",
             "No physical validation, safety evidence, novelty clearance or Q1 readiness is established.",
         ],
         "duration_seconds": round(time.perf_counter() - started, 6),
