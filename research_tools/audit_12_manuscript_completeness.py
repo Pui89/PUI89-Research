@@ -24,8 +24,8 @@ REQUIRED = {
     "reproducibility": ("## 8. Reproducibility",),
     "conclusion": ("## 9. Conclusion",),
     "references": ("## References",),
-    "topic_specific_protocol": ("## 11. Topic-specific",),
-    "related_work": ("## 12. Related work",),
+    "topic_specific_protocol": ("## 13. Topic-specific",),
+    "related_work": ("## 2.1 Related work",),
 }
 
 def audit_one(topic: str) -> dict:
