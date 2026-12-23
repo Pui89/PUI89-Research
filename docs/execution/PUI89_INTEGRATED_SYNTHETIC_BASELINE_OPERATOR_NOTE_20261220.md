@@ -1,6 +1,6 @@
 # PUI89 Integrated 12-Topic Synthetic Baseline — Operator Note
 
-**Status:** IMPLEMENTED IN CODE / TESTS NOT EXECUTED.
+**Status:** IMPLEMENTED IN CODE / TESTS NOT EXECUTED. The 12 manuscript files and their documentation gate are present; this operator note defines a local CPU execution path, not evidence that it has run.
 
 ## Why this runner exists
 
@@ -50,9 +50,22 @@ checkpoint creation, physical claims, safety claims or deployment.
 ## Commands
 
 ```bash
-python research_tools/generate_audit_12topic_dataset.py generate --count 1200 --seed 8901 --output-dir datasets/synthetic/pui89_12topic_v1
-python research_tools/generate_audit_12topic_dataset.py audit --output-dir datasets/synthetic/pui89_12topic_v1
-python research_tools/integrated_synthetic_baseline.py --dataset-dir datasets/synthetic/pui89_12topic_v1 --authorize-synthetic-baseline
+# 1) Read-only environment and policy checks
+python research_tools/check_local_execution_environment.py --output-dir runs/pui89_jan2027_12topic --count 1200 --workers 12
+python tools/validate_q1_experiment_configs.py
+python research_tools/pui89_governance_guard.py --root .
+python research_tools/check_12topic_manuscript_readiness.py --output reports/q1_publication/12topic_draft_foundation_gate.json
+
+# 2) One CPU-only parallel run: generate -> audit -> 6x12 matrix -> synthetic classical baseline
+python research_tools/run_q1_fasttrack_parallel.py --output-dir runs/pui89_jan2027_12topic --count 1200 --seed 8901 --workers 12 --timeout 3600 --authorize-synthetic-baseline
+```
+
+The parallel runner writes all 12 topic JSONL files, `manifest.json`, `audit_report.json`, `portfolio_6x12_evidence_matrix.json`, `integrated_baseline_report.json`, and `parallel_execution_report.json`. The execution report retains commands, stdout/stderr, stage status, timings, runtime metadata and SHA-256 hashes for produced artifacts. The output directory must be absent or empty; the runner refuses to overwrite existing evidence.
+
+For a focused local regression pass before the data run:
+
+```bash
+python -m pytest tests/test_fasttrack_parallel_pipeline.py tests/test_integrated_12topic_pipeline.py tests/test_topic_generators.py tests/test_synthetic_semantics.py tests/test_integrated_synthetic_baseline.py tests/test_12topic_manuscript_readiness.py -q
 ```
 
 Generation creates 12 JSONL topic files plus a manifest. The audit command
