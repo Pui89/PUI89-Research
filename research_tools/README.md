@@ -122,8 +122,7 @@ python research_tools/check_12topic_manuscript_readiness.py --output reports/q1_
 For local CPU-only synthetic generation, structural/semantic/hash/group-split audit, 6×12 evidence matrix and explicitly acknowledged synthetic classical baseline:
 
 ```bash
-python research_tools/check_local_execution_environment.py --output-dir runs/pui89_jan2027_12topic --count 1200 --workers 12
-python research_tools/run_q1_fasttrack_parallel.py --output-dir runs/pui89_jan2027_12topic --count 1200 --seed 8901 --workers 12 --timeout 3600 --authorize-synthetic-baseline
+python research_tools/run_january_2027_12topic_program.py --output-dir runs/pui89_jan2027_12topic --count 1200 --seed 8901 --workers 12 --timeout 3600
 ```
 
-The parallel run is local-only; it does not use GitHub Actions, paid APIs, paid cloud/GPU or external model downloads. It refuses a non-empty output directory. The generated artifacts are structured procedural JSON records only—not rendered RGB/video, CAD/mesh or physical sensor captures. Synthetic baseline scores measure agreement with deterministic generator labels, not real-world accuracy or simulator fidelity. The command is documented but has **not been executed in this session**.
+The programme orchestrator is fail-closed: it runs environment, configuration, governance and manuscript gates first, then focused tests if pytest is already installed, and only then starts the parallel run. It never installs dependencies. The parallel run is local-only; it does not use GitHub Actions, paid APIs, paid cloud/GPU or external model downloads. It refuses a non-empty output directory. The generated artifacts are structured procedural JSON records only—not rendered RGB/video, CAD/mesh or physical sensor captures. Synthetic baseline scores measure agreement with deterministic generator labels, not real-world accuracy or simulator fidelity. The command is documented but has **not been executed in this session**.
