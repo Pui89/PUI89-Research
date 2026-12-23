@@ -56,6 +56,23 @@ def run_seed(seed: int, scenarios: int, variants: int, output: Path,
         if generation_summary.get("total_records") != scenarios * variants * 12:
             return {"seed": seed, "status": "GENERATION_COUNT_MISMATCH",
                     "generation_summary": generation_summary}
+        audit_command = [
+            sys.executable, str(GENERATOR), "audit",
+            "--dataset-dir", str(dataset),
+        ]
+        audited = subprocess.run(
+            audit_command, cwd=ROOT, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=timeout, check=False,
+        )
+        if audited.returncode != 0:
+            return {"seed": seed, "status": "GENERATOR_AUDIT_FAILED",
+                    "stdout": audited.stdout, "stderr": audited.stderr}
+        audit_report = json.loads(audited.stdout)
+        if (audit_report.get("status") != "PASS"
+                or audit_report.get("topics") != 12
+                or audit_report.get("records_audited") != generation_summary["total_records"]):
+            return {"seed": seed, "status": "GENERATOR_AUDIT_INCOMPLETE",
+                    "audit_report": audit_report}
         baseline_path = output / "baseline_report.json"
         baseline_command = [
             sys.executable, str(BASELINE),
@@ -88,6 +105,8 @@ def run_seed(seed: int, scenarios: int, variants: int, output: Path,
             "status": "PASS_SYNTHETIC_ONLY" if complete else "HOLD_TOPIC_BASELINE",
             "records": generation_summary["total_records"],
             "generator_manifest_sha256": sha256(dataset / "manifest.json"),
+            "generator_audit_status": audit_report["status"],
+            "generator_audit_records": audit_report["records_audited"],
             "baseline_report_sha256": sha256(baseline_path),
             "generator_duration_seconds": generation_summary.get("duration_seconds"),
             "baseline_duration_seconds": report.get("duration_seconds"),
