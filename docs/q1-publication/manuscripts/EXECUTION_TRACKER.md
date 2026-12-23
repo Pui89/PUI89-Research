@@ -16,6 +16,9 @@
 | M02 | [Draft](M02_FULL_PAPER_DRAFT_V0.1.md) | CREATED | NOT RUN | NOT VERIFIED | NOT VERIFIED | NOT RUN | NOT RUN | NOT CLEARED | HOLD |
 
 **Additional implementation notes (2026-12-23):**
+- **Remote static content review (2026-12-23): PASS 12/12** for canonical manuscript title/product alignment, required full-paper headings, explicit no-results state and current generator-boundary disclosure.
+- **Remote static experiment-contract review (2026-12-23): PASS 12/12** for required sections, no-human/no-manual/no-pseudo/no-model-GT flags, group-disjoint split, sealed test, rights/provenance gate and separate physical-evidence boundary; N02 remains HOLD.
+- These are source-content inspections, **not execution of the Python validators or tests**. The new QA script and regression test remain NOT RUN in this session.
 - M01 and M02 YAML were aligned with the current experiment contract: exact false flags for human/manual/pseudo/model-derived labels, GROUP_DISJOINT split, sealed test, asset rights/provenance and separate physical-evidence gate.
 - Local environment preflight now checks Python >=3.10, matching `pyproject.toml`.
 - Added `research_tools/check_12topic_manuscript_readiness.py` and `tests/test_12topic_manuscript_readiness.py`; not executed in this session.
