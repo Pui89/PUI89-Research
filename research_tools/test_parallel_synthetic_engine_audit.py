@@ -50,7 +50,7 @@ class GeneratorAuditTests(unittest.TestCase):
         row = json.loads(lines[0])
         row["topic_title"] = "wrong topic"
         lines[0] = json.dumps(row, sort_keys=True, separators=(",", ":"))
-        path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+        path.write_text("\n".join(lines) + "\\n", encoding="utf-8")
         code, report = self.run_audit()
         self.assertEqual(code, 1)
         self.assertTrue(any("C01:sha256_mismatch" in item for item in report["problems"]))
