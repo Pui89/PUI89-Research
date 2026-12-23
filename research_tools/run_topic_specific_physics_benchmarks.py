@@ -215,29 +215,77 @@ def simulate_n02(samples: int, seed: int) -> dict:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=int, default=2000,
-                        help="episodes/points per topic; N02 rounds down to an even count")
-    parser.add_argument("--seed", type=int, default=8901)
+                        help="C02 points per seed; N02 validation and test each use this many total episodes")
+    parser.add_argument("--seeds", type=int, nargs="+",
+                        default=[8901, 18901, 28901, 38901, 48901])
     parser.add_argument("--output", type=Path,
                         default=Path("reports/benchmarks/pui89_c02_n02_physics_benchmarks.json"))
     args = parser.parse_args(argv)
     if args.samples < 100:
         parser.error("--samples must be at least 100")
+    if not args.seeds or len(set(args.seeds)) != len(args.seeds):
+        parser.error("provide at least one unique seed")
+    runs = []
+    for seed in args.seeds:
+        runs.append({
+            "seed": seed,
+            "C02": simulate_c02(args.samples, seed),
+            "N02": simulate_n02(args.samples, seed + 100),
+        })
+    def summarize(topic, metric):
+        values = [run[topic].get(metric) for run in runs]
+        values = [float(value) for value in values if isinstance(value, (int, float))]
+        return {
+            "per_seed": values,
+            "mean": _mean(values),
+            "sample_sd": statistics.stdev(values) if len(values) > 1 else None,
+            "seed_count": len(values),
+        }
     report = {
         "schema_version": "1.0",
         "portfolio": {"products": 6, "topics": 12},
         "evidence_class": "SYNTHETIC_SIMULATION_ONLY",
-        "seed": args.seed,
-        "C02": simulate_c02(args.samples, args.seed),
-        "N02": simulate_n02(args.samples, args.seed + 100),
+        "seeds": args.seeds,
+        "samples_per_seed": args.samples,
+        "seed_runs": runs,
+        "aggregate": {
+            "C02_mean_3d_center_error_m": summarize("C02", "mean_3d_center_error_m"),
+            "C02_mean_range_absolute_error_m": summarize("C02", "mean_range_absolute_error_m"),
+            "C02_mean_reprojection_error_px": summarize("C02", "mean_reprojection_error_px"),
+            "N02_test_f1": summarize("N02", "diagnostic"),
+            "N02_fixed_fan_energy_wh": summarize("N02", "controller_comparison"),
+        },
         "not_established": ["real-world accuracy", "physical safety", "novelty", "Q1 readiness"]
     }
+    # Nested metric aggregation requires explicit extraction from the topic reports.
+    report["aggregate"]["N02_test_f1"] = {
+        "per_seed": [run["N02"]["diagnostic"]["test_f1"] for run in runs],
+        "mean": _mean([run["N02"]["diagnostic"]["test_f1"] for run in runs]),
+        "sample_sd": statistics.stdev([run["N02"]["diagnostic"]["test_f1"] for run in runs]) if len(runs) > 1 else None,
+        "seed_count": len(runs),
+    }
+    report["aggregate"]["N02_fixed_fan_energy_wh"] = {
+        "per_seed": [run["N02"]["controller_comparison"]["fixed_fan_energy_mean_wh"] for run in runs],
+        "mean": _mean([run["N02"]["controller_comparison"]["fixed_fan_energy_mean_wh"] for run in runs]),
+        "sample_sd": statistics.stdev([run["N02"]["controller_comparison"]["fixed_fan_energy_mean_wh"] for run in runs]) if len(runs) > 1 else None,
+        "seed_count": len(runs),
+    }
+    report["aggregate"]["N02_feedback_fan_energy_wh"] = {
+        "per_seed": [run["N02"]["controller_comparison"]["feedback_fan_energy_mean_wh"] for run in runs],
+        "mean": _mean([run["N02"]["controller_comparison"]["feedback_fan_energy_mean_wh"] for run in runs]),
+        "sample_sd": statistics.stdev([run["N02"]["controller_comparison"]["feedback_fan_energy_mean_wh"] for run in runs]) if len(runs) > 1 else None,
+        "seed_count": len(runs),
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"status": "SYNTHETIC_SIMULATION_COMPLETED",
-                      "output": str(args.output),
-                      "C02_valid_samples": report["C02"]["valid_two_view_samples"],
-                      "N02_validation_episodes": report["N02"]["validation_episodes"],\n                      "N02_test_episodes": report["N02"]["independent_test_episodes"],
-                      "evidence_class": report["evidence_class"]}, indent=2))
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    print(json.dumps({
+        "status": "SYNTHETIC_SIMULATION_COMPLETED",
+        "output": str(args.output),
+        "seed_count": len(runs),
+        "C02_valid_samples_per_seed": [run["C02"]["valid_two_view_samples"] for run in runs],
+        "N02_test_episodes_per_seed": [run["N02"]["independent_test_episodes"] for run in runs],
+        "evidence_class": report["evidence_class"],
+    }, indent=2))
     return 0
 
 if __name__ == "__main__":
