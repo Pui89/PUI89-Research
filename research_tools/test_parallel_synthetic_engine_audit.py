@@ -55,6 +55,24 @@ class GeneratorAuditTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertTrue(any("C01:sha256_mismatch" in item for item in report["problems"]))
 
+    def test_reassigned_group_split_fails_even_with_updated_hash(self):
+        path = self.root / "C02.jsonl"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        row = json.loads(lines[0])
+        row["split"] = "test" if row["split"] != "test" else "train"
+        lines[0] = json.dumps(row, sort_keys=True, separators=(",", ":"))
+        raw = ("\\n".join(lines) + "\\n").encode("utf-8")
+        path.write_bytes(raw)
+        manifest_path = self.root / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        import hashlib
+        manifest["topics"]["C02"]["sha256"] = hashlib.sha256(raw).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        code, report = self.run_audit()
+        self.assertEqual(code, 1)
+        self.assertTrue(any("C02:non_deterministic_group_split" in item
+                            for item in report["problems"]))
+
     def test_manifest_total_count_mismatch_fails(self):
         path = self.root / "manifest.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))
