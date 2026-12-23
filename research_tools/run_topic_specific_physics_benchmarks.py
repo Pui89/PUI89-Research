@@ -95,11 +95,12 @@ def _thermal_episode(rng, degraded: bool, controller: str, steps: int = 900, dt:
     for k in range(steps):
         # Bounded compute workload with reproducible slow/fast variation.
         load = 8.0 + 5.0 * (0.5 + 0.5 * math.sin(k / 73.0)) + rng.uniform(-1.0, 1.0)
+        control_temperature = temperature + rng.gauss(0.0, 0.12)
         if controller == "fixed":
             fan = 0.65
         else:
-            # Temperature feedback only; controller has no access to degradation label.
-            fan = min(1.0, max(0.15, 0.25 + 0.045 * max(0.0, temperature - 42.0)
+            # Uses noisy temperature telemetry only; never reads degradation truth.
+            fan = min(1.0, max(0.15, 0.25 + 0.045 * max(0.0, control_temperature - 42.0)
                                + 0.018 * max(0.0, load - 8.0)))
         conductance = 1.0 / resistance_c_per_w + fan_gain_w_per_c * fan
         derivative = (load - conductance * (temperature - ambient)) / capacity_j_per_c
