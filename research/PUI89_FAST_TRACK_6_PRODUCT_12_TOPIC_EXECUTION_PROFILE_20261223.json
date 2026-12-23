@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "programme": "PUI89",
+  "date": "2026-12-23",
+  "status": "EXECUTION_PROFILE_DOCUMENTED_NOT_RUN",
+  "objective": "Coordinate all six products and twelve canonical research topics in parallel using the existing local CPU-first portfolio runner.",
+  "canonical_registry": "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md",
+  "portfolio": {
+    "products": 6,
+    "topics": 12,
+    "product_topic_infrastructure_slots": 72,
+    "shared_ai_core_is_product": false,
+    "topic_ownership": [
+      {
+        "product_id": "P1",
+        "product": "Coconut Harvest AI",
+        "topics": [
+          "C01",
+          "C02"
+        ]
+      },
+      {
+        "product_id": "P2",
+        "product": "PUI89 Sentinel",
+        "topics": [
+          "S01",
+          "S02"
+        ]
+      },
+      {
+        "product_id": "P3",
+        "product": "AI HOME",
+        "topics": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "product_id": "P4",
+        "product": "AI NOMAD",
+        "topics": [
+          "N01",
+          "N02"
+        ]
+      },
+      {
+        "product_id": "P5",
+        "product": "PUI89 AI Global SUV",
+        "topics": [
+          "V01",
+          "V02"
+        ]
+      },
+      {
+        "product_id": "P6",
+        "product": "AI Step-Through Scooter",
+        "topics": [
+          "M01",
+          "M02"
+        ]
+      }
+    ],
+    "canonical_topics": [
+      {
+        "id": "C01",
+        "title": "Automatic Coconut Appearance-Group Classification under Visual Variations"
+      },
+      {
+        "id": "C02",
+        "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction"
+      },
+      {
+        "id": "S01",
+        "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation"
+      },
+      {
+        "id": "S02",
+        "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies"
+      },
+      {
+        "id": "H01",
+        "title": "Privacy-Preserving Identity-Free Occupancy Estimation"
+      },
+      {
+        "id": "H02",
+        "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment"
+      },
+      {
+        "id": "N01",
+        "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data"
+      },
+      {
+        "id": "N02",
+        "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
+        "novelty": "HOLD"
+      },
+      {
+        "id": "V01",
+        "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions"
+      },
+      {
+        "id": "V02",
+        "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention"
+      },
+      {
+        "id": "M01",
+        "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment"
+      },
+      {
+        "id": "M02",
+        "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults"
+      }
+    ]
+  },
+  "execution_lanes": [
+    {
+      "id": "L1",
+      "name": "Synthetic Data and Automatic Ground Truth",
+      "parallel": true
+    },
+    {
+      "id": "L2",
+      "name": "Model and Baseline Governance",
+      "parallel": true
+    },
+    {
+      "id": "L3",
+      "name": "Evaluation, Ablation and Robustness",
+      "parallel": true
+    },
+    {
+      "id": "L4",
+      "name": "Novelty, Rights and Q1 Manuscript",
+      "parallel": true
+    }
+  ],
+  "defaults": {
+    "records_per_topic_per_seed": 1200,
+    "seeds": [
+      8901,
+      18901,
+      28901,
+      38901,
+      48901
+    ],
+    "total_cpu_workers": 12,
+    "workstream_workers": 72,
+    "timeout_seconds": 3600,
+    "plan_only": false,
+    "authorize_synthetic_classical_baseline": false,
+    "output_directory": "runs/pui89_q1_portfolio_20261223",
+    "execution_engine": "research_tools/run_q1_portfolio.py"
+  },
+  "required_preflight": [
+    "research_tools/pui89_governance_guard.py",
+    "tools/validate_q1_submission_dossiers.py",
+    "tools/validate_q1_experiment_configs.py"
+  ],
+  "execution_sequence": [
+    "Run governance, dossier and all-12-config preflights concurrently; fail closed.",
+    "Build the 72-slot workstream plan and screen evidence readiness.",
+    "Generate five isolated deterministic synthetic replicates for all 12 topics under one shared 12-worker CPU budget.",
+    "Run structural and topic-specific semantic checks, group split and SHA-256 integrity checks.",
+    "Preserve per-topic, per-seed logs and failures; do not average incomplete jobs.",
+    "Run classical baselines only after explicit synthetic-baseline authorization and successful data gates.",
+    "Keep novelty, rights, independent review, physical validation and publication gates separate."
+  ],
+  "constraints": {
+    "zero_cost_only": true,
+    "local_cpu_first": true,
+    "github_actions": false,
+    "paid_compute": false,
+    "paid_apis": false,
+    "kaggle": false,
+    "human_annotation": false,
+    "manual_label_correction": false,
+    "pseudo_labels": false,
+    "ai_predictions_as_ground_truth": false,
+    "unknown_policy": "UNKNOWN",
+    "simulator_oracle_inputs_prohibited": true,
+    "synthetic_and_physical_evidence_separate": true,
+    "deep_learning_training": "NOT_AUTHORIZED_BY_THIS_PROFILE",
+    "dataset_downloads": "NOT_AUTHORIZED_BY_THIS_PROFILE",
+    "physical_testing": false,
+    "deployment": false,
+    "merge_to_main": false
+  },
+  "evidence_policy": {
+    "stages": [
+      "PROPOSED",
+      "DISCOVERED",
+      "SCREENED",
+      "RIGHTS_APPROVED",
+      "IMPLEMENTED",
+      "TRAINED",
+      "TESTED",
+      "VALIDATED"
+    ],
+    "initial_execution_status": "NOT_RUN",
+    "no_claim_without_artifact": true,
+    "q1_readiness": "NOT_ESTABLISHED",
+    "n02_novelty": "HOLD"
+  },
+  "operator_command": "python research_tools/run_q1_portfolio.py --output-dir runs/pui89_q1_portfolio_20261223 --count 1200 --workers 12 --workstream-workers 72 --timeout 3600 --seeds 8901 18901 28901 38901 48901",
+  "note": "This profile configures the existing local runner. Writing this profile does not execute it. Do not use GitHub Actions or a hosted runner to execute it."
+}
