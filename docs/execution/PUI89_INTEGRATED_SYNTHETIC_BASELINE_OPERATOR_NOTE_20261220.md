@@ -50,17 +50,12 @@ checkpoint creation, physical claims, safety claims or deployment.
 ## Commands
 
 ```bash
-# 1) Read-only environment and policy checks
-python research_tools/check_local_execution_environment.py --output-dir runs/pui89_jan2027_12topic --count 1200 --workers 12
-python tools/validate_q1_experiment_configs.py
-python research_tools/pui89_governance_guard.py --root .
-python research_tools/check_12topic_manuscript_readiness.py --output reports/q1_publication/12topic_draft_foundation_gate.json
-
-# 2) One CPU-only parallel run: generate -> audit -> 6x12 matrix -> synthetic classical baseline
-python research_tools/run_q1_fasttrack_parallel.py --output-dir runs/pui89_jan2027_12topic --count 1200 --seed 8901 --workers 12 --timeout 3600 --authorize-synthetic-baseline
+# One command: preflight -> config/governance/manuscript gates -> focused tests (if pytest exists)
+# -> parallel 12-topic generation -> audit -> 6x12 matrix -> SYNTHETIC_ONLY classical baseline
+python research_tools/run_january_2027_12topic_program.py --output-dir runs/pui89_jan2027_12topic --count 1200 --seed 8901 --workers 12 --timeout 3600
 ```
 
-The parallel runner writes all 12 topic JSONL files, `manifest.json`, `audit_report.json`, `portfolio_6x12_evidence_matrix.json`, `integrated_baseline_report.json`, and `parallel_execution_report.json`. The execution report retains commands, stdout/stderr, stage status, timings, runtime metadata and SHA-256 hashes for produced artifacts. The output directory must be absent or empty; the runner refuses to overwrite existing evidence.
+The orchestrator writes `program_execution_report.json`; the nested parallel runner writes all 12 topic JSONL files, `manifest.json`, `audit_report.json`, `portfolio_6x12_evidence_matrix.json`, `integrated_baseline_report.json`, and `parallel_execution_report.json`. The execution report retains commands, stdout/stderr, stage status, timings, runtime metadata and SHA-256 hashes for produced artifacts. The output directory must be absent or empty; the runner refuses to overwrite existing evidence.
 
 For a focused local regression pass before the data run:
 
