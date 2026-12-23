@@ -1,0 +1,148 @@
+{
+  "portfolio": "PUI89",
+  "program": "Full-Coverage 12-Paper Execution",
+  "branch": "research/full-coverage-12-paper-execution-20261223",
+  "status": "IMPLEMENTATION_PLAN_COMMITTED_EXPERIMENTS_NOT_RUN",
+  "constraints": {
+    "zero_cost": true,
+    "no_kaggle": true,
+    "no_paid_api_cloud_gpu": true,
+    "no_human_annotation": true,
+    "no_manual_label_correction": true,
+    "no_ai_pseudo_labels": true
+  },
+  "topics": [
+    {
+      "id": "C01",
+      "product": "Coconut Harvest AI",
+      "scope": "Four-group observable coconut surface-appearance classification",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "C02",
+      "product": "Coconut Harvest AI",
+      "scope": "Occlusion-aware multi-view 3D localization and geometric reconstruction",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "S01",
+      "product": "PUI89 Sentinel",
+      "scope": "Robot-conditioned terrain traversability with uncertainty",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "S02",
+      "product": "PUI89 Sentinel",
+      "scope": "Physics-guided separation of terrain vibration and robot anomalies",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "H01",
+      "product": "AI HOME",
+      "scope": "Identity-free occupancy/activity inference from ambient sensors",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "H02",
+      "product": "AI HOME",
+      "scope": "Multimodal home hazard detection under missing/stale/conflicting sensors",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "N01",
+      "product": "AI NOMAD",
+      "scope": "Luggage handling-event reconstruction from multimodal sensor data",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "N02",
+      "product": "AI NOMAD",
+      "scope": "Thermal degradation detection and energy-aware edge-device control",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "V01",
+      "product": "PUI89 AI Global SUV",
+      "scope": "Vehicle-centric road and water-hazard perception",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "V02",
+      "product": "PUI89 AI Global SUV",
+      "scope": "Asynchronous multimodal vehicle-risk estimation with fault-aware abstention",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "M01",
+      "product": "AI Step-Through Scooter",
+      "scope": "Rider-view floodwater depth and two-wheel mobility hazard assessment",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    },
+    {
+      "id": "M02",
+      "product": "AI Step-Through Scooter",
+      "scope": "Physics-guided two-wheel stability anomaly detection under sensor faults",
+      "status": "WORKING_DRAFT; EXPERIMENTS_NOT_VERIFIED",
+      "generator_execution": "NOT_VERIFIED",
+      "ground_truth_audit": "NOT_VERIFIED",
+      "baseline_results": "NOT_RUN",
+      "ablation_ood": "NOT_RUN",
+      "physical_validation": "NOT_DONE"
+    }
+  ]
+}
