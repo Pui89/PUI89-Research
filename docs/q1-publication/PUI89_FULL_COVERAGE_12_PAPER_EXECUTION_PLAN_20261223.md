@@ -145,3 +145,34 @@ Added `test_integrated_synthetic_baseline_adapter.py` for all-12-topic evaluabil
 **Execution status:** code and test files committed; tests and five-seed runner have NOT YET BEEN EXECUTED in a verified Python environment. Do not report baseline metrics until actual run reports are generated and independently checked.
 
 **Interpretation boundary:** this is a categorical software-pipeline screen. It does not measure C02 metric 3D reconstruction, N02 energy-control performance, continuous-state errors, calibration, safety or physical validity. Those require separate topic-specific experiments.
+
+
+## 8. Implementation addendum — 24 December 2026
+
+The execution branch now contains additional implementation artifacts beyond the original plan:
+
+- A native-schema adapter and leakage-aware categorical baseline for all 12 topics, plus a five-seed CPU runner. This is a software-pipeline screen only.
+- A strict synthetic dataset integrity audit covering the exact topic registry, safe file paths, SHA-256, row schema/title/target, provenance, evidence class, record totals and deterministic scenario-group split assignments.
+- Regression tests for adapter leakage gates, generator determinism, audit tampering and topic-specific simulator contracts. These tests are committed but have **not** been executed in a verified runtime.
+- A separate C02 two-view rectified-stereo simulator with metric 3D centre/range/reprojection outcomes, and an N02 dynamic lumped-RC thermal simulator with validation/test separation and paired controller comparison. Five seeds are configured; these runs have **not** been executed.
+- Initial traceable related-work leads and selected bibliography entries have been added to all 12 manuscripts. This is not a systematic review, full citation audit, patent search or novelty clearance.
+
+### Current manuscript status
+
+All 12 manuscripts have been reordered into a consistent structure: abstract; introduction; research questions; related work; contributions; methodology; results; discussion; limitations; reproducibility; conclusion; topic-specific model and data sections; topic-specific evaluation protocol; references; completion checklist. The latest repository-content review found all required headings in order and no duplicate level-two headings. Current drafts are approximately 1,989–2,355 words each; these are still short working manuscripts, not completed 8-page submission papers.
+
+### Commands for a future verified CPU runtime
+
+```bash
+python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v
+python -m unittest discover -s research_tools -p 'test_topic_specific_physics_benchmarks.py' -v
+python research_tools/audit_12_manuscript_completeness.py
+python research_tools/run_native_structured_12topic_baseline.py --scenarios 400 --variants 3 --workers 5
+python research_tools/run_topic_specific_physics_benchmarks.py --samples 2000 --seeds 8901 18901 28901 38901 48901
+```
+
+Do not trigger paid cloud/compute or GitHub Actions. The above commands are documented for reproducibility and are not evidence that execution has occurred.
+
+### Non-negotiable release gate
+
+No numerical results may be inserted into the manuscripts until the corresponding scripts have run successfully and the output, seeds, hashes, logs and audit reports have been preserved. C02's idealized stereo benchmark is not an orchard-image evaluation. N02's lumped RC/fan model is not measured luggage hardware. The remaining ten topics still require modality-faithful simulation and dedicated metric execution. No paper is Q1-ready until its scientific results, complete references, claim-level novelty/patent review, target-journal scope/indexing and zero-author-charge route have been verified.
