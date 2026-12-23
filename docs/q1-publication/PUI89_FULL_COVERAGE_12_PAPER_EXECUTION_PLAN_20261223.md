@@ -176,3 +176,17 @@ Do not trigger paid cloud/compute or GitHub Actions. The above commands are docu
 ### Non-negotiable release gate
 
 No numerical results may be inserted into the manuscripts until the corresponding scripts have run successfully and the output, seeds, hashes, logs and audit reports have been preserved. C02's idealized stereo benchmark is not an orchard-image evaluation. N02's lumped RC/fan model is not measured luggage hardware. The remaining ten topics still require modality-faithful simulation and dedicated metric execution. No paper is Q1-ready until its scientific results, complete references, claim-level novelty/patent review, target-journal scope/indexing and zero-author-charge route have been verified.
+
+
+### Additional temporal simulation coverage — 24 December 2026
+
+A separate temporal dataset generator now covers five more topics:
+- **S02:** three mixed vibration axes with terrain/gait/motor/fault source waveforms stored separately as simulator oracle.
+- **H02:** water/temperature/current sequences, a bounded hazard interval, modality-validity state and injected sensor faults.
+- **N01:** variable-duration handling-event sequences with per-sample labels and exact event boundaries.
+- **V02:** asynchronous camera-risk/range/vehicle streams, timestamp jitter, stale/dropout/clock faults and a time-varying risk interval.
+- **M02:** simplified single-track yaw/lateral/roll proxy with IMU bias/dropout and separate oracle state.
+
+The temporal generator includes a manifest, SHA-256, deterministic group split, provenance/evidence checks and sequence-length checks. Contract tests are committed but not executed. These are simplified synthetic stream models; they do not yet replace calibrated sensor forward models, full rigid-body/contact simulation, dynamic vehicle models or physical tests.
+
+The H01 classical baseline now screens occupancy count (0–5) and reports numeric MAE plus derived occupied-state F1, rather than reducing the task to a binary occupied flag alone. This is also committed but not executed.
