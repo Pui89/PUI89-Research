@@ -117,3 +117,26 @@ No topic currently satisfies this release rule based on evidence in this remedia
 **TESTING:** NOT YET RUN.  
 **DATA RIGHTS:** no dataset approved; no data downloaded.  
 **TRAINING / PHYSICAL VALIDATION:** NOT AUTHORIZED / NOT PERFORMED.
+
+
+## 8. Governance lifecycle correction added in this remediation branch
+
+A code-level inconsistency was found in the offline governance guard: its evidence-stage list used the older generic `APPROVED` label, while the canonical evidence lifecycle uses `RIGHTS_APPROVED` to distinguish legal/data admission from later implementation approval. The guard now uses the canonical ordered lifecycle:
+
+`PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
+
+For backward compatibility, legacy evidence records with `stage: APPROVED` are normalized to `RIGHTS_APPROVED`. The guard operator note was updated, and a regression test file was added at `tests/test_governance_evidence_stages.py`.
+
+**Execution status:** the new regression tests and the full test suite have NOT RUN in this environment. This is an implemented code/documentation change, not a test PASS. The change does not approve any dataset or authorize training.
+
+
+## 9. Claim-level patent inspection — targeted five-topic batch (23 December 2026)
+
+The novelty register now contains inspected claim-text collision charts for H02, N02, V01, M01 and M02. Strongest overlaps found in this batch:
+- H02: granted US smart-home sensor malfunction claims and a WO home energy/fault mitigation family.
+- N02: CN116480535A/B claims a thermal-path prediction + residual threshold method for fan-component temperature faults; a thermal residual alone is not a novelty contribution.
+- V01: US20260185864A1 claim 1/3 expressly covers vehicle road-water hazard sensing, water-depth estimation and passage alerts (Google Patents displays the application as abandoned; disclosure remains relevant prior art).
+- M01: active CN116758134A/B claim 1 covers monocular + binocular point-cloud water-depth estimation using front-wheel dimensions/waterline.
+- M02: pending CN122186126A claim 1 and dependent claims cover synchronized two-wheeler sensor/actuator/network anomaly detection, anomaly grading, degraded stability control and redundant-sensor checks.
+
+**Decision:** all five remain HOLD / NOT CLEARED. The strongest immediate redesign pressure is N02, M01 and M02. This is a partial claim-text pass, not a complete family review: C01, C02, S01, S02, H01, N01 and V02 still need equivalent work, and all five reviewed families require official-record/prosecution/family confirmation. No novelty PASS, rejection, FTO conclusion or legal opinion is claimed.
