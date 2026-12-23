@@ -53,3 +53,24 @@ This implementation is a reproducible synthetic research prototype. Mark TESTED 
 - Tests now assert a leak scenario's RGB wet-surface pixel and corresponding semantic water-mask pixel, in addition to deterministic leak/obstacle independence, modality file counts, reproducibility, valid semantic IDs, and depth range.
 
 **Remaining limitations:** this is still a small procedural raster renderer. A few visual cues (e.g. sensor-fault markers and terrain appearance) are not represented as separate semantic classes; depth remains a relative proxy. The test suite has been authored and committed but has **NOT YET BEEN EXECUTED** in this environment. Dataset generation and all model/physical validation remain **NOT YET VERIFIED**.
+
+
+## v1.0 cross-topic automated integrity audit
+
+A dependency-free auditor and regression test suite are now implemented:
+
+- \`research_tools/audit_section1_physics_v21.py\`
+- \`research_tools/test_audit_section1_physics_v21.py\`
+
+The audit checks all 12 topic folders; scenario pairing between model and latent indexes; expected frame and signal counts; PPM/PGM headers, dimensions and payload lengths; semantic IDs and depth-proxy ranges; finite signal values; exact frame-clock timestamps; deterministic per-frame label recomputation; model-index exclusion of latent fields; H02 leak RGB/mask/depth agreement; and recomputation of the generator's ordered rendered-modality SHA-256 digest.
+
+Run only after generating data:
+
+\`\`\`bash
+python research_tools/audit_section1_physics_v21.py build/section1/physics_v21 --report build/section1/physics_v21_audit.json
+python -m unittest research_tools.test_generate_section1_physics_v21 research_tools.test_audit_section1_physics_v21 -v
+\`\`\`
+
+**Interpretation:** FAIL means a structural integrity check failed. CONDITIONAL means structural checks passed but at least one item is explicitly NOT_TESTABLE. In particular, statistical feature-target leakage cannot be proven absent by this structural audit; correlated/proxy features require a separate scientific review and controlled ablation. A clean audit is not evidence of model performance, physical validity, novelty, or Q1 readiness.
+
+**Execution status:** auditor and tests are committed as source. They have NOT YET BEEN EXECUTED. Dataset generation and audit results are NOT YET VERIFIED.
