@@ -34,6 +34,10 @@ FORBIDDEN_FEATURE_TOKENS = (
     "scene_current", "scene_visibility", "robot_component_simulator",
     "terrain_component_simulator", "appearance_score", "robot_anomaly_amplitude",
     "degradation_severity", "fan_efficiency_factor", "airflow_factor", "_true",
+    # Generator-known latent variables and explicit injected-fault identifiers
+    # are not deployable sensor inputs and must not enter model fitting.
+    "object_center_camera", "object_radius", "occlusion_fraction",
+    "friction_coefficient", "sensor_fault", "injected_fault", "imu_fault",
 )
 FORBIDDEN_LABEL_FLAGS = ("human_annotation", "pseudo_label", "ai_prediction_used_as_ground_truth")
 EXPECTED_TOPICS = set(TARGET_FIELDS)
