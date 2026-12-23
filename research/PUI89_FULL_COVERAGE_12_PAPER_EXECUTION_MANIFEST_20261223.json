@@ -2,7 +2,7 @@
   "portfolio": "PUI89",
   "program": "Full-Coverage 12-Paper Execution",
   "branch": "research/full-coverage-12-paper-execution-20261223",
-  "status": "ADAPTER_RUNNER_AND_REGRESSION_TESTS_COMMITTED_EXECUTION_NOT_VERIFIED",
+  "status": "EXPANDED_TOPIC_SPECIFIC_SIMULATORS_AND_12_PAPER_RELATED_WORK_COMMITTED_EXECUTION_NOT_VERIFIED",
   "constraints": {
     "zero_cost": true,
     "no_kaggle": true,
@@ -158,20 +158,31 @@
     "Expanded the baseline leakage denylist to exclude simulator-known object geometry, exact occlusion fraction, friction coefficient and injected fault identifiers; regression fixture now checks these exclusions.",
     "Added topic-specific mathematical/evaluation protocols to all 12 individual manuscripts, including modality-appropriate metrics, ablations, OOD splits and explicit evidence boundaries.",
     "Added a static manuscript-structure audit tool for the 12-paper set; it checks required sections and scope/result/reference markers but is not scientific peer review.",
-    "Strengthened the five-seed runner to require the generator's independent SHA-256/provenance/group-split audit to pass before baseline scoring."
+    "Strengthened the five-seed runner to require the generator's independent SHA-256/provenance/group-split audit to pass before baseline scoring.",
+    "Added a stricter generator integrity audit: exact 12-topic registry, safe file-path containment, SHA-256, row schema/topic/title, canonical target presence, provenance flags, evidence class, record totals and scenario-group split isolation.",
+    "Added regression tests for generated-data audit pass/fail conditions and manifest corruption.",
+    "Added a separate two-view rectified-stereo C02 benchmark reporting metric 3D centre/range/reprojection errors and UNKNOWN occlusion cases.",
+    "Added a dynamic lumped-RC N02 benchmark with noisy temperature telemetry, fixed-fan versus feedback control under paired scenarios, and separate synthetic validation/test episodes for residual-threshold diagnosis.",
+    "Added five-seed aggregation to the C02/N02 physics benchmark and deterministic regression tests for both topic-specific simulators.",
+    "Added traceable initial related-work leads and initial bibliographies across all 12 manuscripts, with explicit prior-art boundaries and outstanding systematic-review/patent tasks."
   ],
   "integration_blockers": [
     "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision.",
     "The new adapter and regression tests have been committed but not executed in a verified Python environment; do not report scores until execution.",
     "The categorical baseline is a software-pipeline screen only; C02 metric 3D reconstruction and N02 energy-aware control require separate metrics and experiments.",
     "Baseline denylist was expanded after schema adaptation; rerun regression tests before accepting any score.",
-    "Topic-specific scientific fidelity remains incomplete: current structured records are not rendered RGB/video, calibrated multi-view geometry, temporal waveforms/sequences, dynamic thermal control, or validated vehicle/two-wheel dynamics.",
-    "All manuscript files remain working drafts; word-count checks are not proof of eight-page completeness, and references, novelty, journal indexing and author fees remain unverified."
+    "All manuscript files remain working drafts; word-count checks are not proof of eight-page completeness, and references, novelty, journal indexing and author fees remain unverified.",
+    "Ten other topic tracks still have structured scalar/feature prototypes only; their modality-faithful generators (images/video/3D scenes/waveforms/temporal streams/dynamics) and topic-specific metric runners are not yet complete.",
+    "New C02/N02 simulators are idealized synthetic models and must be executed, sensitivity-tested, independently reproduced, and compared against stronger baselines before their outputs can enter results sections.",
+    "All 12 bibliographies are initial leads only; full systematic literature reviews, citation metadata validation, claim-level patent searches, novelty clearance, journal quartile/indexing and zero-fee publication route checks remain outstanding."
   ],
   "execution_commands": {
     "generator_and_baseline_tests": "python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v",
     "five_seed_cpu_baseline": "python research_tools/run_native_structured_12topic_baseline.py --output-dir runs/native_structured_12topic --scenarios 400 --variants 3 --seeds 8901 18901 28901 38901 48901 --workers 5",
-    "manuscript_structure_audit": "python research_tools/audit_12_manuscript_completeness.py"
+    "manuscript_structure_audit": "python research_tools/audit_12_manuscript_completeness.py",
+    "topic_specific_physics_benchmarks": "python research_tools/run_topic_specific_physics_benchmarks.py --samples 2000 --seeds 8901 18901 28901 38901 48901",
+    "generator_audit_regression_tests": "python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v",
+    "topic_specific_physics_regression_tests": "python -m unittest discover -s research_tools -p 'test_topic_specific_physics_benchmarks.py' -v"
   },
   "execution_state": {
     "unit_tests": "NOT_RUN_IN_VERIFIED_RUNTIME",
@@ -181,8 +192,12 @@
     "deep_learning_training": "NOT_PERFORMED",
     "physical_validation": "NOT_PERFORMED",
     "real_world_validation": "NOT_PERFORMED",
-    "manuscript_structure_audit": "SCRIPT_COMMITTED_NOT_EXECUTED; REQUIRED_HEADINGS_MANUALLY_CHECKED_12_OF_12",
-    "topic_specific_protocols": "ADDED_TO_ALL_12_MANUSCRIPTS"
+    "manuscript_structure_audit": "SCRIPT_UPDATED_TO_CHECK_13_REQUIRED_SECTIONS_NOT_EXECUTED",
+    "topic_specific_protocols": "ADDED_TO_ALL_12_MANUSCRIPTS",
+    "generator_audit": "STRICT_AUDIT_IMPLEMENTED_TESTS_COMMITTED_NOT_EXECUTED",
+    "C02_metric_geometry_benchmark": "IMPLEMENTED_FIVE_SEED_RUNNER_TESTS_COMMITTED_NOT_EXECUTED",
+    "N02_dynamic_thermal_diagnosis_control": "IMPLEMENTED_FIVE_SEED_RUNNER_TESTS_COMMITTED_NOT_EXECUTED",
+    "related_work": "INITIAL_TRACEABLE_LEADS_AND_BIBLIOGRAPHY_ADDED_TO_12_DRAFTS_NOT_SYSTEMATIC_REVIEW"
   },
   "manuscript_static_review": {
     "required_sections_checked": [
@@ -228,5 +243,28 @@
       "M02": 1929
     },
     "interpretation": "Static heading review completed from repository contents. Rough page counts depend on journal template. This is not execution of the committed audit script, scientific peer review, citation verification, or submission-readiness approval."
-  }
+  },
+  "new_files_this_revision": [
+    "research_tools/test_parallel_synthetic_engine_audit.py",
+    "research_tools/run_topic_specific_physics_benchmarks.py",
+    "research_tools/test_topic_specific_physics_benchmarks.py",
+    "docs/q1-publication/PUI89_12_TOPIC_VERIFIED_RELATED_WORK_LEADS_20261224.md"
+  ],
+  "updated_files_this_revision": [
+    "research_tools/parallel_synthetic_engine.py",
+    "research_tools/audit_12_manuscript_completeness.py",
+    "papers/q1_12_topic_parallel/C01.md",
+    "papers/q1_12_topic_parallel/C02.md",
+    "papers/q1_12_topic_parallel/S01.md",
+    "papers/q1_12_topic_parallel/S02.md",
+    "papers/q1_12_topic_parallel/H01.md",
+    "papers/q1_12_topic_parallel/H02.md",
+    "papers/q1_12_topic_parallel/N01.md",
+    "papers/q1_12_topic_parallel/N02.md",
+    "papers/q1_12_topic_parallel/V01.md",
+    "papers/q1_12_topic_parallel/V02.md",
+    "papers/q1_12_topic_parallel/M01.md",
+    "papers/q1_12_topic_parallel/M02.md",
+    "research_tools/run_native_structured_12topic_baseline.py"
+  ]
 }
