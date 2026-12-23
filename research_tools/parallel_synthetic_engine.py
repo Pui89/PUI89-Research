@@ -170,30 +170,105 @@ def generate(args):
     return 0
 
 def audit(args):
-    root=Path(args.dataset_dir); problems=[]; total=0
-    manifest=json.loads((root/"manifest.json").read_text(encoding="utf-8"))
-    for topic,meta in manifest["topics"].items():
-        p=root/meta["path"]; raw=p.read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=meta["sha256"]: problems.append(f"{topic}:sha256_mismatch")
-        seen={}; count=0; groups={}
-        for line in p.read_text(encoding="utf-8").splitlines():
-            row=json.loads(line); count+=1
-            if row["topic_id"]!=topic: problems.append(f"{topic}:topic_mismatch")
-            sid=row["sample_id"]
-            if sid in seen: problems.append(f"{topic}:duplicate_sample:{sid}")
-            seen[sid]=row["split"]
-            g=row["scenario_group_id"]; groups.setdefault(g,set()).add(row["split"])
-            if any(row["ground_truth_provenance"].get(k) is not False for k in ("human_annotation","manual_correction","ai_pseudo_label")):
-                problems.append(f"{topic}:forbidden_label_source")
-            if row["evidence_class"]!="SYNTHETIC_ONLY" or row["physical_validated"] is not False:
-                problems.append(f"{topic}:evidence_class_error")
-        if count!=meta["records"]: problems.append(f"{topic}:record_count_mismatch")
-        if any(len(v)>1 for v in groups.values()): problems.append(f"{topic}:scenario_group_leakage")
-        if set(seen.values())!={"train","validation","test"}: problems.append(f"{topic}:missing_split")
-        total+=count
-    result={"status":"PASS" if not problems else "FAIL","topics":len(manifest["topics"]),"records_audited":total,
-      "problems":problems,"scope":"Integrity, provenance flags and split-leakage audit only; not scientific or physical validation."}
-    print(json.dumps(result,indent=2)); return 0 if not problems else 1
+    root = Path(args.dataset_dir).resolve()
+    problems = []
+    total = 0
+    manifest_path = root / "manifest.json"
+    if not manifest_path.is_file():
+        print(json.dumps({"status": "FAIL", "problems": ["manifest_missing"]}, indent=2))
+        return 1
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(json.dumps({"status": "FAIL", "problems": [f"manifest_invalid:{exc}"]}, indent=2))
+        return 1
+    if manifest.get("schema") != SCHEMA:
+        problems.append("manifest_schema_mismatch")
+    if set(manifest.get("topics", {})) != set(TOPICS):
+        problems.append("manifest_topic_registry_mismatch")
+    topic_reports = {}
+    for topic in TOPICS:
+        meta = manifest.get("topics", {}).get(topic)
+        if not isinstance(meta, dict):
+            problems.append(f"{topic}:manifest_entry_missing")
+            continue
+        rel = Path(str(meta.get("path", "")))
+        if not meta.get("path") or rel.is_absolute() or ".." in rel.parts:
+            problems.append(f"{topic}:unsafe_manifest_path")
+            continue
+        p = (root / rel).resolve()
+        if root not in p.parents or not p.is_file():
+            problems.append(f"{topic}:dataset_file_missing_or_outside_root")
+            continue
+        raw = p.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != meta.get("sha256"):
+            problems.append(f"{topic}:sha256_mismatch")
+        seen = set()
+        group_splits = {}
+        counts = Counter()
+        count = 0
+        for line_number, line in enumerate(raw.decode("utf-8").splitlines(), start=1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                problems.append(f"{topic}:invalid_json_line:{line_number}")
+                continue
+            count += 1
+            if row.get("schema") != SCHEMA or row.get("topic_id") != topic:
+                problems.append(f"{topic}:schema_or_topic_mismatch:{line_number}")
+            sid, group, split = row.get("sample_id"), row.get("scenario_group_id"), row.get("split")
+            if not isinstance(sid, str) or not sid or sid in seen:
+                problems.append(f"{topic}:missing_or_duplicate_sample_id:{line_number}")
+            else:
+                seen.add(sid)
+            if not isinstance(group, str) or not group.startswith(f"{topic}-scene-"):
+                problems.append(f"{topic}:invalid_scenario_group:{line_number}")
+            if split not in ("train", "validation", "test"):
+                problems.append(f"{topic}:invalid_split:{line_number}")
+            else:
+                counts[split] += 1
+            if isinstance(group, str):
+                group_splits.setdefault(group, set()).add(split)
+            provenance = row.get("ground_truth_provenance", {})
+            if provenance.get("source") != "deterministic_generator_state_and_rules":
+                problems.append(f"{topic}:unsupported_gt_provenance:{line_number}")
+            if any(provenance.get(k) is not False for k in
+                   ("human_annotation", "manual_correction", "ai_pseudo_label")):
+                problems.append(f"{topic}:forbidden_label_source:{line_number}")
+            if row.get("evidence_class") != "SYNTHETIC_ONLY" or row.get("physical_validated") is not False:
+                problems.append(f"{topic}:invalid_evidence_class:{line_number}")
+            if not isinstance(row.get("features"), dict) or not isinstance(row.get("ground_truth"), dict):
+                problems.append(f"{topic}:invalid_features_or_ground_truth:{line_number}")
+            elif TOPICS[topic][1] not in row["ground_truth"]:
+                problems.append(f"{topic}:missing_canonical_target:{line_number}")
+            if row.get("topic_title") != TOPICS[topic][0]:
+                problems.append(f"{topic}:topic_title_mismatch:{line_number}")
+        if count != meta.get("records"):
+            problems.append(f"{topic}:record_count_mismatch")
+        if set(counts) != {"train", "validation", "test"}:
+            problems.append(f"{topic}:missing_split")
+        if any(len(v) != 1 for v in group_splits.values()):
+            problems.append(f"{topic}:scenario_group_leakage")
+        if len(group_splits) != int(manifest.get("scenarios_per_topic", -1)):
+            problems.append(f"{topic}:scenario_group_count_mismatch")
+        topic_reports[topic] = {"records": count, "sha256": digest,
+                                "split_records": dict(counts), "scenario_groups": len(group_splits)}
+        total += count
+    if total != manifest.get("total_records"):
+        problems.append("manifest_total_record_count_mismatch")
+    result = {
+        "status": "PASS" if not problems else "FAIL",
+        "topics": len(topic_reports),
+        "records_audited": total,
+        "topic_reports": topic_reports,
+        "problems": problems,
+        "scope": "Integrity, schema, provenance, exact registry, file containment and split-leakage audit only; not scientific or physical validation."
+    }
+    print(json.dumps(result, indent=2))
+    return 0 if not problems else 1
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest="command",required=True)
