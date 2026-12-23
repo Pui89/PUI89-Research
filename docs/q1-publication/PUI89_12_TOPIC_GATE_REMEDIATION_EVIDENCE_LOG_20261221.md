@@ -140,3 +140,19 @@ The novelty register now contains inspected claim-text collision charts for H02,
 - M02: pending CN122186126A claim 1 and dependent claims cover synchronized two-wheeler sensor/actuator/network anomaly detection, anomaly grading, degraded stability control and redundant-sensor checks.
 
 **Decision:** all five remain HOLD / NOT CLEARED. The strongest immediate redesign pressure is N02, M01 and M02. This is a partial claim-text pass, not a complete family review: C01, C02, S01, S02, H01, N01 and V02 still need equivalent work, and all five reviewed families require official-record/prosecution/family confirmation. No novelty PASS, rejection, FTO conclusion or legal opinion is claimed.
+
+
+## 10. Extended first-pass collision screen across all 12 topics
+
+The novelty register now records additional claim-text and closest-literature collision leads for C01, C02, S01, S02, H01, N01 and V02. Combined with the five-topic claim-text batch in Section 9, all 12 canonical topics now have at least one documented prior-art collision lead. This closes the *discovery coverage gap* only; it does not close G1.
+
+Most important overlaps in this extension:
+- C01: coconut visual quality/maturity classification using GLCM/SVM, EfficientNet and colour/texture/shape features.
+- C02: occlusion-aware coconut cluster detection, multi-class cluster/leaf detection, 3D fruit reconstruction and picking-point location.
+- S01: quadruped RGB-D/IMU/point-cloud/foot-force reachability mapping and soft-terrain traversability maps.
+- S02: legged-robot inertial sensor noise suppression for contact-induced vibration; source attribution remains a possible but unproven distinction.
+- H01: active US12044789B2 claims device-free Wi-Fi CSI motion/occupancy estimation.
+- N01: active US12748941B2 family claims luggage-tag inertial data/IMU/impact readings for luggage-mass estimation; adjacent to, but not identical with, event reconstruction.
+- V02: pending US20220315052A1 claims hazard probability using operational information, perception-quality/error-rate and policy-error-rate.
+
+**G1 status:** 12/12 HOLD / NOT CLEARED. Complete family consolidation, prosecution and official-register checks, closest-paper full-text review, exact limitation mapping and inventive-step analysis remain outstanding. No novelty PASS or FTO conclusion is asserted.
