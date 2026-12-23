@@ -28,8 +28,15 @@
 - Preserved each topic's canonical research question, scope boundary, mathematical formulation, sensor forward model, deterministic synthetic-GT strategy, baseline plan, ablations, negative controls, group split, OOD plan and statistical plan where present in its dossier.
 - Added full-paper sections for Abstract, Introduction, Related Work, Methods, Experimental Design, Results, Discussion, Conclusion, Reproducibility, Ethics, Declarations and References.
 - Results are explicitly marked NOT YET AVAILABLE; no metrics, citations, performance claims or conclusions have been fabricated.
+- Added `research_tools/check_12topic_manuscript_readiness.py` and a regression test; these have been committed but not executed in this session.
+- Normalized M01/M02 experiment YAML to the canonical no-annotation/no-pseudo-label, group-disjoint, rights and physical-evidence gate schema.
+- Corrected the local environment preflight to match the project Python minimum of 3.10.
 - Kept N02 novelty status HOLD; its draft is not novelty clearance.
 - Kept synthetic and physical evidence separate. No physical-validation claim is made.
+
+## 2A. Current synthetic-generator boundary
+
+The currently implemented `src/pui89_core/topic_generators.py` emits structured procedural JSON records with inputs and deterministic ground truth. The current integrated pipeline does **not** emit rendered RGB/video, CAD/mesh files or physical sensor captures. It can support structured synthetic-protocol checks and a classical nearest-centroid baseline on permitted fields; it cannot yet establish image-based perception performance, sensor fidelity, simulator fidelity or real-world accuracy. C01/C02/V01/M01 image-based claims and any raw physical sensor claims require modality-faithful generators or rights-approved measured data and separate audits. This limitation is now disclosed in all 12 manuscript drafts.
 
 ## 3. Parallel execution lanes
 
