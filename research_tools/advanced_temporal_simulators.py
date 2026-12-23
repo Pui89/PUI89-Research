@@ -258,9 +258,39 @@ def audit(args):
             if row.get("schema") != SCHEMA or row.get("topic_id") != topic:
                 problems.append(f"{topic}:schema_or_topic_mismatch")
             group, split = row.get("scenario_group_id"), row.get("split")
-            if not isinstance(group, str) or split != _split(group):
+            if not isinstance(group, str) or not group:
+                problems.append(f"{topic}:invalid_scenario_group")
+            elif split != _split(group):
                 problems.append(f"{topic}:invalid_or_non_deterministic_split")
-            groups.setdefault(group, set()).add(split)
+            if isinstance(group, str):
+                groups.setdefault(group, set()).add(split)
+            if row.get("sample_id") != group:
+                problems.append(f"{topic}:sample_group_identity_mismatch")
+            features, oracle = row.get("features", {}), row.get("ground_truth", {})
+            steps = int(manifest.get("steps_per_sequence", 0))
+            sequence_fields = {
+                "S02": (("sensor_axes", 3),),
+                "H02": (("water_signal", steps), ("temperature_c", steps), ("current_a", steps), ("modality_validity", steps)),
+                "N01": (("acceleration_rms_m_s2", steps), ("angular_rate_rms_rad_s", steps), ("contact_state", steps)),
+                "V02": (("camera_risk_signal", steps), ("range_m", steps), ("vehicle_speed_m_s", steps), ("timestamps_ms", steps), ("modality_validity", steps)),
+                "M02": (("steering_rad", steps), ("yaw_rate_rad_s", steps), ("lateral_acceleration_m_s2", steps), ("imu_roll_measured_rad", steps), ("imu_valid", steps)),
+            }
+            for field, expected in sequence_fields[topic]:
+                value = features.get(field)
+                if not isinstance(value, list) or len(value) != expected:
+                    problems.append(f"{topic}:invalid_sequence_length:{field}")
+                elif topic == "S02" and any(not isinstance(axis, list) or len(axis) != steps for axis in value):
+                    problems.append(f"{topic}:invalid_sensor_axis_sequence_length")
+            if topic == "N01" and len(oracle.get("frame_event_labels", [])) != steps:
+                problems.append(f"{topic}:invalid_event_label_sequence_length")
+            if topic == "V02" and len(oracle.get("risk_state_sequence", [])) != steps:
+                problems.append(f"{topic}:invalid_risk_sequence_length")
+            if topic == "M02" and (len(oracle.get("roll_angle_rad", [])) != steps or
+                                   len(oracle.get("stability_state", [])) != steps):
+                problems.append(f"{topic}:invalid_stability_oracle_sequence_length")
+            forbidden_feature_keys = {"injected_fault", "sensor_fault_state", "ground_truth", "oracle_state"}
+            if forbidden_feature_keys.intersection(features):
+                problems.append(f"{topic}:oracle_or_fault_identifier_in_features")
             prov = row.get("ground_truth_provenance", {})
             if prov.get("source") != "deterministic_temporal_simulator_state_and_rules":
                 problems.append(f"{topic}:invalid_gt_source")
