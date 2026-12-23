@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Deterministic CPU-only topic-specific simulators for C02 stereo geometry and N02 thermal control.
+
+Outputs synthetic simulator evidence only. It does not validate cameras, thermal hardware,
+battery safety, field performance, or product readiness.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import random
+import statistics
+from pathlib import Path
+
+def _mean(values):
+    return statistics.mean(values) if values else None
+
+def _percentile(values, q):
+    if not values:
+        return None
+    ordered = sorted(values)
+    index = (len(ordered) - 1) * q
+    lo, hi = math.floor(index), math.ceil(index)
+    return ordered[lo] if lo == hi else ordered[lo] * (hi-index) + ordered[hi] * (index-lo)
+
+def simulate_c02(samples: int, seed: int) -> dict:
+    """Rectified stereo pinhole reconstruction with known calibration and pixel noise."""
+    rng = random.Random(seed)
+    focal_px, baseline_m, pixel_sigma = 820.0, 0.24, 0.6
+    errors_3d, errors_z, reprojection, successes = [], [], [], 0
+    skipped_occlusion = 0
+    for _ in range(samples):
+        x, y, z = rng.uniform(-1.2, 1.2), rng.uniform(-0.8, 0.8), rng.uniform(1.5, 8.0)
+        visible_left = rng.random() > 0.12
+        visible_right = rng.random() > 0.12
+        if not (visible_left and visible_right):
+            skipped_occlusion += 1
+            continue
+        # Cameras are at +/- baseline/2, looking along +Z; no toe-in or distortion.
+        u_l = focal_px * (x + baseline_m / 2) / z + rng.gauss(0, pixel_sigma)
+        u_r = focal_px * (x - baseline_m / 2) / z + rng.gauss(0, pixel_sigma)
+        v_l = focal_px * y / z + rng.gauss(0, pixel_sigma)
+        v_r = focal_px * y / z + rng.gauss(0, pixel_sigma)
+        disparity = u_l - u_r
+        if disparity <= 1e-6:
+            continue
+        z_hat = focal_px * baseline_m / disparity
+        x_hat = ((u_l + u_r) / 2) * z_hat / focal_px
+        y_hat = ((v_l + v_r) / 2) * z_hat / focal_px
+        e3 = math.sqrt((x_hat-x)**2 + (y_hat-y)**2 + (z_hat-z)**2)
+        ez = abs(z_hat-z)
+        # Reproject estimate to both camera image planes.
+        ul_hat = focal_px * (x_hat + baseline_m/2) / z_hat
+        ur_hat = focal_px * (x_hat - baseline_m/2) / z_hat
+        vl_hat = focal_px * y_hat / z_hat
+        vr_hat = vl_hat
+        er = math.sqrt(((ul_hat-u_l)**2 + (ur_hat-u_r)**2 +
+                        (vl_hat-v_l)**2 + (vr_hat-v_r)**2) / 4)
+        errors_3d.append(e3); errors_z.append(ez); reprojection.append(er)
+        successes += e3 <= 0.05
+    n = len(errors_3d)
+    return {
+        "topic": "C02",
+        "status": "SIMULATED_STEREO_METRICS",
+        "samples_requested": samples,
+        "valid_two_view_samples": n,
+        "unknown_due_to_occlusion": skipped_occlusion,
+        "camera_model": "rectified_pinhole_two_view",
+        "focal_px": focal_px, "baseline_m": baseline_m,
+        "pixel_noise_sigma_px": pixel_sigma,
+        "mean_3d_center_error_m": _mean(errors_3d),
+        "median_3d_center_error_m": _percentile(errors_3d, 0.5),
+        "p95_3d_center_error_m": _percentile(errors_3d, 0.95),
+        "mean_range_absolute_error_m": _mean(errors_z),
+        "mean_reprojection_error_px": _mean(reprojection),
+        "success_within_5cm": successes / n if n else None,
+        "limitations": [
+            "Ideal rectified pinhole cameras; calibration is exact.",
+            "No lens distortion, rolling shutter, motion blur, foliage geometry, specular surfaces or correspondence failures.",
+            "Occlusion is a Bernoulli visibility gate, not rendered occluder geometry.",
+            "This is a geometry simulator baseline, not a learned image model or orchard validation."
+        ]
+    }
+
+def _thermal_episode(rng, degraded: bool, controller: str, steps: int = 900, dt: float = 1.0):
+    """Lumped thermal RC model. All coefficients are explicit synthetic assumptions."""
+    ambient = rng.uniform(22.0, 34.0)
+    capacity_j_per_c = 900.0
+    resistance_c_per_w = 0.85 if degraded else 0.42
+    fan_gain_w_per_c = 1.8
+    temperature = ambient + rng.uniform(2.0, 5.0)
+    fan_energy_wh = 0.0
+    temperatures, residuals, loads = [], [], []
+    nominal_resistance = 0.42
+    for k in range(steps):
+        # Bounded compute workload with reproducible slow/fast variation.
+        load = 8.0 + 5.0 * (0.5 + 0.5 * math.sin(k / 73.0)) + rng.uniform(-1.0, 1.0)
+        if controller == "fixed":
+            fan = 0.65
+        else:
+            # Temperature feedback only; controller has no access to degradation label.
+            fan = min(1.0, max(0.15, 0.25 + 0.045 * max(0.0, temperature - 42.0)
+                               + 0.018 * max(0.0, load - 8.0)))
+        conductance = 1.0 / resistance_c_per_w + fan_gain_w_per_c * fan
+        derivative = (load - conductance * (temperature - ambient)) / capacity_j_per_c
+        temperature += derivative * dt
+        sensor_temperature = temperature + rng.gauss(0.0, 0.12)
+        # One-step healthy-model residual from the observed temperature change.
+        predicted_rate = (load - (1.0/nominal_resistance + fan_gain_w_per_c*fan)
+                          * (temperatures[-1] - ambient)) / capacity_j_per_c if temperatures else derivative
+        observed_rate = (sensor_temperature - temperatures[-1]) / dt if temperatures else derivative
+        residuals.append(observed_rate - predicted_rate)
+        temperatures.append(sensor_temperature); loads.append(load)
+        fan_energy_wh += (4.0 * fan**3) * dt / 3600.0
+    return {
+        "degraded_truth": degraded,
+        "controller": controller,
+        "ambient_c": ambient,
+        "peak_temperature_c": max(temperatures),
+        "mean_temperature_c": _mean(temperatures),
+        "fan_energy_wh": fan_energy_wh,
+        "residual_series": residuals,
+        "temperature_series": temperatures,
+        "load_series": loads,
+    }
+
+def simulate_n02(samples: int, seed: int) -> dict:
+    rng = random.Random(seed)
+    episodes = []
+    for degraded in (False, True):
+        for _ in range(samples // 2):
+            episodes.append(_thermal_episode(rng, degraded, "feedback"))
+    # Residual score uses the absolute mean residual over the final 180 s.
+    scores = [abs(_mean(ep["residual_series"][-180:])) for ep in episodes]
+    truths = [ep["degraded_truth"] for ep in episodes]
+    candidates = sorted(set(scores))
+    best = None
+    for threshold in candidates:
+        tp = sum(s >= threshold and y for s, y in zip(scores, truths))
+        fp = sum(s >= threshold and not y for s, y in zip(scores, truths))
+        fn = sum(s < threshold and y for s, y in zip(scores, truths))
+        precision = tp / (tp+fp) if tp+fp else 0.0
+        recall = tp / (tp+fn) if tp+fn else 0.0
+        f1 = 2*precision*recall/(precision+recall) if precision+recall else 0.0
+        if best is None or f1 > best[0]:
+            best = (f1, threshold, precision, recall, tp, fp, fn)
+    threshold = best[1] if best else None
+    # Compare same episode workload/controller initial conditions by separate seeded replay.
+    comparison_rng = random.Random(seed + 1)
+    paired = []
+    for degraded in (False, True):
+        for _ in range(samples // 2):
+            fixed = _thermal_episode(comparison_rng, degraded, "fixed")
+            feedback = _thermal_episode(comparison_rng, degraded, "feedback")
+            paired.append((degraded, fixed, feedback))
+    fixed_energy = [a["fan_energy_wh"] for _, a, _ in paired]
+    feedback_energy = [b["fan_energy_wh"] for _, _, b in paired]
+    fixed_peak = [a["peak_temperature_c"] for _, a, _ in paired]
+    feedback_peak = [b["peak_temperature_c"] for _, _, b in paired]
+    return {
+        "topic": "N02",
+        "status": "SIMULATED_DYNAMIC_THERMAL_DIAGNOSIS_AND_CONTROL",
+        "episodes": len(episodes),
+        "time_step_s": 1.0,
+        "steps_per_episode": 900,
+        "thermal_model": "lumped_RC_with_fan_dependent_conductance",
+        "diagnostic": {
+            "method": "healthy_model_one_step_residual_mean_abs_last_180s",
+            "threshold_selected_on_same_synthetic_sample": threshold,
+            "f1_threshold_optimistic_in_sample": best[0] if best else None,
+            "precision_in_sample": best[2] if best else None,
+            "recall_in_sample": best[3] if best else None,
+            "warning": "Threshold is selected and scored on the same synthetic episodes; use independent seeds/validation split for unbiased estimates."
+        },
+        "controller_comparison": {
+            "fixed_fan_energy_mean_wh": _mean(fixed_energy),
+            "feedback_fan_energy_mean_wh": _mean(feedback_energy),
+            "fixed_peak_temperature_mean_c": _mean(fixed_peak),
+            "feedback_peak_temperature_mean_c": _mean(feedback_peak),
+            "paired_episode_count": len(paired),
+            "controller": "temperature/load feedback; does not use degradation truth"
+        },
+        "limitations": [
+            "Synthetic lumped RC coefficients and fan power law are assumptions, not measured hardware parameters.",
+            "No battery model, fan curve identification, sensor ageing, airflow CFD or actuator constraints.",
+            "Diagnostic threshold is in-sample; report is exploratory, not a validation benchmark.",
+            "Controller is a simple feedback baseline, not a certified thermal safety controller.",
+            "No physical luggage prototype or product safety validation is represented."
+        ]
+    }
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--samples", type=int, default=2000,
+                        help="episodes/points per topic; N02 rounds down to an even count")
+    parser.add_argument("--seed", type=int, default=8901)
+    parser.add_argument("--output", type=Path,
+                        default=Path("reports/benchmarks/pui89_c02_n02_physics_benchmarks.json"))
+    args = parser.parse_args(argv)
+    if args.samples < 100:
+        parser.error("--samples must be at least 100")
+    report = {
+        "schema_version": "1.0",
+        "portfolio": {"products": 6, "topics": 12},
+        "evidence_class": "SYNTHETIC_SIMULATION_ONLY",
+        "seed": args.seed,
+        "C02": simulate_c02(args.samples, args.seed),
+        "N02": simulate_n02(args.samples, args.seed + 100),
+        "not_established": ["real-world accuracy", "physical safety", "novelty", "Q1 readiness"]
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    print(json.dumps({"status": "SYNTHETIC_SIMULATION_COMPLETED",
+                      "output": str(args.output),
+                      "C02_valid_samples": report["C02"]["valid_two_view_samples"],
+                      "N02_episodes": report["N02"]["episodes"],
+                      "evidence_class": report["evidence_class"]}, indent=2))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
