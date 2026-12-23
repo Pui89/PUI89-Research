@@ -1,7 +1,7 @@
 # Luggage Handling-Event Reconstruction from Multimodal Sensor Data
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
-**Topic:** N01 | **Product:** PUI89 AI NOMAD    
+**Topic:** N01 | **Product:** AI NOMAD    
 **Evidence class:** Synthetic research design; no empirical results are claimed.  
 **Author information:** To be completed by the Founder.
 
