@@ -125,31 +125,47 @@ def _thermal_episode(rng, degraded: bool, controller: str, steps: int = 900, dt:
     }
 
 def simulate_n02(samples: int, seed: int) -> dict:
-    rng = random.Random(seed)
-    episodes = []
-    for degraded in (False, True):
-        for _ in range(samples // 2):
-            episodes.append(_thermal_episode(rng, degraded, "feedback"))
-    # Residual score uses the absolute mean residual over the final 180 s.
-    scores = [abs(_mean(ep["residual_series"][-180:])) for ep in episodes]
-    truths = [ep["degraded_truth"] for ep in episodes]
-    candidates = sorted(set(scores))
+    """Independent synthetic calibration/test episodes plus paired controller comparison."""
+    per_class_per_split = max(25, samples // 4)
+    def make_set(set_seed):
+        local_rng = random.Random(set_seed)
+        episodes = []
+        for degraded in (False, True):
+            for _ in range(per_class_per_split):
+                episodes.append(_thermal_episode(local_rng, degraded, "feedback"))
+        return episodes
+    validation = make_set(seed)
+    test = make_set(seed + 1)
+
+    val_scores = [abs(_mean(ep["residual_series"][-180:])) for ep in validation]
+    val_truth = [ep["degraded_truth"] for ep in validation]
+    candidates = sorted(set(val_scores))
     best = None
     for threshold in candidates:
-        tp = sum(s >= threshold and y for s, y in zip(scores, truths))
-        fp = sum(s >= threshold and not y for s, y in zip(scores, truths))
-        fn = sum(s < threshold and y for s, y in zip(scores, truths))
+        tp = sum(s >= threshold and y for s, y in zip(val_scores, val_truth))
+        fp = sum(s >= threshold and not y for s, y in zip(val_scores, val_truth))
+        fn = sum(s < threshold and y for s, y in zip(val_scores, val_truth))
         precision = tp / (tp+fp) if tp+fp else 0.0
         recall = tp / (tp+fn) if tp+fn else 0.0
         f1 = 2*precision*recall/(precision+recall) if precision+recall else 0.0
         if best is None or f1 > best[0]:
-            best = (f1, threshold, precision, recall, tp, fp, fn)
-    threshold = best[1] if best else None
-    # Compare same episode workload/controller initial conditions by separate seeded replay.
-    comparison_rng = random.Random(seed + 1)
+            best = (f1, threshold, precision, recall)
+    threshold = best[1] if best else 0.0
+
+    test_scores = [abs(_mean(ep["residual_series"][-180:])) for ep in test]
+    test_truth = [ep["degraded_truth"] for ep in test]
+    tp = sum(s >= threshold and y for s, y in zip(test_scores, test_truth))
+    fp = sum(s >= threshold and not y for s, y in zip(test_scores, test_truth))
+    fn = sum(s < threshold and y for s, y in zip(test_scores, test_truth))
+    tn = sum(s < threshold and not y for s, y in zip(test_scores, test_truth))
+    precision = tp / (tp+fp) if tp+fp else 0.0
+    recall = tp / (tp+fn) if tp+fn else 0.0
+    f1_test = 2*precision*recall/(precision+recall) if precision+recall else 0.0
+    # Controller comparison uses a third independent random stream and paired episodes.
+    comparison_rng = random.Random(seed + 2)
     paired = []
     for degraded in (False, True):
-        for _ in range(samples // 2):
+        for _ in range(per_class_per_split):
             fixed = _thermal_episode(comparison_rng, degraded, "fixed")
             feedback = _thermal_episode(comparison_rng, degraded, "feedback")
             paired.append((degraded, fixed, feedback))
@@ -160,17 +176,20 @@ def simulate_n02(samples: int, seed: int) -> dict:
     return {
         "topic": "N02",
         "status": "SIMULATED_DYNAMIC_THERMAL_DIAGNOSIS_AND_CONTROL",
-        "episodes": len(episodes),
+        "validation_episodes": len(validation),
+        "independent_test_episodes": len(test),
         "time_step_s": 1.0,
         "steps_per_episode": 900,
         "thermal_model": "lumped_RC_with_fan_dependent_conductance",
         "diagnostic": {
             "method": "healthy_model_one_step_residual_mean_abs_last_180s",
-            "threshold_selected_on_same_synthetic_sample": threshold,
-            "f1_threshold_optimistic_in_sample": best[0] if best else None,
-            "precision_in_sample": best[2] if best else None,
-            "recall_in_sample": best[3] if best else None,
-            "warning": "Threshold is selected and scored on the same synthetic episodes; use independent seeds/validation split for unbiased estimates."
+            "threshold_selected_on_validation": threshold,
+            "validation_f1": best[0] if best else None,
+            "test_confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+            "test_precision": precision,
+            "test_recall": recall,
+            "test_f1": f1_test,
+            "warning": "Independent synthetic episodes only; performance depends on assumed RC parameters and noise."
         },
         "controller_comparison": {
             "fixed_fan_energy_mean_wh": _mean(fixed_energy),
@@ -183,7 +202,7 @@ def simulate_n02(samples: int, seed: int) -> dict:
         "limitations": [
             "Synthetic lumped RC coefficients and fan power law are assumptions, not measured hardware parameters.",
             "No battery model, fan curve identification, sensor ageing, airflow CFD or actuator constraints.",
-            "Diagnostic threshold is in-sample; report is exploratory, not a validation benchmark.",
+            "Diagnostic threshold is selected on a separate synthetic validation split and scored on an independent synthetic test split.",
             "Controller is a simple feedback baseline, not a certified thermal safety controller.",
             "No physical luggage prototype or product safety validation is represented."
         ]
@@ -209,7 +228,7 @@ def main(argv=None):
         "not_established": ["real-world accuracy", "physical safety", "novelty", "Q1 readiness"]
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"status": "SYNTHETIC_SIMULATION_COMPLETED",
                       "output": str(args.output),
                       "C02_valid_samples": report["C02"]["valid_two_view_samples"],
