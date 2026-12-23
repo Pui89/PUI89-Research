@@ -139,7 +139,7 @@ def _load_and_verify(root: Path):
                     "inputs": row.get("features", {}),
                     "ground_truth": {
                         "status": "KNOWN" if label is not None else "UNKNOWN",
-                        "value": label,
+                        "value": {target: label},
                         "human_annotation": False,
                         "pseudo_label": False,
                         "ai_prediction_used_as_ground_truth": False,
