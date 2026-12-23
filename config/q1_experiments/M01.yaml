@@ -1,8 +1,13 @@
+# PUI89 topic experiment configuration — M01
+# Status: specification only; all TBD values require approval before confirmatory evaluation.
 schema_version: "1.0"
 topic:
   id: "M01"
   product: "AI Step-Through Scooter"
   canonical_title: "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment"
+  registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
+  protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
+  dossier: "docs/q1-publication/research_dossiers/M01.md"
   status: "DOCUMENTED"
   novelty_status: "NOT_YET_CLEARED"
 research:
@@ -10,77 +15,103 @@ research:
   null_hypothesis: "The proposed rider-view estimator does not reduce water-depth error or improve hazard assessment over geometric waterline/road-plane baselines on held-out scenes."
   alternative_hypothesis: "It reduces depth error or improves hazard assessment on held-out scenes while abstaining when waterline/road geometry is unobservable."
   primary_endpoint: "TBD — freeze before test evaluation"
-  practical_effect_threshold: "TBD — justify before test evaluation"
+  practical_significance_threshold: "TBD — justify before test evaluation"
+  scope_boundary: "Not generic flood-depth detection alone; no dangerous floodwater riding tests or safe-riding guarantee."
 data:
   evidence_class: "SYNTHETIC_SPECIFIED"
   modalities:
-    - Rider-view RGB
-    - optional depth and calibrated camera/road geometry; simulator water state is GT only.
+    - "Rider-view RGB observations represented in the current structured generator as procedural geometric/sensor features; rendered image files are not currently produced by this generator."
+    - "Optional depth and calibrated camera/road geometry are future extensions; simulator water state is GT only."
   generator_revision: "TBD"
+  seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Road elevation/profile, water-surface geometry, camera pose/calibration and simulated water depth. Physical references require independent gauges or calibrated depth instruments."
-    rule_revision: "TBD"
+    method_revision: "TBD"
     human_annotation: false
-    manual_correction: false
+    manual_label_correction: false
     pseudo_labels: false
-    ai_prediction_as_ground_truth: false
+    ai_predictions_as_ground_truth: false
     unknown_policy: "UNKNOWN when unobservable or rule preconditions fail"
-  rights_status: "NOT_YET_VERIFIED"
+  rights:
+    status: "NOT_YET_VERIFIED"
+    commercial_use_and_ai_training: "Must pass asset-level review before external assets are used"
+    provenance_and_sha256: "Required for every external asset and generated artifact"
+    privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
   group_key: "road profile × water-surface geometry × rider camera trajectory/pose × scene seed"
-  fractions: "TBD — freeze before generation"
+  train_fraction: "TBD — freeze before generation"
+  validation_fraction: "TBD — freeze before generation"
+  test_fraction: "TBD — freeze before generation"
+  random_frame_split_as_primary: false
   test_set_sealed: true
-  frame_random_split_as_primary: false
 model:
   family: "TBD after baseline screening"
+  architecture: "TBD"
   checkpoint: "None approved"
-  weight_rights_provenance_origin_security: "NOT_YET_VERIFIED"
+  checkpoint_sha256: "TBD if admitted"
+  weight_licence_and_provenance: "NOT_YET_VERIFIED"
+  features_must_exclude:
+    - "simulator-only latent ground truth"
+    - "target-derived metadata"
+    - "future information"
+    - "split identifiers and label-encoding filenames"
 baselines:
   - name: "Geometric waterline/road-plane method"
     status: "CANDIDATE_NOT_RUN"
-  - name: "calibrated stereo/depth baseline where available."
+  - name: "Calibrated stereo/depth baseline where available"
     status: "CANDIDATE_NOT_RUN"
 evaluation:
   metrics:
     - "Depth MAE/RMSE"
     - "waterline localization"
     - "hazard precision/recall"
-    - "calibration and UNKNOWN when references are occluded."
+    - "calibration and UNKNOWN coverage when references are occluded"
   ablations:
     - "Camera height/pitch"
     - "road slope"
     - "reflections"
     - "visibility"
-    - "calibration perturbation."
-  negative_controls: "Dry road; puddle/reflection without meaningful depth; obscured waterline; road-plane ambiguity. Return UNKNOWN where geometric intersections are not identifiable."
-  ood_robustness: "Held-out road slope/profile, water surface, camera height/pitch, reflections, adverse lighting, occlusion and calibration errors."
-  uncertainty: "Calibration plus risk-coverage or task-appropriate selective metric; thresholds TBD"
+    - "calibration perturbation"
+  negative_controls:
+    design: "Dry road; puddle/reflection without meaningful depth; obscured waterline; road-plane ambiguity. Return UNKNOWN where geometric intersections are not identifiable."
+    status: "PLANNED_NOT_RUN"
+  ood_robustness:
+    design: "Held-out road slope/profile, water surface, camera height/pitch, reflections, adverse lighting, occlusion and calibration errors."
+    status: "PLANNED_NOT_RUN"
+  uncertainty:
+    calibration_metric: "TBD by output type"
+    selective_metric: "Risk-coverage or task-appropriate selective metric"
+    abstention_policy: "TBD and freeze before evaluation"
 statistics:
-  independent_unit: "Independent unit is a road-water scene/trajectory group. Report paired depth errors and group-bootstrap CIs; predefine task-relevant depth tolerance before opening test set."
-  confidence_intervals: "REQUIRED"
-  effect_sizes: "REQUIRED"
+  independent_unit: "Independent road-water scene/trajectory group; repeated frames are not independent replicates."
+  confidence_intervals: "Required; group-bootstrap by scene/trajectory"
+  effect_sizes: "Required"
+  paired_comparison: "Use paired scene-level comparisons where scenarios are matched"
+  multiple_comparison_policy: "TBD before confirmatory analysis"
   sample_size_rationale: "TBD before final test generation"
 mathematical_model:
   state: "road profile z_r(x); water surface z_w(x); rider camera pose T_rc; local depth d_w=z_w−z_r"
   equations: "For a calibrated pixel, camera ray r(λ)=C+λK⁻¹ũ intersects road and water-surface models. Local depth d_w(x)=z_w(x)−z_r(x) under a shared vertical datum and declared geometry. Propagate pose/surface uncertainty; image appearance alone is not a depth measurement."
-sensor_forward_model:
-  description: "RGB I=Q{Render(road,water,T_rc,K,L)+ε_I}; optional depth d=Q_z(z+ε_z). Model reflections, refraction/occlusion, camera pitch/height, road slope, visibility and invalid returns."
+  sensor_forward_model: "RGB I=Q{Render(road,water,T_rc,K,L)+ε_I}; optional depth d=Q_z(z+ε_z). Model reflections, refraction/occlusion, camera pitch/height, road slope, visibility and invalid returns. Current generator produces structured procedural records, not rendered RGB/depth files."
+  parameter_sources_and_units: "TBD; distinguish assumed, analytic, literature, manufacturer and measured values"
 reproducibility:
-  commit: "TBD"
+  repository_commit: "TBD"
+  environment_lock: "TBD"
+  run_command: "TBD"
   dataset_manifest_sha256: "TBD"
   split_manifest_sha256: "TBD"
-  environment_and_run_command: "TBD"
-  immutable_experiment_record: true
+  experiment_record: "Required"
+  logs_and_outputs: "Required"
 physical_validation:
   status: "NOT_YET_VERIFIED"
   separate_protocol_required: true
-  synthetic_is_not_physical: true
+  synthetic_results_are_physical_evidence: false
 release_gates:
-  G0_protocol: "DOCUMENTED"
-  G1_rights_and_integrity: "NOT_YET_VERIFIED"
+  G0_scope_and_protocol: "DOCUMENTED"
+  G1_data_rights_integrity: "NOT_YET_VERIFIED"
   G2_generator_and_ground_truth: "NOT_YET_VERIFIED"
-  G3_benchmark: "NOT_YET_VERIFIED"
+  G3_benchmark_and_statistics: "NOT_YET_VERIFIED"
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
