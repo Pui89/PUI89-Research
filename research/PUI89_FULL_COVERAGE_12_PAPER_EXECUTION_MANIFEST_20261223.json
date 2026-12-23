@@ -2,7 +2,7 @@
   "portfolio": "PUI89",
   "program": "Full-Coverage 12-Paper Execution",
   "branch": "research/full-coverage-12-paper-execution-20261223",
-  "status": "LITERATURE_TRIAGE_AND_MANUSCRIPT_QA_IN_PROGRESS_EXPERIMENTS_NOT_VERIFIED",
+  "status": "NATIVE_SCHEMA_ADAPTER_AND_TEST_RUNNER_COMMITTED_TEST_EXECUTION_PENDING",
   "constraints": {
     "zero_cost": true,
     "no_kaggle": true,
@@ -150,12 +150,15 @@
     "Removed duplicate canonical scope-lock paragraphs from all 12 manuscripts.",
     "Corrected ambiguous H01 ground-truth wording.",
     "Verified all 12 manuscripts explicitly report that numerical experiments are not yet available.",
-    "Verified all 12 reference sections remain NOT YET VERIFIED."
+    "Verified all 12 reference sections remain NOT YET VERIFIED.",
+    "Adapted integrated_synthetic_baseline.py to accept native pui89.synthetic.structured.v1 records with per-topic categorical targets.",
+    "Added regression tests for all 12 topics, scenario-group leakage, pseudo-label provenance and SHA-256 mismatch.",
+    "Added a five-seed CPU-only native structured generation and categorical baseline runner."
   ],
   "integration_blockers": [
-    "parallel_synthetic_engine.py emits schema pui89.synthetic.structured.v1 with topic_id/features/ground_truth/evidence_class/scenario_group_id.",
-    "integrated_synthetic_baseline.py expects a different manifest and row schema (topic_code/inputs/data_class/sequence_id and ground_truth.status/value).",
     "Do not treat the structured generator output as baseline-compatible until a tested adapter or schema migration is implemented.",
-    "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision."
+    "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision.",
+    "The new adapter and regression tests have been committed but not executed in a verified Python environment; do not report scores until execution.",
+    "The categorical baseline is a software-pipeline screen only; C02 metric 3D reconstruction and N02 energy-aware control require separate metrics and experiments."
   ]
 }
