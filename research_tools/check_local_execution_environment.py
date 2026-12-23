@@ -19,9 +19,9 @@ def inspect_environment(output_dir: Path, count: int, workers: int) -> dict:
     problems = []
     warnings = []
 
-    python_ok = sys.version_info >= (3, 9)
+    python_ok = sys.version_info >= (3, 10)
     if not python_ok:
-        problems.append("python_3_9_or_newer_required")
+        problems.append("python_3_10_or_newer_required")
 
     cpu_count = os.cpu_count() or 1
     recommended_workers = max(1, min(workers, cpu_count))
@@ -58,7 +58,7 @@ def inspect_environment(output_dir: Path, count: int, workers: int) -> dict:
         "status": "HOLD" if problems else "READY_FOR_LOCAL_SYNTHETIC_GENERATION",
         "check_type": "READ_ONLY_ENVIRONMENT_PREFLIGHT",
         "python_version": platform.python_version(),
-        "python_minimum": "3.9",
+        "python_minimum": "3.10",
         "platform": platform.platform(),
         "logical_cpu_count": cpu_count,
         "requested_workers": workers,
