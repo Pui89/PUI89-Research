@@ -25,6 +25,7 @@ REQUIRED = {
     "conclusion": ("## 9. Conclusion",),
     "references": ("## References",),
     "topic_specific_protocol": ("## 11. Topic-specific",),
+    "related_work": ("## 12. Related work",),
 }
 
 def audit_one(topic: str) -> dict:
@@ -42,7 +43,7 @@ def audit_one(topic: str) -> dict:
         "rough_pages_at_450_words": round(words / 450, 2),
         "missing_sections": missing,
         "results_are_unverified": "No numerical result is asserted" in text or "Not yet available" in text,
-        "references_unverified": "NOT YET VERIFIED" in text,
+        "references_are_initial_leads_only": "Bibliography status:" in text,
         "scope_locked": "Canonical scope lock" in text,
     }
 
