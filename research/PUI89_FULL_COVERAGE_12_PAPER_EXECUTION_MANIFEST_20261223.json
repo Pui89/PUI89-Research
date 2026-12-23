@@ -155,18 +155,23 @@
     "Added regression tests for all 12 topics, scenario-group leakage, pseudo-label provenance and SHA-256 mismatch.",
     "Added a five-seed CPU-only native structured generation and categorical baseline runner.",
     "Added generator contract tests for deterministic output, exact 12-topic registry, synthetic-only provenance and C01 appearance-only labels.",
-    "Expanded the baseline leakage denylist to exclude simulator-known object geometry, exact occlusion fraction, friction coefficient and injected fault identifiers; regression fixture now checks these exclusions."
+    "Expanded the baseline leakage denylist to exclude simulator-known object geometry, exact occlusion fraction, friction coefficient and injected fault identifiers; regression fixture now checks these exclusions.",
+    "Added topic-specific mathematical/evaluation protocols to all 12 individual manuscripts, including modality-appropriate metrics, ablations, OOD splits and explicit evidence boundaries.",
+    "Added a static manuscript-structure audit tool for the 12-paper set; it checks required sections and scope/result/reference markers but is not scientific peer review.",
+    "Strengthened the five-seed runner to require the generator's independent SHA-256/provenance/group-split audit to pass before baseline scoring."
   ],
   "integration_blockers": [
-    "Do not treat the structured generator output as baseline-compatible until a tested adapter or schema migration is implemented.",
     "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision.",
     "The new adapter and regression tests have been committed but not executed in a verified Python environment; do not report scores until execution.",
     "The categorical baseline is a software-pipeline screen only; C02 metric 3D reconstruction and N02 energy-aware control require separate metrics and experiments.",
-    "Baseline denylist was expanded after schema adaptation; rerun regression tests before accepting any score."
+    "Baseline denylist was expanded after schema adaptation; rerun regression tests before accepting any score.",
+    "Topic-specific scientific fidelity remains incomplete: current structured records are not rendered RGB/video, calibrated multi-view geometry, temporal waveforms/sequences, dynamic thermal control, or validated vehicle/two-wheel dynamics.",
+    "All manuscript files remain working drafts; word-count checks are not proof of eight-page completeness, and references, novelty, journal indexing and author fees remain unverified."
   ],
   "execution_commands": {
     "generator_and_baseline_tests": "python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v",
-    "five_seed_cpu_baseline": "python research_tools/run_native_structured_12topic_baseline.py --output-dir runs/native_structured_12topic --scenarios 400 --variants 3 --seeds 8901 18901 28901 38901 48901 --workers 5"
+    "five_seed_cpu_baseline": "python research_tools/run_native_structured_12topic_baseline.py --output-dir runs/native_structured_12topic --scenarios 400 --variants 3 --seeds 8901 18901 28901 38901 48901 --workers 5",
+    "manuscript_structure_audit": "python research_tools/audit_12_manuscript_completeness.py"
   },
   "execution_state": {
     "unit_tests": "NOT_RUN_IN_VERIFIED_RUNTIME",
@@ -175,6 +180,8 @@
     "topic_specific_geometry_regression_and_control_metrics": "NOT_IMPLEMENTED",
     "deep_learning_training": "NOT_PERFORMED",
     "physical_validation": "NOT_PERFORMED",
-    "real_world_validation": "NOT_PERFORMED"
+    "real_world_validation": "NOT_PERFORMED",
+    "manuscript_structure_audit": "SCRIPT_COMMITTED_NOT_EXECUTED_IN_VERIFIED_RUNTIME",
+    "topic_specific_protocols": "ADDED_TO_ALL_12_MANUSCRIPTS"
   }
 }
