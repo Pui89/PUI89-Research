@@ -230,6 +230,8 @@ def audit(args):
                 problems.append(f"{topic}:invalid_split:{line_number}")
             else:
                 counts[split] += 1
+                if isinstance(group, str) and split != split_for_group(group):
+                    problems.append(f"{topic}:non_deterministic_group_split:{line_number}")
             if isinstance(group, str):
                 group_splits.setdefault(group, set()).add(split)
             provenance = row.get("ground_truth_provenance", {})
