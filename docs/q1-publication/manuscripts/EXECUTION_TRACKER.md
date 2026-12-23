@@ -15,4 +15,10 @@
 | M01 | [Draft](M01_FULL_PAPER_DRAFT_V0.1.md) | CREATED | NOT RUN | NOT VERIFIED | NOT VERIFIED | NOT RUN | NOT RUN | NOT CLEARED | HOLD |
 | M02 | [Draft](M02_FULL_PAPER_DRAFT_V0.1.md) | CREATED | NOT RUN | NOT VERIFIED | NOT VERIFIED | NOT RUN | NOT RUN | NOT CLEARED | HOLD |
 
+**Additional implementation notes (2026-12-23):**
+- M01 and M02 YAML were aligned with the current experiment contract: exact false flags for human/manual/pseudo/model-derived labels, GROUP_DISJOINT split, sealed test, asset rights/provenance and separate physical-evidence gate.
+- Local environment preflight now checks Python >=3.10, matching `pyproject.toml`.
+- Added `research_tools/check_12topic_manuscript_readiness.py` and `tests/test_12topic_manuscript_readiness.py`; not executed in this session.
+- Current generator output is structured procedural JSON only; it does not create rendered RGB/video, CAD/mesh or physical sensor captures. The 12 manuscript drafts disclose this boundary.
+
 **Rule:** Update a cell only when its evidence artifact exists, is inspectable, and supports the status. Draft creation does not advance implementation, dataset, audit, training, testing, validation or submission gates.
