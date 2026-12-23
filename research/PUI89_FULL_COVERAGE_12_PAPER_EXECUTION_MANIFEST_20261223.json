@@ -2,7 +2,7 @@
   "portfolio": "PUI89",
   "program": "Full-Coverage 12-Paper Execution",
   "branch": "research/full-coverage-12-paper-execution-20261223",
-  "status": "EXPANDED_TOPIC_SPECIFIC_SIMULATORS_AND_12_PAPER_RELATED_WORK_COMMITTED_EXECUTION_NOT_VERIFIED",
+  "status": "EXPANDED_12_TOPIC_MANUSCRIPTS_AND_7_TOPIC_SPECIFIC_SIMULATORS_COMMITTED_EXECUTION_NOT_VERIFIED",
   "constraints": {
     "zero_cost": true,
     "no_kaggle": true,
@@ -164,7 +164,9 @@
     "Added a separate two-view rectified-stereo C02 benchmark reporting metric 3D centre/range/reprojection errors and UNKNOWN occlusion cases.",
     "Added a dynamic lumped-RC N02 benchmark with noisy temperature telemetry, fixed-fan versus feedback control under paired scenarios, and separate synthetic validation/test episodes for residual-threshold diagnosis.",
     "Added five-seed aggregation to the C02/N02 physics benchmark and deterministic regression tests for both topic-specific simulators.",
-    "Added traceable initial related-work leads and initial bibliographies across all 12 manuscripts, with explicit prior-art boundaries and outstanding systematic-review/patent tasks."
+    "Added traceable initial related-work leads and initial bibliographies across all 12 manuscripts, with explicit prior-art boundaries and outstanding systematic-review/patent tasks.",
+    "Added separate temporal sequence simulators for S02 (three-axis vibration mixtures with source-waveform oracle), H02 (hazard and sensor-fault sequences), N01 (variable-duration event sequences with exact simulator boundaries), V02 (asynchronous timestamped sensor streams and time-varying hazard intervals), and M02 (simplified two-wheel roll/yaw proxy with IMU faults).",
+    "Added temporal dataset SHA-256/provenance/split/schema/sequence-length audit and regression tests; these are committed but not executed."
   ],
   "integration_blockers": [
     "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision.",
@@ -172,9 +174,10 @@
     "The categorical baseline is a software-pipeline screen only; C02 metric 3D reconstruction and N02 energy-aware control require separate metrics and experiments.",
     "Baseline denylist was expanded after schema adaptation; rerun regression tests before accepting any score.",
     "All manuscript files remain working drafts; word-count checks are not proof of eight-page completeness, and references, novelty, journal indexing and author fees remain unverified.",
-    "Ten other topic tracks still have structured scalar/feature prototypes only; their modality-faithful generators (images/video/3D scenes/waveforms/temporal streams/dynamics) and topic-specific metric runners are not yet complete.",
     "New C02/N02 simulators are idealized synthetic models and must be executed, sensitivity-tested, independently reproduced, and compared against stronger baselines before their outputs can enter results sections.",
-    "All 12 bibliographies are initial leads only; full systematic literature reviews, citation metadata validation, claim-level patent searches, novelty clearance, journal quartile/indexing and zero-fee publication route checks remain outstanding."
+    "All 12 bibliographies are initial leads only; full systematic literature reviews, citation metadata validation, claim-level patent searches, novelty clearance, journal quartile/indexing and zero-fee publication route checks remain outstanding.",
+    "Five temporal simulators (S02/H02/N01/V02/M02) are simplified synthetic streams, not calibrated hardware forward models; dedicated source-separation, event-boundary, fault-aware fusion and dynamics metric evaluators still need implementation and execution.",
+    "Spatial/image-oriented fidelity remains incomplete for C01, S01, H01, V01 and M01; C02 has an idealized stereo geometry benchmark and N02 has a lumped RC thermal benchmark only."
   ],
   "execution_commands": {
     "generator_and_baseline_tests": "python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v",
@@ -182,7 +185,10 @@
     "manuscript_structure_audit": "python research_tools/audit_12_manuscript_completeness.py",
     "topic_specific_physics_benchmarks": "python research_tools/run_topic_specific_physics_benchmarks.py --samples 2000 --seeds 8901 18901 28901 38901 48901",
     "generator_audit_regression_tests": "python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v",
-    "topic_specific_physics_regression_tests": "python -m unittest discover -s research_tools -p 'test_topic_specific_physics_benchmarks.py' -v"
+    "topic_specific_physics_regression_tests": "python -m unittest discover -s research_tools -p 'test_topic_specific_physics_benchmarks.py' -v",
+    "temporal_simulator_regression_tests": "python -m unittest discover -s research_tools -p 'test_advanced_temporal_simulators.py' -v",
+    "temporal_dataset_generate": "python research_tools/advanced_temporal_simulators.py generate --scenarios 200 --steps 128 --seed 8901 --output-dir datasets/synthetic/temporal_v1",
+    "temporal_dataset_audit": "python research_tools/advanced_temporal_simulators.py audit --dataset-dir datasets/synthetic/temporal_v1"
   },
   "execution_state": {
     "unit_tests": "NOT_RUN_IN_VERIFIED_RUNTIME",
@@ -197,7 +203,9 @@
     "generator_audit": "STRICT_AUDIT_IMPLEMENTED_TESTS_COMMITTED_NOT_EXECUTED",
     "C02_metric_geometry_benchmark": "IMPLEMENTED_FIVE_SEED_RUNNER_TESTS_COMMITTED_NOT_EXECUTED",
     "N02_dynamic_thermal_diagnosis_control": "IMPLEMENTED_FIVE_SEED_RUNNER_TESTS_COMMITTED_NOT_EXECUTED",
-    "related_work": "INITIAL_TRACEABLE_LEADS_AND_BIBLIOGRAPHY_ADDED_TO_12_DRAFTS_NOT_SYSTEMATIC_REVIEW"
+    "related_work": "INITIAL_TRACEABLE_LEADS_AND_BIBLIOGRAPHY_ADDED_TO_12_DRAFTS_NOT_SYSTEMATIC_REVIEW",
+    "temporal_simulators": "FIVE_TOPIC_SEQUENCE_GENERATORS_AND_AUDIT_COMMITTED_TESTS_NOT_EXECUTED",
+    "H01_baseline": "OCCUPANCY_COUNT_CLASSIFICATION_WITH_NUMERIC_MAE_AND_OCCUPIED_F1_ADDED_TESTS_NOT_EXECUTED"
   },
   "manuscript_static_review": {
     "required_sections_checked": [
@@ -248,7 +256,9 @@
     "research_tools/test_parallel_synthetic_engine_audit.py",
     "research_tools/run_topic_specific_physics_benchmarks.py",
     "research_tools/test_topic_specific_physics_benchmarks.py",
-    "docs/q1-publication/PUI89_12_TOPIC_VERIFIED_RELATED_WORK_LEADS_20261224.md"
+    "docs/q1-publication/PUI89_12_TOPIC_VERIFIED_RELATED_WORK_LEADS_20261224.md",
+    "research_tools/advanced_temporal_simulators.py",
+    "research_tools/test_advanced_temporal_simulators.py"
   ],
   "updated_files_this_revision": [
     "research_tools/parallel_synthetic_engine.py",
@@ -265,6 +275,17 @@
     "papers/q1_12_topic_parallel/V02.md",
     "papers/q1_12_topic_parallel/M01.md",
     "papers/q1_12_topic_parallel/M02.md",
-    "research_tools/run_native_structured_12topic_baseline.py"
+    "research_tools/run_native_structured_12topic_baseline.py",
+    "research_tools/integrated_synthetic_baseline.py",
+    "research_tools/run_native_structured_12topic_baseline.py",
+    "research_tools/parallel_synthetic_engine.py",
+    "research_tools/test_integrated_synthetic_baseline_adapter.py",
+    "research_tools/test_parallel_synthetic_engine_audit.py",
+    "papers/q1_12_topic_parallel/S02.md",
+    "papers/q1_12_topic_parallel/H02.md",
+    "papers/q1_12_topic_parallel/N01.md",
+    "papers/q1_12_topic_parallel/V02.md",
+    "papers/q1_12_topic_parallel/M02.md",
+    "papers/q1_12_topic_parallel/C01.md"
   ]
 }
