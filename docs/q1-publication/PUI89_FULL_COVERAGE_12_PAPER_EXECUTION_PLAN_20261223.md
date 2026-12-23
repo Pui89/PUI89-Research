@@ -127,3 +127,21 @@ Stop and mark HOLD if: scope conflict exists; license/rights are unclear; labels
 | Final Q1 journal and fee audit | NOT DONE |
 
 **Release rule:** “Full paper” means a complete, evidence-backed manuscript. A polished draft with empty results or unverified references is not a completed paper. No intermediate download or premature submission-ready label.
+
+
+## Native generator-to-baseline integration repair — 2026-12-23
+
+The first integration audit found a schema mismatch between `parallel_synthetic_engine.py` (native `pui89.synthetic.structured.v1`) and `integrated_synthetic_baseline.py` (legacy integrated schema). The evaluator has now been adapted to ingest native records after checking:
+- manifest and per-topic SHA-256, record counts and canonical topic set;
+- per-row schema/topic/evidence class and physical-validation flag;
+- unique sample IDs and scenario-group split isolation;
+- deterministic generator-state provenance and false human/manual/pseudo-label flags;
+- topic-specific categorical targets from the actual generator output.
+
+Target mapping for the categorical screening baseline is C01 appearance_group, C02 visibility_state, S01 traversability, S02 vibration_source, H01 zone_occupied, H02 hazard_state, N01 handling_event, N02 cooling_state, V01 water_hazard, V02 risk_state, M01 mobility_hazard and M02 stability_state.
+
+Added `test_integrated_synthetic_baseline_adapter.py` for all-12-topic evaluability, group-leakage rejection, pseudo-label provenance rejection and SHA-256 mismatch rejection. Added `run_native_structured_12topic_baseline.py` for five-seed CPU-only runs and per-topic repeatability summaries.
+
+**Execution status:** code and test files committed; tests and five-seed runner have NOT YET BEEN EXECUTED in a verified Python environment. Do not report baseline metrics until actual run reports are generated and independently checked.
+
+**Interpretation boundary:** this is a categorical software-pipeline screen. It does not measure C02 metric 3D reconstruction, N02 energy-control performance, continuous-state errors, calibration, safety or physical validity. Those require separate topic-specific experiments.
