@@ -16,7 +16,7 @@ except ImportError:
 def _read_pnm(path, magic):
     raw = path.read_bytes()
     # Generator emits a fixed, deliberately simple ASCII header.
-    prefix = f"{magic}\\n192 128\\n255\\n".encode("ascii")
+    prefix = f"{magic}\n192 128\n255\n".encode("ascii")
     if not raw.startswith(prefix):
         raise ValueError(f"invalid {magic} header/dimensions: {path}")
     payload = raw[len(prefix):]
@@ -157,7 +157,7 @@ def main():
     a=p.parse_args()
     result=audit(a.dataset)
     report=Path(a.report); report.parent.mkdir(parents=True,exist_ok=True)
-    report.write_text(json.dumps(result,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    report.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps(result,indent=2,sort_keys=True))
     raise SystemExit(1 if result["status"]=="FAIL" else 0)
 if __name__=="__main__": main()
