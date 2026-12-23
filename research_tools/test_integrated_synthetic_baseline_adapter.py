@@ -110,8 +110,8 @@ class NativeStructuredBaselineTests(unittest.TestCase):
                 self.assertGreater(result["train_known_records"], 0)
                 self.assertGreater(result["test_known_records"], 0)
                 self.assertEqual(result["test_label_coverage"], 1.0)
-                self.assertNotIn("ground_truth_leak_probe", result["excluded_leakage_features"])
-                self.assertEqual(result["feature_count"], 3)
+                self.assertIn("ground_truth_leak_probe", result["excluded_leakage_features"])
+                self.assertEqual(result["feature_count"], 2)
 
     def test_scenario_group_leakage_is_rejected(self):
         path = self.root / "C01.jsonl"
