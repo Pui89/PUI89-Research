@@ -162,13 +162,17 @@ def simulate_n02(samples: int, seed: int) -> dict:
     recall = tp / (tp+fn) if tp+fn else 0.0
     f1_test = 2*precision*recall/(precision+recall) if precision+recall else 0.0
     # Controller comparison uses a third independent random stream and paired episodes.
-    comparison_rng = random.Random(seed + 2)
     paired = []
+    pair_index = 0
     for degraded in (False, True):
         for _ in range(per_class_per_split):
-            fixed = _thermal_episode(comparison_rng, degraded, "fixed")
-            feedback = _thermal_episode(comparison_rng, degraded, "feedback")
+            # Identical RNG seed means the fixed and feedback controllers receive
+            # the same ambient/load/noise sequence for this paired episode.
+            pair_seed = seed + 2 + pair_index
+            fixed = _thermal_episode(random.Random(pair_seed), degraded, "fixed")
+            feedback = _thermal_episode(random.Random(pair_seed), degraded, "feedback")
             paired.append((degraded, fixed, feedback))
+            pair_index += 1
     fixed_energy = [a["fan_energy_wh"] for _, a, _ in paired]
     feedback_energy = [b["fan_energy_wh"] for _, _, b in paired]
     fixed_peak = [a["peak_temperature_c"] for _, a, _ in paired]
