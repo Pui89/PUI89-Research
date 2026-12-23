@@ -117,3 +117,14 @@ No topic currently satisfies this release rule based on evidence in this remedia
 **TESTING:** NOT YET RUN.  
 **DATA RIGHTS:** no dataset approved; no data downloaded.  
 **TRAINING / PHYSICAL VALIDATION:** NOT AUTHORIZED / NOT PERFORMED.
+
+
+## 8. Governance lifecycle correction added in this remediation branch
+
+A code-level inconsistency was found in the offline governance guard: its evidence-stage list used the older generic `APPROVED` label, while the canonical evidence lifecycle uses `RIGHTS_APPROVED` to distinguish legal/data admission from later implementation approval. The guard now uses the canonical ordered lifecycle:
+
+`PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
+
+For backward compatibility, legacy evidence records with `stage: APPROVED` are normalized to `RIGHTS_APPROVED`. The guard operator note was updated, and a regression test file was added at `tests/test_governance_evidence_stages.py`.
+
+**Execution status:** the new regression tests and the full test suite have NOT RUN in this environment. This is an implemented code/documentation change, not a test PASS. The change does not approve any dataset or authorize training.
