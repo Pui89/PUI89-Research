@@ -25,7 +25,7 @@ def label_for(topic: str, variant: int):
         "C02": ("visible", "mostly_occluded"),
         "S01": ("traversable", "non_traversable"),
         "S02": ("terrain_dominant", "robot_anomaly_dominant"),
-        "H01": (False, True),
+        "H01": (0, 3),
         "H02": ("none", "water_leak"),
         "N01": ("stationary", "impact_transient"),
         "N02": ("nominal", "degraded"),
@@ -120,6 +120,9 @@ class NativeStructuredBaselineTests(unittest.TestCase):
                                   "injected_fault", "imu_fault"):
                     self.assertIn(forbidden, result["excluded_leakage_features"])
                 self.assertEqual(result["feature_count"], 2)
+                if topic == "H01":
+                    self.assertIsNotNone(result["numeric_mae"])
+                    self.assertIsNotNone(result["occupied_f1"])
 
     def test_scenario_group_leakage_is_rejected(self):
         path = self.root / "C01.jsonl"
