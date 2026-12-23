@@ -30,6 +30,7 @@ def _s02(rng, steps):
     a_terrain, a_gait, a_motor = (rng.uniform(.1, 1.2), rng.uniform(.1, .8), rng.uniform(.05, .7))
     fault = rng.choice(("none", "bearing_impulse", "motor_amplitude_drift"))
     signals = [[], [], []]
+    oracle_sources = {"terrain": [], "gait": [], "motor": [], "fault": []}
     source_energy = {"terrain": 0.0, "gait": 0.0, "motor": 0.0, "fault": 0.0}
     for i in range(steps):
         t = i * dt
@@ -38,6 +39,10 @@ def _s02(rng, steps):
         motor_amp = a_motor * (1.0 + .5*t/max(dt*steps, dt)) if fault == "motor_amplitude_drift" else a_motor
         motor = motor_amp * math.sin(2*math.pi*f_motor*t + .5)
         impulse = (1.1 * math.exp(-((i % 64)-8)**2/5.0)) if fault == "bearing_impulse" else 0.0
+        oracle_sources["terrain"].append(round(terrain, 6))
+        oracle_sources["gait"].append(round(gait, 6))
+        oracle_sources["motor"].append(round(motor, 6))
+        oracle_sources["fault"].append(round(impulse, 6))
         source_energy["terrain"] += terrain**2
         source_energy["gait"] += gait**2
         source_energy["motor"] += motor**2
@@ -53,6 +58,7 @@ def _s02(rng, steps):
     return {
         "features": {"sample_rate_hz": 200.0, "sensor_axes": signals},
         "ground_truth": {"dominant_source": dominant, "source_energy": source_energy,
+                         "source_waveforms": oracle_sources,
                          "injected_fault_state": fault, "sample_interval_s": dt},
         "ground_truth_rationale": "Known independently generated source waveforms and injected fault."
     }
@@ -117,10 +123,13 @@ def _n01(rng, steps):
 
 def _v02(rng, steps):
     hazard = rng.random() < .3
+    start = rng.randint(steps//5, steps//2) if hazard else None
+    duration = rng.randint(max(4, steps//8), max(5, steps//3)) if hazard else 0
     fault = rng.choice(("none", "camera_dropout", "range_stale", "clock_offset"))
-    camera, ranges, speed, timestamps, valid = [], [], [], [], []
-    base_risk = .84 if hazard else .12
+    camera, ranges, speed, timestamps, valid, risk_states = [], [], [], [], [], []
     for i in range(steps):
+        active = bool(hazard and start <= i < min(steps, start+duration))
+        base_risk = .84 if active else .12
         camera.append(round(base_risk + _noise(rng, .04), 5))
         ranges.append(round(rng.uniform(2, 60), 4))
         speed.append(round(rng.uniform(0, 30), 4))
@@ -131,14 +140,18 @@ def _v02(rng, steps):
         if fault == "clock_offset": cam_t += 120
         timestamps.append({"camera_ms": cam_t, "range_ms": range_t, "vehicle_ms": i*50})
         valid.append({"camera": fault != "camera_dropout", "range": fault != "range_stale", "vehicle": True})
+        risk_states.append("hazard" if active else "nominal")
     return {
         "features": {"camera_risk_signal": camera, "range_m": ranges,
                      "vehicle_speed_m_s": speed, "timestamps_ms": timestamps,
                      "modality_validity": valid},
-        "ground_truth": {"risk_state": "hazard" if hazard else "nominal",
+        "ground_truth": {"risk_state_sequence": risk_states,
+                         "hazard_present": hazard,
+                         "hazard_start_index": start,
+                         "hazard_end_index": min(steps, start+duration) if hazard else None,
                          "sensor_fault_state": fault,
                          "abstention_required": fault in ("camera_dropout", "range_stale", "clock_offset")},
-        "ground_truth_rationale": "Independent simulated hazard state, timestamp jitter and injected modality fault."
+        "ground_truth_rationale": "Independent simulated hazard event, timestamp jitter and injected modality fault."
     }
 
 def _m02(rng, steps):
