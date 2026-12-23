@@ -12,6 +12,25 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPER_DIR = ROOT / "papers" / "q1_12_topic_parallel"
 TOPICS = ("C01", "C02", "S01", "S02", "H01", "H02",
           "N01", "N02", "V01", "V02", "M01", "M02")
+ORDERED_HEADINGS = (
+    "## Abstract",
+    "## 1. Introduction",
+    "## 2. Research gap and questions",
+    "## 2.1 Related work",
+    "## 3. Contributions",
+    "## 4. Methodology",
+    "## 5. Results",
+    "## 6. Discussion",
+    "## 7. Limitations",
+    "## 8. Reproducibility",
+    "## 9. Conclusion",
+    "## 10.",
+    "## 11.",
+    "## 12.",
+    "## 13. Topic-specific",
+    "## References",
+    "## Author completion checklist",
+)
 REQUIRED = {
     "abstract": ("## Abstract",),
     "introduction": ("## 1. Introduction",),
@@ -35,10 +54,16 @@ def audit_one(topic: str) -> dict:
     text = path.read_text(encoding="utf-8")
     missing = [name for name, headings in REQUIRED.items()
                if not any(heading in text for heading in headings)]
+    positions = [text.find(heading) for heading in ORDERED_HEADINGS]
+    order_ok = all(position >= 0 for position in positions) and positions == sorted(positions)
+    h2 = [line for line in text.splitlines() if line.startswith("## ")]
+    duplicate_h2 = sorted({heading for heading in h2 if h2.count(heading) > 1})
     words = len(text.split())
     return {
         "topic": topic,
-        "status": "STRUCTURE_PASS_NOT_SCIENTIFIC_VALIDATION" if not missing else "HOLD",
+        "status": "STRUCTURE_PASS_NOT_SCIENTIFIC_VALIDATION" if not missing and order_ok and not duplicate_h2 else "HOLD",
+        "section_order_valid": order_ok,
+        "duplicate_level2_headings": duplicate_h2,
         "word_count": words,
         "rough_pages_at_450_words": round(words / 450, 2),
         "missing_sections": missing,
