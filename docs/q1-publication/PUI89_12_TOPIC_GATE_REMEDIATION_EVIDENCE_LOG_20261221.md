@@ -156,3 +156,16 @@ Most important overlaps in this extension:
 - V02: pending US20220315052A1 claims hazard probability using operational information, perception-quality/error-rate and policy-error-rate.
 
 **G1 status:** 12/12 HOLD / NOT CLEARED. Complete family consolidation, prosecution and official-register checks, closest-paper full-text review, exact limitation mapping and inventive-step analysis remain outstanding. No novelty PASS or FTO conclusion is asserted.
+
+
+## 11. Static structural verification of the remediation branch
+
+A read-back check was performed against the actual files on `fix/12topic-rights-stage-and-claim-review-20261223` using GitHub repository content retrieval (not a local Python test run):
+
+- PASS — canonical registry contains exactly the ordered 12 IDs: C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02.
+- PASS — the first 12 topic rows in the Novelty Screening Register match the canonical registry product owner and full title for all 12/12 topics.
+- PASS — the same 12 rows all retain Novelty HOLD (N02 also remains PROPOSED).
+- PASS — governance guard source declares the canonical RIGHTS_APPROVED lifecycle and the legacy APPROVED → RIGHTS_APPROVED alias.
+- PASS — the new evidence-stage regression test file is present on the branch.
+
+**Scope of this check:** selected-file content and table alignment only. It does not scan all 711 repository paths, validate every linked product repository, execute Python, run pytest, verify patent families, approve datasets or authorize training. Full repository-wide consistency and runtime testing remain NOT YET VERIFIED.
