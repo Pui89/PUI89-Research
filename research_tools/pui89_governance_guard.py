@@ -13,7 +13,12 @@ SUFFIXES = {".md",".mdx",".html",".htm",".py",".json",".yml",".yaml",".toml",".t
 SKIP = {".git",".venv","venv","__pycache__","node_modules","build","dist"}
 ROW = re.compile(r"^\|\s*(C01|C02|S01|S02|H01|H02|N01|N02|V01|V02|M01|M02)\s*\|(.+)\|$")
 LINK = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)|(?:href|src)=['\"]([^'\"]+)['\"]", re.I)
-STAGES = ["PROPOSED","DISCOVERED","SCREENED","APPROVED","IMPLEMENTED","TRAINED","TESTED","VALIDATED"]
+STAGES = ["PROPOSED","DISCOVERED","SCREENED","RIGHTS_APPROVED","IMPLEMENTED","TRAINED","TESTED","VALIDATED"]
+LEGACY_STAGE_ALIASES = {"APPROVED": "RIGHTS_APPROVED"}
+
+def normalize_stage(stage):
+    """Map the pre-rights-gate APPROVED label to the canonical RIGHTS_APPROVED stage."""
+    return LEGACY_STAGE_ALIASES.get(stage, stage)
 
 def files(root):
     for p in root.rglob("*"):
@@ -70,7 +75,7 @@ def main(argv=None):
         try: e=json.loads(a.evidence.read_text(encoding="utf-8"))
         except Exception as ex: errors.append(f"Evidence JSON unreadable: {ex}"); e={}
         if e:
-            stage=e.get("stage")
+            stage=normalize_stage(e.get("stage"))
             if e.get("topic_id") not in topics: errors.append("Evidence has unknown topic_id")
             if stage not in STAGES: errors.append("Evidence has invalid stage")
             else:
