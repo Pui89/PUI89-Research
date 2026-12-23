@@ -215,7 +215,7 @@ def simulate_n02(samples: int, seed: int) -> dict:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=int, default=2000,
-                        help="C02 points per seed; N02 validation and test each use this many total episodes")
+                        help="C02 points per seed; N02 uses approximately samples/2 episodes in each validation and test split")
     parser.add_argument("--seeds", type=int, nargs="+",
                         default=[8901, 18901, 28901, 38901, 48901])
     parser.add_argument("--output", type=Path,
@@ -252,8 +252,6 @@ def main(argv=None):
             "C02_mean_3d_center_error_m": summarize("C02", "mean_3d_center_error_m"),
             "C02_mean_range_absolute_error_m": summarize("C02", "mean_range_absolute_error_m"),
             "C02_mean_reprojection_error_px": summarize("C02", "mean_reprojection_error_px"),
-            "N02_test_f1": summarize("N02", "diagnostic"),
-            "N02_fixed_fan_energy_wh": summarize("N02", "controller_comparison"),
         },
         "not_established": ["real-world accuracy", "physical safety", "novelty", "Q1 readiness"]
     }
