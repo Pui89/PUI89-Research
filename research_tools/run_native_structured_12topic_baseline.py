@@ -128,7 +128,7 @@ def aggregate(results: list[dict], seeds: list[int]) -> dict:
                   "N01", "N02", "V01", "V02", "M01", "M02"):
         values = [item["topic_results"][topic] for item in successful]
         summary[topic] = {}
-        for metric in ("accuracy", "macro_f1", "test_label_coverage"):
+        for metric in ("accuracy", "macro_f1", "test_label_coverage", "numeric_mae", "occupied_f1"):
             numbers = [float(value[metric]) for value in values if metric in value]
             summary[topic][metric] = {
                 "per_seed": numbers,
