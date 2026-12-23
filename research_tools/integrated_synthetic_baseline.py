@@ -18,7 +18,7 @@ TARGET_FIELDS = {
     "C02": "visibility_state",
     "S01": "traversability",
     "S02": "vibration_source",
-    "H01": "zone_occupied",
+    "H01": "occupancy_count",
     "H02": "hazard_state",
     "N01": "handling_event",
     "N02": "cooling_state",
@@ -143,7 +143,7 @@ def _load_and_verify(root: Path):
                     "inputs": row.get("features", {}),
                     "ground_truth": {
                         "status": "KNOWN" if label is not None else "UNKNOWN",
-                        "value": {target: label},
+                        "value": gt,
                         "human_annotation": False,
                         "pseudo_label": False,
                         "ai_prediction_used_as_ground_truth": False,
@@ -269,6 +269,22 @@ def _score_topic(rows, topic):
                                  "precision": round(precision, 6),
                                  "recall": round(recall, 6), "f1": round(f1, 6)}
         f1_values.append(f1)
+    numeric_mae = None
+    if all(isinstance(value, (int, float)) and not isinstance(value, bool)
+           for value in list(y_test) + list(predictions)):
+        numeric_mae = round(sum(abs(float(a) - float(p))
+                                for a, p in zip(y_test, predictions)) / len(y_test), 6)
+    occupied_f1 = None
+    if topic == "H01":
+        actual_occupied = [float(value) > 0 for value in y_test]
+        predicted_occupied = [float(value) > 0 for value in predictions]
+        tp_occ = sum(a and p for a, p in zip(actual_occupied, predicted_occupied))
+        fp_occ = sum((not a) and p for a, p in zip(actual_occupied, predicted_occupied))
+        fn_occ = sum(a and (not p) for a, p in zip(actual_occupied, predicted_occupied))
+        precision_occ = tp_occ / (tp_occ + fp_occ) if tp_occ + fp_occ else 0.0
+        recall_occ = tp_occ / (tp_occ + fn_occ) if tp_occ + fn_occ else 0.0
+        occupied_f1 = round(2 * precision_occ * recall_occ / (precision_occ + recall_occ)
+                            if precision_occ + recall_occ else 0.0, 6)
     raw_feature_keys = set().union(*(_flatten(row.get("features", row.get("inputs", {}))).keys() for row in rows))
     return {
         "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
@@ -282,6 +298,8 @@ def _score_topic(rows, topic):
             if any(token in key.lower() for token in FORBIDDEN_FEATURE_TOKENS)),
         "accuracy": round(correct / len(test), 6),
         "macro_f1": round(sum(f1_values) / len(f1_values), 6) if f1_values else 0.0,
+        "numeric_mae": numeric_mae,
+        "occupied_f1": occupied_f1,
         "per_class": per_class,
         "unseen_test_labels": sorted({str(label) for label in y_test if label not in classes}),
     }
