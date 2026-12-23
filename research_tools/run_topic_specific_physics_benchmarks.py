@@ -232,7 +232,7 @@ def main(argv=None):
     print(json.dumps({"status": "SYNTHETIC_SIMULATION_COMPLETED",
                       "output": str(args.output),
                       "C02_valid_samples": report["C02"]["valid_two_view_samples"],
-                      "N02_episodes": report["N02"]["episodes"],
+                      "N02_validation_episodes": report["N02"]["validation_episodes"],\n                      "N02_test_episodes": report["N02"]["independent_test_episodes"],
                       "evidence_class": report["evidence_class"]}, indent=2))
     return 0
 
