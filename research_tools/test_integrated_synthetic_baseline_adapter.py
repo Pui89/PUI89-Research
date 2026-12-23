@@ -61,6 +61,11 @@ def build_dataset(root: Path):
                             "sensor_signal": float(variant * 10),
                             "sensor_mode": "normal",
                             "ground_truth_leak_probe": 999.0,
+                            "occlusion_fraction": 0.5,
+                            "friction_coefficient": 0.4,
+                            "sensor_fault": "stuck",
+                            "injected_fault": "dropout",
+                            "imu_fault": "bias",
                         },
                         "ground_truth": {target: label},
                         "ground_truth_provenance": {
@@ -110,7 +115,10 @@ class NativeStructuredBaselineTests(unittest.TestCase):
                 self.assertGreater(result["train_known_records"], 0)
                 self.assertGreater(result["test_known_records"], 0)
                 self.assertEqual(result["test_label_coverage"], 1.0)
-                self.assertIn("ground_truth_leak_probe", result["excluded_leakage_features"])
+                for forbidden in ("ground_truth_leak_probe", "occlusion_fraction",
+                                  "friction_coefficient", "sensor_fault",
+                                  "injected_fault", "imu_fault"):
+                    self.assertIn(forbidden, result["excluded_leakage_features"])
                 self.assertEqual(result["feature_count"], 2)
 
     def test_scenario_group_leakage_is_rejected(self):
