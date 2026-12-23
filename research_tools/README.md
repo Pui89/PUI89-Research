@@ -118,3 +118,17 @@ python -m unittest research_tools.test_generate_section1_physics_v21 -v
 ```
 
 Source and tests are implemented on the research branch. Execution and generated outputs remain NOT YET VERIFIED. RGB is procedural, depth is an 8-bit inverse-depth proxy (not metric depth), and analytic dynamics are not calibrated physical simulation. See [v2.1 technical specification](../docs/q1-publication/PUI89_SECTION1_PHYSICS_GEOMETRY_LAYER_V21_20261221.md).
+
+
+### Section 1 cross-topic integrity audit v1.0
+
+Run the structural audit after generating the complete physics_v21 portfolio:
+
+\`\`\`bash
+python research_tools/audit_section1_physics_v21.py build/section1/physics_v21 --report build/section1/physics_v21_audit.json
+python -m unittest research_tools.test_generate_section1_physics_v21 research_tools.test_audit_section1_physics_v21 -v
+\`\`\`
+
+The auditor checks 12-topic coverage, expected scenario/frame counts, PPM/PGM dimensions and payload sizes, semantic/depth ranges, signal row counts and finite values, frame timestamps, deterministic label recomputation, model-index/latent-audit separation, H02 leak cross-modal consistency, and the generator's ordered rendered-modality SHA-256 digest. Exit code 1 indicates structural failure; 0 means no structural failures (NOT a scientific or physical validation pass).
+
+The report deliberately marks statistical feature-target leakage as NOT_TESTABLE: structural checks cannot establish independence or detect every correlated/proxy feature. Inspect all NOT_TESTABLE findings before model training. No generated data, test execution, training, or validation is claimed until actually run and recorded.
