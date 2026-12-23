@@ -106,3 +106,24 @@ Run before research-topic changes:
     python research_tools/test_pui89_governance_guard.py
 
 The preflight checks canonical topic-table consistency, local links, evidence-stage references and dataset-rights manifests. See [the guard guide](PUI89_GOVERNANCE_GUARD_README.md). A structural PASS is not legal, novelty, scientific or physical validation.
+
+
+## PUI89 January 2027 — 12-topic full-paper programme
+
+The paper programme is tracked at [the manuscript index](../docs/q1-publication/manuscripts/README.md) and [execution tracker](../docs/q1-publication/manuscripts/EXECUTION_TRACKER.md). These are evidence-gated drafts, not submission-ready papers.
+
+Run the documentation/config gates first:
+
+```bash
+python tools/validate_q1_experiment_configs.py
+python research_tools/check_12topic_manuscript_readiness.py --output reports/q1_publication/12topic_draft_foundation_gate.json
+```
+
+For local CPU-only synthetic generation, structural/semantic/hash/group-split audit, 6×12 evidence matrix and explicitly acknowledged synthetic classical baseline:
+
+```bash
+python research_tools/check_local_execution_environment.py --output-dir runs/pui89_jan2027_12topic --count 1200 --workers 12
+python research_tools/run_q1_fasttrack_parallel.py --output-dir runs/pui89_jan2027_12topic --count 1200 --seed 8901 --workers 12 --timeout 3600 --authorize-synthetic-baseline
+```
+
+The parallel run is local-only; it does not use GitHub Actions, paid APIs, paid cloud/GPU or external model downloads. It refuses a non-empty output directory. The generated artifacts are structured procedural JSON records only—not rendered RGB/video, CAD/mesh or physical sensor captures. Synthetic baseline scores measure agreement with deterministic generator labels, not real-world accuracy or simulator fidelity. The command is documented but has **not been executed in this session**.
