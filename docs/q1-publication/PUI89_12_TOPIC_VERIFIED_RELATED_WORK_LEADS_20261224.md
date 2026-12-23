@@ -41,7 +41,7 @@
 ## N02 — Thermal degradation diagnosis and energy-aware control
 
 1. Liang, J. & Du, R. “Model-based Fault Detection and Diagnosis of HVAC systems using Support Vector Machine method.” *International Journal of Refrigeration*, 30(6) (2007), 1104–1114. DOI: [10.1016/j.ijrefrig.2006.12.012](https://doi.org/10.1016/j.ijrefrig.2006.12.012).
-2. “Degradation of Fan Performance in Cooling Electronics: Experimental Investigation and Evaluating Numerical Techniques.” *International Journal of Heat and Mass Transfer* (2021). The work experimentally studies fan flow/pressure deterioration due to obstructions in electronics cooling. PUI89 N02 is HOLD for novelty until claim-level comparison against thermal residual diagnosis, fan degradation, airflow obstruction, and energy-aware control literature is completed.
+2. Manaserh, Y. M., Tradat, M. I., Hoang, C. H., Sammakia, B. G., Ortega, A., Nemati, K. & Seymour, M. J. “Degradation of Fan Performance in Cooling Electronics: Experimental Investigation and Evaluating Numerical Techniques.” *International Journal of Heat and Mass Transfer*, 174 (2021), 121291. DOI: [10.1016/j.ijheatmasstransfer.2021.121291](https://doi.org/10.1016/j.ijheatmasstransfer.2021.121291). The work experimentally studies fan flow/pressure deterioration due to obstructions in electronics cooling. PUI89 N02 is HOLD for novelty until claim-level comparison against thermal residual diagnosis, fan degradation, airflow obstruction, and energy-aware control literature is completed.
 
 ## V01 — Vehicle-centric road and water-hazard perception
 
