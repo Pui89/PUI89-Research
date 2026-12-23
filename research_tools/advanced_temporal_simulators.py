@@ -266,7 +266,10 @@ def audit(args):
                 groups.setdefault(group, set()).add(split)
             if row.get("sample_id") != group:
                 problems.append(f"{topic}:sample_group_identity_mismatch")
-            features, oracle = row.get("features", {}), row.get("ground_truth", {})
+            features, oracle = row.get("features"), row.get("ground_truth")
+            if not isinstance(features, dict) or not isinstance(oracle, dict):
+                problems.append(f"{topic}:invalid_record_payload")
+                continue
             steps = int(manifest.get("steps_per_sequence", 0))
             sequence_fields = {
                 "S02": (("sensor_axes", 3),),
