@@ -1,7 +1,7 @@
 # Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage
 
 **Manuscript status:** FULL PAPER DRAFT v0.1 — EVIDENCE-GATED / NOT SUBMISSION-READY  
-**Topic:** N02 | **Product:** PUI89 AI NOMAD    
+**Topic:** N02 | **Product:** AI NOMAD    
 **Evidence class:** Synthetic research design; no empirical results are claimed.  
 **Author information:** To be completed by the Founder.
 
