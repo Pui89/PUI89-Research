@@ -47,6 +47,8 @@ See linked dossier.
 ### 3.3 Synthetic data and automatic ground truth
 See linked dossier.
 
+**Current generator boundary:** `src/pui89_core/topic_generators.py` currently emits structured procedural JSON records with inputs and deterministic ground truth. The current pipeline does not emit rendered RGB/video, CAD/mesh files or physical sensor captures. Therefore these artifacts support structured synthetic-protocol and baseline checks only; they do not establish image-based perception performance, sensor fidelity or real-world accuracy. Any modality-specific claim beyond the emitted fields requires a separate modality-faithful generator or rights-approved measured data, plus its own audit. Synthetic nearest-centroid scores, when run, measure agreement with generator labels only.
+
 Persist simulator state, parameters, units, frames, timestamps, seed, generator version, rule version and per-record provenance. Unsupported targets are `UNKNOWN`. Synthetic GT and future physical measured GT must remain separate.
 
 ### 3.4 Baselines
