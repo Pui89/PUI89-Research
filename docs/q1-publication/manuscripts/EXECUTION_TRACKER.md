@@ -24,4 +24,6 @@
 - Added `research_tools/check_12topic_manuscript_readiness.py` and `tests/test_12topic_manuscript_readiness.py`; not executed in this session.
 - Current generator output is structured procedural JSON only; it does not create rendered RGB/video, CAD/mesh or physical sensor captures. The 12 manuscript drafts disclose this boundary.
 
+- Added a post-run independent persisted-artifact verification stage to the January programme orchestrator. It checks all 12 manifest entries and record counts, each topic JSONL SHA-256, audit status/count, 72-cell matrix shape, and every file/size/SHA-256 listed in the pipeline execution report. This is source-implemented but **NOT YET EXECUTED OR TESTED**; dataset, audit, baseline and submission statuses remain NOT RUN / HOLD.
+
 **Rule:** Update a cell only when its evidence artifact exists, is inspectable, and supports the status. Draft creation does not advance implementation, dataset, audit, training, testing, validation or submission gates.
