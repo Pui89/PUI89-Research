@@ -2,7 +2,7 @@
   "portfolio": "PUI89",
   "program": "Full-Coverage 12-Paper Execution",
   "branch": "research/full-coverage-12-paper-execution-20261223",
-  "status": "NATIVE_SCHEMA_ADAPTER_AND_TEST_RUNNER_COMMITTED_TEST_EXECUTION_PENDING",
+  "status": "ADAPTER_RUNNER_AND_REGRESSION_TESTS_COMMITTED_EXECUTION_NOT_VERIFIED",
   "constraints": {
     "zero_cost": true,
     "no_kaggle": true,
@@ -153,12 +153,26 @@
     "Verified all 12 reference sections remain NOT YET VERIFIED.",
     "Adapted integrated_synthetic_baseline.py to accept native pui89.synthetic.structured.v1 records with per-topic categorical targets.",
     "Added regression tests for all 12 topics, scenario-group leakage, pseudo-label provenance and SHA-256 mismatch.",
-    "Added a five-seed CPU-only native structured generation and categorical baseline runner."
+    "Added a five-seed CPU-only native structured generation and categorical baseline runner.",
+    "Added generator contract tests for deterministic output, exact 12-topic registry, synthetic-only provenance and C01 appearance-only labels."
   ],
   "integration_blockers": [
     "Do not treat the structured generator output as baseline-compatible until a tested adapter or schema migration is implemented.",
     "No generator execution, ground-truth audit, baseline run, ablation, OOD evaluation, training, physical validation or journal/fee audit is claimed by this revision.",
     "The new adapter and regression tests have been committed but not executed in a verified Python environment; do not report scores until execution.",
     "The categorical baseline is a software-pipeline screen only; C02 metric 3D reconstruction and N02 energy-aware control require separate metrics and experiments."
-  ]
+  ],
+  "execution_commands": {
+    "generator_and_baseline_tests": "python -m unittest discover -s research_tools -p 'test_*synthetic*.py' -v",
+    "five_seed_cpu_baseline": "python research_tools/run_native_structured_12topic_baseline.py --output-dir runs/native_structured_12topic --scenarios 400 --variants 3 --seeds 8901 18901 28901 38901 48901 --workers 5"
+  },
+  "execution_state": {
+    "unit_tests": "NOT_RUN_IN_VERIFIED_RUNTIME",
+    "five_seed_native_baseline": "NOT_RUN_IN_VERIFIED_RUNTIME",
+    "generator_hash_audit": "NOT_RUN_IN_VERIFIED_RUNTIME",
+    "topic_specific_geometry_regression_and_control_metrics": "NOT_IMPLEMENTED",
+    "deep_learning_training": "NOT_PERFORMED",
+    "physical_validation": "NOT_PERFORMED",
+    "real_world_validation": "NOT_PERFORMED"
+  }
 }
