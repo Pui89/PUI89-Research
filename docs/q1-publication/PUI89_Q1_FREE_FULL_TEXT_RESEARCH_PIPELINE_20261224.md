@@ -19,12 +19,12 @@ Prepare twelve scientifically independent full-text manuscripts using free/open 
 
 | Stage | Tool/resource | Use | Limitation |
 |---|---|---|---|
-| Metadata | Crossref REST API | DOI, title, authors, venue and deposited references | Metadata only; deposits vary |
+| Metadata | Crossref REST API (optional online discovery) | DOI, title, authors, venue and deposited references | External service; not guaranteed permanent; keep local exports |
 | Discovery/OA | OpenAlex | Research graph, citations and OA locations | Free usage budget/rate limits; optional free key; not unlimited forever |
-| Full-text discovery | Europe PMC REST and OA subset | Selected full-text XML and repository links | Article-specific access and licence |
+| Full-text discovery | Europe PMC REST and OA subset (optional online discovery) | Selected full-text XML and repository links | External service; article-specific access/licence; not guaranteed permanent |
 | OA journal discovery | DOAJ | Journal/article discovery | Verify each journal and article |
 | Preprints | arXiv API and repositories | Search and lawful preprint versions | Preprint is not peer-reviewed acceptance |
-| References | Zotero Desktop | Free/open-source local library and citation insertion | Free cloud sync storage is limited; keep local backups |
+| References | Zotero Desktop (local-only) or JabRef | Free desktop reference management and citation insertion; local library only | Do not rely on paid cloud sync or hosted storage |
 | Alternative references | JabRef | Free/open-source BibTeX library | Local backup is user's responsibility |
 | PDF parsing | GROBID | Apache-2.0 PDF-to-TEI/XML extraction | Verify parser output against the PDF |
 | Writing | LibreOffice Writer | Local manuscript drafting | Validate journal template and references |
@@ -47,20 +47,20 @@ Official sources:
 - Quarto: https://quarto.org/ ; Pandoc: https://pandoc.org/ ; TeX Live: https://www.tug.org/texlive/
 - Python: https://www.python.org/ ; R: https://www.r-project.org/ ; Inkscape: https://inkscape.org/
 
-Free/open-source software does not guarantee that an online API, hosting, support or future service tier will remain unlimited forever. Prefer local software and portable formats.
+No paid tool or paid account is required by this pipeline. Open-source desktop software is the permanent-first foundation, subject to each project's licence and continued release availability. Crossref, Europe PMC, DOAJ and arXiv are external free-access services and cannot be guaranteed permanent or unlimited; treat them as optional discovery sources and keep local exports. No paid API key, cloud sync, hosted compute or subscription is part of the required workflow.
 
 ## 3. Implemented metadata discovery utility
 
 File: research_tools/harvest_open_literature.py
 
-It searches Crossref, Europe PMC and OpenAlex (optional free OPENALEX_API_KEY), across all 12 canonical topic queries or a selected subset. It exports CSV, JSONL and a discovery report; deduplicates by DOI where possible; preserves candidate OA links; and marks every record for rights review. It does not download PDFs, bypass paywalls or assert reuse rights.
+It searches Crossref and Europe PMC, across all 12 canonical topic queries or a selected subset. It exports CSV, JSONL and a discovery report; deduplicates by DOI where possible; preserves candidate OA links; and marks every record for rights review. It does not download PDFs, bypass paywalls or assert reuse rights.
 
 Run from the repository root:
 ```bash
 python research_tools/harvest_open_literature.py --limit 25
 python research_tools/harvest_open_literature.py --topics C01 C02 --limit 50
 ```
-Default output: runs/literature_discovery/. Keep results local unless repository/data policy permits publication. Crossref and Europe PMC are attempted even if OpenAlex is unavailable. Respect API rate limits and budgets.
+Default output: runs/literature_discovery/. Keep results local unless repository/data policy permits publication. Crossref and Europe PMC are public online services, not locally hosted or guaranteed permanent. Respect their published rate limits. If either service is unavailable, the local research workflow remains usable with previously exported metadata and manually imported lawful references.
 
 ## 4. Topic-specific search plan
 
@@ -131,7 +131,7 @@ Required manuscript sections: title, abstract, keywords, introduction/gap, relat
 
 ## 9. Resource policy
 
-Local CPU-first; one portfolio concurrency budget; modest API batches; process PDFs sequentially or in small batches on 16 GB RAM. No GitHub Actions, Codespaces, Colab, Drive, hosted GPU or online storage is a critical dependency. Back up local reference library, lawful source files, manifests and manuscript sources. Use BibTeX, RIS, CSV, JSONL, Markdown, QMD, SVG and PDF to avoid lock-in.
+Local CPU-first; one portfolio concurrency budget; modest API batches; process PDFs sequentially or in small batches on 16 GB RAM. No GitHub Actions, Codespaces, Colab, Drive, OpenAlex API key, Zotero cloud sync, hosted GPU or online storage is a critical dependency. GitHub is only an optional source-code mirror; keep local backups. Back up local reference library, lawful source files, manifests and manuscript sources. Use BibTeX, RIS, CSV, JSONL, Markdown, QMD, SVG and PDF to avoid lock-in.
 
 ## 10. Acceptance and honest status
 
