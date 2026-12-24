@@ -20,6 +20,10 @@ The architecture adopts the engineering lifecycle: Research → Design → Simul
 
 ## 3. Mandatory data contract
 
+Machine-readable starter assets:
+- [Telemetry event JSON Schema](../schemas/industrial-telemetry-event.schema.json)
+- [Asset and signal register CSV template](../templates/industrial_asset_signal_register.csv)
+
 Every telemetry/event record should include:
 - asset_id and component_id;
 - signal_id, value, unit and data_type;
