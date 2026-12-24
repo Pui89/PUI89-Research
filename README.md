@@ -365,3 +365,13 @@ The new PUI89 Multi-Dimensional Engineering framework maps all twelve engineerin
 - Product profiles: [Coconut Harvest AI](docs/engineering/PUI89_12D_COCONUT_HARVEST_AI_PROFILE_2026-12-24.md) · [Sentinel Robot Dog](docs/engineering/PUI89_12D_SENTINEL_ROBOT_DOG_PROFILE_2026-12-24.md) · [AI HOME](docs/engineering/PUI89_12D_AI_HOME_PROFILE_2026-12-24.md) · [AI NOMAD](docs/engineering/PUI89_12D_AI_NOMAD_PROFILE_2026-12-24.md) · [AI Global SUV](docs/engineering/PUI89_12D_GLOBAL_SUV_PROFILE_2026-12-24.md) · [AI Step-Through Scooter](docs/engineering/PUI89_12D_STEP_THROUGH_SCOOTER_PROFILE_2026-12-24.md).
 
 The canonical registry remains authoritative for topic identity, scope, automatic ground truth and exclusions. N02 novelty remains HOLD. All tool versions, licenses, dependencies and third-party assets require separate admission review.
+
+
+## Variable-Dimensional Engineering (VDE) — extensible D01–D19 baseline
+
+PUI89 now uses an extensible engineering-domain registry rather than a fixed 12D ceiling. The current baseline defines D01–D19; D20+ may be added through documented change control. Each of the six products and twelve canonical research topics uses only applicable dimensions, with PRIMARY / SUPPORTING / CONDITIONAL / NOT APPLICABLE status and rationale. “D” denotes an engineering domain, not a mathematical spatial dimension or a quality score.
+
+- [PUI89 Variable-Dimensional Engineering Standard v2](docs/engineering/PUI89_VARIABLE_DIMENSIONAL_ENGINEERING_STANDARD_V2_2026-12-24.md)
+- [6 Products × 12 Topics × Variable-D Coverage Matrix](docs/engineering/PUI89_6_PRODUCT_12_TOPIC_VARIABLE_D_COVERAGE_MATRIX_2026-12-24.md)
+
+The earlier 12D standard remains a compatible subset. Canonical topic IDs, titles, automatic GT and exclusions remain governed by `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. This update is a documentation and work-planning change; it does not claim that engineering execution, simulation, training or validation has completed.
