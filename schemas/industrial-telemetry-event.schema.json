@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pui89.github.io/schemas/industrial-telemetry-event.schema.json",
+  "title": "PUI89 Industrial Telemetry Event",
+  "description": "Vendor-neutral telemetry/event envelope for simulation and read-only industrial monitoring. This schema does not authorize actuator control.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "asset_id",
+    "component_id",
+    "signal_id",
+    "value",
+    "unit",
+    "data_type",
+    "event_time_utc",
+    "ingestion_time_utc",
+    "source_device_id",
+    "acquisition_method",
+    "calibration_status",
+    "quality_status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "asset_id": { "type": "string", "minLength": 1 },
+    "component_id": { "type": "string", "minLength": 1 },
+    "signal_id": { "type": "string", "minLength": 1 },
+    "value": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "integer" },
+        { "type": "boolean" },
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "unit": { "type": "string" },
+    "data_type": { "type": "string", "enum": ["float", "integer", "boolean", "string", "null"] },
+    "event_time_utc": { "type": "string", "format": "date-time" },
+    "ingestion_time_utc": { "type": "string", "format": "date-time" },
+    "source_device_id": { "type": "string", "minLength": 1 },
+    "acquisition_method": { "type": "string", "enum": ["SIMULATED", "SENSOR", "OPERATOR_ENTRY", "DERIVED"] },
+    "calibration_id": { "type": ["string", "null"] },
+    "calibration_status": { "type": "string", "enum": ["CALIBRATED", "UNCALIBRATED", "NOT_APPLICABLE", "UNKNOWN"] },
+    "quality_status": { "type": "string", "enum": ["VALID", "DEGRADED", "MISSING", "STALE", "UNKNOWN"] },
+    "provenance_ref": { "type": ["string", "null"] },
+    "sequence_number": { "type": ["integer", "null"], "minimum": 0 },
+    "integrity_sha256": { "type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$" },
+    "notes": { "type": ["string", "null"] }
+  }
+}
