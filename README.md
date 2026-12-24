@@ -1,3 +1,8 @@
+## Q1 full-text research pipeline — free/open and local-first
+
+- [PUI89 Q1 Free Full-Text Research Pipeline](docs/q1-publication/PUI89_Q1_FREE_FULL_TEXT_RESEARCH_PIPELINE_20261224.md) — lawful full-text acquisition, free metadata sources, rights ledger, 12-topic search strategy, systematic-review evidence, manuscript package and Q1 zero-fee verification gates.
+- [Free Literature Metadata Harvester](research_tools/harvest_open_literature.py) — Crossref + Europe PMC + optional OpenAlex metadata discovery for all 12 canonical topics; exports CSV/JSONL/report; no paywall bypass or automatic PDF reuse. **Source implemented; runtime/API tests NOT YET VERIFIED.**
+
 - [Canonical 12-Topic Technical Implementation Blueprint](docs/q1-publication/PUI89_12_TOPIC_TECHNICAL_IMPLEMENTATION_BLUEPRINT_20261221.md) — implementation map for C01–M02, existing generator/GT modules, dataset contracts, parallel execution and evidence gates; source/test execution is explicitly not claimed.
 - [Q1 Experiment Config Validator](tools/validate_q1_experiment_configs.py) — dependency-free, fail-closed structural check of all 12 YAML specifications against the canonical registry and labeling/evidence policies.
 - [Q1 Portfolio Fast-Track Runner](research_tools/run_q1_portfolio.py) — local CPU-only orchestrator for governance, dossier/config preflight, 72-workstream planning/screening and five-seed synthetic-only execution. No GitHub Actions or paid compute is started.
