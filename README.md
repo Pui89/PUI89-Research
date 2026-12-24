@@ -32,6 +32,28 @@ PUI89-Research develops evidence-based, resource-aware and reliable AI research 
 
 > **Status notice:** These are research directions, not claims of completed experiments, validated field performance, commercial readiness or confirmed novelty.
 
+## Canonical 12 research topics — authoritative names
+
+The following IDs, product assignments and titles are copied from the [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md). This table is a navigation aid, not a separate authority. Use the registry for the full scope, automatic ground truth and explicit boundaries.
+
+| ID | Product | Canonical working title |
+|---|---|---|
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | PUI89 AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | PUI89 AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+N02 remains PROPOSED / DOCUMENTED and Novelty HOLD. All 12 topics remain research candidates; no novelty clearance, training, testing or physical validation is implied.
+
+
 ## Shared AI Core capability — Single-Image 3D Engineering Intelligence
 
 - [English specification](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.md) · [ข้อกำหนดภาษาไทย](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.th.md) — reliability-aware 2D-to-3D reconstruction, CAD-derived automatic ground truth, dimensional metrology, uncertainty, six-product mapping and validation gates. **DOCUMENTED + SYNTHETIC PROTOTYPE IMPLEMENTED.** [Dependency-free prototype](research_tools/single_image_3d.py), [11 unit tests](research_tools/test_single_image_3d.py), [demo](research_tools/single_image_3d_demo.py). Local unit-test run: 16/16 passed. A 90-image synthetic CAD-box smoke dataset was generated; grouped leakage audit passed. [Run record](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md). No learned image reconstruction model, training, physical validation or CI run is claimed.
