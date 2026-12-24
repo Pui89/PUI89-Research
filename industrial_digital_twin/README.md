@@ -31,12 +31,13 @@ Requires Docker Desktop or Docker Engine; optional and not required for file-bas
     cd ..
     py industrial_digital_twin/simulate_factory.py --count 120 --mqtt
 
-Grafana: http://127.0.0.1:3000
-Demo login: admin / change-this-local-demo-password (change before use).
+Grafana: http://127.0.0.1:3000 (admin / change-this-grafana-password)
+InfluxDB: http://127.0.0.1:8086 (pui89 / change-this-influx-password)
 MQTT: 127.0.0.1:1883
+Change all demo credentials and tokens before running; keep the services bound to loopback.
 Topic: pui89/sim/rice-mill/motor-01/telemetry
 
-The included Grafana datasource is a built-in test-data placeholder, not an MQTT telemetry visualization. A proper MQTT-to-time-series bridge and dashboard are future work; do not claim end-to-end Grafana integration.
+Telegraf subscribes to MQTT and writes telemetry to InfluxDB; Grafana provisions a dashboard for vibration, temperature, current and energy. This stack is a synthetic local demo only. The containers and dashboard have not yet been executed or runtime-verified.
 
 ## Tests
 
