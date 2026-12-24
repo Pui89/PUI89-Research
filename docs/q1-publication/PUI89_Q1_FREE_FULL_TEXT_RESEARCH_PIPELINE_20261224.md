@@ -129,6 +129,13 @@ Required manuscript sections: title, abstract, keywords, introduction/gap, relat
 
 ## 9. Resource policy
 
+- Required workflow must remain usable with local files and previously exported metadata when every online discovery service is unavailable.
+- Crossref and Europe PMC are optional, free-to-access metadata discovery endpoints. No API key, subscription, paid quota, hosted execution, cloud storage or cloud synchronization is required. Their availability, rate limits and terms may change; obey current service policies and retain dated local exports.
+- DOAJ and arXiv are discovery routes, not blanket permissions. Verify the exact article/version and licence before downloading, text-mining, adapting figures or redistributing files.
+- Install desktop tools only from their official project distribution channels. Record exact version, licence, source URL, retrieval date and SHA-256 for installers and dependencies; reject unclear provenance or incompatible licensing.
+- Use local backups on independently controlled storage. GitHub is optional version-control hosting, not a required runtime, compute service or sole backup.
+- Do not install every listed tool by default. Admit tools per topic only when the research method requires them and the laptop/resource budget supports them. Prefer standard-library Python and CPU execution for metadata, bookkeeping and small-scale analysis.
+- No journal is approved merely because it advertises open access. Verify indexing, quartile, scope, peer-review process and all mandatory charges for the target year/category before submission.
 
 ## 10. Acceptance and honest status
 
