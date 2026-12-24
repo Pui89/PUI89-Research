@@ -108,3 +108,10 @@ The portfolio is not complete when the plan or source code exists. Completion re
 The six-product manufacturing handoff structure is documented in [PUI89 Six-Product Factory Transfer Framework](../manufacturing/PUI89_6_PRODUCT_FACTORY_TRANSFER_FRAMEWORK_20261224.md). It defines the required product-specific PRS, CAD/drawings, BOM, software/firmware baseline, safety and cybersecurity evidence, verification records, manufacturing quality controls, supplier feasibility and release gates.
 
 **Status remains DOCUMENTED only.** The framework is not evidence that any product has completed engineering verification, prototype build, factory review or production release. Each product must pass the applicable gates using its own controlled evidence.
+
+
+## 8. Factory outreach and prototype-to-manufacturing route
+
+The factory-facing introduction, plain-language descriptions of all six intended products, product-specific manufacturing work packages, first-contact email, and staged route from initial capability discussion through prototype, verification, pilot production and commercial release are documented in [PUI89 Factory Partnership & Prototype-to-Manufacturing Roadmap](../manufacturing/PUI89_FACTORY_PARTNERSHIP_AND_PROTOTYPE_TO_MANUFACTURING_ROADMAP_20261224.md).
+
+The roadmap explicitly states that PUI89 is not yet a registered company, does not claim signed factory partnerships or production-ready products, and is seeking feasibility discussions rather than placing an order. Coconut Harvest AI is last in the initial outreach sequence. All factory capabilities, interest, commercial terms and legal prerequisites remain subject to direct confirmation.
