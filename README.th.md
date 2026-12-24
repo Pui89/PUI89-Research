@@ -8,6 +8,28 @@ PUI89-Research มุ่งศึกษาปัญญาประดิษฐ�
 
 > **หมายเหตุสถานะ:** เนื้อหานี้เป็นทิศทางการวิจัย ไม่ใช่การยืนยันว่าการทดลองเสร็จสิ้น ผ่านการทดสอบภาคสนาม มีความพร้อมเชิงพาณิชย์ หรือพิสูจน์ความใหม่ทางวิชาการแล้ว
 
+## ชื่อมาตรฐานของหัวข้องานวิจัยทั้ง 12 หัวข้อ
+
+รหัส ผลิตภัณฑ์ และชื่อภาษาอังกฤษด้านล่างยึดตาม [ทะเบียนหัวข้องานวิจัยมาตรฐาน 12 หัวข้อ](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) ตารางนี้เป็นเพียงดัชนี ไม่ใช่แหล่งกำหนดขอบเขตแทนทะเบียนหลัก โปรดอ้างอิงทะเบียนหลักสำหรับขอบเขตงานวิจัย Automatic Ground Truth และข้อจำกัดของแต่ละหัวข้อ
+
+| รหัส | ผลิตภัณฑ์ | ชื่อหัวข้อวิจัยมาตรฐาน (ภาษาอังกฤษ) |
+|---|---|---|
+| C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
+| H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
+| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
+| V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
+| M01 | PUI89 AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | PUI89 AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+
+N02 มีสถานะ PROPOSED / DOCUMENTED และ Novelty HOLD ส่วนหัวข้อทั้ง 12 ยังเป็นหัวข้อวิจัยที่อยู่ระหว่างดำเนินการ ไม่มีการยืนยันความใหม่ การฝึก การทดสอบ หรือการตรวจสอบกับฮาร์ดแวร์จริง
+
+
 ## ความสามารถ Shared AI Core — Single-Image 3D Engineering Intelligence
 
 - [ข้อกำหนดภาษาไทย](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.th.md) · [English specification](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.md) — การสร้าง 3 มิติจากภาพพร้อมประเมินความน่าเชื่อถือ Automatic Ground Truth จาก CAD การตรวจวัดมิติ ความไม่แน่นอน การเชื่อมโยงผลิตภัณฑ์ทั้ง 6 และด่านตรวจสอบ **จัดทำเอกสารและ Implement Synthetic Prototype แล้ว** [โค้ด](research_tools/single_image_3d.py), [Unit Tests 11 รายการ](research_tools/test_single_image_3d.py), [ตัวอย่าง Demo](research_tools/single_image_3d_demo.py) ผลทดสอบในสภาพแวดล้อมแยก 16/16 ผ่าน และสร้างชุดทดสอบ CAD กล่องสังเคราะห์ 90 ภาพพร้อมผ่าน Grouped Leakage Audit แล้ว [บันทึกผลทดสอบ](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md) ยังไม่มีโมเดลเรียนรู้สร้าง 3 มิติจากภาพ การฝึกโมเดล การตรวจชิ้นงานจริง หรือผล CI
