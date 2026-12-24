@@ -1,0 +1,1 @@
+asset_id,product_id,component_id,component_type,signal_id,signal_name,data_type,unit,nominal_min,nominal_max,alarm_low,alarm_high,acquisition_method,source_device_id,calibration_id,criticality,owner,status,notes
