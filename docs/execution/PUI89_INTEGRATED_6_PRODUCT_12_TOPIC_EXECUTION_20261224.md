@@ -101,3 +101,10 @@ Only after generator/GT, rights, split, baseline and statistical gates pass: run
 The portfolio is not complete when the plan or source code exists. Completion requires, for each of the twelve topics: rights-approved data, verified automatic GT, leakage-safe grouped splits, executed baselines and ablations, negative controls, OOD/fault tests, uncertainty and statistics, reproducible artifacts, independent verification, and topic-appropriate physical evidence where claims require it. Each of the six products then needs an integrated engineering evidence package that maps its two research topics to requirements, interfaces, safety boundaries and product-level tests.
 
 **Current decision:** the repository already contains a substantial 12-topic software and research scaffold. The next truthful step is to execute the existing local preflight and plan-only commands in a permitted local environment; this session has not executed the repository code. No Q1 paper, product, model or physical system is claimed complete.
+
+
+## 7. Factory-transfer framework
+
+The six-product manufacturing handoff structure is documented in [PUI89 Six-Product Factory Transfer Framework](../manufacturing/PUI89_6_PRODUCT_FACTORY_TRANSFER_FRAMEWORK_20261224.md). It defines the required product-specific PRS, CAD/drawings, BOM, software/firmware baseline, safety and cybersecurity evidence, verification records, manufacturing quality controls, supplier feasibility and release gates.
+
+**Status remains DOCUMENTED only.** The framework is not evidence that any product has completed engineering verification, prototype build, factory review or production release. Each product must pass the applicable gates using its own controlled evidence.
