@@ -30,6 +30,13 @@ PUI89-Research มุ่งศึกษาปัญญาประดิษฐ�
 N02 มีสถานะ PROPOSED / DOCUMENTED และ Novelty HOLD ส่วนหัวข้อทั้ง 12 ยังเป็นหัวข้อวิจัยที่อยู่ระหว่างดำเนินการ ไม่มีการยืนยันความใหม่ การฝึก การทดสอบ หรือการตรวจสอบกับฮาร์ดแวร์จริง
 
 
+## แพลตฟอร์ม Industrial AI & Digital Twin
+
+- [มาตรฐานสถาปัตยกรรม PUI89 Industrial AI & Digital Twin Platform v1.0](docs/PUI89_INDUSTRIAL_AI_DIGITAL_TWIN_PLATFORM_V1.0.th.md) — สถาปัตยกรรมร่วม 3D Digital Twin, SCADA/HMI, Industrial Connectivity, AI Analytics, สัญญาข้อมูล ระดับความเที่ยงตรงของ Twin ขอบเขต Safety/Cybersecurity และเกณฑ์ตรวจสอบ G0–G5 สำหรับผลิตภัณฑ์ทั้ง 6 และหัวข้องานวิจัยมาตรฐาน 12 หัวข้อ
+- [English version](docs/PUI89_INDUSTRIAL_AI_DIGITAL_TWIN_PLATFORM_V1.0.md).
+
+สถานะ: DOCUMENTED / PROPOSED เป็นการเปลี่ยนแปลงเอกสารเท่านั้น ยังไม่มีการเชื่อมโรงงานจริง การควบคุมเครื่องจักร การตรวจสอบทางกายภาพ หรือการรับรอง
+
 ## ความสามารถ Shared AI Core — Single-Image 3D Engineering Intelligence
 
 - [ข้อกำหนดภาษาไทย](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.th.md) · [English specification](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_ENGINEERING_INTELLIGENCE_V0.1.md) — การสร้าง 3 มิติจากภาพพร้อมประเมินความน่าเชื่อถือ Automatic Ground Truth จาก CAD การตรวจวัดมิติ ความไม่แน่นอน การเชื่อมโยงผลิตภัณฑ์ทั้ง 6 และด่านตรวจสอบ **จัดทำเอกสารและ Implement Synthetic Prototype แล้ว** [โค้ด](research_tools/single_image_3d.py), [Unit Tests 11 รายการ](research_tools/test_single_image_3d.py), [ตัวอย่าง Demo](research_tools/single_image_3d_demo.py) ผลทดสอบในสภาพแวดล้อมแยก 16/16 ผ่าน และสร้างชุดทดสอบ CAD กล่องสังเคราะห์ 90 ภาพพร้อมผ่าน Grouped Leakage Audit แล้ว [บันทึกผลทดสอบ](docs/q1-publication/PUI89_SINGLE_IMAGE_3D_SYNTHETIC_BENCHMARK_RUN_2026-12-17.md) ยังไม่มีโมเดลเรียนรู้สร้าง 3 มิติจากภาพ การฝึกโมเดล การตรวจชิ้นงานจริง หรือผล CI
