@@ -32,6 +32,9 @@ N02 มีสถานะ PROPOSED / DOCUMENTED และ Novelty HOLD ส่ว
 
 ## แพลตฟอร์ม Industrial AI & Digital Twin
 
+- [ต้นแบบ Synthetic Industrial Digital Twin](industrial_digital_twin/README.md) — สคริปต์สร้างฉาก Blender, telemetry จำลอง, anomaly baseline, MQTT → Telegraf → InfluxDB → Grafana และชุดทดสอบ Python โดยสถานะ runtime ยัง NOT YET VERIFIED
+
+
 - [มาตรฐานสถาปัตยกรรม PUI89 Industrial AI & Digital Twin Platform v1.0](docs/PUI89_INDUSTRIAL_AI_DIGITAL_TWIN_PLATFORM_V1.0.th.md) — สถาปัตยกรรมร่วม 3D Digital Twin, SCADA/HMI, Industrial Connectivity, AI Analytics, สัญญาข้อมูล ระดับความเที่ยงตรงของ Twin ขอบเขต Safety/Cybersecurity และเกณฑ์ตรวจสอบ G0–G5 สำหรับผลิตภัณฑ์ทั้ง 6 และหัวข้องานวิจัยมาตรฐาน 12 หัวข้อ
 - [English version](docs/PUI89_INDUSTRIAL_AI_DIGITAL_TWIN_PLATFORM_V1.0.md).
 
