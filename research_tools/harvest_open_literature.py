@@ -62,13 +62,6 @@ def europepmc(topic,q,rows,n):
     for x in get_json("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p).get("resultList",{}).get("result",[]):
         rows.append(normalise(topic,"EuropePMC",x))
 
-def openalex(topic,q,rows,n):
-    p={"search":q,"per-page":str(n),"select":"id,doi,title,publication_year,authorships,open_access,locations"}
-    key=os.environ.get("OPENALEX_API_KEY","").strip()
-    if key: p["api_key"]=key
-    for x in get_json("https://api.openalex.org/works?"+urllib.parse.urlencode(p)).get("results",[]):
-        rows.append(normalise(topic,"OpenAlex",x))
-
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--topics",nargs="*",choices=TOPICS,default=list(TOPICS))
