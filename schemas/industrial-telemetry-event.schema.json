@@ -21,31 +21,171 @@
     "quality_status"
   ],
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0" },
-    "asset_id": { "type": "string", "minLength": 1 },
-    "component_id": { "type": "string", "minLength": 1 },
-    "signal_id": { "type": "string", "minLength": 1 },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signal_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "value": {
-      "oneOf": [
-        { "type": "number" },
-        { "type": "integer" },
-        { "type": "boolean" },
-        { "type": "string" },
-        { "type": "null" }
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
-    "unit": { "type": "string" },
-    "data_type": { "type": "string", "enum": ["float", "integer", "boolean", "string", "null"] },
-    "event_time_utc": { "type": "string", "format": "date-time" },
-    "ingestion_time_utc": { "type": "string", "format": "date-time" },
-    "source_device_id": { "type": "string", "minLength": 1 },
-    "acquisition_method": { "type": "string", "enum": ["SIMULATED", "SENSOR", "OPERATOR_ENTRY", "DERIVED"] },
-    "calibration_id": { "type": ["string", "null"] },
-    "calibration_status": { "type": "string", "enum": ["CALIBRATED", "UNCALIBRATED", "NOT_APPLICABLE", "UNKNOWN"] },
-    "quality_status": { "type": "string", "enum": ["VALID", "DEGRADED", "MISSING", "STALE", "UNKNOWN"] },
-    "provenance_ref": { "type": ["string", "null"] },
-    "sequence_number": { "type": ["integer", "null"], "minimum": 0 },
-    "integrity_sha256": { "type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$" },
-    "notes": { "type": ["string", "null"] }
+    "unit": {
+      "type": "string"
+    },
+    "data_type": {
+      "type": "string",
+      "enum": [
+        "float",
+        "integer",
+        "boolean",
+        "string",
+        "null"
+      ]
+    },
+    "event_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ingestion_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acquisition_method": {
+      "type": "string",
+      "enum": [
+        "SIMULATED",
+        "SENSOR",
+        "OPERATOR_ENTRY",
+        "DERIVED"
+      ]
+    },
+    "calibration_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calibration_status": {
+      "type": "string",
+      "enum": [
+        "CALIBRATED",
+        "UNCALIBRATED",
+        "NOT_APPLICABLE",
+        "UNKNOWN"
+      ]
+    },
+    "quality_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "DEGRADED",
+        "MISSING",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "provenance_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sequence_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "integrity_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temperature_c": {
+          "type": "number"
+        },
+        "current_a": {
+          "type": "number"
+        },
+        "production_tph": {
+          "type": "number"
+        },
+        "energy_kwh_per_tonne": {
+          "type": "number"
+        },
+        "injected_fault": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ai_advisory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "BASELINE_WARMUP",
+            "NORMAL",
+            "ANOMALY_CANDIDATE",
+            "UNKNOWN"
+          ]
+        },
+        "robust_z_score": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "control_authority": {
+          "type": "string",
+          "const": "NONE_ADVISORY_ONLY"
+        }
+      }
+    }
   }
 }
