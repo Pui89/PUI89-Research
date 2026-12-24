@@ -54,6 +54,10 @@ The following IDs, product assignments and titles are copied from the [Canonical
 N02 remains PROPOSED / DOCUMENTED and Novelty HOLD. All 12 topics remain research candidates; no novelty clearance, training, testing or physical validation is implied.
 
 
+## Free/open 3D–6D+ image, video and simulation toolchain
+
+- [PUI89 Free/Open 3D–6D+ Image, Video & Simulation Toolchain](docs/engineering/PUI89_FREE_OPEN_3D_4D_5D_6D_PLUS_IMAGE_VIDEO_SIMULATION_TOOLCHAIN_2026-12-24.md) — local-first, zero-cost-by-default architecture; PUI89 3D/4D/5D/6D+ capability definitions; candidate tools, license gates, all 12 topic mappings, image/video/GT data contract and hardware-aware execution plan. **DOCUMENTED only; installations, per-tool admission, generators and simulation runs remain NOT YET VERIFIED.**
+
 ## Industrial AI & Digital Twin Platform
 
 - [Synthetic Industrial Digital Twin Demo](industrial_digital_twin/README.md) — Blender scene generator, synthetic telemetry, advisory anomaly baseline, MQTT → Telegraf → InfluxDB → Grafana local demo and standard-library tests. Runtime remains NOT YET VERIFIED.
