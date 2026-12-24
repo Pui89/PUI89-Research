@@ -20,6 +20,10 @@
 
 ## 3. สัญญาข้อมูลขั้นต่ำ
 
+ไฟล์เริ่มต้นแบบ machine-readable:
+- [Telemetry event JSON Schema](../schemas/industrial-telemetry-event.schema.json)
+- [Template ทะเบียน Asset และ Signal (CSV)](../templates/industrial_asset_signal_register.csv)
+
 ทุก telemetry/event ควรมี asset_id, component_id, signal_id, value, unit, data_type, event_time_utc, ingestion_time_utc, source_device_id, acquisition_method, calibration_id หรือ UNCALIBRATED, quality flag (VALID, DEGRADED, MISSING, STALE, UNKNOWN), provenance/reference และ schema_version
 
 ไฟล์ทดลอง/ส่งออกที่ต้องรักษาความถูกต้องให้มี integrity hash ห้ามแทนค่าที่หายหรือไม่ถูกต้องโดยไม่บันทึก ต้องรักษาสถานะ UNKNOWN และบันทึก clock drift, sensor dropout, saturation และ out-of-range
