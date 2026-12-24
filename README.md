@@ -56,6 +56,9 @@ N02 remains PROPOSED / DOCUMENTED and Novelty HOLD. All 12 topics remain researc
 
 ## Industrial AI & Digital Twin Platform
 
+- [Synthetic Industrial Digital Twin Demo](industrial_digital_twin/README.md) — Blender scene generator, synthetic telemetry, advisory anomaly baseline, MQTT → Telegraf → InfluxDB → Grafana local demo and standard-library tests. Runtime remains NOT YET VERIFIED.
+
+
 - [PUI89 Industrial AI & Digital Twin Platform — Architecture Standard v1.0](docs/PUI89_INDUSTRIAL_AI_DIGITAL_TWIN_PLATFORM_V1.0.md) — shared 3D Digital Twin, SCADA/HMI, industrial connectivity, AI analytics, telemetry contracts, DT fidelity levels, safety/cybersecurity boundaries and G0–G5 verification gates for the six products and canonical twelve topics.
 - [ภาษาไทย](docs/PUI89_INDUSTRIAL_AI_DIGITAL_TWIN_PLATFORM_V1.0.th.md).
 
