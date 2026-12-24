@@ -1,7 +1,16 @@
 apiVersion: 1
 datasources:
-  - name: PUI89-Demo-Placeholder
-    type: grafana-testdata-datasource
+  - name: PUI89-Industrial-Demo
+    uid: pui89-influx
+    type: influxdb
     access: proxy
+    url: http://influxdb:8086
     isDefault: true
     editable: false
+    jsonData:
+      version: Flux
+      organization: pui89
+      defaultBucket: industrial_demo
+      tlsSkipVerify: false
+    secureJsonData:
+      token: change-this-local-demo-token
