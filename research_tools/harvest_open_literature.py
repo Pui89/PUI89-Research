@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Free-metadata literature discovery for PUI89's canonical 12 Q1 topics.
 
-Uses public Crossref and Europe PMC APIs plus optional OpenAlex (free key).
+Uses public Crossref and Europe PMC APIs. Online services are optional discovery sources, not permanent dependencies.
 Metadata discovery only: no paywall bypass, restricted PDF download or reuse claim.
 """
 from __future__ import annotations
-import argparse, csv, json, os, time, urllib.parse, urllib.request, urllib.error
+import argparse, csv, json, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -79,7 +79,7 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     rows=[]; errors=[]
     for topic in a.topics:
-        for source,fn in (("Crossref",crossref),("EuropePMC",europepmc),("OpenAlex",openalex)):
+        for source,fn in (("Crossref",crossref),("EuropePMC",europepmc)):
             try: fn(topic,TOPICS[topic],rows,a.limit)
             except (urllib.error.URLError,TimeoutError,ValueError,KeyError) as exc:
                 errors.append({"topic_id":topic,"source":source,"error":str(exc)})
