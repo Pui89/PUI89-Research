@@ -39,12 +39,18 @@ def normalise(topic,source,item):
     oa_url=oa.get("oa_url") or ""
     for loc in item.get("locations") or []:
         if not oa_url and loc.get("is_oa"):
-            oa_url=loc.get("landing_page_url") or ""
+            oa_url=loc.get("landing_page_url") or loc.get("pdf_url") or ""
     pmcid=item.get("pmcid") or ""
+    fulltext=item.get("fullTextUrlList") or {}
+    for entry in fulltext.get("fullTextUrl") or []:
+        if not oa_url and entry.get("documentStyle") in ("web", "pdf"):
+            oa_url=entry.get("url") or ""
     if pmcid and not oa_url: oa_url="https://europepmc.org/articles/"+pmcid
+    authors=item.get("author") or item.get("authorships") or item.get("authorString") or ""
+    year=(item.get("publication_year") or item.get("pubYear") or item.get("year")
+          or (item.get("firstPublicationDate") or "")[:4])
     return {"topic_id":topic,"source":source,"title":str(title).strip(),
-      "year":item.get("publication_year") or item.get("year") or "",
-      "doi":doi,"authors":json.dumps(item.get("author") or item.get("authorships") or [],ensure_ascii=False),
+      "year":year,"doi":doi,"authors":json.dumps(authors,ensure_ascii=False),
       "venue":item.get("journalTitle") or item.get("container-title") or "",
       "abstract":item.get("abstract") or item.get("abstractText") or "",
       "landing_url":item.get("url") or item.get("id") or "",
@@ -52,7 +58,7 @@ def normalise(topic,source,item):
       "rights_status":"REVIEW_REQUIRED"}
 
 def crossref(topic,q,rows,n):
-    p=urllib.parse.urlencode({"query.bibliographic":q,"rows":n,"select":"DOI,title,author,published,container-title,URL"})
+    p=urllib.parse.urlencode({"query.bibliographic":q,"rows":n,"select":"DOI,title,author,published,container-title,URL,abstract"})
     for x in get_json("https://api.crossref.org/works?"+p).get("message",{}).get("items",[]):
         x["year"]=((x.get("published") or {}).get("date-parts") or [[""]])[0][0]
         rows.append(normalise(topic,"Crossref",x))
