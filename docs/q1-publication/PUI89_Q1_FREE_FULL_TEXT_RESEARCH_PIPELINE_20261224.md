@@ -20,7 +20,6 @@ Prepare twelve scientifically independent full-text manuscripts using free/open 
 | Stage | Tool/resource | Use | Limitation |
 |---|---|---|---|
 | Metadata | Crossref REST API (optional online discovery) | DOI, title, authors, venue and deposited references | External service; not guaranteed permanent; keep local exports |
-| Discovery/OA | OpenAlex | Research graph, citations and OA locations | Free usage budget/rate limits; optional free key; not unlimited forever |
 | Full-text discovery | Europe PMC REST and OA subset (optional online discovery) | Selected full-text XML and repository links | External service; article-specific access/licence; not guaranteed permanent |
 | OA journal discovery | DOAJ | Journal/article discovery | Verify each journal and article |
 | Preprints | arXiv API and repositories | Search and lawful preprint versions | Preprint is not peer-reviewed acceptance |
@@ -36,7 +35,6 @@ Prepare twelve scientifically independent full-text manuscripts using free/open 
 
 Official sources:
 - Crossref: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
-- OpenAlex: https://help.openalex.org/api/ and https://help.openalex.org/access/pricing/
 - Europe PMC: https://dev.europepmc.org/RestfulWebService and https://dev.europepmc.org/downloads/openaccess
 - DOAJ: https://doaj.org/
 - arXiv: https://info.arxiv.org/help/api/index.html
@@ -131,7 +129,6 @@ Required manuscript sections: title, abstract, keywords, introduction/gap, relat
 
 ## 9. Resource policy
 
-Local CPU-first; one portfolio concurrency budget; modest API batches; process PDFs sequentially or in small batches on 16 GB RAM. No GitHub Actions, Codespaces, Colab, Drive, OpenAlex API key, Zotero cloud sync, hosted GPU or online storage is a critical dependency. GitHub is only an optional source-code mirror; keep local backups. Back up local reference library, lawful source files, manifests and manuscript sources. Use BibTeX, RIS, CSV, JSONL, Markdown, QMD, SVG and PDF to avoid lock-in.
 
 ## 10. Acceptance and honest status
 
