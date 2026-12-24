@@ -354,3 +354,14 @@ The engine and nearest-centroid baseline are implemented as standard-library Pyt
 - [12-topic parallel classical baseline](research_tools/integrated_synthetic_baseline_parallel.py)
 
 The local-CPU runner generates and audits all 12 canonical topic datasets, then creates a 72-cell evidence matrix: 12 primary topic-owner artifacts and 60 cross-product transfer-review lanes. Transfer lanes do not inherit labels or trigger duplicate training. Synthetic baseline fitting remains explicitly gated; no physical validation or Q1 readiness is implied.
+
+
+## Multi-Dimensional Engineering — 12D (24 December 2026)
+
+The new PUI89 Multi-Dimensional Engineering framework maps all twelve engineering viewpoints across the six active products and twelve canonical research topics. “12D” is a PUI89 engineering coverage taxonomy, not a claim about twelve physical spatial dimensions. This is a documentation standard; CAD, simulation, physical testing and manufacturing readiness are not implied.
+
+- [PUI89 Multi-Dimensional Engineering 12D Standard](docs/engineering/PUI89_MULTIDIMENSIONAL_ENGINEERING_12D_STANDARD_V1_2026-12-24.md) — twelve engineering domains, free/open-source candidate toolchain, evidence gates, zero-cost and research-integrity rules.
+- [6 Products × 12 Topics × 12D Coverage Matrix](docs/engineering/PUI89_6_PRODUCT_12_TOPIC_12D_COVERAGE_MATRIX_2026-12-24.md) — canonical topic mapping, dimension applicability and shared tool candidates.
+- Product profiles: [Coconut Harvest AI](docs/engineering/PUI89_12D_COCONUT_HARVEST_AI_PROFILE_2026-12-24.md) · [Sentinel Robot Dog](docs/engineering/PUI89_12D_SENTINEL_ROBOT_DOG_PROFILE_2026-12-24.md) · [AI HOME](docs/engineering/PUI89_12D_AI_HOME_PROFILE_2026-12-24.md) · [AI NOMAD](docs/engineering/PUI89_12D_AI_NOMAD_PROFILE_2026-12-24.md) · [AI Global SUV](docs/engineering/PUI89_12D_GLOBAL_SUV_PROFILE_2026-12-24.md) · [AI Step-Through Scooter](docs/engineering/PUI89_12D_STEP_THROUGH_SCOOTER_PROFILE_2026-12-24.md).
+
+The canonical registry remains authoritative for topic identity, scope, automatic ground truth and exclusions. N02 novelty remains HOLD. All tool versions, licenses, dependencies and third-party assets require separate admission review.
