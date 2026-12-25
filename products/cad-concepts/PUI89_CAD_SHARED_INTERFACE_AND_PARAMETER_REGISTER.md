@@ -46,7 +46,7 @@ Every interface must record: interface ID, source, destination, mechanical/elect
 | Global SUV | SUV-SENSE camera/radar/wheel speed/IMU↔time alignment; SUV-DATA perception↔risk fusion; SUV-HMI advisory↔driver; hard separation from steering/braking/propulsion |
 | Scooter | SC-MECH chassis↔suspension↔brakes; SC-POWER petrol drivetrain↔electric assist↔battery protection; SC-SENSE IMU/wheel↔M02; SC-HMI rider warning |
 
-## 5. v0.2 Detailed assembly layer
+## 5. v0.3 Detailed assembly layer
 
 The v0.2 sources add conceptual subassemblies and layout references:
 
@@ -57,7 +57,7 @@ The v0.2 sources add conceptual subassemblies and layout references:
 - Global SUV: generic vehicle envelope, sensor mount markers, ECU/HMI mounts and harness trunk; no actuation interfaces.
 - Scooter: frame/footboard/seat layout, petrol-primary volume, electric-assist volume, battery enclosure, brake markers and harness route.
 
-All mounts, fasteners, cable routes, guards, access panels and component blocks are layout placeholders. They do not specify connector standards, fastener grades, wire gauge, clearances, tolerances, materials or load ratings.
+All mounts, fasteners, cable routes, guards, access panels and component blocks are layout placeholders. They do not specify connector standards, fastener grades, wire gauge, clearances, tolerances, materials or load ratings. The v0.3.0 models compile/export, pass aggregate mesh integrity checks and render to PNG; see PUI89_CAD_BUILD_AND_MESH_VALIDATION_v0_3.md. AI HOME envelope and ground placement, Sentinel ground datum and SUV lateral centring were corrected in v0.3.0. Assembly interference, kinematics and service clearances remain NOT VERIFIED.
 
 ## 6. Mandatory CAD review checklist
 
