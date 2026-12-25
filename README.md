@@ -384,3 +384,10 @@ PUI89 now uses an extensible engineering-domain registry rather than a fixed 12D
 - [6 Products × 12 Topics × Variable-D Coverage Matrix](docs/engineering/PUI89_6_PRODUCT_12_TOPIC_VARIABLE_D_COVERAGE_MATRIX_2026-12-24.md)
 
 The earlier 12D standard remains a compatible subset. Canonical topic IDs, titles, automatic GT and exclusions remain governed by `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. This update is a documentation and work-planning change; it does not claim that engineering execution, simulation, training or validation has completed.
+
+## Portfolio governance — 25 December 2026
+
+This repository supports one of exactly six active PUI89 product programmes. PUI89 maintains twelve separate supporting research topics; research topics are not products. **PUI89 Shared AI Core is common infrastructure, not a seventh product.** The initiative remains founder-led and unregistered; no manufacturing, certification, commercial availability or physical validation is implied. Use evidence-linked states and do not elevate a claim without its supporting artifact.
+
+- [PUI89 Portfolio, Engineering & Evidence Baseline](https://github.com/Pui89/Pui89/blob/main/docs/PUI89_PORTFOLIO_ENGINEERING_EVIDENCE_BASELINE_20261225.md)
+- [Canonical 12-Topic Research Registry](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md)
