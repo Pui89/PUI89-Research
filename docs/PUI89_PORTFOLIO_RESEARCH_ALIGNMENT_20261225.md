@@ -1,91 +1,61 @@
-# PUI89 — Portfolio, Engineering & Evidence Baseline
+# PUI89 — Research Portfolio Alignment & Evidence Status
 
-**Baseline date:** 25 December 2026  
-**Status:** Founder-approved direction; implementation evidence is tracked separately.  
-**Identity:** PUI89 is an independent, founder-led AI & Robotics Initiative in Thailand. It is not represented as a registered company, manufacturer, certified supplier or commercial operator.
+**Date:** 25 December 2026  
+**Status:** DOCUMENTED / PROPOSED. This document summarizes the research programme; the canonical registry remains the source of truth for every topic ID, title, product mapping and scientific boundary.
 
-> **From AI Projects to AI Products. Build. Prove. Deliver.**
+## Portfolio structure
 
-## 1. Portfolio invariant
+PUI89 has exactly six active product programmes and twelve separate supporting research topics. Research topics are not products. Shared AI Core is common infrastructure, not a seventh product.
 
-PUI89 has exactly six active product programmes and twelve supporting research topics. The research topics are not products. PUI89 Shared AI Core is shared infrastructure, not a seventh product.
+The six product mappings are: C01–C02 Coconut Harvest AI; S01–S02 PUI89 Sentinel; H01–H02 AI HOME; N01–N02 AI NOMAD; V01–V02 AI Global SUV; M01–M02 AI Step-Through Scooter.
 
-| # | Active product | Canonical scope |
-|---:|---|---|
-| 1 | Coconut Harvest AI | Agricultural perception and harvesting-workflow assistance |
-| 2 | PUI89 Sentinel — All-Terrain Inspection Robot Dog | Human-supervised quadruped inspection and evidence capture; narcotics/X-ray screening excluded |
-| 3 | PUI89 AI HOME | Four-wheel indoor assistance; no face identification |
-| 4 | PUI89 AI NOMAD | Existing upright four-wheel smart-suitcase assistant; AI NOMAD 2027 is not an active project |
-| 5 | PUI89 AI Global SUV | Intelligent vehicle concept; AI advisory only |
-| 6 | PUI89 AI Step-Through Scooter | Two-wheel step-through concept; petrol-primary mild-hybrid with electric assist; rider remains in control |
-
-Extreme Flood Rescue AI is not an active product. Historical material may be retained as archive only and must not be presented as current portfolio work.
-
-## 2. Twelve-topic research programme
-
-The canonical IDs, product mappings, titles and scientific scope are governed by the [Canonical 12-Topic Research Registry](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md).
+## Canonical topic register
 
 | ID | Product | Canonical working title |
 |---|---|---|
 | C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations |
 | C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
-| S01 | Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
-| S02 | Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
+| S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
+| S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
 | H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
 | H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
 | N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
 | N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
 | V01 | AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
 | V02 | AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
-| M01 | Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
-| M02 | Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+| M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
+| M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
 
-All twelve remain research candidates. Novelty clearance is HOLD; no paper acceptance, scientific novelty, trained model, experimental result or physical validation is implied. N02 remains PROPOSED / DOCUMENTED and Novelty HOLD.
+**Naming control:** companion documents may use shortened display labels only when necessary, but must preserve the canonical ID, product ownership and scientific scope. N02 is the thermal-model residual and energy-aware cooling topic for existing AI NOMAD; “AI NOMAD 2027” is not a product or research programme.
 
-## 3. Shared engineering system
+## Research integrity and automatic ground truth
 
-All six products use one integrated engineering foundation:
+- Synthetic-first development. Ground truth must come from simulator state, geometry, physics, measurements, metadata or deterministic rules.
+- No human annotation, manual label correction or AI pseudo-labels in the synthetic-first programme.
+- Separate train/validation/test groups to prevent scene, asset, trajectory, environment or seed leakage.
+- Record simulator/version/configuration, source provenance, deterministic seeds where applicable, SHA-256, split manifests, sensor forward models and uncertainty.
+- Real-world images, videos and raw datasets from any country may be considered only after per-file lawful access, commercial-use and AI-training rights, provenance, privacy, quality and integrity checks.
+- No dataset, model, dependency or hardware item is approved solely because it is publicly downloadable.
 
-- **PUI89 Integrated Product Engineering System (IPES):** requirements, systems architecture, configuration, verification, lifecycle and change control.
-- **PUI89 360° Engineering:** Research → Design → Simulation → Prototype → Testing → Manufacturing → Maintenance → End of Life.
-- **Global Compliance & Product Access (GCPA):** product classification, applicable legislation/standards, evidence, conformity assessment, market access, customs/origin and lifecycle obligations.
-- **Global Market Access Engineering:** EU-first assessment with country-specific legal and technical gates; no blanket global approval is claimed.
-- **Connectivity & Physical AI Engineering:** offline-first operation, edge AI, network resilience, secure device identity/lifecycle, API-first integration, secure OTA and PQC migration readiness.
-- **Shared AI Core:** reusable AI/software infrastructure and common contracts for the six products only.
+## Evidence and publication gates
 
-The operating capability model comprises Product Engineering, Forward-Deployed Engineering and AI Platform. These are complementary capability domains, not replacements for specialist engineering disciplines.
+Use evidence states: **PROPOSED → DISCOVERED → SCREENED → APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED**. Do not advance a topic without traceable artifacts.
 
-P0 requirements: Safety-by-Design and Cybersecurity-by-Design. Human authority, conservative safe states, privacy and explicit uncertainty must be designed into consequential functions.
+| Area | Current status |
+|---|---|
+| Canonical 12-topic taxonomy | DOCUMENTED |
+| Research methods and synthetic-only / automatic-GT policy | DOCUMENTED / APPROVED as policy |
+| Generator prototype | IMPLEMENTED; runtime and regression verification NOT YET VERIFIED |
+| Dataset acquisition and per-file rights | NOT YET VERIFIED |
+| Model training, weights and benchmarks | NOT YET VERIFIED |
+| Independent scientific validation and physical validation | NOT YET VERIFIED |
+| Claim-level novelty and patent/literature clearance | HOLD for all 12 topics |
+| Paper acceptance or publication | NOT CLAIMED |
 
-## 4. Research and data integrity
+N02 remains PROPOSED / DOCUMENTED and Novelty HOLD. The existence of a title or experiment plan is not evidence of novelty, implementation, training, testing or validation. If closest prior art cannot be distinguished by defensible claim-level evidence, reject or redesign the topic rather than preserve it solely to maintain the topic count.
 
-- Synthetic-first development; automatic ground truth must derive from simulator state, geometry, physics, measurements, metadata or deterministic rules.
-- No human annotation, manual label correction or AI pseudo-labels for the synthetic-first research programme.
-- Real-world images, videos and raw datasets from any country, including China, may be considered only when the exact files pass lawful access, commercial-use and AI-training rights, provenance, privacy, quality and SHA-256 checks.
-- Restrictions on China-origin/control apply to hardware, sensors, robotics, compute/infrastructure, AI models/weights, cloud/platform dependencies and relevant technology supply chains.
-- No data, model, dependency or hardware item is approved merely because it is publicly downloadable.
+## Governing source
 
-## 5. Evidence vocabulary and release rules
+[Canonical PUI89 12-Topic Research Registry v1.2](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) is authoritative. Any title or scope change requires founder approval, claim-level impact review, a new registry version and synchronized downstream updates.
 
-Use the evidence sequence: **PROPOSED → DISCOVERED → SCREENED → APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED**. Add CERTIFIED only when an applicable certificate and scope are available.
-
-Every claim must be supported by a traceable artifact. A source file is not proof that it ran. A passing software test is not physical validation. A simulation is not field testing. No unsupported readiness percentages.
-
-Current programme-level status as of this baseline:
-- Six-product portfolio and twelve-topic taxonomy: DOCUMENTED.
-- Shared engineering direction: DOCUMENTED / CONSOLIDATING.
-- Research methods and synthetic-only / automatic-GT policy: DOCUMENTED / APPROVED as a policy.
-- Generator prototype: IMPLEMENTED; runtime and regression verification remain NOT YET VERIFIED.
-- Dataset rights, training, model weights, benchmarks, physical prototypes, field validation, certification and manufacturing: NOT YET VERIFIED.
-- Novelty review: HOLD.
-
-## 6. Zero-cost and repository operating constraints
-
-Default to free, open-source, commercially compatible and local/offline-first tools. Do not initiate paid APIs, paid cloud/GPU, subscriptions, purchases or recurring commitments. Do not assume Kaggle or exhausted GitHub Actions quota is available. Preserve repository history and use reviewable branches/PRs. Do not merge or deploy without separate approval.
-
-## 7. Public communication
-
-Use “Independent AI & Robotics Initiative”, not “registered company” or “manufacturer”. Describe concepts, software, simulation and physical evidence separately. Do not claim products are manufactured, certified, commercially available, customer-validated or production-ready without evidence.
-
-**North Star:** Globally trusted Industrial AI & Physical Intelligence Platform.  
-**Engineering promise:** Build Smart. Build Safe. Build Efficient. Build to Last.
+**Resource constraint:** use free/open-source, commercially compatible and local/offline-first tools. No paid API, subscription, cloud GPU, hosted GPU or purchase is authorized by this document.
