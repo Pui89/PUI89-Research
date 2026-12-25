@@ -1,10 +1,10 @@
-# PUI89 Real DEM Source and Rights Screen — 2026-12-22
+# PUI89 Real DEM Source and Rights Screen — updated 2026-12-26
 
 ## Decision
 
 **Copernicus DEM GLO-30 Public: CONDITIONAL / HOLD — do not yet approve for AI-training ingestion.**
 
-The official Copernicus Data Space page identifies GLO-30 as a worldwide 30 m Digital Surface Model (DSM), freely accessible to registered members of the general public. Its licence grants worldwide, perpetual, no-fee rights to reproduce, distribute, communicate to the public, adapt, modify, and combine the data. The licence also imposes attribution, disclaimer, and non-endorsement requirements.
+The official Copernicus sources identify GLO-30 as a nominal 30 m Digital Surface Model (DSM). Its licence grants worldwide, perpetual, no-fee rights to reproduce, distribute, communicate to the public, adapt, modify, and combine the data, subject to attribution, disclaimer, and non-endorsement requirements. **Access eligibility is separate from licence permission:** current Copernicus documentation says GLO-30 access requires registration for Copernicus Contributing Missions (CCM) data; the 30 m view service became restricted to authorised user categories from 28 July 2026. Do not assume an ordinary public account can retrieve it.
 
 **Unresolved gate:** the reviewed licence does not expressly name machine-learning or AI training. Broad adaptation and combination rights are promising, but PUI89's file-level policy requires explicit commercial-use AND AI-training rights. Therefore the source is not yet RIGHTS-APPROVED for training. Obtain authoritative written clarification or an applicable explicit policy interpretation before downloading it into the training pipeline.
 
@@ -15,7 +15,7 @@ The official Copernicus Data Space page identifies GLO-30 as a worldwide 30 m Di
 - Data type: DSM, not bare-earth DTM; buildings, infrastructure, and vegetation can affect elevations.
 - Nominal horizontal sampling: 30 m.
 - Coverage: global landmasses, subject to public-tile availability.
-- Access: general public can download GLO-30 after registration; download access is free.
+- Access: GLO-30 is free of charge, but current access requires CCM registration/authorised user-category eligibility. Copernicus announced that the 30 m view service became restricted from 28 July 2026. Access for this project is NOT VERIFIED.
 - Licence: Licence for Copernicus WorldDEM-30, worldwide and without time limit; reproduction, distribution, public communication, adaptation, modification, and combination rights; free of charge.
 - Attribution for distributed/communicated original data: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 - Attribution for adapted/modified data: produced using Copernicus WorldDEM-30 followed by the same source notice.
@@ -26,7 +26,8 @@ The official Copernicus Data Space page identifies GLO-30 as a worldwide 30 m Di
 
 | Gate | Result | Evidence / limitation |
 |---|---|---|
-| Zero-cost access | PASS | Official page says general public can freely access GLO-30; licence says free of charge. |
+| Zero-cost price | PASS | Licence and official documentation describe access as free of charge. |
+| User access eligibility | HOLD | Current documentation requires CCM registration/authorised user category for GLO-30; PUI89 account eligibility has not been checked. |
 | Commercial-use permission | CONDITIONAL | Broad rights are granted, but the licence does not use the explicit phrase “commercial use”; obtain a documented interpretation/clarification. |
 | AI-training permission | HOLD | AI/ML training is not expressly named in the reviewed licence. |
 | Worldwide rights | PASS | Licence rights are worldwide and without time limit. |
@@ -54,13 +55,13 @@ USGS 3DEP is explicitly described by USGS as free of charge and without use rest
 ## Sources
 
 - Copernicus DEM official collection page: https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
-- Copernicus WorldDEM-30 licence: https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+- Copernicus WorldDEM-30 licence (official current licence reference): https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf\n- Copernicus DEM technical/access documentation (CCM registration for 30 m): https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html\n- Copernicus announcement, 30 m view service access restriction effective 28 July 2026: https://dataspace.copernicus.eu/news/2026-7-17-copernicus-dem-30m-view-service-license-acceptance
 - AWS Open Data Registry (distribution metadata and public S3/STAC endpoints): https://github.com/awslabs/open-data-registry/blob/main/datasets/copernicus-dem.yaml
 - USGS 3DEP products and services: https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
 
 ## Evidence status
 
-**DOCUMENTED:** official source facts and initial licence screen.
+**DOCUMENTED:** official source facts, licence screen, and current access restriction review (2026-12-26).
 **NOT IMPLEMENTED:** no real-data download, no dataset registration, no raster processing, no coordinate transformation, no spatial overlay.
 **NOT TESTED:** no real tile or site has been processed.
 **NOT VALIDATED:** no physical terrain/accessibility validation.
