@@ -384,3 +384,8 @@ PUI89 now uses an extensible engineering-domain registry rather than a fixed 12D
 - [6 Products × 12 Topics × Variable-D Coverage Matrix](docs/engineering/PUI89_6_PRODUCT_12_TOPIC_VARIABLE_D_COVERAGE_MATRIX_2026-12-24.md)
 
 The earlier 12D standard remains a compatible subset. Canonical topic IDs, titles, automatic GT and exclusions remain governed by `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. This update is a documentation and work-planning change; it does not claim that engineering execution, simulation, training or validation has completed.
+
+
+## Product engineering reference — dimensions & mass
+
+The six-product preliminary external envelopes, empty/ready mass, payload and gross-mass targets are controlled by the [PUI89 Six-Product Preliminary Dimension & Mass Baseline](https://github.com/Pui89/Pui89.github.io/blob/feat/shared-six-product-dimension-mass-baseline-20261226/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md). These planning values do not change the canonical 12-topic research registry or imply product validation.
