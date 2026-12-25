@@ -388,4 +388,4 @@ The earlier 12D standard remains a compatible subset. Canonical topic IDs, title
 
 ## Product engineering reference — dimensions & mass
 
-The six-product preliminary external envelopes, empty/ready mass, payload and gross-mass targets are controlled by the [PUI89 Six-Product Preliminary Dimension & Mass Baseline](https://github.com/Pui89/Pui89.github.io/blob/main/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md). These planning values do not change the canonical 12-topic research registry or imply product validation.
+The six-product preliminary external envelopes, empty/ready mass, payload and gross-mass targets are controlled by the [PUI89 Six-Product Preliminary Dimension & Mass Baseline](https://github.com/Pui89/Pui89.github.io/blob/feat/shared-six-product-dimension-mass-baseline-20261226/docs/PUI89_SIX_PRODUCT_PRELIMINARY_DIMENSION_MASS_BASELINE_2026-12-26.md). These planning values do not change the canonical 12-topic research registry or imply product validation.
