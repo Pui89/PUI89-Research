@@ -1,10 +1,20 @@
 # PUI89 Six-Product Parametric CAD Concept Pack
 
-**Revision:** 0.2.0 — detailed parametric concept assemblies  
+**Revision:** 0.3.0 — six-product parallel engineering baseline; CAD source pack remains v0.2.0  
 **Format:** OpenSCAD source (.scad), editable parametric solids  
 **Status:** CONCEPT / NOT ENGINEERING-RELEASED / NOT PHYSICALLY VERIFIED
 
 This pack gives all six active products a parallel, inspectable 3D architecture starting point. Each model is intentionally modular and can be opened independently in OpenSCAD. Geometry is schematic: it communicates subsystem placement and interfaces, not manufacturing geometry.
+
+## Parallel engineering control — v0.3.0
+
+The six-product execution baseline, interface-control register and execution board are maintained in:
+
+- `standards/PUI89_SIX_PRODUCT_PARALLEL_ENGINEERING_EXECUTION_v0_3.md`
+- `standards/PUI89_SIX_PRODUCT_INTERFACE_CONTROL_REGISTER_v0_3.md`
+- `standards/PUI89_SIX_PRODUCT_EXECUTION_BOARD_v0_3.md`
+
+All six product digital workstreams are intended to progress concurrently. AI HOME is first physical-prototype priority, not the only active workstream. The execution board distinguishes concept/static checks from compilation, simulation, physical testing and validation. Current CAD compile/render status remains NOT TESTED.
 
 ## Models
 
