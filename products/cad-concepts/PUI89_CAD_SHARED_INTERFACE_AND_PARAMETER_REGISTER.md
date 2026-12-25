@@ -1,6 +1,6 @@
 # PUI89 CAD Shared Interface & Parameter Register
 
-**Revision:** 0.1.0  
+**Revision:** 0.2.0  
 **Status:** Concept baseline — all interfaces and parameters require engineering review.
 
 ## 1. Coordinate and modelling conventions
@@ -46,7 +46,20 @@ Every interface must record: interface ID, source, destination, mechanical/elect
 | Global SUV | SUV-SENSE camera/radar/wheel speed/IMU↔time alignment; SUV-DATA perception↔risk fusion; SUV-HMI advisory↔driver; hard separation from steering/braking/propulsion |
 | Scooter | SC-MECH chassis↔suspension↔brakes; SC-POWER petrol drivetrain↔electric assist↔battery protection; SC-SENSE IMU/wheel↔M02; SC-HMI rider warning |
 
-## 5. Mandatory CAD review checklist
+## 5. v0.2 Detailed assembly layer
+
+The v0.2 sources add conceptual subassemblies and layout references:
+
+- AI HOME: chassis tray, four wheel modules, removable battery tray, compute bay, shell/service cover, sensor mast, bumper and cable corridor.
+- Coconut Harvest AI: platform/deck, mast bearing, boom/joint, guarded tool envelope, sensor pole, stabiliser-foot placeholders and cable route.
+- Sentinel: body shell/lid, four leg-link assemblies, hip mounts, sensor pod, protected battery volume and harness route.
+- AI NOMAD: inner frame, shell/service panel, four wheel modules, handle rails, electronics/battery drawers, thermal duct and cable channel.
+- Global SUV: generic vehicle envelope, sensor mount markers, ECU/HMI mounts and harness trunk; no actuation interfaces.
+- Scooter: frame/footboard/seat layout, petrol-primary volume, electric-assist volume, battery enclosure, brake markers and harness route.
+
+All mounts, fasteners, cable routes, guards, access panels and component blocks are layout placeholders. They do not specify connector standards, fastener grades, wire gauge, clearances, tolerances, materials or load ratings.
+
+## 6. Mandatory CAD review checklist
 
 - [ ] Approved requirements and operating envelope linked to each major assembly.
 - [ ] Master datum, coordinate frame, interface control document and revision control.
@@ -62,6 +75,6 @@ Every interface must record: interface ID, source, destination, mechanical/elect
 - [ ] Verification plan and acceptance criteria approved before tests.
 - [ ] Independent review for safety-critical design decisions.
 
-## 6. No silent design assumptions
+## 7. No silent design assumptions
 
 A visually plausible block is not a selected component. A CAD envelope is not a load rating. A sensor marker is not a sensor selection. A battery volume is not a battery design. A conceptual kinematic link is not a validated mechanism. Unknown or unsupported values remain TBD, and the design remains HOLD for fabrication until evidence closes the applicable gate.
