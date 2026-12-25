@@ -1,12 +1,27 @@
 # PUI89 Six-Product Parametric CAD Concept Pack
 
-**Revision:** 0.1.0 — concept architecture baseline  
+**Revision:** 0.2.0 — detailed parametric concept assemblies  
 **Format:** OpenSCAD source (.scad), editable parametric solids  
 **Status:** CONCEPT / NOT ENGINEERING-RELEASED / NOT PHYSICALLY VERIFIED
 
 This pack gives all six active products a parallel, inspectable 3D architecture starting point. Each model is intentionally modular and can be opened independently in OpenSCAD. Geometry is schematic: it communicates subsystem placement and interfaces, not manufacturing geometry.
 
 ## Models
+
+### Detailed assembly layouts — v0.2.0
+
+Each product now has a second, more detailed source model with modular subsystem layout, service/removable-panel representation, mounting placeholders, cable/harness routes, and exploded-view toggles where useful. These remain schematic and are not manufacturing drawings.
+
+| Product | Detailed model |
+|---|---|
+| Coconut Harvest AI | `CH_COCONUT_HARVEST_AI_DETAILED_ASSEMBLY_v0_2.scad` |
+| PUI89 Sentinel | `SE_SENTINEL_DETAILED_ASSEMBLY_v0_2.scad` |
+| AI HOME | `HM_AI_HOME_DETAILED_ASSEMBLY_v0_2.scad` |
+| AI NOMAD | `NM_AI_NOMAD_DETAILED_ASSEMBLY_v0_2.scad` |
+| PUI89 AI Global SUV | `SUV_AI_ADVISORY_DETAILED_INTEGRATION_v0_2.scad` |
+| AI Step-Through Scooter | `SC_MILD_HYBRID_SCOOTER_DETAILED_ASSEMBLY_v0_2.scad` |
+
+
 
 | Product | Model | Scope |
 |---|---|---|
