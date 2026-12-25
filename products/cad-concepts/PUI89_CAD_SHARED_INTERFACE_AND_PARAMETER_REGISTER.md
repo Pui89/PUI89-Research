@@ -78,3 +78,15 @@ All mounts, fasteners, cable routes, guards, access panels and component blocks 
 ## 7. No silent design assumptions
 
 A visually plausible block is not a selected component. A CAD envelope is not a load rating. A sensor marker is not a sensor selection. A battery volume is not a battery design. A conceptual kinematic link is not a validated mechanism. Unknown or unsupported values remain TBD, and the design remains HOLD for fabrication until evidence closes the applicable gate.
+
+
+## 8. v0.3.0 parallel engineering control
+
+The six-product parallel execution baseline is defined in:
+- `standards/PUI89_SIX_PRODUCT_PARALLEL_ENGINEERING_EXECUTION_v0_3.md`
+- `standards/PUI89_SIX_PRODUCT_INTERFACE_CONTROL_REGISTER_v0_3.md`
+- `standards/PUI89_SIX_PRODUCT_EXECUTION_BOARD_v0_3.md`
+
+Each product must separately define operating envelope, assembly tree, interface endpoints, safe states, fault behaviour, service/motion/safety envelopes, verification criteria and evidence. Shared templates are reusable infrastructure, not evidence of product approval. Continue all six digital workstreams concurrently; AI HOME remains first physical-prototype priority only.
+
+The v0.2.0 CAD sources remain concept models until actual OpenSCAD compilation/rendering, geometry/clearance review, engineering calculations and appropriate physical tests are completed. Current compile/render status: NOT TESTED.
