@@ -1,3 +1,9 @@
+
+
+## 360° Engineering — Seven Mandatory Gates
+
+Product-specific engineering workflow covering component/datasheet verification, origin and usage rights, circuit/PCB, CAD, firmware, simulation/testing and physical validation: [Open implementation record](docs/engineering/PUI89_360_ENGINEERING_PARALLEL_EXECUTION_STANDARD_20261226.md). **DOCUMENTED; gate evidence and physical implementation remain NOT YET VERIFIED.**
+
 ## Q1 full-text research pipeline — free/open and local-first
 
 - [PUI89 Q1 Free Full-Text Research Pipeline](docs/q1-publication/PUI89_Q1_FREE_FULL_TEXT_RESEARCH_PIPELINE_20261224.md) — lawful full-text acquisition, free metadata sources, rights ledger, 12-topic search strategy, systematic-review evidence, manuscript package and Q1 zero-fee verification gates.
