@@ -32,7 +32,7 @@ module shell() {
     difference() {
         translate([0,0,base_h+12]) cube([W,L,H-base_h-12]);
         translate([wall,wall,base_h+12+wall])
-            cube([W-2*wall,L-2*wall,H-base_h-12]);
+            cube([W-2*wall,L-2*wall,H-base_h-12-wall]);
     }
 }
 module drive_layout() {
