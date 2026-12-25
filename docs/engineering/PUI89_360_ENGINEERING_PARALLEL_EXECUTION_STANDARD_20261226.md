@@ -25,12 +25,12 @@ Run seven engineering gates across six product workstreams concurrently wherever
 
 | Workstream | Product | Product-specific implementation record |
 |---|---|---|
-| P01 | Coconut Harvest AI | [Engineering record](../../Coconut-Harvest-AI/docs/engineering/PUI89_COCONUT_HARVEST_AI_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
-| P02 | PUI89 Sentinel | [Engineering record](../../PUI89-All-Terrain-Inspection-Robot/docs/engineering/PUI89_SENTINEL_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
-| P03 | PUI89 AI HOME | [Engineering record](../../AI-Home-Safety-Robot/docs/engineering/PUI89_AI_HOME_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
-| P04 | PUI89 AI NOMAD | [Engineering record](../../AI-Mobile-Assistant-Robot/docs/engineering/PUI89_AI_NOMAD_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
-| P05 | PUI89 AI Global SUV | [Engineering record](../../PUI89-AI-Global-SUV/docs/engineering/PUI89_AI_GLOBAL_SUV_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
-| P06 | PUI89 AI Step-Through Scooter | [Engineering record](../../AI-Step-Through-Scooter/docs/engineering/PUI89_STEP_THROUGH_SCOOTER_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
+| P01 | Coconut Harvest AI | [Engineering record](https://github.com/Pui89/Coconut-Harvest-AI/blob/feat/360-engineering-seven-gates-20261226/docs/engineering/PUI89_COCONUT_HARVEST_AI_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
+| P02 | PUI89 Sentinel | [Engineering record](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot/blob/feat/360-engineering-seven-gates-20261226/docs/engineering/PUI89_SENTINEL_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
+| P03 | PUI89 AI HOME | [Engineering record](https://github.com/Pui89/AI-Home-Safety-Robot/blob/main/docs/engineering/PUI89_AI_HOME_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
+| P04 | PUI89 AI NOMAD | [Engineering record](https://github.com/Pui89/AI-Mobile-Assistant-Robot/blob/main/docs/engineering/PUI89_AI_NOMAD_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
+| P05 | PUI89 AI Global SUV | [Engineering record](https://github.com/Pui89/PUI89-AI-Global-SUV/blob/feat/360-engineering-seven-gates-20261226/docs/engineering/PUI89_AI_GLOBAL_SUV_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
+| P06 | PUI89 AI Step-Through Scooter | [Engineering record](https://github.com/Pui89/AI-Step-Through-Scooter/blob/main/docs/engineering/PUI89_STEP_THROUGH_SCOOTER_360_ENGINEERING_IMPLEMENTATION_20261226.md) |
 
 Repository-relative links above are portfolio navigation references; each product record is maintained in its own repository.
 
