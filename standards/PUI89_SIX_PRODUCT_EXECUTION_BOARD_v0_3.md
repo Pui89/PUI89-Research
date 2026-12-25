@@ -5,16 +5,16 @@
 
 ## Portfolio status snapshot
 
-| Product | Research scope | Requirements | Architecture/ICD | CAD compile/render | Safety/security | Simulation | Physical prototype | Product validation |
+| Product | Research scope | Requirements | Architecture/ICD | CAD compile/render | Mesh integrity | Safety/security | Simulation | Physical prototype | Product validation |
 |---|---|---|---|---|---|---|---|---|
-| Coconut Harvest AI | C01/C02 documented | NOT VERIFIED | Concept only | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
-| Sentinel | S01/S02 documented | NOT VERIFIED | Concept only | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
-| AI HOME | H01/H02 documented | Targets partly specified; payload TBD | Concept only | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
-| AI NOMAD | N01/N02 documented | NOT VERIFIED | Concept only | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
-| AI Global SUV | V01/V02 documented | NOT VERIFIED | Advisory concept only | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
-| Step-Through Scooter | M01/M02 documented | NOT VERIFIED | Mild-hybrid concept only | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
+| Coconut Harvest AI | C01/C02 documented | NOT VERIFIED | Concept only | PASS v0.3 | PASS v0.3 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
+| Sentinel | S01/S02 documented | NOT VERIFIED | Concept only | PASS v0.3 | PASS v0.3 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
+| AI HOME | H01/H02 documented | Targets partly specified; payload TBD | Concept only | PASS v0.3 | PASS v0.3 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
+| AI NOMAD | N01/N02 documented | NOT VERIFIED | Concept only | PASS v0.3 | PASS v0.3 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
+| AI Global SUV | V01/V02 documented | NOT VERIFIED | Advisory concept only | PASS v0.3 | PASS v0.3 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
+| Step-Through Scooter | M01/M02 documented | NOT VERIFIED | Mild-hybrid concept only | PASS v0.3 | PASS v0.3 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED |
 
-**CAD source status:** six detailed v0.2.0 OpenSCAD files have been retrieved and statically checked for balanced delimiters. OpenSCAD compilation/rendering, mesh validation and interference checks remain NOT VERIFIED.
+**CAD source status:** six v0.3.0 OpenSCAD sources compiled/exported to STL (6/6); aggregate STL watertight and winding checks passed (6/6); PNG renders succeeded (6/6). See `products/cad-concepts/PUI89_CAD_BUILD_AND_MESH_VALIDATION_v0_3.md`. Assembly interference, kinematics, service clearance and engineering/physical validation remain NOT VERIFIED.
 
 ## Parallel work-package board
 
@@ -24,9 +24,10 @@
 | Requirements and acceptance criteria | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
 | Architecture and assembly tree | CONCEPT | CONCEPT | CONCEPT | CONCEPT | CONCEPT | CONCEPT |
 | Interface control register | PROPOSED | PROPOSED | PROPOSED | PROPOSED | PROPOSED | PROPOSED |
-| CAD source review | STATIC CHECK | STATIC CHECK | STATIC CHECK | STATIC CHECK | STATIC CHECK | STATIC CHECK |
-| OpenSCAD compile/render | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| Geometry/interference review | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| CAD source review | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 |
+| OpenSCAD compile/render | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 |
+| Aggregate mesh integrity | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 | PASS v0.3 |
+| Assembly interference review | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | Hazard analysis / safe state | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
 | Threat model / privacy | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
 | Simulation scenario execution | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
