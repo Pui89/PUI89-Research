@@ -36,6 +36,8 @@ PRODUCT_PROFILES = {
 
 
 def build_site_report(geojson_path, dem_path, *, projected_metric_crs_confirmed=False, product="general"):
+    if product not in PRODUCT_PROFILES:
+        raise ValueError(f"Unknown product profile: {product}")
     if not projected_metric_crs_confirmed:
         raise ValueError(
             "Confirm the DEM uses a projected CRS with metre units before running combined screening."
@@ -51,6 +53,7 @@ def build_site_report(geojson_path, dem_path, *, projected_metric_crs_confirmed=
     report = {
         "schema_version": "1.0",
         "status": "SCREENING_ONLY",
+        "application_profile": {"id": product, **PRODUCT_PROFILES[product]},
         "site": road["site"],
         "road_access": {
             "nearest_road": road["nearest_road"],
@@ -96,13 +99,15 @@ def main(argv=None):
     parser.add_argument("dem_ascii_grid", type=Path)
     parser.add_argument("--confirm-projected-metre-crs", action="store_true",
                         help="Required after independently verifying the DEM CRS and metre units.")
+    parser.add_argument("--product", choices=sorted(PRODUCT_PROFILES), default="general",
+                        help="Product-specific evidence profile; does not decide passability.")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     if not args.confirm_projected_metre_crs:
         parser.error("Verify the DEM CRS and metre units, then pass --confirm-projected-metre-crs.")
     result = build_site_report(
         args.roads_geojson, args.dem_ascii_grid,
-        projected_metric_crs_confirmed=True
+        projected_metric_crs_confirmed=True, product=args.product
     )
     rendered = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
     if args.output:
