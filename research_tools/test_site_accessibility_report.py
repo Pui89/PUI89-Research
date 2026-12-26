@@ -71,12 +71,13 @@ class CombinedReportTests(unittest.TestCase):
         run = subprocess.run(
             [sys.executable, "-m", "research_tools.site_accessibility_report",
              str(self.roads), str(self.dem), "--confirm-projected-metre-crs",
-             "--output", str(out)],
+             "--product", "sentinel", "--output", str(out)],
             capture_output=True, text=True
         )
         self.assertEqual(run.returncode, 0, run.stderr)
         parsed = json.loads(out.read_text())
         self.assertEqual(parsed["status"], "SCREENING_ONLY")
+        self.assertEqual(parsed["application_profile"]["id"], "sentinel")
 
 
 if __name__ == "__main__":
