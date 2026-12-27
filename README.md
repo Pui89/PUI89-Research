@@ -1,3 +1,9 @@
+## PUI89 Zero-Omission Control Register — Q1 2027 / 12 Topics
+
+[Master control register](docs/q1-publication/PUI89_ZERO_OMISSION_CONTROL_REGISTER_20261228.md) — mandatory no-omissions register for all 12 canonical topics: 84 topic work-package controls (12 × WP-A…WP-G), 15 shared portfolio controls, evidence/status vocabulary, release gates, V02 warning investigation, N02 thermal/novelty guardrails and pre-handoff completeness audit. This is a control and planning artifact; it does not claim tests, experiments, novelty, physical validation or submissions are complete.
+
+---
+
 
 
 ## 360° Engineering — Seven Mandatory Gates
