@@ -65,6 +65,98 @@ Create and maintain the following seven work-package records for **each** topic 
 | WP-F Manuscript / evidence | Title/abstract; introduction; claim-level related work; methods; data/GT; protocol; results only from outputs; discussion; limitations; reproducibility; references; claim-to-evidence ledger | Versioned manuscript; citation audit; all quantitative claims linked to retained outputs; figure/table source files | NOT_ASSESSED per-topic; no submission-ready claim |
 | WP-G Journal / submission | Scope fit; current category/year-specific Q1 verification; article type; fees/APC/waiver; ethics, data/code, authorship and declarations; cover letter; supplements; submission checklist | Dated journal evidence; fee feasibility; completed checklist; final author approval; submission receipt if submitted | NOT_ASSESSED; no submission claimed |
 
+### 3.1 Explicit 84-row topic × work-package ledger
+
+Each row below is an individually addressable control record. Statuses are conservative repository-level baselines as of 28 December 2026, not proof of scientific completion. Update a row only with exact revision, evidence URI, date, reviewer and acceptance result.
+
+| Control ID | Topic ID | Work package | Initial status | Evidence / next required action |
+|---|---|---|---|---|
+| C01-WP-A | C01 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| C01-WP-B | C01 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| C01-WP-C | C01 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| C01-WP-D | C01 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| C01-WP-E | C01 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| C01-WP-F | C01 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| C01-WP-G | C01 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| C02-WP-A | C02 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| C02-WP-B | C02 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| C02-WP-C | C02 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| C02-WP-D | C02 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| C02-WP-E | C02 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| C02-WP-F | C02 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| C02-WP-G | C02 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| S01-WP-A | S01 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| S01-WP-B | S01 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| S01-WP-C | S01 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| S01-WP-D | S01 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| S01-WP-E | S01 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| S01-WP-F | S01 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| S01-WP-G | S01 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| S02-WP-A | S02 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| S02-WP-B | S02 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| S02-WP-C | S02 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| S02-WP-D | S02 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| S02-WP-E | S02 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| S02-WP-F | S02 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| S02-WP-G | S02 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| H01-WP-A | H01 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| H01-WP-B | H01 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| H01-WP-C | H01 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| H01-WP-D | H01 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| H01-WP-E | H01 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| H01-WP-F | H01 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| H01-WP-G | H01 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| H02-WP-A | H02 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| H02-WP-B | H02 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| H02-WP-C | H02 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| H02-WP-D | H02 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| H02-WP-E | H02 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| H02-WP-F | H02 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| H02-WP-G | H02 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| N01-WP-A | N01 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| N01-WP-B | N01 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| N01-WP-C | N01 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| N01-WP-D | N01 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| N01-WP-E | N01 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| N01-WP-F | N01 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| N01-WP-G | N01 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| N02-WP-A | N02 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| N02-WP-B | N02 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| N02-WP-C | N02 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| N02-WP-D | N02 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| N02-WP-E | N02 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| N02-WP-F | N02 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| N02-WP-G | N02 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| V01-WP-A | V01 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| V01-WP-B | V01 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| V01-WP-C | V01 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| V01-WP-D | V01 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| V01-WP-E | V01 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| V01-WP-F | V01 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| V01-WP-G | V01 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| V02-WP-A | V02 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| V02-WP-B | V02 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| V02-WP-C | V02 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| V02-WP-D | V02 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| V02-WP-E | V02 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| V02-WP-F | V02 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| V02-WP-G | V02 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| M01-WP-A | M01 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| M01-WP-B | M01 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| M01-WP-C | M01 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| M01-WP-D | M01 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| M01-WP-E | M01 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| M01-WP-F | M01 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| M01-WP-G | M01 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+| M02-WP-A | M02 | Novelty / prior art | HOLD | Canonical registry: G1 novelty HOLD; claim-level review evidence still required. |
+| M02-WP-B | M02 | Research design | NOT_ASSESSED | Topic-specific approved protocol evidence not audited in this pass. |
+| M02-WP-C | M02 | Data rights / provenance | NOT_ASSESSED | No asset-level approved rights manifest asserted. |
+| M02-WP-D | M02 | Generator / deterministic GT | IMPLEMENTED_UNTESTED | src/pui89_core/topic_generators.py; structured branch present; fidelity and GT audit not run. |
+| M02-WP-E | M02 | Baseline / experiments | TEST_DEFINED_NOT_RUN | tests/test_topic_generators.py and research_tools/run_q1_fasttrack_parallel.py exist; execution/results not verified. |
+| M02-WP-F | M02 | Manuscript / evidence | NOT_ASSESSED | Topic-specific complete manuscript and claim-to-evidence packet not audited. |
+| M02-WP-G | M02 | Journal / submission | NOT_ASSESSED | Current journal Q1 status, fees and submission package not verified. |
+
+
 ## 4. Shared portfolio work packages — run in parallel
 
 These shared controls support all 12 topics but do not replace topic-specific evidence.
