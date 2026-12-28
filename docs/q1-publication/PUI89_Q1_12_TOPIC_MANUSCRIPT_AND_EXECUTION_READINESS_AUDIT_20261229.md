@@ -1,0 +1,160 @@
+# PUI89 — 12-Topic Q1 Manuscript and Execution Readiness Audit
+
+**Audit date:** 29 December 2026  
+**Branch:** `q1-12-topic-implementation-sprint-2026-12-29`  
+**Scope:** 12 canonical research topics, their manuscript inventory, experiment specifications, portfolio runner and current evidence state.  
+**Decision:** **NOT READY FOR JOURNAL SUBMISSION.** This audit records concrete source-level corrections and reproducible static checks. It does not claim that experiments, model training, independent validation, systematic review or physical validation have been completed.
+
+## 1. Executive decision
+
+The repository contains all 12 topic IDs and 12 topic-level experiment YAML specifications. All 12 YAML specifications were checked against the canonical registry using a text-equivalent reproduction of the repository validator's stated checks. The 12 topic dossier JSON records were also checked against the validator's required fields and canonical product/title mapping. Both source-level audits returned zero errors after the M01/M02 corrections recorded below.
+
+This is **not the same as executing** `tools/validate_q1_experiment_configs.py`, `tools/validate_q1_submission_dossiers.py`, parsing YAML with a YAML parser, or running the full repository test suite. The repository could not be cloned into the available execution container because outbound DNS resolution for github.com failed. GitHub Actions were not dispatched because the available Actions quota is exhausted.
+
+## 2. Manuscript inventory — all 12 topics
+
+The `papers/q1_12_topic_parallel/` directory contains one structured draft for every canonical topic. Their current lengths are approximately 1.7–1.9 thousand words, with standard paper headings and explicit result/limitation sections. These are **working manuscript frameworks**, not complete Q1 submissions.
+
+| Topic | Working draft words | Extended manuscript | Current manuscript decision |
+|---|---:|---:|---|
+| C01 | 1,884 | 4,108 words | Extended draft exists; evidence and reference verification pending |
+| C02 | 1,903 | 5,359 words | Extended draft exists; evidence and reference verification pending |
+| S01 | 1,847 | 5,437 words | Extended draft exists; evidence and reference verification pending |
+| S02 | 1,837 | — | Framework only; needs full manuscript expansion |
+| H01 | 1,841 | — | Framework only; needs full manuscript expansion |
+| H02 | 1,871 | — | Framework only; needs full manuscript expansion |
+| N01 | 1,894 | — | Framework only; needs full manuscript expansion |
+| N02 | 1,934 | — | Framework only; novelty HOLD; needs full manuscript expansion |
+| V01 | 1,733 | — | Framework only; needs full manuscript expansion |
+| V02 | 1,806 | — | Framework only; needs full manuscript expansion |
+| M01 | 1,748 | — | Framework only; needs full manuscript expansion |
+| M02 | 1,777 | — | Framework only; needs full manuscript expansion |
+
+Word counts are repository text counts, not journal word-limit assessments. The existence of a `Results` heading is not a result. No experimental numbers may be inserted until backed by retained run manifests, raw outputs, data hashes, logs and independently recomputed metrics.
+
+## 3. Experiment specification audit
+
+### 3.1 Canonical alignment
+
+- 12/12 experiment configuration files are present.
+- 12/12 topic IDs match their filenames.
+- 12/12 product names and canonical titles match the canonical registry.
+- 12/12 specify group-disjoint splits and sealed test-set declarations.
+- 12/12 preserve the synthetic-only evidence class and state that synthetic results are not physical evidence.
+- 12/12 now contain the four required false flags: no human annotation, no manual label correction, no pseudo-labels, and no AI predictions as ground truth.
+- 12/12 contain asset-level commercial-use/AI-training rights and provenance/SHA-256 gate declarations.
+
+These are text-level declarations. They do not establish that datasets, rights, hashes, group assignments, sealed test files or GT are present or valid.
+
+### 3.2 M01 and M02 corrections
+
+The scooter topic configurations used inconsistent field names and omitted required rights/evidence declarations. Corrected on this branch:
+
+- `manual_correction` → `manual_label_correction`
+- `ai_prediction_as_ground_truth` → `ai_predictions_as_ground_truth`
+- `frame_random_split_as_primary` → `random_frame_split_as_primary`
+- Added the standard rights block with asset-level commercial-use/AI-training and provenance/SHA-256 requirements.
+- Added `synthetic_results_are_physical_evidence: false`.
+
+The text-equivalent audit then returned zero errors for M01 and M02 and all other ten topic configs. The actual Python validator remains NOT RUN.
+
+## 4. Portfolio orchestrator correction
+
+A blocking naming defect was found in `research_tools/run_q1_portfolio.py`: the runner scheduled the stage as `TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION`, but the report collector searched for `FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION`. Consequently, a completed ten-seed child process could be omitted from the portfolio's collected result and the final report would incorrectly remain on HOLD.
+
+Corrected:
+
+- Added `find_stage()`, which returns a stage only when exactly one matching stage exists; duplicates fail closed.
+- Changed the collector to request the exact ten-seed stage name.
+- Renamed the report field to `ten_seed_execution_pass`.
+- Added regression tests for correct selection and duplicate-stage rejection.
+
+The isolated stage-selection regression was executed in a separate Python process: **3 assertions passed** (correct stage found, obsolete five-seed name not found, duplicate stage rejected). This is not a full repository test run and does not execute the portfolio pipeline.
+
+## 5. Research design blockers by topic
+
+| Topic | Required next scientific work before a defensible results section |
+|---|---|
+| C01 | Freeze the four external-appearance group ontology and measurable boundary rules; validate renderer/material/lighting shifts; independent appearance reference; compare HSV/texture/SVM/RF baselines; do not infer biological maturity. |
+| C02 | Verify calibrated camera intrinsics/extrinsics and depth; independent 3D GT; compare triangulation/RGB-D geometry and occlusion strata; uncertainty coverage; do not equate localization with reachability. |
+| S01 | Freeze robot morphology, gait, payload and contact envelope; validate terrain physics/GT; compare geometric support/clearance baselines; measure false-safe rate and calibration. |
+| S02 | Resolve canonical vibration-source attribution and anomaly scope; freeze synchronized dynamics, injected fault taxonomy and source GT before generating results. |
+| H01 | Define occupancy state and threat model; test re-identification and sensitive-attribute leakage; compare non-camera sensing under room/layout shifts; no persistent cross-session IDs. |
+| H02 | Freeze supported-hazard / supported-no-hazard / insufficient-evidence states; sensor contradiction and fault matrix; no substitute-for-certified-alarm claim. |
+| N01 | Freeze event ontology, rigid-body/contact model, sensor transforms and synchronization; evaluate event timing and impulse error; impact is not physical damage diagnosis. |
+| N02 | Novelty HOLD; demonstrate identifiability of fan efficiency, airflow obstruction and thermal resistance under ambient/workload confounding; validate the thermal RC model against measured hardware before physical claims. |
+| V01 | Build calibrated vehicle-view road/water geometry and adverse-weather scenarios; compare geometric depth/hazard baselines; no wading or safe-crossing claim. |
+| V02 | Freeze asynchronous timestamp semantics, latency/jitter/fault model and risk/abstention endpoints; compare late fusion and alignment baselines; no vehicle control authority. |
+| M01 | Establish camera/road-plane calibration and independent depth reference; quantify depth uncertainty and UNKNOWN cases; no dangerous floodwater riding test. |
+| M02 | Use a declared two-wheel dynamics model and simulator; distinguish road disturbance, sensor fault and incipient instability; validate parameters independently before safety claims. |
+
+The current experiment YAMLs still contain `TBD` values for generator revisions, primary endpoints, effect thresholds, train/validation/test fractions, uncertainty thresholds, sample-size rationale, run environment and hashes. These must be frozen before confirmatory evaluation.
+
+## 6. Literature and novelty status
+
+All 12 topics remain **G1 HOLD**. The preliminary prior-art screen is a lead list, not a systematic review. Initial search leads confirm that several proposed spaces are crowded:
+
+- C01: coconut appearance/quality and maturity classification already appears in prior work, including DOI 10.1109/RIVF68649.2025.11365215 and DOI 10.1109/ICIC64337.2024.10956775.
+- C02: multi-view RGB-D fruit localization under occlusion is directly addressed in *Computers and Electronics in Agriculture* (2026), DOI 10.1016/j.compag.2025.111221; orchard fruit 3D localization is also actively studied.
+- S01: risk-aware quadruped traversability is already studied in TRIP (arXiv:2411.17134) and multi-cost quadruped traversability (DOI 10.1109/ACCESS.2024.3371579).
+- S02: separating system-generated and terrain-induced mobile-robot vibration is already addressed in prior condition-monitoring research (DOI 10.3390/math11183804).
+- H01: privacy leakage and privacy-preserving Wi-Fi sensing are active research areas, including DOI 10.1016/j.hcc.2024.100209 and DOI 10.1016/j.cose.2025.104594. Identity-free occupancy alone is not a novelty claim.
+- H02: multimodal fire-image and sensor fusion has been experimentally studied (DOI 10.1016/j.engappai.2024.107939).
+- V01/M01: camera-calibrated flood-depth estimation using LiDAR/DEM geometry already exists (DOI 10.1016/j.envsoft.2025.106572); a distinct vehicle/rider-view contribution must be demonstrated.
+- M02: motorcycle state estimation using IMU and wheel encoders is established (DOI 10.1109/MetroAutomotive57488.2023.10219133).
+
+These are search leads, not exhaustive reviews. For every topic, retrieve and assess lawful full text, verify publication/version and exact claims, inspect cited/citing work, and search relevant patent families/claims. Do not write “first”, “novel” or “state of the art” without this evidence. N02 remains an explicit HOLD.
+
+## 7. Experimental execution and statistical requirements
+
+The configured portfolio target is 10 independent seeds × 1,200 records/topic × 12 topics = **144,000 synthetic records**, before any optional additional analyses. This is a target, not an executed dataset.
+
+Before opening any locked test set, freeze:
+
+1. Generator code/version, parameter distributions, physical assumptions, seed list and deterministic GT rules.
+2. Oracle/input separation and feature leakage exclusions.
+3. Independent group keys and split manifests.
+4. One primary endpoint and practically meaningful effect threshold per topic.
+5. Baselines, ablations, negative controls, OOD/fault conditions and abstention policy.
+6. Sample-size rationale and statistical analysis plan.
+
+For each topic, retain per-seed records, group-level predictions, raw metrics, calibration and risk–coverage data, runtime/RAM, failure examples and SHA-256 hashes. Report mean, SD, 95% group/cluster-bootstrap CI, effect size and multiplicity-adjusted confirmatory comparisons. Synthetic-only results must be labelled synthetic-only and cannot establish sim-to-real transfer or physical safety.
+
+## 8. Current execution state
+
+| Activity | Status |
+|---|---|
+| 12 topic manuscript framework files | PRESENT |
+| Three extended manuscript drafts (C01/C02/S01) | PRESENT; still not results-verified submissions |
+| 12 experiment YAML text-equivalent contract checks | PASS, source-level only |
+| 12 dossier JSON text-equivalent contract checks | PASS, source-level only |
+| Actual Python dossier/config validators | NOT RUN |
+| Full repository unit tests | BLOCKED — source checkout unavailable in execution container |
+| Ten-seed synthetic generator | NOT RUN |
+| 72-workstream plan and evidence screen | NOT RUN |
+| Deep-learning training | NOT PERFORMED |
+| Locked-test evaluation/statistics | NOT RUN |
+| Independent GT verification | NOT RUN |
+| Physical validation | NOT PERFORMED |
+| Claim-level systematic novelty/patent review | NOT COMPLETE; G1 HOLD for all 12 |
+| Q1 journal/year/category/fees verification | NOT COMPLETE |
+| Journal submission | NOT READY |
+
+## 9. Execution command when a real checkout is available
+
+Run from the repository root using local CPU resources only:
+
+```bash
+python research_tools/pui89_governance_guard.py --root .
+python tools/validate_q1_submission_dossiers.py
+python tools/validate_q1_experiment_configs.py --root .
+python research_tools/run_q1_portfolio.py --output-dir runs/pui89_q1_10seed --count 1200 --workers 12 --workstream-workers 12 --timeout 3600
+```
+
+The runner's 10-seed stage collection defect is now corrected on this branch. Use a new, empty output directory. Do not invoke GitHub Actions as the primary compute environment. If any preflight fails, fix and rerun the preflight before synthetic generation. Do not relax governance or rights gates to force a PASS.
+
+## 10. Release decision
+
+**Current decision: RESEARCH DEVELOPMENT / NOT SUBMISSION READY.** The next valid promotion requires actual local execution, retained synthetic experiment evidence, independent verification of generator/GT, complete claim-level literature and patent assessment, full manuscript expansion and technical editing, and journal fit/fee verification. Real-world and physical claims require separate lawful data and calibrated physical validation.
+
+A Q1 quartile is a journal/category/year property, not a manuscript status. No manuscript is guaranteed acceptance, and none should be submitted with fabricated or placeholder results.
