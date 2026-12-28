@@ -48,3 +48,18 @@ def test_duplicate_or_missing_workstream_is_rejected():
     rows = build_workstream_registry()
     with __import__("pytest").raises(ValueError):
         validate_registry(rows[:-1])
+
+
+def test_fast_track_blueprint_accepts_canonical_portfolio_product_names():
+    from tools.shared_ai_core.fast_track_coordinator import build_execution_blueprint
+
+    root = Path(__file__).resolve().parents[1]
+    portfolio = json.loads(
+        (root / "tools" / "shared_ai_core" / "portfolio_12x6.json").read_text(encoding="utf-8")
+    )
+    plan = build_execution_blueprint(portfolio, max_workers=12)
+    assert plan["products"] == 6
+    assert plan["topics"] == 12
+    assert plan["workstreams"] == 72
+    assert plan["lanes"]["PRIMARY_FAST_TRACK"] == 12
+    assert plan["lanes"]["ADAPTATION_GATE"] == 60
