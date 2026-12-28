@@ -46,7 +46,7 @@ Execution is local-first and free-only. Do not consume GitHub Actions minutes, i
 
 ## 4. Manuscript production order (parallel lanes, shared gate)
 
-Three long-form drafts are currently indexed for C01, C02 and S01. The other nine topics have dossier/working-paper material but no long-form manuscript file indexed in the current manuscript directory. This is a repository inventory statement, not a judgement that the three drafts are complete.
+All 12 canonical topics now have a full-paper draft file in `docs/q1-publication/manuscripts/`. C01, C02 and S01 have earlier extended drafts of approximately 4.1–5.4k words; the other nine topic drafts are approximately 2.2k words and remain protocol-led with results pending and claim-level bibliographies not frozen. The 12 shorter working frameworks in `papers/q1_12_topic_parallel/` are supplementary, not substitutes for the full-paper drafts. This is a repository inventory statement, not a judgement that any draft is complete or submission-ready.
 
 For every topic, the manuscript lane must complete these independently auditable sections:
 
