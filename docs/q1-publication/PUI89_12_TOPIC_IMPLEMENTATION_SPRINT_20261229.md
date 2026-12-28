@@ -101,3 +101,4 @@ No paper should be promoted to a results-bearing manuscript solely to make all t
 
 - 2026-12-29: Created branch-scoped implementation control document from the canonical registry, naming/scope policy, topic protocols, cross-paper experimental protocol and portfolio completeness register.
 - No source code, dataset, model, experiment output, registry scope or manuscript results were changed by this document.
+- 2026-12-29: Aligned the local portfolio orchestrator, multiseed runner, dossier validator and shared statistics configuration to require at least 10 unique seeds; enabled classical synthetic-only baselines by default with an explicit opt-out. These branch changes are not yet executed or tested in a Python runtime. No Actions, paid APIs, cloud compute or downloads were used.
