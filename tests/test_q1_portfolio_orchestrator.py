@@ -5,10 +5,27 @@ import json
 import unittest
 from pathlib import Path
 
-from research_tools.run_q1_portfolio import parse_json_stdout, run_stage
+from research_tools.run_q1_portfolio import find_stage, parse_json_stdout, run_stage
 
 
 class Q1PortfolioOrchestratorTests(unittest.TestCase):
+    def test_ten_seed_stage_is_selected_exactly_once(self):
+        stages = [
+            {"stage": "72_WORKSTREAM_PLAN", "status": "PASS"},
+            {"stage": "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION", "status": "PASS"},
+        ]
+        self.assertEqual(
+            find_stage(stages, "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION"),
+            stages[1],
+        )
+
+    def test_duplicate_stage_names_fail_closed(self):
+        stages = [
+            {"stage": "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION"},
+            {"stage": "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION"},
+        ]
+        self.assertIsNone(find_stage(stages, "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION"))
+
     def test_json_stdout_parser_accepts_structured_summary(self):
         stage = {"stdout": json.dumps({"status": "PASS", "workstreams": 72})}
         self.assertEqual(parse_json_stdout(stage), {"status": "PASS", "workstreams": 72})
