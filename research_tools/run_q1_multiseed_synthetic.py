@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run five independent synthetic replicates across all 12 topics.
+"""Run at least ten independent synthetic replicates across all 12 topics.
 
 The total CPU worker budget is shared across seed runs. This prevents a naive
-5 seeds x 12 workers oversubscription. All outputs are synthetic-only and
+10 seeds x shared CPU workers oversubscription. All outputs are synthetic-only and
 remain separate; this script does not train deep networks or claim Q1 readiness.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "research_tools" / "run_q1_fasttrack_parallel.py"
-DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901)
+DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901)
 
 
 def allocate_workers(total_workers: int, jobs: int) -> list[int]:
@@ -122,12 +122,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=min(12, os.cpu_count() or 1),
                         help="total CPU worker budget shared across all seeds")
     parser.add_argument("--timeout", type=int, default=3600)
-    parser.add_argument("--authorize-synthetic-baseline", action="store_true")
+    parser.add_argument("--authorize-synthetic-baseline", action="store_true", default=True, help="run classical baselines on synthetic-only data (default)")
+    parser.add_argument("--skip-synthetic-baseline", dest="authorize_synthetic_baseline", action="store_false", help="generate and audit synthetic data without fitting classical baselines")
     args = parser.parse_args(argv)
     if args.count < 120 or args.workers < 1 or args.timeout < 1:
         parser.error("count >=120, workers >=1 and timeout >=1 required")
-    if not args.seeds or len(set(args.seeds)) != len(args.seeds):
-        parser.error("provide at least one unique seed")
+    if len(args.seeds) < 10 or len(set(args.seeds)) != len(args.seeds):
+        parser.error("provide at least ten unique seeds")
     if not RUNNER.is_file():
         parser.error(f"parallel runner missing: {RUNNER}")
     root = args.output_dir.resolve()
@@ -163,8 +164,8 @@ def main(argv: list[str] | None = None) -> int:
         "expected_records_per_seed": args.count * 12,
         "expected_total_records_all_seeds": args.count * 12 * len(args.seeds),
         "seeds": list(args.seeds),
-        "minimum_repeated_seeds_policy": 5,
-        "seed_count_meets_policy": len(args.seeds) >= 5,
+        "minimum_repeated_seeds_policy": 10,
+        "seed_count_meets_policy": len(args.seeds) >= 10,
         "total_cpu_worker_budget": args.workers,
         "workers_allocated_per_seed": worker_allocations,
         "classical_baseline_authorized": args.authorize_synthetic_baseline,
@@ -176,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
         "real_world_validation": "NOT_PERFORMED",
         "q1_readiness": "NOT_ESTABLISHED_BY_SYNTHETIC_REPLICATES",
         "limitations": [
-            "Five seeds provide repeatability across generator seeds, not independent physical-world validation.",
+            "Ten synthetic seeds provide generator-repeatability evidence, not independent physical-world validation.",
             "Synthetic structured records do not establish sim-to-real transfer or physical sensor performance.",
             "The 72-cell matrix includes 12 primary topic lanes and 60 transfer-screen records; transfer experiments are not executed.",
             "Baseline scores, if explicitly enabled, measure agreement with synthetic generator ground truth only.",
