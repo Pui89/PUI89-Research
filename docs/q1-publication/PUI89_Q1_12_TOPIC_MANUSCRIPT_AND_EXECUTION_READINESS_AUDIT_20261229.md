@@ -161,3 +161,47 @@ The runner's 10-seed stage collection defect is now corrected on this branch. Us
 **Current decision: RESEARCH DEVELOPMENT / NOT SUBMISSION READY.** The next valid promotion requires actual local execution, retained synthetic experiment evidence, independent verification of generator/GT, complete claim-level literature and patent assessment, full manuscript expansion and technical editing, and journal fit/fee verification. Real-world and physical claims require separate lawful data and calibrated physical validation.
 
 A Q1 quartile is a journal/category/year property, not a manuscript status. No manuscript is guaranteed acceptance, and none should be submitted with fabricated or placeholder results.
+
+
+## 11. Additional code and manuscript audit — 29 December 2026
+
+### 11.1 72-workstream planner product-name mismatch
+
+A second blocking defect was found by tracing the actual build_execution_blueprint() call chain:
+
+- tools/shared_ai_core/portfolio_12x6.json declares the sixth canonical product as AI Step-Through Scooter.
+- tools/shared_ai_core/fast_track_coordinator.py previously required PUI89 AI Step-Through Scooter.
+- validate_portfolio() compares the complete ordered product tuple, so the mismatch raises ValueError before a 72-workstream plan can be produced.
+
+Corrected the coordinator's canonical tuple to match the repository's declared portfolio product name. Added a regression test that loads the checked-in 6×12 portfolio and asserts 6 products, 12 topics, 72 workstreams, 12 primary lanes and 60 adaptation gates.
+
+The changed source and test were committed to this branch. A logic-level regression fixture was executed in the available Python runtime after the patch: PASS — 72 unique product-topic cells, 12 primary and 60 adaptation-review cells. This is not the repository's actual pytest execution; the full test remains pending a real checkout.
+
+### 11.2 Direct manuscript content audit
+
+A direct content scan of all 12 extended manuscript files confirms:
+
+- All 12 files exist, but none contains completed, evidence-backed experimental results.
+- The nine protocol-led drafts (S02, H01, H02, N01, N02, V01, V02, M01 and M02) explicitly mark Results as pending and state that the claim-level bibliography is not frozen. Their References sections are placeholders describing the sources that still need to be retrieved and verified; they are not populated reference lists.
+- C01 has a short preliminary reference list and explicitly states it is incomplete.
+- C02 has a preliminary screening set, including sources whose bibliographic metadata or claim-level relevance still require verification.
+- C02 and S01 need a final structural check to ensure a dedicated empirical Results section is present and not replaced by a discussion framework or pre-submission gate.
+- Author declarations, data/code availability, ethics/privacy, journal selection and fee statements remain incomplete or conditional where applicable.
+
+Therefore, the nine new drafts are structured protocols rather than completed empirical full papers. Their current word counts and section headings must not be mistaken for submission readiness.
+
+### 11.3 Test execution boundary
+
+The GitHub connector was used to inspect the branch source and commit the correction, but it does not execute the repository's Python test suite. The local Git clone attempt remains blocked by DNS/network access, and GitHub Actions were not dispatched because the Actions quota is exhausted. Accordingly:
+
+- The new regression test is committed but NOT YET RUN under pytest.
+- The repository's Python validators, YAML parser, complete pytest suite, generator, audit, baselines and 10-seed portfolio runner remain NOT RUN.
+- No run artifacts, experimental metrics, confidence intervals, physical measurements or Q1 novelty clearance are claimed.
+
+### 11.4 Updated code change record
+
+- Portfolio orchestrator ten-seed stage-name fix and duplicate-safe collector: committed earlier on this branch.
+- Scooter canonical product-name alignment in fast-track coordinator: committed in 6ad14d68d7849110148566b16ee177bbec9a14d0.
+- Regression coverage for the canonical 6×12 portfolio: committed in be9d6e91fd2cf9587a854a224caee99873be53e4.
+
+Updated release decision remains: NOT READY FOR Q1 SUBMISSION. The immediate engineering gate is to run the new test and the full repository preflight/test suite in an actual checkout, then execute the synthetic pipeline only if every fail-closed preflight passes. The scientific gates (verified references, novelty, rights, independent GT, frozen protocol, locked-test statistics and independent validation) remain separate and mandatory.
