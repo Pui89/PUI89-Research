@@ -16,7 +16,7 @@ All six product repositories and the Shared AI Core repository were inspected th
 - Shared AI Core has historical unit-test and security-monitor workflow failures. The failed job logs could not be retrieved, so their precise failure causes remain unconfirmed. A source-level timezone-validation defect was found and a regression fix was committed to a separate branch; it has not been rerun.
 - None of these software results establishes physical safety, field performance, regulatory conformity, commercial readiness or safe unattended operation.
 
-**Execution distinction:** The counts below are from retrieved GitHub Actions logs, not a claim that GPT re-executed every repository's full suite locally in this turn. GPT did execute selected AI HOME local checks in the preceding work session: 14 dashboard decision-logic checks, 1 CAD envelope STEP round-trip check and 6 safety-gate checks. No new full-suite Actions runs were intentionally dispatched.
+**Execution distinction:** The counts below are from retrieved GitHub Actions logs, not a claim that GPT re-executed every repository's full suite locally in this turn. GPT did execute selected AI HOME local checks in the preceding work session: 14 dashboard decision-logic checks, 1 CAD envelope STEP round-trip check and 6 safety-gate checks. GPT also ran 8 post-change static consistency assertions across the remediation branches; all 8 passed, but these are not product unit tests. A local clone attempt failed because the execution environment could not resolve github.com, so a full local portfolio rerun was not possible. No new full-suite Actions runs were intentionally dispatched.
 
 ## 2. Six active product results
 
