@@ -102,3 +102,10 @@ No paper should be promoted to a results-bearing manuscript solely to make all t
 - 2026-12-29: Created branch-scoped implementation control document from the canonical registry, naming/scope policy, topic protocols, cross-paper experimental protocol and portfolio completeness register.
 - No source code, dataset, model, experiment output, registry scope or manuscript results were changed by this document.
 - 2026-12-29: Aligned the local portfolio orchestrator, multiseed runner, dossier validator and shared statistics configuration to require at least 10 unique seeds; enabled classical synthetic-only baselines by default with an explicit opt-out. These branch changes are not yet executed or tested in a Python runtime. No Actions, paid APIs, cloud compute or downloads were used.
+
+
+## 7. 29 December source-level audit and orchestration correction
+
+See [PUI89 Q1 12-Topic Manuscript and Execution Readiness Audit](PUI89_Q1_12_TOPIC_MANUSCRIPT_AND_EXECUTION_READINESS_AUDIT_20261229.md) for the complete inventory and blockers. During code review, the portfolio runner was found to schedule the ten-seed stage but search for a legacy five-seed stage name. The collector now uses a unique, fail-closed stage lookup for `TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION`; duplicate stage names are rejected, the report key is `ten_seed_execution_pass`, and regression tests cover both cases. M01/M02 experiment YAML declarations were aligned with the shared contract. Text-equivalent checks of all 12 experiment configs and all 12 dossier JSON records returned zero errors. These checks were performed against retrieved source text and do not represent execution of the repository validators or full test suite.
+
+**Execution status remains:** full repository tests NOT RUN; 72-workstream plan/screen NOT RUN; ten-seed synthetic generation NOT RUN; model training NOT PERFORMED; physical validation NOT PERFORMED; novelty HOLD for all 12. The available execution container cannot resolve github.com for a checkout, and GitHub Actions were not invoked.
