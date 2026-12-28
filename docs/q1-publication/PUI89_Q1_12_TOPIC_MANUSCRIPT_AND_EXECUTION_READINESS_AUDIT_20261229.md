@@ -126,8 +126,9 @@ For each topic, retain per-seed records, group-level predictions, raw metrics, c
 
 | Activity | Status |
 |---|---|
-| 12 topic manuscript framework files | PRESENT |
-| Three extended manuscript drafts (C01/C02/S01) | PRESENT; still not results-verified submissions |
+| 12 extended full-paper draft files (one per topic) | PRESENT; 3 extended 4.1–5.4k-word drafts and 9 protocol-led ~2.2k-word drafts |
+| Results sections across all 12 manuscripts | PENDING; no experimental results claimed |
+| Claim-level references in 9 newer manuscripts | NOT FROZEN; require verified primary sources |
 | 12 experiment YAML text-equivalent contract checks | PASS, source-level only |
 | 12 dossier JSON text-equivalent contract checks | PASS, source-level only |
 | Actual Python dossier/config validators | NOT RUN |
