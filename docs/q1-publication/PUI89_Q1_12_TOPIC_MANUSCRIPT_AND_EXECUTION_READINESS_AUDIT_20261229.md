@@ -13,24 +13,26 @@ This is **not the same as executing** `tools/validate_q1_experiment_configs.py`,
 
 ## 2. Manuscript inventory — all 12 topics
 
-The `papers/q1_12_topic_parallel/` directory contains one structured draft for every canonical topic. Their current lengths are approximately 1.7–1.9 thousand words, with standard paper headings and explicit result/limitation sections. These are **working manuscript frameworks**, not complete Q1 submissions.
+The repository contains **12 extended manuscript-draft files** in `docs/q1-publication/manuscripts/`, one per canonical topic. The three earlier extended drafts (C01, C02, S01) are 4.1–5.4 thousand words. The nine drafts added for H01, H02, S02, N01, N02, V01, V02, M01 and M02 are approximately 2.2 thousand words each. A second `papers/q1_12_topic_parallel/` directory contains 12 shorter working frameworks (approximately 1.7–1.9 thousand words each).
 
-| Topic | Working draft words | Extended manuscript | Current manuscript decision |
-|---|---:|---:|---|
-| C01 | 1,884 | 4,108 words | Extended draft exists; evidence and reference verification pending |
-| C02 | 1,903 | 5,359 words | Extended draft exists; evidence and reference verification pending |
-| S01 | 1,847 | 5,437 words | Extended draft exists; evidence and reference verification pending |
-| S02 | 1,837 | — | Framework only; needs full manuscript expansion |
-| H01 | 1,841 | — | Framework only; needs full manuscript expansion |
-| H02 | 1,871 | — | Framework only; needs full manuscript expansion |
-| N01 | 1,894 | — | Framework only; needs full manuscript expansion |
-| N02 | 1,934 | — | Framework only; novelty HOLD; needs full manuscript expansion |
-| V01 | 1,733 | — | Framework only; needs full manuscript expansion |
-| V02 | 1,806 | — | Framework only; needs full manuscript expansion |
-| M01 | 1,748 | — | Framework only; needs full manuscript expansion |
-| M02 | 1,777 | — | Framework only; needs full manuscript expansion |
+| Topic | Extended draft words | Draft state |
+|---|---:|---|
+| C01 | 4,108 | Extended methods-led draft; results unavailable; bibliography requires claim-level verification |
+| C02 | 5,359 | Extended methods-led draft; results unavailable; bibliography requires claim-level verification |
+| S01 | 5,437 | Extended methods-led draft; results unavailable; bibliography requires claim-level verification |
+| S02 | 2,243 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| H01 | 2,266 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| H02 | 2,244 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| N01 | 2,217 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| N02 | 2,265 | Protocol-led full-paper structure; results pending; novelty HOLD; bibliography not frozen |
+| V01 | 2,248 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| V02 | 2,241 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| M01 | 2,248 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
+| M02 | 2,250 | Protocol-led full-paper structure; results pending; claim-level bibliography not frozen |
 
-Word counts are repository text counts, not journal word-limit assessments. The existence of a `Results` heading is not a result. No experimental numbers may be inserted until backed by retained run manifests, raw outputs, data hashes, logs and independently recomputed metrics.
+All 12 extended drafts contain structured abstract, introduction, related-work/novelty position, mathematical formulation, sensor model, synthetic-data/automatic-GT plan, baselines, experimental design, metrics/statistics, results, discussion, reproducibility/governance, declarations and references sections. The nine newer drafts explicitly state that results are pending and that their claim-level bibliography is not frozen. A references heading is not a verified bibliography.
+
+**Manuscript decision:** 12/12 full-paper structures exist, but none is a submission-ready empirical paper. No experimental results are claimed. The nine newer drafts require substantial scientific expansion and verified references; all twelve require evidence-backed results, final technical editing, journal-specific formatting and independent review. Word counts are repository text counts, not journal word-limit assessments.
 
 ## 3. Experiment specification audit
 
