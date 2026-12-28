@@ -1,4 +1,4 @@
-"""Tests for five-seed Q1 synthetic execution scheduling and evidence gates."""
+"""Tests for multi-seed Q1 synthetic execution scheduling and evidence gates."""
 from __future__ import annotations
 
 import unittest
