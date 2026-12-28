@@ -185,7 +185,7 @@ A direct content scan of all 12 extended manuscript files confirms:
 - The nine protocol-led drafts (S02, H01, H02, N01, N02, V01, V02, M01 and M02) explicitly mark Results as pending and state that the claim-level bibliography is not frozen. Their References sections are placeholders describing the sources that still need to be retrieved and verified; they are not populated reference lists.
 - C01 has a short preliminary reference list and explicitly states it is incomplete.
 - C02 has a preliminary screening set, including sources whose bibliographic metadata or claim-level relevance still require verification.
-- C02 and S01 need a final structural check to ensure a dedicated empirical Results section is present and not replaced by a discussion framework or pre-submission gate.
+- C02 and S01 contain Results headings, but these are planned-result frameworks rather than completed empirical result sections; they must be populated only after valid experiments.
 - Author declarations, data/code availability, ethics/privacy, journal selection and fee statements remain incomplete or conditional where applicable.
 
 Therefore, the nine new drafts are structured protocols rather than completed empirical full papers. Their current word counts and section headings must not be mistaken for submission readiness.
