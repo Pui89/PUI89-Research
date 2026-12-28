@@ -146,3 +146,6 @@ all 12 IDs, product assignments, canonical titles and scope boundaries are contr
 
 This is a proposed, zero-cost/local-first comparison plan for deterministic rules, classical features, compact 1D CNN/TCN and selected temporal-model comparators. It is not evidence of model approval, implementation, training, testing, novelty clearance or physical validation.
 \n\n- [S02 Synthetic Vibration Source Attribution Pilot v0.1.0](PUI89_S02_SYNTHETIC_VIBRATION_SOURCE_ATTRIBUTION_PILOT_V0.1.0.md) — deterministic synthetic signal pilot; source and test evidence only, no physical validation or training authorization.\n
+## Latest 12-topic execution audit
+
+See [PUI89 Q1 12-Topic Manuscript and Execution Readiness Audit — 29 December 2026](PUI89_Q1_12_TOPIC_MANUSCRIPT_AND_EXECUTION_READINESS_AUDIT_20261229.md) for the manuscript inventory, source-level contract checks, orchestration correction, prior-art holds and remaining execution gates.
