@@ -12,7 +12,7 @@
     "split_policy": "Group by independent object/tree/scene/terrain/route/episode/session; lock test before final evaluation.",
     "baseline_policy": "Run transparent physics/classical baselines before neural candidates.",
     "statistics": {
-      "repeated_seeds_minimum": 5,
+      "repeated_seeds_minimum": 10,
       "confidence_intervals": "95% cluster bootstrap by independent scene/episode/object/route.",
       "paired_comparison": "Paired bootstrap or paired permutation on matched groups.",
       "effect_size": "Report absolute and relative effect sizes, not p-values alone.",
