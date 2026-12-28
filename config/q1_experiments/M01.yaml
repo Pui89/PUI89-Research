@@ -21,16 +21,24 @@ data:
     source: "Road elevation/profile, water-surface geometry, camera pose/calibration and simulated water depth. Physical references require independent gauges or calibrated depth instruments."
     rule_revision: "TBD"
     human_annotation: false
+    manual_label_correction: false
     manual_correction: false
     pseudo_labels: false
+    ai_predictions_as_ground_truth: false
     ai_prediction_as_ground_truth: false
     unknown_policy: "UNKNOWN when unobservable or rule preconditions fail"
   rights_status: "NOT_YET_VERIFIED"
+  rights:
+    status: "NOT_YET_VERIFIED"
+    commercial_use_and_ai_training: "Must pass asset-level review before use"
+    provenance_and_sha256: "Required"
+    privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
   group_key: "road profile × water-surface geometry × rider camera trajectory/pose × scene seed"
   fractions: "TBD — freeze before generation"
   test_set_sealed: true
+  random_frame_split_as_primary: false
   frame_random_split_as_primary: false
 model:
   family: "TBD after baseline screening"
@@ -74,6 +82,7 @@ reproducibility:
   immutable_experiment_record: true
 physical_validation:
   status: "NOT_YET_VERIFIED"
+  synthetic_results_are_physical_evidence: false
   separate_protocol_required: true
   synthetic_is_not_physical: true
 release_gates:
