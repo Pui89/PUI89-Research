@@ -74,6 +74,12 @@ def hash_artifacts(directory: Path) -> dict[str, dict[str, Any]]:
     return artifacts
 
 
+def find_stage(stages: list[dict[str, Any]], name: str) -> dict[str, Any] | None:
+    """Return the uniquely named stage; duplicate names fail closed."""
+    matches = [stage for stage in stages if stage.get("stage") == name]
+    return matches[0] if len(matches) == 1 else None
+
+
 def parse_json_stdout(stage: dict[str, Any]) -> dict[str, Any] | None:
     try:
         value = json.loads(stage.get("stdout", ""))
@@ -198,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
 
     plan_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_PLAN"), None)
     screen_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_EVIDENCE_SCREEN"), None)
-    seed_result = next((s for s in stages if s["stage"] == "FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None)
+    seed_result = find_stage(stages, "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION")
     plan_json = parse_json_stdout(plan_result) if plan_result else None
     screen_json = parse_json_stdout(screen_result) if screen_result else None
     seed_json = parse_json_stdout(seed_result) if seed_result else None
@@ -273,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         "portfolio_status": portfolio_status,
         "products": 6, "topics": 12, "workstreams": 72,
         "governance_pass": governance_pass, "dossier_structure_pass": dossier_pass,
-        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass, "five_seed_execution_pass": seed_pass,
+        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass, "ten_seed_execution_pass": seed_pass,
         "expected_synthetic_records": report["execution"]["expected_synthetic_records"],
         "report": str(report_path),
         "q1_readiness": report["q1_readiness"],
