@@ -69,8 +69,8 @@ def validate(data, registry_path=REGISTRY):
         errors.append("model predictions must not be ground truth")
     if policy.get("q1_gate",{}).get("status") != "BLOCKED_UNTIL_EVIDENCE_COMPLETE":
         errors.append("Q1 gate must remain fail-closed")
-    if policy.get("statistics",{}).get("repeated_seeds_minimum",0) < 5:
-        errors.append("minimum repeated seeds must be at least five")
+    if policy.get("statistics",{}).get("repeated_seeds_minimum",0) < 10:
+        errors.append("minimum repeated seeds must be at least ten")
     controls=data.get("collision_controls",{})
     for pair in PAIRS:
         if not isinstance(controls.get(pair),str) or not controls[pair].strip():
