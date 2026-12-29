@@ -67,3 +67,55 @@ The passing CI validates repository governance, dossier/config consistency, test
 ## Scientific boundary
 
 These corrections repair internal specification consistency. They do not establish novelty, rights clearance, independent physical ground truth, model performance, physical safety, product readiness or Q1 publication readiness. All twelve topic novelty gates remain HOLD until independently supported.
+
+
+## Follow-up fast-track rerun — canonical product identity and independent-reference control
+
+**Run:** [52604486240](https://github.com/Pui89/PUI89-Research/actions/runs/52604486240)  
+**Executed commit:** `8e8e114c82b954646a79ab3dd09ef48e334917d1`  
+**Conclusion:** **SUCCESS** — all four workflow jobs passed.
+
+### Additional defects found and corrected
+
+- The 6×12 workstream planner still used the retired `AI NOMAD` label in its six-product list, so N01/N02 were not counted as primary owner lanes.
+- The shared fast-track coordinator retained the same retired label in its canonical product tuple.
+- Corrected product identity consistently across the canonical English/Thai product registers, English/Thai README navigation, both portfolio manifests, generator ownership maps, 72-workstream planner and fast-track coordinator.
+- Added regression coverage for canonical N01/N02 ownership and six-product portfolio consistency.
+- Added `config/independent_reference_gaps.v1.json`, a fail-closed 12-topic ledger, validator and tests; integrated the validator into CI. It explicitly records independent computational references as NOT_IMPLEMENTED and independent physical references as NOT_AVAILABLE for all 12 topics. It does not generate or claim independent GT.
+
+### Latest validation evidence
+
+- Governance: PASS; 12 canonical topic IDs.
+- Dossier validator: PASS; 12 topics, zero errors.
+- Experiment-config validator: PASS; 12 configs, zero errors. It remains a text-level validator; YAML syntax parsing is not claimed.
+- Independent-reference gap validator: PASS; 12 topics remain GAP OPEN.
+- Complete pytest: **423 passed, 34 subtests passed**, 26.55 seconds.
+- 72-workstream plan: PASS; 72 planned lanes, 72 planning workers; 12 PRIMARY_FAST_TRACK and 60 ADAPTATION_GATE.
+- 72-workstream evidence screen: PASS; 12 `SCREENED_BLOCKED_MISSING_EVIDENCE`, 60 `ADAPTATION_REVIEW_REQUIRED`. Planning/screening only; not 72 executed experiments.
+- Ten-seed synthetic execution: PASS; seeds 8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901 and 98901.
+- Records: 1,200 per topic per seed; 14,400 per seed; **144,000 total**; 12,000 per topic across ten seeds.
+- Topic-seed semantic audits: **120/120 PASS**, covering 144,000 synthetic records.
+- Structural topic audits and manifest hashes: 120/120 PASS.
+- Seed-level artifact/hash/group-split audits: **10/10 PASS**, zero reported problems.
+- CPU worker budget: 12 for seed execution; 72 workers for workstream planning/screening.
+- Classical baseline fitting: NOT AUTHORIZED. Deep-learning training: NOT PERFORMED. Dataset downloads: NOT STARTED. Physical and real-world validation: NOT PERFORMED.
+
+### Latest archived artifact
+
+- Artifact: [pui89-q1-full-fast-track-52604486240.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52604486240/artifacts/18178953403)
+- Artifact ID: `18178953403`
+- Files: 165
+- ZIP size: 68,660,280 bytes
+- ZIP SHA-256: `b91d979725fb418d9a7788003bedc7892716979ffc62dfacd5956f4787736760`
+- Retention expiry: 2027-01-28
+- The ZIP was downloaded and inspected. It contains ten seed manifests, per-topic JSONL, audit reports, workstream plan/screen and the portfolio execution report.
+
+**Latest portfolio status:** `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY`.
+
+**Q1 remains NOT READY.** Synthetic repeatability and internal consistency do not supply independent physical GT, simulator fidelity, rights clearance, novelty, model performance or locked-test statistical evidence. All twelve topics remain on HOLD for novelty and submission readiness.
+
+### Branch safety
+
+- Latest source/test commit: `8e8e114c82b954646a79ab3dd09ef48e334917d1`.
+- Documentation close-out is committed separately.
+- Branch remains isolated; `main` was not modified and no merge was performed.
