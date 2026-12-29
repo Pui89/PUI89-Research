@@ -144,3 +144,14 @@ GPT added [PUI89 Preliminary Literature and Patent Collision Audit — All 12 To
 The audit records current public-source literature and patent leads, topic-specific narrowing requirements, and explicit novelty holds. It found direct/adjacent prior art across coconut maturity/localization, quadruped traversability, vibration diagnosis, Wi-Fi occupancy/privacy, multimodal fire detection, parcel-drop/handling events, axial-fan fault diagnosis, floodwater depth sensing and motorcycle stability. No topic is cleared as novel; the audit is not systematic, and the patent screen is not an FTO opinion.
 
 **Status:** preliminary literature/patent triage completed by GPT; full systematic review, claim-to-prior-art matrix, official family/status/prosecution verification and legal FTO review remain OPEN.
+
+
+## 14. Ground-truth independence and source-level pipeline audit — 29 December 2026
+
+GPT inspected the active registry/scope lock, orchestration, synthetic generators, semantic validators, GT-manifest validator, test sources and project configuration. The findings are recorded in [PUI89 Ground-Truth Independence and Pipeline Static Audit](PUI89_GROUND_TRUTH_INDEPENDENCE_AND_PIPELINE_STATIC_AUDIT_20261229.md).
+
+Key finding: current generated GT and semantic checks establish deterministic internal consistency with the same simulator/generator assumptions. The GT-manifest validator checks schema, hashes and group split isolation; its own documentation excludes scientific truth and simulator-fidelity validation. The current source/test architecture does not establish independently measured GT. This is not a defect in the stated synthetic-only software-plumbing purpose, but it blocks claims of physical validity and independent scientific performance.
+
+The active portfolio orchestrator has fail-closed governance, dossier and experiment-config preflights before 72-workstream planning/screening and ten-seed synthetic execution. It does not train deep networks; classical baseline fitting is opt-in. The source was inspected but none of these commands was executed in this environment.
+
+**Status:** source-level design review completed; independent GT NOT VERIFIED; pytest/validators NOT RUN; ten-seed experiments NOT RUN; physical validation NOT PERFORMED.
