@@ -1,3 +1,7 @@
+> **HISTORICAL AUDIT — SUPERSEDED AS CURRENT TAXONOMY on 29 December 2026.** This audit records the former C01/C02, S01/S02, H01/H02, N01/N02, V01/V02 and M01/M02 registry. Its findings are historical and must not be treated as validation of P01–P12 consistency. A new migration audit is required.
+
+---
+
 # PUI89 Full 12-Topic Consistency Audit — 20 December 2026
 
 **Repository:** Pui89/PUI89-Research  
