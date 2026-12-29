@@ -75,6 +75,62 @@ def validate(data, registry_path=REGISTRY):
     for pair in PAIRS:
         if not isinstance(controls.get(pair),str) or not controls[pair].strip():
             errors.append(f"missing topic de-collision rule: {pair}")
+
+    # Cross-field scientific-scope checks. These are semantic guardrails, not
+    # evidence that the topic is novel, implemented, or scientifically valid.
+    def text_field(topic, field):
+        value=by_id.get(topic,{}).get(field,"")
+        return value.lower() if isinstance(value,str) else ""
+
+    n01={field:text_field("N01",field) for field in ("product","unit","novelty","primary","independent","reviewer")}
+    if n01["product"] != "ai-mobile-assistant-robot":
+        errors.append("N01: product must be AI-Mobile-Assistant-Robot")
+    if "event" not in n01["primary"] or "macro-f1" not in n01["primary"] or "slip" in n01["primary"]:
+        errors.append("N01: primary endpoint must be event reconstruction, not wheel slip")
+    if "slip" in n01["novelty"] or "slip" in n01["reviewer"]:
+        errors.append("N01: novelty/reviewer scope must not substitute wheel-slip estimation")
+    if "handling episode" not in n01["unit"]:
+        errors.append("N01: independent unit must be a handling episode")
+
+    n02={field:text_field("N02",field) for field in ("product","unit","novelty","primary","independent","reviewer")}
+    if n02["product"] != "ai-mobile-assistant-robot":
+        errors.append("N02: product must be AI-Mobile-Assistant-Robot")
+    if "thermal" not in n02["unit"] or "thermal" not in n02["primary"]:
+        errors.append("N02: unit and primary endpoint must be thermal-task specific")
+    if "independent" not in n02["independent"] or "thermal" not in n02["independent"] or "kinematic" in n02["independent"] or "clearance" in n02["independent"]:
+        errors.append("N02: independent reference must be an independent thermal/energy-balance reference")
+    if "n01" in n02["reviewer"] or "slip estimation" in n02["reviewer"]:
+        errors.append("N02: reviewer comparison must not conflate N01 handling events/slip")
+
+    s02={field:text_field("S02",field) for field in ("unit","novelty","primary","independent")}
+    if "source-attribution" not in s02["primary"] or "macro-f1" not in s02["primary"]:
+        errors.append("S02: primary endpoint must be event-level source attribution")
+    if "recovery" in s02["novelty"]:
+        errors.append("S02: novelty scope must not mix recovery-state estimation")
+    if "independent" not in s02["independent"] or "dynamics" not in s02["independent"]:
+        errors.append("S02: independent dynamics/source reference is required")
+
+    h02={field:text_field("H02",field) for field in ("unit","primary","independent","reviewer")}
+    if "home hazard episode" not in h02["unit"]:
+        errors.append("H02: independent unit must be a home hazard episode")
+    if "false-safe-go" not in h02["primary"] or "unknown" not in h02["primary"]:
+        errors.append("H02: primary endpoint must define false-safe-go and exclude UNKNOWN from safe decisions")
+    if "independent hazard" not in h02["independent"] or "sensor-response" not in h02["independent"] or "collision" in h02["independent"]:
+        errors.append("H02: independent hazard-source and sensor-response oracle is required")
+    if "unknown is not safe" not in h02["reviewer"]:
+        errors.append("H02: reviewer rule must explicitly state UNKNOWN is not safe")
+
+    expected_collision_terms={
+        "N01_vs_N02":("handling-event","thermal"),
+        "S01_vs_S02":("traversability","source attribution"),
+        "H01_vs_H02":("occupancy","hazard evidence"),
+        "V01_vs_V02":("road/water","asynchronous"),
+        "V01_vs_M01":("vehicle-centric","rider-view")
+    }
+    for pair,terms in expected_collision_terms.items():
+        value=controls.get(pair,"").lower()
+        if any(term not in value for term in terms):
+            errors.append(f"{pair}: de-collision rule does not distinguish canonical task scopes")
     return errors
 
 def main():
