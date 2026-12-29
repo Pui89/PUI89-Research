@@ -12,9 +12,9 @@ topic:
   novelty_status: "NOT_YET_CLEARED"
 research:
   question: "Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?"
-  null_hypothesis: "Physics-residual features do not improve source attribution or detection delay over signal-statistics/frequency baselines."
-  alternative_hypothesis: "Physics-residual features improve source attribution or detection delay at a prespecified false-alarm rate on held-out terrain/gait/fault groups."
-  primary_endpoint: "TBD — freeze before test evaluation"
+  null_hypothesis: "Physics-referenced features do not improve event-level source attribution over signal-statistics/frequency and physics-residual baselines."
+  alternative_hypothesis: "Physics-referenced features improve event-level source attribution at a predeclared UNKNOWN coverage on held-out terrain/gait/fault groups."
+  primary_endpoint: "Event-level source-attribution macro-F1 at a predeclared UNKNOWN coverage on held-out terrain/gait/fault groups"
   practical_significance_threshold: "TBD — justify before test evaluation"
   scope_boundary: "Not certified fault diagnosis or autonomous recovery authority."
 data:
@@ -67,7 +67,8 @@ baselines:
 evaluation:
   metrics:
     - "Event macro-F1"
-    - "source-attribution accuracy"
+    - "event-level source-attribution macro-F1 at frozen UNKNOWN coverage (primary)"
+    - "source-attribution accuracy (secondary)"
     - "detection delay"
     - "false alarms per episode"
     - "calibration"
