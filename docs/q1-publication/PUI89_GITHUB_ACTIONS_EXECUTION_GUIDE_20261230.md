@@ -3,7 +3,7 @@
 ## Workflow
 
 - Workflow: `.github/workflows/q1-research-validation.yml`
-- Trigger: manual only (`workflow_dispatch`); it does not run on every push.
+- Triggers: manual (`workflow_dispatch`) plus a narrowly scoped push trigger for changes to this workflow file on the implementation branch. The implementation-branch push runs validation and the full ten-seed portfolio once when this workflow is first installed; ordinary source/documentation pushes do not start expensive runs.
 - Branch: runs against the branch selected in the GitHub Actions UI.
 - Permissions: read-only repository contents; no secrets, deployments, commits, or external services.
 - Runtime: GitHub-hosted `ubuntu-latest`; Python 3.12.
@@ -39,4 +39,4 @@ The repository was confirmed public at implementation time. GitHub documents sta
 
 ## Current limitations
 
-The workflow file is committed to the working branch, but it has not been dispatched from this integration. Therefore no workflow run, pytest result, 10-seed result, or artifact exists as a result of this implementation yet.
+The workflow file is committed to the implementation branch. The workflow is configured to start on the workflow-file installation push; actual execution and results must be checked in the Actions run and artifacts. The `workflow_dispatch` control becomes available once the workflow is present on the repository's default branch.
