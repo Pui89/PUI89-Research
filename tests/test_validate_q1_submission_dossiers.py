@@ -54,5 +54,30 @@ class Q1DossierValidatorTests(unittest.TestCase):
         data["collision_controls"].pop("V01_vs_M01")
         self.assertTrue(validate(data))
 
+    def test_n01_event_endpoint_rejects_slip_scope(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][6]["primary"]="Slip-ratio MAE/RMSE"
+        self.assertTrue(any("N01: primary endpoint" in e for e in validate(data)))
+
+    def test_n02_requires_independent_thermal_reference(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][7]["independent"]="Independent clearance/kinematic checks."
+        self.assertTrue(any("N02: independent reference" in e for e in validate(data)))
+
+    def test_s02_rejects_recovery_scope_drift(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][3]["novelty"]="Source attribution plus recovery-state estimation."
+        self.assertTrue(any("S02: novelty scope" in e for e in validate(data)))
+
+    def test_h02_requires_independent_hazard_sensor_oracle(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][5]["independent"]="Second collision/swept-volume checker."
+        self.assertTrue(any("H02: independent hazard-source" in e for e in validate(data)))
+
+    def test_n01_n02_use_canonical_product_name(self):
+        data=json.loads(json.dumps(self.data))
+        data["topics"][6]["product"]="AI NOMAD"
+        self.assertTrue(any("N01: product must be" in e for e in validate(data)))
+
 if __name__=="__main__":
     unittest.main()
