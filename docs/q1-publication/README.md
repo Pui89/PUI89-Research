@@ -169,3 +169,10 @@ This public-source targeted screen records direct/adjacent literature and patent
 - [Ground-Truth Independence and Pipeline Static Audit](PUI89_GROUND_TRUTH_INDEPENDENCE_AND_PIPELINE_STATIC_AUDIT_20261229.md)
 
 This source inspection distinguishes deterministic synthetic-label consistency from independent GT, documents topic-level measurement gaps, and records that pytest, validators and experiments were inspected but not executed.
+
+
+## Parallel execution and independent-GT gap audit — 30 December 2026
+
+- [Parallel Execution and Independent-GT Gap Audit](PUI89_PARALLEL_EXECUTION_AND_INDEPENDENT_GT_GAP_AUDIT_20261230.md)
+
+This audit records the current execution limitation, the topic-by-topic boundary between recomputable simulator rules and independent ground truth, and additional targeted literature/patent leads. It explicitly records that no pytest, validator or 10-seed run was executed in this environment.
