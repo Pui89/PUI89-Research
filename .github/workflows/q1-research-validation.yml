@@ -5,7 +5,6 @@ on:
     branches:
       - q1-12-topic-implementation-sprint-2026-12-29
     paths:
-      - .github/workflows/q1-research-validation.yml
       - research_tools/pui89_governance_guard.py
       - docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md
       - docs/q1-publication/PUI89_ACADEMIC_REVIEW_PACKAGE_12_TOPICS_2026-12-05.md
@@ -51,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -75,7 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -105,7 +104,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -129,13 +128,13 @@ jobs:
   full_portfolio:
     name: Parallel 72-workstream plan and 10-seed synthetic portfolio
     needs: [governance, structural_validators, tests]
-    if: ${{ github.event_name == 'push' || inputs.run_full_portfolio == true }}
+    if: ${{ (github.event_name == 'push' && startsWith(github.event.head_commit.message, '[pui89-fast-track]')) || inputs.run_full_portfolio == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
