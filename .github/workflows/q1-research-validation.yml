@@ -6,15 +6,17 @@ on:
       - q1-12-topic-implementation-sprint-2026-12-29
     paths:
       - .github/workflows/q1-research-validation.yml
+      - research_tools/pui89_governance_guard.py
+      - docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md
   workflow_dispatch:
     inputs:
       run_full_portfolio:
-        description: "Run the full 10-seed, 12-topic synthetic portfolio after validation"
+        description: "Run full 10-seed, 12-topic synthetic portfolio after all checks pass"
         required: true
         type: boolean
         default: false
       records_per_topic_per_seed:
-        description: "Synthetic records per topic per seed (minimum 120; default 1200)"
+        description: "Synthetic records per topic per seed"
         required: true
         type: choice
         options:
@@ -28,84 +30,130 @@ permissions:
   contents: read
 
 concurrency:
-  group: pui89-q1-research-${{ github.ref }}
+  group: pui89-q1-fast-track-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  PYTHON_VERSION: "3.12"
+
 jobs:
-  validate:
-    name: Governance, validators, and pytest
+  governance:
+    name: Governance and repository integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
-      - name: Checkout selected branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install project and test runner
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e .
-          python -m pip install pytest
-      - name: Governance preflight
-        run: python research_tools/pui89_governance_guard.py --root .
-      - name: Validate submission dossiers
-        run: python tools/validate_q1_submission_dossiers.py
-      - name: Validate experiment configurations
-        run: python tools/validate_q1_experiment_configs.py --root .
-      - name: Run test suite
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Run governance guard
         run: |
           set -o pipefail
-          python -m pytest -q 2>&1 | tee pytest.log
-      - name: Upload validation logs
+          python research_tools/pui89_governance_guard.py --root . 2>&1 | tee governance.log
+      - name: Upload governance evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pui89-q1-validation-${{ github.run_id }}
-          path: |
-            pytest.log
+          name: pui89-governance-${{ github.run_id }}
+          path: governance.log
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
+
+  structural_validators:
+    name: Dossier and experiment-config validators
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Validate submission dossiers
+        run: |
+          set -o pipefail
+          python tools/validate_q1_submission_dossiers.py 2>&1 | tee dossiers.log
+      - name: Validate experiment configurations
+        run: |
+          set -o pipefail
+          python tools/validate_q1_experiment_configs.py --root . 2>&1 | tee configs.log
+      - name: Upload structural evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pui89-structural-validation-${{ github.run_id }}
+          path: |
+            dossiers.log
+            configs.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  tests:
+    name: Python test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install package and pytest
+        run: |
+          python -m pip install -e .
+          python -m pip install pytest
+      - name: Run complete pytest suite
+        run: |
+          set -o pipefail
+          python -m pytest -q 2>&1 | tee pytest.log
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pui89-pytest-${{ github.run_id }}
+          path: pytest.log
+          if-no-files-found: warn
+          retention-days: 30
 
   full_portfolio:
-    name: 10-seed synthetic portfolio
-    needs: validate
-    if: ${{ inputs.run_full_portfolio == true || github.event_name == 'push' }}
+    name: Parallel 72-workstream plan and 10-seed synthetic portfolio
+    needs: [governance, structural_validators, tests]
+    if: ${{ github.event_name == 'push' || inputs.run_full_portfolio == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
-      - name: Checkout selected branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
       - name: Install project
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e .
-      - name: Execute fail-closed portfolio orchestrator
+        run: python -m pip install -e .
+      - name: Run full fail-closed portfolio at maximum configured parallelism
         env:
           RECORDS_PER_TOPIC: ${{ inputs.records_per_topic_per_seed || '1200' }}
         run: |
+          set -o pipefail
           python research_tools/run_q1_portfolio.py \
             --output-dir "runs/pui89_q1_10seed_${{ github.run_id }}" \
             --count "$RECORDS_PER_TOPIC" \
             --workers 12 \
-            --workstream-workers 12 \
-            --timeout 3600
-      - name: Upload complete execution evidence
+            --workstream-workers 72 \
+            --timeout 3600 2>&1 | tee portfolio.log
+      - name: Upload complete run evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pui89-q1-10seed-evidence-${{ github.run_id }}
-          path: runs/pui89_q1_10seed_${{ github.run_id }}/
+          name: pui89-q1-full-fast-track-${{ github.run_id }}
+          path: |
+            portfolio.log
+            runs/pui89_q1_10seed_${{ github.run_id }}/
           if-no-files-found: warn
           retention-days: 30
