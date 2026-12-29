@@ -54,6 +54,18 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertNotIn("C01", BLOCKED_TRAINING)
         self.assertNotIn("S01", BLOCKED_TRAINING)
 
+    def test_holdout_gate_blocks_small_or_single_class_test_sets(self):
+        from scripts.run_all_topics import holdout_gate
+        small = [{"ground_truth": {"status": "KNOWN", "value": "a"}} for _ in range(29)]
+        self.assertEqual(holdout_gate(small, "H01")["status"], "BLOCKED_INSUFFICIENT_TEST_LABELS")
+        single = [{"ground_truth": {"status": "KNOWN", "value": "a"}} for _ in range(30)]
+        self.assertEqual(holdout_gate(single, "H01")["status"], "BLOCKED_SINGLE_CLASS_HOLDOUT")
+        two_class = [
+            {"ground_truth": {"status": "KNOWN", "value": "a" if i < 15 else "b"}}
+            for i in range(30)
+        ]
+        self.assertEqual(holdout_gate(two_class, "H01")["status"], "PASS")
+
     def test_nearest_centroid_baseline_learns_separable_toy_input(self):
         rows = []
         for i in range(20):
