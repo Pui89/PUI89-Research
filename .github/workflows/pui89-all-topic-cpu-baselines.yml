@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/run_all_topics.py"
       - "tests/test_all_topic_runner.py"
+      - "tests/test_fast_track_generator_contracts.py"
       - "src/pui89_core/**"
       - ".github/workflows/pui89-all-topic-cpu-baselines.yml"
   workflow_dispatch:
