@@ -5,10 +5,15 @@ import json
 import unittest
 from pathlib import Path
 
-from research_tools.run_q1_portfolio import find_stage, parse_json_stdout, run_stage
+from research_tools.run_q1_portfolio import build_parser, find_stage, parse_json_stdout, run_stage
 
 
 class Q1PortfolioOrchestratorTests(unittest.TestCase):
+    def test_synthetic_baseline_requires_explicit_opt_in(self):
+        self.assertFalse(build_parser().parse_args([]).authorize_synthetic_baseline)
+        self.assertTrue(build_parser().parse_args(["--authorize-synthetic-baseline"]).authorize_synthetic_baseline)
+        self.assertFalse(build_parser().parse_args(["--skip-synthetic-baseline"]).authorize_synthetic_baseline)
+
     def test_ten_seed_stage_is_selected_exactly_once(self):
         stages = [
             {"stage": "72_WORKSTREAM_PLAN", "status": "PASS"},
