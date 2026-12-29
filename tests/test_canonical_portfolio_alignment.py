@@ -9,6 +9,16 @@ class CanonicalPortfolioAlignmentTests(unittest.TestCase):
     def read_json(self, relative):
         return json.loads((ROOT / relative).read_text(encoding="utf-8"))
 
+    def test_portfolio_product_names_match_canonical_six_product_order(self):
+        data = self.read_json("tools/shared_ai_core/portfolio_12x6.json")
+        self.assertEqual(
+            tuple(data["products"]),
+            (
+                "Coconut Harvest AI", "PUI89 Sentinel", "AI HOME", "AI NOMAD",
+                "PUI89 AI Global SUV", "AI Step-Through Scooter",
+            ),
+        )
+
     def test_portfolio_has_twelve_canonical_topics_and_seventy_two_slots(self):
         data = self.read_json("tools/shared_ai_core/portfolio_12x6.json")
         self.assertEqual(tuple(t["id"] for t in data["topics"]), CANONICAL_IDS)

@@ -4,7 +4,7 @@
 **Purpose:** Prioritised global source leads discovered for the six PUI89 products.  
 **Status:** DISCOVERY REGISTER ONLY. No media files have been downloaded, rights-cleared, annotated or approved for training in this update.
 
-> A source listing is not a permission grant. Every row remains subject to the D0–D8 gates in [Global Real-World Media Intake & AI Training Policy v2.0](../GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md).
+> A source listing is not a permission grant. Every row remains subject to the D0–D8 gates in [Global Real-World Media Intake & AI Training Policy v2.0](GLOBAL_REAL_WORLD_MEDIA_INTAKE_AND_AI_TRAINING_POLICY_V2.0.md).
 
 ## 1. Highest-priority candidate leads
 
