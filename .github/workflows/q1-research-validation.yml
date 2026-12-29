@@ -11,6 +11,10 @@ on:
       - docs/q1-publication/PUI89_ACADEMIC_REVIEW_PACKAGE_12_TOPICS_2026-12-05.md
       - README.md
       - pyproject.toml
+      - src/pui89_core/**
+      - tests/**
+      - research_tools/**
+      - tools/**
   workflow_dispatch:
     inputs:
       run_full_portfolio:
