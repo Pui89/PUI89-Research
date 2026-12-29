@@ -63,3 +63,45 @@ def test_fast_track_blueprint_accepts_canonical_portfolio_product_names():
     assert plan["workstreams"] == 72
     assert plan["lanes"]["PRIMARY_FAST_TRACK"] == 12
     assert plan["lanes"]["ADAPTATION_GATE"] == 60
+
+
+def test_fast_track_evidence_screen_fails_closed_for_missing_evidence():
+    import json
+    from tools.shared_ai_core.screen_fast_track import screen_portfolio
+
+    root = Path(__file__).resolve().parents[1]
+    portfolio = json.loads(
+        (root / "tools" / "shared_ai_core" / "portfolio_12x6.json").read_text(encoding="utf-8")
+    )
+    report = screen_portfolio(portfolio, {"workstreams": {}}, workers=12)
+    assert report["workstreams_screened"] == 72
+    assert report["status_counts"]["SCREENED_BLOCKED_MISSING_EVIDENCE"] == 12
+    assert report["status_counts"]["ADAPTATION_REVIEW_REQUIRED"] == 60
+    assert all(item["training_authorized"] is False for item in report["results"])
+    assert all(item["dataset_download_authorized"] is False for item in report["results"])
+
+
+def test_fast_track_evidence_references_do_not_bypass_adaptation_or_training_gates():
+    import json
+    from tools.shared_ai_core.fast_track_coordinator import REQUIRED_EXECUTION_GATES
+    from tools.shared_ai_core.screen_fast_track import screen_portfolio
+
+    root = Path(__file__).resolve().parents[1]
+    portfolio = json.loads(
+        (root / "tools" / "shared_ai_core" / "portfolio_12x6.json").read_text(encoding="utf-8")
+    )
+    manifest = {"workstreams": {}}
+    for item in portfolio["workstreams"]:
+        wid = f"WS-{portfolio['workstreams'].index(item)+1:02d}-{item['topic_id']}"
+        manifest["workstreams"][wid] = {
+            "approvals": {gate: True for gate in REQUIRED_EXECUTION_GATES},
+            "evidence_refs": {gate: f"test-evidence:{gate}" for gate in REQUIRED_EXECUTION_GATES},
+        }
+    report = screen_portfolio(portfolio, manifest, workers=12)
+    primary = [x for x in report["results"] if x["lane"] == "PRIMARY_FAST_TRACK"]
+    adaptation = [x for x in report["results"] if x["lane"] == "ADAPTATION_GATE"]
+    assert len(primary) == 12 and len(adaptation) == 60
+    assert all(x["status"] == "MANIFEST_COMPLETE_REQUIRES_INDEPENDENT_VERIFICATION" for x in primary)
+    assert all(x["status"] == "ADAPTATION_REVIEW_REQUIRED" for x in adaptation)
+    assert all(x["training_authorized"] is False for x in report["results"])
+    assert all(x["dataset_download_authorized"] is False for x in report["results"])
