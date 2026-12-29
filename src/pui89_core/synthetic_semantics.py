@@ -73,7 +73,10 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if visible != x.get("visible_views"):
             errors.append("C02_visible_view_count_mismatch")
         if gt["status"] == "KNOWN":
-            if visible < 2 or not x.get("target_geometry_known") or not x.get("camera_calibration_known"):
+            simulator_state = gt.get("simulator_state", {})
+            if (visible < 2 or not isinstance(simulator_state, dict)
+                    or simulator_state.get("geometry_known") is not True
+                    or x.get("camera_calibration_known") is not True):
                 errors.append("C02_known_target_without_geometry_and_multiview_visibility")
             if not isinstance(gt.get("value"), dict) or gt["value"].get("localization_valid") is not True:
                 errors.append("C02_known_localization_flag_invalid")
@@ -207,7 +210,7 @@ def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "status": "PASS" if not errors else "FAIL",
         "records_checked": len(rows),
-        "topic_codes": sorted({r.get("topic_code") for r in rows if isinstance(r, dict)}),
+        "topic_codes": sorted({r.get("topic_code") for r in rows if isinstance(r, dict) and isinstance(r.get("topic_code"), str)}),
         "errors": errors,
         "scope": "Topic-specific synthetic label/input consistency only; not model, real-world or physical validation.",
         "training_authorized": False,
