@@ -49,7 +49,9 @@
 - **Question:** Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?
 - **Synthetic data:** Simulate terrain excitation, gait harmonics, contact impulses and robot faults separately and jointly; vary speed, gait, terrain, payload and sensor timing/noise.
 - **Automatic GT:** Simulator excitation source, contact forces, joint/motor state, injected fault state and deterministic event rules. Physical references require separate calibrated IMU/joint/force telemetry.
-- **Baselines / metrics:** Signal-statistics/frequency rules, physics-residual thresholds, Random Forest or temporal classifier. Event macro-F1, source-attribution accuracy, detection delay, false alarms, calibration and UNKNOWN coverage.
+- **Primary endpoint:** Event-level source-attribution macro-F1 at a predeclared UNKNOWN coverage on held-out terrain/gait/fault groups. Event recall at fixed false alarms per simulated hour, detection delay, calibration and UNKNOWN coverage are secondary.
+- **Baselines / metrics:** Signal-statistics/frequency rules, physics-residual thresholds, Random Forest or temporal classifier. Report source-attribution accuracy, false alarms, detection delay and calibration.
+- **Independent reference:** Separately coded dynamics-residual/source reference plus a second simulator or analytic limiting-case checks; do not reuse primary-generator target functions.
 - **Ablations:** IMU vs IMU+joints/forces; residuals on/off; single vs multi-sensor; timing drift; unseen gait/terrain.
 - **Boundary:** Not certified fault diagnosis or autonomous recovery authority.
 
@@ -65,6 +67,8 @@
 - **Question:** Can the system distinguish supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities?
 - **Synthetic data:** Simulate bounded water/leak, humidity, temperature, electrical-load and environmental events; add normal nuisance events, drift, dropout, stuck-at and cross-sensor conflict.
 - **Automatic GT:** Simulator hazard/event state, physical-source parameters, deterministic sensor response and injected fault states. Real-world references require independent calibrated instruments and controlled safe tests.
+- **Primary endpoint:** False-safe-go rate among hazard-positive home-event episodes at a predeclared supported-evidence coverage. A supported-no-hazard output when hazard truth is present is false-safe-go; UNKNOWN/ABSTAIN is never counted as safe.
+- **Independent reference:** Independently implemented hazard-source/propagation and sensor-response oracle, separate from the primary generator, with held-out event/fault combinations and explicit hazard/no-hazard/insufficient-evidence checks.
 - **Baselines / metrics:** Per-sensor thresholds, rule-based evidence fusion, logistic/Random Forest. Hazard precision/recall, false alarms, detection lead time, fault detection, evidence-state accuracy, calibration and UNKNOWN coverage.
 - **Ablations:** Single vs fused sensors; fault injection; missing modality; conflict handling; abstention.
 - **Boundary:** Not a substitute for certified safety detectors or emergency response.
@@ -73,7 +77,9 @@
 - **Question:** Can time-aligned inertial/contact telemetry reconstruct handling events and quantify impact exposure across payload and orientation changes?
 - **Synthetic data:** Rigid-body luggage simulation with lift, tilt, pull/roll, set-down, drop/impact and handling transitions; vary payload, centre of mass, orientation, surface and sensor placement.
 - **Automatic GT:** Rigid-body pose/velocity/acceleration, contact events/impulses, sensor transforms and deterministic event rules.
-- **Baselines / metrics:** Threshold/state-machine event detector, signal-feature classifier, temporal model only after baseline. Event macro-F1, sequence accuracy, timing error, impulse error, calibration and UNKNOWN.
+- **Primary endpoint:** Event-level macro-F1 at a predeclared supported-evidence coverage on held-out payload/orientation/surface groups. Event-boundary timing, sequence exact match and contact-impulse error are secondary.
+- **Baselines / metrics:** Threshold/state-machine event detector, signal-feature classifier, temporal model only after baseline. Report event macro-F1, sequence accuracy, timing error, impulse error, calibration and UNKNOWN.
+- **Independent reference:** Separately coded rigid-body kinematic reconstruction and contact-impulse integration with analytic limiting-case checks; do not reuse primary-generator target functions.
 - **Ablations:** IMU vs IMU+contact; payload shift; sensor misalignment; temporal context; overlapping events.
 - **Boundary:** Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage GT.
 
@@ -82,6 +88,8 @@
 - **Question:** Can thermal-model residuals identify cooling degradation and support energy-aware fan/load control within a declared portable-luggage thermal envelope?
 - **Synthetic data:** Deterministic multi-node thermal network with declared heat sources, thermal capacitances/resistances, ambient boundary conditions, enclosure assumptions, fan/airflow assumptions and workload profiles. Inject fan degradation/failure, airflow blockage, thermal-interface degradation, sensor drift/dropout and workload transients. Vary ambient temperature, payload, enclosure and workload; hold out parameter combinations.
 - **Automatic GT:** Known simulator node temperatures, heat inputs, boundary conditions, component parameters and injected fault states. Physical GT, when available, requires independent calibrated temperature references plus measured fan RPM/current and power telemetry. Model residuals and AI predictions are never GT.
+- **Primary endpoint:** Thermal cooling-fault event recall at a predeclared false-alarm rate on held-out thermal parameter/workload groups.
+- **Independent reference:** Independently implemented thermal-network/energy-balance reference with analytic limiting-case checks; do not reuse primary-generator target functions. Later physical reference requires calibrated temperature probes plus fan RPM/current and power telemetry.
 - **Baselines / metrics:** Fixed temperature thresholds, first-principles thermal-network residual thresholds, EWMA/CUSUM residual detector and rule-based controller. Fault macro-F1/PR-AUC, detection delay, false alarms, thermal-limit violations, energy per inference/task, throughput, calibration and UNKNOWN.
 - **Ablations:** Model complexity; residual vs raw temperature; single vs multi-node sensing; fault type; ambient/workload shift; fan-only vs fan+load control.
 - **Boundary:** Simulation is not hardware validation. No safe thermal-control claim before instrumented testing and hazard review. Reject or redesign if novelty cannot be defended.
