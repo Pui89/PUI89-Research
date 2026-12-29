@@ -38,8 +38,8 @@ Keep the two-topic allocation per product. Preserve official/recovered title wor
 
 | Topic ID | Product | Research-quality contract |
 |---|---|---|
-| C01 | Coconut | Four-stage maturity labels require expert adjudication, multi-cue evidence and unseen-orchard evaluation |
-| C02 | Coconut | Fruit/bunch detection, counting, composition and 3D localisation require visibility-aware labels and calibrated ground truth |
+| C01 | Coconut Harvest AI | Four-stage maturity labels require expert adjudication, multi-cue evidence and unseen-orchard evaluation |
+| C02 | Coconut Harvest AI | Fruit/bunch detection, counting, composition and 3D localisation require visibility-aware labels and calibrated ground truth |
 | S01 | Sentinel | Open-set anomaly/inspection claims require defined anomaly taxonomy, open-set protocol and field-relevant false-alarm analysis |
 | S02 | Sentinel | Outdoor multimodal perception requires cross-site/weather generalization, sensor-health and uncertainty evaluation |
 | H01 | AI HOME | Privacy-aware indoor perception requires identity-free labels, privacy threat analysis and bystander protection |
