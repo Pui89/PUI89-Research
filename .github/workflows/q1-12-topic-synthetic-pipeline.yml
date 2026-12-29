@@ -8,6 +8,7 @@ on:
       - "config/q1_topic_submission_dossiers.v1.json"
       - "docs/q1-publication/**"
       - "research_tools/**"
+      - "tests/**"
       - "tools/validate_q1_*.py"
       - "tools/shared_ai_core/**"
       - ".github/workflows/q1-12-topic-synthetic-pipeline.yml"
@@ -41,6 +42,9 @@ jobs:
 
       - name: Validate 12 research dossiers
         run: python tools/validate_q1_submission_dossiers.py
+
+      - name: Test canonical topic table guard
+        run: python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
 
       - name: Run fail-closed 6x12, five-seed synthetic portfolio
         run: |
