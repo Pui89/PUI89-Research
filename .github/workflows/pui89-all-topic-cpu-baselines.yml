@@ -36,6 +36,11 @@ jobs:
       - name: Test baseline runner helpers
         run: python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
 
+      - name: Test all-topic generator and ground-truth contracts
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
+
       - name: Generate and audit all 12 topics; train eligible classical baselines
         env:
           PYTHONPATH: src
