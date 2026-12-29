@@ -47,6 +47,23 @@ class Q1SemanticConsistencyContractTests(unittest.TestCase):
         self.assertIn("independent hazard", h02["independent"].lower())
         self.assertIn("sensor-response", h02["independent"].lower())
 
+    def test_topic_yaml_specs_match_corrected_endpoints_and_references(self):
+        configs = ROOT / "config/q1_experiments"
+        n01 = (configs / "N01.yaml").read_text(encoding="utf-8")
+        n02 = (configs / "N02.yaml").read_text(encoding="utf-8")
+        s02 = (configs / "S02.yaml").read_text(encoding="utf-8")
+        h02 = (configs / "H02.yaml").read_text(encoding="utf-8")
+        self.assertIn('product: "AI-Mobile-Assistant-Robot"', n01)
+        self.assertIn("Event-level macro-F1", n01)
+        self.assertIn("independent_reference:", n01)
+        self.assertIn('product: "AI-Mobile-Assistant-Robot"', n02)
+        self.assertIn("Thermal cooling-fault event recall", n02)
+        self.assertIn("thermal-network/energy-balance", n02)
+        self.assertIn("Event-level source-attribution macro-F1", s02)
+        self.assertIn("independent_reference:", s02)
+        self.assertIn("False-safe-go rate", h02)
+        self.assertIn("Independent hazard-source/propagation", h02)
+
     def test_all_five_collision_controls_are_scope_specific(self):
         controls = self.data["collision_controls"]
         self.assertEqual(len(controls), 5)
