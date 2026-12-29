@@ -128,3 +128,8 @@ def test_mobile_assistant_product_identity_is_canonical_across_portfolio_manifes
     )
     assert any(p["name"] == "AI-Mobile-Assistant-Robot" for p in legacy_portfolio["products"])
     assert not any(p["name"] == "AI NOMAD" for p in legacy_portfolio["products"])
+
+def test_fast_track_coordinator_uses_canonical_mobile_assistant_name():
+    from tools.shared_ai_core.fast_track_coordinator import CANONICAL_PRODUCTS
+    assert "AI-Mobile-Assistant-Robot" in CANONICAL_PRODUCTS
+    assert "AI NOMAD" not in CANONICAL_PRODUCTS

@@ -12,7 +12,7 @@ EXPECTED_PRODUCTS = 6
 EXPECTED_TOPICS = 12
 EXPECTED_WORKSTREAMS = EXPECTED_PRODUCTS * EXPECTED_TOPICS
 CANONICAL_PRODUCTS = (
-    "Coconut Harvest AI", "PUI89 Sentinel", "AI HOME", "AI NOMAD",
+    "Coconut Harvest AI", "PUI89 Sentinel", "AI HOME", "AI-Mobile-Assistant-Robot",
     "PUI89 AI Global SUV", "AI Step-Through Scooter",
 )
 PIPELINE_WAVES = {
