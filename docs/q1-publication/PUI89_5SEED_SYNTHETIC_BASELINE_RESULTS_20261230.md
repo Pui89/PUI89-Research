@@ -78,7 +78,7 @@ The all-topic runner branch now incorporates the C01 and S01 observation/latent-
 - Structural and semantic validators now reject those latent values appearing in model inputs; generator regression tests check the separation.
 - C01/S01 are therefore eligible for exploratory CPU baselines in the runner branch. This does not validate rendered vision, terrain contact physics, or physical performance.
 
-The source, test and guide files were read back after commit. These latest changes have not yet been run in CI; do not treat the regression tests as passed. V02 remains blocked for low known-label coverage; C02 remains blocked for positive-only labels.
+The source, test and guide files were read back after commit. These latest changes have not yet been run in CI; do not treat the regression tests as passed. V02's generator and coverage contract have been revised; new coverage and baseline results are pending CI. The runner requires at least 30 known test labels and two classes before fitting. C02 remains blocked for positive-only labels. N02 is now routed to the simulator's degradation_state class for exploratory CPU baselines; residual and energy values are not used as its classification label.
 
 
 ## 8. Additional Fast Track runner safeguards
