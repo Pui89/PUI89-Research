@@ -53,6 +53,8 @@ def main(argv=None):
         # tables and generated hundreds of false positives.
         canonical_topic_table = False
         for n,line in enumerate(lines,1):
+            if not line.strip():
+                canonical_topic_table = False
             if line.lstrip().startswith("|"):
                 header_cells = [x.strip().strip(chr(96)).lower() for x in line.strip().strip("|").split("|")]
                 if {"id","product","canonical working title"}.issubset(set(header_cells)):
