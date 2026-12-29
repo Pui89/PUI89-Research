@@ -31,7 +31,6 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
     "H02": "Evidence label is a direct rule over exposed hazard flags; not an independent physical GT.",
-    "N02": "Thermal residual/energy target is directly derived from exposed observations; physical model fidelity unverified.",
     "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
     "C02": "Current known examples are positive-only localization-valid records; no valid negative class for classification.",
 }
