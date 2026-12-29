@@ -1,3 +1,7 @@
+> **SUPERSEDED / HISTORICAL — 29 December 2026.** This document uses the retired C01/C02, S01/S02, H01/H02, N01/N02, V01/V02 and M01/M02 taxonomy. It is retained for audit history only and MUST NOT define active topic identity, scope, GT, methods or manuscript claims. Use [P01–P12 Canonical Registry v2.0](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) and the new P01–P12 protocols when available.
+
+---
+
 # PUI89 Canonical 12-Topic Research Protocols
 
 **Version:** 1.1  
