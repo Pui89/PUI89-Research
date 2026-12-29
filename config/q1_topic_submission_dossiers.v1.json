@@ -48,7 +48,7 @@
   "collision_controls": {
     "V01_vs_M01": "V01 estimates vehicle-centric road/water geometry and general road-hazard states; M01 estimates rider-view water depth relative to road elevation for a two-wheel operating envelope.",
     "V01_vs_V02": "V01 estimates road/water/hazard scene state; V02 evaluates risk evidence under asynchronous timestamps, sensor contradiction, faults and insufficient evidence, including abstention.",
-    "S01_vs_S02": "S01 estimates robot-conditioned terrain traversability within a declared gait/configuration envelope; S02 attributes observed vibration/dynamics events to terrain excitation versus robot/system anomalies, with UNKNOWN when unidentifiable.",
+    "S01_vs_S02": "S01 estimates robot-conditioned terrain traversability within a declared gait/configuration envelope; S02 performs source attribution for observed vibration/dynamics events between terrain excitation and robot/system anomalies, with UNKNOWN when unidentifiable.",
     "N01_vs_N02": "N01 reconstructs luggage handling-event sequences and contact/impact exposure from motion/contact telemetry; N02 detects cooling degradation from thermal-model residuals and evaluates energy-aware thermal control. They use distinct state variables, independent references and primary endpoints.",
     "H01_vs_H02": "H01 estimates identity-free occupancy while evaluating privacy/linkability risk; H02 assesses home-hazard evidence states and sensor-fault-aware safe-hold decisions. Occupancy/privacy is not hazard detection."
   },
