@@ -24,7 +24,7 @@ PRODUCTS = (
     "Coconut Harvest AI",
     "PUI89 Sentinel",
     "AI HOME",
-    "AI NOMAD",
+    "AI-Mobile-Assistant-Robot",
     "PUI89 AI Global SUV",
     "AI Step-Through Scooter",
 )

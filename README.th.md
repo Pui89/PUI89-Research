@@ -20,8 +20,8 @@ PUI89-Research มุ่งศึกษาปัญญาประดิษฐ�
 | S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
 | H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
 | H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
-| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
-| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| N01 | AI-Mobile-Assistant-Robot | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI-Mobile-Assistant-Robot | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
 | V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
 | V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
 | M01 | PUI89 AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
@@ -57,8 +57,8 @@ N02 มีสถานะ PROPOSED / DOCUMENTED และ Novelty HOLD ส่ว
 ### 03 — PUI89 AI HOME — Indoor Assistance Robot
 **หุ่นยนต์ช่วยเหลือภายในอาคารและ AI ที่ทำงานร่วมกับระบบกายภาพอย่างน่าเชื่อถือ** ศึกษาการรับรู้ภายในอาคาร การทำความเข้าใจสภาพแวดล้อม การช่วยเหลือที่คำนึงถึงมนุษย์ การเสนอการกระทำอย่างปลอดภัย และการทำงานที่เชื่อถือได้ของหุ่นยนต์เคลื่อนที่ขนาดกะทัดรัด
 
-### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
-AI NOMAD มีหัวข้อวิจัยที่อยู่ในทะเบียนปัจจุบัน 2 หัวข้อ ได้แก่ **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** และ **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage** โดย N02 ยังเป็น PROPOSED / DOCUMENTED และ Novelty HOLD ตาม Canonical Registry
+### 04 — PUI89 AI-Mobile-Assistant-Robot — Compact Four-Wheel Mobile Assistant
+AI-Mobile-Assistant-Robot มีหัวข้อวิจัยที่อยู่ในทะเบียนปัจจุบัน 2 หัวข้อ ได้แก่ **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data** และ **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage** โดย N02 ยังเป็น PROPOSED / DOCUMENTED และ Novelty HOLD ตาม Canonical Registry
 
 ### 05 — PUI89 AI Global SUV
 **AI สำหรับการเดินทาง การรับรู้สภาพแวดล้อมของยานยนต์ และความปลอดภัย** ศึกษาการทำความเข้าใจฉากถนน การรับรู้สิ่งกีดขวางและอันตราย บริบทแวดล้อม ระบบแจ้งเตือน และ Edge AI ที่เชื่อถือได้ งานวิจัยนี้ไม่ได้หมายถึงการควบคุมพวงมาลัย คันเร่ง หรือเบรกโดยอัตโนมัติ
@@ -169,7 +169,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | Coconut Harvest AI | [PRS](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.th.md) |
 | Sentinel Robot Dog | [PRS](docs/prs/PUI89_SENTINEL_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_SENTINEL_PRS_V0.1.th.md) |
 | AI HOME | [PRS](docs/prs/PUI89_AI_HOME_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_HOME_PRS_V0.1.th.md) |
-| AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
+| AI-Mobile-Assistant-Robot | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
 | AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
 | AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
 
@@ -192,7 +192,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ## ทะเบียนหัวข้องานวิจัย Q1 จำนวน 12 เรื่อง (6 ผลิตภัณฑ์)
 
-ทะเบียนนี้ยึด [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) เป็นแหล่งข้อมูลหลัก มี 12 หัวข้อใน 6 ผลิตภัณฑ์ โดย AI NOMAD มี N01 และ N02 ซึ่ง N02 ยังเป็นข้อเสนอที่ต้องผ่านการตรวจสอบความใหม่
+ทะเบียนนี้ยึด [Canonical 12-Topic Registry](docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md) เป็นแหล่งข้อมูลหลัก มี 12 หัวข้อใน 6 ผลิตภัณฑ์ โดย AI-Mobile-Assistant-Robot มี N01 และ N02 ซึ่ง N02 ยังเป็นข้อเสนอที่ต้องผ่านการตรวจสอบความใหม่
 
 | รหัส | ผลิตภัณฑ์ | ชื่อหัวข้องานวิจัย (ชื่ออ้างอิงภาษาอังกฤษ) |
 |---|---|---|
@@ -202,8 +202,8 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 | S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
 | H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
 | H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
-| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
-| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| N01 | AI-Mobile-Assistant-Robot | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI-Mobile-Assistant-Robot | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
 | V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
 | V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
 | M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |

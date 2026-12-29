@@ -105,3 +105,26 @@ def test_fast_track_evidence_references_do_not_bypass_adaptation_or_training_gat
     assert all(x["status"] == "ADAPTATION_REVIEW_REQUIRED" for x in adaptation)
     assert all(x["training_authorized"] is False for x in report["results"])
     assert all(x["dataset_download_authorized"] is False for x in report["results"])
+
+
+def test_mobile_assistant_product_identity_is_canonical_across_portfolio_manifests():
+    assert "AI-Mobile-Assistant-Robot" in PRODUCTS
+    assert "AI NOMAD" not in PRODUCTS
+    assert TOPIC_PRODUCTS["N01"] == "AI-Mobile-Assistant-Robot"
+    assert TOPIC_PRODUCTS["N02"] == "AI-Mobile-Assistant-Robot"
+
+    root = Path(__file__).resolve().parents[1]
+    portfolio = json.loads(
+        (root / "tools" / "shared_ai_core" / "portfolio_12x6.json").read_text(encoding="utf-8")
+    )
+    assert "AI-Mobile-Assistant-Robot" in portfolio["products"]
+    assert "AI NOMAD" not in portfolio["products"]
+    owner_rows = [row for row in portfolio["workstreams"] if row["topic_id"] in {"N01", "N02"}]
+    assert len(owner_rows) == 12
+    assert all(row["topic_owner_product"] == "AI-Mobile-Assistant-Robot" for row in owner_rows)
+
+    legacy_portfolio = json.loads(
+        (root / "research" / "pui89_6_product_12_topic_portfolio.json").read_text(encoding="utf-8")
+    )
+    assert any(p["name"] == "AI-Mobile-Assistant-Robot" for p in legacy_portfolio["products"])
+    assert not any(p["name"] == "AI NOMAD" for p in legacy_portfolio["products"])

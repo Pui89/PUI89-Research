@@ -5,7 +5,7 @@
     "Coconut Harvest AI",
     "PUI89 Sentinel",
     "AI HOME",
-    "AI NOMAD",
+    "AI-Mobile-Assistant-Robot",
     "PUI89 AI Global SUV",
     "AI Step-Through Scooter"
   ],
@@ -72,7 +72,7 @@
     },
     {
       "id": "N01",
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
@@ -82,7 +82,7 @@
     },
     {
       "id": "N02",
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
@@ -207,7 +207,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "Coconut Harvest AI",
@@ -216,7 +216,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "Coconut Harvest AI",
@@ -315,7 +315,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "PUI89 Sentinel",
@@ -324,7 +324,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "PUI89 Sentinel",
@@ -423,7 +423,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "AI HOME",
@@ -432,7 +432,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "AI HOME",
@@ -471,7 +471,7 @@
       "topic_owner_product": "AI Step-Through Scooter"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "C01",
       "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -480,7 +480,7 @@
       "topic_owner_product": "Coconut Harvest AI"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "C02",
       "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -489,7 +489,7 @@
       "topic_owner_product": "Coconut Harvest AI"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "S01",
       "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -498,7 +498,7 @@
       "topic_owner_product": "PUI89 Sentinel"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "S02",
       "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -507,7 +507,7 @@
       "topic_owner_product": "PUI89 Sentinel"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "H01",
       "title": "Privacy-Preserving Identity-Free Occupancy Estimation",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -516,7 +516,7 @@
       "topic_owner_product": "AI HOME"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "H02",
       "title": "Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -525,25 +525,25 @@
       "topic_owner_product": "AI HOME"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "N01",
       "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "N02",
       "title": "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage",
       "applicability": "PRIMARY",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "V01",
       "title": "Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -552,7 +552,7 @@
       "topic_owner_product": "PUI89 AI Global SUV"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "V02",
       "title": "Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -561,7 +561,7 @@
       "topic_owner_product": "PUI89 AI Global SUV"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "M01",
       "title": "Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -570,7 +570,7 @@
       "topic_owner_product": "AI Step-Through Scooter"
     },
     {
-      "product": "AI NOMAD",
+      "product": "AI-Mobile-Assistant-Robot",
       "topic_id": "M02",
       "title": "Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults",
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
@@ -639,7 +639,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "PUI89 AI Global SUV",
@@ -648,7 +648,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "PUI89 AI Global SUV",
@@ -747,7 +747,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "AI Step-Through Scooter",
@@ -756,7 +756,7 @@
       "applicability": "ADAPTATION_REVIEW_REQUIRED",
       "status": "PROPOSED",
       "evidence_status": "NOT_YET_VERIFIED",
-      "topic_owner_product": "AI NOMAD"
+      "topic_owner_product": "AI-Mobile-Assistant-Robot"
     },
     {
       "product": "AI Step-Through Scooter",
