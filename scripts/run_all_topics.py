@@ -25,12 +25,11 @@ from pui89_core.topic_generators import (
 from pui89_core.synthetic_semantics import validate_semantic_records
 
 TOPICS = tuple(TOPIC_PRODUCTS)
-# Fail closed where labels are directly computable from exposed inputs, where
-# the current generator has a known oracle leak, or where the current GT does
-# not provide a meaningful supervised classification target.
+# Fail closed where labels are directly computable from exposed inputs or
+# where the current GT does not provide a meaningful supervised target.
+# C01/S01 now use noisy observations and audit-only latent truth on this branch;
+# their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
-    "C01": "Known appearance_score target leakage on default branch; PR #445 is unmerged.",
-    "S01": "Known exact terrain-value target leakage on default branch; PR #444 is unmerged.",
     "H02": "Evidence label is a direct rule over exposed hazard flags; not an independent physical GT.",
     "N02": "Thermal residual/energy target is directly derived from exposed observations; physical model fidelity unverified.",
     "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
@@ -45,7 +44,7 @@ LABEL_PATHS = {
     "M01": ("hazard_state",),
 }
 # For H01 the label is the scalar GT value; the remaining paths address nested GT.
-TRAINABLE = {"S02", "H01", "N01", "V01", "V02", "M01"}
+TRAINABLE = {"C01", "S01", "S02", "H01", "N01", "V01", "V02", "M01"}
 
 def nested_get(obj: Any, path: tuple[str, ...]) -> Any:
     for part in path:
