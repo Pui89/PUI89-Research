@@ -205,3 +205,33 @@ The GitHub connector was used to inspect the branch source and commit the correc
 - Regression coverage for the canonical 6×12 portfolio: committed in be9d6e91fd2cf9587a854a224caee99873be53e4.
 
 Updated release decision remains: NOT READY FOR Q1 SUBMISSION. The immediate engineering gate is to run the new test and the full repository preflight/test suite in an actual checkout, then execute the synthetic pipeline only if every fail-closed preflight passes. The scientific gates (verified references, novelty, rights, independent GT, frozen protocol, locked-test statistics and independent validation) remain separate and mandatory.
+
+
+## 12. Second-pass source-level verification and updated prior-art leads
+
+### 12.1 Reproduction of the current config-validator contract
+
+Fetched the canonical registry and all twelve experiment YAML files from this exact branch revision, then reproduced the current `validate_q1_experiment_configs.py` text-level checks against the source text, including the validator's exact twelve required top-level sections, canonical identity, four disabled human/AI-labeling flags, group-disjoint split, sealed test, synthetic evidence boundary, rights/provenance declarations and N02 novelty HOLD.
+
+Result: **12/12 topic configs, zero source-level contract errors**. This is an independent reproduction of the validator's regex/text contract, not execution of the Python validator and not YAML parsing. The validator itself explicitly reports `yaml_syntax_parser_used: false`; a real YAML parser and schema validation remain required.
+
+Fetched the dossier JSON and reproduced its current structural contract: **12/12 unique topic records, canonical product/title alignment, required text/list fields, protocol-alignment declarations, shared no-human-label/no-pseudo-label/no-model-GT policy, minimum ten seeds, fail-closed Q1 gate and all five topic-collision controls; zero structural errors**. This does not verify the truth of the claims, references, protocols or evidence.
+
+### 12.2 Additional prior-art collision leads discovered in the 2026 literature search
+
+These are additional leads for claim-level screening, not novelty conclusions:
+
+- **C01 — coconut appearance/maturity:** the 2026 IEEE conference paper *Coconut Bunch Intelligence System: Image-Based Maturity Classification and Nut Count Prediction* reports a 3,000-image, four-stage coconut maturity classification study. This is a direct overlap warning. C01 must distinguish its operational external-appearance grouping task from maturity classification, and cannot claim novelty from applying a new classifier alone.
+- **C02 — coconut localization:** the 2026 *Computers and Electronics in Agriculture* paper *Multi-target recognition and picking point location for intelligent coconut picking* addresses coconut cluster/stalk/leaf recognition and picking-point localization. This directly overlaps the coconut perception and geometry domain; C02 needs a precise geometric/occlusion/uncertainty contribution and claim-level comparison.
+- **S01 — traversability:** 2026 work on proprioceptive quadruped terrain recognition/slip estimation and a 2026 survey of legged-robot contact sensing show the field is advancing quickly. A generic terrain classifier or uncertainty head is not a sufficient contribution. S01 needs a frozen robot-conditioned physical feasibility definition and demonstrably better risk/false-safe calibration under held-out contact/terrain conditions.
+- **H01 — identity-free occupancy/privacy:** 2025 Wi-Fi sensing work shows that device-level fingerprints can associate randomized MAC addresses and track behaviour; 2026 PCGM-Net addresses policy-conditioned semantic privacy for Wi-Fi CSI. H01 must evaluate adversarial re-identification, sensitive-attribute inference, cross-session linkage and privacy/utility trade-offs; merely omitting face images or names is not a privacy result.
+- **H02 — hazard fusion:** 2024 work already fuses fire imagery and temperature sensors for backdraft forecasting, and later multi-sensor fire-detection systems use flame, temperature, smoke, gas, PIR and thermal sensing. Novelty must focus on explicit sensor-health/fault contradiction, evidence sufficiency and calibrated abstention, not generic multimodal fire detection.
+- **V02 — asynchronous fusion:** 2025 work explicitly studies on-vehicle sensor staleness with timestamp-offset features and stale-data augmentation; 2025 probabilistic multimodal safety monitoring evaluates calibrated uncertainty; a 2026 in-press co-simulation paper links multimodal perception, verification and emergency intervention. V02 must make a distinct contribution beyond timestamp awareness and uncertainty fusion, such as a testable evidence-validity contract and risk-calibrated abstention under compound faults.
+- **V01/M01 — flood depth:** 2025 calibrated camera + LiDAR/DEM street-level flood-depth estimation reports sub-centimetre average error above 5 cm in its evaluated conditions; 2025 work also evaluates multimodal language models on ground-level flood images. Vehicle/rider viewpoint alone is not enough novelty. A defensible distinction must include motion/ego-pose, wheel/rider geometry, near-field road profile, water-surface observability and a separate abstention/safety envelope.
+- **N02 — thermal degradation:** 2026 thermal degradation diagnosis and energy-aware embedded cooling work demonstrate adjacent methods. N02 remains HOLD until fan degradation, airflow obstruction, ambient temperature and workload are separately identifiable from the proposed sensor set and the RC residual is validated against measured hardware.
+
+The literature screen surfaced fewer directly relevant sources for N01 and M02 in this pass. Their prior-art reviews remain incomplete, not cleared. Search terms, databases, date ranges, inclusion/exclusion decisions, screened full texts and patent-family claim charts still need to be recorded for all 12 topics.
+
+### 12.3 Updated evidence decision
+
+The config/dossier source-level checks and 6×12 portfolio consistency checks are positive engineering signals. They do not change the overall decision: **NOT READY FOR Q1 SUBMISSION**. A structural PASS is not an empirical result, novelty clearance, data-rights approval, independent GT audit, real-world validation or a journal quartile designation.
