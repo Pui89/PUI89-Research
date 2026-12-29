@@ -1,0 +1,58 @@
+# PUI89 Full Fast Track Execution Board — 30 December 2026
+
+**Scope:** exactly 12 canonical topics (C01–M02), six products.  
+**Mode:** parallel, zero-cost, CPU-first.  
+**Branch:** `gpt/parallel-12topic-runner-20261230`.  
+**PR:** https://github.com/Pui89/PUI89-Research/pull/446  
+**Evidence rule:** code committed ≠ tests executed; synthetic GT ≠ physical GT; prior-art discovery ≠ novelty clearance.
+
+## 1. Current branch work completed by GPT
+
+- Integrated C01 and S01 observation/latent-GT separation into the all-topic branch, including generator, structural/semantic validators and tests.
+- Added deterministic sequence-group split assignment and a no-cross-split invariant. The current generator still assigns one unique sequence ID per record; therefore this remains record-level isolation, not episode/scene/site/device holdout.
+- Added a holdout gate: at least 30 known test records and at least two classes are required before fitting.
+- Added N02 label routing to the simulator's `degradation_state` class. Residual and fan-energy outputs are diagnostics, not class labels.
+- Revised V02 modality-quality and timestamp-age distributions while retaining asynchronous sensor-quality/latency gating. A fixed-seed contract requires at least 30% known-label coverage; the current branch has not yet been run, so the measured coverage is pending.
+- Added standard-library regression/contract tests and wired the dedicated workflow to execute them before generating the portfolio.
+- Updated the 5-seed baseline report and execution-gap audit to distinguish historical artifact metrics from the newer source state.
+
+## 2. Twelve-topic status and immediate work
+
+| ID | Product | Current branch action | Remaining highest-priority GPT work |
+|---|---|---|---|
+| C01 | Coconut Harvest AI | Noisy camera-feature observations; exact score in audit-only latent GT; baseline eligible | Build image-rendered fruit scenes, cultivar/lighting/viewpoint/occlusion variation, object-level holdouts and taxonomy justification |
+| C02 | Coconut Harvest AI | Calibrated multi-view pinhole observations; known examples positive-only; baseline blocked | Add negative/unobservable/fully occluded cases, camera perturbation, 3D uncertainty and valid localization metrics |
+| S01 | Sentinel | Noisy terrain estimates; exact terrain parameters in audit-only latent GT; baseline eligible | Add mesh/contact/robot gait and payload physics, parameter sources, false-safe analysis |
+| S02 | Sentinel | 256-sample signal decomposition and sensor-fault abstention; baseline eligible | Add paired counterfactual terrain/fault episodes, motor/joint/force channels, time drift, stronger source attribution and unseen-condition holdouts |
+| H01 | AI HOME | Identity-free occupancy toy channels; baseline eligible | Add RF/multipath/room geometry and device-placement variation, privacy/linkability attack tests, utility-risk curves |
+| H02 | AI HOME | Sensor health/age and evidence-availability logic; baseline blocked | Separate hazard truth from observable flags; add physical sensor-response models, correlated faults, nuisance events and calibrated abstention |
+| N01 | AI NOMAD | Event-conditioned inertial/contact features; baseline eligible | Upgrade to multi-axis time sequences, rigid-body trajectories, timestamp jitter and overlapping-event reconstruction |
+| N02 | AI NOMAD | Multi-step lumped RC thermal pilot; classifier target is hidden degradation_state; baseline eligible | Add multi-node thermal network, calibrated component parameters, workload/ambient/fan confounders and identifiability analysis |
+| V01 | AI Global SUV | Noisy road/water scalar measurements; baseline eligible | Add spatial-temporal road/water geometry, camera/radar observation models, pose/calibration/weather degradation and false-safe metrics |
+| V02 | AI Global SUV | Asynchronous quality/latency gates; generator coverage redesigned; baseline eligible subject to holdout gate | Verify current coverage and baseline in CI; add clock drift, sensor-specific corruption, correlated failures, calibration and risk–coverage curves |
+| M01 | Step-Through Scooter | Visibility-dependent rider-view water-depth noise and UNKNOWN conditions; baseline eligible | Add camera pitch/mount, road datum, wheel-path geometry, depth reference and two-wheel mobility hazard envelope |
+| M02 | Step-Through Scooter | Simplified yaw residual with injected sensor faults; baseline blocked | Replace scalar bicycle-like rule with declared roll/yaw/steering/contact dynamics and sourced parameters; add temporal fault discrimination |
+
+## 3. Runner baseline eligibility
+
+- **Eligible for exploratory CPU baselines:** C01, S01, S02, H01, N01, N02, V01, V02, M01.
+- **Blocked by research/data design gates:** C02 (positive-only known labels), H02 (target is a direct rule over exposed hazard flags), M02 (residual directly derivable from exposed yaw/reference inputs and simplified dynamics).
+- Even eligible baselines are synthetic diagnostics only. The minimum 30-known/two-class holdout gate is a floor, not a power analysis.
+
+## 4. Historical execution evidence — do not conflate versions
+
+The successful Actions run #52580785009 generated 72,000 records (12 topics × 1,200 × five seeds) and all five seed-level audits passed. GPT separately computed 60 nearest-centroid fits on that artifact. The artifact SHA-256 is `f88c357cc7f1f4679c2dfe7a3d931a16868eef741333017f574e03bed3d623af`.
+
+Those results predate the current branch's C01/S01/V02 generator changes. They are historical evidence for the earlier source revision, not current-source baseline results. No successful CI run has been observed for the latest commits. The newly added generator contract tests and runner have NOT YET BEEN EXECUTED in CI.
+
+## 5. Portfolio-wide non-code gates
+
+1. File-level rights and commercial-use/AI-training/privacy provenance for every admitted source file.
+2. Full-text review and DOI/metadata verification of closest scientific papers.
+3. Official patent-family, prosecution and claim-by-claim comparison for all 12 topics.
+4. Simulator calibration and parameter provenance; independent GT recomputation.
+5. Object/episode/scene/site/device/route-held-out evaluation, counterfactuals, OOD, calibration, confidence intervals and independent reruns.
+6. Physical validation where the research claim requires hardware evidence.
+7. Manuscripts generated only from the exact tested source/data/result versions.
+
+**Release disposition:** all 12 topics remain G1 NOVELTY HOLD / NOT CLEARED. No Q1-ready, legal clearance, product safety, commercial readiness or physical-validation claim is made.
