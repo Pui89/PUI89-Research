@@ -38,7 +38,7 @@ def table_contract(lines, row_index):
         if first in IDS:
             continue
         if first in {"id", "topic", "topic id", "research topic"}:
-            product_column = len(header_cells) >= 2 and "product" in header_cells[1]
+            product_column = len(header_cells) >= 2 and header_cells[1] in {"product", "product name", "canonical product"}
             title_column = (
                 len(header_cells) >= 3
                 and "canonical" in header_cells[2]
