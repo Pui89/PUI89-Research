@@ -23,7 +23,7 @@ The runner iterates through all 12 topics in one reproducible invocation. Datase
 | Topic | Current branch implementation | Baseline policy |
 |---|---|---|
 | C01 | Source + contract tests added | Eligible for exploratory CPU baseline after noisy camera-feature / audit-only latent-GT separation; procedural features only, no rendered-image validation |
-| C02 | Source + semantic/contract tests | Exploratory baseline enabled for `localization_valid` classification with positive and negative cases; not a 3D regression baseline |
+| C02 | Source + semantic/contract tests | Exploratory `localization_valid` classification plus a deterministic calibrated multi-view triangulation reference reporting held-out XYZ/range/reprojection errors; not a learned or physically validated reconstruction system |
 | S01 | Source + contract tests added | Eligible for exploratory CPU baseline after noisy terrain-estimate / audit-only latent-GT separation; scalar threshold model only, no contact/terrain-mesh validation |
 | S02 | Source + validators | Allowed after structural and semantic validators pass |
 | H01 | Source + validators | Allowed after structural and semantic validators pass |
@@ -43,7 +43,7 @@ The table describes branch source/configuration, not a claim that the current br
 - Nearest-centroid is a transparent, low-compute reference baseline, not a state-of-the-art model and not a product model.
 - The current generators include simplified/procedural pilot models. Passing schema/semantic checks does not establish simulator fidelity, scientific validity, or real-world performance.
 - UNKNOWN records are not converted into negative labels. The runner reports known/unknown counts and evaluates only available known labels.
-- No training is authorized for topics explicitly blocked above. C02's permitted baseline is only localizability classification; do not represent it as 3D reconstruction. Do not bypass gates by editing the runner's allowlist.
+- No training is authorized for topics explicitly blocked above. C02 additionally reports a transparent geometric triangulation reference on held-out synthetic scenes; this is not a learned method, calibrated uncertainty estimate, rendered-object validation, or physical reconstruction claim. Do not bypass gates by editing the runner's allowlist.
 - The outputs are synthetic-only and are not physical ground truth, safety certification, or evidence of product readiness.
 - File-level rights checks, claim-level literature/patent review, independent replication, and physical validation remain separate release gates.
 
