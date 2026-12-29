@@ -8,12 +8,15 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 
-from tools.shared_ai_core.fast_track_coordinator import build_execution_blueprint
-
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.shared_ai_core.fast_track_coordinator import build_execution_blueprint
 DEFAULT_PORTFOLIO = ROOT / "tools" / "shared_ai_core" / "portfolio_12x6.json"
 
 
