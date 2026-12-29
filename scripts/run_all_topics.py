@@ -34,9 +34,9 @@ BLOCKED_TRAINING = {
     "N02": "Thermal residual/energy target is directly derived from exposed observations; physical model fidelity unverified.",
     "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
     "C02": "Current known examples are positive-only localization-valid records; no valid negative class for classification.",
-    "V02": "Five-seed artifact shows only 2.23% mean test-label coverage (about 3.8 known test records per seed); classification metrics are not statistically informative.",
 }
 LABEL_PATHS = {
+    "N02": ("degradation_state",),
     "S02": ("robot_fault_type",),
     "N01": ("event_type",),
     "V01": ("hazard_state",),
@@ -44,7 +44,7 @@ LABEL_PATHS = {
     "M01": ("hazard_state",),
 }
 # For H01 the label is the scalar GT value; the remaining paths address nested GT.
-TRAINABLE = {"C01", "S01", "S02", "H01", "N01", "V01", "V02", "M01"}
+TRAINABLE = {"C01", "S01", "S02", "H01", "N01", "N02", "V01", "V02", "M01"}
 
 def nested_get(obj: Any, path: tuple[str, ...]) -> Any:
     for part in path:
