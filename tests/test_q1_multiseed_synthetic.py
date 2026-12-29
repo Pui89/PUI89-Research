@@ -3,10 +3,15 @@ from __future__ import annotations
 
 import unittest
 
-from research_tools.run_q1_multiseed_synthetic import allocate_workers
+from research_tools.run_q1_multiseed_synthetic import allocate_workers, build_parser
 
 
 class MultiSeedSchedulingTests(unittest.TestCase):
+    def test_synthetic_baseline_requires_explicit_opt_in(self):
+        self.assertFalse(build_parser().parse_args([]).authorize_synthetic_baseline)
+        self.assertTrue(build_parser().parse_args(["--authorize-synthetic-baseline"]).authorize_synthetic_baseline)
+        self.assertFalse(build_parser().parse_args(["--skip-synthetic-baseline"]).authorize_synthetic_baseline)
+
     def test_worker_budget_is_never_oversubscribed(self):
         allocation = allocate_workers(12, 5)
         self.assertEqual(allocation, [3, 3, 2, 2, 2])
