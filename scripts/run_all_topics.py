@@ -81,10 +81,22 @@ def flatten_inputs(value: Any, prefix: str = "") -> dict[str, Any]:
         out[prefix] = value
     return out
 
-def split_name(record_id: str, seed: int) -> str:
-    digest = hashlib.sha256(f"{seed}:{record_id}".encode()).digest()
+def split_name(group_id: str, seed: int) -> str:
+    digest = hashlib.sha256(f"{seed}:{group_id}".encode()).digest()
     bucket = int.from_bytes(digest[:4], "big") % 100
     return "train" if bucket < 70 else ("validation" if bucket < 85 else "test")
+
+
+def assign_group_splits(rows: list[dict[str, Any]], seed: int) -> dict[str, str]:
+    """Assign every record in a sequence/session group to exactly one split."""
+    group_splits: dict[str, str] = {}
+    record_splits: dict[str, str] = {}
+    for row in rows:
+        record_id = str(row["record_id"])
+        group_id = str(row.get("sequence_id") or record_id)
+        group_splits.setdefault(group_id, split_name(group_id, seed))
+        record_splits[record_id] = group_splits[group_id]
+    return record_splits
 
 def fit_encoder(train_rows: list[dict[str, Any]]) -> tuple[list[str], dict[str, Any]]:
     flattened = [flatten_inputs(row["inputs"]) for row in train_rows]
@@ -221,12 +233,15 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         return result
 
     labelled = [r for r in rows if label_for(topic, r) is not None]
-    split = {r["record_id"]: split_name(r["record_id"], args.seed) for r in labelled}
+    split = assign_group_splits(labelled, args.seed)
     train_rows = [r for r in labelled if split[r["record_id"]] == "train"]
     val_rows = [r for r in labelled if split[r["record_id"]] == "validation"]
     test_rows = [r for r in labelled if split[r["record_id"]] == "test"]
-    if len({r["record_id"] for r in train_rows} & {r["record_id"] for r in test_rows}):
-        result["training"] = {"status": "BLOCKED_SPLIT_LEAKAGE"}
+    train_groups = {str(r.get("sequence_id") or r["record_id"]) for r in train_rows}
+    val_groups = {str(r.get("sequence_id") or r["record_id"]) for r in val_rows}
+    test_groups = {str(r.get("sequence_id") or r["record_id"]) for r in test_rows}
+    if (train_groups & val_groups) or (train_groups & test_groups) or (val_groups & test_groups):
+        result["training"] = {"status": "BLOCKED_GROUP_SPLIT_LEAKAGE"}
         return result
     model = train_centroid(train_rows, topic, args.seed)
     result["training"] = {k: v for k, v in model.items() if k not in {"feature_keys", "encoder", "centroids"}}
@@ -236,8 +251,8 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         "validation": score(model, val_rows, topic),
         "test": score(model, test_rows, topic),
         "split_counts": {"train": len(train_rows), "validation": len(val_rows), "test": len(test_rows)},
-        "split_method": "sha256_record_id_70_15_15",
-        "warning": "Synthetic random-record split only; not scene/object/site/route holdout and not independent physical validation.",
+        "split_method": "sha256_sequence_id_group_70_15_15",
+        "warning": "Synthetic sequence-group split; generated sequence IDs may be one-record groups and this is not scene/object/site/route/device holdout or independent physical validation.",
     }
     model_export = {
         "topic": topic,
