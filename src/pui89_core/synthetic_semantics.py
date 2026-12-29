@@ -41,6 +41,7 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         errors.append("known_unknown_value_contract_violation")
 
     forbidden_inputs = {
+        "C01": {"appearance_score", "appearance_group"},
         "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
         "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2", "terrain_component_mps2",
                 "robot_anomaly_component_mps2", "sensor_noise_component_mps2", "terrain_event_indices",
@@ -57,15 +58,19 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         errors.append(f"{code}_simulator_oracle_input_leakage")
 
     if code == "C01":
-        score = x.get("appearance_score")
+        latent = gt.get("simulator_latent_truth_audit_only")
+        score = latent.get("appearance_score") if isinstance(latent, dict) else None
         if not isinstance(score, (int, float)) or not 0 <= score <= 1:
-            errors.append("C01_appearance_score_out_of_range")
+            errors.append("C01_missing_or_invalid_audit_only_appearance_score")
         elif gt["status"] == "KNOWN":
             expected = "appearance_group_" + str(1 + sum(score >= t for t in (.25,.5,.75)))
             if gt.get("value") != expected:
                 errors.append("C01_appearance_group_rule_mismatch")
         elif min(abs(score-t) for t in (.25,.5,.75)) >= .013:
             errors.append("C01_unknown_not_near_declared_decision_boundary")
+        for key in ("visible_hue_deg", "saturation", "brightness", "surface_texture_index"):
+            if not isinstance(x.get(key), (int, float)):
+                errors.append("C01_missing_camera_feature_observation")
 
     elif code == "C02":
         mask = x.get("occlusion_mask", [])
