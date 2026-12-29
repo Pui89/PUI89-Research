@@ -163,3 +163,9 @@ The supplement consolidates topic-by-topic scope boundaries, methods requirement
 - [English targeted audit](PUI89_PRELIMINARY_LITERATURE_AND_PATENT_COLLISION_AUDIT_ALL12_20261229.md)
 
 This public-source targeted screen records direct/adjacent literature and patent leads, narrowing decisions and unresolved novelty holds for all 12 canonical topics. It is not a systematic review, FTO opinion or novelty clearance.
+
+## Ground-truth independence and pipeline static audit — 29 December 2026
+
+- [Ground-Truth Independence and Pipeline Static Audit](PUI89_GROUND_TRUTH_INDEPENDENCE_AND_PIPELINE_STATIC_AUDIT_20261229.md)
+
+This source inspection distinguishes deterministic synthetic-label consistency from independent GT, documents topic-level measurement gaps, and records that pytest, validators and experiments were inspected but not executed.
