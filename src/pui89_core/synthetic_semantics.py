@@ -75,15 +75,22 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                 errors.append("C01_missing_camera_feature_observation")
 
     elif code == "C02":
-        mask = x.get("occlusion_mask", [])
-        visible = sum(v is False for v in mask) if isinstance(mask, list) else -1
+        detections = x.get("projected_pixels", [])
+        visible = len(detections) if isinstance(detections, list) else -1
         if visible != x.get("visible_views"):
-            errors.append("C02_visible_view_count_mismatch")
-        if gt["status"] == "KNOWN":
-            if visible < 2 or not x.get("target_geometry_known") or not x.get("camera_calibration_known"):
-                errors.append("C02_known_target_without_geometry_and_multiview_visibility")
-            if not isinstance(gt.get("value"), dict) or gt["value"].get("localization_valid") is not True:
-                errors.append("C02_known_localization_flag_invalid")
+            errors.append("C02_visible_detection_count_mismatch")
+        if "occlusion_mask" in x or "target_geometry_known" in x:
+            errors.append("C02_visibility_or_geometry_oracle_exposed")
+        value = gt.get("value") or {}
+        xyz = value.get("center_camera_m")
+        if gt["status"] != "KNOWN" or not isinstance(xyz, list) or len(xyz) != 3 or xyz[2] <= 0:
+            errors.append("C02_simulator_geometry_ground_truth_missing")
+        if not isinstance(value.get("localization_valid"), bool):
+            errors.append("C02_localization_validity_label_missing")
+        if value.get("localization_valid") and (visible < 2 or not isinstance(value.get("reprojection_error_px"), (int, float)) or value["reprojection_error_px"] > 1.0):
+            errors.append("C02_valid_localization_without_multiview_evidence")
+        if not x.get("camera_calibration_known"):
+            errors.append("C02_camera_calibration_must_be_declared")
 
     elif code == "S01":
         latent = gt.get("simulator_latent_truth_audit_only")
@@ -144,13 +151,27 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("H01_invalid_occupancy_label")
 
     elif code == "H02":
+        names = ("water", "smoke", "temperature", "electrical", "humidity")
         faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
-        usable = sum(not faults.get(k, True) and ages.get(k, float("inf")) <= 1000 for k in
-                     ("water","smoke","temperature","electrical","humidity"))
+        usable = sum(not faults.get(k, True) and ages.get(k, float("inf")) <= 1000 for k in names)
         if usable != x.get("usable_sensor_count"):
             errors.append("H02_usable_sensor_count_mismatch")
         if (gt["status"] == "KNOWN") != (usable >= 3):
             errors.append("H02_evidence_threshold_contract_mismatch")
+        readings = x.get("sensor_readings", {})
+        required_readings = {"water_level_mm", "smoke_ppm", "temperature_c", "electrical_current_a", "humidity_pct"}
+        if not required_readings.issubset(readings):
+            errors.append("H02_noisy_physical_sensor_readings_missing")
+        if "observed_hazard_flags" in x or "cross_sensor_conflict" in x:
+            errors.append("H02_thresholded_hazard_or_conflict_oracle_exposed")
+        latent = gt.get("simulator_latent_truth_audit_only", {})
+        hazard = (latent.get("water_leak") is True or latent.get("smoke_level", 0) > .25
+                  or latent.get("temperature_c", 0) > 55
+                  or latent.get("electrical_current_a", 0) > 18
+                  or latent.get("humidity_pct", 0) > 85)
+        expected = "hazard_supported" if hazard else "no_hazard_supported"
+        if gt["status"] == "KNOWN" and gt.get("value") != expected:
+            errors.append("H02_ground_truth_not_independent_latent_hazard_state")
 
     elif code == "N01":
         event = (gt.get("value") or {}).get("event_type")
