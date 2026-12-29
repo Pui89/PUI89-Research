@@ -329,7 +329,7 @@
       "title": "Luggage Handling-Event Reconstruction from Multimodal Sensor Data",
       "question": "Can time-aligned inertial/contact telemetry reconstruct handling events and quantify impact exposure across payload and orientation changes?",
       "unit": "handling episode × event × payload/orientation condition",
-      "novelty": "Sequence-level reconstruction of handling-event type and event boundaries from time-aligned motion/contact evidence, with explicit UNKNOWN when event identity or impact exposure is not observable; not wheel-slip estimation.",
+      "novelty": "Sequence-level reconstruction of handling-event type and event boundaries from time-aligned motion/contact evidence, with explicit UNKNOWN when event identity or impact exposure is not observable; not traction-state estimation.",
       "gt": "Rigid-body pose/velocity/acceleration, contact events/impulses, sensor transforms and deterministic event rules.",
       "baseline": [
         "Threshold/state-machine event detector",
@@ -360,7 +360,7 @@
         "overlapping transitions"
       ],
       "independent": "Independently coded rigid-body kinematic reconstruction and contact-impulse integration with analytic limiting-case checks; the reference implementation must not import target-generation functions from the primary generator. Later physical references require calibrated independent motion/contact instruments.",
-      "reviewer": "Keep event reconstruction as the primary task; wheel slip is not the N01 endpoint. Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage ground truth.",
+      "reviewer": "Keep event reconstruction as the primary task. Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage ground truth.",
       "synthetic_data": "Rigid-body luggage simulation with lift, tilt, pull/roll, set-down, drop/impact and handling transitions; vary payload, centre of mass, orientation, surface and sensor placement.",
       "protocol_boundary": "Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage GT.",
       "protocol_reference": "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md",
