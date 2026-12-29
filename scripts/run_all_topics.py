@@ -38,7 +38,6 @@ BLOCKED_TRAINING = {
 }
 LABEL_PATHS = {
     "S02": ("robot_fault_type",),
-    "H01": ("value",),
     "N01": ("event_type",),
     "V01": ("hazard_state",),
     "V02": ("risk_state",),
