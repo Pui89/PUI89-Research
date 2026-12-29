@@ -14,7 +14,7 @@ research:
   question: "Can the system distinguish supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities?"
   null_hypothesis: "Fault-aware evidence fusion does not improve hazard-state discrimination or UNKNOWN decisions over per-sensor threshold and rule-fusion baselines."
   alternative_hypothesis: "It improves hazard-state discrimination and correctly abstains under predefined fault/conflict conditions relative to the strongest fair baseline."
-  primary_endpoint: "TBD — freeze before test evaluation"
+  primary_endpoint: "False-safe-go rate among hazard-positive home-event episodes at a predeclared supported-evidence coverage; UNKNOWN/ABSTAIN is never a safe decision"
   practical_significance_threshold: "TBD — justify before test evaluation"
   scope_boundary: "Not a substitute for certified safety detectors or emergency response systems."
 data:
@@ -28,6 +28,7 @@ data:
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Simulator hazard/event state, physical-source parameters, deterministic sensor response and injected fault states."
+    independent_reference: "Independent hazard-source/propagation and sensor-response oracle implemented separately from the primary generator; hold out event/fault combinations and verify hazard, no-hazard and insufficient-evidence states separately."
     method_revision: "TBD"
     human_annotation: false
     manual_label_correction: false
@@ -41,7 +42,7 @@ data:
     privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
-  group_key: "home-scene layout × event episode × sensor-fault seed; correlated time windows remain grouped."
+  group_key: "home-scene layout × home hazard episode × sensor-fault scenario; correlated time windows remain grouped."
   train_fraction: "TBD"
   validation_fraction: "TBD"
   test_fraction: "TBD"
@@ -67,6 +68,7 @@ baselines:
     status: "CANDIDATE_NOT_RUN"
 evaluation:
   metrics:
+    - "False-safe-go rate among hazard-positive episodes at fixed supported-evidence coverage (primary)"
     - "Hazard precision/recall"
     - "false alarms"
     - "detection delay"
