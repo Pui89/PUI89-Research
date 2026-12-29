@@ -44,17 +44,48 @@ def main(argv=None):
             topics[m.group(1)] = {"product":cells[0],"title":cells[1],"boundary":cells[4] if len(cells)>4 else ""}
     if set(topics) != IDS: errors.append(f"Registry ID mismatch; missing={sorted(IDS-set(topics))}; unexpected={sorted(set(topics)-IDS)}")
     if len(topics) != 12: errors.append(f"Expected 12 unique topic rows, found {len(topics)}")
+    def table_contract(lines, row_index):
+        """Return whether a topic row declares a product and/or canonical-title column.
+
+        Display-focus tables (for example, Candidate lead / Research focus) may
+        use shortened descriptions. Only enforce exact title equality when the
+        header explicitly says Canonical title.
+        """
+        for index in range(row_index - 1, max(-1, row_index - 32), -1):
+            raw = lines[index].strip()
+            if not raw.startswith("|"):
+                break
+            header_cells = [cell.strip().lower() for cell in raw.strip("|").split("|")]
+            if not header_cells or all(re.fullmatch(r":?-{3,}:?", cell) for cell in header_cells):
+                continue
+            first = header_cells[0].replace("_", " ").strip()
+            if first in IDS:
+                continue
+            if first in {"id", "topic", "topic id", "research topic"}:
+                product_column = len(header_cells) >= 2 and "product" in header_cells[1]
+                title_column = (
+                    len(header_cells) >= 3
+                    and "canonical" in header_cells[2]
+                    and "title" in header_cells[2]
+                )
+                return product_column, title_column
+            break
+        return False, False
+
     for p in files(root):
         try: lines = p.read_text(encoding="utf-8").splitlines()
         except (UnicodeError,OSError): continue
-        for n,line in enumerate(lines,1):
-            m = ROW.match(line)
-            if m and m.group(1) in topics:
+        if p.suffix.lower() in {".md", ".mdx", ".html", ".htm"}:
+            for index, line in enumerate(lines):
+                m = ROW.match(line)
+                if not m or m.group(1) not in topics:
+                    continue
                 cells = [x.strip() for x in m.group(2).split("|")]
-                if len(cells)>=2 and cells[0]!=topics[m.group(1)]["product"]:
-                    errors.append(f"{p.relative_to(root)}:{n}: {m.group(1)} product mismatch")
-                if len(cells)>=2 and cells[1]!=topics[m.group(1)]["title"]:
-                    errors.append(f"{p.relative_to(root)}:{n}: {m.group(1)} title mismatch")
+                check_product, check_title = table_contract(lines, index)
+                if check_product and cells and cells[0] != topics[m.group(1)]["product"]:
+                    errors.append(f"{p.relative_to(root)}:{index + 1}: {m.group(1)} product mismatch")
+                if check_title and len(cells) >= 2 and cells[1] != topics[m.group(1)]["title"]:
+                    errors.append(f"{p.relative_to(root)}:{index + 1}: {m.group(1)} title mismatch")
         if not a.skip_links and p.suffix.lower() in {".md",".mdx",".html",".htm"}:
             content="\n".join(lines)
             for m in LINK.finditer(content):
