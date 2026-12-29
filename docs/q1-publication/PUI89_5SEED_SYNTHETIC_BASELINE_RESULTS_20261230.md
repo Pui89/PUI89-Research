@@ -67,3 +67,15 @@ Mean and population standard deviation across the five independent generator see
 - Complete file-level rights, claim-level literature/patent review, independent GT and physical validation.
 
 **Decision:** The five-seed synthetic generator/audit pipeline passed, and 60 exploratory classical baseline runs were computed by GPT. This is not deep-learning training, Q1 novelty clearance, scientific validation, physical validation, product safety evidence, or publication readiness. All 12 topics remain research candidates; G1 remains HOLD.
+
+
+## 7. Fast Track source remediation after the reported baseline
+
+The all-topic runner branch now incorporates the C01 and S01 observation/latent-GT separation proposed in PRs #445 and #444:
+
+- C01: exact `appearance_score` and latent material parameters are retained only under `ground_truth.simulator_latent_truth_audit_only`; inputs contain noisy camera-feature observations.
+- S01: exact terrain properties are retained only under `ground_truth.simulator_latent_truth_audit_only`; inputs contain noisy terrain estimates.
+- Structural and semantic validators now reject those latent values appearing in model inputs; generator regression tests check the separation.
+- C01/S01 are therefore eligible for exploratory CPU baselines in the runner branch. This does not validate rendered vision, terrain contact physics, or physical performance.
+
+The source, test and guide files were read back after commit. These latest changes have not yet been run in CI; do not treat the regression tests as passed. V02 remains blocked for low known-label coverage; C02 remains blocked for positive-only labels.
