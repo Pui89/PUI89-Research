@@ -88,7 +88,7 @@ def parse_json_stdout(stage: dict[str, Any]) -> dict[str, Any] | None:
         return None
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("runs/pui89_q1_portfolio"))
     parser.add_argument("--count", type=int, default=1200, help="records per topic per seed")
@@ -98,8 +98,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workstream-workers", type=int, default=72)
     parser.add_argument("--timeout", type=int, default=3600)
     parser.add_argument("--plan-only", action="store_true")
-    parser.add_argument("--authorize-synthetic-baseline", action="store_true", default=True, help="run classical baselines on synthetic-only data (default)")
-    parser.add_argument("--skip-synthetic-baseline", dest="authorize_synthetic_baseline", action="store_false", help="generate and audit synthetic data without fitting classical baselines")
+    baseline = parser.add_mutually_exclusive_group()
+    baseline.add_argument("--authorize-synthetic-baseline", dest="authorize_synthetic_baseline",
+                          action="store_true",
+                          help="explicitly authorize classical baseline fitting on SYNTHETIC_ONLY data")
+    baseline.add_argument("--skip-synthetic-baseline", dest="authorize_synthetic_baseline",
+                          action="store_false",
+                          help="generate and audit synthetic data without fitting classical baselines")
+    parser.set_defaults(authorize_synthetic_baseline=False)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
     if args.count < 120 or args.workers < 1 or args.workstream_workers < 1 or args.workstream_workers > 72 or args.timeout < 1:
         parser.error("count >=120, workers >=1, workstream-workers 1-72 and timeout >=1 required")
