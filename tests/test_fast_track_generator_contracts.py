@@ -1,0 +1,83 @@
+"""Standard-library contract tests for the current fast-track synthetic generators."""
+import hashlib
+import unittest
+
+from pui89_core.synthetic_semantics import validate_semantic_records
+from pui89_core.topic_generators import (
+    TOPIC_PRODUCTS, build_manifest, canonical_jsonl,
+    generate_topic_records, validate_topic_records,
+)
+
+
+class FastTrackGeneratorContracts(unittest.TestCase):
+    def test_all_12_topics_pass_structural_and_semantic_contracts(self):
+        for topic in TOPIC_PRODUCTS:
+            with self.subTest(topic=topic):
+                rows = generate_topic_records(topic, 120, 20261230)
+                self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+                self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+                self.assertTrue(all(r["data_class"] == "SYNTHETIC" for r in rows))
+                self.assertTrue(all(
+                    r["ground_truth"]["value"] is None
+                    for r in rows if r["ground_truth"]["status"] == "UNKNOWN"
+                ))
+                manifest = build_manifest(rows)
+                self.assertEqual(
+                    manifest["sha256_jsonl"],
+                    hashlib.sha256(canonical_jsonl(rows)).hexdigest(),
+                )
+
+    def test_c01_observations_do_not_expose_appearance_oracle(self):
+        rows = generate_topic_records("C01", 500, 20261230)
+        for row in rows:
+            self.assertNotIn("appearance_score", row["inputs"])
+            self.assertIn(
+                "appearance_score",
+                row["ground_truth"]["simulator_latent_truth_audit_only"],
+            )
+
+    def test_s01_observations_do_not_expose_exact_terrain_truth(self):
+        rows = generate_topic_records("S01", 500, 20261230)
+        forbidden = {
+            "slope_true_deg", "roughness_true_index", "step_height_true_m",
+            "footprint_clearance_true_m", "surface_friction_true",
+        }
+        for row in rows:
+            self.assertTrue(forbidden.isdisjoint(row["inputs"]))
+            self.assertTrue(
+                forbidden.issubset(row["ground_truth"]["simulator_latent_truth_audit_only"])
+            )
+
+    def test_n02_classification_target_is_degradation_state(self):
+        rows = generate_topic_records("N02", 500, 20261230)
+        allowed = {
+            "healthy", "heatsink_resistance_increase",
+            "fan_efficiency_loss", "airflow_obstruction",
+        }
+        for row in rows:
+            gt = row["ground_truth"]
+            if gt["status"] == "KNOWN":
+                self.assertIn(gt["value"]["degradation_state"], allowed)
+            else:
+                self.assertIsNone(gt["value"])
+
+    def test_v02_has_usable_known_label_coverage_and_still_abstains(self):
+        rows = generate_topic_records("V02", 1200, 20261230)
+        known_rate = sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) / len(rows)
+        self.assertGreaterEqual(known_rate, 0.30)
+        self.assertLess(known_rate, 1.0)
+        for row in rows:
+            x, gt = row["inputs"], row["ground_truth"]
+            usable = sum(
+                x["modality_quality"][name] >= 0.5
+                and x["sensor_timestamp_age_s"][name] <= 0.2
+                for name in x["modality_quality"]
+            )
+            self.assertEqual(usable, x["usable_modality_count"])
+            if gt["status"] == "UNKNOWN":
+                self.assertIsNone(gt["value"])
+                self.assertTrue(usable < 3 or x["estimate_spread"] > 0.2)
+
+
+if __name__ == "__main__":
+    unittest.main()
