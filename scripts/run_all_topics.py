@@ -30,11 +30,9 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # C01/S01 now use noisy observations and audit-only latent truth on this branch;
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
-    "H02": "Evidence label is a direct rule over exposed hazard flags; not an independent physical GT.",
     "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
-    "C02": "Current known examples are positive-only localization-valid records; no valid negative class for classification.",
 }
-LABEL_PATHS = {
+LABEL_PATHS = {\n    "C02": ("localization_valid",),
     "N02": ("degradation_state",),
     "S02": ("robot_fault_type",),
     "N01": ("event_type",),
@@ -43,7 +41,7 @@ LABEL_PATHS = {
     "M01": ("hazard_state",),
 }
 # For H01 the label is the scalar GT value; the remaining paths address nested GT.
-TRAINABLE = {"C01", "S01", "S02", "H01", "N01", "N02", "V01", "V02", "M01"}
+TRAINABLE = {"C01", "C02", "S01", "S02", "H01", "H02", "N01", "N02", "V01", "V02", "M01"}
 
 def nested_get(obj: Any, path: tuple[str, ...]) -> Any:
     for part in path:
