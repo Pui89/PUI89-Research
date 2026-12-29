@@ -1,3 +1,7 @@
+> **SUPERSEDED / HISTORICAL — 29 December 2026.** V4 was authored against the retired C01/C02, S01/S02, H01/H02, N01/N02, V01/V02 and M01/M02 taxonomy. Do not reuse its topic-specific novelty claims, hypotheses or scope mappings as active P01–P12 evidence. Retain only generic evaluation concepts after topic-by-topic review against the current P01–P12 registry.
+
+---
+
 # PUI89 Research Novelty Framework V4
 **Date:** 17 December 2026  
 **Portfolio:** 6 products × 2 topics = 12 research topics  
