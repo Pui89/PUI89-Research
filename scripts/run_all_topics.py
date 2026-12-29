@@ -32,7 +32,8 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 BLOCKED_TRAINING = {
     "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
 }
-LABEL_PATHS = {\n    "C02": ("localization_valid",),
+LABEL_PATHS = {
+    "C02": ("localization_valid",),
     "N02": ("degradation_state",),
     "S02": ("robot_fault_type",),
     "N01": ("event_type",),
