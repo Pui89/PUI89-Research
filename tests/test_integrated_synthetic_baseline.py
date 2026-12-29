@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -71,6 +72,9 @@ def test_baseline_rejects_forbidden_label_provenance(tmp_path):
     rows[0]["ground_truth"]["ai_prediction_used_as_ground_truth"] = True
     path.write_text("".join(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n"
                             for row in rows), encoding="utf-8")
+    manifest["topics"]["C01"]["sha256_jsonl"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (data / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n",
+                                        encoding="utf-8")
     result = run(BASELINE, "--dataset-dir", data,
                  "--output", tmp_path / "report.json",
                  "--authorize-synthetic-baseline")
