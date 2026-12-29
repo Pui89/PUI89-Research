@@ -3,6 +3,7 @@ import hashlib
 import unittest
 
 from pui89_core.synthetic_semantics import validate_semantic_records
+from pui89_core.c02_geometry import evaluate_c02_geometry, triangulate_multiview
 from pui89_core.topic_generators import (
     TOPIC_PRODUCTS, build_manifest, canonical_jsonl,
     generate_topic_records, validate_topic_records,
@@ -89,6 +90,19 @@ class FastTrackGeneratorContracts(unittest.TestCase):
             self.assertNotIn("observed_hazard_flags", row["inputs"])
             self.assertNotIn("cross_sensor_conflict", row["inputs"])
             self.assertIn("simulator_latent_truth_audit_only", row["ground_truth"])
+
+    def test_c02_multiview_triangulation_recovers_synthetic_geometry(self):
+        rows = generate_topic_records("C02", 1200, 20261230)
+        valid = [r for r in rows if r["ground_truth"]["value"]["localization_valid"]]
+        self.assertTrue(valid)
+        estimate = triangulate_multiview(valid[0]["inputs"])
+        self.assertIsNotNone(estimate)
+        self.assertGreater(estimate["z_m"], 0)
+        metrics = evaluate_c02_geometry(rows)
+        self.assertGreater(metrics["valid_3d_scenes_scored"], 0)
+        self.assertIsNotNone(metrics["xyz_rmse_m"])
+        self.assertIsNotNone(metrics["range_mae_m"])
+        self.assertGreater(metrics["invalid_localization_scenes"], 0)
 
 
 if __name__ == "__main__":
