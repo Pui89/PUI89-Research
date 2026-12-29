@@ -165,8 +165,10 @@ def _scenario(c,r):
  if c=="V02":
   names=("camera","radar","wheel_speed","imu")
   latent_hazard=r.random()
-  quality={n:_r(r.random()) for n in names}
-  timestamps={n:_r(r.uniform(0,.5),4) for n in names}
+  # Keep meaningful asynchronous latency and quality variation while ensuring
+  # enough aligned observations exist to evaluate selective risk/abstention.
+  quality={n:_r(r.uniform(.35,1.0)) for n in names}
+  timestamps={n:_r(r.uniform(0,.3),4) for n in names}
   estimates={n:_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.06))),4) for n in names}
   usable=[estimates[n] for n in names if quality[n]>=.5 and timestamps[n]<=.2]
   spread=max(usable)-min(usable) if len(usable)>=2 else None
