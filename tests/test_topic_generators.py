@@ -209,14 +209,23 @@ def test_M02_fault_aware_two_wheel_stability_has_no_simulator_oracle_inputs():
             }
 
 
-def test_S01_robot_conditioned_traversability_uses_declared_limits():
+def test_S01_robot_conditioned_traversability_uses_latent_truth_not_input_oracle():
     for row in _rows("S01", 500, 20261220):
         x, gt = row["inputs"], row["ground_truth"]
+        latent = gt["simulator_latent_truth_audit_only"]
+        assert not {"slope_true_deg", "roughness_true_index", "step_height_true_m",
+                    "footprint_clearance_true_m", "surface_friction_true"}.intersection(x)
+        assert {"slope_estimate_deg", "roughness_estimate_index", "step_height_estimate_m",
+                "footprint_clearance_estimate_m", "friction_estimate"}.issubset(x)
+        expected = (latent["slope_true_deg"] <= 25 and
+                    latent["roughness_true_index"] <= .55 and
+                    latent["step_height_true_m"] <= .18 and
+                    latent["footprint_clearance_true_m"] >= .18 and
+                    latent["surface_friction_true"] >= .35)
         if gt["status"] == "KNOWN":
-            expected = (x["slope_deg"] <= 25 and x["roughness_index"] <= .55 and
-                        x["step_height_m"] <= .18 and x["footprint_clearance_m"] >= .18 and
-                        x["friction_coefficient"] >= .35)
             assert gt["value"] == ("traversable" if expected else "non_traversable")
+        else:
+            assert gt["value"] is None
 
 
 def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
