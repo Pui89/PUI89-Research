@@ -3,7 +3,7 @@
 schema_version: "1.0"
 topic:
   id: "N01"
-  product: "AI NOMAD"
+  product: "AI-Mobile-Assistant-Robot"
   canonical_title: "Luggage Handling-Event Reconstruction from Multimodal Sensor Data"
   registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
   protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
@@ -12,9 +12,9 @@ topic:
   novelty_status: "NOT_YET_CLEARED"
 research:
   question: "Can time-aligned inertial/contact telemetry reconstruct handling events and quantify impact exposure across payload and orientation changes?"
-  null_hypothesis: "Time-aligned multimodal features do not improve event reconstruction or impulse estimation over threshold/state-machine baselines."
-  alternative_hypothesis: "They improve event reconstruction or impulse estimation on held-out payload/orientation/surface groups without degrading uncertainty and abstention."
-  primary_endpoint: "TBD — freeze before test evaluation"
+  null_hypothesis: "Time-aligned multimodal features do not improve event-level reconstruction over threshold/state-machine baselines."
+  alternative_hypothesis: "They improve event-level reconstruction on held-out payload/orientation/surface groups without degrading uncertainty and abstention."
+  primary_endpoint: "Event-level macro-F1 at a predeclared supported-evidence coverage on held-out payload/orientation/surface groups"
   practical_significance_threshold: "TBD — justify before test evaluation"
   scope_boundary: "Impact exposure is not proof of physical damage; damage diagnosis requires independent physical damage GT."
 data:
@@ -26,6 +26,7 @@ data:
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Rigid-body pose/velocity/acceleration, contact events/impulses, sensor transforms and deterministic event rules."
+    independent_reference: "Separately coded rigid-body kinematic reconstruction and contact-impulse integration with analytic limiting-case checks; no reuse of primary-generator target functions."
     method_revision: "TBD"
     human_annotation: false
     manual_label_correction: false
