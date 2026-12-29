@@ -1,64 +1,55 @@
 # PUI89 Research Topic Naming and Scope Lock Policy
 
-**Effective date:** 19 December 2026  
-**Status:** REQUIRED GOVERNANCE CONTROL  
-**Authority:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`
+**Effective date:** 29 December 2026  
+**Status:** REQUIRED GOVERNANCE CONTROL — P01–P12  
+**Authority:** [PUI89 Canonical 12-Topic Research Registry v2.0](PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md), based on the 23 December 2026 Implementation Pack and confirmed by Founder on 29 December 2026.
 
 ## 1. Single source of truth
 
-The Canonical 12-Topic Registry is the only authority for research-topic IDs, product ownership, canonical titles, research scope, automatic ground-truth sources and explicit boundaries. Every README, website page, protocol, dataset manifest, simulator, model card, experiment, report, manuscript and generated artifact must follow that registry.
+The P01–P12 Canonical Registry is the only active authority for research-topic IDs, product ownership, canonical working titles, research scope, automatic ground-truth sources, evaluation direction and explicit non-claims.
 
-The portfolio contains exactly 12 topic IDs across six products:
+The former C01/C02, S01/S02, H01/H02, N01/N02, V01/V02 and M01/M02 taxonomy is superseded and historical. Do not use those IDs as active research identifiers. Do not silently map an old topic to a P01–P12 topic based on similar wording; use the complete scope in the current registry.
 
-| ID | Canonical title |
-|---|---|
-| C01 | Automatic Coconut Appearance-Group Classification under Visual Variations |
-| C02 | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction |
-| S01 | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation |
-| S02 | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
-| H01 | Privacy-Preserving Identity-Free Occupancy Estimation |
-| H02 | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
-| N01 | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
-| N02 | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
-| V01 | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
-| V02 | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
-| M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
-| M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults |
+## 2. Active identifiers
 
-## 2. Mandatory rules for all future development
+| ID | Product | Canonical working title |
+|---|---|---|
+| P01 | Coconut Harvest AI | Automatic Coconut Appearance-Stage Classification |
+| P02 | Coconut Harvest AI | 3D Localization and Harvest Readiness |
+| P03 | AI HOME | Privacy-Aware Indoor Multimodal Perception |
+| P04 | AI HOME | Privacy-Preserving Edge Intelligence |
+| P05 | PUI89 Sentinel | Open-Set Terrain and Anomaly Perception |
+| P06 | PUI89 Sentinel | Adaptive Quadruped Mobility |
+| P07 | AI NOMAD | Human-Aware Navigation |
+| P08 | AI NOMAD | Wheel–Terrain Interaction |
+| P09 | PUI89 AI Global SUV | Temporal Road-Hazard World Modeling |
+| P10 | PUI89 AI Global SUV | ECHO-Safe Intelligence |
+| P11 | AI Step-Through Scooter | Flood-Hazard and Water-Depth Estimation |
+| P12 | AI Step-Through Scooter | Action-Conditioned Two-Wheeler World Models |
 
-1. Use the exact topic ID and canonical title from the registry in every new research artifact.
-2. Do not create aliases, alternate titles, informal replacement names or parallel topic identities.
-3. Do not infer a topic title from a folder name, old branch, issue, pull request, model name, simulator name or previous conversation.
-4. If a title, scope or ID is missing or inconsistent, stop the affected work and resolve it against the registry before creating code, data, experiments or manuscripts.
-5. Do not silently change an ID, product mapping, research question, ground-truth source or scope boundary.
-6. A topic-scope change requires explicit Founder approval, a reviewed registry change and synchronized updates to all dependent artifacts before it becomes current.
-7. New documents must link to this registry and must not reproduce retired or competing topic identities.
-8. Historical Git commits are not current specifications. Never copy research scope from a historical commit when the current registry differs.
-9. Dataset manifests, simulator output, code constants, tests and reports must carry the canonical topic ID. Where a title is stored, it must match the registry exactly.
-10. When evidence is insufficient, record UNKNOWN or NOT YET VERIFIED; do not invent a title, scope or completion status.
+Use the exact full canonical working title from the registry in formal artifacts. The shortened titles in this table are display labels only.
 
-## 3. N02-specific control
+## 3. Mandatory preflight
 
-N02 is the thermal-model-residual and energy-aware cooling-control topic stated in the registry. Its status is PROPOSED / DOCUMENTED and Novelty HOLD. No novelty clearance, implementation, training, testing, experiment or physical validation is implied. Any N02 work must remain within the registry's declared thermal envelope, automatic-GT rules and explicit boundary.
+Before creating or modifying any topic-related artifact, verify:
+- P01–P12 ID and product ownership against the registry.
+- Exact canonical title where a title is stored.
+- Research focus, automatic GT, evaluation direction and explicit non-claims.
+- Dataset, simulator, model, experiment and manuscript identifiers.
+- No retired taxonomy or historical scope is being imported.
 
-## 4. Required preflight before any research work
+If any check fails, block the affected artifact and reconcile it against the registry before continuing.
 
-Before generating or modifying a topic-related artifact, confirm:
+## 4. Scientific evidence and status
 
-- Topic ID exists in the canonical registry.
-- Product ownership matches the registry.
-- Canonical title matches exactly wherever a title is stored.
-- Research question, scope, automatic GT and explicit boundary match.
-- Dataset, simulator, model and experiment identifiers point to the correct topic.
-- No conflicting topic definition is being imported from a historical artifact.
+Scope lock is not novelty clearance or research completion. Keep literature verification, novelty, rights clearance, implementation, testing, validation and submission as separate evidence states. The 23 December implementation pack explicitly did not verify literature review, rights-cleared datasets, simulator implementation, training, experiments, results, independent validation or journal submission. Do not advance any state without traceable artifacts and logs.
 
-If any check fails, block the change and request a registry review. Do not proceed using a guessed correction.
+Synthetic-only core, deterministic automatic GT, no human annotation/manual label correction/AI pseudo-labels, file-level rights screening, SHA-256 integrity checks and zero-cost-first constraints are mandatory. Synthetic results must not be represented as physical or product validation.
 
-## 5. Active protocol and audit
+## 5. Twelve mandatory stages
 
-The active methods are in [PUI89 Canonical 12-Topic Research Protocols v1.1](PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md). The previous protocol body is superseded and must not define active topic identity or scope. See [Full 12-Topic Consistency Audit — 20 December 2026](PUI89_FULL_12_TOPIC_CONSISTENCY_AUDIT_20261220.md) for findings and remaining checks.
+Every paper must complete the 12-stage gate in the Canonical Registry: literature review; research gap; formulation; method; synthetic benchmark; implementation; verification; experiments; analysis; full manuscript; independent validation; and submission package. A paper cannot be called complete or submission-ready merely because prose is drafted.
 
-## 6. Status and evidence integrity
+## 6. Change control
 
-Naming consistency does not establish scientific novelty or implementation. Keep Proposed, Discovered, Screened, Approved, Implemented, Trained, Tested and Validated as separate evidence stages. N02 remains Novelty HOLD until claim-level literature and patent review supports a defensible distinction.
+Any future change to an ID, product mapping, title, research scope, automatic GT or non-claim requires explicit Founder approval, a reviewed registry update and synchronized downstream changes. Historical artifacts must be marked SUPERSEDED / HISTORICAL; never treat historical Git commits as current scope.
