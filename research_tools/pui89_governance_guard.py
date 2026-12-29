@@ -57,7 +57,7 @@ def main(argv=None):
                 header_cells = [x.strip().strip(chr(96)).lower() for x in line.strip().strip("|").split("|")]
                 if {"id","product","canonical working title"}.issubset(set(header_cells)):
                     canonical_topic_table = True
-                elif re.fullmatch(r"\\|?\\s*:?-{3,}:?\\s*(\\|\\s*:?-{3,}:?\\s*)+\\|?", line.strip()):
+                elif all(re.fullmatch(r":?-{3,}:?", x.strip()) for x in header_cells):
                     pass
                 elif ROW.match(line) is None and not line.strip().startswith("|---"):
                     if len(header_cells) >= 2 and not all(re.fullmatch(r":?-{3,}:?", x) for x in header_cells):
