@@ -54,3 +54,17 @@
 ## Next release gates
 
 For each topic, maintain separate status fields for: `DOCUMENTED`, `SOURCE_IMPLEMENTED`, `EXECUTED`, `STRUCTURALLY_VERIFIED`, `EXPERIMENTALLY_TESTED`, `RIGHTS_APPROVED`, `G1_NOVELTY_CLEARED`, `INDEPENDENTLY_VALIDATED`, and `PHYSICALLY_VALIDATED`. Never infer one state from another. All 12 remain research candidates; none is cleared for novelty by this audit.
+
+
+## Fast Track execution update — 30 December 2026 (branch-level addendum)
+
+The earlier portfolio summary above records the state at the time of the initial default-branch inspection. Subsequent work on draft PR branches has changed the evidence state:
+
+- GitHub Actions run #52580785009 completed successfully and generated five-seed synthetic artifacts for 12 topics (72,000 records); this validates the declared artifact-generation and audit workflow only.
+- GPT executed 60 CPU nearest-centroid fits against those artifacts and recorded exploratory metrics in `PUI89_5SEED_SYNTHETIC_BASELINE_RESULTS_20261230.md`. This was not deep learning, did not save model checkpoints and was not physical validation.
+- C01 and S01 observation/latent-GT separation changes from draft PRs #445 and #444 have now been integrated into the all-topic runner branch's generator, semantic validator and regression tests. The runner now permits exploratory CPU baselines for C01/S01 on that branch. This integration is not yet CI-verified.
+- The all-topic runner uses deterministic group hashing and checks group isolation, but each current record has a unique sequence_id; this remains a record-level split, not a meaningful episode/scene/site/device holdout.
+- V02 is fail-closed for training because the five-seed artifact has only 2.23% mean known test-label coverage. C02 remains blocked because known examples are positive-only.
+- The runner's latest source, test and documentation changes have been read back from the branch. No successful CI run for the latest commits has been observed.
+
+**Current release disposition remains unchanged:** all 12 topics G1 NOVELTY HOLD / NOT CLEARED; file-level data-rights, full patent-family review, independent replication, high-fidelity simulation and physical validation remain incomplete. The earlier statement that Actions was unavailable is superseded by the successful run above; Actions availability for new commits must be checked from actual run records.
