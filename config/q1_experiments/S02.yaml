@@ -27,6 +27,7 @@ data:
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Simulator excitation source, contact forces, joint/motor state, injected fault state and deterministic event rules. Physical references require separate calibrated telemetry."
+    independent_reference: "Separately coded dynamics-residual/source reference plus a second simulator or analytic limiting-case checks; do not reuse primary-generator target functions."
     method_revision: "TBD"
     human_annotation: false
     manual_label_correction: false
