@@ -1,5 +1,8 @@
 # Five-Seed Synthetic Portfolio and Exploratory Baseline Results — 30 December 2026
 
+> **Version boundary:** The 72,000-record artifact and 60 GPT-side baseline fits documented below were produced from the earlier generator revision, before the C01/S01 oracle-separation and V02 coverage changes on the current PR #446 branch. Treat the metrics as historical results for that earlier source snapshot only. They are not baseline results for generator v0.6.0 or the current PR #446 branch. The updated generator and runner require a new CI run before current-source metrics can be reported.
+
+
 ## Evidence provenance
 
 - GitHub Actions workflow run: [52580785009](https://github.com/Pui89/PUI89-Research/actions/runs/52580785009) — **SUCCESS**.
