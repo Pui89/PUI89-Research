@@ -31,7 +31,7 @@ The runner iterates through all 12 topics in one reproducible invocation. Datase
 | N01 | Attempted | Allowed after structural and semantic validators pass |
 | N02 | Attempted | Blocked: residual/energy outputs are directly derived from exposed observations and simulator fidelity is unverified |
 | V01 | Attempted | Allowed after structural and semantic validators pass |
-| V02 | Attempted | Allowed after structural and semantic validators pass |
+| V02 | Attempted | Blocked: five-seed artifact has only 2.23% mean test-label coverage; known test sample is too sparse for meaningful classification |
 | M01 | Attempted | Allowed after structural and semantic validators pass |
 | M02 | Attempted | Blocked: anomaly residual is directly computable from exposed yaw/reference inputs; dynamics are simplified |
 
