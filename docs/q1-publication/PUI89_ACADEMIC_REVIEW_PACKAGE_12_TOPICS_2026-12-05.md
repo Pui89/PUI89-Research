@@ -133,6 +133,6 @@ A second-author position is not reserved. Authorship must reflect substantial sc
 ## 7. Related canonical materials
 
 - [PUI89 Twelve-Topic Q1 Research & Academic Collaboration Framework](PUI89_12_TOPIC_Q1_RESEARCH_AND_COLLABORATION_FRAMEWORK_2026-12-05.md)
-- [Six-project study blueprints](../PROJECT_STUDY_BLUEPRINTS.md)
+- [Six-project study blueprints](PROJECT_STUDY_BLUEPRINTS.md)
 - [End-to-end publication plans](end-to-end/)
 
