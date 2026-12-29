@@ -42,6 +42,8 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
 
     forbidden_inputs = {
         "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
+        "S01": {"slope_true_deg", "roughness_true_index", "step_height_true_m",
+                "footprint_clearance_true_m", "surface_friction_true"},
         "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2", "terrain_component_mps2",
                 "robot_anomaly_component_mps2", "sensor_noise_component_mps2", "terrain_event_indices",
                 "robot_fault_type", "terrain_type", "sensor_fault_injected"},
@@ -79,15 +81,25 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                 errors.append("C02_known_localization_flag_invalid")
 
     elif code == "S01":
-        expected = (x.get("slope_deg", 999) <= 25 and x.get("roughness_index", 999) <= .55
-                    and x.get("step_height_m", 999) <= .18
-                    and x.get("footprint_clearance_m", -1) >= .18
-                    and x.get("friction_coefficient", 0) >= .35)
-        if not x.get("geometry_known") and gt["status"] != "UNKNOWN":
-            errors.append("S01_unknown_geometry_must_abstain")
-        if x.get("geometry_known") and gt["status"] == "KNOWN":
-            if gt.get("value") != ("traversable" if expected else "non_traversable"):
-                errors.append("S01_declared_robot_limit_rule_mismatch")
+        latent = gt.get("simulator_latent_truth_audit_only")
+        if not isinstance(latent, dict):
+            errors.append("S01_missing_audit_only_terrain_truth")
+        else:
+            expected = (latent.get("slope_true_deg", 999) <= 25
+                        and latent.get("roughness_true_index", 999) <= .55
+                        and latent.get("step_height_true_m", 999) <= .18
+                        and latent.get("footprint_clearance_true_m", -1) >= .18
+                        and latent.get("surface_friction_true", 0) >= .35)
+            if not x.get("geometry_known") and gt["status"] != "UNKNOWN":
+                errors.append("S01_unknown_geometry_must_abstain")
+            if x.get("geometry_known") and gt["status"] == "KNOWN":
+                if gt.get("value") != ("traversable" if expected else "non_traversable"):
+                    errors.append("S01_declared_robot_limit_rule_mismatch")
+        for key in ("slope_estimate_deg", "roughness_estimate_index",
+                    "step_height_estimate_m", "footprint_clearance_estimate_m",
+                    "friction_estimate"):
+            if not isinstance(x.get(key), (int, float)):
+                errors.append("S01_missing_noisy_terrain_observation")
 
     elif code == "S02":
         measured = x.get("measured_base_vertical_acceleration_mps2", [])
