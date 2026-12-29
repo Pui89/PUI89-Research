@@ -1,6 +1,11 @@
 name: PUI89 Q1 Research Validation and 10-Seed Execution
 
 on:
+  push:
+    branches:
+      - q1-12-topic-implementation-sprint-2026-12-29
+    paths:
+      - .github/workflows/q1-research-validation.yml
   workflow_dispatch:
     inputs:
       run_full_portfolio:
@@ -69,7 +74,7 @@ jobs:
   full_portfolio:
     name: 10-seed synthetic portfolio
     needs: validate
-    if: ${{ inputs.run_full_portfolio }}
+    if: ${{ inputs.run_full_portfolio == true || github.event_name == 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -87,10 +92,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e .
       - name: Execute fail-closed portfolio orchestrator
+        env:
+          RECORDS_PER_TOPIC: ${{ inputs.records_per_topic_per_seed || '1200' }}
         run: |
           python research_tools/run_q1_portfolio.py \
             --output-dir "runs/pui89_q1_10seed_${{ github.run_id }}" \
-            --count "${{ inputs.records_per_topic_per_seed }}" \
+            --count "$RECORDS_PER_TOPIC" \
             --workers 12 \
             --workstream-workers 12 \
             --timeout 3600
