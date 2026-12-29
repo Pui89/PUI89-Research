@@ -176,3 +176,7 @@ This source inspection distinguishes deterministic synthetic-label consistency f
 - [Parallel Execution and Independent-GT Gap Audit](PUI89_PARALLEL_EXECUTION_AND_INDEPENDENT_GT_GAP_AUDIT_20261230.md)
 
 This audit records the current execution limitation, the topic-by-topic boundary between recomputable simulator rules and independent ground truth, and additional targeted literature/patent leads. It explicitly records that no pytest, validator or 10-seed run was executed in this environment.
+
+## 9. GitHub Actions execution
+
+The manual [PUI89 Q1 Research Validation and 10-Seed Execution workflow](../../.github/workflows/q1-research-validation.yml) runs governance checks, dossier/config validators and pytest. The full ten-seed synthetic portfolio is opt-in and starts only after validation succeeds. See the [execution guide](PUI89_GITHUB_ACTIONS_EXECUTION_GUIDE_20261230.md) for run steps, artifact retention and evidence limitations. Workflow implementation does not itself mean tests or experiments have run.
