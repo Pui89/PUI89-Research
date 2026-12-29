@@ -47,9 +47,23 @@ def main(argv=None):
     for p in files(root):
         try: lines = p.read_text(encoding="utf-8").splitlines()
         except (UnicodeError,OSError): continue
+        # Validate only tables that explicitly declare the canonical registry
+        # schema. The previous ID-only row scan misclassified unrelated
+        # topic matrices (whose columns have different meanings) as registry
+        # tables and generated hundreds of false positives.
+        canonical_topic_table = False
         for n,line in enumerate(lines,1):
+            if line.lstrip().startswith("|"):
+                header_cells = [x.strip().strip(chr(96)).lower() for x in line.strip().strip("|").split("|")]
+                if {"id","product","canonical working title"}.issubset(set(header_cells)):
+                    canonical_topic_table = True
+                elif re.fullmatch(r"\\|?\\s*:?-{3,}:?\\s*(\\|\\s*:?-{3,}:?\\s*)+\\|?", line.strip()):
+                    pass
+                elif ROW.match(line) is None and not line.strip().startswith("|---"):
+                    if len(header_cells) >= 2 and not all(re.fullmatch(r":?-{3,}:?", x) for x in header_cells):
+                        canonical_topic_table = False
             m = ROW.match(line)
-            if m and m.group(1) in topics:
+            if canonical_topic_table and m and m.group(1) in topics:
                 cells = [x.strip() for x in m.group(2).split("|")]
                 if len(cells)>=2 and cells[0]!=topics[m.group(1)]["product"]:
                     errors.append(f"{p.relative_to(root)}:{n}: {m.group(1)} product mismatch")
