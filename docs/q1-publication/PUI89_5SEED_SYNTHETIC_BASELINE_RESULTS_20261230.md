@@ -47,13 +47,14 @@ Mean and population standard deviation across the five independent generator see
 ## Interpretation and mandatory caveats
 
 1. **C02 and V02 are not meaningful high-score results.** C02's known labels are positive-only localization-valid examples, so accuracy/F1=1.0 is not a valid two-class discrimination result. V02 averages only 3.8 known test records per seed and 2.23% test-label coverage; the score is statistically uninformative.
-2. **H01's perfect score is synthetic-only.** Its simple synthetic motion/thermal channels are easily separable; no radio multipath, diverse room layout, privacy attack or physical sensor test has been demonstrated.
+2. **V02 is now fail-closed in the all-topic runner.** Its mean known test-label coverage is only 2.23% (about 3.8 known test records per seed), so the runner blocks V02 supervised baseline fitting until the generator provides adequate, representative known-label coverage. This is a data-coverage gate, not a model-performance fix.
+3. **H01's perfect score is synthetic-only.** Its simple synthetic motion/thermal channels are easily separable; no radio multipath, diverse room layout, privacy attack or physical sensor test has been demonstrated.
 3. **S01 and H02 scores largely reflect the generator's deterministic rules.** The current S01 inputs expose terrain quantities used directly by the threshold label. H02's label is derived from exposed hazard flags and sensor-availability logic. These results are rule-reconstruction, not independent hazard/traversability evidence.
 4. **M02 is weak (macro-F1 0.5395).** Its simplified yaw-residual rule and current observations are inadequate evidence for two-wheel dynamics or safety.
 5. **N02 is weak (macro-F1 0.2483).** This is a useful negative result: the current simplified thermal pilot and features do not support reliable degradation-state classification.
 6. **C01, S02, N01, V01 and M01 remain exploratory.** They need stronger simulators, more realistic sensor/scene variation, stronger baselines, ablations, calibration and independent holdout design.
-7. The five-seed split is a repeatability check over generated scenarios, not a held-out physical device, orchard, room, terrain, road, rider, luggage design, or site. It does not establish sim-to-real transfer.
-8. The 72-workstream screen found all 12 primary topic lanes blocked by missing independent rights, provenance, privacy, dataset-hash and GT-method evidence. The other 60 cells are adaptation/transfer review lanes, not executed experiments.
+8. The five-seed split is a repeatability check over generated scenarios, not a held-out physical device, orchard, room, terrain, road, rider, luggage design, or site. It does not establish sim-to-real transfer.
+9. The 72-workstream screen found all 12 primary topic lanes blocked by missing independent rights, provenance, privacy, dataset-hash and GT-method evidence. The other 60 cells are adaptation/transfer review lanes, not executed experiments.
 
 ## Next required work
 
