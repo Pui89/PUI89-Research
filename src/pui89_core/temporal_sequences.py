@@ -50,7 +50,7 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
     # remains strictly ordered even at the minimum supported frame period.
     offset_limit=min(0.02, frame_period_s*0.2)
     offsets={name:[rng.uniform(-offset_limit,offset_limit) for _ in records] for name in SENSOR_NAMES}
-    sync_rows=[]; point_rows=[]; file_entries=[]; frame_file_entries=[]
+    sync_rows=[]; topic_rows=[]; point_rows=[]; file_entries=[]; frame_file_entries=[]
     for i,record in enumerate(records):
         base_t=round(0.02+i*frame_period_s,9); sample_dir=root/f"sample_{i:06d}"; sample_dir.mkdir(parents=True,exist_ok=True)
         rendered=render_scene(code,record); geometry=json.loads(rendered["geometry.json"]); payloads=_sensor_payload(record,geometry)
