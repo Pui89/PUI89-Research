@@ -34,6 +34,18 @@ class AllTopicRunnerTests(unittest.TestCase):
     def test_v02_training_is_blocked_when_known_label_coverage_is_too_low(self):
         self.assertIn("2.23%", BLOCKED_TRAINING["V02"])
 
+    def test_c01_s01_labels_are_extracted_after_oracle_separation(self):
+        self.assertEqual(
+            label_for("C01", {"ground_truth": {"status": "KNOWN", "value": "appearance_group_2"}}),
+            "appearance_group_2",
+        )
+        self.assertEqual(
+            label_for("S01", {"ground_truth": {"status": "KNOWN", "value": "traversable"}}),
+            "traversable",
+        )
+        self.assertNotIn("C01", BLOCKED_TRAINING)
+        self.assertNotIn("S01", BLOCKED_TRAINING)
+
     def test_nearest_centroid_baseline_learns_separable_toy_input(self):
         rows = []
         for i in range(20):
