@@ -8,8 +8,17 @@ TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI
 def _r(v,n=5): return round(float(v),n)
 def _scenario(c,r):
  if c=="C01":
-  h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=_r(h/360*.45+s*.30+b*.15+t*.10); known=min(abs(q-z) for z in (.25,.5,.75))>=.012
-  return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":q,"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
+  # Latent appearance parameters determine simulator GT; model inputs are noisy
+  # camera-derived feature observations. Never expose the exact target score.
+  h_true=r.uniform(0,360); s_true=r.uniform(.25,1); b_true=r.uniform(.2,1); t_true=r.random()
+  q=_r(h_true/360*.45+s_true*.30+b_true*.15+t_true*.10)
+  known=min(abs(q-z) for z in (.25,.5,.75))>=.012
+  h_obs=_r((h_true+r.gauss(0,3.0))%360,3)
+  s_obs=_r(max(0.0,min(1.0,s_true+r.gauss(0,.03))))
+  b_obs=_r(max(0.0,min(1.0,b_true+r.gauss(0,.04))))
+  t_obs=_r(max(0.0,min(1.0,t_true+r.gauss(0,.05))))
+  latent={"appearance_score":q,"visible_hue_deg_true":_r(h_true,4),"saturation_true":_r(s_true,5),"brightness_true":_r(b_true,5),"surface_texture_index_true":_r(t_true,5)}
+  return {"visible_hue_deg":h_obs,"saturation":s_obs,"brightness":b_obs,"surface_texture_index":t_obs,"appearance_measurement_noise_model":"hue_sigma_3deg;saturation_sigma_0.03;brightness_sigma_0.04;texture_sigma_0.05","observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_material_parameters_with_noisy_camera_feature_observations","rule":"four_bin_observable_appearance_score_v1; score retained only in simulator GT audit; not biological maturity","simulator_latent_truth_audit_only":latent}
  if c=="C02":
   z=_r(r.uniform(4.0,12.0),4)
   # Keep the synthetic target inside the common calibrated image frustum.
@@ -221,6 +230,7 @@ def validate_topic_records(rows):
   if gt.get("status")=="KNOWN" and not gt.get("source"): errors.append(f"{p}:known_gt_requires_source")
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
   forbidden_by_topic={
+   "C01":{"appearance_score","appearance_group"},
    "C02":{"target_center_camera_m","range_m","reprojection_error_px"},
    "S02":{"simulator_latent_truth_audit_only","gait_component_mps2","terrain_component_mps2",
     "robot_anomaly_component_mps2","sensor_noise_component_mps2","terrain_event_indices",
