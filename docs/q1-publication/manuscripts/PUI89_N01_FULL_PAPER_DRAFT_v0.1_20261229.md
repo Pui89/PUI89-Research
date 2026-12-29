@@ -1,6 +1,6 @@
 # N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data
 
-**Product:** PUI89 AI NOMAD  
+**Product:** AI-Mobile-Assistant-Robot  
 **Manuscript status:** LONG-FORM WORKING DRAFT v0.1 — NOT SUBMISSION READY  
 **Evidence status:** Research design only. Dataset generation, model implementation/training, experiments, numerical results, physical validation and novelty clearance are not claimed.  
 **Canonical authority:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`  
@@ -17,7 +17,7 @@
 
 A peak-acceleration threshold can flag a transient but does not necessarily reconstruct event type, timing or impulse. This study evaluates sequence-level reconstruction from aligned motion and contact evidence, while explicitly separating impact exposure from physical damage. This paper defines a reproducible synthetic-first study around the following question: Can time-aligned inertial/contact telemetry reconstruct luggage handling events and quantify impact exposure across payload and orientation changes? The protocol specifies a mathematical and sensor forward model, deterministic simulator-derived ground truth, prespecified classical baselines, group-disjoint evaluation, negative controls, out-of-distribution tests, uncertainty calibration and an explicit UNKNOWN/abstention state. It prohibits human annotation, manual label correction, pseudo-labels and model predictions as ground truth. The primary comparison is paired against the strongest fair prespecified baseline on a sealed test partition. The present manuscript reports the study design only: implementation, dataset, training, testing and physical validation remain unverified. The intended contribution is therefore a falsifiable evaluation framework; any methodological novelty claim remains subject to a claim-level prior-art review.
 
-**Keywords:** N01; PUI89 AI NOMAD; synthetic data; deterministic ground truth; sensor fusion; uncertainty estimation; reproducibility; fault awareness; abstention
+**Keywords:** N01; AI-Mobile-Assistant-Robot; synthetic data; deterministic ground truth; sensor fusion; uncertainty estimation; reproducibility; fault awareness; abstention
 
 ## 1. Introduction
 
@@ -33,8 +33,10 @@ The study is limited to the canonical scope registered for N01. It does not exte
 
 ### 1.3 Hypotheses and estimand
 
-- **H0:** Time-aligned multimodal features do not improve event reconstruction or impulse estimation over threshold/state-machine baselines.
-- **H1:** They improve event reconstruction or impulse estimation on held-out payload, orientation and surface groups without degrading uncertainty and abstention.
+- **H0:** Time-aligned multimodal features do not improve event-level reconstruction over threshold/state-machine baselines.
+- **H1:** They improve event-level reconstruction on held-out payload, orientation and surface groups without degrading uncertainty and abstention.
+
+**Primary endpoint:** Event-level macro-F1 at a predeclared supported-evidence coverage. Secondary endpoints are event-boundary timing error, sequence exact-match accuracy and contact-impulse error. Wheel slip is not the N01 research endpoint.
 
 The primary estimand is the paired difference between the proposed method and the strongest prespecified fair baseline on a sealed, group-disjoint test set. Practical significance thresholds, allowable error bounds and sample-size rationale are unresolved and must be justified and frozen before test generation or unsealing. Exploratory endpoints will be labelled as such and will not replace the primary endpoint.
 
@@ -66,7 +68,7 @@ The dataset manifest must record source rights and commercial-use permission for
 
 ## 6. Methods and baselines
 
-Threshold/state-machine event detector; signal-feature classifier; temporal model only after classical baselines. Compare identical episode groups.
+Threshold/state-machine event detector; signal-feature classifier; temporal model only after classical baselines. Compare identical episode groups. The primary outcome is event-level macro-F1 at the frozen coverage target; event-boundary timing, sequence exact match and simulator contact-impulse estimation are secondary outcomes.
 
 The candidate method must be specified sufficiently to reproduce its inputs, preprocessing, architecture or algorithm, hyperparameters, training objective, stopping rule and inference procedure. If a learned model is used, its architecture, checkpoint hash, training data, code, licence, provenance, origin/control and security review must be recorded. No China-origin model, weights, cloud, compute, hardware or platform dependency is permitted under the project constraints.
 
