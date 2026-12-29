@@ -14,6 +14,10 @@
 
 Product-specific engineering workflow covering component/datasheet verification, origin and usage rights, circuit/PCB, CAD, firmware, simulation/testing and physical validation: [Open implementation record](docs/engineering/PUI89_360_ENGINEERING_PARALLEL_EXECUTION_STANDARD_20261226.md). **DOCUMENTED; gate evidence and physical implementation remain NOT YET VERIFIED.**
 
+## Independent-reference gap register — fail-closed
+
+- [Machine-readable 12-topic independent-reference gap register](config/independent_reference_gaps.v1.json) and [validator](tools/validate_independent_reference_gaps.py) — explicitly separates generator-derived synthetic labels, independent computational-reference implementation status and physical-reference status. All 12 topics remain GAP OPEN; no synthetic audit is represented as independent GT or physical validation.
+
 ## Q1 full-text research pipeline — free/open and local-first
 
 - [PUI89 Q1 Free Full-Text Research Pipeline](docs/q1-publication/PUI89_Q1_FREE_FULL_TEXT_RESEARCH_PIPELINE_20261224.md) — lawful full-text acquisition, free metadata sources, rights ledger, 12-topic search strategy, systematic-review evidence, manuscript package and Q1 zero-fee verification gates.

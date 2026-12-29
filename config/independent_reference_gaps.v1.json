@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "status": "GAP_OPEN_ALL_TOPICS",
+  "purpose": "Fail-closed status ledger. This file does not create independent ground truth; it records what is still missing before independent or physical claims are permitted.",
+  "policy": {
+    "generator_derived_synthetic_labels_are_independent_reference": false,
+    "synthetic_seed_replicates_are_physical_validation": false,
+    "model_predictions_are_ground_truth": false,
+    "human_annotation_or_pseudo_labels_permitted": false,
+    "unknown_is_safe": false
+  },
+  "topics": [
+    {
+      "topic_id": "C01",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Freeze an independently specified four-group observable appearance ontology; obtain calibrated, rights-cleared physical appearance measurements across objects and lighting."
+    },
+    {
+      "topic_id": "C02",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Generate analytic 3D scenes independently of the target-generation path; independently triangulate projected observations and later compare with traceable metrology."
+    },
+    {
+      "topic_id": "S01",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Implement a separate geometry/support-margin reference and analytical boundary tests; measure traction, contact and stability for a frozen robot/gait/payload envelope."
+    },
+    {
+      "topic_id": "S02",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Implement an independently derived dynamics/signal source model and controlled fault-injection fixtures; later compare against synchronized IMU, force and contact measurements."
+    },
+    {
+      "topic_id": "H01",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Create an isolated simulator scene-state occupancy oracle and a privacy threat-model suite for cross-session linkage and sensitive-attribute inference."
+    },
+    {
+      "topic_id": "H02",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Implement an independent hazard/sensor-response model and fault matrix; calibrate smoke, temperature, water and electrical references in safe laboratory conditions."
+    },
+    {
+      "topic_id": "N01",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Build an independently derived rigid-body/contact reference; later use an instrumented handling rig with synchronized event timing and contact-force measurements."
+    },
+    {
+      "topic_id": "N02",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Implement a separate thermal RC/energy-balance solver with analytic limiting cases; measure thermal parameters, fan curve, airflow and controlled degradation."
+    },
+    {
+      "topic_id": "V01",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Generate independent road/water geometry and sensor projections; later compare with surveyed road profiles and calibrated water-depth references."
+    },
+    {
+      "topic_id": "V02",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Implement a separate timestamp/fault/abstention oracle and hardware-in-loop timing fixtures; establish independent episode-level hazard references."
+    },
+    {
+      "topic_id": "M01",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Generate independent road/water surfaces and rider-camera geometry; later survey depth/current/road profile and calibrate camera pose."
+    },
+    {
+      "topic_id": "M02",
+      "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
+      "independent_computational_reference_status": "NOT_IMPLEMENTED",
+      "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
+      "independent_physical_reference_status": "NOT_AVAILABLE",
+      "physical_validation_status": "NOT_PERFORMED",
+      "q1_readiness": "BLOCKED",
+      "next_required_evidence": "Implement a second two-wheel dynamics solver with analytic/property tests; validate parameters on an instrumented rig or controlled test track."
+    }
+  ]
+}

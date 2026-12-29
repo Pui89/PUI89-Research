@@ -1,0 +1,43 @@
+import json
+import unittest
+from pathlib import Path
+
+from tools.validate_independent_reference_gaps import TOPICS, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "config/independent_reference_gaps.v1.json"
+
+
+class IndependentReferenceGapRegisterTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+    def test_current_register_covers_all_canonical_topics(self):
+        self.assertEqual(len(TOPICS), 12)
+        self.assertEqual(validate(self.data), [])
+
+    def test_no_topic_is_promoted_to_independent_or_physical_validation(self):
+        for row in self.data["topics"]:
+            self.assertEqual(row["independent_computational_reference_status"], "NOT_IMPLEMENTED")
+            self.assertEqual(row["independent_physical_reference_status"], "NOT_AVAILABLE")
+            self.assertEqual(row["physical_validation_status"], "NOT_PERFORMED")
+            self.assertEqual(row["q1_readiness"], "BLOCKED")
+
+    def test_generator_truth_is_not_independent_ground_truth(self):
+        self.assertIs(self.data["policy"]["generator_derived_synthetic_labels_are_independent_reference"], False)
+        self.assertIs(self.data["policy"]["synthetic_seed_replicates_are_physical_validation"], False)
+
+    def test_validator_rejects_false_independent_reference_promotion(self):
+        altered = json.loads(json.dumps(self.data))
+        altered["topics"][0]["independent_computational_reference_status"] = "VERIFIED"
+        self.assertTrue(validate(altered))
+
+    def test_validator_rejects_missing_topic(self):
+        altered = json.loads(json.dumps(self.data))
+        altered["topics"].pop()
+        self.assertTrue(validate(altered))
+
+
+if __name__ == "__main__":
+    unittest.main()

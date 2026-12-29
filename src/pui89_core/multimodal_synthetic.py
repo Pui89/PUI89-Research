@@ -16,7 +16,7 @@ TOPIC_PRODUCTS = {
     "C01": "Coconut Harvest AI", "C02": "Coconut Harvest AI",
     "S01": "PUI89 Sentinel", "S02": "PUI89 Sentinel",
     "H01": "AI HOME", "H02": "AI HOME",
-    "N01": "AI NOMAD", "N02": "AI NOMAD",
+    "N01": "AI-Mobile-Assistant-Robot", "N02": "AI-Mobile-Assistant-Robot",
     "V01": "PUI89 AI Global SUV", "V02": "PUI89 AI Global SUV",
     "M01": "AI Step-Through Scooter", "M02": "AI Step-Through Scooter",
 }

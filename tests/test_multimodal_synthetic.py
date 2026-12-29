@@ -126,3 +126,8 @@ def test_full_12_topic_parallel_sensor_profiles_are_bounded_and_owned(tmp_path):
     audit = audit_portfolio(out)
     assert audit["status"] == "PASS", audit["problems"]
     assert audit["workstreams_checked"] == 72
+
+
+def test_mobile_assistant_topics_use_canonical_product_identity():
+    assert TOPIC_PRODUCTS["N01"] == "AI-Mobile-Assistant-Robot"
+    assert TOPIC_PRODUCTS["N02"] == "AI-Mobile-Assistant-Robot"

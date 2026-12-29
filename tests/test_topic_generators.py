@@ -253,3 +253,8 @@ def test_independent_scenes_receive_unique_sequence_ids():
     sequence_ids = [row["sequence_id"] for row in rows]
     assert len(sequence_ids) == len(set(sequence_ids)) == len(rows)
     assert all(row["sequence_id"].endswith(f"{i:06d}") for i, row in enumerate(rows))
+
+
+def test_mobile_assistant_topics_use_canonical_product_identity():
+    assert TOPIC_PRODUCTS["N01"] == "AI-Mobile-Assistant-Robot"
+    assert TOPIC_PRODUCTS["N02"] == "AI-Mobile-Assistant-Robot"
