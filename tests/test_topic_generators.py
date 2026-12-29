@@ -169,8 +169,10 @@ def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
 
 
 def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
-    rows = _rows("V02", 500, 904)
-    assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
+    rows = _rows("V02", 1200, 904)
+    known_rate = sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) / len(rows)
+    assert known_rate >= 0.30, known_rate
+    assert known_rate < 1.0
     for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
         expected = sum(x["modality_quality"][n] >= .5 and
