@@ -149,3 +149,11 @@ This is a proposed, zero-cost/local-first comparison plan for deterministic rule
 ## Latest 12-topic execution audit
 
 See [PUI89 Q1 12-Topic Manuscript and Execution Readiness Audit — 29 December 2026](PUI89_Q1_12_TOPIC_MANUSCRIPT_AND_EXECUTION_READINESS_AUDIT_20261229.md) for the manuscript inventory, source-level contract checks, orchestration correction, prior-art holds and remaining execution gates.
+
+
+## GPT documentation closeout — 29 December 2026
+
+- [GPT Documentation Closeout Supplement](PUI89_GPT_DOCUMENTATION_CLOSEOUT_SUPPLEMENT_20261229.md)
+- [GPT Documentation Closure Register](PUI89_GPT_DOCUMENTATION_CLOSURE_REGISTER_20261229.md)
+
+The supplement consolidates topic-by-topic scope boundaries, methods requirements, non-claims, evidence blockers and release gates for all 12 canonical topics. It closes the available GPT drafting and cross-document control work only; it does not claim empirical completion or submission readiness.
