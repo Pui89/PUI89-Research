@@ -13,8 +13,8 @@
 | S02 | PUI89 Sentinel | 2,243 | new long-form protocol-led draft | [PUI89_S02_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_S02_FULL_PAPER_DRAFT_v0.1_20261229.md) |
 | H01 | AI HOME | 2,266 | new long-form protocol-led draft | [PUI89_H01_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_H01_FULL_PAPER_DRAFT_v0.1_20261229.md) |
 | H02 | AI HOME | 2,244 | new long-form protocol-led draft | [PUI89_H02_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_H02_FULL_PAPER_DRAFT_v0.1_20261229.md) |
-| N01 | AI NOMAD | 2,217 | new long-form protocol-led draft | [PUI89_N01_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_N01_FULL_PAPER_DRAFT_v0.1_20261229.md) |
-| N02 | AI NOMAD | 2,265 | new long-form protocol-led draft; novelty HOLD | [PUI89_N02_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_N02_FULL_PAPER_DRAFT_v0.1_20261229.md) |
+| N01 | AI-Mobile-Assistant-Robot | 2,217 | new long-form protocol-led draft | [PUI89_N01_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_N01_FULL_PAPER_DRAFT_v0.1_20261229.md) |
+| N02 | AI-Mobile-Assistant-Robot | 2,265 | new long-form protocol-led draft; novelty HOLD | [PUI89_N02_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_N02_FULL_PAPER_DRAFT_v0.1_20261229.md) |
 | V01 | PUI89 AI Global SUV | 2,248 | new long-form protocol-led draft | [PUI89_V01_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_V01_FULL_PAPER_DRAFT_v0.1_20261229.md) |
 | V02 | PUI89 AI Global SUV | 2,241 | new long-form protocol-led draft | [PUI89_V02_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_V02_FULL_PAPER_DRAFT_v0.1_20261229.md) |
 | M01 | AI Step-Through Scooter | 2,248 | new long-form protocol-led draft | [PUI89_M01_FULL_PAPER_DRAFT_v0.1_20261229.md](PUI89_M01_FULL_PAPER_DRAFT_v0.1_20261229.md) |
