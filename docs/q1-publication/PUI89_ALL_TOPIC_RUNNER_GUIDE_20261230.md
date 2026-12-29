@@ -1,6 +1,6 @@
 # All-12 Topic Runner — Usage and Evidence Contract
 
-**Status:** SOURCE IMPLEMENTED; NOT EXECUTED in this change.  
+**Status:** SOURCE v0.7.0 IMPLEMENTED on PR #446; NOT EXECUTED/CI-VERIFIED for the current branch head.  
 **Canonical scope:** C01–M02 from the 19 December 2026 registry.  
 **Dependencies:** Python 3.10+; Python standard library only for the runner. Existing package source is required.  
 **No cloud, paid API, GPU, external model, or third-party ML dependency is used.**
@@ -23,17 +23,17 @@ The runner iterates through all 12 topics in one reproducible invocation. Datase
 | Topic | Current branch implementation | Baseline policy |
 |---|---|---|
 | C01 | Source + contract tests added | Eligible for exploratory CPU baseline after noisy camera-feature / audit-only latent-GT separation; procedural features only, no rendered-image validation |
-| C02 | Source + validators | Blocked: current known target examples are positive-only; no valid negative classification class |
+| C02 | Source + semantic/contract tests | Exploratory baseline enabled for `localization_valid` classification with positive and negative cases; not a 3D regression baseline |
 | S01 | Source + contract tests added | Eligible for exploratory CPU baseline after noisy terrain-estimate / audit-only latent-GT separation; scalar threshold model only, no contact/terrain-mesh validation |
 | S02 | Source + validators | Allowed after structural and semantic validators pass |
 | H01 | Source + validators | Allowed after structural and semantic validators pass |
-| H02 | Source + validators | Blocked: current evidence label is a direct rule over exposed hazard flags, not independent physical GT |
+| H02 | Source + semantic/contract tests | Exploratory baseline enabled; latent physical-event GT is separated from noisy continuous sensor readings; sensor response calibration pending |
 | N01 | Source + validators | Allowed after structural and semantic validators pass |
 | N02 | Source + validators | Eligible for exploratory classification on the simulator's hidden degradation-state GT; residual/energy fields remain diagnostics, not the class target. Thermal simulator fidelity and identifiability remain unvalidated |
 | V01 | Source + validators | Allowed after structural and semantic validators pass |
 | V02 | Source + validators | Eligible after generator coverage redesign: quality/latency distributions retain asynchronous faults while targeting at least 30% known-label coverage; verify with CI run before interpreting metrics |
 | M01 | Source + validators | Allowed after structural and semantic validators pass |
-| M02 | Source + validators | Blocked: anomaly residual is directly computable from exposed yaw/reference inputs; dynamics are simplified |
+| M02 | Source + validators | Blocked: anomaly residual remains directly derivable from exposed yaw/reference inputs; dynamics are simplified |
 
 The table describes branch source/configuration, not a claim that the current branch runner has executed. The script records per-topic validator outcomes and stops supervised fitting when a validator or holdout gate fails.
 
@@ -43,7 +43,7 @@ The table describes branch source/configuration, not a claim that the current br
 - Nearest-centroid is a transparent, low-compute reference baseline, not a state-of-the-art model and not a product model.
 - The current generators include simplified/procedural pilot models. Passing schema/semantic checks does not establish simulator fidelity, scientific validity, or real-world performance.
 - UNKNOWN records are not converted into negative labels. The runner reports known/unknown counts and evaluates only available known labels.
-- No training is authorized for topics explicitly blocked above. Do not bypass these gates by editing the runner's allowlist.
+- No training is authorized for topics explicitly blocked above. C02's permitted baseline is only localizability classification; do not represent it as 3D reconstruction. Do not bypass gates by editing the runner's allowlist.
 - The outputs are synthetic-only and are not physical ground truth, safety certification, or evidence of product readiness.
 - File-level rights checks, claim-level literature/patent review, independent replication, and physical validation remain separate release gates.
 
@@ -53,4 +53,4 @@ Archive the complete console output, Python version, operating system, exact Git
 
 ## Execution status for this commit
 
-This repository change adds the runner and this usage contract. No Python interpreter was connected to the GitHub repository during authoring, so no generator, test, baseline, or training run is claimed here.
+The v0.7.0 source and contract-test edits are present on PR #446. No successful CI run for this exact branch head is visible, so no current-source generator, test, baseline, or training pass is claimed here.
