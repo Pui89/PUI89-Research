@@ -46,6 +46,9 @@ jobs:
       - name: Test canonical topic table guard
         run: python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
 
+      - name: Test fast-track CLI import paths
+        run: python -m unittest discover -s tests -p "test_q1_fast_track_cli_imports.py" -v
+
       - name: Run fail-closed 6x12, five-seed synthetic portfolio
         run: |
           python research_tools/run_q1_portfolio.py \
