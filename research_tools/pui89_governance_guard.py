@@ -20,6 +20,35 @@ def files(root):
         if p.is_file() and p.suffix.lower() in SUFFIXES and not any(x in SKIP for x in p.relative_to(root).parts):
             yield p
 
+def table_contract(lines, row_index):
+    """Return whether a topic row declares a product and/or canonical-title column.
+
+    Display-focus tables (for example, Candidate lead / Research focus) may
+    use shortened descriptions. Only enforce exact title equality when the
+    header explicitly says Canonical title.
+    """
+    for index in range(row_index - 1, max(-1, row_index - 32), -1):
+        raw = lines[index].strip()
+        if not raw.startswith("|"):
+            break
+        header_cells = [cell.strip().lower() for cell in raw.strip("|").split("|")]
+        if not header_cells or all(re.fullmatch(r":?-{3,}:?", cell) for cell in header_cells):
+            continue
+        first = header_cells[0].replace("_", " ").strip()
+        if first in IDS:
+            continue
+        if first in {"id", "topic", "topic id", "research topic"}:
+            product_column = len(header_cells) >= 2 and "product" in header_cells[1]
+            title_column = (
+                len(header_cells) >= 3
+                and "canonical" in header_cells[2]
+                and "title" in header_cells[2]
+            )
+            return product_column, title_column
+        break
+    return False, False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path.cwd())
@@ -44,34 +73,6 @@ def main(argv=None):
             topics[m.group(1)] = {"product":cells[0],"title":cells[1],"boundary":cells[4] if len(cells)>4 else ""}
     if set(topics) != IDS: errors.append(f"Registry ID mismatch; missing={sorted(IDS-set(topics))}; unexpected={sorted(set(topics)-IDS)}")
     if len(topics) != 12: errors.append(f"Expected 12 unique topic rows, found {len(topics)}")
-    def table_contract(lines, row_index):
-        """Return whether a topic row declares a product and/or canonical-title column.
-
-        Display-focus tables (for example, Candidate lead / Research focus) may
-        use shortened descriptions. Only enforce exact title equality when the
-        header explicitly says Canonical title.
-        """
-        for index in range(row_index - 1, max(-1, row_index - 32), -1):
-            raw = lines[index].strip()
-            if not raw.startswith("|"):
-                break
-            header_cells = [cell.strip().lower() for cell in raw.strip("|").split("|")]
-            if not header_cells or all(re.fullmatch(r":?-{3,}:?", cell) for cell in header_cells):
-                continue
-            first = header_cells[0].replace("_", " ").strip()
-            if first in IDS:
-                continue
-            if first in {"id", "topic", "topic id", "research topic"}:
-                product_column = len(header_cells) >= 2 and "product" in header_cells[1]
-                title_column = (
-                    len(header_cells) >= 3
-                    and "canonical" in header_cells[2]
-                    and "title" in header_cells[2]
-                )
-                return product_column, title_column
-            break
-        return False, False
-
     for p in files(root):
         try: lines = p.read_text(encoding="utf-8").splitlines()
         except (UnicodeError,OSError): continue
