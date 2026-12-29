@@ -3,7 +3,7 @@
 schema_version: "1.0"
 topic:
   id: "N02"
-  product: "AI NOMAD"
+  product: "AI-Mobile-Assistant-Robot"
   canonical_title: "Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage"
   registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
   protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
@@ -14,7 +14,7 @@ research:
   question: "Can thermal-model residuals identify cooling degradation and support energy-aware fan/load control within a declared portable-luggage thermal envelope?"
   null_hypothesis: "Thermal-model residual features do not improve cooling-fault detection or energy/thermal trade-off over threshold and residual-control baselines on held-out parameter/workload conditions."
   alternative_hypothesis: "They improve fault detection or energy/thermal trade-off while respecting predefined thermal constraints on held-out conditions."
-  primary_endpoint: "TBD — freeze before test evaluation"
+  primary_endpoint: "Thermal cooling-fault event recall at a predeclared false-alarm rate on held-out thermal parameter/workload groups"
   practical_significance_threshold: "TBD — justify before test evaluation"
   scope_boundary: "PROPOSED/DOCUMENTED only; novelty HOLD. Simulation is not hardware validation. No safe thermal-control claim before instrumented testing and hazard review."
 data:
@@ -28,6 +28,7 @@ data:
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Known simulator node temperatures, heat inputs, boundary conditions, component parameters and injected fault states. Physical GT, if later available, requires calibrated independent temperature references and measured fan RPM/current/power telemetry."
+    independent_reference: "Independently implemented thermal-network/energy-balance reference with analytic limiting-case checks; no reuse of primary-generator target functions. Physical references later require calibrated temperature probes, fan RPM/current and power telemetry."
     method_revision: "TBD"
     human_annotation: false
     manual_label_correction: false
