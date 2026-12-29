@@ -20,6 +20,14 @@ class GovernanceTableContractTests(unittest.TestCase):
         ]
         self.assertEqual(table_contract(lines, 2), (True, False))
 
+    def test_combined_product_and_scope_column_is_not_product_only(self):
+        lines = [
+            "| ID | Product / approved study | Method upgrade |",
+            "|---|---|---|",
+            "| C01 | Coconut — appearance classification | Method |",
+        ]
+        self.assertEqual(table_contract(lines, 2), (False, False))
+
     def test_discovery_table_is_not_mistaken_for_product_registry(self):
         lines = [
             "| Topic | Candidate lead | Relevance to screen | Source |",
