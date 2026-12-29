@@ -44,17 +44,17 @@ The workflow file is committed to the implementation branch. The workflow is con
 
 ## Completed full fast-track evidence — 2026-12-30
 
-Run: [52590042649](https://github.com/Pui89/PUI89-Research/actions/runs/52590042649)
+Run: [52590086687](https://github.com/Pui89/PUI89-Research/actions/runs/52590086687)
 
 - Workflow conclusion: `success`.
-- Trigger event head SHA: `547124572068137272b55503352acab4fbbd9865`.
+- Trigger event head SHA: `6fae92ebb499d5f15e15ddbc7021c1d276a137ad`.
 - Exact source revision checked out by that run: `6fae92ebb499d5f15e15ddbc7021c1d276a137ad` (the branch had advanced before checkout; later workflow revision pins checkout to `github.sha`).
 - Governance, dossier structure and experiment-config validators: PASS.
 - Pytest: 402 passed, 34 subtests passed.
 - 72-workstream plan and screening: completed with 72 workers; 12 primary lanes and 60 adaptation-review lanes. Screening statuses: 12 blocked for missing evidence, 60 require adaptation review. No evidence download or model training started in the planning/screening stage.
 - Ten-seed synthetic execution: PASS for seeds 8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901 and 98901. Each seed contains 1,200 records × 12 topics = 14,400 records; all ten manifests total 144,000 records. All 120 topic-seed semantic audits and all ten seed-level artifact audits passed.
 - Total plan/screen worker setting: 72. Synthetic pipeline worker budget: 12 CPU workers allocated across seeds. Classical baseline fitting was not authorized; deep-learning training was not performed.
-- Evidence artifact: 165 files, 68,659,752 bytes, SHA-256 `edb0476ace4bb453cae6575ff3188bfbf805713facb226c5a9d19f1c3a6dc6f0`; retained until 2027-01-28. [Download run artifact](https://github.com/Pui89/PUI89-Research/actions/runs/52590042649/artifacts/18173003109).
+- Evidence artifact: 165 files, 68,659,749 bytes, SHA-256 `d9706e5c57503d1d9bceb6de31997e2e88fe5c2a7555e483d9b596a20ffee4a3`; retained until 2027-01-28. [Download run artifact](https://github.com/Pui89/PUI89-Research/actions/runs/52590086687/artifacts/18172883596).
 - Portfolio status: `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY`.
 
 This is reproducible synthetic-generation and software-integrity evidence only. It does not establish independent physical ground truth, simulator fidelity, real-world performance, safety, novelty, patent clearance, completed rights review, locked-test statistical conclusions, Q1 journal status or acceptance.
