@@ -34,7 +34,35 @@
 
 ## Validation state
 
-The next GitHub Actions run is deliberately triggered by this commit. Report actual run ID, pytest result and validator outcome only after the workflow finishes. No successful test result is claimed in this log before that run.
+### Final verified CI result
+
+- GitHub Actions run: [52600348823](https://github.com/Pui89/PUI89-Research/actions/runs/52600348823)
+- Pinned source commit: `fe5933b7102606d1ae847c55dc0bdea383a0610c`
+- Overall conclusion: **SUCCESS** — all four jobs completed successfully.
+- Governance guard: PASS; 12 canonical topic IDs.
+- Dossier validator: PASS; 12 topics; zero errors.
+- Experiment-config validator: PASS; 12 configurations; zero errors. This validator is intentionally text-level and does not parse YAML syntax.
+- Pytest: **414 passed, 34 subtests passed**, 33.14 seconds.
+- Full 72-workstream plan and evidence screen: PASS.
+- Full ten-seed synthetic portfolio: PASS; 10/10 seeds, 144,000 records.
+- Semantic audits: 120/120 PASS.
+- Artifact/hash/group-split audits: 10/10 PASS with zero reported problems.
+- Parallel execution reports: 10/10 PASS.
+- Workstream evidence screen: 12 `SCREENED_BLOCKED_MISSING_EVIDENCE`; 60 `ADAPTATION_REVIEW_REQUIRED`. The 72 workstreams were planned/screened, not all executed as experiments.
+
+### Archived artifact
+
+- Artifact: [pui89-q1-full-fast-track-52600348823.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52600348823/artifacts/18178687354)
+- Artifact ID: `18178687354`
+- Files: 165
+- ZIP size: 68,659,757 bytes
+- SHA-256: `1522a6bcd7f765f8f56c4266b9bbc5310e5d03ac65a59f4e131fad2f81296892`
+- Retention expiry: 2027-01-28
+- The artifact was downloaded and inspected. Ten manifests each contain 12 topics and 14,400 records; each topic contributes 1,200 records per seed and 12,000 records across all ten seeds.
+
+**Final portfolio status:** `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY`.
+
+The passing CI validates repository governance, dossier/config consistency, tests, synthetic generation, semantic consistency and artifact integrity. It does not establish novelty, rights clearance, independent physical ground truth, model performance, physical safety, product readiness or Q1 publication readiness. Model training and classical baseline fitting were not performed/authorized; physical and real-world validation were not performed.
 
 ## Scientific boundary
 
