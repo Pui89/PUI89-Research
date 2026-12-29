@@ -20,22 +20,22 @@ The run creates one JSONL dataset and manifest per topic, plus a portfolio summa
 
 The runner iterates through all 12 topics in one reproducible invocation. Dataset generation and structural/semantic audits are attempted for every topic. Training is fail-closed:
 
-| Topic | Dataset generation/audit | Baseline training |
+| Topic | Current branch implementation | Baseline policy |
 |---|---|---|
-| C01 | Attempted | Blocked: known direct appearance-score leakage on default branch; PR #445 unmerged |
-| C02 | Attempted | Blocked: current known target examples are positive-only; no valid negative classification class |
-| S01 | Attempted | Blocked: known direct terrain-value leakage on default branch; PR #444 unmerged |
-| S02 | Attempted | Allowed after structural and semantic validators pass |
-| H01 | Attempted | Allowed after structural and semantic validators pass |
-| H02 | Attempted | Blocked: current evidence label is a direct rule over exposed hazard flags, not independent physical GT |
-| N01 | Attempted | Allowed after structural and semantic validators pass |
-| N02 | Attempted | Eligible for exploratory classification on the simulator's hidden degradation-state GT; residual/energy fields remain diagnostics, not the class target. Thermal simulator fidelity and identifiability remain unvalidated |
-| V01 | Attempted | Allowed after structural and semantic validators pass |
-| V02 | Attempted | Eligible after generator coverage redesign: quality/latency distributions retain asynchronous faults while targeting at least 30% known-label coverage; verify with CI run before interpreting metrics |
-| M01 | Attempted | Allowed after structural and semantic validators pass |
-| M02 | Attempted | Blocked: anomaly residual is directly computable from exposed yaw/reference inputs; dynamics are simplified |
+| C01 | Source + contract tests added | Eligible for exploratory CPU baseline after noisy camera-feature / audit-only latent-GT separation; procedural features only, no rendered-image validation |
+| C02 | Source + validators | Blocked: current known target examples are positive-only; no valid negative classification class |
+| S01 | Source + contract tests added | Eligible for exploratory CPU baseline after noisy terrain-estimate / audit-only latent-GT separation; scalar threshold model only, no contact/terrain-mesh validation |
+| S02 | Source + validators | Allowed after structural and semantic validators pass |
+| H01 | Source + validators | Allowed after structural and semantic validators pass |
+| H02 | Source + validators | Blocked: current evidence label is a direct rule over exposed hazard flags, not independent physical GT |
+| N01 | Source + validators | Allowed after structural and semantic validators pass |
+| N02 | Source + validators | Eligible for exploratory classification on the simulator's hidden degradation-state GT; residual/energy fields remain diagnostics, not the class target. Thermal simulator fidelity and identifiability remain unvalidated |
+| V01 | Source + validators | Allowed after structural and semantic validators pass |
+| V02 | Source + validators | Eligible after generator coverage redesign: quality/latency distributions retain asynchronous faults while targeting at least 30% known-label coverage; verify with CI run before interpreting metrics |
+| M01 | Source + validators | Allowed after structural and semantic validators pass |
+| M02 | Source + validators | Blocked: anomaly residual is directly computable from exposed yaw/reference inputs; dynamics are simplified |
 
-The table describes the runner's policy, not a claim that a run has occurred. The script itself records per-topic validator outcomes and stops supervised training when a validator fails.
+The table describes branch source/configuration, not a claim that the current branch runner has executed. The script records per-topic validator outcomes and stops supervised fitting when a validator or holdout gate fails.
 
 ## Important limitations
 
