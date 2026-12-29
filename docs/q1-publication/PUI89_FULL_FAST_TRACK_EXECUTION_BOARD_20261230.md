@@ -21,7 +21,7 @@
 | ID | Product | Current branch action | Remaining highest-priority GPT work |
 |---|---|---|---|
 | C01 | Coconut Harvest AI | Noisy camera-feature observations; exact score in audit-only latent GT; baseline eligible | Build image-rendered fruit scenes, cultivar/lighting/viewpoint/occlusion variation, object-level holdouts and taxonomy justification |
-| C02 | Coconut Harvest AI | Noisy multi-view 2D detections; latent 3D truth retained in GT; positive/negative localizability labels; exploratory classification baseline enabled | Add image-rendered fruit geometry, calibration/pose perturbation, uncertainty-aware 3D regression and valid-only geometry metrics |
+| C02 | Coconut Harvest AI | Noisy multi-view 2D detections; latent 3D truth retained in GT; positive/negative localizability labels; least-squares calibrated triangulation baseline reports held-out XYZ/range/reprojection errors and invalid-scene abstention | Add image-rendered fruit geometry, calibration/pose uncertainty, uncertainty-aware 3D regression and held-out object/scene tests |
 | S01 | Sentinel | Noisy terrain estimates; exact terrain parameters in audit-only latent GT; baseline eligible | Add mesh/contact/robot gait and payload physics, parameter sources, false-safe analysis |
 | S02 | Sentinel | 256-sample signal decomposition and sensor-fault abstention; baseline eligible | Add paired counterfactual terrain/fault episodes, motor/joint/force channels, time drift, stronger source attribution and unseen-condition holdouts |
 | H01 | AI HOME | Identity-free occupancy toy channels; baseline eligible | Add RF/multipath/room geometry and device-placement variation, privacy/linkability attack tests, utility-risk curves |
