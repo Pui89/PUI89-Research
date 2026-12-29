@@ -33,8 +33,10 @@ The study is limited to the canonical scope registered for N02. It does not exte
 
 ### 1.3 Hypotheses and estimand
 
-- **H0:** Thermal-model residuals do not improve cooling-fault detection or energy/thermal trade-off over threshold and residual-control baselines.
-- **H1:** They improve fault detection or energy/thermal trade-off while respecting predeclared thermal constraints on held-out parameter/workload conditions.
+- **H0:** Thermal-model residuals do not improve cooling-fault event recall or energy/thermal trade-off over threshold and residual-control baselines.
+- **H1:** They improve cooling-fault event recall at a predeclared false-alarm rate while respecting thermal constraints on held-out parameter/workload conditions.
+
+**Primary endpoint:** Thermal cooling-fault event recall at a frozen false-alarm rate on held-out thermal parameter/workload groups. Thermal-limit violations, detection delay, energy per task and throughput are secondary outcomes. The independent reference is a separately coded thermal-network/energy-balance model, not a kinematic or clearance checker.
 
 The primary estimand is the paired difference between the proposed method and the strongest prespecified fair baseline on a sealed, group-disjoint test set. Practical significance thresholds, allowable error bounds and sample-size rationale are unresolved and must be justified and frozen before test generation or unsealing. Exploratory endpoints will be labelled as such and will not replace the primary endpoint.
 
