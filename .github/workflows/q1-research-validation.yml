@@ -8,6 +8,9 @@ on:
       - .github/workflows/q1-research-validation.yml
       - research_tools/pui89_governance_guard.py
       - docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md
+      - docs/q1-publication/PUI89_ACADEMIC_REVIEW_PACKAGE_12_TOPICS_2026-12-05.md
+      - README.md
+      - pyproject.toml
   workflow_dispatch:
     inputs:
       run_full_portfolio:
@@ -105,8 +108,7 @@ jobs:
           cache: pip
       - name: Install package and pytest
         run: |
-          python -m pip install -e .
-          python -m pip install pytest
+          python -m pip install -e ".[test]"
       - name: Run complete pytest suite
         run: |
           set -o pipefail
