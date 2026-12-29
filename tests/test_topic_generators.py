@@ -82,23 +82,26 @@ def test_C01_is_observable_appearance_group_not_biological_maturity():
                 "surface_texture_index"}.issubset(row["inputs"])
 
 
-def test_C02_uses_multiview_observations_without_target_oracle_inputs():
-    rows = _rows("C02", 500, 20261220)
+def test_C02_uses_multiview_observations_with_positive_and_negative_localizability():
+    rows = _rows("C02", 1000, 20261220)
+    labels = set()
     for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert not {"target_center_camera_m", "range_m", "reprojection_error_px"}.intersection(x)
-        assert len(x["occlusion_mask"]) == 4
-        assert x["visible_views"] == sum(v is False for v in x["occlusion_mask"])
+        assert not {"target_center_camera_m", "range_m", "reprojection_error_px",
+                    "occlusion_mask", "target_geometry_known"}.intersection(x)
         assert len(x["projected_pixels"]) == x["visible_views"]
+        assert "camera_intrinsics" in x and "camera_lateral_offsets_m" in x
         for pixel in x["projected_pixels"]:
             assert 0 <= pixel["u_px"] < 1280
             assert 0 <= pixel["v_px"] < 720
-        if gt["status"] == "KNOWN":
-            value = gt["value"]
-            xyz = value["center_camera_m"]
-            assert xyz[2] > 0
+        value = gt["value"]
+        labels.add(value["localization_valid"])
+        assert gt["status"] == "KNOWN"
+        assert value["center_camera_m"][2] > 0
+        if value["localization_valid"]:
+            assert x["visible_views"] >= 2
             assert value["reprojection_error_px"] <= 1.0
-            assert value["localization_valid"] is True
+    assert labels == {True, False}
 
 
 def test_S02_canonical_vibration_source_attribution_and_fault_abstention():
@@ -123,14 +126,29 @@ def test_H01_identity_free_occupancy_inputs():
         assert "face_embedding" not in row["inputs"] and "person_id" not in row["inputs"]
 
 
-def test_H02_distinct_hazard_modalities_do_not_create_false_conflicts():
-    for row in _rows("H02", 300, 20261220):
+def test_H02_latent_hazard_truth_is_independent_of_noisy_sensor_readings():
+    rows = _rows("H02", 1000, 20261220)
+    labels = set()
+    for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert x["cross_sensor_conflict"] is False
+        assert "observed_hazard_flags" not in x
+        assert "cross_sensor_conflict" not in x
+        assert set(x["sensor_readings"]) == {
+            "water_level_mm", "smoke_ppm", "temperature_c",
+            "electrical_current_a", "humidity_pct"
+        }
         assert gt["status"] == ("KNOWN" if x["usable_sensor_count"] >= 3 else "UNKNOWN")
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
-        assert "simulator_hazard_state" not in x
+        else:
+            labels.add(gt["value"])
+            latent = gt["simulator_latent_truth_audit_only"]
+            hazard = (latent["water_leak"] or latent["smoke_level"] > .25
+                      or latent["temperature_c"] > 55
+                      or latent["electrical_current_a"] > 18
+                      or latent["humidity_pct"] > 85)
+            assert gt["value"] == ("hazard_supported" if hazard else "no_hazard_supported")
+    assert labels == {"hazard_supported", "no_hazard_supported"}
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
