@@ -111,3 +111,24 @@ The inspected research registry maps N01/N02 to “AI NOMAD”. The current prod
 ## 9. Next executable handoff
 
 When an execution-capable local runtime is available, run the exact preflight commands in Section 2 first, save complete stdout/stderr and exit codes, then run the orchestrator into a new empty output directory. Archive the environment fingerprint, source commit SHA, commands, timestamps, run summary, all seed manifests, dataset hashes, audit reports and test logs. Only after those artifacts exist should the manuscripts be updated with quantitative results.
+
+
+## 10. Additional patent-search leads (preliminary, not claim charts)
+
+The following public patent records were surfaced by targeted keyword searches on 2026-12-30. They are search leads only. No legal status, family, priority chain, prosecution history, claim construction, jurisdictional coverage or freedom-to-operate conclusion has been completed.
+
+| Topic area | Patent lead | Preliminary relevance to compare |
+|---|---|---|
+| C01/C02 | US20250252306A1 (uncertainty-aware traversability is S01, not coconut); C02/C01 coconut-specific patent hits were not sufficiently resolved in this query batch | Search must be refined around coconut bunch appearance, multi-view geometry, robotic picking point and occlusion. Do not infer clearance from absence of a surfaced result. |
+| S01 | US20250252306A1, uncertainty-aware traversability; CN117519128A, quadruped terrain path planning (from prior targeted audit) | Compare claim elements for robot-conditioned traversability, uncertainty, terrain representation and navigation integration. |
+| S02 | US20240183737A1, rotary-machine diagnosis (from prior targeted audit) | Compare signal decomposition, fault isolation, sensor-fault handling and source attribution; generic vibration diagnosis is not a sufficient distinction. |
+| H01 | US11605231B2, low-power privacy-preserving occupancy detection using multiple sensor modalities | Directly relevant to privacy-preserving occupancy and multimodal sensor fusion; compare sensing modalities, processing location, identity-data handling and occupancy output. |
+| H02 | US11579002B2, sensor fusion for fire detection (from prior targeted audit) | Compare sensor families, fault handling, evidence sufficiency, abstention and hazard-state semantics. |
+| N01 | US12748941B2, electronic luggage tags and impact sensing (from prior targeted audit) | Compare impact-event capture, package/luggage telemetry, reconstruction and damage-vs-impact distinction. |
+| N02 | US20040263341A1, fan airflow blockage detection (from prior targeted audit) | Compare thermal observer/residual logic, fan/airflow degradation signatures, energy control and fault identifiability. |
+| V01 | US20250033658A1, vehicle floodwater risk assessment; US12528488B2, remedial actions for flooded roads; WO2023115497A1, anti-submerging detection; US20240116514A1 / US12403913B2 / US12791725B2, detecting water along driving routes | Strong adjacent patent landscape for vehicle water detection, depth estimation, multi-sensor fusion and crossing-risk decisions. Claim-level comparison is mandatory. |
+| V02 | US20240149923A1, sensor detection with fused data and sensor-state information | Potential overlap in sensor-health-aware fusion; refine around asynchronous timestamps, stale data, uncertainty and abstention. |
+| M01 | Same vehicle/road-water patent family leads listed for V01, plus rider-view flood-depth literature | Compare rider camera geometry, road plane, depth reference and two-wheel hazard envelope; avoid treating vehicle patents as automatically applicable or inapplicable. |
+| M02 | WO2023152758A1, two-wheeled vehicle lean-angle sensing; US20220024429A1, motorcycle posture/slip/lean sensing and control | Compare lean/yaw estimation, sensor placement/calibration, anomaly detection and control boundaries. |
+
+The floodwater patent hits above show that broad claims to vehicle flood detection, sensor fusion, road-water depth estimation or flood-crossing risk would be particularly difficult to distinguish without narrow, technically supported claim elements. This is a search-risk observation, not a legal opinion.
