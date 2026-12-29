@@ -166,6 +166,20 @@ def predict(model: dict[str, Any], row: dict[str, Any]) -> str:
             best_label, best_distance = label, distance
     return str(best_label)
 
+def holdout_gate(rows: list[dict[str, Any]], topic: str, minimum_known: int = 30) -> dict[str, Any]:
+    labels = [label_for(topic, row) for row in rows]
+    labels = [label for label in labels if label is not None]
+    classes = sorted(set(labels))
+    if len(labels) < minimum_known:
+        return {"status": "BLOCKED_INSUFFICIENT_TEST_LABELS", "test_known": len(labels),
+                "minimum_required": minimum_known, "test_classes": len(classes)}
+    if len(classes) < 2:
+        return {"status": "BLOCKED_SINGLE_CLASS_HOLDOUT", "test_known": len(labels),
+                "minimum_required": minimum_known, "test_classes": len(classes)}
+    return {"status": "PASS", "test_known": len(labels),
+            "minimum_required": minimum_known, "test_classes": len(classes)}
+
+
 def score(model: dict[str, Any], rows: list[dict[str, Any]], topic: str) -> dict[str, Any]:
     known = [(row, label_for(topic, row)) for row in rows]
     known = [(row, label) for row, label in known if label is not None]
@@ -242,6 +256,11 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
     test_groups = {str(r.get("sequence_id") or r["record_id"]) for r in test_rows}
     if (train_groups & val_groups) or (train_groups & test_groups) or (val_groups & test_groups):
         result["training"] = {"status": "BLOCKED_GROUP_SPLIT_LEAKAGE"}
+        return result
+    gate = holdout_gate(test_rows, topic)
+    result["holdout_gate"] = gate
+    if gate["status"] != "PASS":
+        result["training"] = {"status": gate["status"], "reason": "Holdout must contain at least 30 known records and two classes."}
         return result
     model = train_centroid(train_rows, topic, args.seed)
     result["training"] = {k: v for k, v in model.items() if k not in {"feature_keys", "encoder", "centroids"}}
