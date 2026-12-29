@@ -201,6 +201,7 @@ def main():
     g.add_argument("--seed",type=int,default=8901); g.add_argument("--output-dir",default="datasets/synthetic/structured_v1")
     a=sub.add_parser("audit"); a.add_argument("--dataset-dir",default="datasets/synthetic/structured_v1")
     args=p.parse_args()
-    if args.scenarios<20 or args.variants<1: p.error("scenarios must be >=20 and variants >=1")
+    if args.command == "generate" and (args.scenarios < 20 or args.variants < 1):
+        p.error("scenarios must be >=20 and variants >=1")
     return generate(args) if args.command=="generate" else audit(args)
 if __name__=="__main__": raise SystemExit(main())
