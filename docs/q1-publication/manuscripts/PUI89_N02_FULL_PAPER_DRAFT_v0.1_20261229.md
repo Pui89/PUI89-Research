@@ -1,6 +1,6 @@
 # N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage
 
-**Product:** PUI89 AI NOMAD  
+**Product:** AI-Mobile-Assistant-Robot  
 **Manuscript status:** LONG-FORM WORKING DRAFT v0.1 — NOT SUBMISSION READY  
 **Evidence status:** Research design only. Dataset generation, model implementation/training, experiments, numerical results, physical validation and novelty clearance are not claimed.  
 **Canonical authority:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`  
@@ -17,7 +17,7 @@
 
 Temperature thresholds alone may confuse workload transients, ambient changes and cooling degradation. The study tests whether a declared thermal-network model can separate expected transient response from fault-related residuals, and whether supervisory control can trade energy against thermal constraints. Novelty remains HOLD. This paper defines a reproducible synthetic-first study around the following question: Can thermal-model residuals identify cooling degradation and support energy-aware fan/load control within a declared portable-luggage thermal envelope? The protocol specifies a mathematical and sensor forward model, deterministic simulator-derived ground truth, prespecified classical baselines, group-disjoint evaluation, negative controls, out-of-distribution tests, uncertainty calibration and an explicit UNKNOWN/abstention state. It prohibits human annotation, manual label correction, pseudo-labels and model predictions as ground truth. The primary comparison is paired against the strongest fair prespecified baseline on a sealed test partition. The present manuscript reports the study design only: implementation, dataset, training, testing and physical validation remain unverified. The intended contribution is therefore a falsifiable evaluation framework; any methodological novelty claim remains subject to a claim-level prior-art review.
 
-**Keywords:** N02; PUI89 AI NOMAD; synthetic data; deterministic ground truth; sensor fusion; uncertainty estimation; reproducibility; fault awareness; abstention
+**Keywords:** N02; AI-Mobile-Assistant-Robot; synthetic data; deterministic ground truth; sensor fusion; uncertainty estimation; reproducibility; fault awareness; abstention
 
 ## 1. Introduction
 
@@ -58,7 +58,7 @@ Synthetic sensor values are generated from declared physical state and sensor mo
 
 ## 5. Synthetic data generation and automatic ground truth
 
-Create a deterministic multi-node thermal-network simulator with workload heat inputs, ambient boundary profiles, fan/airflow states and injected cooling faults such as reduced fan effectiveness or airflow blockage. Simulate node temperature, ambient, fan RPM/current and power channels with explicit sensor dynamics. Nominal workload transients and sensor-only glitches are negative controls.
+Create a deterministic multi-node thermal-network simulator with workload heat inputs, ambient boundary profiles, fan/airflow states and injected cooling faults such as reduced fan effectiveness or airflow blockage. Simulate node temperature, ambient, fan RPM/current and power channels with explicit sensor dynamics. Nominal workload transients and sensor-only glitches are negative controls. The independent reference must be a separately coded thermal-network/energy-balance implementation with analytic limiting-case checks; it must not call the primary generator's target functions. Later physical reference measurements require calibrated temperature probes, fan RPM/current and power telemetry.
 
 Every generated record must include canonical topic ID, generator revision, configuration hash, seed, units, coordinate frames, label-rule revision and provenance. Deterministic ground truth is computed from simulator state and versioned rules, not from model predictions. Label invariants and physical/geometric plausibility checks must execute before model fitting. Unsupported or unobservable cases are assigned UNKNOWN rather than forced into a class.
 
@@ -66,7 +66,7 @@ The dataset manifest must record source rights and commercial-use permission for
 
 ## 6. Methods and baselines
 
-Fixed temperature thresholds; first-principles residual threshold; EWMA/CUSUM residual detector; rule-based energy-aware controller. Learned methods only after baselines and model-rights review.
+Fixed temperature thresholds; first-principles RC/thermal-network residual thresholds; EWMA/CUSUM residual detector; rule-based energy-aware controller. Learned methods only after baselines and model-rights review. The comparison is specific to thermal degradation and control; N01 luggage handling-event reconstruction is a separate task with different states, labels and endpoints.
 
 The candidate method must be specified sufficiently to reproduce its inputs, preprocessing, architecture or algorithm, hyperparameters, training objective, stopping rule and inference procedure. If a learned model is used, its architecture, checkpoint hash, training data, code, licence, provenance, origin/control and security review must be recorded. No China-origin model, weights, cloud, compute, hardware or platform dependency is permitted under the project constraints.
 
