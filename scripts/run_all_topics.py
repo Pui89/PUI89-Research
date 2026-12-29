@@ -35,6 +35,7 @@ BLOCKED_TRAINING = {
     "N02": "Thermal residual/energy target is directly derived from exposed observations; physical model fidelity unverified.",
     "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
     "C02": "Current known examples are positive-only localization-valid records; no valid negative class for classification.",
+    "V02": "Five-seed artifact shows only 2.23% mean test-label coverage (about 3.8 known test records per seed); classification metrics are not statistically informative.",
 }
 LABEL_PATHS = {
     "S02": ("robot_fault_type",),
