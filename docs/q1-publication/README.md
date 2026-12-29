@@ -157,3 +157,9 @@ See [PUI89 Q1 12-Topic Manuscript and Execution Readiness Audit — 29 December 
 - [GPT Documentation Closure Register](PUI89_GPT_DOCUMENTATION_CLOSURE_REGISTER_20261229.md)
 
 The supplement consolidates topic-by-topic scope boundaries, methods requirements, non-claims, evidence blockers and release gates for all 12 canonical topics. It closes the available GPT drafting and cross-document control work only; it does not claim empirical completion or submission readiness.
+
+## Preliminary literature and patent collision audit — all 12 topics
+
+- [English targeted audit](PUI89_PRELIMINARY_LITERATURE_AND_PATENT_COLLISION_AUDIT_ALL12_20261229.md)
+
+This public-source targeted screen records direct/adjacent literature and patent leads, narrowing decisions and unresolved novelty holds for all 12 canonical topics. It is not a systematic review, FTO opinion or novelty clearance.
