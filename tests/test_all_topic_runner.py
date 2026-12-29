@@ -34,6 +34,14 @@ class AllTopicRunnerTests(unittest.TestCase):
     def test_v02_training_is_blocked_when_known_label_coverage_is_too_low(self):
         self.assertIn("2.23%", BLOCKED_TRAINING["V02"])
 
+    def test_n02_uses_degradation_state_not_residual_as_classification_target(self):
+        self.assertEqual(
+            label_for("N02", {"ground_truth": {"status": "KNOWN", "value": {
+                "degradation_state": "fan_efficiency_loss", "thermal_model_residual_c": 2.3
+            }}}),
+            "fan_efficiency_loss",
+        )
+
     def test_c01_s01_labels_are_extracted_after_oracle_separation(self):
         self.assertEqual(
             label_for("C01", {"ground_truth": {"status": "KNOWN", "value": "appearance_group_2"}}),
