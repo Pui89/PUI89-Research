@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.run_all_topics import label_for, split_name, train_centroid, predict
+from scripts.run_all_topics import assign_group_splits, label_for, split_name, train_centroid, predict
 
 
 class AllTopicRunnerTests(unittest.TestCase):
@@ -20,6 +20,16 @@ class AllTopicRunnerTests(unittest.TestCase):
     def test_record_split_is_deterministic(self):
         record_id = "C01-topic-v1-89-000001"
         self.assertEqual(split_name(record_id, 89), split_name(record_id, 89))
+
+    def test_records_from_same_sequence_never_cross_splits(self):
+        rows = [
+            {"record_id": "r1", "sequence_id": "session-a"},
+            {"record_id": "r2", "sequence_id": "session-a"},
+            {"record_id": "r3", "sequence_id": "session-b"},
+        ]
+        splits = assign_group_splits(rows, 89)
+        self.assertEqual(splits["r1"], splits["r2"])
+        self.assertIn(splits["r3"], {"train", "validation", "test"})
 
     def test_nearest_centroid_baseline_learns_separable_toy_input(self):
         rows = []
