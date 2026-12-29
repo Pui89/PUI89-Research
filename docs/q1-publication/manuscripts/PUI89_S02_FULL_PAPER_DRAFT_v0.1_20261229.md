@@ -33,8 +33,10 @@ The study is limited to the canonical scope registered for S02. It does not exte
 
 ### 1.3 Hypotheses and estimand
 
-- **H0:** Physics-residual features do not improve source attribution or detection delay over signal-statistics and frequency-domain baselines.
-- **H1:** They improve event-level source attribution at a prespecified false-alarm rate on held-out terrain, gait and fault groups.
+- **H0:** Physics-referenced features do not improve event-level source attribution over signal-statistics/frequency-domain and physics-residual baselines.
+- **H1:** They improve event-level source attribution at a predeclared UNKNOWN coverage on held-out terrain, gait and fault groups.
+
+**Primary endpoint:** Event-level source-attribution macro-F1 at the frozen UNKNOWN-coverage target. Event recall at a fixed false-alarm rate, detection delay and calibration are secondary outcomes. This protocol does not study recovery-state estimation.
 
 The primary estimand is the paired difference between the proposed method and the strongest prespecified fair baseline on a sealed, group-disjoint test set. Practical significance thresholds, allowable error bounds and sample-size rationale are unresolved and must be justified and frozen before test generation or unsealing. Exploratory endpoints will be labelled as such and will not replace the primary endpoint.
 
@@ -110,7 +112,7 @@ This section is intentionally reserved for the executed study. It must contain: 
 
 The expected value of the proposed protocol is methodological: it makes assumptions, observability, sensor faults, group-level generalisation and uncertainty explicit. Whether the proposed method improves on the baselines is an empirical question and cannot be inferred from the protocol itself. If performance improves only on in-distribution synthetic scenes, the conclusion must remain limited to those scenes. If a simple baseline performs equally well, the manuscript should report that result and reconsider the complexity of the proposed method.
 
-Model mismatch, uncalibrated dynamics and unrealistic contact simulation can create misleading residuals. No certified fault diagnosis or autonomous recovery authority is implied.
+Model mismatch, uncalibrated dynamics and unrealistic contact simulation can create misleading residuals. The output is source attribution/abstention only; no certified fault diagnosis, hardware recovery success or autonomous recovery authority is implied.
 
 A further limitation is the synthetic-to-real gap. Deterministic labels provide exact knowledge of the simulator state, but exact simulator labels do not establish that the simulator reproduces real-world sensor physics or product behaviour. Any future physical validation must be a separately designed study with calibrated hardware, independent reference measurements, safety review and a distinct evidence namespace.
 
