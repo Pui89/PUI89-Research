@@ -235,3 +235,17 @@ The literature screen surfaced fewer directly relevant sources for N01 and M02 i
 ### 12.3 Updated evidence decision
 
 The config/dossier source-level checks and 6×12 portfolio consistency checks are positive engineering signals. They do not change the overall decision: **NOT READY FOR Q1 SUBMISSION**. A structural PASS is not an empirical result, novelty clearance, data-rights approval, independent GT audit, real-world validation or a journal quartile designation.
+
+
+### 12.4 Additional regression coverage committed
+
+Added two further tests to `tests/test_portfolio_72_workstreams.py`:
+
+1. Empty evidence manifest: asserts all 72 workstreams are screened, the 12 primary lanes remain blocked for missing evidence, 60 cross-product lanes remain adaptation-review-only, and neither training nor dataset download is authorized.
+2. Fully populated manifest declarations: asserts that even when all five gate booleans and evidence references are present, primary lanes only reach `MANIFEST_COMPLETE_REQUIRES_INDEPENDENT_VERIFICATION`, adaptation lanes remain blocked for product-specific review, and training/download remain unauthorized.
+
+The test module now contains seven test functions, including the original tests and the three new coordinator/screening regressions. The test source was fetched back from the branch and checked for all three new test definitions. These tests are **committed but not executed under pytest**.
+
+### 12.5 Branch/CI state at latest audit
+
+Latest branch head after the additional tests: `b8b0492ab3a215ce9f328d2d19284b8325e8a21c`. The branch currently compares as 35 commits ahead and 1 behind `main` (diverged). The single main-side change touches M01/M02 YAML; the branch versions intentionally remove obsolete duplicate field names while retaining the required canonical keys. No merge or PR was performed. The latest commit has no associated push workflow runs and no commit status checks; this is not a CI PASS.
