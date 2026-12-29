@@ -23,6 +23,7 @@ from pui89_core.topic_generators import (
     validate_topic_records,
 )
 from pui89_core.synthetic_semantics import validate_semantic_records
+from pui89_core.c02_geometry import evaluate_c02_geometry
 
 TOPICS = tuple(TOPIC_PRODUCTS)
 # Fail closed where labels are directly computable from exposed inputs or
@@ -271,6 +272,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         "split_method": "sha256_sequence_id_group_70_15_15",
         "warning": "Synthetic sequence-group split; generated sequence IDs may be one-record groups and this is not scene/object/site/route/device holdout or independent physical validation.",
     }
+    if topic == "C02":
+        result["holdout"]["test"]["geometry_regression"] = evaluate_c02_geometry(test_rows)
+        result["holdout"]["validation"]["geometry_regression"] = evaluate_c02_geometry(val_rows)
     model_export = {
         "topic": topic,
         "method": model["method"],
