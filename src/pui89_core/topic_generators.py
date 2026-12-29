@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random
 from typing import Any
-GENERATOR_VERSION="0.6.0"
+GENERATOR_VERSION="0.7.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -21,13 +21,14 @@ def _scenario(c,r):
   return {"visible_hue_deg":h_obs,"saturation":s_obs,"brightness":b_obs,"surface_texture_index":t_obs,"appearance_measurement_noise_model":"hue_sigma_3deg;saturation_sigma_0.03;brightness_sigma_0.04;texture_sigma_0.05","observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_material_parameters_with_noisy_camera_feature_observations","rule":"four_bin_observable_appearance_score_v1; score retained only in simulator GT audit; not biological maturity","simulator_latent_truth_audit_only":latent}
  if c=="C02":
   z=_r(r.uniform(4.0,12.0),4)
-  # Keep the synthetic target inside the common calibrated image frustum.
+  # Latent 3D target geometry is simulator truth; only noisy 2D detections
+  # and declared camera calibration are exposed as model inputs.
   x_limit=max(.1,(640.0-30.0)*z/800.0-.45)
   y_limit=max(.1,(360.0-30.0)*z/800.0)
   xyz=[_r(r.uniform(-x_limit,x_limit)),_r(r.uniform(-y_limit,y_limit)),z]
   fx=800.0; fy=800.0; cx=640.0; cy=360.0
   offsets=(-0.45,-0.15,0.15,0.45)
-  occlusion_mask=[r.random()<.35 for _ in offsets]
+  occlusion_mask=[r.random()<.45 for _ in offsets]
   projected=[]; residual_sq=[]
   for view,occluded in enumerate(occlusion_mask):
    if not occluded:
@@ -35,13 +36,14 @@ def _scenario(c,r):
     true_u=fx*x_cam/z_cam+cx; true_v=fy*xyz[1]/z_cam+cy
     du=r.gauss(0,.35); dv=r.gauss(0,.35)
     measured_u=_r(true_u+du,3); measured_v=_r(true_v+dv,3)
-    projected.append({"view_id":view,"u_px":measured_u,"v_px":measured_v,"occluded":False})
+    projected.append({"view_id":view,"u_px":measured_u,"v_px":measured_v})
     residual_sq.extend((du*du,dv*dv))
   views=len(projected)
   err=_r((sum(residual_sq)/len(residual_sq))**.5,4) if residual_sq else None
-  visible=views>=2 and err is not None and err<=1.0
+  localization_valid=views>=2 and err is not None and err<=1.0
   d=_r(sum(v*v for v in xyz)**.5)
-  return {"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
+  value={"localization_valid":localization_valid,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err}
+  return {"visible_views":views,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":value,"status":"KNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"all scenes retain deterministic simulator 3D truth; model sees only noisy 2D detections and declared calibration; localization_valid is false when fewer than two views or reprojection RMS exceeds 1px; geometry regression metrics must be reported only on valid-localization scenes; synthetic projection only"}
  if c=="S01":
   # Latent terrain properties define simulator truth; inputs are noisy estimates.
   s_true=r.uniform(0,45); rough_true=r.random(); step_true=r.uniform(0,.35); clear_true=r.uniform(0,.45); mu_true=r.uniform(.1,1)
@@ -68,18 +70,26 @@ def _scenario(c,r):
   return {"identity_features_required":False,"camera_in_private_zone":False,"motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,"sensitive_action_visible":sensitive,"raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_and_agent_presence_state","rule":"occupancy label from simulator agent presence; sensor channels are noisy identity-free observations; sensitive-region visibility is handled separately by privacy policy"}
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
-  quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
-  fault={name:(quality[name]<.18) for name in quality}
-  sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
+  names=("water","smoke","temperature","electrical","humidity")
+  quality={name:r.random() for name in names}
+  common_mode_fault=r.random()<.04
+  fault={name:(common_mode_fault or quality[name]<.18) for name in names}
+  sensor_age={name:_r(r.uniform(0,1800),1) for name in names}
   latent={"water_leak":leak,"smoke_level":smoke,"temperature_c":temp,"electrical_current_a":current,"humidity_pct":humidity}
-  observed={"water":leak,"smoke":smoke>.25,"temperature":temp>55,"electrical":current>18,"humidity":humidity>85}
-  usable=[name for name in quality if not fault[name] and sensor_age[name]<=1000]
-  # These channels observe different hazard families; disagreement between (for
-  # example) smoke and water flags is not a sensor conflict.
+  # Sensor responses are noisy measurements; thresholded hazard flags are never
+  # exposed. Ground-truth hazard state is computed independently from latent truth.
+  readings={
+   "water_level_mm":_r(max(0.0,(12.0 if leak else 0.0)+r.gauss(0,2.0)),3),
+   "smoke_ppm":_r(max(0.0,smoke*100.0+r.gauss(0,3.0)),3),
+   "temperature_c":_r(temp+r.gauss(0,.8),3),
+   "electrical_current_a":_r(max(0.0,current+r.gauss(0,.25)),3),
+   "humidity_pct":_r(max(0.0,min(100.0,humidity+r.gauss(0,1.5))),3),
+  }
+  usable=[name for name in names if not fault[name] and sensor_age[name]<=1000]
   enough=len(usable)>=3
-  hazard=any(observed[name] for name in usable)
+  hazard=leak or smoke>.25 or temp>55 or current>18 or humidity>85
   value=("hazard_supported" if hazard else "no_hazard_supported") if enough else None
-  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
+  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"common_mode_fault":common_mode_fault,"sensor_age_ms":sensor_age,"sensor_readings":readings,"usable_sensor_count":len(usable)},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"latent_simulator_hazard_state_with_noisy_physical_sensor_response_and_independent_fault_injection","simulator_latent_truth_audit_only":latent,"rule":"hazard GT is computed from latent event state (water leak OR smoke>0.25 OR temperature>55C OR current>18A OR humidity>85%); model inputs contain noisy continuous sensor readings, never thresholded hazard flags; require at least three fresh nonfaulty modalities; otherwise UNKNOWN"}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
