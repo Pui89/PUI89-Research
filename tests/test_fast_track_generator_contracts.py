@@ -78,6 +78,18 @@ class FastTrackGeneratorContracts(unittest.TestCase):
                 self.assertIsNone(gt["value"])
                 self.assertTrue(usable < 3 or x["estimate_spread"] > 0.2)
 
+    def test_c02_and_h02_no_longer_expose_direct_target_flags(self):
+        c02 = generate_topic_records("C02", 1000, 20261230)
+        self.assertEqual({r["ground_truth"]["value"]["localization_valid"] for r in c02}, {True, False})
+        for row in c02:
+            self.assertNotIn("occlusion_mask", row["inputs"])
+            self.assertNotIn("target_geometry_known", row["inputs"])
+        h02 = generate_topic_records("H02", 1000, 20261230)
+        for row in h02:
+            self.assertNotIn("observed_hazard_flags", row["inputs"])
+            self.assertNotIn("cross_sensor_conflict", row["inputs"])
+            self.assertIn("simulator_latent_truth_audit_only", row["ground_truth"])
+
 
 if __name__ == "__main__":
     unittest.main()
