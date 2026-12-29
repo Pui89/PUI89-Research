@@ -45,15 +45,18 @@ def test_H02_is_sensor_fault_aware_multimodal_home_hazard_assessment():
 def test_N01_is_luggage_handling_event_reconstruction_not_wheel_terrain():
  rec=generate_topic_records("N01",8,89)
  assert all(x["ground_truth"]["target"]=="luggage_handling_event_reconstruction" for x in rec)
- assert all({"simulator_event_state","contact_impulse_ns","imu_accel_xyz_mps2","sensor_timestamp_offset_s"} <= x["inputs"].keys() for x in rec)
+ assert all({"contact_impulse_ns","imu_accel_xyz_mps2","sensor_timestamp_offset_s"} <= x["inputs"].keys() for x in rec)
+ assert all("simulator_event_state" not in x["inputs"] for x in rec)
+ assert all(x["ground_truth"]["simulator_state"]["event_type"] == x["ground_truth"]["value"]["event_type"] for x in rec)
  assert all("wheel_angular_speed_rad_s" not in x["inputs"] for x in rec)
  assert all("damage" not in str(x["ground_truth"]["value"]).lower() for x in rec)
 
 def test_N02_is_thermal_degradation_not_travel_environment_perception():
  rec=generate_topic_records("N02",8,89)
  assert all(x["ground_truth"]["target"]=="cooling_degradation_and_energy_aware_control" for x in rec)
- assert all({"ambient_temperature_c","temperature_telemetry_c","fan_rpm","fan_energy_wh",
-  "cooling_degradation_injected","thermal_model_residual_c"} <= x["inputs"].keys() for x in rec)
+ assert all({"ambient_temperature_c","temperature_telemetry_c","fan_rpm","fan_energy_wh"} <= x["inputs"].keys() for x in rec)
+ assert all("cooling_degradation_injected" not in x["inputs"] and "thermal_model_residual_c" not in x["inputs"] for x in rec)
+ assert all(x["ground_truth"]["simulator_state"]["cooling_degradation_injected"] is (x["ground_truth"]["simulator_state"]["degradation_state"] != "healthy") for x in rec)
  assert all(x["ground_truth"]["status"] in {"KNOWN","UNKNOWN"} for x in rec)
  assert all("free_space_fraction" not in x["inputs"] for x in rec)
 
@@ -72,7 +75,7 @@ def test_N01_visual_scene_represents_smart_luggage_and_contact_event():
  names={x["object_name"] for x in geo["objects"]}
  assert any(x.startswith("smart_suitcase_body_") for x in names)
  assert "inertial_sensor_module" in names
- if rec["inputs"]["contact_event"]:
+ if rec["ground_truth"]["simulator_state"]["contact_event"]:
   assert "simulated_contact_impact_marker" in names
 
 def test_N02_visual_scene_represents_thermal_module_and_cooling():
