@@ -39,7 +39,7 @@ The table describes the runner's policy, not a claim that a run has occurred. Th
 
 ## Important limitations
 
-- The default split is a deterministic random-record 70/15/15 split using SHA-256 of record IDs. It is not an object-, scene-, site-, route-, or physical-device-held-out split. Do not use it as final publication evidence.
+- The runner assigns all records sharing a sequence_id to the same deterministic 70/15/15 split using SHA-256 group hashing (falling back to record_id only when sequence_id is absent). It explicitly checks that groups do not cross train/validation/test. The current pilot generator creates one sequence_id per record, so this does not yet provide a meaningful multi-record sequence holdout; it is not an object-, scene-, site-, route-, or physical-device-held-out split. Do not use it as final publication evidence.
 - Nearest-centroid is a transparent, low-compute reference baseline, not a state-of-the-art model and not a product model.
 - The current generators include simplified/procedural pilot models. Passing schema/semantic checks does not establish simulator fidelity, scientific validity, or real-world performance.
 - UNKNOWN records are not converted into negative labels. The runner reports known/unknown counts and evaluates only available known labels.
