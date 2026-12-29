@@ -79,3 +79,12 @@ The all-topic runner branch now incorporates the C01 and S01 observation/latent-
 - C01/S01 are therefore eligible for exploratory CPU baselines in the runner branch. This does not validate rendered vision, terrain contact physics, or physical performance.
 
 The source, test and guide files were read back after commit. These latest changes have not yet been run in CI; do not treat the regression tests as passed. V02 remains blocked for low known-label coverage; C02 remains blocked for positive-only labels.
+
+
+## 8. Additional Fast Track runner safeguards
+
+The runner now supports N02 classification using only the simulator's `degradation_state` class as the target; the residual and fan-energy values remain diagnostics and are not used as class labels. V02's generator was adjusted to retain asynchronous timestamp/quality variation while increasing the expected fraction of records with at least three sufficiently fresh modalities. The generator contract test requires at least 30% known-label coverage on its fixed seed.
+
+To prevent a superficially successful but statistically tiny test partition, the runner now requires at least 30 known test records and at least two test classes before fitting a baseline. This is a minimal execution guard, not a power analysis or a substitute for confidence intervals and grouped external holdouts.
+
+These are source and test additions only. Their runtime status remains NOT YET CI-VERIFIED until the dedicated workflow executes on the current branch.
