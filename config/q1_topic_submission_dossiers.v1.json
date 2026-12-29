@@ -193,7 +193,7 @@
       "title": "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
       "question": "Can synchronized dynamics distinguish terrain excitation from robot/system anomalies under changing terrain and injected faults?",
       "unit": "robot episode × terrain-excitation/fault event",
-      "novelty": "Physics-referenced, identifiability-aware source attribution between external terrain excitation and robot/system anomalies, with UNKNOWN when the available observations cannot distinguish causes; not recovery-state estimation.",
+      "novelty": "Physics-referenced, identifiability-aware source attribution between external terrain excitation and robot/system anomalies, with UNKNOWN when the available observations cannot distinguish causes; not a mobility-restoration task.",
       "gt": "Simulator excitation source, contact forces, joint/motor state, injected fault state and deterministic event rules. Physical references require separate calibrated IMU/joint/force telemetry.",
       "baseline": [
         "Signal-statistics/frequency rules",
@@ -380,7 +380,7 @@
         "EWMA/CUSUM residual detector",
         "Rule-based controller"
       ],
-      "primary": "Failure recall at fixed false-alarm rate and lead-time threshold",
+      "primary": "Thermal cooling-fault event recall at a predeclared false-alarm rate on held-out thermal parameter/workload groups",
       "secondary": [
         "Fault macro-F1/PR-AUC",
         "Detection delay",
