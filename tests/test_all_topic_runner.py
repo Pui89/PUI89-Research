@@ -31,8 +31,9 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(splits["r1"], splits["r2"])
         self.assertIn(splits["r3"], {"train", "validation", "test"})
 
-    def test_v02_training_is_blocked_when_known_label_coverage_is_too_low(self):
-        self.assertIn("2.23%", BLOCKED_TRAINING["V02"])
+    def test_v02_is_eligible_after_coverage_redesign_and_n02_uses_class_target(self):
+        self.assertNotIn("V02", BLOCKED_TRAINING)
+        self.assertNotIn("N02", BLOCKED_TRAINING)
 
     def test_n02_uses_degradation_state_not_residual_as_classification_target(self):
         self.assertEqual(
