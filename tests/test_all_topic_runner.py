@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.run_all_topics import assign_group_splits, label_for, split_name, train_centroid, predict
+from scripts.run_all_topics import BLOCKED_TRAINING, assign_group_splits, label_for, split_name, train_centroid, predict
 
 
 class AllTopicRunnerTests(unittest.TestCase):
@@ -30,6 +30,9 @@ class AllTopicRunnerTests(unittest.TestCase):
         splits = assign_group_splits(rows, 89)
         self.assertEqual(splits["r1"], splits["r2"])
         self.assertIn(splits["r3"], {"train", "validation", "test"})
+
+    def test_v02_training_is_blocked_when_known_label_coverage_is_too_low(self):
+        self.assertIn("2.23%", BLOCKED_TRAINING["V02"])
 
     def test_nearest_centroid_baseline_learns_separable_toy_input(self):
         rows = []
