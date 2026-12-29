@@ -99,7 +99,7 @@ def validate(data, registry_path=REGISTRY):
         errors.append("N02: unit and primary endpoint must be thermal-task specific")
     if "independent" not in n02["independent"] or "thermal" not in n02["independent"] or "kinematic" in n02["independent"] or "clearance" in n02["independent"]:
         errors.append("N02: independent reference must be an independent thermal/energy-balance reference")
-    if "n01" in n02["reviewer"] or "slip estimation" in n02["reviewer"]:
+    if "slip estimation" in n02["reviewer"] or "wheel slip" in n02["reviewer"]:
         errors.append("N02: reviewer comparison must not conflate N01 handling events/slip")
 
     s02={field:text_field("S02",field) for field in ("unit","novelty","primary","independent")}
