@@ -65,8 +65,8 @@ The following IDs, product assignments and titles are copied from the [Canonical
 | S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies |
 | H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation |
 | H02 | AI HOME | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment |
-| N01 | AI NOMAD | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
-| N02 | AI NOMAD | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
+| N01 | AI-Mobile-Assistant-Robot | Luggage Handling-Event Reconstruction from Multimodal Sensor Data |
+| N02 | AI-Mobile-Assistant-Robot | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage |
 | V01 | PUI89 AI Global SUV | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions |
 | V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention |
 | M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment |
@@ -106,7 +106,7 @@ Status: DOCUMENTED / PROPOSED architecture. Documentation only; no live factory 
 ### 03 — PUI89 AI HOME — Indoor Assistance Robot
 **Indoor assistive robotics and reliable embodied AI.** Studies indoor perception, environmental understanding, human-aware assistance, safe action proposals and dependable operation for a compact mobile assistant.
 
-### 04 — PUI89 AI NOMAD — Compact Four-Wheel Mobile Assistant
+### 04 — AI-Mobile-Assistant-Robot — Compact Four-Wheel Mobile Assistant
 **N01 — Luggage Handling-Event Reconstruction from Multimodal Sensor Data.**  
 **N02 — Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage.** PROPOSED / DOCUMENTED only; novelty remains HOLD pending claim-level patent and literature review. No implementation, training, testing or physical validation is claimed.
 
@@ -246,7 +246,7 @@ Proposed, owner-review-required requirements for the six active products. AI met
 | Coconut Harvest AI | [PRS](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_COCONUT_HARVEST_AI_PRS_V0.1.th.md) |
 | Sentinel Robot Dog | [PRS](docs/prs/PUI89_SENTINEL_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_SENTINEL_PRS_V0.1.th.md) |
 | AI HOME | [PRS](docs/prs/PUI89_AI_HOME_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_HOME_PRS_V0.1.th.md) |
-| AI NOMAD | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
+| AI-Mobile-Assistant-Robot | [PRS](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_NOMAD_PRS_V0.1.th.md) |
 | AI Global SUV | [PRS](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_GLOBAL_SUV_PRS_V0.1.th.md) |
 | AI Step-Through Scooter | [PRS](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.md) | [ข้อกำหนดภาษาไทย](docs/prs/PUI89_AI_STEP_THROUGH_SCOOTER_PRS_V0.1.th.md) |
 
@@ -387,7 +387,7 @@ The new PUI89 Multi-Dimensional Engineering framework maps all twelve engineerin
 
 - [PUI89 Multi-Dimensional Engineering 12D Standard](docs/engineering/PUI89_MULTIDIMENSIONAL_ENGINEERING_12D_STANDARD_V1_2026-12-24.md) — twelve engineering domains, free/open-source candidate toolchain, evidence gates, zero-cost and research-integrity rules.
 - [6 Products × 12 Topics × 12D Coverage Matrix](docs/engineering/PUI89_6_PRODUCT_12_TOPIC_12D_COVERAGE_MATRIX_2026-12-24.md) — canonical topic mapping, dimension applicability and shared tool candidates.
-- Product profiles: [Coconut Harvest AI](docs/engineering/PUI89_12D_COCONUT_HARVEST_AI_PROFILE_2026-12-24.md) · [Sentinel Robot Dog](docs/engineering/PUI89_12D_SENTINEL_ROBOT_DOG_PROFILE_2026-12-24.md) · [AI HOME](docs/engineering/PUI89_12D_AI_HOME_PROFILE_2026-12-24.md) · [AI NOMAD](docs/engineering/PUI89_12D_AI_NOMAD_PROFILE_2026-12-24.md) · [AI Global SUV](docs/engineering/PUI89_12D_GLOBAL_SUV_PROFILE_2026-12-24.md) · [AI Step-Through Scooter](docs/engineering/PUI89_12D_STEP_THROUGH_SCOOTER_PROFILE_2026-12-24.md).
+- Product profiles: [Coconut Harvest AI](docs/engineering/PUI89_12D_COCONUT_HARVEST_AI_PROFILE_2026-12-24.md) · [Sentinel Robot Dog](docs/engineering/PUI89_12D_SENTINEL_ROBOT_DOG_PROFILE_2026-12-24.md) · [AI HOME](docs/engineering/PUI89_12D_AI_HOME_PROFILE_2026-12-24.md) · [AI-Mobile-Assistant-Robot](docs/engineering/PUI89_12D_AI_NOMAD_PROFILE_2026-12-24.md) · [AI Global SUV](docs/engineering/PUI89_12D_GLOBAL_SUV_PROFILE_2026-12-24.md) · [AI Step-Through Scooter](docs/engineering/PUI89_12D_STEP_THROUGH_SCOOTER_PROFILE_2026-12-24.md).
 
 The canonical registry remains authoritative for topic identity, scope, automatic ground truth and exclusions. N02 novelty remains HOLD. All tool versions, licenses, dependencies and third-party assets require separate admission review.
 
