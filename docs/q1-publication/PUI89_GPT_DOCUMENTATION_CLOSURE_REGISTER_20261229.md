@@ -111,3 +111,27 @@ Synthetic-only findings must not be presented as physical validation, sim-to-rea
 **Submission decision:** NOT READY.
 
 This register is a control document, not evidence that the work in section 8 has been executed.
+
+
+## 10. GPT documentation closeout supplement — 29 December 2026
+
+Added the controlling [GPT Documentation Closeout Supplement](PUI89_GPT_DOCUMENTATION_CLOSEOUT_SUPPLEMENT_20261229.md) and indexed it from the publication README. The supplement consolidates:
+- topic-specific target boundaries, non-targets and methods requirements for C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02;
+- shared deterministic-GT, oracle-separation, rights/origin, leakage, baseline, negative-control, uncertainty, statistical and reproducibility rules;
+- a gate-by-gate evidence ledger and a final documentation disposition.
+
+This closes the available GPT-authored portfolio documentation and cross-topic control drafting for the current branch. It does **not** close evidence-dependent manuscript work. All 12 papers remain working drafts; G1 literature/patent review is HOLD for all topics; experiment execution, independent GT verification, locked-test statistics, physical validation and journal/author checks remain incomplete.
+
+## 11. Current branch write record
+
+- Closeout supplement created in this branch: commit `4ea8b810b42f35bc90b59e454d3474aa48b027fb`.
+- Publication README updated to index the supplement: commit `3927d4fd15894607416305f188397635ff85248a`.
+- No merge, PR, publication or deployment is claimed. The working branch remains separate from `main`.
+
+## 12. Closure decision
+
+**GPT-owned documentation drafting:** CLOSED for the currently accessible repository scope; the supplement and README index are committed.
+
+**Evidence-dependent scientific and submission documentation:** OPEN / BLOCKED. Results, verified claim-level references, rights evidence, actual validator/test reports, generated datasets, statistical outputs, independent reproduction, physical measurements, final authorship declarations and journal fee/indexing verification cannot be truthfully completed from the currently available source-only access.
+
+Do not relabel the portfolio as 12 completed papers or Q1-ready. Promotion requires the exact retained artifacts specified in the supplement.
