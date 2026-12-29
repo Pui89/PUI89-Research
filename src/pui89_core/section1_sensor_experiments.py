@@ -585,7 +585,7 @@ def analyze_experiment_portfolio(result: dict[str, Any]) -> dict[str, Any]:
         "analysis": analyses,
         "decision": "NO_SENSOR_ADOPTION_AUTHORIZED",
         "limitations": [
-            "Fixed rules are not trained models or calibrated detection thresholds.",
+            "Fixed rules are not trained models; they are not calibrated and do not establish calibrated detection thresholds.",
             "Idealized signals are not physical propagation or transducer models.",
             "Metrics do not establish real-world accuracy, safety, range or product readiness.",
             "Ablation, OOD, interference, multipath and hardware validation remain pending.",
