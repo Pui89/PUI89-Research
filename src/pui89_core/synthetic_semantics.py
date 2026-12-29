@@ -161,6 +161,10 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if event in {"pickup", "tilt", "rolling", "stationary"} and x.get("contact_impulse_ns") != 0:
             errors.append("N01_noncontact_event_has_contact_impulse")
     elif code == "N02":
+        if gt["status"] == "KNOWN" and (gt.get("value") or {}).get("degradation_state") not in {
+            "healthy", "heatsink_resistance_increase", "fan_efficiency_loss", "airflow_obstruction"
+        }:
+            errors.append("N02_degradation_state_label_invalid")
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
             if gt["status"] != "UNKNOWN":
                 errors.append("N02_faulty_or_stale_temperature_must_abstain")
