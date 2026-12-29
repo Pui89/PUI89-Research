@@ -46,7 +46,30 @@ jobs:
       - name: Test canonical topic table guard
         run: python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
 
+      - name: Test canonical six-product portfolio alignment
+        run: python -m unittest discover -s tests -p "test_canonical_portfolio_alignment.py" -v
+
       - name: Test fast-track CLI import paths
+        run: python -m unittest discover -s tests -p "test_q1_fast_track_cli_imports.py" -v
+
+      - name: Run fail-closed 6x12, five-seed synthetic portfolio
+        run: |
+          python research_tools/run_q1_portfolio.py \
+            --output-dir "$RUNNER_TEMP/pui89_q1_portfolio" \
+            --count 1200 \
+            --seeds 8901 18901 28901 38901 48901 \
+            --workers 4 \
+            --workstream-workers 12 \
+            --timeout 2400
+
+      - name: Upload immutable Q1 synthetic evidence bundle
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pui89-q1-12-topic-synthetic-evidence
+          path: ${{ runner.temp }}/pui89_q1_portfolio/
+          if-no-files-found: warn
+          retention-days: 14
         run: python -m unittest discover -s tests -p "test_q1_fast_track_cli_imports.py" -v
 
       - name: Run fail-closed 6x12, five-seed synthetic portfolio
