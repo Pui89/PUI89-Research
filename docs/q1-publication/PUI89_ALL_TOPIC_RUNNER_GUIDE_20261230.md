@@ -29,9 +29,9 @@ The runner iterates through all 12 topics in one reproducible invocation. Datase
 | H01 | Attempted | Allowed after structural and semantic validators pass |
 | H02 | Attempted | Blocked: current evidence label is a direct rule over exposed hazard flags, not independent physical GT |
 | N01 | Attempted | Allowed after structural and semantic validators pass |
-| N02 | Attempted | Blocked: residual/energy outputs are directly derived from exposed observations and simulator fidelity is unverified |
+| N02 | Attempted | Eligible for exploratory classification on the simulator's hidden degradation-state GT; residual/energy fields remain diagnostics, not the class target. Thermal simulator fidelity and identifiability remain unvalidated |
 | V01 | Attempted | Allowed after structural and semantic validators pass |
-| V02 | Attempted | Blocked: five-seed artifact has only 2.23% mean test-label coverage; known test sample is too sparse for meaningful classification |
+| V02 | Attempted | Eligible after generator coverage redesign: quality/latency distributions retain asynchronous faults while targeting at least 30% known-label coverage; verify with CI run before interpreting metrics |
 | M01 | Attempted | Allowed after structural and semantic validators pass |
 | M02 | Attempted | Blocked: anomaly residual is directly computable from exposed yaw/reference inputs; dynamics are simplified |
 
