@@ -21,11 +21,11 @@
 | ID | Product | Current branch action | Remaining highest-priority GPT work |
 |---|---|---|---|
 | C01 | Coconut Harvest AI | Noisy camera-feature observations; exact score in audit-only latent GT; baseline eligible | Build image-rendered fruit scenes, cultivar/lighting/viewpoint/occlusion variation, object-level holdouts and taxonomy justification |
-| C02 | Coconut Harvest AI | Calibrated multi-view pinhole observations; known examples positive-only; baseline blocked | Add negative/unobservable/fully occluded cases, camera perturbation, 3D uncertainty and valid localization metrics |
+| C02 | Coconut Harvest AI | Noisy multi-view 2D detections; latent 3D truth retained in GT; positive/negative localizability labels; exploratory classification baseline enabled | Add image-rendered fruit geometry, calibration/pose perturbation, uncertainty-aware 3D regression and valid-only geometry metrics |
 | S01 | Sentinel | Noisy terrain estimates; exact terrain parameters in audit-only latent GT; baseline eligible | Add mesh/contact/robot gait and payload physics, parameter sources, false-safe analysis |
 | S02 | Sentinel | 256-sample signal decomposition and sensor-fault abstention; baseline eligible | Add paired counterfactual terrain/fault episodes, motor/joint/force channels, time drift, stronger source attribution and unseen-condition holdouts |
 | H01 | AI HOME | Identity-free occupancy toy channels; baseline eligible | Add RF/multipath/room geometry and device-placement variation, privacy/linkability attack tests, utility-risk curves |
-| H02 | AI HOME | Sensor health/age and evidence-availability logic; baseline blocked | Separate hazard truth from observable flags; add physical sensor-response models, correlated faults, nuisance events and calibrated abstention |
+| H02 | AI HOME | Hazard GT computed from latent physical event state; noisy continuous sensor readings exposed; thresholded hazard flags removed; exploratory baseline enabled | Calibrate sensor response/noise, model nuisance events and correlated failure modes, and validate abstention/risk-coverage |
 | N01 | AI NOMAD | Event-conditioned inertial/contact features; baseline eligible | Upgrade to multi-axis time sequences, rigid-body trajectories, timestamp jitter and overlapping-event reconstruction |
 | N02 | AI NOMAD | Multi-step lumped RC thermal pilot; classifier target is hidden degradation_state; baseline eligible | Add multi-node thermal network, calibrated component parameters, workload/ambient/fan confounders and identifiability analysis |
 | V01 | AI Global SUV | Noisy road/water scalar measurements; baseline eligible | Add spatial-temporal road/water geometry, camera/radar observation models, pose/calibration/weather degradation and false-safe metrics |
@@ -35,15 +35,15 @@
 
 ## 3. Runner baseline eligibility
 
-- **Eligible for exploratory CPU baselines:** C01, S01, S02, H01, N01, N02, V01, V02, M01.
-- **Blocked by research/data design gates:** C02 (positive-only known labels), H02 (target is a direct rule over exposed hazard flags), M02 (residual directly derivable from exposed yaw/reference inputs and simplified dynamics).
+- **Eligible for exploratory CPU baselines:** C01, C02 (localizability classification only; not 3D regression), S01, S02, H01, H02, N01, N02, V01, V02, M01.
+- **Blocked by research/data design gates:** M02 (residual directly derivable from exposed yaw/reference inputs and simplified dynamics). C02's current baseline target is only localizability classification; the 3D reconstruction claim remains unvalidated.
 - Even eligible baselines are synthetic diagnostics only. The minimum 30-known/two-class holdout gate is a floor, not a power analysis.
 
 ## 4. Historical execution evidence — do not conflate versions
 
 The successful Actions run #52580785009 generated 72,000 records (12 topics × 1,200 × five seeds) and all five seed-level audits passed. GPT separately computed 60 nearest-centroid fits on that artifact. The artifact SHA-256 is `f88c357cc7f1f4679c2dfe7a3d931a16868eef741333017f574e03bed3d623af`.
 
-Those results predate the current branch's C01/S01/V02 generator changes. They are historical evidence for the earlier source revision, not current-source baseline results. No successful CI run has been observed for the latest commits. The newly added generator contract tests and runner have NOT YET BEEN EXECUTED in CI.
+Those results predate the current branch's C01/S01/V02 generator changes. They are historical evidence for the earlier source revision, not current-source baseline results. No successful CI run has been observed for the latest commits. The v0.7.0 generator contract tests and runner have NOT YET BEEN EXECUTED in CI; no current-source result is claimed.
 
 ## 5. Portfolio-wide non-code gates
 
