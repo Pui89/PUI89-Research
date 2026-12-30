@@ -54,3 +54,32 @@ Archive the complete console output, Python version, operating system, exact Git
 ## Execution status for this commit
 
 The v0.7.0 source and contract-test edits are present on PR #446. No successful CI run for this exact branch head is visible, so no current-source generator, test, baseline, or training pass is claimed here.
+
+
+## Mandatory GPT-First execution order
+
+PUI89 uses GPT + Python/local CPU before GitHub Actions. This is mandatory and does not waive scientific gates.
+
+1. Audit all 12 topic source paths, generators, validators, tests, runner behavior, and prior evidence.
+2. Run available static checks and standard-library contract tests locally.
+3. Generate synthetic records and verify Auto-GT/UNKNOWN semantics.
+4. Recompute SHA-256 and deterministic reruns; audit leakage and group isolation.
+5. Run five canonical seeds (8901, 18901, 28901, 38901, 48901) where supported, preserving separate per-seed reports.
+6. Run eligible classical CPU baselines, followed by feasible robustness, ablation, and statistical analyses.
+7. Generate tables, plots, and manuscript text only from executed, hash-identified outputs.
+8. Complete a final evidence-to-claim audit.
+9. Use GitHub Actions only for necessary independent CI or work that cannot reasonably run locally. The portfolio workflow is manual-dispatch only to avoid spending Actions minutes on every PR update.
+
+### Local preflight commands
+
+PowerShell from the repository root:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
+python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
+```
+
+The current runner accepts one seed per invocation. A five-seed portfolio therefore requires five separately recorded invocations or a separately tested orchestration wrapper. Do not claim five-seed execution from one invocation. These commands are instructions, not evidence that they have already been executed.
+
+**Evidence status:** documenting this policy does not change current branch execution status. Current-source tests and five-seed experiments remain NOT RUN until runtime outputs are captured and inspected.
