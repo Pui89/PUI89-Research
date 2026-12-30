@@ -62,12 +62,34 @@ def _scenario(c,r):
   episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
   return episode["inputs"],episode["ground_truth"]
  if c=="H01":
-  sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
-  # Identity-free synthetic sensor channels; no face, voice, biometric or persistent ID fields.
-  motion=_r(max(0.0,min(1.0,(.72 if present else .08)+r.uniform(-.12,.12))))
-  thermal=_r(max(0.0,min(1.0,(.68 if present else .10)+r.uniform(-.14,.14))))
-  door_event=bool(present and r.random()<.25)
-  return {"identity_features_required":False,"camera_in_private_zone":False,"motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,"sensitive_action_visible":sensitive,"raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_and_agent_presence_state","rule":"occupancy label from simulator agent presence; sensor channels are noisy identity-free observations; sensitive-region visibility is handled separately by privacy policy"}
+  present=bool(r.getrandbits(1))
+  pet_motion=r.random()<.22; moving_curtain=r.random()<.18; heater_active=r.random()<.20
+  motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
+  motion_latent=r.uniform(.02,.48) if present else r.uniform(0,.38)
+  if pet_motion: motion_latent+=r.uniform(.12,.38)
+  if moving_curtain: motion_latent+=r.uniform(.05,.28)
+  if motionless_occupant: motion_latent*=r.uniform(.05,.35)
+  thermal_latent=r.uniform(.12,.72) if present else r.uniform(.08,.62)
+  if heater_active: thermal_latent+=r.uniform(.08,.25)
+  if thermal_occlusion: thermal_latent*=r.uniform(.35,.75)
+  motion=_r(max(0.0,min(1.0,motion_latent+r.gauss(0,.09))))
+  thermal=_r(max(0.0,min(1.0,thermal_latent+r.gauss(0,.10))))
+  door_event=r.random()<(.18 if present else .14)
+  motion_fault=r.random()<.025; thermal_fault=r.random()<.025
+  if motion_fault: motion=None
+  if thermal_fault: thermal=None
+  enough=not (motion_fault and thermal_fault)
+  return {"identity_features_required":False,"camera_in_private_zone":False,
+   "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
+   "pet_motion_confounder":pet_motion,"moving_curtain_confounder":moving_curtain,
+   "heater_confounder":heater_active,"motionless_occupant_case":motionless_occupant,
+   "thermal_occlusion_case":thermal_occlusion,"motion_sensor_fault":motion_fault,
+   "thermal_sensor_fault":thermal_fault,"sensitive_action_visible":bool(r.getrandbits(1)),
+   "raw_identity_data_collected":False},
+   {"target":"identity_free_occupancy_state","value":("occupied" if present else "unoccupied") if enough else None,
+    "status":"KNOWN" if enough else "UNKNOWN",
+    "source":"synthetic_scene_occupancy_geometry_with_overlapping_noisy_identity_free_sensors_and_nuisance_agents",
+    "rule":"overlapping motion/thermal class distributions with pet, curtain, heater, motionless-occupant and thermal-occlusion confounders; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
   names=("water","smoke","temperature","electrical","humidity")
@@ -110,57 +132,47 @@ def _scenario(c,r):
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
   return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
  if c=="N02":
-  # Simplified lumped thermal RC simulator. Hidden simulator state is reserved for
-  # deterministic ground truth and MUST NOT be exposed as model input features.
-  ambient=r.uniform(20,40); workload=r.uniform(3,18); battery=r.uniform(35,95)
-  dt=5.0; steps=180; cth=1800.0
-  baseline_rth=r.uniform(.65,1.05)
+  ambient=r.uniform(18,38); workload=r.uniform(18,55); battery=r.uniform(30,95)
+  dt=2.0; steps=900; c_core=900.0; c_sink=2200.0
+  r_core_sink=r.uniform(.12,.22); r_sink_air=r.uniform(.55,.95)
   degradation=r.choice(("healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"))
-  severity=r.uniform(1.25,2.0) if degradation!="healthy" else 1.0
-  rth=baseline_rth*(severity if degradation=="heatsink_resistance_increase" else 1.0)
+  severity=r.uniform(1.25,1.8) if degradation!="healthy" else 1.0
+  if degradation=="heatsink_resistance_increase": r_core_sink*=severity
   fan_efficiency=(1.0/severity) if degradation=="fan_efficiency_loss" else 1.0
   airflow_factor=(1.0/severity) if degradation=="airflow_obstruction" else 1.0
-  temp=ambient+2.0; healthy_ref_temp=ambient+2.0; fan_rpm=0.0; fan_power=0.0; samples=[]
+  core=ambient+3.0; sink=ambient+1.5; energy_wh=0.0; samples=[]
   for step in range(steps):
-   # The same fan command drives degraded and healthy-reference trajectories.
-   fan_rpm=0.0 if temp<48 else min(4200.0,900.0+(temp-48.0)*115.0)
-   fan_power=0.0 if fan_rpm==0 else .7+2.3*(fan_rpm/4200.0)**2
-   fan_gain=(fan_rpm/4200.0)*.55*fan_efficiency*airflow_factor
-   g_total=(1.0/rth)+fan_gain
-   heat_out=max(0.0,(temp-ambient)*g_total)
-   temp += ((workload-heat_out)/cth)*dt
-   healthy_gain=(fan_rpm/4200.0)*.55
-   healthy_g=(1.0/baseline_rth)+healthy_gain
-   healthy_heat_out=max(0.0,(healthy_ref_temp-ambient)*healthy_g)
-   healthy_ref_temp += ((workload-healthy_heat_out)/cth)*dt
-   measured=temp+r.uniform(-.18,.18)
-   samples.append((measured,fan_rpm,fan_power,temp,healthy_ref_temp))
-  sensor_fault=r.random()<.08
-  stale_sensor=r.random()<.05
-  final_measured,fan_rpm,fan_power,true_temp,predicted_temp=samples[-1]
-  if stale_sensor: final_measured=samples[-12][0]
-  if sensor_fault: final_measured=None
-  residual=None if final_measured is None else _r(final_measured-predicted_temp,4)
-  enough=not sensor_fault and not stale_sensor
-  detected=(residual is not None and residual>1.0)
-  energy_wh=_r(sum(x[2] for x in samples)*dt/3600.0,6)
-  # Only operationally observable/calibrated values enter inputs. Injected
-  # degradation parameters and simulator-only true temperature remain hidden.
-  return {"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
-   "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,
-   "simulation_step_s":dt,"simulation_steps":steps,
-   "healthy_reference_temperature_c":_r(predicted_temp,4),
-   "healthy_thermal_resistance_k_per_w":_r(baseline_rth,4),
-   "temperature_telemetry_c":_r(final_measured,4) if final_measured is not None else None,
-   "fan_rpm":_r(fan_rpm,2),"fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
-   "temperature_sensor_fault":sensor_fault,"temperature_sensor_stale":stale_sensor,
-   "workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"},  {"target":"cooling_degradation_and_energy_aware_control",
-   "value":{"degradation_state":degradation,"degradation_detectable_from_telemetry":detected,
-    "thermal_model_residual_c":residual,"fan_energy_wh":energy_wh,
-    "thermal_limit_exceeded":true_temp>=75.0} if enough else None,
+   command=min(1.0,max(0.0,(core-38.0)/24.0))
+   nominal_rpm=500.0+3500.0*command
+   fan_rpm=max(0.0,min(4200.0,nominal_rpm*fan_efficiency+r.gauss(0,18.0)))
+   fan_current=.18+.00022*fan_rpm+(0.12 if degradation=="fan_efficiency_loss" else 0.0)
+   airflow=max(0.0,(fan_rpm/4200.0)*airflow_factor+r.gauss(0,.018))
+   q_core_sink=(core-sink)/r_core_sink
+   q_sink_air=(sink-ambient)*((1.0/r_sink_air)+2.2*airflow)
+   core+=((workload-q_core_sink)/c_core)*dt
+   sink+=((q_core_sink-q_sink_air)/c_sink)*dt
+   energy_wh+=(12.0*fan_current)*dt/3600.0
+   if step%30==0:
+    samples.append((core+r.gauss(0,.22),sink+r.gauss(0,.18),fan_rpm+r.gauss(0,12),fan_current+r.gauss(0,.012),airflow+r.gauss(0,.012)))
+  core_obs,sink_obs,rpm_obs,current_obs,airflow_obs=samples[-1]
+  core_fault=r.random()<.035; sink_fault=r.random()<.035; stale=r.random()<.035
+  if core_fault: core_obs=None
+  if sink_fault: sink_obs=None
+  if stale and len(samples)>2: core_obs,sink_obs=samples[-3][0],samples[-3][1]
+  enough=not core_fault and not sink_fault and not stale
+  inputs={"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
+   "battery_state_pct":_r(battery,3),"core_temperature_telemetry_c":_r(core_obs,4) if core_obs is not None else None,
+   "heatsink_temperature_telemetry_c":_r(sink_obs,4) if sink_obs is not None else None,
+   "fan_rpm":_r(rpm_obs,2),"fan_current_a":_r(current_obs,4),"airflow_proxy":_r(airflow_obs,4),
+   "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
+   "temperature_sensor_stale":stale,"simulation_step_s":dt,"simulation_steps":steps,
+   "measurement_model":"two_node_core_heatsink_rc;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
+  gt={"target":"cooling_degradation_and_energy_aware_control",
+   "value":{"degradation_state":degradation,"thermal_limit_exceeded":core>=82.0,"fan_energy_wh":_r(energy_wh,6)} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
-   "source":"known_lumped_thermal_rc_simulator_parameters_state_and_injected_sensor_faults",
-   "rule":"compare observed temperature telemetry with a healthy-reference RC trajectory driven by the same fan command; residual>1C flags detectable cooling degradation; injected degradation parameters and true simulator temperature are hidden from model inputs; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
+   "source":"two_node_synthetic_thermal_rc_with_independent_fan_actuator_and_airflow_fault_injection",
+   "rule":"heatsink resistance changes core-to-sink temperature gradient; fan efficiency changes RPM/current response to command; airflow obstruction changes delivered airflow proxy at measured RPM; no simulator-only reference state exposed; synthetic uncalibrated model"}
+  return inputs,gt
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); water=r.uniform(0,900); mu=r.uniform(.1,.9)
   camera_q=r.random(); radar_q=r.random(); wheel_q=r.random()
@@ -197,20 +209,40 @@ def _scenario(c,r):
   hazard=water>100 or current>.7 or vis<.25
   return {"rider_view_water_depth_estimate_mm":_r(observed_water,2),"water_current_estimate_mps":_r(observed_current,3),"surface_visibility_estimate":_r(observed_visibility),"road_edge_clearance_estimate_m":_r(observed_edge,3),"camera_quality":_r(camera_q),"water_surface_reference_known":reference_known,"depth_measurement_noise_sigma_mm":_r(depth_noise,2)},{"target":"rider_view_flood_hazard_assessment","value":{"hazard_state":"hazard" if hazard else "no_declared_hazard","scene_water_depth_mm":_r(water,2),"scene_current_mps":_r(current,3),"scene_visibility":_r(vis)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_water_surface_and_road_geometry_with_visibility_dependent_camera_measurement_noise","rule":"scene ground truth from synthetic water/road geometry; camera depth noise increases as visibility decreases; UNKNOWN when camera quality<0.25 or water-surface reference is unavailable; depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
  if c=="M02":
-  speed=r.uniform(0,15); steer=r.uniform(-.45,.45); mu=r.uniform(.12,.9)
-  terrain_roughness=r.uniform(0,1)
+  mass=r.uniform(35,75); track=r.uniform(.42,.62); com_height=r.uniform(.28,.52)
+  inertia=r.uniform(2.5,6.5); speed=r.uniform(1.0,8.0); mu=r.uniform(.25,.95)
+  steering=r.uniform(-.30,.30); disturbance_scale=r.uniform(0,.9)
   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
-  imu_bias=r.uniform(.35,.9) if fault=="imu_bias" else 0.0
-  imu_valid=True; wheel_valid=fault!="wheel_speed_dropout"
-  mu_observed=min(.95,mu+r.uniform(.2,.45)) if fault=="friction_mismatch" else mu
-  true_yaw=speed*steer*max(mu,.05)/.32
-  model_yaw=speed*steer*max(mu_observed,.05)/.32
-  observed_yaw=true_yaw+imu_bias+r.gauss(0,.035)
-  wheel_speed= None if not wheel_valid else speed+r.gauss(0,.035)
-  residual=abs(observed_yaw-model_yaw) if imu_valid else None
-  known=imu_valid and wheel_valid
-  anomaly=(residual is not None and residual>.25)
-  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
+  imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
+  mu_est=min(1.0,mu+r.uniform(.12,.30)) if fault=="friction_mismatch" else max(.05,min(1.0,mu+r.gauss(0,.035)))
+  dt=.02; steps=150; roll=0.0; roll_rate=0.0; yaw=0.0; samples=[]; unstable=False
+  for step in range(steps):
+   disturbance=disturbance_scale*r.uniform(-1,1) if step%9==0 else 0.0
+   lateral_accel=speed*speed*steering/max(track,.1)*.035+disturbance
+   roll_accel=(lateral_accel/com_height-9.81*roll-1.35*roll_rate)/max(inertia/mass,.05)
+   roll_rate+=roll_accel*dt; roll+=roll_rate*dt
+   yaw_rate=speed*steering/max(track,.1)*max(.15,mu); yaw+=yaw_rate*dt
+   if abs(roll)>.32 or abs(roll_rate)>1.25: unstable=True
+   imu_roll=roll+r.gauss(0,.012); imu_roll_rate=roll_rate+imu_bias+r.gauss(0,.025)
+   imu_yaw=yaw_rate+imu_bias+r.gauss(0,.025)
+   left=speed*(1.0-steering*track/2)+r.gauss(0,.035)
+   right=speed*(1.0+steering*track/2)+r.gauss(0,.035)
+   contact=max(0.0,mass*9.81/2*(1.0+roll/.8)+r.gauss(0,2.0))
+   samples.append((imu_roll,imu_roll_rate,imu_yaw,left,right,contact))
+  imu_roll,imu_roll_rate,imu_yaw,left,right,contact=samples[-1]
+  wheel_valid=fault!="wheel_speed_dropout"; enough=wheel_valid
+  return {"timestamped_imu_roll_rad":_r(imu_roll,5),"timestamped_imu_roll_rate_rad_s":_r(imu_roll_rate,5),
+   "timestamped_imu_yaw_rate_rad_s":_r(imu_yaw,5),"left_wheel_speed_mps":_r(left,4) if wheel_valid else None,
+   "right_wheel_speed_mps":_r(right,4) if wheel_valid else None,"steering_angle_rad":_r(steering,5),
+   "vehicle_speed_mps":_r(speed,4),"surface_friction_estimate":_r(mu_est,4),"contact_load_n":_r(contact,3),
+   "wheel_speed_valid":wheel_valid,"sample_period_s":dt,"episode_samples":steps,
+   "sensor_quality":"NOMINAL" if wheel_valid else "WHEEL_SPEED_DROPOUT"},
+   {"target":"two_wheel_stability_anomaly_under_sensor_faults",
+    "value":{"stability_state":"unstable" if unstable else "stable",
+     "roll_angle_peak_rad":_r(max(abs(v[0]) for v in samples),5),"fault_injected":fault} if enough else None,
+    "status":"KNOWN" if enough else "UNKNOWN",
+    "source":"latent_discrete_time_two_wheel_roll_yaw_contact_dynamics_with_injected_sensor_faults",
+    "rule":"stability GT from hidden roll angle/rate trajectory thresholds; inputs are noisy timestamped IMU, wheel speeds, steering and contact observations; no reference yaw or algebraic yaw-residual target; simulation-only not a vehicle safety model"}
  raise ValueError(f"unsupported topic: {c}")
 
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
@@ -265,29 +297,26 @@ def validate_topic_records(rows):
    "N01":{"simulator_event_state","peak_impact_exposure_index"},
    "N02":{"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
     "degradation_severity","fan_efficiency_factor","airflow_factor","simulator_true_temperature_c",
-    "thermal_model_residual_c"},
+    "thermal_model_residual_c","healthy_reference_temperature_c","healthy_thermal_resistance_k_per_w"},
    "V02":{"latent_hazard_score"},
-   "M02":{"surface_friction_true","simulator_true_yaw_rate_rad_s","sensor_fault_injected"}
+   "M02":{"surface_friction_true","simulator_true_yaw_rate_rad_s","sensor_fault_injected","reference_yaw_rate_rad_s","yaw_residual_rad_s"}
   }
   if isinstance(row.get("inputs"),dict) and forbidden_by_topic.get(c,set()).intersection(row["inputs"]):
    errors.append(f"{p}:{c.lower()}_simulator_oracle_leakage")
   if c=="N02" and isinstance(row.get("inputs"),dict):
    inputs=row["inputs"]
-   forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
-    "degradation_severity","fan_efficiency_factor","airflow_factor",
-    "simulator_true_temperature_c","thermal_model_residual_c"}
+   forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected","degradation_severity",
+    "fan_efficiency_factor","airflow_factor","simulator_true_temperature_c","thermal_model_residual_c",
+    "healthy_reference_temperature_c","healthy_thermal_resistance_k_per_w"}
    if forbidden_n02.intersection(inputs): errors.append(f"{p}:n02_simulator_oracle_leakage")
-   if inputs.get("temperature_sensor_fault") or inputs.get("temperature_sensor_stale"):
-    if gt.get("status")!="UNKNOWN": errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
+   if (inputs.get("temperature_sensor_fault") or inputs.get("temperature_sensor_stale")) and gt.get("status")!="UNKNOWN":
+    errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
    if gt.get("status")=="KNOWN":
     value=gt.get("value") or {}
-    telemetry=inputs.get("temperature_telemetry_c")
-    reference=inputs.get("healthy_reference_temperature_c")
-    residual=value.get("thermal_model_residual_c")
-    if telemetry is None or reference is None or not isinstance(residual,(int,float)):
-     errors.append(f"{p}:n02_known_record_missing_residual_inputs")
-    elif abs(residual-round(float(telemetry)-float(reference),4))>0.0002:
-     errors.append(f"{p}:n02_residual_inconsistent_with_observations")
+    for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+     if not isinstance(inputs.get(key),(int,float)): errors.append(f"{p}:n02_missing_observable:{key}")
+    if value.get("degradation_state") not in {"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}:
+     errors.append(f"{p}:n02_invalid_degradation_state")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
 def generate_topic_dataset(topic_code,count=100,seed=89):
