@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - q1-12-topic-implementation-sprint-2026-12-29
+      - q1-coverage-remediation-2026-12-30
     paths:
       - research_tools/pui89_governance_guard.py
       - docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md
