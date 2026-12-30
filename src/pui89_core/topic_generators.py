@@ -310,19 +310,20 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  c=topic_code.upper()
  if c not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic code: {topic_code}")
  if not 1<=count<=100000: raise ValueError("count must be between 1 and 100000")
- rng=random.Random(seed); rows=[]; h01_contexts={}
+ rng=random.Random(seed); rows=[]; h01_group_contexts={}; h01_episode_contexts={}
  for i in range(count):
   context=None; group_fields={}
   if c=="H01":
    episode_index=i//5
    site_device_index=episode_index//10
-   if episode_index not in h01_contexts:
-    h01_contexts[episode_index]={
-     "heater_active":rng.random()<.20,
+   if site_device_index not in h01_group_contexts:
+    h01_group_contexts[site_device_index]={
      "motion_sensor_bias":rng.uniform(-.025,.025),
      "thermal_sensor_bias":rng.uniform(-.035,.035),
     }
-   context=h01_contexts[episode_index]
+   if episode_index not in h01_episode_contexts:
+    h01_episode_contexts[episode_index]={"heater_active":rng.random()<.20}
+   context={**h01_group_contexts[site_device_index],**h01_episode_contexts[episode_index]}
    group_fields={
     "episode_id":f"H01-episode-{seed}-{episode_index:05d}",
     "site_device_group_id":f"H01-site-device-{seed}-{site_device_index:04d}",
