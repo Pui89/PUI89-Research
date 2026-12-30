@@ -1,8 +1,8 @@
 # PUI89 — Canonical 12-Topic Research Registry
 
-**Version:** 1.2 (12-topic registry correction; N02 thermal scope)  
-**Date:** 19 December 2026  
-**Status:** DOCUMENTED / PROPOSED — 12 active topic IDs are listed; N02 thermal scope is proposed and remains subject to novelty review and approval. This is not evidence of research completion.  
+**Version:** 1.3 (Founder-approved coconut three-paper scope clarification)  
+**Date:** 30 December 2026  
+**Status:** DOCUMENTED / PROPOSED — 12 active topic IDs remain. Founder-approved coconut manuscript work packages C02-R and C02-S are subordinate studies under C02, not additional topic IDs. N02 remains subject to novelty review. This is not evidence of research completion.  
 **Portfolio invariant:** 6 products × 12 active research topics = 12 topics across six products. Shared AI Core is infrastructure, not a seventh product.
 
 This file is the source of truth for topic ID, product ownership, canonical working title and scope boundary. Companion documents may use shortened display labels, but must preserve the same ID, product and scientific scope. Final manuscript titles remain provisional until G1 literature review and G2 design approval.
@@ -12,7 +12,7 @@ This file is the source of truth for topic ID, product ownership, canonical work
 | ID | Product | Canonical working title | Primary research scope | Primary automatic GT | Explicit boundary |
 |---|---|---|---|---|---|
 | C01 | Coconut Harvest AI | Automatic Coconut Appearance-Group Classification under Visual Variations | Classify four operational groups of observable external appearance under lighting, viewpoint, texture and occlusion changes. | Synthetic material/appearance parameters and deterministic appearance-group rules. | Not biological maturity, internal quality, cultivar, harvest readiness or harvesting safety. |
-| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | Localize visible coconut targets in 3D and quantify geometric/range uncertainty under occlusion and multi-view changes. | Known 3D object geometry/transforms, camera calibration and rendered depth. | Localization is not reachability, collision-free manipulation or safe harvesting. |
+| C02 | Coconut Harvest AI | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | Localize visible coconut targets in 3D and quantify geometric/range uncertainty under occlusion and multi-view changes. | Known 3D object geometry/transforms, camera calibration and rendered depth. | Localization output alone does not establish reachability, collision-free manipulation or safe harvesting. These require the separately specified C02-R and C02-S sub-studies and their own evidence gates. |
 | S01 | PUI89 Sentinel | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | Estimate terrain properties and traversability conditional on a declared quadruped geometry, gait and operating envelope. | Terrain mesh/height map, contact/support state and declared robot configuration. | No universal terrain-safe label; synthetic traversability is not physical validation. |
 | S02 | PUI89 Sentinel | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | Distinguish external terrain excitation from robot/system anomalies using synchronized dynamics and sensor evidence. | Simulator dynamics, contact forces, injected faults and deterministic event rules. | Anomaly detection is not fault diagnosis certification or autonomous recovery authority. |
 | H01 | AI HOME | Privacy-Preserving Identity-Free Occupancy Estimation | Estimate occupancy and environmental state without identity recognition or persistent cross-session identifiers. | Simulator occupancy geometry, agent position, obstacle geometry and sensor state. | No face recognition, identity inference, demographic inference or legal-compliance claim. |
@@ -23,6 +23,10 @@ This file is the source of truth for topic ID, product ownership, canonical work
 | V02 | PUI89 AI Global SUV | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | Estimate vehicle risk while exposing timestamp uncertainty, sensor contradiction, fault and evidence insufficiency. | Simulator world/vehicle state, timestamps, calibration state and injected sensor faults. | No autonomous steering/braking authority or vehicle safety certification. |
 | M01 | AI Step-Through Scooter | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | Estimate water depth relative to rider-view road geometry and assess two-wheel-specific hazard envelope. | Road profile/elevation, water-surface geometry and calibrated rider-view camera pose. | Not generic flood-depth detection alone; no dangerous floodwater riding tests or safe-riding guarantee. |
 | M02 | AI Step-Through Scooter | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | Detect incipient instability and distinguish road disturbances from sensor faults within a declared two-wheel dynamics envelope. | Simulator vehicle/rider state, contact state, inputs, parameters and deterministic instability rules. | No actuator control, riding safety certification or claim beyond the declared simulation envelope. |
+
+## Founder-approved Coconut three-paper workstream (30 December 2026)
+
+The Founder approved a controlled clarification that preserves the 12-topic / six-product invariant. C01 anchors Paper 01. C02 anchors Paper 02 localization and the subordinate C02-R reachability sub-study. C02-S is a system-level safety-aware planning and fault-recovery sub-study integrating C02/C02-R outputs; it is not a thirteenth topic or a new product. Localization metrics must never be presented as reachability or safety evidence. See [Founder-approved scope amendment](../../papers/coconut_synthetic_three_paper_portfolio/FOUNDER_APPROVED_SCOPE_AMENDMENT_20261230.md) for boundaries and gates.
 
 ## AI NOMAD N02 status and scope lock
 
