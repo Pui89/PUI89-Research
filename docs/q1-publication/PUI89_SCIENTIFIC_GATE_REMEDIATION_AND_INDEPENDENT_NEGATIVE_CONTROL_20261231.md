@@ -99,3 +99,26 @@ Until these are completed, physical validation remains **NOT DONE** and must not
 This report was generated from the Run #29 artifact and an independent diagnostic script executed locally in the analysis environment. The source changes to add H01/N02 fail-closed gates and the regression test are subsequent changes and are **not covered by Run #29**. A new Actions run on the resulting latest commit is required before claiming those changes pass.
 
 No physical validation, legal novelty clearance, data-rights approval, product safety certification, or Q1 acceptance is claimed.
+
+
+## 8. Run #34 verification of the fail-closed remediation
+
+The H01/N02/M02 gate changes and regression tests were executed on the exact head `c80e2b5bc2622fde35fd74982d7c116d5d6c2340`.
+
+- GitHub Actions Run #34: https://github.com/Pui89/PUI89-Research/actions/runs/52817988312
+- Workflow conclusion: **SUCCESS**
+- Config/dossier validators: PASS
+- Test groups: 5 + 5 + 2 + 8 + 7 + 7 = **34/34 tests PASS**
+- Five seeds completed and artifact uploaded: ID `18267194171`
+- Artifact ZIP SHA-256: `920ab32efd926401468158fe213dccb0f6f0fd5ffdd0e807cf6355d55e6fe210`
+
+The downloaded Run #34 artifact was independently audited after upload:
+- 60/60 JSONL datasets contain exactly 1,200 records each.
+- All 60 JSONL hashes match both per-topic manifests and seed summaries.
+- All 60 datasets have 1,200 unique non-empty scene IDs.
+- All 60 structural and semantic validations report PASS.
+- H01, N02 and M02 are BLOCKED_BY_RESEARCH_GATE for all five seeds (15/15 expected blocked topic-seed combinations).
+- The other nine topics are trained/scored as exploratory synthetic baselines for all five seeds.
+- Total records: 72,000; audit errors: **0**.
+
+Run #34 verifies the fail-closed code change and artifact generation. It does not mean the three blocked topics have been scientifically fixed. The portfolio remains **PARTIAL** by design, and physical validation remains **NOT DONE**.
