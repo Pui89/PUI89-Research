@@ -72,6 +72,27 @@ class FastTrackGeneratorContracts(unittest.TestCase):
         self.assertTrue(any(r["ground_truth"]["simulator_latent_truth_audit_only"]["heater_active"]
                             for r in rows if r["ground_truth"]["value"]=="unoccupied"))
 
+    def test_h01_emits_repeated_episode_and_site_device_groups(self):
+        rows = generate_topic_records("H01", 1200, 20261231)
+        episodes = {}
+        site_device = {}
+        for row in rows:
+            self.assertNotIn("episode_id", row["inputs"])
+            self.assertNotIn("site_device_group_id", row["inputs"])
+            episode = row["episode_id"]
+            group = row["site_device_group_id"]
+            episodes.setdefault(episode, []).append(row)
+            site_device.setdefault(group, []).append(row)
+        self.assertEqual(len(episodes), 240)
+        self.assertTrue(all(len(group_rows) == 5 for group_rows in episodes.values()))
+        self.assertEqual(len(site_device), 24)
+        self.assertTrue(all(len(group_rows) == 50 for group_rows in site_device.values()))
+        for group_rows in episodes.values():
+            audit = [r["ground_truth"]["simulator_latent_truth_audit_only"] for r in group_rows]
+            self.assertEqual(len({x["heater_active"] for x in audit}), 1)
+            self.assertEqual(len({x["motion_sensor_bias_audit_only"] for x in audit}), 1)
+            self.assertEqual(len({x["thermal_sensor_bias_audit_only"] for x in audit}), 1)
+
     def test_n02_has_distinct_observable_thermal_channels_and_no_reference_oracle(self):
         rows=generate_topic_records("N02",1200,20261230)
         allowed={"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}
