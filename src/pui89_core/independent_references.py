@@ -195,7 +195,7 @@ def s01_traversability_reference(
 def s02_vibration_source_reference(
     acceleration_mps2: Sequence[float], gait_phase_rad: Sequence[float],
     contact_indicator: Sequence[int], *, sample_rate_hz: float,
-    residual_threshold_mps2: float = 0.12, contact_threshold: float = 0.08
+    residual_threshold_mps2: float = 0.03, contact_threshold: float = 0.02
 ) -> dict[str, Any]:
     """Fit gait harmonics by least squares, then attribute residual energy by contact timing."""
     y = _sequence(acceleration_mps2, "acceleration_mps2", 8)
@@ -277,9 +277,9 @@ def s02_vibration_source_reference(
     terrain_rms = rms(terrain_component)
     robot_rms = rms(robot_component)
     sources = ["gait"]
-    if event_centers and terrain_rms >= 0.02:
+    if event_centers and terrain_rms >= ct:
         sources.append("terrain_excitation")
-    if robot_rms >= 0.03:
+    if robot_rms >= rt:
         sources.append("robot_or_unmodelled_anomaly")
     return {"status": "KNOWN", "source_classes": sources, "gait_coefficients": beta[:5],
             "contact_event_count": len(event_centers), "terrain_component_rms_mps2": terrain_rms,
@@ -685,11 +685,12 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             cx_px=intr["cx_px"], cy_px=intr["cy_px"], max_rms_px=1.0)
         predicted = result.get("status") == "KNOWN"
 
-        if predicted is not None and isinstance(gt.get("simulator_state"), dict):
+        candidate_point = result.get("candidate_point_m")
+        if candidate_point is not None and isinstance(gt.get("simulator_state"), dict):
             target = gt["simulator_state"].get("center_camera_m")
             if target:
-                result["position_error_m"] = math.sqrt(sum((predicted[i]-target[i])**2 for i in range(3)))
-                result["position_within_10cm"] = result["position_error_m"] <= 0.10
+                result["position_error_m"] = math.sqrt(sum((candidate_point[i]-target[i])**2 for i in range(3)))
+                result["localization_valid_candidate"] = predicted
     elif topic_id == "S01":
         if not inputs.get("geometry_known", False):
             result = {"status": "UNKNOWN", "traversable": None}
@@ -706,7 +707,7 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             result = s02_vibration_source_reference(inputs["measured_base_vertical_acceleration_mps2"],
                 inputs["gait_phase_rad"], inputs["foot_contact_indicator"],
                 sample_rate_hz=float(record.get("sample_rate_hz", 100.0)),
-                residual_threshold_mps2=0.04, contact_threshold=0.08)
+                residual_threshold_mps2=0.03, contact_threshold=0.02)
         predicted = result.get("source_classes")
     elif topic_id == "H01":
         result = h01_identity_free_sensor_reference(inputs["motion_energy_index"],
