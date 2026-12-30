@@ -30,8 +30,8 @@ from pui89_core.topic_generators import (  # noqa: E402
 )
 from pui89_core.synthetic_semantics import validate_semantic_records  # noqa: E402
 
-PIPELINE_VERSION = "1.0.0"
-SPLIT_POLICY = "scenario_group_hash_70_15_15_v1"
+PIPELINE_VERSION = "1.1.0"
+SPLIT_POLICY = "site_device_episode_group_hash_70_15_15_v2"
 
 
 def _split(topic: str, sequence_id: str) -> str:
@@ -51,7 +51,14 @@ def _split(topic: str, sequence_id: str) -> str:
 def build_topic_artifacts(topic: str, count: int, seed: int) -> tuple[bytes, dict[str, Any]]:
     rows = generate_topic_records(topic, count=count, seed=seed)
     for row in rows:
-        row["split"] = _split(topic, row["sequence_id"])
+        # Use the strongest available grouping unit. H01 site/device groups
+        # contain multiple episodes; other topics fall back to episode or scene.
+        group_id = (row.get("site_device_group_id") or row.get("episode_id")
+                    or row.get("scene_id") or row.get("record_id"))
+        if not isinstance(group_id, str) or not group_id:
+            raise ValueError(f"{topic} record has no valid scenario group identifier")
+        row["sequence_id"] = group_id  # legacy manifest field; now the selected group key
+        row["split"] = _split(topic, group_id)
 
     structural = validate_topic_records(rows)
     semantic = validate_semantic_records(rows)
