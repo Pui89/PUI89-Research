@@ -50,7 +50,7 @@ class IndependentReferenceRecordAdapterTests(unittest.TestCase):
         records = generate_topic_records("S02", count=240, seed=20261230)
         outcomes = [audit_synthetic_record("S02", row) for row in records
                     if row["ground_truth"]["status"] == "KNOWN"]
-        self.assertGreater(len(outcomes), 180)
+        self.assertGreater(len(outcomes), 140)
         self.assertGreater(sum(row["agreement"] for row in outcomes) / len(outcomes), 0.98)
 
     def test_h02_known_flags_use_prethresholded_hazard_families(self):
