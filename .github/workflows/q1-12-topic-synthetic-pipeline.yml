@@ -1,4 +1,4 @@
-name: PUI89 Q1 12-Topic Synthetic Portfolio Pipeline
+name: PUI89 All-12 Five-Seed Synthetic Integrity Pipeline
 
 on:
   pull_request:
@@ -8,6 +8,8 @@ on:
       - "config/q1_topic_submission_dossiers.v1.json"
       - "docs/q1-publication/**"
       - "research_tools/**"
+      - "scripts/**"
+      - "src/pui89_core/**"
       - "tests/**"
       - "tools/validate_q1_*.py"
       - "tools/shared_ai_core/**"
