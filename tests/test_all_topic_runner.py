@@ -39,6 +39,28 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertIn("do not overlap", BLOCKED_TRAINING["H01"])
         self.assertIn("label-shuffle", BLOCKED_TRAINING["N02"])
 
+    def test_m02_remains_fail_closed_until_independent_physics_ground_truth_exists(self):
+        from scripts.run_all_topics import TRAINABLE
+        self.assertIn("M02", BLOCKED_TRAINING)
+        self.assertNotIn("M02", TRAINABLE)
+        reason = BLOCKED_TRAINING["M02"].lower()
+        self.assertIn("yaw", reason)
+        self.assertIn("reference", reason)
+        self.assertIn("simplified", reason)
+
+        # Regression guard: current M02 target is algebraically reconstructable
+        # from exposed observations, so the baseline must never train on it.
+        from pui89_core.topic_generators import generate_topic_records
+        row = generate_topic_records("M02", 1, 8901)[0]
+        inputs = row["inputs"]
+        target = row["ground_truth"]["value"]
+        self.assertIn("reference_yaw_rate_rad_s", inputs)
+        self.assertIn("imu_yaw_rate_rad_s", inputs)
+        reconstructed = round(abs(
+            inputs["imu_yaw_rate_rad_s"] - inputs["reference_yaw_rate_rad_s"]
+        ), 4)
+        self.assertEqual(target["yaw_residual_rad_s"], reconstructed)
+
     def test_n02_uses_degradation_state_not_residual_as_classification_target(self):
         self.assertEqual(
             label_for("N02", {"ground_truth": {"status": "KNOWN", "value": {
