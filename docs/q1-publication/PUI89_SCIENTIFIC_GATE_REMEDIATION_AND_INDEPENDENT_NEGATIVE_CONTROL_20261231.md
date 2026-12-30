@@ -244,3 +244,17 @@ The PR head subsequently gained a workflow step to execute the complete 72-works
 - Current scene identifiers are still one record per scene; this does not establish meaningful independent site/device/episode holdout.
 
 Physical validation remains **NOT DONE**; novelty/legal clearance remains **NOT ESTABLISHED**; Q1 submission readiness remains **HOLD**. The PR remains Draft/Open/unmerged.
+
+
+## 14. Latest branch and CI dispatch audit — 31 December 2026
+
+- Latest PR branch HEAD after the CI-trigger marker commit: `be25002518977ed2a274bdc2eb4ec249b3bd27c7`.
+- The workflow file is present at that HEAD and includes the parallel plan/screen + 12-topic synthetic generation step followed by the five-seed all-12 integrity run.
+- The workflow's 72 workstreams are **planned and screened only**; `workstreams_executed=0`. The script explicitly does not execute rights, provenance, privacy, dataset-hash approval or physical GT verification.
+- GitHub Actions run lookup for the new HEAD returned no run. The available connected GitHub actions expose run listing and rerun operations but no workflow-dispatch operation. Updating the branch through the connected GitHub integration did not produce a new run. Therefore the new workflow revision is **NOT EXECUTED / NOT VERIFIED**.
+- No new tests are claimed for this HEAD. Run #51 remains evidence only for its exact earlier tested merge snapshot; it does not validate the workflow revision or latest branch commit.
+- Current comparison against `main`: **160 commits ahead / 82 behind**, status `diverged`; PR #446 remains Draft/Open/Unmerged and mergeable=false.
+- N02 scope decision remains HOLD: canonical protocol is explicitly residual-based (thermal model residuals, residual thresholds, EWMA/CUSUM), while the current generator's supervised target is `degradation_state` and residual outputs are not generated as model inputs. Do not silently relabel this as a residual-based experiment. Implement the declared residual detector with frozen thermal parameters and independent residual computation, or formally revise the canonical scope before any claim of protocol alignment.
+- H01 remains blocked because unique scene-per-record IDs do not establish episode/site/device group holdouts; add genuine multi-record episodes and confounder-stratified OOD/negative-control evaluation before training.
+- M02 remains blocked because the simplified roll-moment generator has no independent parameter calibration, independent dynamics review, or physical validation.
+- Physical validation: **NOT DONE**. Novelty/legal clearance: **NOT ESTABLISHED**. Q1 readiness: **HOLD**.
