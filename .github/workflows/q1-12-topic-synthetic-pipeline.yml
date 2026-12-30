@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   synthetic-portfolio:
-    name: Five-seed 6x12 synthetic evidence pipeline
+    name: Five-seed all-12 integrity and experiment-gate pipeline
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
