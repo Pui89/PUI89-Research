@@ -56,3 +56,22 @@ Those results predate the current branch's C01/S01/V02 generator changes. They a
 7. Manuscripts generated only from the exact tested source/data/result versions.
 
 **Release disposition:** all 12 topics remain G1 NOVELTY HOLD / NOT CLEARED. No Q1-ready, legal clearance, product safety, commercial readiness or physical-validation claim is made.
+
+
+## 6. Mandatory GPT-First Execution policy
+
+This policy is mandatory for PUI89 research execution. It controls execution order and cost; it does not weaken scientific or release gates.
+
+1. Audit current source, generators, validators, runner, tests, and prior evidence for all 12 canonical topics before changing code or starting a new run.
+2. Use GPT + local Python/CPU first for all feasible source inspection, static checks, unit/contract tests, synthetic generation, Auto-GT checks, integrity checks, and CPU experiments.
+3. Test deterministic generation, schema/semantic contracts, UNKNOWN handling, and separation of model-visible observations from simulator-latent audit-only truth.
+4. Verify SHA-256 manifests, deterministic reruns, duplicate/record/group leakage, forbidden target-derived inputs, and train/validation/test separation. Record-level splits are not scene/object/site/device/route holdouts.
+5. Run five canonical seeds (8901, 18901, 28901, 38901, 48901) where supported. Preserve per-seed outputs and variability; do not conceal seed-level failures. Mark unsupported work NOT IMPLEMENTED/BLOCKED.
+6. Run eligible classical CPU baselines only after validation, label-coverage, and holdout gates pass. Perform feasible robustness, ablation, and statistical analyses without bypassing blocked topics.
+7. Create tables, plots, and manuscript text only from traceable, actually executed source/data/result versions. Record exact commit, command, runtime, seeds, hashes, and limitations.
+8. Reconcile source, tests, data, metrics, logs, and manuscript claims. Distinguish NOT RUN, PASS, FAIL, BLOCKED, and NOT IMPLEMENTED.
+9. Use GitHub Actions only for a necessary independent CI check or work that cannot reasonably run in GPT/local CPU. Prefer standard Ubuntu and manual dispatch for expensive portfolio runs.
+
+**Non-negotiable evidence rule:** reduce Actions minutes without reducing test coverage, scientific rigor, or evidence quality. Never report PASS unless the exact test/audit was executed and its result inspected. Software tests, simulation, HIL, physical validation, and external certification are separate evidence classes.
+
+**Current boundary:** this documentation does not mean v0.7.0 has been locally executed. Current-source five-seed results, full robustness/ablation, and publication-grade evidence remain unverified until outputs are captured and audited.
