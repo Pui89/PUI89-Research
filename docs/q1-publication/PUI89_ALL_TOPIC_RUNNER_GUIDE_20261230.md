@@ -80,19 +80,19 @@ python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
 python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
 ```
 
-The current runner accepts one seed per invocation and parallelizes the 12 topics within that seed. The five-seed wrapper runs five seed invocations sequentially to bound aggregate CPU/RAM use. Do not claim five-seed execution from one invocation. These commands are instructions, not evidence that they have already been executed.
+The current runner accepts one seed per invocation and parallelizes the 12 topics within that seed. The five-seed wrapper can also run multiple seeds concurrently with `--seed-workers` while bounding each seed's topic pool with `--topic-workers`; its default worker budget is derived from detected CPU count and caps topic workers per seed at four. The product of the two settings is the maximum concurrent topic-worker budget. Use lower values on memory-constrained machines. Do not claim five-seed execution from one invocation. These commands are instructions, not evidence that they have already been executed.
 
 **Evidence status:** documenting this policy does not change current branch execution status. Current-source tests and five-seed experiments remain NOT RUN until runtime outputs are captured and inspected.
 
 
 ## Five-seed orchestration (implemented; execution pending)
 
-`scripts/run_five_seed_portfolio.py` runs `run_all_topics.py` separately for seeds 8901, 18901, 28901, 38901, and 48901. It preserves each seed's datasets, manifests, models, portfolio summary, stdout, and stderr. Before accepting a seed, it checks the exact 12-topic set, requested record count, structural and semantic PASS states, and recomputes each JSONL SHA-256 against both manifest and portfolio summary. Any runner failure or integrity mismatch is recorded as a failed seed and causes a non-zero exit. The aggregate includes per-topic test accuracy/macro-F1 mean, sample standard deviation, and observed seed values; metrics are not pooled across seeds. This code is implemented but has not yet been executed against the current branch source.
+`scripts/run_five_seed_portfolio.py` runs `run_all_topics.py` separately for seeds 8901, 18901, 28901, 38901, and 48901. It preserves each seed's datasets, manifests, models, portfolio summary, stdout, and stderr. Before accepting a seed, it checks the exact 12-topic set, requested record count, structural and semantic PASS states, and recomputes each JSONL SHA-256 against both manifest and portfolio summary. Any runner failure or integrity mismatch is recorded as a failed seed and causes a non-zero exit. The wrapper schedules seeds concurrently through a bounded thread pool and forwards a bounded process-worker count to each child runner. The aggregate includes per-topic test accuracy/macro-F1 mean, sample standard deviation, observed seed values, and the effective worker budget; metrics are not pooled across seeds. This code is implemented but has not yet been executed against the current branch source.
 
 Local run after the two test suites:
 
 ```powershell
 $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v
-python scripts/run_five_seed_portfolio.py --count 1200 --out artifacts/pui89-five-seed
+python scripts/run_five_seed_portfolio.py --count 1200 --seed-workers 4 --topic-workers 2 --out artifacts/pui89-five-seed
 ```
