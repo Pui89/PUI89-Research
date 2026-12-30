@@ -49,18 +49,20 @@ class FastTrackGeneratorContracts(unittest.TestCase):
                 forbidden.issubset(row["ground_truth"]["simulator_latent_truth_audit_only"])
             )
 
-    def test_n02_classification_target_is_degradation_state(self):
-        rows = generate_topic_records("N02", 500, 20261230)
-        allowed = {
-            "healthy", "heatsink_resistance_increase",
-            "fan_efficiency_loss", "airflow_obstruction",
-        }
+    def test_n02_has_distinct_observable_thermal_channels_and_no_reference_oracle(self):
+        rows=generate_topic_records("N02",1200,20261230)
+        allowed={"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}
+        observed={label:0 for label in allowed}
         for row in rows:
-            gt = row["ground_truth"]
-            if gt["status"] == "KNOWN":
-                self.assertIn(gt["value"]["degradation_state"], allowed)
-            else:
-                self.assertIsNone(gt["value"])
+            x,gt=row["inputs"],row["ground_truth"]
+            for forbidden in ("healthy_reference_temperature_c","thermal_model_residual_c","healthy_thermal_resistance_k_per_w"):
+                self.assertNotIn(forbidden,x)
+            if gt["status"]=="KNOWN":
+                label=gt["value"]["degradation_state"]; self.assertIn(label,allowed); observed[label]+=1
+                for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+                    self.assertIsInstance(x[key],float)
+            else: self.assertIsNone(gt["value"])
+        self.assertTrue(all(observed.values()))
 
     def test_v02_has_usable_known_label_coverage_and_still_abstains(self):
         rows = generate_topic_records("V02", 1200, 20261230)
