@@ -9,6 +9,9 @@ on:
       - docs/GLOBAL_REAL_WORLD_DATASET_CANDIDATE_REGISTER_WAVE01_2026-12-11.md
       - docs/q1-publication/PUI89_ACADEMIC_REVIEW_PACKAGE_12_TOPICS_2026-12-05.md
       - README.md
+      - README.th.md
+      - config/**
+      - docs/q1-publication/**
       - pyproject.toml
       - src/pui89_core/**
       - tests/**
