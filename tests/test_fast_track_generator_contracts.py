@@ -30,6 +30,21 @@ class FastTrackGeneratorContracts(unittest.TestCase):
                     manifest["sha256_jsonl"],
                     hashlib.sha256(canonical_jsonl(rows)).hexdigest(),
                 )
+                artifact_payload, artifact = build_topic_artifacts(topic, 120, 20261230)
+                self.assertEqual(artifact["record_count"], 120)
+                self.assertEqual(
+                    set(artifact["split_record_counts"]),
+                    {"train", "validation", "test"},
+                )
+                artifact_rows = [
+                    json.loads(line) for line in artifact_payload.decode("utf-8").splitlines()
+                ]
+                group_assignments = {}
+                for artifact_row in artifact_rows:
+                    group_assignments.setdefault(
+                        artifact_row["sequence_id"], set()
+                    ).add(artifact_row["split"])
+                self.assertTrue(all(len(splits) == 1 for splits in group_assignments.values()))
 
     def test_c01_observations_do_not_expose_appearance_oracle(self):
         rows = generate_topic_records("C01", 500, 20261230)
