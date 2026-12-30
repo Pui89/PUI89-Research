@@ -6,7 +6,7 @@ This workstream contains three coordinated manuscripts under the Founder-approve
 
 ## Founder-approved scope and governance
 - [Scope amendment and boundaries](FOUNDER_APPROVED_SCOPE_AMENDMENT_20261230.md)
-- [Canonical 12-topic registry](../../../docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md)
+- [Canonical 12-topic registry](../../docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md)
 - [Canonical research protocols](../../../docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md)
 
 ## Three manuscripts
