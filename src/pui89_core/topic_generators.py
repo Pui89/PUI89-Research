@@ -144,12 +144,12 @@ def _scenario(c,r,context=None):
  if c=="N02":
   ambient=r.uniform(18,38); workload=r.uniform(18,55); battery=r.uniform(30,95)
   dt=2.0; steps=900; c_core=900.0; c_sink=2200.0
-  # Draw nominal plant parameters first. The residual predictor uses these
-  # declared healthy-model parameters; injected degradation changes only the
-  # plant, never the predictor. These are synthetic assumptions, not calibrated
-  # hardware values.
-  nominal_r_core_sink=r.uniform(.12,.22); nominal_r_sink_air=r.uniform(.55,.95)
-  r_core_sink=nominal_r_core_sink; r_sink_air=nominal_r_sink_air
+  # Freeze nominal healthy-model parameters across records; vary the
+  # synthetic plant independently so residuals measure model mismatch rather
+  # than revealing per-record simulator parameters. Values are assumptions,
+  # not calibrated hardware parameters.
+  nominal_r_core_sink=.17; nominal_r_sink_air=.75
+  r_core_sink=r.uniform(.12,.22); r_sink_air=r.uniform(.55,.95)
   degradation=r.choice(("healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"))
   severity=r.uniform(1.25,1.8) if degradation!="healthy" else 1.0
   if degradation=="heatsink_resistance_increase": r_core_sink*=severity
