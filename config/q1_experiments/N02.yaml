@@ -24,7 +24,7 @@ data:
     - ambient temperature
     - workload/heat input
     - fan RPM/current and power channels; exact hardware sensors remain unspecified.
-  generator_revision: "TBD"
+  generator_revision: "0.7.3"
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Known simulator node temperatures, heat inputs, boundary conditions, component parameters and injected fault states. Physical GT, if later available, requires calibrated independent temperature references and measured fan RPM/current/power telemetry."
