@@ -47,7 +47,7 @@ LABEL_PATHS = {
     "M01": ("hazard_state",),
 }
 # For H01 the label is the scalar GT value; the remaining paths address nested GT.
-TRAINABLE = {"C01", "C02", "S01", "S02", "H01", "H02", "N01", "N02", "V01", "V02", "M01"}
+TRAINABLE = {"C01", "C02", "S01", "S02", "H02", "N01", "V01", "V02", "M01"}
 
 def nested_get(obj: Any, path: tuple[str, ...]) -> Any:
     for part in path:
