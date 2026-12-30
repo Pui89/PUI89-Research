@@ -108,6 +108,44 @@ class IndependentReferenceCoverageTests(unittest.TestCase):
         self.assertEqual(result["status"],"UNKNOWN")
         self.assertIsNone(result["stable"])
 
+    def test_m01_uncertainty_band_abstains_near_depth_threshold(self):
+        record = {"inputs": {"rider_view_water_depth_estimate_mm": 110.0,
+            "water_current_estimate_mps": 0.1, "surface_visibility_estimate": 0.8,
+            "camera_quality": 0.9, "water_surface_reference_known": True,
+            "depth_measurement_noise_sigma_mm": 15.0},
+            "ground_truth": {"status": "KNOWN", "value": {"hazard_state": "hazard"}}}
+        result = ref.audit_synthetic_record("M01", record)
+        self.assertFalse(result["evaluable"])
+        self.assertEqual(result["reference_status"], "UNKNOWN")
+
+    def test_m01_definite_hazard_survives_measurement_uncertainty(self):
+        record = {"inputs": {"rider_view_water_depth_estimate_mm": 300.0,
+            "water_current_estimate_mps": 0.1, "surface_visibility_estimate": 0.8,
+            "camera_quality": 0.9, "water_surface_reference_known": True,
+            "depth_measurement_noise_sigma_mm": 15.0},
+            "ground_truth": {"status": "KNOWN", "value": {"hazard_state": "hazard"}}}
+        result = ref.audit_synthetic_record("M01", record)
+        self.assertTrue(result["evaluable"])
+        self.assertTrue(result["agreement"])
+
+    def test_v01_uncertainty_band_abstains_near_ttc_threshold(self):
+        record = {"inputs": {"ego_speed_measurement_mps": 10.0,
+            "hazard_distance_measurement_m": 30.0, "water_depth_measurement_mm": 0.0,
+            "road_friction_estimate": 0.6, "usable_modality_count": 3},
+            "ground_truth": {"status": "KNOWN", "value": {"hazard_state": "hazard"}}}
+        result = ref.audit_synthetic_record("V01", record)
+        self.assertFalse(result["evaluable"])
+        self.assertEqual(result["reference_status"], "UNKNOWN")
+
+    def test_v01_definite_water_hazard_survives_measurement_uncertainty(self):
+        record = {"inputs": {"ego_speed_measurement_mps": 10.0,
+            "hazard_distance_measurement_m": 50.0, "water_depth_measurement_mm": 400.0,
+            "road_friction_estimate": 0.6, "usable_modality_count": 3},
+            "ground_truth": {"status": "KNOWN", "value": {"hazard_state": "hazard"}}}
+        result = ref.audit_synthetic_record("V01", record)
+        self.assertTrue(result["evaluable"])
+        self.assertTrue(result["agreement"])
+
 
 if __name__ == "__main__":
     unittest.main()
