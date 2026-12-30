@@ -136,13 +136,20 @@ def _scenario(c,r):
  if c=="N02":
   ambient=r.uniform(18,38); workload=r.uniform(18,55); battery=r.uniform(30,95)
   dt=2.0; steps=900; c_core=900.0; c_sink=2200.0
-  r_core_sink=r.uniform(.12,.22); r_sink_air=r.uniform(.55,.95)
+  # Draw nominal plant parameters first. The residual predictor uses these
+  # declared healthy-model parameters; injected degradation changes only the
+  # plant, never the predictor. These are synthetic assumptions, not calibrated
+  # hardware values.
+  nominal_r_core_sink=r.uniform(.12,.22); nominal_r_sink_air=r.uniform(.55,.95)
+  r_core_sink=nominal_r_core_sink; r_sink_air=nominal_r_sink_air
   degradation=r.choice(("healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"))
   severity=r.uniform(1.25,1.8) if degradation!="healthy" else 1.0
   if degradation=="heatsink_resistance_increase": r_core_sink*=severity
   fan_efficiency=(1.0/severity) if degradation=="fan_efficiency_loss" else 1.0
   airflow_factor=(1.0/severity) if degradation=="airflow_obstruction" else 1.0
-  core=ambient+3.0; sink=ambient+1.5; energy_wh=0.0; samples=[]
+  core=ambient+3.0; sink=ambient+1.5
+  predicted_core=ambient+3.0; predicted_sink=ambient+1.5
+  energy_wh=0.0; samples=[]
   for step in range(steps):
    command=min(1.0,max(0.0,(core-38.0)/24.0))
    nominal_rpm=500.0+3500.0*command
@@ -153,27 +160,43 @@ def _scenario(c,r):
    q_sink_air=(sink-ambient)*((1.0/r_sink_air)+2.2*airflow)
    core+=((workload-q_core_sink)/c_core)*dt
    sink+=((q_core_sink-q_sink_air)/c_sink)*dt
+   # Independent nominal two-node predictor: healthy resistance and ideal
+   # fan/airflow response, driven only by declared ambient/workload inputs.
+   pred_command=min(1.0,max(0.0,(predicted_core-38.0)/24.0))
+   pred_rpm=500.0+3500.0*pred_command
+   pred_airflow=max(0.0,min(1.0,pred_rpm/4200.0))
+   pred_q_core_sink=(predicted_core-predicted_sink)/nominal_r_core_sink
+   pred_q_sink_air=(predicted_sink-ambient)*((1.0/nominal_r_sink_air)+2.2*pred_airflow)
+   predicted_core+=((workload-pred_q_core_sink)/c_core)*dt
+   predicted_sink+=((pred_q_core_sink-pred_q_sink_air)/c_sink)*dt
    energy_wh+=(12.0*fan_current)*dt/3600.0
    if step%30==0:
-    samples.append((core+r.gauss(0,.22),sink+r.gauss(0,.18),fan_rpm+r.gauss(0,12),fan_current+r.gauss(0,.012),airflow+r.gauss(0,.012)))
-  core_obs,sink_obs,rpm_obs,current_obs,airflow_obs=samples[-1]
+    samples.append((core+r.gauss(0,.22),sink+r.gauss(0,.18),
+     fan_rpm+r.gauss(0,12),fan_current+r.gauss(0,.012),
+     airflow+r.gauss(0,.012),predicted_core,predicted_sink))
+  core_obs,sink_obs,rpm_obs,current_obs,airflow_obs,pred_core_obs,pred_sink_obs=samples[-1]
   core_fault=r.random()<.035; sink_fault=r.random()<.035; stale=r.random()<.035
   if core_fault: core_obs=None
   if sink_fault: sink_obs=None
   if stale and len(samples)>2: core_obs,sink_obs=samples[-3][0],samples[-3][1]
   enough=not core_fault and not sink_fault and not stale
+  core_residual=(core_obs-pred_core_obs) if enough else None
+  sink_residual=(sink_obs-pred_sink_obs) if enough else None
   inputs={"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
    "battery_state_pct":_r(battery,3),"core_temperature_telemetry_c":_r(core_obs,4) if core_obs is not None else None,
    "heatsink_temperature_telemetry_c":_r(sink_obs,4) if sink_obs is not None else None,
+   "thermal_model_core_residual_c":_r(core_residual,4) if core_residual is not None else None,
+   "thermal_model_heatsink_residual_c":_r(sink_residual,4) if sink_residual is not None else None,
+   "residual_model_revision":"nominal_two_node_rc_healthy_reference_v1",
    "fan_rpm":_r(rpm_obs,2),"fan_current_a":_r(current_obs,4),"airflow_proxy":_r(airflow_obs,4),
    "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
    "temperature_sensor_stale":stale,"simulation_step_s":dt,"simulation_steps":steps,
-   "measurement_model":"two_node_core_heatsink_rc;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
+   "measurement_model":"two_node_core_heatsink_rc;nominal_model_residuals;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
   gt={"target":"cooling_degradation_and_energy_aware_control",
    "value":{"degradation_state":degradation} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
-   "source":"two_node_synthetic_thermal_rc_with_independent_fan_actuator_and_airflow_fault_injection",
-   "rule":"heatsink resistance changes core-to-sink temperature gradient; fan efficiency changes RPM/current response to command; airflow obstruction changes delivered airflow proxy at measured RPM; no simulator-only reference state exposed; synthetic uncalibrated model"}
+   "source":"two_node_synthetic_thermal_rc_with_independent_nominal_healthy_model_residuals_and_actuator_fault_injection",
+   "rule":"model inputs include independently computed measured-minus-nominal-healthy-two-node-RC residuals; injected plant degradation does not alter nominal predictor parameters; residuals are observations, not ground truth; all model parameters are synthetic uncalibrated assumptions"}
   return inputs,gt
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); water=r.uniform(0,900); mu=r.uniform(.1,.9)
