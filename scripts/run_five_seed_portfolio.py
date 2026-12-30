@@ -41,7 +41,9 @@ def validate_seed_output(out_dir: Path, seed: int, count: int) -> dict:
     topic_audits = {}
     for topic in EXPECTED_TOPICS:
         item = results[topic]
-        if item.get("generated") != count:\n            raise RuntimeError(f"seed {seed} {topic}: generated record count mismatch")\n        if item.get("structural_validation", {}).get("status") != "PASS":
+        if item.get("generated") != count:
+            raise RuntimeError(f"seed {seed} {topic}: generated record count mismatch")
+        if item.get("structural_validation", {}).get("status") != "PASS":
             raise RuntimeError(f"seed {seed} {topic}: structural validation did not PASS")
         if item.get("semantic_validation", {}).get("status") != "PASS":
             raise RuntimeError(f"seed {seed} {topic}: semantic validation did not PASS")
@@ -104,7 +106,8 @@ def main() -> int:
         seed_dir = args.out / f"seed-{seed}"
         command = [sys.executable, str(args.runner), "--count", str(args.count),
                    "--seed", str(seed), "--out", str(seed_dir)]
-        completed = subprocess.run(command, text=True, capture_output=True, check=False,\n                                   cwd=Path(__file__).resolve().parents[1])
+        completed = subprocess.run(command, text=True, capture_output=True, check=False,
+                                   cwd=Path(__file__).resolve().parents[1])
         (args.out / f"seed-{seed}.stdout.log").write_text(completed.stdout, encoding="utf-8")
         (args.out / f"seed-{seed}.stderr.log").write_text(completed.stderr, encoding="utf-8")
         if completed.returncode != 0:
