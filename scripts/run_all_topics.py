@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Generate, audit and run conservative CPU-only baselines for canonical PUI89 topics.
+
+Uses only the Python standard library and existing PUI89 synthetic generators.
+This is an experiment runner, not a high-fidelity simulator or physical validator.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import json
+import math
+import random
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+from pui89_core.topic_generators import (
+    TOPIC_PRODUCTS,
+    build_manifest,
+    canonical_jsonl,
+    generate_topic_records,
+    validate_topic_records,
+)
+from pui89_core.synthetic_semantics import validate_semantic_records
+from pui89_core.c02_geometry import evaluate_c02_geometry
+
+TOPICS = tuple(TOPIC_PRODUCTS)
+# Fail closed where labels are directly computable from exposed inputs or
+# where the current GT does not provide a meaningful supervised target.
+# C01/S01 now use noisy observations and audit-only latent truth on this branch;
+# their CPU baselines are exploratory and remain synthetic-only.
+BLOCKED_TRAINING = {
+    "H01": "Generator now includes overlapping sensor ranges and nuisance cases; remain blocked until independent negative-control, confounder-stratified, and grouped OOD audits pass.",
+    "N02": "Generator now uses separate core/heatsink nodes and distinct fan RPM/current/airflow responses; remain blocked until class-conditional observability, negative controls, parameter sensitivity, and external thermal calibration are independently verified.",
+    "M02": "Generator now uses latent roll/yaw/contact dynamics and removes exposed yaw-reference residual; remain blocked until stability labels, dynamics, sensor faults, and negative controls pass independent physical-model review.",
+}
+LABEL_PATHS = {
+    "C02": ("localization_valid",),
+    "N02": ("degradation_state",),
+    "S02": ("robot_fault_type",),
+    "N01": ("event_type",),
+    "V01": ("hazard_state",),
+    "V02": ("risk_state",),
+    "M01": ("hazard_state",),
+}
+# For H01 the label is the scalar GT value; the remaining paths address nested GT.
+TRAINABLE = {"C01", "C02", "S01", "S02", "H02", "N01", "V01", "V02", "M01"}
+
+def nested_get(obj: Any, path: tuple[str, ...]) -> Any:
+    for part in path:
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(part)
+    return obj
+
+def label_for(topic: str, row: dict[str, Any]) -> str | None:
+    if row.get("ground_truth", {}).get("status") != "KNOWN":
+        return None
+    value = row["ground_truth"].get("value")
+    path = LABEL_PATHS.get(topic)
+    label = value if path is None else nested_get(value, path)
+    if label is None or isinstance(label, (dict, list)):
+        return None
+    return str(label)
+
+def flatten_inputs(value: Any, prefix: str = "") -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if isinstance(value, dict):
+        for key in sorted(value):
+            name = f"{prefix}.{key}" if prefix else str(key)
+            out.update(flatten_inputs(value[key], name))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            name = f"{prefix}[{index}]"
+            out.update(flatten_inputs(item, name))
+    elif isinstance(value, bool):
+        out[prefix] = float(value)
+    elif isinstance(value, (int, float)) and math.isfinite(float(value)):
+        out[prefix] = float(value)
+    elif isinstance(value, str):
+        out[prefix] = value
+    return out
+
+def split_name(group_id: str, seed: int) -> str:
+    digest = hashlib.sha256(f"{seed}:{group_id}".encode()).digest()
+    bucket = int.from_bytes(digest[:4], "big") % 100
+    return "train" if bucket < 70 else ("validation" if bucket < 85 else "test")
+
+
+def assign_group_splits(rows: list[dict[str, Any]], seed: int) -> dict[str, str]:
+    """Assign every record in a sequence/session group to exactly one split."""
+    group_splits: dict[str, str] = {}
+    record_splits: dict[str, str] = {}
+    for row in rows:
+        record_id = str(row["record_id"])
+        group_id = str(row.get("scene_id") or record_id)
+        group_splits.setdefault(group_id, split_name(group_id, seed))
+        record_splits[record_id] = group_splits[group_id]
+    return record_splits
+
+def fit_encoder(train_rows: list[dict[str, Any]]) -> tuple[list[str], dict[str, Any]]:
+    flattened = [flatten_inputs(row["inputs"]) for row in train_rows]
+    keys = sorted({k for row in flattened for k in row})
+    spec: dict[str, Any] = {}
+    for key in keys:
+        vals = [row[key] for row in flattened if key in row]
+        numeric = [v for v in vals if isinstance(v, (int, float))]
+        if len(numeric) == len(vals):
+            mean = sum(numeric) / max(1, len(numeric))
+            variance = sum((v - mean) ** 2 for v in numeric) / max(1, len(numeric))
+            spec[key] = ("num", mean, math.sqrt(variance) or 1.0)
+        else:
+            spec[key] = ("cat", sorted({str(v) for v in vals}))
+    return keys, spec
+
+def encode(row: dict[str, Any], keys: list[str], spec: dict[str, Any]) -> list[float]:
+    flat = flatten_inputs(row["inputs"])
+    vector: list[float] = []
+    for key in keys:
+        if key not in flat:
+            if spec[key][0] == "num":
+                vector.append(0.0)
+            else:
+                vector.extend([0.0] * len(spec[key][1]))
+            continue
+        item = spec[key]
+        value = flat[key]
+        if item[0] == "num":
+            vector.append((float(value) - item[1]) / item[2] if isinstance(value, (int, float)) else 0.0)
+        else:
+            categories = item[1]
+            vector.extend([1.0 if str(value) == category else 0.0 for category in categories])
+    return vector
+
+def train_centroid(train_rows: list[dict[str, Any]], topic: str, seed: int) -> dict[str, Any]:
+    usable = [(row, label_for(topic, row)) for row in train_rows]
+    usable = [(row, label) for row, label in usable if label is not None]
+    if len(usable) < 10 or len({label for _, label in usable}) < 2:
+        return {"status": "NOT_TRAINED", "reason": "fewer_than_10_examples_or_fewer_than_2_classes"}
+    encoder_rows = [row for row, _ in usable]
+    keys, spec = fit_encoder(encoder_rows)
+    vectors = [(encode(row, keys, spec), label) for row, label in usable]
+    grouped: dict[str, list[list[float]]] = defaultdict(list)
+    for vector, label in vectors:
+        grouped[label].append(vector)
+    centroids = {}
+    for label, group in grouped.items():
+        centroids[label] = [sum(v[i] for v in group) / len(group) for i in range(len(group[0]))]
+    return {
+        "status": "TRAINED_BASELINE",
+        "feature_keys": keys,
+        "encoder": spec,
+        "centroids": centroids,
+        "train_count": len(usable),
+        "class_counts": {k: len(v) for k, v in grouped.items()},
+        "seed": seed,
+        "method": "standardized_numeric_one_hot_categorical_nearest_centroid",
+    }
+
+def predict(model: dict[str, Any], row: dict[str, Any]) -> str:
+    vector = encode(row, model["feature_keys"], model["encoder"])
+    best_label, best_distance = None, float("inf")
+    for label, centroid in sorted(model["centroids"].items()):
+        distance = sum((a - b) ** 2 for a, b in zip(vector, centroid))
+        if distance < best_distance:
+            best_label, best_distance = label, distance
+    return str(best_label)
+
+def holdout_gate(rows: list[dict[str, Any]], topic: str, minimum_known: int = 30) -> dict[str, Any]:
+    labels = [label_for(topic, row) for row in rows]
+    labels = [label for label in labels if label is not None]
+    classes = sorted(set(labels))
+    if len(labels) < minimum_known:
+        return {"status": "BLOCKED_INSUFFICIENT_TEST_LABELS", "test_known": len(labels),
+                "minimum_required": minimum_known, "test_classes": len(classes)}
+    if len(classes) < 2:
+        return {"status": "BLOCKED_SINGLE_CLASS_HOLDOUT", "test_known": len(labels),
+                "minimum_required": minimum_known, "test_classes": len(classes)}
+    return {"status": "PASS", "test_known": len(labels),
+            "minimum_required": minimum_known, "test_classes": len(classes)}
+
+
+def score(model: dict[str, Any], rows: list[dict[str, Any]], topic: str) -> dict[str, Any]:
+    known = [(row, label_for(topic, row)) for row in rows]
+    known = [(row, label) for row, label in known if label is not None]
+    if not known:
+        return {"status": "NO_SCORABLE_TEST_LABELS", "test_known": 0}
+    confusion: dict[str, Counter[str]] = defaultdict(Counter)
+    correct = 0
+    for row, truth in known:
+        predicted = predict(model, row)
+        confusion[truth][predicted] += 1
+        correct += predicted == truth
+    labels = sorted(set(confusion) | {p for counts in confusion.values() for p in counts})
+    f1s = []
+    for label in labels:
+        tp = confusion[label][label]
+        fp = sum(confusion[other][label] for other in labels if other != label)
+        fn = sum(confusion[label][other] for other in labels if other != label)
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        f1s.append(2 * precision * recall / (precision + recall) if precision + recall else 0.0)
+    return {
+        "status": "SCORED_SYNTHETIC_HOLDOUT",
+        "test_known": len(known),
+        "accuracy": correct / len(known),
+        "macro_f1": sum(f1s) / len(f1s),
+        "labels": labels,
+        "confusion_matrix": {truth: dict(counts) for truth, counts in confusion.items()},
+    }
+
+def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, Any]:
+    rows = generate_topic_records(topic, args.count, args.seed)
+    structural = validate_topic_records(rows)
+    semantic = validate_semantic_records(rows)
+    manifest = build_manifest(rows)
+    payload = canonical_jsonl(rows)
+    data_path = out_dir / f"{topic}.jsonl"
+    data_path.write_bytes(payload)
+    (out_dir / f"{topic}.manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    known_count = sum(r["ground_truth"]["status"] == "KNOWN" for r in rows)
+    unknown_count = len(rows) - known_count
+    result: dict[str, Any] = {
+        "topic": topic,
+        "product": TOPIC_PRODUCTS[topic],
+        "generated": len(rows),
+        "known": known_count,
+        "unknown": unknown_count,
+        "unknown_rate": unknown_count / len(rows),
+        "dataset_sha256": hashlib.sha256(payload).hexdigest(),
+        "structural_validation": structural,
+        "semantic_validation": semantic,
+        "training": {"status": "BLOCKED"},
+        "holdout": {"status": "NOT_RUN"},
+        "evidence_status": "SYNTHETIC_GENERATED_NOT_PHYSICALLY_VALIDATED",
+    }
+    if structural["status"] != "PASS" or semantic["status"] != "PASS":
+        result["training"] = {"status": "BLOCKED_VALIDATION_FAILURE"}
+        return result
+    if topic in BLOCKED_TRAINING:
+        result["training"] = {"status": "BLOCKED_BY_RESEARCH_GATE", "reason": BLOCKED_TRAINING[topic]}
+        return result
+    if topic not in TRAINABLE:
+        result["training"] = {"status": "NOT_IMPLEMENTED_FOR_TARGET"}
+        return result
+
+    labelled = [r for r in rows if label_for(topic, r) is not None]
+    split = assign_group_splits(labelled, args.seed)
+    train_rows = [r for r in labelled if split[r["record_id"]] == "train"]
+    val_rows = [r for r in labelled if split[r["record_id"]] == "validation"]
+    test_rows = [r for r in labelled if split[r["record_id"]] == "test"]
+    train_groups = {str(r.get("scene_id") or r["record_id"]) for r in train_rows}
+    val_groups = {str(r.get("scene_id") or r["record_id"]) for r in val_rows}
+    test_groups = {str(r.get("scene_id") or r["record_id"]) for r in test_rows}
+    if (train_groups & val_groups) or (train_groups & test_groups) or (val_groups & test_groups):
+        result["training"] = {"status": "BLOCKED_GROUP_SPLIT_LEAKAGE"}
+        return result
+    gate = holdout_gate(test_rows, topic)
+    result["holdout_gate"] = gate
+    if gate["status"] != "PASS":
+        result["training"] = {"status": gate["status"], "reason": "Holdout must contain at least 30 known records and two classes."}
+        return result
+    model = train_centroid(train_rows, topic, args.seed)
+    result["training"] = {k: v for k, v in model.items() if k not in {"feature_keys", "encoder", "centroids"}}
+    if model["status"] != "TRAINED_BASELINE":
+        return result
+    result["holdout"] = {
+        "validation": score(model, val_rows, topic),
+        "test": score(model, test_rows, topic),
+        "split_counts": {"train": len(train_rows), "validation": len(val_rows), "test": len(test_rows)},
+        "split_method": "sha256_independent_scene_id_group_70_15_15",
+        "warning": "Synthetic independent-scene holdout: each generated record is one independently sampled scene with a unique scene_id. This is not a multi-frame sequence, site/route/device holdout, distribution-shift test, or independent physical validation.",
+    }
+    if topic == "C02":
+        result["holdout"]["test"]["geometry_regression"] = evaluate_c02_geometry(test_rows)
+        result["holdout"]["validation"]["geometry_regression"] = evaluate_c02_geometry(val_rows)
+    model_export = {
+        "topic": topic,
+        "method": model["method"],
+        "seed": model["seed"],
+        "feature_keys": model["feature_keys"],
+        "encoder": model["encoder"],
+        "centroids": model["centroids"],
+    }
+    (out_dir / f"{topic}.baseline_model.json").write_text(
+        json.dumps(model_export, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    return result
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--count", type=int, default=5000)
+    parser.add_argument("--seed", type=int, default=8901)
+    parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1),
+                        help="parallel topic workers (1-12; default capped at 8)")
+    parser.add_argument("--out", type=Path, default=Path("artifacts/research-run"))
+    args = parser.parse_args()
+    if not 100 <= args.count <= 100000:
+        parser.error("--count must be between 100 and 100000")
+    if not 1 <= args.workers <= len(TOPICS):
+        parser.error(f"--workers must be between 1 and {len(TOPICS)}")
+    args.out.mkdir(parents=True, exist_ok=True)
+    results = {}
+    # Each topic writes to distinct filenames, so process-level parallelism is safe.
+    # Keep a bounded worker count to avoid oversubscribing free/local CPU resources.
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futures = {pool.submit(run_topic, topic, args, args.out): topic for topic in TOPICS}
+        for future in as_completed(futures):
+            topic = futures[future]
+            try:
+                results[topic] = future.result()
+            except Exception as exc:
+                results[topic] = {"topic": topic, "status": "ERROR",
+                                  "error": f"{type(exc).__name__}: {exc}"}
+    summary = {
+        "run_id": f"pui89-all-topics-{args.seed}-{args.count}",
+        "seed": args.seed,
+        "requested_records_per_topic": args.count,
+        "topic_count": len(TOPICS),
+        "results": results,
+        "portfolio_warning": "All outputs are synthetic. Baselines are exploratory CPU-only references, not Q1 evidence, physical validation, or product safety evidence.",
+    }
+    raw = json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    (args.out / "portfolio_summary.json").write_text(raw, encoding="utf-8")
+    print(raw)
+    return 0 if all(v.get("structural_validation", {}).get("status") == "PASS" and
+                     v.get("semantic_validation", {}).get("status") == "PASS" for v in results.values()) else 2
+
+if __name__ == "__main__":
+    raise SystemExit(main())

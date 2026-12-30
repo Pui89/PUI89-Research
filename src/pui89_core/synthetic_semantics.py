@@ -41,6 +41,9 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         errors.append("known_unknown_value_contract_violation")
 
     forbidden_inputs = {
+        "C01": {"appearance_score", "appearance_group"},
+        "S01": {"slope_true_deg", "roughness_true_index", "step_height_true_m",
+                "footprint_clearance_true_m", "surface_friction_true"},
         "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
         "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2", "terrain_component_mps2",
                 "robot_anomaly_component_mps2", "sensor_noise_component_mps2", "terrain_event_indices",
@@ -57,37 +60,58 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         errors.append(f"{code}_simulator_oracle_input_leakage")
 
     if code == "C01":
-        score = x.get("appearance_score")
+        latent = gt.get("simulator_latent_truth_audit_only")
+        score = latent.get("appearance_score") if isinstance(latent, dict) else None
         if not isinstance(score, (int, float)) or not 0 <= score <= 1:
-            errors.append("C01_appearance_score_out_of_range")
+            errors.append("C01_missing_or_invalid_audit_only_appearance_score")
         elif gt["status"] == "KNOWN":
             expected = "appearance_group_" + str(1 + sum(score >= t for t in (.25,.5,.75)))
             if gt.get("value") != expected:
                 errors.append("C01_appearance_group_rule_mismatch")
         elif min(abs(score-t) for t in (.25,.5,.75)) >= .013:
             errors.append("C01_unknown_not_near_declared_decision_boundary")
+        for key in ("visible_hue_deg", "saturation", "brightness", "surface_texture_index"):
+            if not isinstance(x.get(key), (int, float)):
+                errors.append("C01_missing_camera_feature_observation")
 
     elif code == "C02":
-        mask = x.get("occlusion_mask", [])
-        visible = sum(v is False for v in mask) if isinstance(mask, list) else -1
+        detections = x.get("projected_pixels", [])
+        visible = len(detections) if isinstance(detections, list) else -1
         if visible != x.get("visible_views"):
-            errors.append("C02_visible_view_count_mismatch")
-        if gt["status"] == "KNOWN":
-            if visible < 2 or not x.get("target_geometry_known") or not x.get("camera_calibration_known"):
-                errors.append("C02_known_target_without_geometry_and_multiview_visibility")
-            if not isinstance(gt.get("value"), dict) or gt["value"].get("localization_valid") is not True:
-                errors.append("C02_known_localization_flag_invalid")
+            errors.append("C02_visible_detection_count_mismatch")
+        if "occlusion_mask" in x or "target_geometry_known" in x:
+            errors.append("C02_visibility_or_geometry_oracle_exposed")
+        value = gt.get("value") or {}
+        xyz = value.get("center_camera_m")
+        if gt["status"] != "KNOWN" or not isinstance(xyz, list) or len(xyz) != 3 or xyz[2] <= 0:
+            errors.append("C02_simulator_geometry_ground_truth_missing")
+        if not isinstance(value.get("localization_valid"), bool):
+            errors.append("C02_localization_validity_label_missing")
+        if value.get("localization_valid") and (visible < 2 or not isinstance(value.get("reprojection_error_px"), (int, float)) or value["reprojection_error_px"] > 1.0):
+            errors.append("C02_valid_localization_without_multiview_evidence")
+        if not x.get("camera_calibration_known"):
+            errors.append("C02_camera_calibration_must_be_declared")
 
     elif code == "S01":
-        expected = (x.get("slope_deg", 999) <= 25 and x.get("roughness_index", 999) <= .55
-                    and x.get("step_height_m", 999) <= .18
-                    and x.get("footprint_clearance_m", -1) >= .18
-                    and x.get("friction_coefficient", 0) >= .35)
-        if not x.get("geometry_known") and gt["status"] != "UNKNOWN":
-            errors.append("S01_unknown_geometry_must_abstain")
-        if x.get("geometry_known") and gt["status"] == "KNOWN":
-            if gt.get("value") != ("traversable" if expected else "non_traversable"):
-                errors.append("S01_declared_robot_limit_rule_mismatch")
+        latent = gt.get("simulator_latent_truth_audit_only")
+        if not isinstance(latent, dict):
+            errors.append("S01_missing_audit_only_terrain_truth")
+        else:
+            expected = (latent.get("slope_true_deg", 999) <= 25
+                        and latent.get("roughness_true_index", 999) <= .55
+                        and latent.get("step_height_true_m", 999) <= .18
+                        and latent.get("footprint_clearance_true_m", -1) >= .18
+                        and latent.get("surface_friction_true", 0) >= .35)
+            if not x.get("geometry_known") and gt["status"] != "UNKNOWN":
+                errors.append("S01_unknown_geometry_must_abstain")
+            if x.get("geometry_known") and gt["status"] == "KNOWN":
+                if gt.get("value") != ("traversable" if expected else "non_traversable"):
+                    errors.append("S01_declared_robot_limit_rule_mismatch")
+        for key in ("slope_estimate_deg", "roughness_estimate_index",
+                    "step_height_estimate_m", "footprint_clearance_estimate_m",
+                    "friction_estimate"):
+            if not isinstance(x.get(key), (int, float)):
+                errors.append("S01_missing_noisy_terrain_observation")
 
     elif code == "S02":
         measured = x.get("measured_base_vertical_acceleration_mps2", [])
@@ -123,17 +147,47 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
     elif code == "H01":
         if x.get("identity_features_required") is not False or x.get("raw_identity_data_collected") is not False:
             errors.append("H01_identity_free_input_policy_violation")
-        if gt.get("value") not in {"occupied", "unoccupied"}:
+        if gt["status"] == "KNOWN" and gt.get("value") not in {"occupied", "unoccupied"}:
             errors.append("H01_invalid_occupancy_label")
+        if gt["status"] == "UNKNOWN" and not (x.get("motion_sensor_fault") and x.get("thermal_sensor_fault")):
+            errors.append("H01_unknown_without_both_primary_sensor_faults")
+        if x.get("motion_sensor_fault") != (x.get("motion_energy_index") is None):
+            errors.append("H01_motion_fault_observation_mismatch")
+        if x.get("thermal_sensor_fault") != (x.get("thermal_presence_index") is None):
+            errors.append("H01_thermal_fault_observation_mismatch")
+        nuisance_truth = gt.get("simulator_latent_truth_audit_only", {})
+        for key in ("pet_motion","moving_curtain","heater_active","motionless_occupant","thermal_occlusion"):
+            if not isinstance(nuisance_truth.get(key),bool):
+                errors.append("H01_required_nuisance_truth_missing")
+        if any(key in x for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder",
+                                    "motionless_occupant_case","thermal_occlusion_case")):
+            errors.append("H01_simulator_nuisance_oracle_exposed")
+        for key in ("motion_energy_index","thermal_presence_index"):
+            if x.get(key) is not None and not 0.0 <= x[key] <= 1.0:
+                errors.append("H01_sensor_observation_out_of_range")
 
     elif code == "H02":
+        names = ("water", "smoke", "temperature", "electrical", "humidity")
         faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
-        usable = sum(not faults.get(k, True) and ages.get(k, float("inf")) <= 1000 for k in
-                     ("water","smoke","temperature","electrical","humidity"))
+        usable = sum(not faults.get(k, True) and ages.get(k, float("inf")) <= 1000 for k in names)
         if usable != x.get("usable_sensor_count"):
             errors.append("H02_usable_sensor_count_mismatch")
         if (gt["status"] == "KNOWN") != (usable >= 3):
             errors.append("H02_evidence_threshold_contract_mismatch")
+        readings = x.get("sensor_readings", {})
+        required_readings = {"water_level_mm", "smoke_ppm", "temperature_c", "electrical_current_a", "humidity_pct"}
+        if not required_readings.issubset(readings):
+            errors.append("H02_noisy_physical_sensor_readings_missing")
+        if "observed_hazard_flags" in x or "cross_sensor_conflict" in x:
+            errors.append("H02_thresholded_hazard_or_conflict_oracle_exposed")
+        latent = gt.get("simulator_latent_truth_audit_only", {})
+        hazard = (latent.get("water_leak") is True or latent.get("smoke_level", 0) > .25
+                  or latent.get("temperature_c", 0) > 55
+                  or latent.get("electrical_current_a", 0) > 18
+                  or latent.get("humidity_pct", 0) > 85)
+        expected = "hazard_supported" if hazard else "no_hazard_supported"
+        if gt["status"] == "KNOWN" and gt.get("value") != expected:
+            errors.append("H02_ground_truth_not_independent_latent_hazard_state")
 
     elif code == "N01":
         event = (gt.get("value") or {}).get("event_type")
@@ -144,21 +198,19 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if event in {"pickup", "tilt", "rolling", "stationary"} and x.get("contact_impulse_ns") != 0:
             errors.append("N01_noncontact_event_has_contact_impulse")
     elif code == "N02":
+        if gt["status"] == "KNOWN" and (gt.get("value") or {}).get("degradation_state") not in {
+            "healthy", "heatsink_resistance_increase", "fan_efficiency_loss", "airflow_obstruction"
+        }:
+            errors.append("N02_degradation_state_label_invalid")
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
-            if gt["status"] != "UNKNOWN":
-                errors.append("N02_faulty_or_stale_temperature_must_abstain")
-        measured = x.get("temperature_telemetry_c")
-        reference = x.get("healthy_reference_temperature_c")
-        residual = (gt.get("value") or {}).get("thermal_model_residual_c") if gt["status"] == "KNOWN" else None
+            if gt["status"] != "UNKNOWN": errors.append("N02_faulty_or_stale_temperature_must_abstain")
         if gt["status"] == "KNOWN":
-            if measured is None or reference is None or not isinstance(residual, (int, float)):
-                errors.append("N02_known_record_missing_residual_evidence")
-            elif not _close(residual, float(measured) - float(reference), .002):
-                errors.append("N02_thermal_residual_calculation_mismatch")
-        if not isinstance(x.get("fan_energy_wh"), (int, float)) or x["fan_energy_wh"] < 0:
+            for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+                if not isinstance(x.get(key),(int,float)): errors.append("N02_missing_observable_thermal_channel")
+        if not isinstance(x.get("fan_energy_wh"),(int,float)) or x["fan_energy_wh"]<0:
             errors.append("N02_invalid_fan_energy_integral")
-        elif gt["status"] == "KNOWN" and not _close((gt.get("value") or {}).get("fan_energy_wh"), x["fan_energy_wh"], 1e-6):
-            errors.append("N02_ground_truth_energy_mismatch")
+        if "healthy_reference_temperature_c" in x or "thermal_model_residual_c" in x:
+            errors.append("N02_reference_residual_shortcut_input_exposed")
     elif code == "V01":
         usable = sum(x.get(k, 0) >= .35 for k in
                      ("camera_quality","radar_quality","wheel_speed_quality"))
@@ -184,14 +236,44 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("M01_visibility_noise_scale_out_of_range")
 
     elif code == "M02":
-        if not x.get("wheel_speed_valid") and gt["status"] != "UNKNOWN":
+        wheel_valid = x.get("wheel_speed_valid") is True
+        if not wheel_valid and gt["status"] != "UNKNOWN":
             errors.append("M02_missing_wheel_speed_must_abstain")
+        if wheel_valid and (not isinstance(x.get("front_wheel_speed_mps"),(int,float))
+                            or not isinstance(x.get("rear_wheel_speed_mps"),(int,float))):
+            errors.append("M02_front_rear_wheel_observations_missing")
+        if not wheel_valid and (x.get("front_wheel_speed_mps") is not None
+                                or x.get("rear_wheel_speed_mps") is not None):
+            errors.append("M02_dropped_wheel_observation_must_be_null")
+        if any(key in x for key in ("reference_yaw_rate_rad_s","yaw_residual_rad_s","sensor_quality",
+                                    "left_wheel_speed_mps","right_wheel_speed_mps")):
+            errors.append("M02_reference_or_wrong_axle_oracle_exposed")
+        for key in ("imu_sample_timestamp_s","front_wheel_sample_timestamp_s",
+                    "rear_wheel_sample_timestamp_s","sample_period_s"):
+            if not isinstance(x.get(key),(int,float)):
+                errors.append("M02_sensor_timestamp_missing")
+        if isinstance(x.get("imu_sample_timestamp_s"),(int,float)):
+            for key in ("front_wheel_sample_timestamp_s","rear_wheel_sample_timestamp_s"):
+                if isinstance(x.get(key),(int,float)) and abs(x[key]-x["imu_sample_timestamp_s"]) > .02:
+                    errors.append("M02_sensor_timestamp_skew_exceeds_contract")
         if gt["status"] == "KNOWN":
-            value = gt.get("value") or {}
-            if value.get("fault_injected") not in {"none", "imu_bias", "wheel_speed_dropout", "friction_mismatch"}:
-                errors.append("M02_ground_truth_fault_state_invalid")
-            if value.get("yaw_residual_rad_s") is None:
-                errors.append("M02_known_record_missing_yaw_residual")
+            value=gt.get("value") or {}
+            if value.get("stability_state") not in {"stable","unstable"}:
+                errors.append("M02_stability_state_invalid")
+            for key in ("timestamped_imu_roll_rad","timestamped_imu_roll_rate_rad_s",
+                        "timestamped_imu_yaw_rate_rad_s","steering_angle_rad","vehicle_speed_mps",
+                        "surface_friction_estimate","contact_load_n"):
+                if not isinstance(x.get(key),(int,float)):
+                    errors.append("M02_missing_dynamic_observation")
+            if value.get("roll_angle_peak_rad") is None or value.get("roll_rate_peak_rad_s") is None:
+                errors.append("M02_missing_latent_roll_trajectory_metric")
+            if value.get("fault_injected") not in {"none","imu_bias","wheel_speed_dropout","friction_mismatch"}:
+                errors.append("M02_fault_state_invalid")
+            audit=gt.get("simulator_latent_truth_audit_only",{})
+            for key in ("mass_kg","track_width_m","com_height_m","roll_inertia_kg_m2","wheelbase_m",
+                        "speed_mps","surface_friction","steering_angle_rad"):
+                if not isinstance(audit.get(key),(int,float)):
+                    errors.append("M02_latent_physics_audit_missing")
     return errors
 
 def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:

@@ -1,24 +1,34 @@
 """Topic-specific deterministic synthetic scenarios and automatic GT for PUI89."""
 from __future__ import annotations
-import hashlib, json, random
+import hashlib, json, math, random
 from typing import Any
-GENERATOR_VERSION="0.5.0"
+GENERATOR_VERSION="0.7.2"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
 def _scenario(c,r):
  if c=="C01":
-  h=r.uniform(0,360); s=r.uniform(.25,1); b=r.uniform(.2,1); t=r.random(); q=_r(h/360*.45+s*.30+b*.15+t*.10); known=min(abs(q-z) for z in (.25,.5,.75))>=.012
-  return {"visible_hue_deg":_r(h,3),"saturation":_r(s),"brightness":_r(b),"surface_texture_index":_r(t),"appearance_score":q,"observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"synthetic_material_parameters","rule":"four_bin_observable_appearance_score_v1; not biological maturity"}
+  # Latent appearance parameters define simulator truth; model inputs are noisy
+  # camera-derived observations. The exact score is never exposed to the model.
+  h_true=r.uniform(0,360); s_true=r.uniform(.25,1); b_true=r.uniform(.2,1); t_true=r.random()
+  q=_r(h_true/360*.45+s_true*.30+b_true*.15+t_true*.10)
+  known=min(abs(q-z) for z in (.25,.5,.75))>=.012
+  h_obs=_r((h_true+r.gauss(0,3.0))%360,3)
+  s_obs=_r(max(0.0,min(1.0,s_true+r.gauss(0,.03))))
+  b_obs=_r(max(0.0,min(1.0,b_true+r.gauss(0,.04))))
+  t_obs=_r(max(0.0,min(1.0,t_true+r.gauss(0,.05))))
+  latent={"appearance_score":q,"visible_hue_deg_true":_r(h_true,4),"saturation_true":_r(s_true,5),"brightness_true":_r(b_true,5),"surface_texture_index_true":_r(t_true,5)}
+  return {"visible_hue_deg":h_obs,"saturation":s_obs,"brightness":b_obs,"surface_texture_index":t_obs,"appearance_measurement_noise_model":"hue_sigma_3deg;saturation_sigma_0.03;brightness_sigma_0.04;texture_sigma_0.05","observable":True},{"target":"external_appearance_group","value":"appearance_group_"+str(1+sum(q>=z for z in (.25,.5,.75))) if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_material_parameters_with_noisy_camera_feature_observations","rule":"four_bin_observable_appearance_score_v1; score retained only in simulator GT audit; not biological maturity","simulator_latent_truth_audit_only":latent}
  if c=="C02":
   z=_r(r.uniform(4.0,12.0),4)
-  # Keep the synthetic target inside the common calibrated image frustum.
+  # Latent 3D target geometry is simulator truth; only noisy 2D detections
+  # and declared camera calibration are exposed as model inputs.
   x_limit=max(.1,(640.0-30.0)*z/800.0-.45)
   y_limit=max(.1,(360.0-30.0)*z/800.0)
   xyz=[_r(r.uniform(-x_limit,x_limit)),_r(r.uniform(-y_limit,y_limit)),z]
   fx=800.0; fy=800.0; cx=640.0; cy=360.0
   offsets=(-0.45,-0.15,0.15,0.45)
-  occlusion_mask=[r.random()<.35 for _ in offsets]
+  occlusion_mask=[r.random()<.45 for _ in offsets]
   projected=[]; residual_sq=[]
   for view,occluded in enumerate(occlusion_mask):
    if not occluded:
@@ -26,42 +36,84 @@ def _scenario(c,r):
     true_u=fx*x_cam/z_cam+cx; true_v=fy*xyz[1]/z_cam+cy
     du=r.gauss(0,.35); dv=r.gauss(0,.35)
     measured_u=_r(true_u+du,3); measured_v=_r(true_v+dv,3)
-    projected.append({"view_id":view,"u_px":measured_u,"v_px":measured_v,"occluded":False})
+    projected.append({"view_id":view,"u_px":measured_u,"v_px":measured_v})
     residual_sq.extend((du*du,dv*dv))
   views=len(projected)
   err=_r((sum(residual_sq)/len(residual_sq))**.5,4) if residual_sq else None
-  visible=views>=2 and err is not None and err<=1.0
+  localization_valid=views>=2 and err is not None and err<=1.0
   d=_r(sum(v*v for v in xyz)**.5)
-  return {"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
+  value={"localization_valid":localization_valid,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err}
+  return {"visible_views":views,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":value,"status":"KNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"all scenes retain deterministic simulator 3D truth; model sees only noisy 2D detections and declared calibration; localization_valid is false when fewer than two views or reprojection RMS exceeds 1px; geometry regression metrics must be reported only on valid-localization scenes; synthetic projection only"}
  if c=="S01":
-  s=_r(r.uniform(0,45),3); rough=_r(r.random()); step=_r(r.uniform(0,.35),3); clear=_r(r.uniform(0,.45),3); mu=_r(r.uniform(.1,1)); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
-  return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,"footprint_clearance_m":clear,"friction_coefficient":mu,"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
+  # Latent terrain properties define simulator truth; inputs are noisy estimates.
+  s_true=r.uniform(0,45); rough_true=r.random(); step_true=r.uniform(0,.35); clear_true=r.uniform(0,.45); mu_true=r.uniform(.1,1)
+  s=_r(max(0.0,s_true+r.gauss(0,.8)),3)
+  rough=_r(max(0.0,min(1.0,rough_true+r.gauss(0,.04))))
+  step=_r(max(0.0,step_true+r.gauss(0,.015)),3)
+  clear=_r(max(0.0,clear_true+r.gauss(0,.015)),3)
+  mu_est=_r(max(.05,min(1.0,mu_true+r.gauss(0,.06))))
+  known=r.random()>.04
+  safe=s_true<=25 and rough_true<=.55 and step_true<=.18 and clear_true>=.18 and mu_true>=.35
+  latent={"slope_true_deg":_r(s_true,4),"roughness_true_index":_r(rough_true,5),"step_height_true_m":_r(step_true,4),"footprint_clearance_true_m":_r(clear_true,4),"surface_friction_true":_r(mu_true,5)}
+  return {"slope_estimate_deg":s,"roughness_estimate_index":rough,"step_height_estimate_m":step,"footprint_clearance_estimate_m":clear,"friction_estimate":mu_est,"measurement_noise_model":"slope_sigma_0.8deg;roughness_sigma_0.04;step_sigma_0.015m;clearance_sigma_0.015m;friction_sigma_0.06","robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_terrain_mesh_physics_and_declared_robot_limits","rule":"GT uses latent terrain truth: slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35; model inputs are noisy estimates only","simulator_latent_truth_audit_only":latent}
  if c=="S02":
   from .s02_vibration import generate_s02_episode
   sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
   episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
   return episode["inputs"],episode["ground_truth"]
  if c=="H01":
-  sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
-  # Identity-free synthetic sensor channels; no face, voice, biometric or persistent ID fields.
-  motion=_r(max(0.0,min(1.0,(.72 if present else .08)+r.uniform(-.12,.12))))
-  thermal=_r(max(0.0,min(1.0,(.68 if present else .10)+r.uniform(-.14,.14))))
-  door_event=bool(present and r.random()<.25)
-  return {"identity_features_required":False,"camera_in_private_zone":False,"motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,"sensitive_action_visible":sensitive,"raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_and_agent_presence_state","rule":"occupancy label from simulator agent presence; sensor channels are noisy identity-free observations; sensitive-region visibility is handled separately by privacy policy"}
+  present=bool(r.getrandbits(1))
+  pet_motion=r.random()<.22; moving_curtain=r.random()<.18; heater_active=r.random()<.20
+  motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
+  motion_latent=r.uniform(.02,.48) if present else r.uniform(0,.38)
+  if pet_motion: motion_latent+=r.uniform(.12,.38)
+  if moving_curtain: motion_latent+=r.uniform(.05,.28)
+  if motionless_occupant: motion_latent*=r.uniform(.05,.35)
+  thermal_latent=r.uniform(.12,.72) if present else r.uniform(.08,.62)
+  if heater_active: thermal_latent+=r.uniform(.08,.25)
+  if thermal_occlusion: thermal_latent*=r.uniform(.35,.75)
+  motion=_r(max(0.0,min(1.0,motion_latent+r.gauss(0,.09))))
+  thermal=_r(max(0.0,min(1.0,thermal_latent+r.gauss(0,.10))))
+  door_event=r.random()<(.18 if present else .14)
+  motion_fault=r.random()<.025; thermal_fault=r.random()<.025
+  if motion_fault: motion=None
+  if thermal_fault: thermal=None
+  enough=not (motion_fault and thermal_fault)
+  return (
+   {"identity_features_required":False,"camera_in_private_zone":False,
+    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
+    "motion_sensor_fault":motion_fault,"thermal_sensor_fault":thermal_fault,
+    "sensitive_action_visible":bool(r.getrandbits(1)),"raw_identity_data_collected":False},
+   {"target":"identity_free_occupancy_state","value":("occupied" if present else "unoccupied") if enough else None,
+    "status":"KNOWN" if enough else "UNKNOWN",
+    "simulator_latent_truth_audit_only":{"occupancy_present":present,"pet_motion":pet_motion,
+     "moving_curtain":moving_curtain,"heater_active":heater_active,
+     "motionless_occupant":motionless_occupant,"thermal_occlusion":thermal_occlusion},
+    "source":"synthetic_scene_occupancy_geometry_with_overlapping_noisy_identity_free_sensors_and_nuisance_agents",
+    "rule":"overlapping motion/thermal class distributions; nuisance states are audit-only and never model inputs; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
+  )
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
-  quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
-  fault={name:(quality[name]<.18) for name in quality}
-  sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
+  names=("water","smoke","temperature","electrical","humidity")
+  quality={name:r.random() for name in names}
+  common_mode_fault=r.random()<.04
+  fault={name:(common_mode_fault or quality[name]<.18) for name in names}
+  sensor_age={name:_r(r.uniform(0,1800),1) for name in names}
   latent={"water_leak":leak,"smoke_level":smoke,"temperature_c":temp,"electrical_current_a":current,"humidity_pct":humidity}
-  observed={"water":leak,"smoke":smoke>.25,"temperature":temp>55,"electrical":current>18,"humidity":humidity>85}
-  usable=[name for name in quality if not fault[name] and sensor_age[name]<=1000]
-  # These channels observe different hazard families; disagreement between (for
-  # example) smoke and water flags is not a sensor conflict.
+  # Sensor responses are noisy measurements; thresholded hazard flags are never
+  # exposed. Ground-truth hazard state is computed independently from latent truth.
+  readings={
+   "water_level_mm":_r(max(0.0,(12.0 if leak else 0.0)+r.gauss(0,2.0)),3),
+   "smoke_ppm":_r(max(0.0,smoke*100.0+r.gauss(0,3.0)),3),
+   "temperature_c":_r(temp+r.gauss(0,.8),3),
+   "electrical_current_a":_r(max(0.0,current+r.gauss(0,.25)),3),
+   "humidity_pct":_r(max(0.0,min(100.0,humidity+r.gauss(0,1.5))),3),
+  }
+  usable=[name for name in names if not fault[name] and sensor_age[name]<=1000]
   enough=len(usable)>=3
-  hazard=any(observed[name] for name in usable)
+  hazard=leak or smoke>.25 or temp>55 or current>18 or humidity>85
   value=("hazard_supported" if hazard else "no_hazard_supported") if enough else None
-  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
+  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"common_mode_fault":common_mode_fault,"sensor_age_ms":sensor_age,"sensor_readings":readings,"usable_sensor_count":len(usable)},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"latent_simulator_hazard_state_with_noisy_physical_sensor_response_and_independent_fault_injection","simulator_latent_truth_audit_only":latent,"rule":"hazard GT is computed from latent event state (water leak OR smoke>0.25 OR temperature>55C OR current>18A OR humidity>85%); model inputs contain noisy continuous sensor readings, never thresholded hazard flags; require at least three fresh nonfaulty modalities; otherwise UNKNOWN"}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
@@ -82,57 +134,47 @@ def _scenario(c,r):
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
   return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
  if c=="N02":
-  # Simplified lumped thermal RC simulator. Hidden simulator state is reserved for
-  # deterministic ground truth and MUST NOT be exposed as model input features.
-  ambient=r.uniform(20,40); workload=r.uniform(3,18); battery=r.uniform(35,95)
-  dt=5.0; steps=180; cth=1800.0
-  baseline_rth=r.uniform(.65,1.05)
+  ambient=r.uniform(18,38); workload=r.uniform(18,55); battery=r.uniform(30,95)
+  dt=2.0; steps=900; c_core=900.0; c_sink=2200.0
+  r_core_sink=r.uniform(.12,.22); r_sink_air=r.uniform(.55,.95)
   degradation=r.choice(("healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"))
-  severity=r.uniform(1.25,2.0) if degradation!="healthy" else 1.0
-  rth=baseline_rth*(severity if degradation=="heatsink_resistance_increase" else 1.0)
+  severity=r.uniform(1.25,1.8) if degradation!="healthy" else 1.0
+  if degradation=="heatsink_resistance_increase": r_core_sink*=severity
   fan_efficiency=(1.0/severity) if degradation=="fan_efficiency_loss" else 1.0
   airflow_factor=(1.0/severity) if degradation=="airflow_obstruction" else 1.0
-  temp=ambient+2.0; healthy_ref_temp=ambient+2.0; fan_rpm=0.0; fan_power=0.0; samples=[]
+  core=ambient+3.0; sink=ambient+1.5; energy_wh=0.0; samples=[]
   for step in range(steps):
-   # The same fan command drives degraded and healthy-reference trajectories.
-   fan_rpm=0.0 if temp<48 else min(4200.0,900.0+(temp-48.0)*115.0)
-   fan_power=0.0 if fan_rpm==0 else .7+2.3*(fan_rpm/4200.0)**2
-   fan_gain=(fan_rpm/4200.0)*.55*fan_efficiency*airflow_factor
-   g_total=(1.0/rth)+fan_gain
-   heat_out=max(0.0,(temp-ambient)*g_total)
-   temp += ((workload-heat_out)/cth)*dt
-   healthy_gain=(fan_rpm/4200.0)*.55
-   healthy_g=(1.0/baseline_rth)+healthy_gain
-   healthy_heat_out=max(0.0,(healthy_ref_temp-ambient)*healthy_g)
-   healthy_ref_temp += ((workload-healthy_heat_out)/cth)*dt
-   measured=temp+r.uniform(-.18,.18)
-   samples.append((measured,fan_rpm,fan_power,temp,healthy_ref_temp))
-  sensor_fault=r.random()<.08
-  stale_sensor=r.random()<.05
-  final_measured,fan_rpm,fan_power,true_temp,predicted_temp=samples[-1]
-  if stale_sensor: final_measured=samples[-12][0]
-  if sensor_fault: final_measured=None
-  residual=None if final_measured is None else _r(final_measured-predicted_temp,4)
-  enough=not sensor_fault and not stale_sensor
-  detected=(residual is not None and residual>1.0)
-  energy_wh=_r(sum(x[2] for x in samples)*dt/3600.0,6)
-  # Only operationally observable/calibrated values enter inputs. Injected
-  # degradation parameters and simulator-only true temperature remain hidden.
-  return {"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
-   "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,
-   "simulation_step_s":dt,"simulation_steps":steps,
-   "healthy_reference_temperature_c":_r(predicted_temp,4),
-   "healthy_thermal_resistance_k_per_w":_r(baseline_rth,4),
-   "temperature_telemetry_c":_r(final_measured,4) if final_measured is not None else None,
-   "fan_rpm":_r(fan_rpm,2),"fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
-   "temperature_sensor_fault":sensor_fault,"temperature_sensor_stale":stale_sensor,
-   "workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"},  {"target":"cooling_degradation_and_energy_aware_control",
-   "value":{"degradation_state":degradation,"degradation_detectable_from_telemetry":detected,
-    "thermal_model_residual_c":residual,"fan_energy_wh":energy_wh,
-    "thermal_limit_exceeded":true_temp>=75.0} if enough else None,
+   command=min(1.0,max(0.0,(core-38.0)/24.0))
+   nominal_rpm=500.0+3500.0*command
+   fan_rpm=max(0.0,min(4200.0,nominal_rpm*fan_efficiency+r.gauss(0,18.0)))
+   fan_current=.18+.00022*fan_rpm+r.gauss(0,.025)
+   airflow=max(0.0,(fan_rpm/4200.0)*airflow_factor+r.gauss(0,.018))
+   q_core_sink=(core-sink)/r_core_sink
+   q_sink_air=(sink-ambient)*((1.0/r_sink_air)+2.2*airflow)
+   core+=((workload-q_core_sink)/c_core)*dt
+   sink+=((q_core_sink-q_sink_air)/c_sink)*dt
+   energy_wh+=(12.0*fan_current)*dt/3600.0
+   if step%30==0:
+    samples.append((core+r.gauss(0,.22),sink+r.gauss(0,.18),fan_rpm+r.gauss(0,12),fan_current+r.gauss(0,.012),airflow+r.gauss(0,.012)))
+  core_obs,sink_obs,rpm_obs,current_obs,airflow_obs=samples[-1]
+  core_fault=r.random()<.035; sink_fault=r.random()<.035; stale=r.random()<.035
+  if core_fault: core_obs=None
+  if sink_fault: sink_obs=None
+  if stale and len(samples)>2: core_obs,sink_obs=samples[-3][0],samples[-3][1]
+  enough=not core_fault and not sink_fault and not stale
+  inputs={"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
+   "battery_state_pct":_r(battery,3),"core_temperature_telemetry_c":_r(core_obs,4) if core_obs is not None else None,
+   "heatsink_temperature_telemetry_c":_r(sink_obs,4) if sink_obs is not None else None,
+   "fan_rpm":_r(rpm_obs,2),"fan_current_a":_r(current_obs,4),"airflow_proxy":_r(airflow_obs,4),
+   "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
+   "temperature_sensor_stale":stale,"simulation_step_s":dt,"simulation_steps":steps,
+   "measurement_model":"two_node_core_heatsink_rc;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
+  gt={"target":"cooling_degradation_and_energy_aware_control",
+   "value":{"degradation_state":degradation} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
-   "source":"known_lumped_thermal_rc_simulator_parameters_state_and_injected_sensor_faults",
-   "rule":"compare observed temperature telemetry with a healthy-reference RC trajectory driven by the same fan command; residual>1C flags detectable cooling degradation; injected degradation parameters and true simulator temperature are hidden from model inputs; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
+   "source":"two_node_synthetic_thermal_rc_with_independent_fan_actuator_and_airflow_fault_injection",
+   "rule":"heatsink resistance changes core-to-sink temperature gradient; fan efficiency changes RPM/current response to command; airflow obstruction changes delivered airflow proxy at measured RPM; no simulator-only reference state exposed; synthetic uncalibrated model"}
+  return inputs,gt
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); water=r.uniform(0,900); mu=r.uniform(.1,.9)
   camera_q=r.random(); radar_q=r.random(); wheel_q=r.random()
@@ -147,8 +189,10 @@ def _scenario(c,r):
  if c=="V02":
   names=("camera","radar","wheel_speed","imu")
   latent_hazard=r.random()
-  quality={n:_r(r.random()) for n in names}
-  timestamps={n:_r(r.uniform(0,.5),4) for n in names}
+  # Keep meaningful asynchronous latency and quality variation while ensuring
+  # enough aligned observations exist to evaluate selective risk/abstention.
+  quality={n:_r(r.uniform(.35,1.0)) for n in names}
+  timestamps={n:_r(r.uniform(0,.3),4) for n in names}
   estimates={n:_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.06))),4) for n in names}
   usable=[estimates[n] for n in names if quality[n]>=.5 and timestamps[n]<=.2]
   spread=max(usable)-min(usable) if len(usable)>=2 else None
@@ -167,20 +211,68 @@ def _scenario(c,r):
   hazard=water>100 or current>.7 or vis<.25
   return {"rider_view_water_depth_estimate_mm":_r(observed_water,2),"water_current_estimate_mps":_r(observed_current,3),"surface_visibility_estimate":_r(observed_visibility),"road_edge_clearance_estimate_m":_r(observed_edge,3),"camera_quality":_r(camera_q),"water_surface_reference_known":reference_known,"depth_measurement_noise_sigma_mm":_r(depth_noise,2)},{"target":"rider_view_flood_hazard_assessment","value":{"hazard_state":"hazard" if hazard else "no_declared_hazard","scene_water_depth_mm":_r(water,2),"scene_current_mps":_r(current,3),"scene_visibility":_r(vis)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_water_surface_and_road_geometry_with_visibility_dependent_camera_measurement_noise","rule":"scene ground truth from synthetic water/road geometry; camera depth noise increases as visibility decreases; UNKNOWN when camera quality<0.25 or water-surface reference is unavailable; depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
  if c=="M02":
-  speed=r.uniform(0,15); steer=r.uniform(-.45,.45); mu=r.uniform(.12,.9)
-  terrain_roughness=r.uniform(0,1)
+  mass=r.uniform(35,75); track=r.uniform(.42,.62); com_height=r.uniform(.28,.52)
+  inertia=r.uniform(2.5,6.5); wheelbase=r.uniform(1.0,1.4)
+  speed=r.uniform(1.0,8.0); mu=r.uniform(.25,.95)
+  steering=r.uniform(-.30,.30); disturbance_scale=r.uniform(0,3.5)
   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
-  imu_bias=r.uniform(.35,.9) if fault=="imu_bias" else 0.0
-  imu_valid=True; wheel_valid=fault!="wheel_speed_dropout"
-  mu_observed=min(.95,mu+r.uniform(.2,.45)) if fault=="friction_mismatch" else mu
-  true_yaw=speed*steer*max(mu,.05)/.32
-  model_yaw=speed*steer*max(mu_observed,.05)/.32
-  observed_yaw=true_yaw+imu_bias+r.gauss(0,.035)
-  wheel_speed= None if not wheel_valid else speed+r.gauss(0,.035)
-  residual=abs(observed_yaw-model_yaw) if imu_valid else None
-  known=imu_valid and wheel_valid
-  anomaly=(residual is not None and residual>.25)
-  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
+  imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
+  mu_est=min(1.0,mu+r.uniform(.12,.30)) if fault=="friction_mismatch" else max(.05,min(1.0,mu+r.gauss(0,.035)))
+  dt=.02; steps=150; roll=0.0; roll_rate=0.0; samples=[]; latent_roll=[]; latent_roll_rate=[]
+  friction_saturation_steps=0; requested_lateral_peak=0.0
+  curvature=math.tan(steering)/wheelbase
+  for step in range(steps):
+   disturbance=disturbance_scale*r.uniform(-1,1) if step%9==0 else 0.0
+   requested_lateral_accel=speed*speed*curvature+disturbance
+   friction_limit=mu*9.81
+   actual_lateral_accel=max(-friction_limit,min(friction_limit,requested_lateral_accel))
+   requested_lateral_peak=max(requested_lateral_peak,abs(requested_lateral_accel))
+   if abs(requested_lateral_accel)>friction_limit+.35: friction_saturation_steps+=1
+   # Simplified roll-moment balance: I*phi_ddot = m*h*a_y - m*g*h*sin(phi) - c*phi_dot.
+   # Torque terms are N*m; division by kg*m^2 yields rad/s^2.
+   damping_nms=1.35
+   roll_torque=mass*com_height*actual_lateral_accel-mass*9.81*com_height*math.sin(roll)-damping_nms*roll_rate
+   roll_accel=roll_torque/inertia
+   roll_rate+=roll_accel*dt; roll+=roll_rate*dt
+   yaw_rate=actual_lateral_accel/max(speed,.1)
+   imu_roll=roll+r.gauss(0,.012); imu_roll_rate=roll_rate+imu_bias+r.gauss(0,.025)
+   imu_yaw=yaw_rate+imu_bias+r.gauss(0,.025)
+   front=speed+r.gauss(0,.035); rear=speed+r.gauss(0,.035)
+   contact=max(0.0,mass*9.81+r.gauss(0,2.0))
+   samples.append((imu_roll,imu_roll_rate,imu_yaw,front,rear,contact))
+   latent_roll.append(roll); latent_roll_rate.append(roll_rate)
+  unstable=(max(abs(v) for v in latent_roll)>.32
+            or max(abs(v) for v in latent_roll_rate)>1.25
+            or friction_saturation_steps>=5)
+  imu_roll,imu_roll_rate,imu_yaw,front,rear,contact=samples[-1]
+  wheel_valid=fault!="wheel_speed_dropout"; enough=wheel_valid
+  sample_time=_r((steps-1)*dt,5)
+  front_time=_r(sample_time+r.uniform(-.008,.008),5)
+  rear_time=_r(sample_time+r.uniform(-.008,.008),5)
+  return (
+   {"timestamped_imu_roll_rad":_r(imu_roll,5),"timestamped_imu_roll_rate_rad_s":_r(imu_roll_rate,5),
+    "timestamped_imu_yaw_rate_rad_s":_r(imu_yaw,5),"imu_sample_timestamp_s":sample_time,
+    "front_wheel_speed_mps":_r(front,4) if wheel_valid else None,
+    "rear_wheel_speed_mps":_r(rear,4) if wheel_valid else None,
+    "front_wheel_sample_timestamp_s":front_time,"rear_wheel_sample_timestamp_s":rear_time,
+    "steering_angle_rad":_r(steering,5),"vehicle_speed_mps":_r(speed,4),
+    "surface_friction_estimate":_r(mu_est,4),"contact_load_n":_r(contact,3),
+    "wheel_speed_valid":wheel_valid,"sample_period_s":dt,"episode_samples":steps},
+   {"target":"two_wheel_stability_anomaly_under_sensor_faults",
+    "value":{"stability_state":"unstable" if unstable else "stable",
+     "roll_angle_peak_rad":_r(max(abs(v) for v in latent_roll),5),
+     "roll_rate_peak_rad_s":_r(max(abs(v) for v in latent_roll_rate),5),
+     "friction_saturation_steps":friction_saturation_steps,"fault_injected":fault} if enough else None,
+    "status":"KNOWN" if enough else "UNKNOWN",
+    "simulator_latent_truth_audit_only":{"mass_kg":_r(mass,4),"track_width_m":_r(track,4),
+     "com_height_m":_r(com_height,4),"roll_inertia_kg_m2":_r(inertia,4),
+     "wheelbase_m":_r(wheelbase,4),"speed_mps":_r(speed,4),
+     "surface_friction":_r(mu,4),"steering_angle_rad":_r(steering,5),
+     "requested_lateral_accel_peak_mps2":_r(requested_lateral_peak,4),
+     "friction_saturation_steps":friction_saturation_steps},
+    "source":"latent_planar_cornering_and_roll_moment_balance_with_friction_limited_tire_force_and_injected_sensor_faults",
+    "rule":"dimensionally consistent simplified roll-moment balance; front/rear wheel observations for a two-wheel scooter; simulator parameters and true friction are audit-only; UNKNOWN on wheel-speed dropout; synthetic simulation only, not a vehicle safety model"}
+  )
  raise ValueError(f"unsupported topic: {c}")
 
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
@@ -190,7 +282,7 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  rng=random.Random(seed); rows=[]
  for i in range(count):
   inputs,gt=_scenario(c,rng)
-  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"sequence_id":f"{c}-sample-seq-{seed}-{i:06d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
+  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"scene_id":f"{c}-scene-{seed}-{i:06d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
  return rows
 
 def canonical_jsonl(rows):
@@ -199,17 +291,21 @@ def build_manifest(rows):
  if not rows: raise ValueError("cannot create manifest for empty dataset")
  return {"manifest_version":1,"dataset_id":f"PUI89-{rows[0]['topic_code']}-SYNTH-{rows[0]['seed']}","topic_code":rows[0]["topic_code"],"record_count":len(rows),"generator_version":GENERATOR_VERSION,"policy":POLICY,"data_class":"SYNTHETIC","human_annotation":False,"pseudo_labels":False,"ai_predictions_are_ground_truth":False,"sha256_jsonl":hashlib.sha256(canonical_jsonl(rows)).hexdigest(),"training_authorized":False,"evidence_status":"SYNTHETIC_GENERATED_NOT_PHYSICALLY_VALIDATED"}
 def validate_topic_records(rows):
- errors=[]; seen=set(); codes=set()
+ errors=[]; seen=set(); scene_ids=set(); codes=set()
  if not rows: errors.append("dataset_empty")
  for i,row in enumerate(rows):
   p=f"row_{i}"
   if not isinstance(row,dict): errors.append(f"{p}:not_object"); continue
-  required={"record_id","topic_code","product","sequence_id","sample_index","timestamp_s","seed","data_class","generator_version","inputs","ground_truth"}; missing=required-row.keys()
+  required={"record_id","topic_code","product","scene_id","sample_index","timestamp_s","seed","data_class","generator_version","inputs","ground_truth"}; missing=required-row.keys()
   if missing: errors.append(f"{p}:missing_fields:{','.join(sorted(missing))}"); continue
   c=row["topic_code"]; codes.add(c)
   if c not in TOPIC_PRODUCTS or row["product"]!=TOPIC_PRODUCTS.get(c): errors.append(f"{p}:topic_product_mismatch")
   if row["record_id"] in seen: errors.append(f"{p}:duplicate_record_id")
   seen.add(row["record_id"])
+  scene_id=row.get("scene_id")
+  if not isinstance(scene_id,str) or not scene_id: errors.append(f"{p}:missing_scene_id")
+  elif scene_id in scene_ids: errors.append(f"{p}:duplicate_scene_id")
+  else: scene_ids.add(scene_id)
   if row["data_class"]!="SYNTHETIC": errors.append(f"{p}:data_class_must_be_SYNTHETIC")
   gt=row["ground_truth"]
   if not isinstance(gt,dict): errors.append(f"{p}:ground_truth_not_object"); continue
@@ -221,7 +317,9 @@ def validate_topic_records(rows):
   if gt.get("status")=="KNOWN" and not gt.get("source"): errors.append(f"{p}:known_gt_requires_source")
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
   forbidden_by_topic={
+   "C01":{"appearance_score","appearance_group"},
    "C02":{"target_center_camera_m","range_m","reprojection_error_px"},
+   "S01":{"slope_true_deg","roughness_true_index","step_height_true_m","footprint_clearance_true_m","surface_friction_true"},
    "S02":{"simulator_latent_truth_audit_only","gait_component_mps2","terrain_component_mps2",
     "robot_anomaly_component_mps2","sensor_noise_component_mps2","terrain_event_indices",
     "robot_fault_type","terrain_type","sensor_fault_injected"},
@@ -229,29 +327,26 @@ def validate_topic_records(rows):
    "N01":{"simulator_event_state","peak_impact_exposure_index"},
    "N02":{"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
     "degradation_severity","fan_efficiency_factor","airflow_factor","simulator_true_temperature_c",
-    "thermal_model_residual_c"},
+    "thermal_model_residual_c","healthy_reference_temperature_c","healthy_thermal_resistance_k_per_w"},
    "V02":{"latent_hazard_score"},
-   "M02":{"surface_friction_true","simulator_true_yaw_rate_rad_s","sensor_fault_injected"}
+   "M02":{"surface_friction_true","simulator_true_yaw_rate_rad_s","sensor_fault_injected","reference_yaw_rate_rad_s","yaw_residual_rad_s"}
   }
   if isinstance(row.get("inputs"),dict) and forbidden_by_topic.get(c,set()).intersection(row["inputs"]):
    errors.append(f"{p}:{c.lower()}_simulator_oracle_leakage")
   if c=="N02" and isinstance(row.get("inputs"),dict):
    inputs=row["inputs"]
-   forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
-    "degradation_severity","fan_efficiency_factor","airflow_factor",
-    "simulator_true_temperature_c","thermal_model_residual_c"}
+   forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected","degradation_severity",
+    "fan_efficiency_factor","airflow_factor","simulator_true_temperature_c","thermal_model_residual_c",
+    "healthy_reference_temperature_c","healthy_thermal_resistance_k_per_w"}
    if forbidden_n02.intersection(inputs): errors.append(f"{p}:n02_simulator_oracle_leakage")
-   if inputs.get("temperature_sensor_fault") or inputs.get("temperature_sensor_stale"):
-    if gt.get("status")!="UNKNOWN": errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
+   if (inputs.get("temperature_sensor_fault") or inputs.get("temperature_sensor_stale")) and gt.get("status")!="UNKNOWN":
+    errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
    if gt.get("status")=="KNOWN":
     value=gt.get("value") or {}
-    telemetry=inputs.get("temperature_telemetry_c")
-    reference=inputs.get("healthy_reference_temperature_c")
-    residual=value.get("thermal_model_residual_c")
-    if telemetry is None or reference is None or not isinstance(residual,(int,float)):
-     errors.append(f"{p}:n02_known_record_missing_residual_inputs")
-    elif abs(residual-round(float(telemetry)-float(reference),4))>0.0002:
-     errors.append(f"{p}:n02_residual_inconsistent_with_observations")
+    for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+     if not isinstance(inputs.get(key),(int,float)): errors.append(f"{p}:n02_missing_observable:{key}")
+    if value.get("degradation_state") not in {"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}:
+     errors.append(f"{p}:n02_invalid_degradation_state")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
 def generate_topic_dataset(topic_code,count=100,seed=89):

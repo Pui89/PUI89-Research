@@ -13,7 +13,7 @@ from pathlib import Path
 
 TARGET_FIELDS = {
     "C01": None, "C02": "localization_valid", "S01": None,
-    "S02": "robot_anomaly", "H01": None, "H02": None,
+    "S02": "robot_fault_type", "H01": None, "H02": None,
     "N01": "event_type", "N02": "degradation_state", "V01": "hazard_state",
     "V02": "risk_state", "M01": "hazard_state", "M02": "anomaly",
 }

@@ -1,0 +1,211 @@
+# PUI89 — Scientific Gate Remediation and Independent Negative-Control Audit
+
+**Date:** 2026-12-31  
+**Repository:** `Pui89/PUI89-Research`  
+**Branch:** `gpt/parallel-12topic-runner-20261230`  
+**Input evidence:** Run #29, commit `406f2938d0c937c5088672b4b1e021d0fdaf22c6`  
+**Run:** https://github.com/Pui89/PUI89-Research/actions/runs/52816817242  
+**Artifact ID:** `18268256844`  
+**Artifact ZIP SHA-256:** `e5eb4be144ce6328eed3165a5f42c9ff54a6e4b777d523c5cc8565992f85fc88`
+
+## 1. Purpose and scope
+
+This is an independent post-run diagnostic of the downloaded synthetic evidence bundle. It is not a physical validation, independent real-world replication, or publication acceptance. The audit reimplemented the declared nearest-centroid baseline and deterministic split rule from the inspected runner and compared it with a negative control in which training labels were shuffled while input features and the test set were kept unchanged.
+
+All calculations use the five existing synthetic seeds. No new labels, human annotations, pseudo-labels, or external datasets were introduced.
+
+## 2. Negative-control results
+
+Mean across five seeds (accuracy / macro-F1):
+
+| Topic | Original labels | Shuffled training labels | Diagnostic |
+|---|---:|---:|---|
+| C01 | 0.8218 / 0.6822 | 0.1282 / 0.1162 | Original labels outperform control |
+| C02 | 0.9328 / 0.9153 | 0.6215 / 0.5937 | Original labels outperform control; audit derivability and geometry shortcuts |
+| H01 | 1.0000 / 1.0000 | 0.6831 / 0.6805 | Perfect result is a shortcut warning; block pending scenario redesign |
+| H02 | 0.7940 / 0.6788 | 0.5481 / 0.4087 | Original labels outperform control |
+| M01 | 0.8286 / 0.6792 | 0.5298 / 0.3910 | Original labels outperform control |
+| N01 | 0.7943 / 0.7923 | 0.1843 / 0.1668 | Original labels outperform control |
+| N02 | 0.2487 / 0.2341 | 0.2706 / 0.2438 | **Original labels underperform control; block** |
+| S01 | 0.8414 / 0.6964 | 0.5837 / 0.4592 | Original labels outperform control |
+| S02 | 0.6672 / 0.6655 | 0.3441 / 0.3400 | Original labels outperform control |
+| V01 | 0.7982 / 0.7126 | 0.5913 / 0.5071 | Original labels outperform control |
+| V02 | 0.9896 / 0.9893 | 0.5473 / 0.5452 | Original labels outperform control; high score still requires OOD/shortcut checks |
+| M02 | NOT RUN | NOT RUN | Existing direct target derivability gate remains BLOCKED |
+
+The shuffled-label control is a diagnostic, not a formal statistical test. It does not replace paired confidence intervals, repeated independent scenario groups, or pre-registered confirmatory tests.
+
+## 3. Mandatory fail-closed changes
+
+### H01 — identity-free occupancy
+
+Across 6,000 records, the observed input ranges are fully separated by class:
+
+- Motion energy: occupied 0.60004–0.83996; unoccupied 0.00000–0.19985.
+- Thermal presence: occupied 0.54008–0.81991; unoccupied 0.00000–0.23994.
+- Door event is never true in the unoccupied class.
+
+This creates a trivial synthetic decision boundary and explains why the nearest-centroid baseline reaches 1.00. It is not evidence of robustness to pets, heating sources, moving curtains, sensor placement, occlusion, multiple people, or benign nuisance activity.
+
+**Change:** add H01 to `BLOCKED_TRAINING`. Require a redesigned scenario generator with overlapping sensor distributions, explicit nuisance/confounder episodes, layout/device holdouts, UNKNOWN cases and negative controls before training or scoring is reinstated. Preserve privacy constraints: no face, voice, biometric or persistent identity data.
+
+### N02 — thermal degradation
+
+The independent nearest-centroid reproduction gives mean accuracy 0.2487 and macro-F1 0.2341. Shuffling training labels gives 0.2706 and 0.2438, respectively. The current four-class generator has three degradation states, but the observed thermal response is effectively distinguishable mainly for heatsink resistance increase; fan-efficiency loss and airflow obstruction are not observably separated under the current parameters. Simulated fan energy is also frequently zero or rounded to zero.
+
+**Change:** add N02 to `BLOCKED_TRAINING`. Redesign the thermal network and sensor-forward model before any classifier result is accepted. Require identifiable multi-node temperatures, calibrated fan RPM/current/power responses, controlled workload and ambient profiles, realistic fan/airflow coupling, class-conditional response checks, sensor-only faults and benign transient controls. Do not substitute a label directly computed from a visible residual as a new ML target.
+
+### M02 — two-wheel stability
+
+The current target anomaly is computed as `abs(imu_yaw_rate_rad_s - reference_yaw_rate_rad_s) > 0.25`, while both yaw-rate fields are exposed as model inputs. This is direct target derivability. The simplified formula is not a vehicle dynamics model.
+
+**Decision:** retain M02 as BLOCKED. Redesign around a declared time-evolving two-wheel roll/yaw/contact dynamics simulator. Define instability from simulator latent state and physical constraints; expose only noisy, timestamped IMU, wheel-speed, steering and contact observations. Include stable-road disturbances, true instability, sensor-only faults, mixed faults, missing/stale channels and UNKNOWN abstention. Prove the target cannot be reconstructed directly from any exposed feature before unblocking.
+
+## 4. Other topic interpretation
+
+C01, C02, H02, M01, N01, S01, S02, V01 and V02 outperform this particular shuffled-label control. That is only a minimum sanity check. They still require feature leakage review, class-specific error analysis, group-disjoint OOD tests, ablations, calibration/selective-risk evaluation, confidence intervals, effect sizes, and independent reproduction. C02 and V02 high scores especially require shortcut/coverage review.
+
+## 5. Physical / real-world validation gate
+
+No physical test can be truthfully run from the synthetic artifact or GitHub-hosted source code alone. No physical scooter, home sensor setup, thermal luggage assembly, instrumented robot, calibrated reference equipment, safety test facility, or independent real-world dataset was supplied in this task.
+
+Before any physical test:
+1. Freeze a hazard analysis, test plan, measurable acceptance criteria, emergency stop and safe operating envelope.
+2. Identify hardware revision, exact manufacturer/MPN datasheets, component origin/ownership evidence and calibration status.
+3. Use calibrated independent reference instrumentation with traceable calibration records.
+4. Pre-register test scenarios, repetitions, environmental bounds, failure/abort conditions and data-retention rules.
+5. Run supervised low-risk bench tests before controlled field tests; do not expose people or property to unvalidated autonomous control.
+6. Preserve raw observations, timestamps, calibration certificates, firmware/configuration hashes, incident logs and immutable dataset manifests.
+7. Have an independent reviewer reproduce the analysis and sign the evidence record.
+
+Until these are completed, physical validation remains **NOT DONE** and must not be converted to PASS by simulation.
+
+## 6. Current gate decisions
+
+| Gate | Decision |
+|---|---|
+| Existing Run #29 code/contract tests | PASS for the exact Run #29 head only |
+| Existing 72,000-record artifact integrity | PASS |
+| H01 experiment gate | BLOCKED pending simulator redesign |
+| N02 experiment gate | BLOCKED pending thermal model redesign |
+| M02 experiment gate | BLOCKED pending dynamics redesign |
+| Other nine scored topics | Exploratory synthetic baselines only; additional scientific validation required |
+| Physical / real-world validation | NOT DONE |
+| Scientific portfolio | PARTIAL — three topic gates blocked |
+| Q1 submission readiness | HOLD |
+
+## 7. Reproducibility and change boundary
+
+This report was generated from the Run #29 artifact and an independent diagnostic script executed locally in the analysis environment. The source changes to add H01/N02 fail-closed gates and the regression test are subsequent changes and are **not covered by Run #29**. A new Actions run on the resulting latest commit is required before claiming those changes pass.
+
+No physical validation, legal novelty clearance, data-rights approval, product safety certification, or Q1 acceptance is claimed.
+
+
+## 8. Run #34 verification of the fail-closed remediation
+
+The H01/N02/M02 gate changes and regression tests were executed on the exact head `c80e2b5bc2622fde35fd74982d7c116d5d6c2340`.
+
+- GitHub Actions Run #34: https://github.com/Pui89/PUI89-Research/actions/runs/52817988312
+- Workflow conclusion: **SUCCESS**
+- Config/dossier validators: PASS
+- Test groups: 5 + 5 + 2 + 8 + 7 + 7 = **34/34 tests PASS**
+- Five seeds completed and artifact uploaded: ID `18267194171`
+- Artifact ZIP SHA-256: `920ab32efd926401468158fe213dccb0f6f0fd5ffdd0e807cf6355d55e6fe210`
+
+The downloaded Run #34 artifact was independently audited after upload:
+- 60/60 JSONL datasets contain exactly 1,200 records each.
+- All 60 JSONL hashes match both per-topic manifests and seed summaries.
+- All 60 datasets have 1,200 unique non-empty scene IDs.
+- All 60 structural and semantic validations report PASS.
+- H01, N02 and M02 are BLOCKED_BY_RESEARCH_GATE for all five seeds (15/15 expected blocked topic-seed combinations).
+- The other nine topics are trained/scored as exploratory synthetic baselines for all five seeds.
+- Total records: 72,000; audit errors: **0**.
+
+Run #34 verifies the fail-closed code change and artifact generation. It does not mean the three blocked topics have been scientifically fixed. The portfolio remains **PARTIAL** by design, and physical validation remains **NOT DONE**.
+
+
+## 9. M02 defect disposition and regression closure
+
+**Disposition: BLOCKED / NOT TRAINABLE.** This is a deliberate fail-closed decision, not a scientific pass.
+
+GPT code review of `src/pui89_core/topic_generators.py` found that the current M02 target `yaw_residual_rad_s` is calculated as `abs(imu_yaw_rate_rad_s - reference_yaw_rate_rad_s)`, while both values are exposed in model inputs. The target is therefore algebraically reconstructable from the inputs. The reference yaw is itself produced by a simplified expression `yaw_rate = speed * steering * friction / 0.32`, not an independently validated two-wheel dynamics model. Training or reporting predictive performance on this target would be invalid due to direct target leakage and insufficient physics fidelity.
+
+### Corrective action applied
+- M02 remains in `BLOCKED_TRAINING` and is absent from `TRAINABLE`.
+- Added a regression test that verifies both the block reason and the exact algebraic leakage path from exposed inputs to target.
+- The test prevents accidental training eligibility until the target is generated from independent latent vehicle-state dynamics and sensor observations are kept separate from simulator truth.
+
+### Exit criteria before reopening M02
+1. Implement and document an independently specified two-wheel lateral/yaw/roll dynamics model with declared parameter envelope and assumptions.
+2. Generate instability ground truth from latent simulator state and physical constraints, never from observed residuals.
+3. Inject road disturbances and sensor faults independently, including bias, drift, dropout, scale error and timestamp faults.
+4. Remove simulator oracle/reference channels and any algebraically equivalent target fields from model inputs.
+5. Add unit tests for equations, limiting cases, numerical stability, and deterministic replay.
+6. Run group-disjoint episode holdouts, negative controls, label-shuffle controls, parameter/OOD shifts, and uncertainty/abstention evaluation.
+7. Only then run baselines; physical validation remains a separate later gate.
+
+### Run #35 evidence
+- Exact commit: `1512df4472fc52a9879243252d7a73b471e6e87a`
+- GitHub Actions Run #35: https://github.com/Pui89/PUI89-Research/actions/runs/52818294818
+- Workflow conclusion: SUCCESS; all configured validators, regression suites, five-seed generator/integrity checks and artifact upload completed.
+- Artifact ID: `18267224257`; SHA-256: `38244054ace33af964ab38be061cb94a9542281b26a4c3adb7d7830fcdc4e497`.
+
+Run #35 verifies the repository state before this M02-specific regression test was added. A new Actions run on the corrective commit is required to verify the new test. No claim is made that M02 is scientifically repaired, trainable, physically validated, or Q1-ready.
+
+
+## 10. Run #37 verification and training-allowlist hardening
+
+Run #37 verified commit `2086147484d938dafdf0032ade6bd2894067583c`:
+- Workflow: https://github.com/Pui89/PUI89-Research/actions/runs/52818433261
+- Conclusion: **SUCCESS**
+- Automated test groups: 5 + 5 + 2 + 9 + 7 + 7 = **35/35 PASS**
+- Five seeds completed; 9 topics passed the exploratory synthetic experiment gate and H01/N02/M02 remained blocked.
+- Artifact ID `18267998733`; SHA-256 `ba12ded0011a20fe835a770cf446f69366977c153ddab423447fac63531c6dfd`.
+
+### Additional fail-closed hardening after Run #37
+
+GPT source review found H01 and N02 were still listed in the `TRAINABLE` allowlist, even though an earlier `BLOCKED_TRAINING` check prevented training in the current control flow. This was a latent bypass risk if the execution order were later changed.
+
+Corrective change:
+- Removed H01 and N02 from `TRAINABLE`; M02 was already absent.
+- Added assertions that all three blocked topics are absent from the allowlist.
+- Preserved the individual scientific block reasons; no gate was weakened.
+
+### Run #40 verification of the hardening
+
+- Exact commit: `e27dfef6c1d15d01111090e3298d69d1f9a52dcb`
+- Workflow: https://github.com/Pui89/PUI89-Research/actions/runs/52819253224
+- Conclusion: **SUCCESS**
+- Automated test groups: 5 + 5 + 2 + 9 + 7 + 7 = **35/35 PASS**
+- Five seeds completed; artifact integrity **PASS**; experiment portfolio **PARTIAL**.
+- Each seed reported 9 experiment-gated topics and 3 blocked topics.
+- H01, N02 and M02 remained blocked for all five seeds.
+- Artifact ID `18268847020`; SHA-256 `2d813dd13efbeea87ccce17422553ee719653855a8c078a3aaffffd17ee256a7`.
+
+### Remaining scientific work — not closed by CI
+
+- **H01:** redesign overlapping sensor distributions, nuisance variables and confounders; rerun negative controls and grouped holdouts.
+- **N02:** redesign thermal observability and independent degradation/fault scenarios; rerun label-shuffle controls and demonstrate real-label signal exceeds the negative control.
+- **M02:** replace the residual-derived target with latent-state ground truth from a documented two-wheel dynamics simulator; remove reconstructable reference channels from model inputs.
+
+The 9/12 results are exploratory synthetic baselines only. None establish physical-world performance, legal novelty, product safety, or Q1 acceptance. Physical validation remains **NOT DONE**; Q1 readiness remains **HOLD**.
+
+
+## 11. Run #41 verification of the latest documented HEAD
+
+Run #41 executed the five-seed all-12 integrity and experiment-gate workflow for PR #446 after the Run #40 evidence update.
+
+- PR head commit: `035b9b493df3c19659116dad9b6559f4caf76818`
+- GitHub Actions Run #41: https://github.com/Pui89/PUI89-Research/actions/runs/52819496196
+- Workflow conclusion: **SUCCESS**; all configured workflow steps completed, including configuration validation, dossier validation, canonical guards, runner tests, five-seed integrity/experiment gates, and evidence artifact upload.
+- Artifact ID: `18269486688`; SHA-256: `0224c68b56babbfeb3036135a372e23165ae58992947e0d116da3d0f45079030`; size: 35,055,350 bytes; expiry: 2027-01-13.
+- The run generated five seeds across all 12 topics (72,000 synthetic records total). Artifact integrity was PASS. H01, N02 and M02 remained BLOCKED for each seed; the other nine topics remained exploratory synthetic experiment passes.
+
+### Independent source disposition after Run #41
+
+A subsequent GPT source review re-read the generator and semantic validator at the verified PR head:
+- **H01:** occupied and unoccupied motion/thermal channels are generated from disjoint numeric bands (with narrow noise), explaining the simulator shortcut. H01 remains excluded from the training allowlist. A valid repair requires overlapping class-conditional sensor distributions plus nuisance/confounder scenarios and renewed negative-control/group-holdout evidence.
+- **N02:** the simplified lumped thermal RC model still does not reliably distinguish fan-efficiency loss from airflow obstruction. The five-seed negative control previously outperformed the real-label baseline. N02 remains excluded from training pending a more observable thermal network and independent fault scenarios.
+- **M02:** the generator still calculates the target residual from observed IMU yaw and exposed reference yaw, and the reference is generated by a simplified algebraic formula. M02 remains excluded from training pending an independently specified latent-state two-wheel dynamics simulator and removal of oracle/reference channels from model inputs.
+
+Run #41 verifies the tested PR merge snapshot and the evidence-generation pipeline; it does not scientifically repair H01/N02/M02. No code change in this section unblocks any topic. The portfolio remains **PARTIAL (9/12 exploratory synthetic topics)**; physical validation remains **NOT DONE**; Q1 readiness remains **HOLD**. The PR remains Draft/Open/unmerged.

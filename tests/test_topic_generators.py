@@ -52,6 +52,15 @@ def test_unknown_values_are_null_and_mixed_topic_data_is_rejected():
     assert validate_topic_records(mixed)["status"] == "FAIL"
 
 
+
+def test_duplicate_scene_id_is_rejected_to_prevent_group_identity_collisions():
+    rows = _rows("V01", 2, 1234)
+    rows[1]["scene_id"] = rows[0]["scene_id"]
+    result = validate_topic_records(rows)
+    assert result["status"] == "FAIL"
+    assert any("duplicate_scene_id" in error for error in result["errors"])
+
+
 def test_policy_validator_rejects_pseudo_and_model_labels():
     row = copy.deepcopy(_rows("C01", 1)[0])
     row["ground_truth"]["pseudo_label"] = True
@@ -75,25 +84,33 @@ def test_C01_is_observable_appearance_group_not_biological_maturity():
     assert {r["ground_truth"]["value"] for r in rows if r["ground_truth"]["status"] == "KNOWN"} <= {
         "appearance_group_1", "appearance_group_2", "appearance_group_3", "appearance_group_4"
     }
+    for row in rows:
+        assert "appearance_score" not in row["inputs"]
+        assert "appearance_score" in row["ground_truth"]["simulator_latent_truth_audit_only"]
+        assert {"visible_hue_deg", "saturation", "brightness",
+                "surface_texture_index"}.issubset(row["inputs"])
 
 
-def test_C02_uses_multiview_observations_without_target_oracle_inputs():
-    rows = _rows("C02", 500, 20261220)
+def test_C02_uses_multiview_observations_with_positive_and_negative_localizability():
+    rows = _rows("C02", 1000, 20261220)
+    labels = set()
     for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert not {"target_center_camera_m", "range_m", "reprojection_error_px"}.intersection(x)
-        assert len(x["occlusion_mask"]) == 4
-        assert x["visible_views"] == sum(v is False for v in x["occlusion_mask"])
+        assert not {"target_center_camera_m", "range_m", "reprojection_error_px",
+                    "occlusion_mask", "target_geometry_known"}.intersection(x)
         assert len(x["projected_pixels"]) == x["visible_views"]
+        assert "camera_intrinsics" in x and "camera_lateral_offsets_m" in x
         for pixel in x["projected_pixels"]:
             assert 0 <= pixel["u_px"] < 1280
             assert 0 <= pixel["v_px"] < 720
-        if gt["status"] == "KNOWN":
-            value = gt["value"]
-            xyz = value["center_camera_m"]
-            assert xyz[2] > 0
+        value = gt["value"]
+        labels.add(value["localization_valid"])
+        assert gt["status"] == "KNOWN"
+        assert value["center_camera_m"][2] > 0
+        if value["localization_valid"]:
+            assert x["visible_views"] >= 2
             assert value["reprojection_error_px"] <= 1.0
-            assert value["localization_valid"] is True
+    assert labels == {True, False}
 
 
 def test_S02_canonical_vibration_source_attribution_and_fault_abstention():
@@ -118,14 +135,29 @@ def test_H01_identity_free_occupancy_inputs():
         assert "face_embedding" not in row["inputs"] and "person_id" not in row["inputs"]
 
 
-def test_H02_distinct_hazard_modalities_do_not_create_false_conflicts():
-    for row in _rows("H02", 300, 20261220):
+def test_H02_latent_hazard_truth_is_independent_of_noisy_sensor_readings():
+    rows = _rows("H02", 1000, 20261220)
+    labels = set()
+    for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert x["cross_sensor_conflict"] is False
+        assert "observed_hazard_flags" not in x
+        assert "cross_sensor_conflict" not in x
+        assert set(x["sensor_readings"]) == {
+            "water_level_mm", "smoke_ppm", "temperature_c",
+            "electrical_current_a", "humidity_pct"
+        }
         assert gt["status"] == ("KNOWN" if x["usable_sensor_count"] >= 3 else "UNKNOWN")
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
-        assert "simulator_hazard_state" not in x
+        else:
+            labels.add(gt["value"])
+            latent = gt["simulator_latent_truth_audit_only"]
+            hazard = (latent["water_leak"] or latent["smoke_level"] > .25
+                      or latent["temperature_c"] > 55
+                      or latent["electrical_current_a"] > 18
+                      or latent["humidity_pct"] > 85)
+            assert gt["value"] == ("hazard_supported" if hazard else "no_hazard_supported")
+    assert labels == {"hazard_supported", "no_hazard_supported"}
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
@@ -164,8 +196,10 @@ def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
 
 
 def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
-    rows = _rows("V02", 500, 904)
-    assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
+    rows = _rows("V02", 1200, 904)
+    known_rate = sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) / len(rows)
+    assert known_rate >= 0.30, known_rate
+    assert known_rate < 1.0
     for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
         expected = sum(x["modality_quality"][n] >= .5 and
@@ -209,18 +243,30 @@ def test_M02_fault_aware_two_wheel_stability_has_no_simulator_oracle_inputs():
             }
 
 
-def test_S01_robot_conditioned_traversability_uses_declared_limits():
+def test_S01_robot_conditioned_traversability_uses_latent_truth_not_input_oracle():
     for row in _rows("S01", 500, 20261220):
         x, gt = row["inputs"], row["ground_truth"]
+        latent = gt["simulator_latent_truth_audit_only"]
+        assert not {"slope_true_deg", "roughness_true_index", "step_height_true_m",
+                    "footprint_clearance_true_m", "surface_friction_true"}.intersection(x)
+        assert {"slope_estimate_deg", "roughness_estimate_index", "step_height_estimate_m",
+                "footprint_clearance_estimate_m", "friction_estimate"}.issubset(x)
+        expected = (latent["slope_true_deg"] <= 25 and
+                    latent["roughness_true_index"] <= .55 and
+                    latent["step_height_true_m"] <= .18 and
+                    latent["footprint_clearance_true_m"] >= .18 and
+                    latent["surface_friction_true"] >= .35)
         if gt["status"] == "KNOWN":
-            expected = (x["slope_deg"] <= 25 and x["roughness_index"] <= .55 and
-                        x["step_height_m"] <= .18 and x["footprint_clearance_m"] >= .18 and
-                        x["friction_coefficient"] >= .35)
             assert gt["value"] == ("traversable" if expected else "non_traversable")
+        else:
+            assert gt["value"] is None
 
 
 def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
     forbidden = {
+        "C01": {"appearance_score", "appearance_group"},
+        "S01": {"slope_true_deg", "roughness_true_index", "step_height_true_m",
+                "footprint_clearance_true_m", "surface_friction_true"},
         "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
         "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2",
                 "terrain_component_mps2", "robot_anomaly_component_mps2",
@@ -248,8 +294,8 @@ def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
             assert validate_semantic_records([poisoned])["status"] == "FAIL", topic
 
 
-def test_independent_scenes_receive_unique_sequence_ids():
+def test_independent_scenes_receive_unique_scene_ids():
     rows = _rows("V01", 25, 1234)
-    sequence_ids = [row["sequence_id"] for row in rows]
-    assert len(sequence_ids) == len(set(sequence_ids)) == len(rows)
-    assert all(row["sequence_id"].endswith(f"{i:06d}") for i, row in enumerate(rows))
+    scene_ids = [row["scene_id"] for row in rows]
+    assert len(scene_ids) == len(set(scene_ids)) == len(rows)
+    assert all(row["scene_id"].endswith(f"{i:06d}") for i, row in enumerate(rows))
