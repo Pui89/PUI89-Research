@@ -1,8 +1,8 @@
 """Topic-specific deterministic synthetic scenarios and automatic GT for PUI89."""
 from __future__ import annotations
-import hashlib, json, random
+import hashlib, json, math, random
 from typing import Any
-GENERATOR_VERSION="0.7.1"
+GENERATOR_VERSION="0.7.2"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -81,15 +81,16 @@ def _scenario(c,r):
   enough=not (motion_fault and thermal_fault)
   return (
    {"identity_features_required":False,"camera_in_private_zone":False,
-   "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
-   "pet_motion_confounder":pet_motion,"moving_curtain_confounder":moving_curtain,
-   "heater_confounder":heater_active,"motion_sensor_fault":motion_fault,
-   "thermal_sensor_fault":thermal_fault,"sensitive_action_visible":bool(r.getrandbits(1)),
-   "raw_identity_data_collected":False},
+    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
+    "motion_sensor_fault":motion_fault,"thermal_sensor_fault":thermal_fault,
+    "sensitive_action_visible":bool(r.getrandbits(1)),"raw_identity_data_collected":False},
    {"target":"identity_free_occupancy_state","value":("occupied" if present else "unoccupied") if enough else None,
     "status":"KNOWN" if enough else "UNKNOWN",
+    "simulator_latent_truth_audit_only":{"occupancy_present":present,"pet_motion":pet_motion,
+     "moving_curtain":moving_curtain,"heater_active":heater_active,
+     "motionless_occupant":motionless_occupant,"thermal_occlusion":thermal_occlusion},
     "source":"synthetic_scene_occupancy_geometry_with_overlapping_noisy_identity_free_sensors_and_nuisance_agents",
-    "rule":"overlapping motion/thermal class distributions with pet, curtain, heater, motionless-occupant and thermal-occlusion confounders; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
+    "rule":"overlapping motion/thermal class distributions; nuisance states are audit-only and never model inputs; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
   )
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
@@ -211,40 +212,66 @@ def _scenario(c,r):
   return {"rider_view_water_depth_estimate_mm":_r(observed_water,2),"water_current_estimate_mps":_r(observed_current,3),"surface_visibility_estimate":_r(observed_visibility),"road_edge_clearance_estimate_m":_r(observed_edge,3),"camera_quality":_r(camera_q),"water_surface_reference_known":reference_known,"depth_measurement_noise_sigma_mm":_r(depth_noise,2)},{"target":"rider_view_flood_hazard_assessment","value":{"hazard_state":"hazard" if hazard else "no_declared_hazard","scene_water_depth_mm":_r(water,2),"scene_current_mps":_r(current,3),"scene_visibility":_r(vis)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_water_surface_and_road_geometry_with_visibility_dependent_camera_measurement_noise","rule":"scene ground truth from synthetic water/road geometry; camera depth noise increases as visibility decreases; UNKNOWN when camera quality<0.25 or water-surface reference is unavailable; depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
  if c=="M02":
   mass=r.uniform(35,75); track=r.uniform(.42,.62); com_height=r.uniform(.28,.52)
-  inertia=r.uniform(2.5,6.5); speed=r.uniform(1.0,8.0); mu=r.uniform(.25,.95)
+  inertia=r.uniform(2.5,6.5); wheelbase=r.uniform(1.0,1.4)
+  speed=r.uniform(1.0,8.0); mu=r.uniform(.25,.95)
   steering=r.uniform(-.30,.30); disturbance_scale=r.uniform(0,3.5)
   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
   imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
   mu_est=min(1.0,mu+r.uniform(.12,.30)) if fault=="friction_mismatch" else max(.05,min(1.0,mu+r.gauss(0,.035)))
-  dt=.02; steps=150; roll=0.0; roll_rate=0.0; yaw=0.0; samples=[]; unstable=False
+  dt=.02; steps=150; roll=0.0; roll_rate=0.0; samples=[]; latent_roll=[]; latent_roll_rate=[]
+  friction_saturation_steps=0; requested_lateral_peak=0.0
+  curvature=math.tan(steering)/wheelbase
   for step in range(steps):
    disturbance=disturbance_scale*r.uniform(-1,1) if step%9==0 else 0.0
-   lateral_accel=speed*speed*steering/max(track,.1)*.035+disturbance
-   roll_accel=(lateral_accel/com_height-9.81*roll-1.35*roll_rate)/max(inertia/mass,.05)
+   requested_lateral_accel=speed*speed*curvature+disturbance
+   friction_limit=mu*9.81
+   actual_lateral_accel=max(-friction_limit,min(friction_limit,requested_lateral_accel))
+   requested_lateral_peak=max(requested_lateral_peak,abs(requested_lateral_accel))
+   if abs(requested_lateral_accel)>friction_limit+.35: friction_saturation_steps+=1
+   # Simplified roll-moment balance: I*phi_ddot = m*h*a_y - m*g*h*sin(phi) - c*phi_dot.
+   # Torque terms are N*m; division by kg*m^2 yields rad/s^2.
+   damping_nms=1.35
+   roll_torque=mass*com_height*actual_lateral_accel-mass*9.81*com_height*math.sin(roll)-damping_nms*roll_rate
+   roll_accel=roll_torque/inertia
    roll_rate+=roll_accel*dt; roll+=roll_rate*dt
-   yaw_rate=speed*steering/max(track,.1)*max(.15,mu); yaw+=yaw_rate*dt
-   if abs(roll)>.32 or abs(roll_rate)>1.25: unstable=True
+   yaw_rate=actual_lateral_accel/max(speed,.1)
    imu_roll=roll+r.gauss(0,.012); imu_roll_rate=roll_rate+imu_bias+r.gauss(0,.025)
    imu_yaw=yaw_rate+imu_bias+r.gauss(0,.025)
-   left=speed*(1.0-steering*track/2)+r.gauss(0,.035)
-   right=speed*(1.0+steering*track/2)+r.gauss(0,.035)
-   contact=max(0.0,mass*9.81/2*(1.0+roll/.8)+r.gauss(0,2.0))
-   samples.append((imu_roll,imu_roll_rate,imu_yaw,left,right,contact))
-  imu_roll,imu_roll_rate,imu_yaw,left,right,contact=samples[-1]
+   front=speed+r.gauss(0,.035); rear=speed+r.gauss(0,.035)
+   contact=max(0.0,mass*9.81+r.gauss(0,2.0))
+   samples.append((imu_roll,imu_roll_rate,imu_yaw,front,rear,contact))
+   latent_roll.append(roll); latent_roll_rate.append(roll_rate)
+  unstable=(max(abs(v) for v in latent_roll)>.32
+            or max(abs(v) for v in latent_roll_rate)>1.25
+            or friction_saturation_steps>=5)
+  imu_roll,imu_roll_rate,imu_yaw,front,rear,contact=samples[-1]
   wheel_valid=fault!="wheel_speed_dropout"; enough=wheel_valid
+  sample_time=_r((steps-1)*dt,5)
+  front_time=_r(sample_time+r.uniform(-.008,.008),5)
+  rear_time=_r(sample_time+r.uniform(-.008,.008),5)
   return (
    {"timestamped_imu_roll_rad":_r(imu_roll,5),"timestamped_imu_roll_rate_rad_s":_r(imu_roll_rate,5),
-   "timestamped_imu_yaw_rate_rad_s":_r(imu_yaw,5),"left_wheel_speed_mps":_r(left,4) if wheel_valid else None,
-   "right_wheel_speed_mps":_r(right,4) if wheel_valid else None,"steering_angle_rad":_r(steering,5),
-   "vehicle_speed_mps":_r(speed,4),"surface_friction_estimate":_r(mu_est,4),"contact_load_n":_r(contact,3),
-   "wheel_speed_valid":wheel_valid,"sample_period_s":dt,"episode_samples":steps,
-   "sensor_quality":"NOMINAL" if wheel_valid else "WHEEL_SPEED_DROPOUT"},
+    "timestamped_imu_yaw_rate_rad_s":_r(imu_yaw,5),"imu_sample_timestamp_s":sample_time,
+    "front_wheel_speed_mps":_r(front,4) if wheel_valid else None,
+    "rear_wheel_speed_mps":_r(rear,4) if wheel_valid else None,
+    "front_wheel_sample_timestamp_s":front_time,"rear_wheel_sample_timestamp_s":rear_time,
+    "steering_angle_rad":_r(steering,5),"vehicle_speed_mps":_r(speed,4),
+    "surface_friction_estimate":_r(mu_est,4),"contact_load_n":_r(contact,3),
+    "wheel_speed_valid":wheel_valid,"sample_period_s":dt,"episode_samples":steps},
    {"target":"two_wheel_stability_anomaly_under_sensor_faults",
     "value":{"stability_state":"unstable" if unstable else "stable",
-     "roll_angle_peak_rad":_r(max(abs(v[0]) for v in samples),5),"fault_injected":fault} if enough else None,
+     "roll_angle_peak_rad":_r(max(abs(v) for v in latent_roll),5),
+     "roll_rate_peak_rad_s":_r(max(abs(v) for v in latent_roll_rate),5),
+     "friction_saturation_steps":friction_saturation_steps,"fault_injected":fault} if enough else None,
     "status":"KNOWN" if enough else "UNKNOWN",
-    "source":"latent_discrete_time_two_wheel_roll_yaw_contact_dynamics_with_injected_sensor_faults",
-    "rule":"stability GT from hidden roll angle/rate trajectory thresholds; inputs are noisy timestamped IMU, wheel speeds, steering and contact observations; no reference yaw or algebraic yaw-residual target; simulation-only not a vehicle safety model"}
+    "simulator_latent_truth_audit_only":{"mass_kg":_r(mass,4),"track_width_m":_r(track,4),
+     "com_height_m":_r(com_height,4),"roll_inertia_kg_m2":_r(inertia,4),
+     "wheelbase_m":_r(wheelbase,4),"speed_mps":_r(speed,4),
+     "surface_friction":_r(mu,4),"steering_angle_rad":_r(steering,5),
+     "requested_lateral_accel_peak_mps2":_r(requested_lateral_peak,4),
+     "friction_saturation_steps":friction_saturation_steps},
+    "source":"latent_planar_cornering_and_roll_moment_balance_with_friction_limited_tire_force_and_injected_sensor_faults",
+    "rule":"dimensionally consistent simplified roll-moment balance; front/rear wheel observations for a two-wheel scooter; simulator parameters and true friction are audit-only; UNKNOWN on wheel-speed dropout; synthetic simulation only, not a vehicle safety model"}
   )
  raise ValueError(f"unsupported topic: {c}")
 
