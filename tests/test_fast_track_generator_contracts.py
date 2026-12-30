@@ -82,8 +82,12 @@ class FastTrackGeneratorContracts(unittest.TestCase):
                 self.assertNotIn(forbidden,x)
             if gt["status"]=="KNOWN":
                 label=gt["value"]["degradation_state"]; self.assertIn(label,allowed); observed[label]+=1
-                for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+                for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c",
+                            "thermal_model_core_residual_c","thermal_model_heatsink_residual_c",
+                            "fan_rpm","fan_current_a","airflow_proxy"):
                     self.assertIsInstance(x[key],float)
+                self.assertEqual(x["residual_model_revision"],
+                                 "nominal_two_node_rc_healthy_reference_v1")
             else: self.assertIsNone(gt["value"])
         self.assertTrue(all(observed.values()))
         # Deterministic class-conditional response checks for each injected fault.
