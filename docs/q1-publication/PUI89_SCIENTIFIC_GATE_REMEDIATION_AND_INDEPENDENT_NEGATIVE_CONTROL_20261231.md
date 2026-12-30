@@ -151,3 +151,41 @@ GPT code review of `src/pui89_core/topic_generators.py` found that the current M
 - Artifact ID: `18267224257`; SHA-256: `38244054ace33af964ab38be061cb94a9542281b26a4c3adb7d7830fcdc4e497`.
 
 Run #35 verifies the repository state before this M02-specific regression test was added. A new Actions run on the corrective commit is required to verify the new test. No claim is made that M02 is scientifically repaired, trainable, physically validated, or Q1-ready.
+
+
+## 10. Run #37 verification and training-allowlist hardening
+
+Run #37 verified commit `2086147484d938dafdf0032ade6bd2894067583c`:
+- Workflow: https://github.com/Pui89/PUI89-Research/actions/runs/52818433261
+- Conclusion: **SUCCESS**
+- Automated test groups: 5 + 5 + 2 + 9 + 7 + 7 = **35/35 PASS**
+- Five seeds completed; 9 topics passed the exploratory synthetic experiment gate and H01/N02/M02 remained blocked.
+- Artifact ID `18267998733`; SHA-256 `ba12ded0011a20fe835a770cf446f69366977c153ddab423447fac63531c6dfd`.
+
+### Additional fail-closed hardening after Run #37
+
+GPT source review found H01 and N02 were still listed in the `TRAINABLE` allowlist, even though an earlier `BLOCKED_TRAINING` check prevented training in the current control flow. This was a latent bypass risk if the execution order were later changed.
+
+Corrective change:
+- Removed H01 and N02 from `TRAINABLE`; M02 was already absent.
+- Added assertions that all three blocked topics are absent from the allowlist.
+- Preserved the individual scientific block reasons; no gate was weakened.
+
+### Run #40 verification of the hardening
+
+- Exact commit: `e27dfef6c1d15d01111090e3298d69d1f9a52dcb`
+- Workflow: https://github.com/Pui89/PUI89-Research/actions/runs/52819253224
+- Conclusion: **SUCCESS**
+- Automated test groups: 5 + 5 + 2 + 9 + 7 + 7 = **35/35 PASS**
+- Five seeds completed; artifact integrity **PASS**; experiment portfolio **PARTIAL**.
+- Each seed reported 9 experiment-gated topics and 3 blocked topics.
+- H01, N02 and M02 remained blocked for all five seeds.
+- Artifact ID `18268847020`; SHA-256 `2d813dd13efbeea87ccce17422553ee719653855a8c078a3aaffffd17ee256a7`.
+
+### Remaining scientific work — not closed by CI
+
+- **H01:** redesign overlapping sensor distributions, nuisance variables and confounders; rerun negative controls and grouped holdouts.
+- **N02:** redesign thermal observability and independent degradation/fault scenarios; rerun label-shuffle controls and demonstrate real-label signal exceeds the negative control.
+- **M02:** replace the residual-derived target with latent-state ground truth from a documented two-wheel dynamics simulator; remove reconstructable reference channels from model inputs.
+
+The 9/12 results are exploratory synthetic baselines only. None establish physical-world performance, legal novelty, product safety, or Q1 acceptance. Physical validation remains **NOT DONE**; Q1 readiness remains **HOLD**.
