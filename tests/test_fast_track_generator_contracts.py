@@ -1,10 +1,12 @@
 """Standard-library contract tests for the current fast-track synthetic generators."""
 import hashlib
+import json
 import unittest
 import statistics
 
 from pui89_core.synthetic_semantics import validate_semantic_records
 from pui89_core.c02_geometry import evaluate_c02_geometry, triangulate_multiview
+from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
 from pui89_core.topic_generators import (
     TOPIC_PRODUCTS, build_manifest, canonical_jsonl,
     generate_topic_records, validate_topic_records,
@@ -122,6 +124,19 @@ class FastTrackGeneratorContracts(unittest.TestCase):
         for row in rows:
             self.assertNotIn("fan_energy_wh",row["ground_truth"].get("value") or {})
             self.assertNotIn("thermal_limit_exceeded",row["ground_truth"].get("value") or {})
+
+    def test_h01_artifact_pipeline_uses_site_device_group_split_key(self):
+        payload, artifact = build_topic_artifacts("H01", 1200, 8901)
+        rows = [json.loads(line) for line in payload.decode("utf-8").splitlines()]
+        self.assertEqual(artifact["split_policy"], "site_device_episode_group_hash_70_15_15_v2")
+        self.assertEqual(set(artifact["split_record_counts"]), {"train", "validation", "test"})
+        assignments = {}
+        for row in rows:
+            group_id = row["site_device_group_id"]
+            assignments.setdefault(group_id, set()).add(row["split"])
+            self.assertEqual(row["sequence_id"], group_id)
+        self.assertTrue(all(len(splits) == 1 for splits in assignments.values()))
+        self.assertEqual(len(assignments), 24)
 
     def test_m02_dynamic_stability_labels_have_both_classes(self):
         rows=generate_topic_records("M02",1200,20261230)
