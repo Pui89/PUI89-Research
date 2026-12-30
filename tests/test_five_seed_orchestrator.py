@@ -90,6 +90,37 @@ class FiveSeedOrchestratorTests(unittest.TestCase):
             self.assertEqual(audit["experiment_status"], "PASS")
             self.assertEqual(audit["experiment_pass_topics"], 12)
 
+    def test_non_finite_holdout_metrics_never_pass_experiment_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            results = {}
+            for topic in EXPECTED_TOPICS:
+                payload = (b"{}\\n") * 100
+                digest = hashlib.sha256(payload).hexdigest()
+                (root / f"{topic}.jsonl").write_bytes(payload)
+                (root / f"{topic}.manifest.json").write_text(
+                    json.dumps({"sha256_jsonl": digest}), encoding="utf-8"
+                )
+                results[topic] = {
+                    "generated": 100, "known": 100, "unknown": 0,
+                    "dataset_sha256": digest,
+                    "structural_validation": {"status": "PASS"},
+                    "semantic_validation": {"status": "PASS"},
+                    "training": {"status": "TRAINED_BASELINE"},
+                    "holdout_gate": {"status": "PASS"},
+                    "holdout": {"test": {
+                        "status": "SCORED_SYNTHETIC_HOLDOUT",
+                        "test_known": 30, "accuracy": float("nan"), "macro_f1": 0.75
+                    }},
+                }
+            (root / "portfolio_summary.json").write_text(json.dumps({
+                "seed": 8901, "requested_records_per_topic": 100, "results": results,
+            }), encoding="utf-8")
+            audit = validate_seed_output(root, 8901, 100)
+            self.assertEqual(audit["artifact_integrity_status"], "PASS")
+            self.assertEqual(audit["experiment_status"], "BLOCKED")
+            self.assertEqual(audit["experiment_pass_topics"], 0)
+
     def test_hash_mismatch_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
