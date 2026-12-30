@@ -61,7 +61,7 @@ class IndependentReferenceCoverageTests(unittest.TestCase):
         self.assertEqual(ref.h02_hazard_evidence_reference(obs,{"water":True,"smoke":True,"temperature":True,"electrical":False},ages)["status"],"UNKNOWN")
 
     def test_n01_impulse_analytic_constant_force(self):
-        result=ref.n01_handling_impulse_reference([0,.1,.2],[10,10,10],event_threshold_n=5)
+        result=ref.n01_handling_impulse_reference([0,.1,.2],[10,10,10],event_threshold_n=5,max_gap_s=.11)
         self.assertAlmostEqual(result["total_contact_impulse_ns"],2.0,places=8)
 
     def test_n02_rc_step_matches_closed_form(self):
