@@ -1,0 +1,63 @@
+"""Unit tests for the five-seed orchestration and evidence checks."""
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, validate_seed_output
+
+
+class FiveSeedOrchestratorTests(unittest.TestCase):
+    def test_seed_output_hash_and_topic_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            results = {}
+            for topic in EXPECTED_TOPICS:
+                payload = ('{"topic":"' + topic + '"}\n').encode()
+                digest = hashlib.sha256(payload).hexdigest()
+                (root / f"{topic}.jsonl").write_bytes(payload)
+                (root / f"{topic}.manifest.json").write_text(
+                    json.dumps({"sha256_jsonl": digest}), encoding="utf-8"
+                )
+                results[topic] = {
+                    "generated": 1, "known": 1, "unknown": 0,
+                    "dataset_sha256": digest,
+                    "structural_validation": {"status": "PASS"},
+                    "semantic_validation": {"status": "PASS"},
+                    "training": {"status": "NOT_RUN"},
+                }
+            (root / "portfolio_summary.json").write_text(json.dumps({
+                "seed": 8901, "requested_records_per_topic": 100, "results": results,
+            }), encoding="utf-8")
+            audit = validate_seed_output(root, 8901, 100)
+            self.assertEqual(audit["status"], "PASS")
+            self.assertEqual(len(audit["topics"]), 12)
+
+    def test_hash_mismatch_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            results = {}
+            for topic in EXPECTED_TOPICS:
+                payload = b"{}
+"
+                digest = hashlib.sha256(payload).hexdigest()
+                (root / f"{topic}.jsonl").write_bytes(payload)
+                (root / f"{topic}.manifest.json").write_text(
+                    json.dumps({"sha256_jsonl": "0" * 64}), encoding="utf-8"
+                )
+                results[topic] = {
+                    "generated": 1, "known": 1, "unknown": 0,
+                    "dataset_sha256": digest,
+                    "structural_validation": {"status": "PASS"},
+                    "semantic_validation": {"status": "PASS"},
+                }
+            (root / "portfolio_summary.json").write_text(json.dumps({
+                "seed": 8901, "requested_records_per_topic": 100, "results": results,
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
+                validate_seed_output(root, 8901, 100)
+
+
+if __name__ == "__main__":
+    unittest.main()
