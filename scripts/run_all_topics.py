@@ -96,7 +96,7 @@ def assign_group_splits(rows: list[dict[str, Any]], seed: int) -> dict[str, str]
     record_splits: dict[str, str] = {}
     for row in rows:
         record_id = str(row["record_id"])
-        group_id = str(row.get("episode_id") or row.get("site_device_group_id") or row.get("scene_id") or record_id)
+        group_id = str(row.get("site_device_group_id") or row.get("episode_id") or row.get("scene_id") or record_id)
         group_splits.setdefault(group_id, split_name(group_id, seed))
         record_splits[record_id] = group_splits[group_id]
     return record_splits
@@ -254,9 +254,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
     train_rows = [r for r in labelled if split[r["record_id"]] == "train"]
     val_rows = [r for r in labelled if split[r["record_id"]] == "validation"]
     test_rows = [r for r in labelled if split[r["record_id"]] == "test"]
-    train_groups = {str(r.get("scene_id") or r["record_id"]) for r in train_rows}
-    val_groups = {str(r.get("scene_id") or r["record_id"]) for r in val_rows}
-    test_groups = {str(r.get("scene_id") or r["record_id"]) for r in test_rows}
+    train_groups = {str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in train_rows}
+    val_groups = {str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in val_rows}
+    test_groups = {str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in test_rows}
     if (train_groups & val_groups) or (train_groups & test_groups) or (val_groups & test_groups):
         result["training"] = {"status": "BLOCKED_GROUP_SPLIT_LEAKAGE"}
         return result
@@ -274,10 +274,10 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         "test": score(model, test_rows, topic),
         "split_counts": {"train": len(train_rows), "validation": len(val_rows), "test": len(test_rows)},
         "split_method": "sha256_episode_or_site_device_group_or_scene_70_15_15",
-        "grouping_unit": ("episode_id" if all(r.get("episode_id") for r in labelled) else
-                          "site_device_group_id" if all(r.get("site_device_group_id") for r in labelled) else "scene_id"),
-        "unique_group_count": len({str(r.get("episode_id") or r.get("site_device_group_id") or r.get("scene_id") or r["record_id"]) for r in labelled}),
-        "warning": "Current generators emit one independently sampled scene per record with a unique scene_id and do not yet provide repeated episode_id or site_device_group_id groups. The current split therefore prevents record/scene overlap only; it is not a meaningful episode/site/device/route OOD holdout, multi-frame sequence test, distribution-shift test, or independent physical validation.",
+        "grouping_unit": ("site_device_group_id" if all(r.get("site_device_group_id") for r in labelled) else
+                          "episode_id" if all(r.get("episode_id") for r in labelled) else "scene_id"),
+        "unique_group_count": len({str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in labelled}),
+        "warning": ("H01 now has synthetic repeated episode_id and site_device_group_id groups with shared site/device confounders; the group split is synthetic only and does not establish independently sourced site/device OOD or physical validation." if topic == "H01" else "Other current generators still emit one independently sampled scene per record; unique scene splits prevent record overlap only and are not meaningful episode/site/device/route OOD, multi-frame sequence, distribution-shift, or independent physical validation."),
     }
     if topic == "C02":
         result["holdout"]["test"]["geometry_regression"] = evaluate_c02_geometry(test_rows)
