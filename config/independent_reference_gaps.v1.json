@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "ANALYTICAL_REFERENCE_CANDIDATES_IMPLEMENTED_PENDING_CI",
+  "status": "ANALYTICAL_REFERENCE_CANDIDATES_TESTS_PASS_PHYSICAL_GAPS_OPEN",
   "purpose": "Records analytical reference candidate coverage separately from physical reference availability. Implementation and passing analytic tests do not establish physical ground truth, simulator fidelity, or Q1 readiness.",
   "policy": {
     "generator_derived_synthetic_labels_are_independent_reference": false,
@@ -14,7 +14,7 @@
     {
       "topic_id": "C01",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -22,12 +22,12 @@
       "next_required_evidence": "Freeze an independently specified four-group observable appearance ontology; obtain calibrated, rights-cleared physical appearance measurements across objects and lighting.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "c01_appearance_group_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "C02",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -35,12 +35,12 @@
       "next_required_evidence": "Generate analytic 3D scenes independently of the target-generation path; independently triangulate projected observations and later compare with traceable metrology.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "c02_multiview_triangulation_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "S01",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -48,12 +48,12 @@
       "next_required_evidence": "Implement a separate geometry/support-margin reference and analytical boundary tests; measure traction, contact and stability for a frozen robot/gait/payload envelope.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "s01_traversability_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "S02",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -61,12 +61,12 @@
       "next_required_evidence": "Implement an independently derived dynamics/signal source model and controlled fault-injection fixtures; later compare against synchronized IMU, force and contact measurements.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "s02_vibration_source_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "H01",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -74,12 +74,12 @@
       "next_required_evidence": "Create an isolated simulator scene-state occupancy oracle and a privacy threat-model suite for cross-session linkage and sensitive-attribute inference.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "h01_identity_free_occupancy_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "H02",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -87,12 +87,12 @@
       "next_required_evidence": "Implement an independent hazard/sensor-response model and fault matrix; calibrate smoke, temperature, water and electrical references in safe laboratory conditions.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "h02_hazard_evidence_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "N01",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -100,12 +100,12 @@
       "next_required_evidence": "Build an independently derived rigid-body/contact reference; later use an instrumented handling rig with synchronized event timing and contact-force measurements.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "n01_handling_impulse_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "N02",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -113,12 +113,12 @@
       "next_required_evidence": "Implement a separate thermal RC/energy-balance solver with analytic limiting cases; measure thermal parameters, fan curve, airflow and controlled degradation.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "n02_thermal_rc_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "V01",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -126,12 +126,12 @@
       "next_required_evidence": "Generate independent road/water geometry and sensor projections; later compare with surveyed road profiles and calibrated water-depth references.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "v01_trajectory_water_hazard_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "V02",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -139,12 +139,12 @@
       "next_required_evidence": "Implement a separate timestamp/fault/abstention oracle and hardware-in-loop timing fixtures; establish independent episode-level hazard references.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "v02_asynchronous_evidence_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "M01",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "SEPARATE_REFERENCE_SOURCE_REQUIRED",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -152,12 +152,12 @@
       "next_required_evidence": "Generate independent road/water surfaces and rider-camera geometry; later survey depth/current/road profile and calibrate camera pose.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "m01_camera_ray_water_depth_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     },
     {
       "topic_id": "M02",
       "synthetic_ground_truth_status": "GENERATOR_DERIVED_SYNTHETIC_ONLY",
-      "independent_computational_reference_status": "IMPLEMENTED_CANDIDATE_PENDING_CI",
+      "independent_computational_reference_status": "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS",
       "reference_gap_class": "INTERNAL_RULE_RECOMPUTATION_CANDIDATE_ONLY",
       "independent_physical_reference_status": "NOT_AVAILABLE",
       "physical_validation_status": "NOT_PERFORMED",
@@ -165,7 +165,7 @@
       "next_required_evidence": "Implement a second two-wheel dynamics solver with analytic/property tests; validate parameters on an instrumented rig or controlled test track.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "m02_two_wheel_dynamics_reference",
-      "independent_reference_test_status": "PENDING_CI"
+      "independent_reference_test_status": "PASS"
     }
   ]
 }

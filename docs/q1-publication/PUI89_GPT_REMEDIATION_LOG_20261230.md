@@ -119,3 +119,40 @@ These corrections repair internal specification consistency. They do not establi
 - Latest source/test commit: `8e8e114c82b954646a79ab3dd09ef48e334917d1`.
 - Documentation close-out is committed separately.
 - Branch remains isolated; `main` was not modified and no merge was performed.
+
+
+## Twelve-topic analytical reference implementation — 30 December 2026
+
+**Implementation commit:** `c7d2fc7ca01731f03b35306733b3641c67d02b44`  
+**Final test correction:** `addab6b0e9d6a84e908d60ead426896d7f7a7d07`  
+**Successful GitHub Actions run:** [52712903414](https://github.com/Pui89/PUI89-Research/actions/runs/52712903414)
+
+### Implemented coverage
+
+- Added `src/pui89_core/independent_references.py` with 12 independent analytical/computational candidate functions mapped one-to-one to C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02.
+- Implemented limiting-case checks for observable appearance bins, multi-view triangulation, support-polygon margin, gait-harmonic residual decomposition, identity-free occupancy, hazard evidence gating, contact impulse integration, first-order thermal RC response, constant-velocity TTC, asynchronous sensor alignment/abstention, camera-ray plane intersections and two-wheel lean/friction demand.
+- The reference module does not import `topic_generators.py` or its target-generation functions.
+- Added 16 topic-reference tests plus a canonical 12-topic mapping test; complete repository test suite passed **439 tests and 34 subtests** in 33.47 seconds.
+- The independent-reference validator passed and mapped all 12 reference functions.
+- Updated the machine-readable register to `IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS` for all 12 topics, while retaining physical-reference status `NOT_AVAILABLE`, physical validation `NOT_PERFORMED`, and Q1 readiness `BLOCKED`.
+
+### Full fast-track rerun
+
+- 4/4 GitHub Actions jobs: SUCCESS.
+- 72-workstream plan: 12 primary lanes + 60 adaptation lanes; planning only.
+- Evidence screen: 12 blocked for missing evidence; 60 adaptation review required.
+- Ten seeds completed; 12 topics × 1,200 records × 10 seeds = **144,000 synthetic records**.
+- Semantic audits: 120/120 PASS, 144,000 records checked.
+- Structural audits: 120/120 PASS, 144,000 records checked.
+- Seed artifact/hash/group-split audits: 10/10 PASS.
+- Parallel execution reports: 10/10 PASS.
+- Full artifact: [pui89-q1-full-fast-track-52712903414.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52712903414/artifacts/18225805246)
+- Artifact ID: `18225805246`; 165 files; 68,660,306 bytes.
+- ZIP SHA-256: `7666435504df39a0cc3510c30ac6e5aa45945f1e71b0645aac9a6a726467ac7e`.
+- Multiseed synthetic generation duration: 15.06162 seconds; portfolio pipeline duration: 15.595759 seconds.
+
+### Evidence boundary
+
+The analytical functions are candidate computational references with simplified declared assumptions. Passing software tests demonstrates deterministic implementation and analytic limiting-case consistency, not independent physical truth, simulator fidelity, sensor calibration, uncertainty calibration, safety, or real-world performance. All 12 physical-reference gates remain open; all 12 Q1 readiness gates remain blocked. Classical baselines were not authorized; deep-learning training and physical/real-world validation were not performed. The 60 transfer workstreams were screened, not executed as experiments.
+
+The run's own Q1 status remains `NOT_READY_UNTIL_NOVELTY_RIGHTS_INDEPENDENT_GT_LOCKED_TEST_STATISTICS_AND_INDEPENDENT_VALIDATION_ARE_COMPLETE`.

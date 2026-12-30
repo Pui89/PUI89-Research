@@ -16,7 +16,7 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 ## Independent-reference coverage — 12 analytical candidates
 
-- [Machine-readable 12-topic reference register](config/independent_reference_gaps.v1.json), [reference implementations](src/pui89_core/independent_references.py), [limiting-case tests](tests/test_independent_reference_coverage.py), and [validator](tools/validate_independent_reference_gaps.py). Analytical candidate implementation is separate from physical reference availability: physical references remain unavailable and physical validation remains unperformed for all 12 topics.
+- [Machine-readable 12-topic reference register](config/independent_reference_gaps.v1.json), [reference implementations](src/pui89_core/independent_references.py), [limiting-case tests](tests/test_independent_reference_coverage.py), and [validator](tools/validate_independent_reference_gaps.py). 12/12 analytical reference candidates have passed CI limiting-case tests. This is separate from physical reference availability: physical references remain unavailable and physical validation remains unperformed for all 12 topics.
 
 ## Q1 full-text research pipeline — free/open and local-first
 

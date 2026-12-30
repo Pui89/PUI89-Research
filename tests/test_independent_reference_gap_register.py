@@ -23,6 +23,7 @@ class IndependentReferenceGapRegisterTests(unittest.TestCase):
             self.assertEqual(row["independent_physical_reference_status"], "NOT_AVAILABLE")
             self.assertEqual(row["independent_computational_reference_module"], "pui89_core.independent_references")
             self.assertTrue(row["independent_computational_reference_function"])
+            self.assertEqual(row["independent_reference_test_status"], "PASS")
             self.assertEqual(row["physical_validation_status"], "NOT_PERFORMED")
             self.assertEqual(row["q1_readiness"], "BLOCKED")
 
