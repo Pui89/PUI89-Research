@@ -43,27 +43,21 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertIn("do not overlap", BLOCKED_TRAINING["H01"])
         self.assertIn("label-shuffle", BLOCKED_TRAINING["N02"])
 
-    def test_m02_remains_fail_closed_until_independent_physics_ground_truth_exists(self):
+    def test_m02_remains_fail_closed_and_no_direct_yaw_residual_is_exposed(self):
         from scripts.run_all_topics import TRAINABLE
-        self.assertIn("M02", BLOCKED_TRAINING)
-        self.assertNotIn("M02", TRAINABLE)
-        reason = BLOCKED_TRAINING["M02"].lower()
-        self.assertIn("yaw", reason)
-        self.assertIn("reference", reason)
-        self.assertIn("simplified", reason)
-
-        # Regression guard: current M02 target is algebraically reconstructable
-        # from exposed observations, so the baseline must never train on it.
+        self.assertIn("M02",BLOCKED_TRAINING); self.assertNotIn("M02",TRAINABLE)
+        reason=BLOCKED_TRAINING["M02"].lower()
+        self.assertIn("dynamic",reason); self.assertIn("physical",reason)
         from pui89_core.topic_generators import generate_topic_records
-        row = generate_topic_records("M02", 1, 8901)[0]
-        inputs = row["inputs"]
-        target = row["ground_truth"]["value"]
-        self.assertIn("reference_yaw_rate_rad_s", inputs)
-        self.assertIn("imu_yaw_rate_rad_s", inputs)
-        reconstructed = round(abs(
-            inputs["imu_yaw_rate_rad_s"] - inputs["reference_yaw_rate_rad_s"]
-        ), 4)
-        self.assertEqual(target["yaw_residual_rad_s"], reconstructed)
+        rows=generate_topic_records("M02",300,8901)
+        self.assertTrue(any(r["ground_truth"]["status"]=="KNOWN" for r in rows))
+        for row in rows:
+            x,gt=row["inputs"],row["ground_truth"]
+            self.assertNotIn("reference_yaw_rate_rad_s",x); self.assertNotIn("yaw_residual_rad_s",x)
+            self.assertNotIn("yaw_residual_rad_s",gt.get("value") or {})
+            self.assertIn("timestamped_imu_roll_rad",x); self.assertIn("timestamped_imu_roll_rate_rad_s",x)
+            if gt["status"]=="KNOWN": self.assertIn(gt["value"]["stability_state"],{"stable","unstable"})
+            else: self.assertIsNone(gt["value"])
 
     def test_n02_uses_degradation_state_not_residual_as_classification_target(self):
         self.assertEqual(
