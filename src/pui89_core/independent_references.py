@@ -720,6 +720,8 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
         raise ValueError(f"unsupported topic_id: {topic_id}")
 
     ref_status = result.get("status", "UNKNOWN")
+    if topic_id == "H02" and ref_status in {"HAZARD_SUPPORTED", "NO_HAZARD_SUPPORTED"}:
+        ref_status = "KNOWN"
     comparable = ref_status == "KNOWN" and gt_status == "KNOWN" and predicted is not None
     agreement = None
     if comparable:
