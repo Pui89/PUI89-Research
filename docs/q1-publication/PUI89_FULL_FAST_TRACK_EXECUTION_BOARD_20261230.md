@@ -14,7 +14,7 @@
 - Added N02 label routing to the simulator's `degradation_state` class. Residual and fan-energy outputs are diagnostics, not class labels.
 - Revised V02 modality-quality and timestamp-age distributions while retaining asynchronous sensor-quality/latency gating. A fixed-seed contract requires at least 30% known-label coverage; the current branch has not yet been run, so the measured coverage is pending.
 - Added standard-library regression/contract tests and wired the dedicated workflow to execute them before generating the portfolio.
-- Implemented bounded process-level parallel execution across all 12 topics (`--workers`, default capped at 8); the five-seed wrapper runs seeds sequentially to avoid nested oversubscription.
+- Implemented bounded process-level parallel execution across all 12 topics (`--workers`, default capped at 8). The five-seed wrapper now runs seeds concurrently through a bounded thread pool and forwards a per-seed topic-worker budget; the default combined worker budget is CPU-aware to avoid nested oversubscription.
 - Updated the 5-seed baseline report and execution-gap audit to distinguish historical artifact metrics from the newer source state.
 
 ## 2. Twelve-topic status and immediate work
@@ -81,3 +81,8 @@ This policy is mandatory for PUI89 research execution. It controls execution ord
 ## 7. Five-seed local CPU orchestration added
 
 Added `scripts/run_five_seed_portfolio.py` and `tests/test_five_seed_orchestrator.py`. The wrapper runs the five canonical seeds independently, retains per-seed source outputs and console logs, checks all 12 topic records and structural/semantic validators, recomputes JSONL SHA-256 against manifest and portfolio summary, and aggregates per-topic test accuracy/macro-F1 as mean, sample SD, and individual seed values. Any failed run or hash mismatch fails the portfolio. This is implementation only: current-source execution remains pending until tests and all five runs are actually executed and audited.
+
+
+## 8. Bounded parallel five-seed execution update
+
+The five-seed wrapper now supports concurrent seed scheduling with `--seed-workers` and per-seed topic parallelism with `--topic-workers`. Defaults are derived from detected CPU count, cap per-seed topic workers at four, and keep the product of seed/topic workers within the detected CPU budget. Results are reordered to canonical seed order before aggregation, and each seed retains separate stdout/stderr logs and independent integrity validation. A unit test covers worker-budget bounds for 1, 2, 4, 8, 16, and 32 CPU cores. This is source implementation/read-back only; no current-source Python test or five-seed execution has been run.
