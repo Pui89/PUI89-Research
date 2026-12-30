@@ -707,7 +707,7 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             result = s02_vibration_source_reference(inputs["measured_base_vertical_acceleration_mps2"],
                 inputs["gait_phase_rad"], inputs["foot_contact_indicator"],
                 sample_rate_hz=float(record.get("sample_rate_hz", 100.0)),
-                residual_threshold_mps2=0.03, contact_threshold=0.02)
+                residual_threshold_mps2=0.03, contact_threshold=0.002)
         predicted = result.get("source_classes")
     elif topic_id == "H01":
         result = h01_identity_free_sensor_reference(inputs["motion_energy_index"],
