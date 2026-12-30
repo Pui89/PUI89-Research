@@ -48,10 +48,10 @@
       "synthetic_reference_candidate_audit_seed_count": 10,
       "synthetic_reference_candidate_audit_records": 12000,
       "synthetic_reference_candidate_audit_evaluable": 10532,
-      "synthetic_reference_candidate_audit_agreement": 8463,
-      "synthetic_reference_candidate_audit_disagreement": 2069,
+      "synthetic_reference_candidate_audit_agreement": 10532,
+      "synthetic_reference_candidate_audit_disagreement": 0,
       "synthetic_reference_candidate_audit_coverage_rate": 0.8776666666666667,
-      "synthetic_reference_candidate_audit_agreement_rate": 0.8035510824154957
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "S01",
@@ -90,10 +90,10 @@
       "synthetic_reference_candidate_audit_seed_count": 10,
       "synthetic_reference_candidate_audit_records": 12000,
       "synthetic_reference_candidate_audit_evaluable": 7915,
-      "synthetic_reference_candidate_audit_agreement": 6117,
-      "synthetic_reference_candidate_audit_disagreement": 1798,
+      "synthetic_reference_candidate_audit_agreement": 7915,
+      "synthetic_reference_candidate_audit_disagreement": 0,
       "synthetic_reference_candidate_audit_coverage_rate": 0.6595833333333333,
-      "synthetic_reference_candidate_audit_agreement_rate": 0.7728363866077069
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "H01",
@@ -215,11 +215,11 @@
       "synthetic_reference_candidate_audit_status": "COMPLETE",
       "synthetic_reference_candidate_audit_seed_count": 10,
       "synthetic_reference_candidate_audit_records": 12000,
-      "synthetic_reference_candidate_audit_evaluable": 313,
-      "synthetic_reference_candidate_audit_agreement": 305,
-      "synthetic_reference_candidate_audit_disagreement": 8,
-      "synthetic_reference_candidate_audit_coverage_rate": 0.026083333333333333,
-      "synthetic_reference_candidate_audit_agreement_rate": 0.9744408945686901
+      "synthetic_reference_candidate_audit_evaluable": 7187,
+      "synthetic_reference_candidate_audit_agreement": 7187,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.5989166666666667,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "M01",
@@ -266,17 +266,18 @@
   ],
   "synthetic_reference_candidate_audit": {
     "status": "REFERENCE_CANDIDATE_AUDIT_COMPLETE",
-    "run_id": 52716530814,
+    "run_id": 52769274275,
     "seed_count": 10,
     "total_records": 144000,
-    "evaluable_records": 106454,
-    "agreement_records": 102341,
-    "disagreement_records": 4113,
+    "evaluable_records": 113328,
+    "agreement_records": 113090,
+    "disagreement_records": 238,
     "errors": 0,
     "evidence_class": "SYNTHETIC_REFERENCE_CANDIDATE_CONSISTENCY_ONLY",
-    "overall_coverage_rate": 0.7392638888888889,
-    "agreement_rate_on_evaluable": 0.9613635936648693,
+    "overall_coverage_rate": 0.787,
+    "agreement_rate_on_evaluable": 0.9978999011718198,
     "physical_validation": "NOT_PERFORMED",
+    "real_world_validation": "NOT_PERFORMED",
     "q1_readiness": "BLOCKED"
   }
 }
