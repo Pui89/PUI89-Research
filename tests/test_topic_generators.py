@@ -238,13 +238,20 @@ def test_M02_fault_aware_two_wheel_stability_has_no_simulator_oracle_inputs():
         assert "surface_friction_true" not in x
         assert "simulator_true_yaw_rate_rad_s" not in x
         assert "sensor_fault_injected" not in x
-        if not x["wheel_speed_valid"] or not x["imu_valid"]:
+        assert "reference_yaw_rate_rad_s" not in x
+        assert "yaw_residual_rad_s" not in x
+        assert "yaw_residual_rad_s" not in (gt.get("value") or {})
+        assert "timestamped_imu_roll_rad" in x
+        assert "timestamped_imu_roll_rate_rad_s" in x
+        assert "front_wheel_sample_timestamp_s" in x
+        assert "rear_wheel_sample_timestamp_s" in x
+        if not x["wheel_speed_valid"]:
             assert gt["status"] == "UNKNOWN" and gt["value"] is None
         else:
             assert gt["status"] == "KNOWN"
-            assert gt["value"]["yaw_residual_rad_s"] is not None
+            assert gt["value"]["stability_state"] in {"stable", "unstable"}
             assert gt["value"]["fault_injected"] in {
-                "none", "imu_bias", "wheel_speed_dropout", "friction_mismatch"
+                "none", "imu_bias", "friction_mismatch"
             }
 
 
