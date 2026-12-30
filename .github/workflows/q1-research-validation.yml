@@ -164,10 +164,7 @@ jobs:
       - name: Cross-check independent analytical references against all generated synthetic records
         run: |
           set -o pipefail
-          python research_tools/audit_independent_references.py \\
-            --input-root "runs/pui89_q1_10seed_${{ github.run_id }}/multiseed" \\
-            --output "runs/pui89_q1_10seed_${{ github.run_id }}/independent_reference_candidate_audit.json" \\
-            --workers 12 2>&1 | tee "runs/pui89_q1_10seed_${{ github.run_id }}/independent_reference_candidate_audit.log"
+          python research_tools/audit_independent_references.py --input-root "runs/pui89_q1_10seed_${{ github.run_id }}/multiseed" --output "runs/pui89_q1_10seed_${{ github.run_id }}/independent_reference_candidate_audit.json" --workers 12 | tee "runs/pui89_q1_10seed_${{ github.run_id }}/independent_reference_candidate_audit.log"
       - name: Upload complete run evidence
         if: always()
         uses: actions/upload-artifact@v4
