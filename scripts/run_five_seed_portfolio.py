@@ -11,9 +11,11 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import statistics
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 CANONICAL_SEEDS = (8901, 18901, 28901, 38901, 48901)
@@ -91,39 +93,94 @@ def summarize_metrics(seed_summaries: list[dict]) -> dict:
     return aggregate
 
 
+def default_worker_budget(cpu_count: int | None = None) -> tuple[int, int]:
+    """Return (parallel seeds, topic workers per seed) within the CPU budget."""
+    cores = max(1, cpu_count if cpu_count is not None else (os.cpu_count() or 1))
+    seed_workers = min(len(CANONICAL_SEEDS), max(1, cores // 2))
+    topic_workers = max(1, min(4, cores // seed_workers))
+    return seed_workers, topic_workers
+
+
+def run_seed(seed: int, args: argparse.Namespace) -> dict:
+    seed_dir = args.out / f"seed-{seed}"
+    command = [
+        sys.executable, str(args.runner), "--count", str(args.count),
+        "--seed", str(seed), "--workers", str(args.topic_workers),
+        "--out", str(seed_dir),
+    ]
+    completed = subprocess.run(
+        command, text=True, capture_output=True, check=False,
+        cwd=Path(__file__).resolve().parents[1],
+    )
+    (args.out / f"seed-{seed}.stdout.log").write_text(completed.stdout, encoding="utf-8")
+    (args.out / f"seed-{seed}.stderr.log").write_text(completed.stderr, encoding="utf-8")
+    if completed.returncode != 0:
+        return {
+            "seed": seed, "status": "FAIL", "returncode": completed.returncode,
+            "reason": "runner returned non-zero; inspect preserved logs",
+        }
+    try:
+        audit = validate_seed_output(seed_dir, seed, args.count)
+        summary = json.loads((seed_dir / "portfolio_summary.json").read_text(encoding="utf-8"))
+        return {"seed": seed, "status": "PASS", "audit": audit, "summary": summary}
+    except Exception as exc:
+        return {
+            "seed": seed, "status": "FAIL",
+            "reason": f"{type(exc).__name__}: {exc}",
+        }
+
+
 def main() -> int:
+    default_seed_workers, default_topic_workers = default_worker_budget()
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", type=int, default=1200)
     parser.add_argument("--out", type=Path, default=Path("artifacts/pui89-five-seed"))
     parser.add_argument("--runner", type=Path, default=Path("scripts/run_all_topics.py"))
+    parser.add_argument("--seed-workers", type=int, default=default_seed_workers,
+                        help="parallel seeds; bounded by the detected CPU budget (1-5)")
+    parser.add_argument("--topic-workers", type=int, default=default_topic_workers,
+                        help="parallel topic processes per seed (1-12)")
     args = parser.parse_args()
     if not 100 <= args.count <= 100000:
         parser.error("--count must be between 100 and 100000")
+    if not 1 <= args.seed_workers <= len(CANONICAL_SEEDS):
+        parser.error(f"--seed-workers must be between 1 and {len(CANONICAL_SEEDS)}")
+    if not 1 <= args.topic_workers <= 12:
+        parser.error("--topic-workers must be between 1 and 12")
     args.out.mkdir(parents=True, exist_ok=True)
-    runs = []
-    failures = []
-    for seed in CANONICAL_SEEDS:
-        seed_dir = args.out / f"seed-{seed}"
-        command = [sys.executable, str(args.runner), "--count", str(args.count),
-                   "--seed", str(seed), "--out", str(seed_dir)]
-        completed = subprocess.run(command, text=True, capture_output=True, check=False,
-                                   cwd=Path(__file__).resolve().parents[1])
-        (args.out / f"seed-{seed}.stdout.log").write_text(completed.stdout, encoding="utf-8")
-        (args.out / f"seed-{seed}.stderr.log").write_text(completed.stderr, encoding="utf-8")
-        if completed.returncode != 0:
-            failures.append({"seed": seed, "status": "FAIL", "returncode": completed.returncode,
-                             "reason": "runner returned non-zero; inspect preserved logs"})
-            continue
-        try:
-            audit = validate_seed_output(seed_dir, seed, args.count)
-            summary = json.loads((seed_dir / "portfolio_summary.json").read_text(encoding="utf-8"))
-            runs.append({"audit": audit, "summary": summary})
-        except Exception as exc:
-            failures.append({"seed": seed, "status": "FAIL", "reason": f"{type(exc).__name__}: {exc}"})
+
+    completed_by_seed = {}
+    with ThreadPoolExecutor(max_workers=args.seed_workers) as pool:
+        futures = {pool.submit(run_seed, seed, args): seed for seed in CANONICAL_SEEDS}
+        for future in as_completed(futures):
+            seed = futures[future]
+            try:
+                completed_by_seed[seed] = future.result()
+            except Exception as exc:
+                completed_by_seed[seed] = {
+                    "seed": seed, "status": "FAIL",
+                    "reason": f"{type(exc).__name__}: {exc}",
+                }
+
+    ordered = [completed_by_seed[seed] for seed in CANONICAL_SEEDS]
+    runs = [
+        {"audit": item["audit"], "summary": item["summary"]}
+        for item in ordered if item["status"] == "PASS"
+    ]
+    failures = [
+        {key: value for key, value in item.items() if key not in {"audit", "summary"}}
+        for item in ordered if item["status"] != "PASS"
+    ]
     result = {
-        "protocol": "pui89_gpt_first_five_seed_cpu_v1",
+        "protocol": "pui89_gpt_first_five_seed_cpu_v2_parallel",
         "canonical_seeds": list(CANONICAL_SEEDS),
         "requested_records_per_topic": args.count,
+        "execution_config": {
+            "seed_workers": args.seed_workers,
+            "topic_workers_per_seed": args.topic_workers,
+            "maximum_concurrent_topic_workers": args.seed_workers * args.topic_workers,
+            "detected_cpu_count": os.cpu_count() or 1,
+        },
         "completed_seed_count": len(runs),
         "failed_seeds": failures,
         "seed_audits": [run["audit"] for run in runs],
