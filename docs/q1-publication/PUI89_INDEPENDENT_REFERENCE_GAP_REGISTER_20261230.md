@@ -66,3 +66,38 @@ C02 and S02 disagreements remain open for equation/threshold review; V02 has onl
 **Run:** [52716530814](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814) — all four workflow jobs SUCCESS; **444 passed + 46 subtests passed** in 34.38 seconds.
 
 **Artifact:** [pui89-q1-full-fast-track-52716530814.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814/artifacts/18226791904) — 167 files, 68,664,127 bytes, SHA-256 `ffaa1e1766ab0144fca0cfa7dd9f51ff6cba8bcf850ec5e0621a6e2d10598566`.
+
+
+## Remediation round 2 — full-coverage fast-track rerun, 30 December 2026
+
+**Run:** [52769274275](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275) — all four workflow jobs SUCCESS; **446 tests passed + 46 subtests passed**. The 72-workstream plan and 10-seed synthetic portfolio completed, followed by the 12-worker independent-reference audit.
+
+- 12 topics × 10 seeds × 1,200 records = **144,000 synthetic records**; zero audit runtime errors.
+- 113,328 evaluable records (78.70% coverage); 113,090 agreements and 238 disagreements. Agreement on evaluable records: **99.79%**.
+- These rates are synthetic software-consistency diagnostics, not model accuracy, independent physical GT, or real-world performance.
+
+| Topic | Evaluable / 12,000 | Agreement | Disagreement | Agreement rate |
+|---|---:|---:|---:|---:|
+| C01 | 10,853 | 10,853 | 0 | 100.00% |
+| C02 | 10,532 | 10,532 | 0 | 100.00% |
+| H01 | 12,000 | 12,000 | 0 | 100.00% |
+| H02 | 5,019 | 5,019 | 0 | 100.00% |
+| M01 | 8,547 | 8,417 | 130 | 98.48% |
+| M02 | 8,924 | 8,924 | 0 | 100.00% |
+| N01 | 12,000 | 12,000 | 0 | 100.00% |
+| N02 | 10,507 | 10,507 | 0 | 100.00% |
+| S01 | 11,510 | 11,510 | 0 | 100.00% |
+| S02 | 7,915 | 7,915 | 0 | 100.00% |
+| V01 | 8,334 | 8,226 | 108 | 98.70% |
+| V02 | 7,187 | 7,187 | 0 | 100.00% |
+
+### Specific remediation results
+
+- **C02:** candidate reprojection-validity agreement is 100% on evaluable synthetic records. The previous arbitrary 10 cm binary agreement cut was removed; continuous 3D position error is retained separately. On the same 10-seed corpus, position-error median is 0.0388 m, p90 0.1508 m, p95 0.2114 m, maximum 0.9525 m. These are synthetic geometry diagnostics, not measured real-object accuracy.
+- **S02:** the reference now fits nominal gait harmonics, contact-triggered damped terrain responses, actuator-imbalance frequency terms and ramped friction-related gait terms. Agreement is 7,915/7,915 evaluable records; 4,085 sensor-degraded records remain UNKNOWN.
+- **V02:** stratified synthetic scenarios increased evaluable coverage from 313/12,000 (2.61%) to 7,187/12,000 (59.89%), approximately 22.96×. The 40% abstention strata exercise insufficient stream count, stale data, low quality and contradictory estimates. Stratum proportions are test coverage, not field prevalence.
+- **Remaining mismatches:** M01 130 and V01 108. These remain visible and require equation/measurement-noise review.
+
+**Artifact:** [pui89-q1-full-fast-track-52769274275.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275/artifacts/18249286498) — 167 files, 68,784,460 bytes, SHA-256 `741acba31dcdcbd24b46da42c584eba8c43f09587b0333e0a22a296bf5630b68`, retained until 2027-01-29.
+
+The portfolio status remains `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY`. Physical references, calibration, physical/real-world validation, novelty, data-rights clearance, locked-test statistics and independent validation remain open. No deep-learning training or classical-baseline fitting was performed. All 12 Q1 readiness gates remain BLOCKED.
