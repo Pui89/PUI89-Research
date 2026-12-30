@@ -195,7 +195,7 @@ def s01_traversability_reference(
 def s02_vibration_source_reference(
     acceleration_mps2: Sequence[float], gait_phase_rad: Sequence[float],
     contact_indicator: Sequence[int], *, sample_rate_hz: float,
-    residual_threshold_mps2: float = 0.03, contact_threshold: float = 0.02
+    residual_threshold_mps2: float = 0.03, contact_threshold: float = 0.002
 ) -> dict[str, Any]:
     """Fit gait harmonics by least squares, then attribute residual energy by contact timing."""
     y = _sequence(acceleration_mps2, "acceleration_mps2", 8)
