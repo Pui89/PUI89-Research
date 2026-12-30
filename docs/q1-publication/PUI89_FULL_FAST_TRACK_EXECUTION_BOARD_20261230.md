@@ -14,6 +14,7 @@
 - Added N02 label routing to the simulator's `degradation_state` class. Residual and fan-energy outputs are diagnostics, not class labels.
 - Revised V02 modality-quality and timestamp-age distributions while retaining asynchronous sensor-quality/latency gating. A fixed-seed contract requires at least 30% known-label coverage; the current branch has not yet been run, so the measured coverage is pending.
 - Added standard-library regression/contract tests and wired the dedicated workflow to execute them before generating the portfolio.
+- Implemented bounded process-level parallel execution across all 12 topics (`--workers`, default capped at 8); the five-seed wrapper runs seeds sequentially to avoid nested oversubscription.
 - Updated the 5-seed baseline report and execution-gap audit to distinguish historical artifact metrics from the newer source state.
 
 ## 2. Twelve-topic status and immediate work
