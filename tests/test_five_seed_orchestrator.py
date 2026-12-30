@@ -39,8 +39,7 @@ class FiveSeedOrchestratorTests(unittest.TestCase):
             root = Path(tmp)
             results = {}
             for topic in EXPECTED_TOPICS:
-                payload = b"{}
-"
+                payload = (b"{}\n") * 100
                 digest = hashlib.sha256(payload).hexdigest()
                 (root / f"{topic}.jsonl").write_bytes(payload)
                 (root / f"{topic}.manifest.json").write_text(
