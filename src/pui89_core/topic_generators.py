@@ -147,15 +147,46 @@ def _scenario(c,r):
   return {"hazard_distance_measurement_m":_r(measured_dist,3),"ego_speed_measurement_mps":_r(measured_speed,3),"water_depth_measurement_mm":_r(measured_water,2),"road_friction_estimate":_r(measured_mu),"camera_quality":_r(camera_q),"radar_quality":_r(radar_q),"wheel_speed_quality":_r(wheel_q),"usable_modality_count":usable,"measurement_noise_model":"distance_sigma_0.25m_plus_2pct;speed_sigma_0.15mps;water_sigma_12mm;friction_sigma_0.025"},{"target":"temporal_road_hazard_state","value":{"hazard_state":"hazard" if hazard else "no_declared_hazard","time_to_collision_s":_r(ttc,4),"scene_water_depth_mm":_r(water,2),"scene_friction":_r(mu)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_road_water_trajectory_geometry_with_noisy_sensor_observations","rule":"ground truth from latent scene geometry; observations include declared modality noise; require at least two modalities with quality>=0.35; TTC<3s_or_water_depth>300mm_or_friction<0.25; UNKNOWN when coverage is insufficient"}
  if c=="V02":
   names=("camera","radar","wheel_speed","imu")
-  latent_hazard=r.random()
-  quality={n:_r(r.random()) for n in names}
-  timestamps={n:_r(r.uniform(0,.5),4) for n in names}
-  estimates={n:_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.06))),4) for n in names}
+  # Stratify the synthetic evidence regimes instead of relying on the very low
+  # chance that four independent random quality/age draws yield >=3 usable
+  # streams. Six of ten strata carry coherent fresh evidence; four exercise
+  # distinct abstention causes (insufficient count, stale data, low quality,
+  # and contradictory estimates). This improves test coverage, not field
+  # prevalence estimation.
+  stratum=r.randrange(10)
+  latent_hazard=r.uniform(.05,.42) if r.random()<.5 else r.uniform(.58,.95)
+  quality={}; timestamps={}; estimates={}
+  for index,name in enumerate(names):
+   if stratum<=5:
+    quality[name]=_r(r.uniform(.55,.99))
+    timestamps[name]=_r(r.uniform(0,.18),4)
+    estimates[name]=_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.025))),4)
+   elif stratum==6:
+    usable_target=r.randrange(0,3)
+    is_usable=index<usable_target
+    quality[name]=_r(r.uniform(.55,.99) if is_usable else r.uniform(.05,.45))
+    timestamps[name]=_r(r.uniform(0,.18) if is_usable else r.uniform(.22,.5),4)
+    estimates[name]=_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.04))),4)
+   elif stratum==7:
+    is_usable=index<2
+    quality[name]=_r(r.uniform(.55,.99))
+    timestamps[name]=_r(r.uniform(0,.18) if is_usable else r.uniform(.25,.5),4)
+    estimates[name]=_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.04))),4)
+   elif stratum==8:
+    is_usable=index<2
+    quality[name]=_r(r.uniform(.55,.99) if is_usable else r.uniform(.05,.45))
+    timestamps[name]=_r(r.uniform(0,.18))
+    estimates[name]=_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.04))),4)
+   else:
+    quality[name]=_r(r.uniform(.55,.99))
+    timestamps[name]=_r(r.uniform(0,.18),4)
+    direction=-1.0 if index%2==0 else 1.0
+    estimates[name]=_r(max(0.0,min(1.0,latent_hazard+direction*.35+r.gauss(0,.015))),4)
   usable=[estimates[n] for n in names if quality[n]>=.5 and timestamps[n]<=.2]
   spread=max(usable)-min(usable) if len(usable)>=2 else None
   enough=len(usable)>=3 and spread is not None and spread<=.2
   value={"risk_state":"hazard" if latent_hazard>=.5 else "no_declared_hazard","latent_hazard_score":_r(latent_hazard),"evidence_sufficient":True,"usable_modalities":len(usable),"estimate_spread":_r(spread)} if enough else None
-  return {"modality_quality":{k:_r(v) for k,v in quality.items()},"sensor_timestamp_age_s":timestamps,"normalized_hazard_estimates":estimates,"usable_modality_count":len(usable),"estimate_spread":_r(spread) if spread is not None else None},{"target":"asynchronous_multimodal_vehicle_risk_evidence","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_latent_hazard_state_sensor_observation_noise_timestamps_and_injected_quality_faults","rule":"use only modalities with quality>=0.5 and timestamp_age<=0.2s; require at least 3 usable modalities and estimate spread<=0.2; otherwise UNKNOWN and abstain"}
+  return {"modality_quality":{k:_r(v) for k,v in quality.items()},"sensor_timestamp_age_s":timestamps,"normalized_hazard_estimates":estimates,"usable_modality_count":len(usable),"estimate_spread":_r(spread) if spread is not None else None},{"target":"asynchronous_multimodal_vehicle_risk_evidence","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"stratified_synthetic_latent_hazard_state_sensor_observation_noise_timestamps_quality_faults_and_contradiction_cases","rule":"stratified synthetic scenarios: 60% coherent fresh evidence regimes and 40% abstention regimes; use only modalities with quality>=0.5 and timestamp_age<=0.2s; require at least 3 usable modalities and estimate spread<=0.2; otherwise UNKNOWN and abstain; stratum proportions are test coverage, not field prevalence"}
  if c=="M01":
   water=r.uniform(0,450); current=r.uniform(0,2); vis=r.random(); edge=r.uniform(.05,.8)
   camera_q=r.random(); reference_known=r.random()>.05
