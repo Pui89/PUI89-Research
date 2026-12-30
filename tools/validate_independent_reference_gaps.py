@@ -64,6 +64,22 @@ def validate(data: dict, root: Path | None = None) -> list[str]:
             errors.append(f"{topic}: physical validation must remain NOT_PERFORMED")
         if row.get("q1_readiness") != "BLOCKED":
             errors.append(f"{topic}: Q1 readiness must remain BLOCKED")
+        if row.get("synthetic_reference_candidate_audit_status") != "COMPLETE":
+            errors.append(f"{topic}: synthetic reference candidate audit must be COMPLETE")
+        if row.get("synthetic_reference_candidate_audit_seed_count") != 10 or row.get("synthetic_reference_candidate_audit_records") != 12000:
+            errors.append(f"{topic}: synthetic reference candidate audit must cover 10 seeds and 12,000 records")
+        eval_count = row.get("synthetic_reference_candidate_audit_evaluable")
+        agree_count = row.get("synthetic_reference_candidate_audit_agreement")
+        disagree_count = row.get("synthetic_reference_candidate_audit_disagreement")
+        coverage = row.get("synthetic_reference_candidate_audit_coverage_rate")
+        rate = row.get("synthetic_reference_candidate_audit_agreement_rate")
+        if not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in (eval_count, agree_count, disagree_count)):
+            errors.append(f"{topic}: invalid candidate audit counts")
+        elif agree_count + disagree_count != eval_count or eval_count > 12000:
+            errors.append(f"{topic}: candidate audit count arithmetic mismatch")
+        for label, value in (("coverage", coverage), ("agreement_rate", rate)):
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= 1:
+                errors.append(f"{topic}: invalid candidate audit {label}")
         if row.get("independent_computational_reference_status") != "NOT_IMPLEMENTED":
             if row.get("independent_computational_reference_module") != "pui89_core.independent_references":
                 errors.append(f"{topic}: incorrect reference module mapping")

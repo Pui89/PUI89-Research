@@ -24,6 +24,10 @@ class IndependentReferenceGapRegisterTests(unittest.TestCase):
             self.assertEqual(row["independent_computational_reference_module"], "pui89_core.independent_references")
             self.assertTrue(row["independent_computational_reference_function"])
             self.assertEqual(row["independent_reference_test_status"], "PASS")
+            self.assertEqual(row["synthetic_reference_candidate_audit_status"], "COMPLETE")
+            self.assertEqual(row["synthetic_reference_candidate_audit_seed_count"], 10)
+            self.assertEqual(row["synthetic_reference_candidate_audit_records"], 12000)
+            self.assertEqual(row["synthetic_reference_candidate_audit_agreement"] + row["synthetic_reference_candidate_audit_disagreement"], row["synthetic_reference_candidate_audit_evaluable"])
             self.assertEqual(row["physical_validation_status"], "NOT_PERFORMED")
             self.assertEqual(row["q1_readiness"], "BLOCKED")
 

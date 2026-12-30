@@ -38,3 +38,31 @@ Passing software tests can demonstrate implementation consistency and analytic l
 4. Freeze independent protocols, splits, acceptance thresholds, uncertainty budgets and rights/provenance before confirmatory experiments.
 
 No topic is promoted to physically validated or Q1-ready by this implementation.
+
+
+## Final 10-seed reference-candidate cross-check — run 52716530814
+
+- 12 topics × 10 seeds; **144,000 synthetic records** processed with 12 parallel workers; 0 runtime errors.
+- 106,454 records were evaluable against the candidate reference (73.93% of all records); 102,341 agreed and 4,113 disagreed. Agreement among evaluable records: 96.14%.
+- These rates are synthetic software-consistency diagnostics, **not model accuracy, independent physical GT, or real-world performance**. UNKNOWN records remain excluded from the agreement denominator.
+
+| Topic | Evaluable / 12,000 | Agreement | Disagreement | Agreement rate |
+|---|---:|---:|---:|---:|
+| C01 | 10,853 | 10,853 | 0 | 100.00% |
+| C02 | 10,532 | 8,463 | 2,069 | 80.36% |
+| H01 | 12,000 | 12,000 | 0 | 100.00% |
+| H02 | 5,019 | 5,019 | 0 | 100.00% |
+| M01 | 8,547 | 8,417 | 130 | 98.48% |
+| M02 | 8,924 | 8,924 | 0 | 100.00% |
+| N01 | 12,000 | 12,000 | 0 | 100.00% |
+| N02 | 10,507 | 10,507 | 0 | 100.00% |
+| S01 | 11,510 | 11,510 | 0 | 100.00% |
+| S02 | 7,915 | 6,117 | 1,798 | 77.28% |
+| V01 | 8,334 | 8,226 | 108 | 98.70% |
+| V02 | 313 | 305 | 8 | 97.44% |
+
+C02 and S02 disagreements remain open for equation/threshold review; V02 has only 2.61% evaluable coverage because the synthetic generator's evidence gate frequently returns UNKNOWN. These findings are retained, not hidden or converted into PASS. H02's evaluable rows now exactly reproduce the generator's pre-thresholded hazard-family flags; this is not independent sensor calibration.
+
+**Run:** [52716530814](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814) — all four workflow jobs SUCCESS; **444 passed + 46 subtests passed** in 34.38 seconds.
+
+**Artifact:** [pui89-q1-full-fast-track-52716530814.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814/artifacts/18226791904) — 167 files, 68,664,127 bytes, SHA-256 `ffaa1e1766ab0144fca0cfa7dd9f51ff6cba8bcf850ec5e0621a6e2d10598566`.

@@ -22,7 +22,15 @@
       "next_required_evidence": "Freeze an independently specified four-group observable appearance ontology; obtain calibrated, rights-cleared physical appearance measurements across objects and lighting.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "c01_appearance_group_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 10853,
+      "synthetic_reference_candidate_audit_agreement": 10853,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.9044166666666666,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "C02",
@@ -35,7 +43,15 @@
       "next_required_evidence": "Generate analytic 3D scenes independently of the target-generation path; independently triangulate projected observations and later compare with traceable metrology.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "c02_multiview_triangulation_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 10532,
+      "synthetic_reference_candidate_audit_agreement": 8463,
+      "synthetic_reference_candidate_audit_disagreement": 2069,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.8776666666666667,
+      "synthetic_reference_candidate_audit_agreement_rate": 0.8035510824154957
     },
     {
       "topic_id": "S01",
@@ -48,7 +64,15 @@
       "next_required_evidence": "Implement a separate geometry/support-margin reference and analytical boundary tests; measure traction, contact and stability for a frozen robot/gait/payload envelope.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "s01_traversability_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 11510,
+      "synthetic_reference_candidate_audit_agreement": 11510,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.9591666666666666,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "S02",
@@ -61,7 +85,15 @@
       "next_required_evidence": "Implement an independently derived dynamics/signal source model and controlled fault-injection fixtures; later compare against synchronized IMU, force and contact measurements.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "s02_vibration_source_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 7915,
+      "synthetic_reference_candidate_audit_agreement": 6117,
+      "synthetic_reference_candidate_audit_disagreement": 1798,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.6595833333333333,
+      "synthetic_reference_candidate_audit_agreement_rate": 0.7728363866077069
     },
     {
       "topic_id": "H01",
@@ -74,7 +106,15 @@
       "next_required_evidence": "Create an isolated simulator scene-state occupancy oracle and a privacy threat-model suite for cross-session linkage and sensitive-attribute inference.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "h01_identity_free_occupancy_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 12000,
+      "synthetic_reference_candidate_audit_agreement": 12000,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 1,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "H02",
@@ -87,7 +127,15 @@
       "next_required_evidence": "Implement an independent hazard/sensor-response model and fault matrix; calibrate smoke, temperature, water and electrical references in safe laboratory conditions.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "h02_hazard_evidence_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 5019,
+      "synthetic_reference_candidate_audit_agreement": 5019,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.41825,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "N01",
@@ -100,7 +148,15 @@
       "next_required_evidence": "Build an independently derived rigid-body/contact reference; later use an instrumented handling rig with synchronized event timing and contact-force measurements.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "n01_handling_impulse_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 12000,
+      "synthetic_reference_candidate_audit_agreement": 12000,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 1,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "N02",
@@ -113,7 +169,15 @@
       "next_required_evidence": "Implement a separate thermal RC/energy-balance solver with analytic limiting cases; measure thermal parameters, fan curve, airflow and controlled degradation.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "n02_thermal_rc_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 10507,
+      "synthetic_reference_candidate_audit_agreement": 10507,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.8755833333333334,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     },
     {
       "topic_id": "V01",
@@ -126,7 +190,15 @@
       "next_required_evidence": "Generate independent road/water geometry and sensor projections; later compare with surveyed road profiles and calibrated water-depth references.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "v01_trajectory_water_hazard_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 8334,
+      "synthetic_reference_candidate_audit_agreement": 8226,
+      "synthetic_reference_candidate_audit_disagreement": 108,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.6945,
+      "synthetic_reference_candidate_audit_agreement_rate": 0.9870410367170627
     },
     {
       "topic_id": "V02",
@@ -139,7 +211,15 @@
       "next_required_evidence": "Implement a separate timestamp/fault/abstention oracle and hardware-in-loop timing fixtures; establish independent episode-level hazard references.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "v02_asynchronous_evidence_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 313,
+      "synthetic_reference_candidate_audit_agreement": 305,
+      "synthetic_reference_candidate_audit_disagreement": 8,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.026083333333333333,
+      "synthetic_reference_candidate_audit_agreement_rate": 0.9744408945686901
     },
     {
       "topic_id": "M01",
@@ -152,7 +232,15 @@
       "next_required_evidence": "Generate independent road/water surfaces and rider-camera geometry; later survey depth/current/road profile and calibrate camera pose.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "m01_camera_ray_water_depth_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 8547,
+      "synthetic_reference_candidate_audit_agreement": 8417,
+      "synthetic_reference_candidate_audit_disagreement": 130,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.71225,
+      "synthetic_reference_candidate_audit_agreement_rate": 0.9847899847899848
     },
     {
       "topic_id": "M02",
@@ -165,7 +253,30 @@
       "next_required_evidence": "Implement a second two-wheel dynamics solver with analytic/property tests; validate parameters on an instrumented rig or controlled test track.",
       "independent_computational_reference_module": "pui89_core.independent_references",
       "independent_computational_reference_function": "m02_two_wheel_dynamics_reference",
-      "independent_reference_test_status": "PASS"
+      "independent_reference_test_status": "PASS",
+      "synthetic_reference_candidate_audit_status": "COMPLETE",
+      "synthetic_reference_candidate_audit_seed_count": 10,
+      "synthetic_reference_candidate_audit_records": 12000,
+      "synthetic_reference_candidate_audit_evaluable": 8924,
+      "synthetic_reference_candidate_audit_agreement": 8924,
+      "synthetic_reference_candidate_audit_disagreement": 0,
+      "synthetic_reference_candidate_audit_coverage_rate": 0.7436666666666667,
+      "synthetic_reference_candidate_audit_agreement_rate": 1
     }
-  ]
+  ],
+  "synthetic_reference_candidate_audit": {
+    "status": "REFERENCE_CANDIDATE_AUDIT_COMPLETE",
+    "run_id": 52716530814,
+    "seed_count": 10,
+    "total_records": 144000,
+    "evaluable_records": 106454,
+    "agreement_records": 102341,
+    "disagreement_records": 4113,
+    "errors": 0,
+    "evidence_class": "SYNTHETIC_REFERENCE_CANDIDATE_CONSISTENCY_ONLY",
+    "overall_coverage_rate": 0.7392638888888889,
+    "agreement_rate_on_evaluable": 0.9613635936648693,
+    "physical_validation": "NOT_PERFORMED",
+    "q1_readiness": "BLOCKED"
+  }
 }

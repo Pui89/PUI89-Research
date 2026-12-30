@@ -50,3 +50,30 @@
 - Artifact: [165 files](https://github.com/Pui89/PUI89-Research/actions/runs/52712903414/artifacts/18225805246)
 
 ยังไม่ได้ฝึก Deep Learning, ยังไม่ได้ fit classical baselines, ยังไม่มี physical/real-world validation และยังไม่มีการยืนยัน novelty หรือสิทธิข้อมูลครบถ้วน
+
+
+## ผลตรวจ cross-check synthetic reference ทั้ง 12 หัวข้อ — รอบล่าสุด
+
+รอบ GitHub Actions [52716530814](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814) ผ่านทุก workflow jobs และรัน reference-candidate audit ครบ 144,000 synthetic records ด้วย 12 workers ไม่มี runtime errors
+
+- ประเมินเทียบได้ 106,454 records (73.93%); agreement 102,341; disagreement 4,113
+- Agreement rate ในกลุ่มที่ประเมินได้ 96.14% — เป็นเพียง software-consistency diagnostic บน synthetic data ไม่ใช่ model accuracy หรือ physical ground truth
+- C02 agreement 80.36% และ S02 77.28% ยังมี disagreement ต้องทบทวน; V02 coverage เพียง 2.61% เพราะข้อมูลจำนวนมากต้อง abstain เป็น UNKNOWN
+- UNKNOWN ไม่ถูกนับเป็น safe หรือ positive และไม่ถูกแปลงเป็น PASS
+
+| หัวข้อ | ประเมินได้ | Agreement | Disagreement | Agreement rate |
+|---|---:|---:|---:|---:|
+| C01 | 10,853 | 10,853 | 0 | 100.00% |
+| C02 | 10,532 | 8,463 | 2,069 | 80.36% |
+| H01 | 12,000 | 12,000 | 0 | 100.00% |
+| H02 | 5,019 | 5,019 | 0 | 100.00% |
+| M01 | 8,547 | 8,417 | 130 | 98.48% |
+| M02 | 8,924 | 8,924 | 0 | 100.00% |
+| N01 | 12,000 | 12,000 | 0 | 100.00% |
+| N02 | 10,507 | 10,507 | 0 | 100.00% |
+| S01 | 11,510 | 11,510 | 0 | 100.00% |
+| S02 | 7,915 | 6,117 | 1,798 | 77.28% |
+| V01 | 8,334 | 8,226 | 108 | 98.70% |
+| V02 | 313 | 305 | 8 | 97.44% |
+
+Artifact: [167 files](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814/artifacts/18226791904), SHA-256 `ffaa1e1766ab0144fca0cfa7dd9f51ff6cba8bcf850ec5e0621a6e2d10598566`.

@@ -156,3 +156,17 @@ These corrections repair internal specification consistency. They do not establi
 The analytical functions are candidate computational references with simplified declared assumptions. Passing software tests demonstrates deterministic implementation and analytic limiting-case consistency, not independent physical truth, simulator fidelity, sensor calibration, uncertainty calibration, safety, or real-world performance. All 12 physical-reference gates remain open; all 12 Q1 readiness gates remain blocked. Classical baselines were not authorized; deep-learning training and physical/real-world validation were not performed. The 60 transfer workstreams were screened, not executed as experiments.
 
 The run's own Q1 status remains `NOT_READY_UNTIL_NOVELTY_RIGHTS_INDEPENDENT_GT_LOCKED_TEST_STATISTICS_AND_INDEPENDENT_VALIDATION_ARE_COMPLETE`.
+
+
+## Final full-coverage synthetic audit — 30 December 2026
+
+- Successful run: [52716530814](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814), source commit `be4cf86e5c65f471795e78b338432959abbfea08`.
+- CI: Governance PASS; dossier/config validators PASS; **444 passed + 46 subtests passed**; 4/4 workflow jobs SUCCESS.
+- Implemented 12 analytical reference candidates, each separately mapped to one canonical topic; added per-record adapters and a 12-worker audit of all 10 synthetic seeds.
+- Full 72-workstream plan/screen PASS: 12 primary lanes + 60 adaptation lanes; screen result remains 12 blocked for missing evidence and 60 adaptation review required.
+- Synthetic portfolio: 10/10 seeds, 144,000 records; semantic audits 120/120; structural audits 120/120; seed artifact/hash/group-split audits 10/10; parallel reports 10/10.
+- Candidate reference audit: 144,000 records, 12 topics, 10 seeds, 12 workers, zero runtime errors; 106,454 evaluable, 102,341 agreements, 4,113 disagreements. Aggregate agreement 96.14% on evaluable records; coverage 73.93% of all synthetic records.
+- Per-topic audit rates and disagreements are recorded in the English and Thai independent-reference coverage registers. C02 (80.36%) and S02 (77.28%) retain material disagreements; V02 coverage is only 2.61%. Do not report the aggregate as model accuracy or independent GT.
+- Artifact: [pui89-q1-full-fast-track-52716530814.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814/artifacts/18226791904), 167 files, 68,664,127 bytes, SHA-256 `ffaa1e1766ab0144fca0cfa7dd9f51ff6cba8bcf850ec5e0621a6e2d10598566`, retention to 2027-01-29.
+
+The candidate-reference cross-check is a synthetic software-consistency audit only. It does not establish physical GT, calibration, simulator fidelity, sim-to-real, safety, rights clearance, novelty or Q1 readiness. Deep-learning training and classical baseline fitting were not performed; physical and real-world validation were not performed. All 12 Q1 readiness gates remain BLOCKED.
