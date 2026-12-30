@@ -147,8 +147,18 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
     elif code == "H01":
         if x.get("identity_features_required") is not False or x.get("raw_identity_data_collected") is not False:
             errors.append("H01_identity_free_input_policy_violation")
-        if gt.get("value") not in {"occupied", "unoccupied"}:
+        if gt["status"] == "KNOWN" and gt.get("value") not in {"occupied", "unoccupied"}:
             errors.append("H01_invalid_occupancy_label")
+        if gt["status"] == "UNKNOWN" and not (x.get("motion_sensor_fault") and x.get("thermal_sensor_fault")):
+            errors.append("H01_unknown_without_both_primary_sensor_faults")
+        if x.get("motion_sensor_fault") != (x.get("motion_energy_index") is None):
+            errors.append("H01_motion_fault_observation_mismatch")
+        if x.get("thermal_sensor_fault") != (x.get("thermal_presence_index") is None):
+            errors.append("H01_thermal_fault_observation_mismatch")
+        for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder","motionless_occupant_case","thermal_occlusion_case"):
+            if not isinstance(x.get(key),bool): errors.append("H01_required_nuisance_scenario_missing")
+        for key in ("motion_energy_index","thermal_presence_index"):
+            if x.get(key) is not None and not 0.0 <= x[key] <= 1.0: errors.append("H01_sensor_observation_out_of_range")
 
     elif code == "H02":
         names = ("water", "smoke", "temperature", "electrical", "humidity")
@@ -187,20 +197,17 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         }:
             errors.append("N02_degradation_state_label_invalid")
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
-            if gt["status"] != "UNKNOWN":
-                errors.append("N02_faulty_or_stale_temperature_must_abstain")
-        measured = x.get("temperature_telemetry_c")
-        reference = x.get("healthy_reference_temperature_c")
-        residual = (gt.get("value") or {}).get("thermal_model_residual_c") if gt["status"] == "KNOWN" else None
+            if gt["status"] != "UNKNOWN": errors.append("N02_faulty_or_stale_temperature_must_abstain")
         if gt["status"] == "KNOWN":
-            if measured is None or reference is None or not isinstance(residual, (int, float)):
-                errors.append("N02_known_record_missing_residual_evidence")
-            elif not _close(residual, float(measured) - float(reference), .002):
-                errors.append("N02_thermal_residual_calculation_mismatch")
-        if not isinstance(x.get("fan_energy_wh"), (int, float)) or x["fan_energy_wh"] < 0:
+            for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+                if not isinstance(x.get(key),(int,float)): errors.append("N02_missing_observable_thermal_channel")
+            if (gt.get("value") or {}).get("fan_energy_wh") is None: errors.append("N02_missing_energy_integral_ground_truth")
+        if not isinstance(x.get("fan_energy_wh"),(int,float)) or x["fan_energy_wh"]<0:
             errors.append("N02_invalid_fan_energy_integral")
-        elif gt["status"] == "KNOWN" and not _close((gt.get("value") or {}).get("fan_energy_wh"), x["fan_energy_wh"], 1e-6):
+        elif gt["status"]=="KNOWN" and not _close((gt.get("value") or {}).get("fan_energy_wh"),x["fan_energy_wh"],1e-6):
             errors.append("N02_ground_truth_energy_mismatch")
+        if "healthy_reference_temperature_c" in x or "thermal_model_residual_c" in x:
+            errors.append("N02_reference_residual_shortcut_input_exposed")
     elif code == "V01":
         usable = sum(x.get(k, 0) >= .35 for k in
                      ("camera_quality","radar_quality","wheel_speed_quality"))
@@ -228,12 +235,15 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
     elif code == "M02":
         if not x.get("wheel_speed_valid") and gt["status"] != "UNKNOWN":
             errors.append("M02_missing_wheel_speed_must_abstain")
+        if "reference_yaw_rate_rad_s" in x or "yaw_residual_rad_s" in x:
+            errors.append("M02_direct_yaw_residual_oracle_exposed")
         if gt["status"] == "KNOWN":
-            value = gt.get("value") or {}
-            if value.get("fault_injected") not in {"none", "imu_bias", "wheel_speed_dropout", "friction_mismatch"}:
-                errors.append("M02_ground_truth_fault_state_invalid")
-            if value.get("yaw_residual_rad_s") is None:
-                errors.append("M02_known_record_missing_yaw_residual")
+            value=gt.get("value") or {}
+            if value.get("stability_state") not in {"stable","unstable"}:
+                errors.append("M02_stability_state_invalid")
+            for key in ("timestamped_imu_roll_rad","timestamped_imu_roll_rate_rad_s","timestamped_imu_yaw_rate_rad_s","left_wheel_speed_mps","right_wheel_speed_mps","steering_angle_rad","contact_load_n"):
+                if not isinstance(x.get(key),(int,float)): errors.append("M02_missing_dynamic_observation")
+            if value.get("roll_angle_peak_rad") is None: errors.append("M02_missing_latent_roll_trajectory_metric")
     return errors
 
 def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
