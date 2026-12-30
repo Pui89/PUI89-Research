@@ -205,12 +205,22 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
             if gt["status"] != "UNKNOWN": errors.append("N02_faulty_or_stale_temperature_must_abstain")
         if gt["status"] == "KNOWN":
-            for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
-                if not isinstance(x.get(key),(int,float)): errors.append("N02_missing_observable_thermal_channel")
+            for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c",
+                        "thermal_model_core_residual_c","thermal_model_heatsink_residual_c",
+                        "fan_rpm","fan_current_a","airflow_proxy"):
+                if not isinstance(x.get(key),(int,float)):
+                    errors.append("N02_missing_observable_thermal_or_residual_channel")
+            if x.get("residual_model_revision") != "nominal_two_node_rc_healthy_reference_v1":
+                errors.append("N02_residual_model_revision_missing")
+        elif any(x.get(key) is not None for key in
+                 ("thermal_model_core_residual_c","thermal_model_heatsink_residual_c")):
+            errors.append("N02_unavailable_residual_must_be_null")
         if not isinstance(x.get("fan_energy_wh"),(int,float)) or x["fan_energy_wh"]<0:
             errors.append("N02_invalid_fan_energy_integral")
-        if "healthy_reference_temperature_c" in x or "thermal_model_residual_c" in x:
-            errors.append("N02_reference_residual_shortcut_input_exposed")
+        if ("healthy_reference_temperature_c" in x or "thermal_model_residual_c" in x
+                or "thermal_model_core_residual_c" in gt.get("value",{})
+                or "thermal_model_heatsink_residual_c" in gt.get("value",{})):
+            errors.append("N02_reference_or_ground_truth_residual_shortcut_exposed")
     elif code == "V01":
         usable = sum(x.get(k, 0) >= .35 for k in
                      ("camera_quality","radar_quality","wheel_speed_quality"))
