@@ -21,11 +21,11 @@ class AllTopicRunnerTests(unittest.TestCase):
         record_id = "C01-topic-v1-89-000001"
         self.assertEqual(split_name(record_id, 89), split_name(record_id, 89))
 
-    def test_records_from_same_sequence_never_cross_splits(self):
+    def test_records_from_same_scene_never_cross_splits(self):
         rows = [
-            {"record_id": "r1", "sequence_id": "session-a"},
+            {"record_id": "r1", "scene_id": "scene-a"},
             {"record_id": "r2", "sequence_id": "session-a"},
-            {"record_id": "r3", "sequence_id": "session-b"},
+            {"record_id": "r3", "scene_id": "scene-b"},
         ]
         splits = assign_group_splits(rows, 89)
         self.assertEqual(splits["r1"], splits["r2"])
