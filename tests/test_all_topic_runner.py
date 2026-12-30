@@ -41,6 +41,16 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(splits["r1"], splits["r2"])
         self.assertIn(splits["r3"], {"train", "validation", "test"})
 
+    def test_site_device_group_takes_precedence_over_episode_for_ood_split(self):
+        rows = [
+            {"record_id": "r1", "scene_id": "s1", "episode_id": "e1", "site_device_group_id": "g1"},
+            {"record_id": "r2", "scene_id": "s2", "episode_id": "e2", "site_device_group_id": "g1"},
+            {"record_id": "r3", "scene_id": "s3", "episode_id": "e3", "site_device_group_id": "g2"},
+        ]
+        splits = assign_group_splits(rows, 89)
+        self.assertEqual(splits["r1"], splits["r2"])
+        self.assertIn(splits["r3"], {"train", "validation", "test"})
+
     def test_v02_is_eligible_after_coverage_redesign_but_shortcut_topics_fail_closed(self):
         from scripts.run_all_topics import TRAINABLE
         self.assertNotIn("V02", BLOCKED_TRAINING)
