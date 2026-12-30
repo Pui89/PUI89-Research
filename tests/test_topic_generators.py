@@ -285,8 +285,8 @@ def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
             assert validate_semantic_records([poisoned])["status"] == "FAIL", topic
 
 
-def test_independent_scenes_receive_unique_sequence_ids():
+def test_independent_scenes_receive_unique_scene_ids():
     rows = _rows("V01", 25, 1234)
-    sequence_ids = [row["sequence_id"] for row in rows]
-    assert len(sequence_ids) == len(set(sequence_ids)) == len(rows)
-    assert all(row["sequence_id"].endswith(f"{i:06d}") for i, row in enumerate(rows))
+    scene_ids = [row["scene_id"] for row in rows]
+    assert len(scene_ids) == len(set(scene_ids)) == len(rows)
+    assert all(row["scene_id"].endswith(f"{i:06d}") for i, row in enumerate(rows))
