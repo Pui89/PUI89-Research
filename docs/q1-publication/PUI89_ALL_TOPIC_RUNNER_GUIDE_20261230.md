@@ -83,3 +83,16 @@ python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py"
 The current runner accepts one seed per invocation. A five-seed portfolio therefore requires five separately recorded invocations or a separately tested orchestration wrapper. Do not claim five-seed execution from one invocation. These commands are instructions, not evidence that they have already been executed.
 
 **Evidence status:** documenting this policy does not change current branch execution status. Current-source tests and five-seed experiments remain NOT RUN until runtime outputs are captured and inspected.
+
+
+## Five-seed orchestration (implemented; execution pending)
+
+`scripts/run_five_seed_portfolio.py` runs `run_all_topics.py` separately for seeds 8901, 18901, 28901, 38901, and 48901. It preserves each seed's datasets, manifests, models, portfolio summary, stdout, and stderr. Before accepting a seed, it checks the exact 12-topic set, requested record count, structural and semantic PASS states, and recomputes each JSONL SHA-256 against both manifest and portfolio summary. Any runner failure or integrity mismatch is recorded as a failed seed and causes a non-zero exit. The aggregate includes per-topic test accuracy/macro-F1 mean, sample standard deviation, and observed seed values; metrics are not pooled across seeds. This code is implemented but has not yet been executed against the current branch source.
+
+Local run after the two test suites:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v
+python scripts/run_five_seed_portfolio.py --count 1200 --out artifacts/pui89-five-seed
+```
