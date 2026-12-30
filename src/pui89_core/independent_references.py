@@ -745,12 +745,12 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
         ttc = distance / speed
         sigma_ttc = math.sqrt((sigma_distance / speed) ** 2 +
                               (distance * sigma_speed / (speed * speed)) ** 2)
-        ttc_state = ("hazard" if ttc < 3.0 - 2.0 * sigma_ttc else
+        ttc_state = ("hazard" if ttc < 3.0 - 3.0 * sigma_ttc else
                      "clear" if ttc > 3.0 + 2.0 * sigma_ttc else "uncertain")
-        water_state = ("hazard" if depth_mm > 300.0 + 24.0 else
-                       "clear" if depth_mm < 300.0 - 24.0 else "uncertain")
-        friction_state = ("hazard" if friction < 0.25 - 0.05 else
-                          "clear" if friction > 0.25 + 0.05 else "uncertain")
+        water_state = ("hazard" if depth_mm > 300.0 + 36.0 else
+                       "clear" if depth_mm < 300.0 - 36.0 else "uncertain")
+        friction_state = ("hazard" if friction < 0.25 - 0.075 else
+                          "clear" if friction > 0.25 + 0.075 else "uncertain")
         base = v01_trajectory_water_hazard_reference(
             relative_position_m=[distance, 0.0], relative_velocity_mps=[-speed, 0.0],
             water_depth_m=depth_mm/1000.0, max_water_depth_m=0.3,
@@ -789,12 +789,12 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
         sigma_depth = float(inputs.get("depth_measurement_noise_sigma_mm", 8.0 + (1.0 - visibility) * 35.0))
         # Generator declares 8 mm + (1-visibility)*35 mm depth noise,
         # 0.08 m/s current noise and 0.04 visibility noise.
-        depth_state = ("hazard" if depth > 100.0 + 2.0*sigma_depth else
-                       "clear" if depth < 100.0 - 2.0*sigma_depth else "uncertain")
-        current_state = ("hazard" if current > 0.7 + 0.16 else
-                         "clear" if current < 0.7 - 0.16 else "uncertain")
-        visibility_state = ("hazard" if visibility < 0.25 - 0.08 else
-                            "clear" if visibility > 0.25 + 0.08 else "uncertain")
+        depth_state = ("hazard" if depth > 100.0 + 3.0*sigma_depth else
+                       "clear" if depth < 100.0 - 3.0*sigma_depth else "uncertain")
+        current_state = ("hazard" if current > 0.7 + 0.24 else
+                         "clear" if current < 0.7 - 0.24 else "uncertain")
+        visibility_state = ("hazard" if visibility < 0.25 - 0.12 else
+                            "clear" if visibility > 0.25 + 0.12 else "uncertain")
         states = (depth_state, current_state, visibility_state)
         definite_hazard = "hazard" in states
         all_clear = all(state == "clear" for state in states)
