@@ -34,7 +34,7 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
     "H01": "Sensor ranges now overlap and nuisance injection flags are audit-only, but remain blocked until confounder-stratified, episode/group-disjoint OOD and negative-control audits demonstrate robust identity-free occupancy inference.",
-    "N02": "Two-node thermal and actuator channels are observable in synthetic tests, but the canonical residual-based title is not yet aligned with the current degradation-class generator; remain blocked pending scope reconciliation, negative controls, parameter sensitivity and external thermal calibration.",
+    "N02": "Class-conditional observability is improved in the two-node thermal and actuator simulator, but the canonical residual-based title/protocol is not yet implemented as a residual-detector experiment; remain blocked pending protocol alignment, workload/ambient and parameter-shift scenarios, negative controls, sensitivity/ablation and external thermal calibration.",
     "M02": "A dimensionally consistent simplified roll-moment simulator replaces the prior shortcut, but remains uncalibrated and independently unreviewed; remain blocked pending physical-dynamics review, sensor-fault/negative controls and meaningful episode-disjoint validation.",
 }
 LABEL_PATHS = {
@@ -96,7 +96,7 @@ def assign_group_splits(rows: list[dict[str, Any]], seed: int) -> dict[str, str]
     record_splits: dict[str, str] = {}
     for row in rows:
         record_id = str(row["record_id"])
-        group_id = str(row.get("scene_id") or record_id)
+        group_id = str(row.get("episode_id") or row.get("site_device_group_id") or row.get("scene_id") or record_id)
         group_splits.setdefault(group_id, split_name(group_id, seed))
         record_splits[record_id] = group_splits[group_id]
     return record_splits
@@ -273,8 +273,11 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         "validation": score(model, val_rows, topic),
         "test": score(model, test_rows, topic),
         "split_counts": {"train": len(train_rows), "validation": len(val_rows), "test": len(test_rows)},
-        "split_method": "sha256_independent_scene_id_group_70_15_15",
-        "warning": "Synthetic independent-scene holdout: each generated record is one independently sampled scene with a unique scene_id. This is not a multi-frame sequence, site/route/device holdout, distribution-shift test, or independent physical validation.",
+        "split_method": "sha256_episode_or_site_device_group_or_scene_70_15_15",
+        "grouping_unit": ("episode_id" if all(r.get("episode_id") for r in labelled) else
+                          "site_device_group_id" if all(r.get("site_device_group_id") for r in labelled) else "scene_id"),
+        "unique_group_count": len({str(r.get("episode_id") or r.get("site_device_group_id") or r.get("scene_id") or r["record_id"]) for r in labelled}),
+        "warning": "Current generators emit one independently sampled scene per record with a unique scene_id and do not yet provide repeated episode_id or site_device_group_id groups. The current split therefore prevents record/scene overlap only; it is not a meaningful episode/site/device/route OOD holdout, multi-frame sequence test, distribution-shift test, or independent physical validation.",
     }
     if topic == "C02":
         result["holdout"]["test"]["geometry_regression"] = evaluate_c02_geometry(test_rows)
