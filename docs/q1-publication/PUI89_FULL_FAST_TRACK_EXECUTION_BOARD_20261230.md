@@ -91,3 +91,13 @@ The five-seed wrapper now supports concurrent seed scheduling with `--seed-worke
 ## CI verification request — 30 December 2026
 
 A pull-request synchronization was requested to invoke the existing `main`-branch CI workflow for the current PR revision. This workflow exercises the governance/configuration/dossier checks and the legacy `research_tools/run_q1_portfolio.py` pipeline; it does not, by itself, prove execution of `scripts/run_five_seed_portfolio.py` or the new all-topic runner. Record actual Actions run IDs and inspect logs/artifacts before assigning PASS.
+
+
+## 9. Current source remediation — 31 December 2026
+
+- Generator v0.7.3 adds grouped H01 synthetic episodes and site-device groups; site/device sensor biases are shared at group level and heater state at episode level. Site-device group is the primary split unit.
+- N02 now emits core and heatsink thermal-model residuals as observable inputs from a fixed nominal healthy two-node RC predictor. Parameters are synthetic assumptions only and are not calibrated. The residual detector benchmark and energy-aware fan/load controller remain NOT IMPLEMENTED / NOT RUN.
+- Fixed the artifact-generation defect where the audit pipeline expected `sequence_id` absent from generated records. The pipeline now derives a stable group key from site-device group, episode or scene metadata, emits the compatibility sequence ID and validates group-disjoint splits. Pipeline v1.1.0 / split policy v2.
+- Added contract coverage for all-12 artifact generation, H01 group integrity/split isolation, N02 residual feature and UNKNOWN handling, and M02 current sensor schema.
+- **Execution status:** source changes are committed but not executed by Python or GitHub Actions on the latest HEAD. Run #51 is historical and does not validate these changes. The main-branch workflow does not yet contain the new full Fast Track step; branch workflow dispatch is unavailable through the connected GitHub operations.
+- **Disposition remains HOLD:** H01 OOD/negative controls, N02 residual benchmark/controller/calibration, M02 independent dynamics review/physical validation, legal/novelty clearance and Q1 readiness are still open.
