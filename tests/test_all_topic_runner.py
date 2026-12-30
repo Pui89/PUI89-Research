@@ -31,9 +31,13 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(splits["r1"], splits["r2"])
         self.assertIn(splits["r3"], {"train", "validation", "test"})
 
-    def test_v02_is_eligible_after_coverage_redesign_and_n02_uses_class_target(self):
+    def test_v02_is_eligible_after_coverage_redesign_but_shortcut_topics_fail_closed(self):
         self.assertNotIn("V02", BLOCKED_TRAINING)
-        self.assertNotIn("N02", BLOCKED_TRAINING)
+        self.assertIn("H01", BLOCKED_TRAINING)
+        self.assertIn("N02", BLOCKED_TRAINING)
+        self.assertIn("M02", BLOCKED_TRAINING)
+        self.assertIn("non-overlap", BLOCKED_TRAINING["H01"])
+        self.assertIn("label-shuffle", BLOCKED_TRAINING["N02"])
 
     def test_n02_uses_degradation_state_not_residual_as_classification_target(self):
         self.assertEqual(
