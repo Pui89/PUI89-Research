@@ -290,12 +290,31 @@ def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
     errors = []
     if not rows:
         errors.append("dataset_empty")
+    h01_episode_groups = {}
+    h01_site_device_groups = {}
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
             errors.append(f"row_{index}:record_not_object")
             continue
         for error in validate_semantic_record(row):
             errors.append(f"row_{index}:{error}")
+        if row.get("topic_code") == "H01":
+            gt = row.get("ground_truth") or {}
+            audit = gt.get("simulator_latent_truth_audit_only") or {}
+            episode_id = row.get("episode_id")
+            group_id = row.get("site_device_group_id")
+            episode_signature = (
+                group_id, audit.get("heater_active"),
+                audit.get("motion_sensor_bias_audit_only"),
+                audit.get("thermal_sensor_bias_audit_only"),
+            )
+            if episode_id in h01_episode_groups and h01_episode_groups[episode_id] != episode_signature:
+                errors.append(f"row_{index}:H01_episode_group_or_shared_confounder_inconsistent")
+            h01_episode_groups[episode_id] = episode_signature
+            site_device_signature = (row.get("site_id"), row.get("device_id"))
+            if group_id in h01_site_device_groups and h01_site_device_groups[group_id] != site_device_signature:
+                errors.append(f"row_{index}:H01_site_device_group_identity_inconsistent")
+            h01_site_device_groups[group_id] = site_device_signature
     return {
         "status": "PASS" if not errors else "FAIL",
         "records_checked": len(rows),
