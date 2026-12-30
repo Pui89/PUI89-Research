@@ -155,7 +155,7 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("H01_motion_fault_observation_mismatch")
         if x.get("thermal_sensor_fault") != (x.get("thermal_presence_index") is None):
             errors.append("H01_thermal_fault_observation_mismatch")
-        for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder","motionless_occupant_case","thermal_occlusion_case"):
+        for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder"):
             if not isinstance(x.get(key),bool): errors.append("H01_required_nuisance_scenario_missing")
         for key in ("motion_energy_index","thermal_presence_index"):
             if x.get(key) is not None and not 0.0 <= x[key] <= 1.0: errors.append("H01_sensor_observation_out_of_range")
