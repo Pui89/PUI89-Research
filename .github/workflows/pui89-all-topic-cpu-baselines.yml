@@ -1,14 +1,8 @@
 name: PUI89 All-Topic CPU Baselines
 
+# Expensive portfolio generation is intentionally manual-dispatch only.
+# GPT/local CPU preflight must be attempted first; use Actions only when needed.
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "scripts/run_all_topics.py"
-      - "tests/test_all_topic_runner.py"
-      - "tests/test_fast_track_generator_contracts.py"
-      - "src/pui89_core/**"
-      - ".github/workflows/pui89-all-topic-cpu-baselines.yml"
   workflow_dispatch:
 
 permissions:
@@ -46,9 +40,9 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python scripts/run_all_topics.py \
-            --count 1200 \
-            --seed 9901 \
+          python scripts/run_all_topics.py \\
+            --count 1200 \\
+            --seed 9901 \\
             --out "$RUNNER_TEMP/pui89_all_topic_baseline"
 
       - name: Upload reproducible synthetic baseline evidence
