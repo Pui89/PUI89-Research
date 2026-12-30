@@ -75,3 +75,8 @@ This policy is mandatory for PUI89 research execution. It controls execution ord
 **Non-negotiable evidence rule:** reduce Actions minutes without reducing test coverage, scientific rigor, or evidence quality. Never report PASS unless the exact test/audit was executed and its result inspected. Software tests, simulation, HIL, physical validation, and external certification are separate evidence classes.
 
 **Current boundary:** this documentation does not mean v0.7.0 has been locally executed. Current-source five-seed results, full robustness/ablation, and publication-grade evidence remain unverified until outputs are captured and audited.
+
+
+## 7. Five-seed local CPU orchestration added
+
+Added `scripts/run_five_seed_portfolio.py` and `tests/test_five_seed_orchestrator.py`. The wrapper runs the five canonical seeds independently, retains per-seed source outputs and console logs, checks all 12 topic records and structural/semantic validators, recomputes JSONL SHA-256 against manifest and portfolio summary, and aggregates per-topic test accuracy/macro-F1 as mean, sample SD, and individual seed values. Any failed run or hash mismatch fails the portfolio. This is implementation only: current-source execution remains pending until tests and all five runs are actually executed and audited.
