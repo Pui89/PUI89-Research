@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Run the canonical PUI89 all-topic CPU runner across five fixed seeds.
 
-This orchestration preserves each seed's raw outputs and refuses to summarize a
-seed whose runner exits non-zero, whose topic count is incomplete, or whose
-JSONL hash does not match its manifest. It uses only the Python standard library.
+This orchestration preserves each seed's raw outputs and reports artifact
+integrity separately from experiment validity. A seed can pass artifact checks
+while one or more topic experiments remain blocked; blocked experiments are
+never counted as PASS. It uses only the Python standard library.
 """
 from __future__ import annotations
 
@@ -61,15 +62,52 @@ def validate_seed_output(out_dir: Path, seed: int, count: int) -> dict:
             raise RuntimeError(f"seed {seed} {topic}: JSONL record count mismatch")
         if actual != manifest.get("sha256_jsonl") or actual != item.get("dataset_sha256"):
             raise RuntimeError(f"seed {seed} {topic}: SHA-256 mismatch")
+        training_status = item.get("training", {}).get("status", "NOT_RUN")
+        holdout_gate_status = item.get("holdout_gate", {}).get("status", "NOT_RUN")
+        test_result = item.get("holdout", {}).get("test", {})
+        scored = (
+            test_result.get("status") == "SCORED_SYNTHETIC_HOLDOUT"
+            and isinstance(test_result.get("test_known"), int)
+            and test_result.get("test_known", 0) >= 30
+            and isinstance(test_result.get("accuracy"), (int, float))
+            and math.isfinite(float(test_result.get("accuracy")))
+            and isinstance(test_result.get("macro_f1"), (int, float))
+            and math.isfinite(float(test_result.get("macro_f1")))
+        )
+        experiment_status = (
+            "PASS" if training_status == "TRAINED_BASELINE"
+            and holdout_gate_status == "PASS" and scored else "BLOCKED"
+        )
         topic_audits[topic] = {
             "records": item.get("generated"),
             "known": item.get("known"),
             "unknown": item.get("unknown"),
             "sha256": actual,
-            "training_status": item.get("training", {}).get("status"),
-            "holdout_gate": item.get("holdout_gate", {}).get("status", "NOT_RUN"),
+            "artifact_integrity_status": "PASS",
+            "training_status": training_status,
+            "holdout_gate": holdout_gate_status,
+            "test_status": test_result.get("status", "NOT_RUN"),
+            "experiment_status": experiment_status,
+            "experiment_block_reason": (
+                None if experiment_status == "PASS"
+                else item.get("training", {}).get("reason")
+                or item.get("holdout_gate", {}).get("status")
+                or test_result.get("status", "NO_VALID_TEST_METRICS")
+            ),
         }
-    return {"seed": seed, "status": "PASS", "topics": topic_audits}
+    passed_topics = sum(v["experiment_status"] == "PASS" for v in topic_audits.values())
+    experiment_status = (
+        "PASS" if passed_topics == len(EXPECTED_TOPICS)
+        else "PARTIAL" if passed_topics else "BLOCKED"
+    )
+    return {
+        "seed": seed,
+        "artifact_integrity_status": "PASS",
+        "experiment_status": experiment_status,
+        "experiment_pass_topics": passed_topics,
+        "experiment_blocked_topics": len(EXPECTED_TOPICS) - passed_topics,
+        "topics": topic_audits,
+    }
 
 
 def summarize_metrics(seed_summaries: list[dict]) -> dict:
@@ -128,7 +166,7 @@ def run_seed(seed: int, args: argparse.Namespace) -> dict:
     try:
         audit = validate_seed_output(seed_dir, seed, args.count)
         summary = json.loads((seed_dir / "portfolio_summary.json").read_text(encoding="utf-8"))
-        return {"seed": seed, "status": "PASS", "audit": audit, "summary": summary}
+        return {"seed": seed, "status": "ARTIFACT_INTEGRITY_PASS", "audit": audit, "summary": summary}
     except Exception as exc:
         return {
             "seed": seed, "status": "FAIL",
@@ -184,11 +222,11 @@ def main() -> int:
     ordered = [completed_by_seed[seed] for seed in CANONICAL_SEEDS]
     runs = [
         {"audit": item["audit"], "summary": item["summary"]}
-        for item in ordered if item["status"] == "PASS"
+        for item in ordered if item["status"] == "ARTIFACT_INTEGRITY_PASS"
     ]
     failures = [
         {key: value for key, value in item.items() if key not in {"audit", "summary"}}
-        for item in ordered if item["status"] != "PASS"
+        for item in ordered if item["status"] != "ARTIFACT_INTEGRITY_PASS"
     ]
     result = {
         "protocol": "pui89_gpt_first_five_seed_cpu_v2_parallel",
@@ -201,6 +239,19 @@ def main() -> int:
             "detected_cpu_count": os.cpu_count() or 1,
         },
         "completed_seed_count": len(runs),
+        "artifact_valid_seed_count": len(runs),
+        "experiment_pass_seed_count": sum(run["audit"]["experiment_status"] == "PASS" for run in runs),
+        "experiment_partial_seed_count": sum(run["audit"]["experiment_status"] == "PARTIAL" for run in runs),
+        "experiment_blocked_seed_count": sum(run["audit"]["experiment_status"] == "BLOCKED" for run in runs),
+        "portfolio_artifact_integrity_status": (
+            "PASS" if len(runs) == len(CANONICAL_SEEDS) and not failures else "FAIL"
+        ),
+        "portfolio_experiment_status": (
+            "PASS" if len(runs) == len(CANONICAL_SEEDS)
+            and all(run["audit"]["experiment_status"] == "PASS" for run in runs)
+            else "PARTIAL" if any(run["audit"]["experiment_pass_topics"] for run in runs)
+            else "BLOCKED"
+        ),
         "failed_seeds": failures,
         "seed_audits": [run["audit"] for run in runs],
         "per_topic_test_metric_summary": summarize_metrics(runs),
