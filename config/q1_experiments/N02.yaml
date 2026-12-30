@@ -104,7 +104,14 @@ mathematical_model:
   state: "node temperatures T_i; thermal capacitances C_i; conductances G_ij; heat inputs Q_i; fan/airflow state u_f"
   equations: "C_i dT_i/dt = Q_i + Σ_j G_ij(T_j−T_i) − G_i,a(u_f)(T_i−T_a). Residual r_i(t)=T_i,measured(t)−T_i,predicted(t). Model order, parameters and identifiability must be justified; residuals are not GT."
   sensor_forward_model: "T_m,i=Q_T(T_i+b_i+ε_i), ambient T_a,m likewise; fan RPM/current and power are separately sampled with declared transfer, bias, quantisation, latency and dropout. Workload/heat input is known simulator input for synthetic GT, not a hidden inference feature."
-  parameter_sources_and_units: "TBD; distinguish assumed, analytic, literature, manufacturer and measured values"
+  parameter_sources_and_units: "Synthetic assumptions only; distinguish assumed, analytic, literature, manufacturer and measured values"
+  residual_model:
+    revision: "nominal_two_node_rc_healthy_reference_v1"
+    nominal_core_sink_thermal_resistance_k_per_w: 0.17
+    nominal_sink_air_thermal_resistance_k_per_w: 0.75
+    parameters_are_calibrated: false
+    residual_definition: "measured core/heatsink telemetry minus independently propagated nominal healthy two-node RC prediction under declared ambient/workload inputs"
+    residuals_are_ground_truth: false
 reproducibility:
   repository_commit: "TBD"
   environment_lock: "TBD"
