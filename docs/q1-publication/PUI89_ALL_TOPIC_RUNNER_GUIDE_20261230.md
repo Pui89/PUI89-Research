@@ -11,14 +11,14 @@ From the repository root:
 
 ```powershell
 $env:PYTHONPATH = "src"
-python scripts/run_all_topics.py --count 5000 --seed 8901 --out artifacts/research-run
+python scripts/run_all_topics.py --count 5000 --seed 8901 --workers 6 --out artifacts/research-run
 ```
 
 The run creates one JSONL dataset and manifest per topic, plus a portfolio summary. For topics allowed through the research gate, it trains an exploratory nearest-centroid baseline using standardized numeric inputs and one-hot categorical inputs. It writes the fitted centroid model and reports validation/test accuracy, macro-F1, confusion matrix, split counts, and UNKNOWN coverage.
 
 ## Parallel portfolio behavior
 
-The runner iterates through all 12 topics in one reproducible invocation. Dataset generation and structural/semantic audits are attempted for every topic. Training is fail-closed:
+The runner executes all 12 topics with bounded process-level CPU parallelism (`--workers`, default capped at 8; choose 1–12). Each worker writes to topic-specific files; result collection and summary serialization remain deterministic. Dataset generation and structural/semantic audits are attempted for every topic. Training is fail-closed:
 
 | Topic | Current branch implementation | Baseline policy |
 |---|---|---|
@@ -80,7 +80,7 @@ python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
 python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
 ```
 
-The current runner accepts one seed per invocation. A five-seed portfolio therefore requires five separately recorded invocations or a separately tested orchestration wrapper. Do not claim five-seed execution from one invocation. These commands are instructions, not evidence that they have already been executed.
+The current runner accepts one seed per invocation and parallelizes the 12 topics within that seed. The five-seed wrapper runs five seed invocations sequentially to bound aggregate CPU/RAM use. Do not claim five-seed execution from one invocation. These commands are instructions, not evidence that they have already been executed.
 
 **Evidence status:** documenting this policy does not change current branch execution status. Current-source tests and five-seed experiments remain NOT RUN until runtime outputs are captured and inspected.
 
