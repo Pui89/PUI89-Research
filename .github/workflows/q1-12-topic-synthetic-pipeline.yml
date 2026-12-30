@@ -1,4 +1,5 @@
 name: PUI89 All-12 Five-Seed Synthetic Integrity Pipeline
+# CI trigger marker for the current reviewed source snapshot; results remain synthetic-only.
 
 on:
   pull_request:
