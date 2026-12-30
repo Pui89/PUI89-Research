@@ -67,7 +67,7 @@ def _scenario(c,r,context=None):
   pet_motion=r.random()<.22; moving_curtain=r.random()<.18
   # Heater state and small sensor offsets are shared within an episode/site-device
   # group to make grouped holdouts meaningful rather than one-row pseudo-groups.
-  heater_active=context.get("heater_active",r.random()<.20)
+  heater_active=context["heater_active"] if "heater_active" in context else r.random()<.20
   motion_bias=float(context.get("motion_sensor_bias",0.0))
   thermal_bias=float(context.get("thermal_sensor_bias",0.0))
   motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
