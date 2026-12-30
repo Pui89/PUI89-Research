@@ -22,7 +22,7 @@ data:
   modalities:
     - Identity-free depth/range
     - PIR-like or environmental occupancy signals; simulator occupancy state is GT only.
-  generator_revision: "TBD"
+  generator_revision: "0.7.3"
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Simulator room geometry, anonymous agent presence/position, obstacle geometry and sensor state. Physical evaluation requires separate privacy-safe instrumented references."
@@ -39,7 +39,7 @@ data:
     privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
-  group_key: "room-layout identity × agent trajectory seed × sensor-placement configuration; no trajectory may cross splits."
+  group_key: "Current synthetic grouping: site_device_group_id (ten episodes per group) with nested episode_id (five records per episode). This does NOT yet represent held-out room-layout geometry, independent physical sites/devices, or agent-trajectory sequence OOD; those remain required before G3/G4."
   train_fraction: "TBD"
   validation_fraction: "TBD"
   test_fraction: "TBD"
