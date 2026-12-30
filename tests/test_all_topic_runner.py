@@ -36,7 +36,7 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertIn("H01", BLOCKED_TRAINING)
         self.assertIn("N02", BLOCKED_TRAINING)
         self.assertIn("M02", BLOCKED_TRAINING)
-        self.assertIn("non-overlap", BLOCKED_TRAINING["H01"])
+        self.assertIn("do not overlap by class", BLOCKED_TRAINING["H01"])
         self.assertIn("label-shuffle", BLOCKED_TRAINING["N02"])
 
     def test_n02_uses_degradation_state_not_residual_as_classification_target(self):
