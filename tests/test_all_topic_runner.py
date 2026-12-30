@@ -32,10 +32,14 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertIn(splits["r3"], {"train", "validation", "test"})
 
     def test_v02_is_eligible_after_coverage_redesign_but_shortcut_topics_fail_closed(self):
+        from scripts.run_all_topics import TRAINABLE
         self.assertNotIn("V02", BLOCKED_TRAINING)
         self.assertIn("H01", BLOCKED_TRAINING)
         self.assertIn("N02", BLOCKED_TRAINING)
         self.assertIn("M02", BLOCKED_TRAINING)
+        self.assertNotIn("H01", TRAINABLE)
+        self.assertNotIn("N02", TRAINABLE)
+        self.assertNotIn("M02", TRAINABLE)
         self.assertIn("do not overlap", BLOCKED_TRAINING["H01"])
         self.assertIn("label-shuffle", BLOCKED_TRAINING["N02"])
 
