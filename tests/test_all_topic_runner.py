@@ -56,6 +56,8 @@ class AllTopicRunnerTests(unittest.TestCase):
             self.assertNotIn("reference_yaw_rate_rad_s",x); self.assertNotIn("yaw_residual_rad_s",x)
             self.assertNotIn("yaw_residual_rad_s",gt.get("value") or {})
             self.assertIn("timestamped_imu_roll_rad",x); self.assertIn("timestamped_imu_roll_rate_rad_s",x)
+            self.assertNotIn("left_wheel_speed_mps",x); self.assertNotIn("right_wheel_speed_mps",x)
+            if gt["status"]=="KNOWN": self.assertIn("front_wheel_speed_mps",x)
             if gt["status"]=="KNOWN": self.assertIn(gt["value"]["stability_state"],{"stable","unstable"})
             else: self.assertIsNone(gt["value"])
 
