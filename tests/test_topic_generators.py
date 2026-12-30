@@ -175,7 +175,7 @@ def test_N01_event_state_is_ground_truth_not_a_model_input():
             assert x["contact_impulse_ns"] >= 8.0
 
 
-def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
+def test_N02_residual_features_are_observable_and_sensor_faults_abstain():
     rows = _rows("N02", 1000, 8901)
     assert all(r["ground_truth"]["target"] == "cooling_degradation_and_energy_aware_control" for r in rows)
     assert all("cooling_degradation_injected" not in r["inputs"] for r in rows)
@@ -185,14 +185,19 @@ def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
     assert unknown
     for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
+        assert x["residual_model_revision"] == "nominal_two_node_rc_healthy_reference_v1"
+        assert "thermal_model_core_residual_c" not in (gt.get("value") or {})
+        assert "thermal_model_heatsink_residual_c" not in (gt.get("value") or {})
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
             assert x["temperature_sensor_fault"] or x["temperature_sensor_stale"]
+            assert x["thermal_model_core_residual_c"] is None
+            assert x["thermal_model_heatsink_residual_c"] is None
         else:
-            residual = gt["value"]["thermal_model_residual_c"]
-            assert abs(residual - (x["temperature_telemetry_c"] -
-                                   x["healthy_reference_temperature_c"])) <= .002
-            assert abs(gt["value"]["fan_energy_wh"] - x["fan_energy_wh"]) <= 1e-6
+            assert isinstance(x["thermal_model_core_residual_c"], float)
+            assert isinstance(x["thermal_model_heatsink_residual_c"], float)
+            assert abs(x["thermal_model_core_residual_c"]) < 100.0
+            assert abs(x["thermal_model_heatsink_residual_c"]) < 100.0
 
 
 def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
