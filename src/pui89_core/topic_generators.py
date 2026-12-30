@@ -156,13 +156,13 @@ def _scenario(c,r):
   stratum=r.randrange(10)
   latent_hazard=r.uniform(.05,.42) if r.random()<.5 else r.uniform(.58,.95)
   quality={}; timestamps={}; estimates={}
+  usable_target=r.randrange(0,3) if stratum==6 else 0
   for index,name in enumerate(names):
    if stratum<=5:
     quality[name]=_r(r.uniform(.55,.99))
     timestamps[name]=_r(r.uniform(0,.18),4)
     estimates[name]=_r(max(0.0,min(1.0,latent_hazard+r.gauss(0,.025))),4)
    elif stratum==6:
-    usable_target=r.randrange(0,3)
     is_usable=index<usable_target
     quality[name]=_r(r.uniform(.55,.99) if is_usable else r.uniform(.05,.45))
     timestamps[name]=_r(r.uniform(0,.18) if is_usable else r.uniform(.22,.5),4)
