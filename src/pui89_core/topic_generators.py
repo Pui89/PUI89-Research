@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, math, random
 from typing import Any
-GENERATOR_VERSION="0.7.2"
+GENERATOR_VERSION="0.7.3"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -381,6 +381,10 @@ def validate_topic_records(rows):
   }
   if isinstance(row.get("inputs"),dict) and forbidden_by_topic.get(c,set()).intersection(row["inputs"]):
    errors.append(f"{p}:{c.lower()}_simulator_oracle_leakage")
+  if c=="H01":
+   for key in ("episode_id","site_device_group_id","site_id","device_id"):
+    if not isinstance(row.get(key),str) or not row[key]:
+     errors.append(f"{p}:h01_missing_group_metadata:{key}")
   if c=="N02" and isinstance(row.get("inputs"),dict):
    inputs=row["inputs"]
    forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected","degradation_severity",
@@ -391,10 +395,16 @@ def validate_topic_records(rows):
     errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
    if gt.get("status")=="KNOWN":
     value=gt.get("value") or {}
-    for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
+    for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c",
+                "thermal_model_core_residual_c","thermal_model_heatsink_residual_c",
+                "fan_rpm","fan_current_a","airflow_proxy"):
      if not isinstance(inputs.get(key),(int,float)): errors.append(f"{p}:n02_missing_observable:{key}")
+    if inputs.get("residual_model_revision")!="nominal_two_node_rc_healthy_reference_v1":
+     errors.append(f"{p}:n02_residual_model_revision_missing")
     if value.get("degradation_state") not in {"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}:
      errors.append(f"{p}:n02_invalid_degradation_state")
+   elif any(inputs.get(key) is not None for key in ("thermal_model_core_residual_c","thermal_model_heatsink_residual_c")):
+    errors.append(f"{p}:n02_unknown_residual_must_be_null")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
 def generate_topic_dataset(topic_code,count=100,seed=89):
