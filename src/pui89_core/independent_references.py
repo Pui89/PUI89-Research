@@ -734,15 +734,40 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             sensor_stale=inputs["temperature_sensor_stale"])
         predicted = result.get("degradation_detectable")
     elif topic_id == "V01":
+        # Compare noisy sensor observations only when their uncertainty interval
+        # lies wholly on one side of each latent-scene decision boundary.
         speed = max(float(inputs["ego_speed_measurement_mps"]), 0.1)
         distance = float(inputs["hazard_distance_measurement_m"])
-        result = v01_trajectory_water_hazard_reference(
+        depth_mm = float(inputs["water_depth_measurement_mm"])
+        friction = float(inputs["road_friction_estimate"])
+        sigma_distance = 0.25 + 0.02 * distance
+        sigma_speed = 0.15
+        ttc = distance / speed
+        sigma_ttc = math.sqrt((sigma_distance / speed) ** 2 +
+                              (distance * sigma_speed / (speed * speed)) ** 2)
+        ttc_state = ("hazard" if ttc < 3.0 - 2.0 * sigma_ttc else
+                     "clear" if ttc > 3.0 + 2.0 * sigma_ttc else "uncertain")
+        water_state = ("hazard" if depth_mm > 300.0 + 24.0 else
+                       "clear" if depth_mm < 300.0 - 24.0 else "uncertain")
+        friction_state = ("hazard" if friction < 0.25 - 0.05 else
+                          "clear" if friction > 0.25 + 0.05 else "uncertain")
+        base = v01_trajectory_water_hazard_reference(
             relative_position_m=[distance, 0.0], relative_velocity_mps=[-speed, 0.0],
-            water_depth_m=float(inputs["water_depth_measurement_mm"])/1000.0,
-            max_water_depth_m=0.3, warning_ttc_s=3.0,
-            usable_modalities=int(inputs["usable_modality_count"]),
-            friction_coefficient=float(inputs["road_friction_estimate"]), minimum_friction=0.25)
-        predicted = ("hazard" if result.get("hazard_supported") else "no_declared_hazard") if result.get("status") == "KNOWN" else None
+            water_depth_m=depth_mm/1000.0, max_water_depth_m=0.3,
+            warning_ttc_s=3.0, usable_modalities=int(inputs["usable_modality_count"]),
+            friction_coefficient=friction, minimum_friction=0.25)
+        definite_hazard = "hazard" in (ttc_state, water_state, friction_state)
+        all_clear = all(state == "clear" for state in (ttc_state, water_state, friction_state))
+        if base.get("status") != "KNOWN" or not (definite_hazard or all_clear):
+            result = {**base, "status": "UNKNOWN", "hazard_supported": None,
+                      "uncertainty_states": {"ttc": ttc_state, "water": water_state,
+                                             "friction": friction_state},
+                      "reason": "measurement_uncertainty_overlaps_decision_boundary"}
+            predicted = None
+        else:
+            result = {**base, "uncertainty_states": {"ttc": ttc_state, "water": water_state,
+                                                      "friction": friction_state}}
+            predicted = "hazard" if definite_hazard else "no_declared_hazard"
     elif topic_id == "V02":
         quality, ages, estimates = inputs["modality_quality"], inputs["sensor_timestamp_age_s"], inputs["normalized_hazard_estimates"]
         streams = {name: [{"timestamp_s": -float(ages[name]), "risk_score": float(estimates[name]),
@@ -752,13 +777,37 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             contradiction_range=0.2, risk_threshold=0.5)
         predicted = ("hazard" if result.get("risk_score", 0.0) >= 0.5 else "no_declared_hazard") if result.get("status") in {"RISK_SUPPORTED","NO_RISK_SUPPORTED"} else None
     elif topic_id == "M01":
-        result = m01_rider_view_hazard_reference(
-            water_depth_estimate_mm=inputs["rider_view_water_depth_estimate_mm"],
-            water_current_estimate_mps=inputs["water_current_estimate_mps"],
-            surface_visibility_estimate=inputs["surface_visibility_estimate"],
+        depth = float(inputs["rider_view_water_depth_estimate_mm"])
+        current = float(inputs["water_current_estimate_mps"])
+        visibility = float(inputs["surface_visibility_estimate"])
+        base = m01_rider_view_hazard_reference(
+            water_depth_estimate_mm=depth,
+            water_current_estimate_mps=current,
+            surface_visibility_estimate=visibility,
             camera_quality=inputs["camera_quality"],
             water_surface_reference_known=inputs["water_surface_reference_known"])
-        predicted = result.get("hazard_state")
+        sigma_depth = float(inputs.get("depth_measurement_noise_sigma_mm", 43.0))
+        # Generator declares 8 mm + (1-visibility)*35 mm depth noise,
+        # 0.08 m/s current noise and 0.04 visibility noise.
+        depth_state = ("hazard" if depth > 100.0 + 2.0*sigma_depth else
+                       "clear" if depth < 100.0 - 2.0*sigma_depth else "uncertain")
+        current_state = ("hazard" if current > 0.7 + 0.16 else
+                         "clear" if current < 0.7 - 0.16 else "uncertain")
+        visibility_state = ("hazard" if visibility < 0.25 - 0.08 else
+                            "clear" if visibility > 0.25 + 0.08 else "uncertain")
+        states = (depth_state, current_state, visibility_state)
+        definite_hazard = "hazard" in states
+        all_clear = all(state == "clear" for state in states)
+        if base.get("status") != "KNOWN" or not (definite_hazard or all_clear):
+            result = {**base, "status": "UNKNOWN", "hazard_state": None,
+                      "uncertainty_states": {"depth": depth_state, "current": current_state,
+                                             "visibility": visibility_state},
+                      "reason": "measurement_uncertainty_overlaps_decision_boundary"}
+            predicted = None
+        else:
+            result = {**base, "uncertainty_states": {"depth": depth_state, "current": current_state,
+                                                      "visibility": visibility_state}}
+            predicted = "hazard" if definite_hazard else "no_declared_hazard"
     elif topic_id == "M02":
         result = m02_yaw_residual_reference(speed_mps=inputs["speed_mps"],
             steering_fraction=inputs["steering_fraction"], friction_estimate=inputs["surface_friction_estimate"],
