@@ -86,3 +86,8 @@ Added `scripts/run_five_seed_portfolio.py` and `tests/test_five_seed_orchestrato
 ## 8. Bounded parallel five-seed execution update
 
 The five-seed wrapper now supports concurrent seed scheduling with `--seed-workers` and per-seed topic parallelism with `--topic-workers`. Defaults are derived from detected CPU count, cap per-seed topic workers at four, and keep the product of seed/topic workers within the detected CPU budget. Results are reordered to canonical seed order before aggregation, and each seed retains separate stdout/stderr logs and independent integrity validation. A unit test covers worker-budget bounds for 1, 2, 4, 8, 16, and 32 CPU cores. This is source implementation/read-back only; no current-source Python test or five-seed execution has been run.
+
+
+## CI verification request — 30 December 2026
+
+A pull-request synchronization was requested to invoke the existing `main`-branch CI workflow for the current PR revision. This workflow exercises the governance/configuration/dossier checks and the legacy `research_tools/run_q1_portfolio.py` pipeline; it does not, by itself, prove execution of `scripts/run_five_seed_portfolio.py` or the new all-topic runner. Record actual Actions run IDs and inspect logs/artifacts before assigning PASS.
