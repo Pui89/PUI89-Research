@@ -45,6 +45,14 @@ class IndependentReferenceRecordAdapterTests(unittest.TestCase):
         self.assertTrue(result["evaluable"])
 
 
+
+    def test_s02_signal_family_reference_separates_nominal_terrain_and_robot_sources(self):
+        records = generate_topic_records("S02", count=240, seed=20261230)
+        outcomes = [audit_synthetic_record("S02", row) for row in records
+                    if row["ground_truth"]["status"] == "KNOWN"]
+        self.assertGreater(len(outcomes), 180)
+        self.assertGreater(sum(row["agreement"] for row in outcomes) / len(outcomes), 0.98)
+
     def test_h02_known_flags_use_prethresholded_hazard_families(self):
         records = generate_topic_records("H02", count=100, seed=8901)
         known = [row for row in records if row["ground_truth"]["status"] == "KNOWN"]
