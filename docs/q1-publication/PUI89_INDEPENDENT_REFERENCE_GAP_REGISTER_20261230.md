@@ -101,3 +101,43 @@ C02 and S02 disagreements remain open for equation/threshold review; V02 has onl
 **Artifact:** [pui89-q1-full-fast-track-52769274275.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275/artifacts/18249286498) — 167 files, 68,784,460 bytes, SHA-256 `741acba31dcdcbd24b46da42c584eba8c43f09587b0333e0a22a296bf5630b68`, retained until 2027-01-29.
 
 The portfolio status remains `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY`. Physical references, calibration, physical/real-world validation, novelty, data-rights clearance, locked-test statistics and independent validation remain open. No deep-learning training or classical-baseline fitting was performed. All 12 Q1 readiness gates remain BLOCKED.
+
+## Final M01/V01 uncertainty-aware closeout — run 52775311816
+
+**Run:** [52775311816](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816) — all **4/4 workflow jobs SUCCESS**.  
+**Commit:** `20895f30d70306772afd83d359e6087972e1fa3d`.  
+**Python tests:** **450 passed + 46 subtests passed** in 34.57 seconds.  
+**Portfolio:** 6 products × 12 topics = 72 workstreams screened/planned; 12 primary + 60 adaptation lanes. Ten-seed execution completed with 1,200 records/topic/seed = **144,000 synthetic records**. The independent-reference audit used 12 workers and reported zero runtime errors.
+
+- Evaluable records: **111,476 / 144,000 (77.41%)**
+- Agreements: **111,476**
+- Disagreements: **0**
+- Agreement among evaluable records: **100.00%**
+- Audit evidence class: `SYNTHETIC_REFERENCE_CANDIDATE_CONSISTENCY_ONLY`
+
+| Topic | Evaluable / 12,000 | Agreement | Disagreement | Coverage |
+|---|---:|---:|---:|---:|
+| C01 | 10,853 | 10,853 | 0 | 90.44% |
+| C02 | 10,532 | 10,532 | 0 | 87.77% |
+| H01 | 12,000 | 12,000 | 0 | 100.00% |
+| H02 | 5,019 | 5,019 | 0 | 41.83% |
+| M01 | 7,422 | 7,422 | 0 | 61.85% |
+| M02 | 8,924 | 8,924 | 0 | 74.37% |
+| N01 | 12,000 | 12,000 | 0 | 100.00% |
+| N02 | 10,507 | 10,507 | 0 | 87.56% |
+| S01 | 11,510 | 11,510 | 0 | 95.92% |
+| S02 | 7,915 | 7,915 | 0 | 65.96% |
+| V01 | 7,607 | 7,607 | 0 | 63.39% |
+| V02 | 7,187 | 7,187 | 0 | 59.89% |
+
+### M01/V01 remediation outcome
+
+- Replaced the two-sigma decision margin with a **three-sigma uncertainty interval**, using the generator-declared measurement-noise model for depth, current, visibility, distance, speed, water depth and friction.
+- Any decision boundary overlapped by the three-sigma interval is treated as UNKNOWN; a definite hazard requires at least one channel unambiguously beyond its boundary, while a clear decision requires every required channel to be unambiguously clear.
+- M01: 7,422/12,000 evaluable (61.85%), 0 disagreements.
+- V01: 7,607/12,000 evaluable (63.39%), 0 disagreements.
+- This deliberately trades some coverage for lower false certainty. It is a synthetic consistency result, not calibrated confidence or real-world safety performance.
+
+**Artifact:** [pui89-q1-full-fast-track-52775311816.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816/artifacts/18251695569) — 167 files, 68,784,391 bytes, SHA-256 `375763bf1fcd6de1e402322fe10288c5781d0a0c24cb49e81160a97a429105eb`, expires 29 January 2027.
+
+**Scientific boundary:** independent physical reference availability remains 0/12; physical and real-world validation were NOT_PERFORMED; deep-learning training and classical baseline fitting were NOT_PERFORMED. Novelty, rights, locked-test statistics, independent physical GT and Q1 readiness remain BLOCKED. Zero synthetic disagreements do not establish physical accuracy, simulator fidelity, product safety or publication acceptance.
