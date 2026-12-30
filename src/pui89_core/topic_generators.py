@@ -82,8 +82,7 @@ def _scenario(c,r):
   return {"identity_features_required":False,"camera_in_private_zone":False,
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
    "pet_motion_confounder":pet_motion,"moving_curtain_confounder":moving_curtain,
-   "heater_confounder":heater_active,"motionless_occupant_case":motionless_occupant,
-   "thermal_occlusion_case":thermal_occlusion,"motion_sensor_fault":motion_fault,
+   "heater_confounder":heater_active,"motion_sensor_fault":motion_fault,
    "thermal_sensor_fault":thermal_fault,"sensitive_action_visible":bool(r.getrandbits(1)),
    "raw_identity_data_collected":False},
    {"target":"identity_free_occupancy_state","value":("occupied" if present else "unoccupied") if enough else None,
@@ -145,7 +144,7 @@ def _scenario(c,r):
    command=min(1.0,max(0.0,(core-38.0)/24.0))
    nominal_rpm=500.0+3500.0*command
    fan_rpm=max(0.0,min(4200.0,nominal_rpm*fan_efficiency+r.gauss(0,18.0)))
-   fan_current=.18+.00022*fan_rpm+(0.12 if degradation=="fan_efficiency_loss" else 0.0)
+   fan_current=.18+.00022*fan_rpm+r.gauss(0,.025)
    airflow=max(0.0,(fan_rpm/4200.0)*airflow_factor+r.gauss(0,.018))
    q_core_sink=(core-sink)/r_core_sink
    q_sink_air=(sink-ambient)*((1.0/r_sink_air)+2.2*airflow)
