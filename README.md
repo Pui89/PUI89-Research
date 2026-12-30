@@ -404,3 +404,13 @@ PUI89 now uses an extensible engineering-domain registry rather than a fixed 12D
 - [6 Products × 12 Topics × Variable-D Coverage Matrix](docs/engineering/PUI89_6_PRODUCT_12_TOPIC_VARIABLE_D_COVERAGE_MATRIX_2026-12-24.md)
 
 The earlier 12D standard remains a compatible subset. Canonical topic IDs, titles, automatic GT and exclusions remain governed by `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. This update is a documentation and work-planning change; it does not claim that engineering execution, simulation, training or validation has completed.
+
+## Latest 12-topic synthetic reference audit — 30 December 2026
+
+- [GitHub Actions run 52775311816](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816): 4/4 jobs SUCCESS; 450 tests + 46 subtests passed.
+- 72 workstreams screened/planned (12 primary + 60 adaptation); 10-seed execution completed: 144,000 synthetic records.
+- Independent-reference audit: 111,476 evaluable, 111,476 agreement, 0 disagreement, 0 runtime errors; 77.41% coverage.
+- M01/V01 use three-sigma uncertainty abstention; boundary-overlap cases remain UNKNOWN. M01 coverage 61.85%; V01 coverage 63.39%.
+- [Latest coverage register](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.md) and [machine-readable register](config/independent_reference_gaps.v1.json).
+
+**Evidence boundary:** synthetic software-consistency only. Physical/real-world validation, deep-learning training, and classical baseline fitting were NOT_PERFORMED. Novelty, rights, independent physical references, locked-test statistics and Q1 readiness remain BLOCKED.
