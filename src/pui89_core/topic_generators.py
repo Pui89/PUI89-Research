@@ -6,7 +6,7 @@ GENERATOR_VERSION="0.7.2"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
-def _scenario(c,r):
+def _scenario(c,r,context=None):
  if c=="C01":
   # Latent appearance parameters define simulator truth; model inputs are noisy
   # camera-derived observations. The exact score is never exposed to the model.
@@ -62,8 +62,14 @@ def _scenario(c,r):
   episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
   return episode["inputs"],episode["ground_truth"]
  if c=="H01":
+  context=context or {}
   present=bool(r.getrandbits(1))
-  pet_motion=r.random()<.22; moving_curtain=r.random()<.18; heater_active=r.random()<.20
+  pet_motion=r.random()<.22; moving_curtain=r.random()<.18
+  # Heater state and small sensor offsets are shared within an episode/site-device
+  # group to make grouped holdouts meaningful rather than one-row pseudo-groups.
+  heater_active=context.get("heater_active",r.random()<.20)
+  motion_bias=float(context.get("motion_sensor_bias",0.0))
+  thermal_bias=float(context.get("thermal_sensor_bias",0.0))
   motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
   motion_latent=r.uniform(.02,.48) if present else r.uniform(0,.38)
   if pet_motion: motion_latent+=r.uniform(.12,.38)
@@ -72,8 +78,8 @@ def _scenario(c,r):
   thermal_latent=r.uniform(.12,.72) if present else r.uniform(.08,.62)
   if heater_active: thermal_latent+=r.uniform(.08,.25)
   if thermal_occlusion: thermal_latent*=r.uniform(.35,.75)
-  motion=_r(max(0.0,min(1.0,motion_latent+r.gauss(0,.09))))
-  thermal=_r(max(0.0,min(1.0,thermal_latent+r.gauss(0,.10))))
+  motion=_r(max(0.0,min(1.0,motion_latent+motion_bias+r.gauss(0,.09))))
+  thermal=_r(max(0.0,min(1.0,thermal_latent+thermal_bias+r.gauss(0,.10))))
   door_event=r.random()<(.18 if present else .14)
   motion_fault=r.random()<.025; thermal_fault=r.random()<.025
   if motion_fault: motion=None
@@ -88,9 +94,11 @@ def _scenario(c,r):
     "status":"KNOWN" if enough else "UNKNOWN",
     "simulator_latent_truth_audit_only":{"occupancy_present":present,"pet_motion":pet_motion,
      "moving_curtain":moving_curtain,"heater_active":heater_active,
-     "motionless_occupant":motionless_occupant,"thermal_occlusion":thermal_occlusion},
-    "source":"synthetic_scene_occupancy_geometry_with_overlapping_noisy_identity_free_sensors_and_nuisance_agents",
-    "rule":"overlapping motion/thermal class distributions; nuisance states are audit-only and never model inputs; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
+     "motionless_occupant":motionless_occupant,"thermal_occlusion":thermal_occlusion,
+     "motion_sensor_bias_audit_only":_r(motion_bias,5),
+     "thermal_sensor_bias_audit_only":_r(thermal_bias,5)},
+    "source":"synthetic_grouped_episode_occupancy_geometry_with_identity_free_sensors_and_shared_site_device_confounders",
+    "rule":"overlapping motion/thermal class distributions; heater state and sensor biases are episode/group-shared audit-only confounders; nuisance states never model inputs; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
   )
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
@@ -302,10 +310,27 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  c=topic_code.upper()
  if c not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic code: {topic_code}")
  if not 1<=count<=100000: raise ValueError("count must be between 1 and 100000")
- rng=random.Random(seed); rows=[]
+ rng=random.Random(seed); rows=[]; h01_contexts={}
  for i in range(count):
-  inputs,gt=_scenario(c,rng)
-  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"scene_id":f"{c}-scene-{seed}-{i:06d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
+  context=None; group_fields={}
+  if c=="H01":
+   episode_index=i//5
+   site_device_index=episode_index//10
+   if episode_index not in h01_contexts:
+    h01_contexts[episode_index]={
+     "heater_active":rng.random()<.20,
+     "motion_sensor_bias":rng.uniform(-.025,.025),
+     "thermal_sensor_bias":rng.uniform(-.035,.035),
+    }
+   context=h01_contexts[episode_index]
+   group_fields={
+    "episode_id":f"H01-episode-{seed}-{episode_index:05d}",
+    "site_device_group_id":f"H01-site-device-{seed}-{site_device_index:04d}",
+    "site_id":f"H01-site-{seed}-{site_device_index:04d}",
+    "device_id":f"H01-device-{seed}-{site_device_index:04d}",
+   }
+  inputs,gt=_scenario(c,rng,context)
+  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"scene_id":f"{c}-scene-{seed}-{i:06d}",**group_fields,"sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
  return rows
 
 def canonical_jsonl(rows):
