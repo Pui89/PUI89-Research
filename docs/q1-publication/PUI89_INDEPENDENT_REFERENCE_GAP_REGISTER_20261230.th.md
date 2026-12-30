@@ -77,3 +77,40 @@
 | V02 | 313 | 305 | 8 | 97.44% |
 
 Artifact: [167 files](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814/artifacts/18226791904), SHA-256 `ffaa1e1766ab0144fca0cfa7dd9f51ff6cba8bcf850ec5e0621a6e2d10598566`.
+
+
+## ผล remediation รอบที่ 2 — Full Coverage Fast Track วันที่ 30 ธันวาคม 2026
+
+**GitHub Actions:** [Run 52769274275](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275) ผ่านครบทั้ง 4 workflow jobs; **446 tests passed + 46 subtests passed** รวมการวางแผน 72 workstreams, การสร้าง synthetic portfolio 10 seeds และ independent-reference audit แบบ 12 workers
+
+- 12 หัวข้อ × 10 seeds × 1,200 records = **144,000 synthetic records**
+- ประเมินเทียบได้ 113,328 records (coverage 78.70%)
+- Agreement 113,090; disagreement 238; ไม่มี runtime errors
+- Agreement ในกลุ่มที่ประเมินได้ **99.79%**
+- ตัวเลขนี้เป็น software-consistency diagnostic บนข้อมูลสังเคราะห์ ไม่ใช่ model accuracy, physical ground truth หรือผลใช้งานจริง
+
+| หัวข้อ | ประเมินได้ / 12,000 | Agreement | Disagreement | Agreement rate |
+|---|---:|---:|---:|---:|
+| C01 | 10,853 | 10,853 | 0 | 100.00% |
+| C02 | 10,532 | 10,532 | 0 | 100.00% |
+| H01 | 12,000 | 12,000 | 0 | 100.00% |
+| H02 | 5,019 | 5,019 | 0 | 100.00% |
+| M01 | 8,547 | 8,417 | 130 | 98.48% |
+| M02 | 8,924 | 8,924 | 0 | 100.00% |
+| N01 | 12,000 | 12,000 | 0 | 100.00% |
+| N02 | 10,507 | 10,507 | 0 | 100.00% |
+| S01 | 11,510 | 11,510 | 0 | 100.00% |
+| S02 | 7,915 | 7,915 | 0 | 100.00% |
+| V01 | 8,334 | 8,226 | 108 | 98.70% |
+| V02 | 7,187 | 7,187 | 0 | 100.00% |
+
+### ผลแก้ไขแยกตามหัวข้อ
+
+- **C02:** agreement ของ reprojection-validity เท่ากับ 100% ในกลุ่มที่ประเมินได้ ยกเลิกการใช้ binary threshold ระยะ 10 ซม. แบบตายตัว และแยกเก็บ 3D position error: median 0.0388 m, p90 0.1508 m, p95 0.2114 m, maximum 0.9525 m ทั้งหมดเป็นค่าจาก synthetic geometry ไม่ใช่ความแม่นยำที่วัดกับผลจริง
+- **S02:** เพิ่มการ fit gait harmonics, contact-triggered terrain response, actuator-imbalance frequency และ ramped friction-related gait component; agreement 7,915/7,915 records ที่ประเมินได้ ส่วน sensor-degraded 4,085 records ยังคงเป็น UNKNOWN
+- **V02:** เพิ่ม evaluable coverage จาก 313/12,000 (2.61%) เป็น 7,187/12,000 (59.89%) หรือประมาณ 22.96 เท่า โดยมี abstention scenarios สำหรับข้อมูลไม่พอ ข้อมูลเก่า คุณภาพต่ำ และสัญญาณขัดแย้ง สัดส่วนเหล่านี้เป็นสัดส่วนทดสอบ ไม่ใช่ความชุกในโลกจริง
+- **ยังมี disagreement:** M01 จำนวน 130 และ V01 จำนวน 108 records ต้องทบทวนสมการและ measurement noise ต่อไป
+
+**Artifact:** [pui89-q1-full-fast-track-52769274275.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275/artifacts/18249286498) — 167 files, 68,784,460 bytes, SHA-256 `741acba31dcdcbd24b46da42c584eba8c43f09587b0333e0a22a296bf5630b68`, เก็บถึง 29 มกราคม 2027
+
+สถานะ portfolio ยังคงเป็น `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY` ยังไม่มี physical reference, calibration, physical/real-world validation, novelty clearance, data-rights clearance หรือ independent validation ครบถ้วน ยังไม่ได้ฝึก Deep Learning หรือ fit classical baselines และ Q1 readiness ทั้ง 12 หัวข้อยัง BLOCKED
