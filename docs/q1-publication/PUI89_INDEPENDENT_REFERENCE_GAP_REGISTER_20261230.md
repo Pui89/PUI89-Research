@@ -1,39 +1,40 @@
-# PUI89 Independent-Reference Gap Register — 2026-12-30
+# PUI89 Independent-Reference Coverage Register — 2026-12-30
 
-**Status:** GAP OPEN — all 12 topics.  
-**Purpose:** Convert the source-level independent-GT audit into a machine-checkable, fail-closed control.  
-**Authority:** Canonical 12-topic registry.  
-**Interpretation:** A second implementation can check arithmetic or software consistency; it is not physical ground truth. Physical validation still requires independently calibrated instruments and controlled experiments.
+**Implementation status:** 12/12 analytical reference candidates implemented; CI verification pending.  
+**Physical reference status:** 0/12 available.  
+**Physical validation:** Not performed.  
+**Q1 readiness:** Blocked for all 12 topics.
 
-## Current gate state
+## Coverage map
 
-- Synthetic labels remain generator-derived.
-- Independent computational-reference implementations: 0/12 verified.
-- Independent physical references available: 0/12.
-- Physical validation performed: 0/12.
-- Q1 readiness: BLOCKED for all 12.
-- No human annotation, manual label correction, pseudo-labels, or model predictions as ground truth.
-- UNKNOWN/ABSTAIN is not a safe decision.
-
-The machine-readable ledger is `config/independent_reference_gaps.v1.json`; `tools/validate_independent_reference_gaps.py` rejects status promotion without an explicit source change and review. The validator checks status honesty and completeness only; it does not generate reference labels or prove scientific validity.
-
-## Topic-specific next evidence
-
-| Topic | Reference gap | Required next evidence |
+| Topic | Independent analytical candidate | Principal limiting-case test |
 |---|---|---|
-| C01 | Internal rule recomputation is only a candidate | Freeze an independently specified four-group observable appearance ontology; obtain calibrated, rights-cleared physical appearance measurements across objects and lighting. |
-| C02 | Separate reference source required | Generate analytic 3D scenes independently of the target-generation path; independently triangulate projected observations and later compare with traceable metrology. |
-| S01 | Internal rule recomputation is only a candidate | Implement a separate geometry/support-margin reference and analytical boundary tests; measure traction, contact and stability for a frozen robot/gait/payload envelope. |
-| S02 | Separate reference source required | Implement an independently derived dynamics/signal source model and controlled fault-injection fixtures; later compare against synchronized IMU, force and contact measurements. |
-| H01 | Separate reference source required | Create an isolated simulator scene-state occupancy oracle and a privacy threat-model suite for cross-session linkage and sensitive-attribute inference. |
-| H02 | Internal rule recomputation is only a candidate | Implement an independent hazard/sensor-response model and fault matrix; calibrate smoke, temperature, water and electrical references in safe laboratory conditions. |
-| N01 | Separate reference source required | Build an independently derived rigid-body/contact reference; later use an instrumented handling rig with synchronized event timing and contact-force measurements. |
-| N02 | Internal rule recomputation is only a candidate | Implement a separate thermal RC/energy-balance solver with analytic limiting cases; measure thermal parameters, fan curve, airflow and controlled degradation. |
-| V01 | Separate reference source required | Generate independent road/water geometry and sensor projections; later compare with surveyed road profiles and calibrated water-depth references. |
-| V02 | Internal rule recomputation is only a candidate | Implement a separate timestamp/fault/abstention oracle and hardware-in-loop timing fixtures; establish independent episode-level hazard references. |
-| M01 | Separate reference source required | Generate independent road/water surfaces and rider-camera geometry; later survey depth/current/road profile and calibrate camera pose. |
-| M02 | Internal rule recomputation is only a candidate | Implement a second two-wheel dynamics solver with analytic/property tests; validate parameters on an instrumented rig or controlled test track. |
+| C01 | Four-bin observable appearance score recomputation | Exact bin boundaries and UNKNOWN boundary band |
+| C02 | Calibrated multi-view pinhole-ray least-squares triangulation | Exact two-view reconstruction and degenerate baseline |
+| S01 | Robot-envelope thresholds plus convex support-polygon margin | COM inside/outside support polygon |
+| S02 | Least-squares gait-harmonic removal and contact-conditioned residual attribution | Pure nominal gait yields near-zero residual |
+| H01 | Identity-free room-polygon point-in-region occupancy oracle | Anonymous in-room/out-of-room point count |
+| H02 | Independent modality thresholds with sensor fault, freshness and minimum-evidence gate | Fresh sufficient evidence vs insufficient evidence |
+| N01 | Contact-force event segmentation and trapezoidal impulse integration | Constant-force impulse integral |
+| N02 | Exact first-order lumped thermal RC response | Closed-form step response and steady state |
+| V01 | Constant-relative-velocity time-to-collision plus water-depth gate | Analytic TTC |
+| V02 | Asynchronous nearest-timestamp alignment, freshness, health and contradiction abstention | Aligned agreement vs contradictory channels |
+| M01 | Calibrated ray intersection with road/water planes | Horizontal-plane depth and parallel-ray UNKNOWN |
+| M02 | Steady-state two-wheel lean and friction utilization | Straight-line zero-lean limit and sensor-fault UNKNOWN |
 
-## Release rule
+## Separation and limitations
 
-No topic may be promoted to independent-reference verified, physical-reference available, physically validated, novelty-cleared or Q1-ready by synthetic seed replication, a structural validator, a semantic audit or a second call to the same generator. Every promotion requires a versioned protocol, independent source, calibration/uncertainty, provenance/hash, frozen split, reproducible results and review appropriate to the claim.
+All implementations live in `src/pui89_core/independent_references.py`; they do not import `topic_generators.py`, generator helpers, model predictions or synthetic target functions. Their public function map is recorded in `config/independent_reference_gaps.v1.json`. Unit tests are in `tests/test_independent_reference_coverage.py`.
+
+These are independently coded analytical/computational candidates, not independent physical ground truth. Some are simplified models with declared assumptions: aligned pinhole camera axes for C02; declared robot envelope for S01; signal decomposition candidate for S02; simulator scene polygon for H01; fixed sensor thresholds for H02; force telemetry for N01; single-node RC for N02; constant velocity for V01; scalar risk streams for V02; co-registered planar surfaces for M01; steady-state point-mass dynamics for M02.
+
+Passing software tests can demonstrate implementation consistency and analytic limiting-case behavior only. It cannot establish simulator fidelity, calibration, sensor accuracy, physical safety, real-world performance, rights clearance, novelty, or publication readiness.
+
+## Required next gates
+
+1. Run the complete test suite and reference-specific tests in CI; retain immutable logs and commit identity.
+2. Independently review each equation, coordinate convention, units, numerical conditioning and uncertainty propagation.
+3. Validate C02/M01 geometry with traceable calibration targets; validate S01/M02 on instrumented fixtures; validate N01 with calibrated force/motion references; validate N02 with calibrated temperature probes, power and fan telemetry; validate S02 with synchronized IMU/joint/force measurements; validate H01/H02 with privacy-safe instrumented and controlled safe-test references; validate V01/V02 with surveyed road/water and timestamped vehicle sensor references; validate C01 with calibrated colour/texture targets and lawful object-family samples.
+4. Freeze independent protocols, splits, acceptance thresholds, uncertainty budgets and rights/provenance before confirmatory experiments.
+
+No topic is promoted to physically validated or Q1-ready by this implementation.

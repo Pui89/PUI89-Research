@@ -280,8 +280,10 @@ def h02_hazard_evidence_reference(
     for name, value in observations.items():
         if name not in thresholds:
             continue
-        age = _finite(sensor_age_ms.get(name, math.inf), f"{name}.age")
-        if not math.isfinite(age) or age < 0:
+        if name not in sensor_age_ms:
+            continue
+        age = _finite(sensor_age_ms[name], f"{name}.age")
+        if age < 0:
             continue
         if sensor_faults.get(name, False) or age > max_age:
             continue

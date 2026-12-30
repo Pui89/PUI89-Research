@@ -19,8 +19,10 @@ class IndependentReferenceGapRegisterTests(unittest.TestCase):
 
     def test_no_topic_is_promoted_to_independent_or_physical_validation(self):
         for row in self.data["topics"]:
-            self.assertEqual(row["independent_computational_reference_status"], "NOT_IMPLEMENTED")
+            self.assertIn(row["independent_computational_reference_status"], {"NOT_IMPLEMENTED", "IMPLEMENTED_CANDIDATE_PENDING_CI", "IMPLEMENTED_ANALYTICAL_CANDIDATE_TESTS_PASS"})
             self.assertEqual(row["independent_physical_reference_status"], "NOT_AVAILABLE")
+            self.assertEqual(row["independent_computational_reference_module"], "pui89_core.independent_references")
+            self.assertTrue(row["independent_computational_reference_function"])
             self.assertEqual(row["physical_validation_status"], "NOT_PERFORMED")
             self.assertEqual(row["q1_readiness"], "BLOCKED")
 

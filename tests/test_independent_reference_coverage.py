@@ -16,7 +16,7 @@ class IndependentReferenceCoverageTests(unittest.TestCase):
     def test_c01_bins_and_abstains_at_boundary(self):
         self.assertEqual(ref.c01_appearance_group_reference(0,0,0,0)["value"], "appearance_group_1")
         self.assertEqual(ref.c01_appearance_group_reference(359,1,1,1)["value"], "appearance_group_4")
-        self.assertEqual(ref.c01_appearance_group_reference(200,0.5,0.5,0.5)["status"], "UNKNOWN")
+        self.assertEqual(ref.c01_appearance_group_reference(0,1.0,1.0,0.5)["status"], "UNKNOWN")
 
     def test_c02_exact_two_view_triangulation(self):
         point=(0.2,0.1,4.0); fx=800; fy=800; cx=640; cy=360
