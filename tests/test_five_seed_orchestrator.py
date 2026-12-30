@@ -47,7 +47,7 @@ class FiveSeedOrchestratorTests(unittest.TestCase):
                     json.dumps({"sha256_jsonl": "0" * 64}), encoding="utf-8"
                 )
                 results[topic] = {
-                    "generated": 1, "known": 1, "unknown": 0,
+                    "generated": 100, "known": 100, "unknown": 0,
                     "dataset_sha256": digest,
                     "structural_validation": {"status": "PASS"},
                     "semantic_validation": {"status": "PASS"},
