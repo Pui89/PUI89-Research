@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, default_worker_budget, validate_seed_output
+from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, default_worker_budget, maximum_worker_budget, validate_seed_output
 
 
 class FiveSeedOrchestratorTests(unittest.TestCase):
@@ -18,6 +18,17 @@ class FiveSeedOrchestratorTests(unittest.TestCase):
                 self.assertGreaterEqual(topic_workers, 1)
                 self.assertLessEqual(topic_workers, 4)
                 self.assertLessEqual(seed_workers * topic_workers, cpu_count)
+
+    def test_worker_budget_caps_nested_fanout_for_16_logical_cpus(self):
+        self.assertEqual(maximum_worker_budget(16), 8)
+        seed_workers, topic_workers = default_worker_budget(16)
+        self.assertEqual(seed_workers * topic_workers, 8)
+
+    def test_worker_budget_is_at_least_one_on_small_hosts(self):
+        for cpu_count in (0, 1):
+            with self.subTest(cpu_count=cpu_count):
+                self.assertEqual(maximum_worker_budget(cpu_count), 1)
+                self.assertEqual(default_worker_budget(cpu_count), (1, 1))
 
     def test_seed_output_hash_and_topic_contract(self):
         with tempfile.TemporaryDirectory() as tmp:
