@@ -249,7 +249,7 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 การเปลี่ยนแปลงไฟล์วิจัย, configuration, เอกสาร Q1 ทั้งหมด และ workflow จะถูกตรวจสอบด้วย GitHub Actions ตาม path filter ที่ขยายแล้ว
 
 
-- [ทะเบียนความครอบคลุมภาษาไทย](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.th.md) · [English](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.md) — computational reference candidates ทั้ง 12 หัวข้อ พร้อม analytical tests และขอบเขตที่ยังไม่ผ่าน physical validation
+- [ทะเบียนความครอบคลุมภาษาไทย](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.th.md) · [English](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.md) — ผลรอบ 144,000 synthetic records: evaluable 113,328, agreement 113,090, disagreement 238 (99.79% ในกลุ่มที่ประเมินได้); เป็น software-consistency diagnostic ไม่ใช่ผลทดสอบทางกายภาพ
 
 ## ทะเบียนช่องว่างหลักและตัวติดตามการดำเนินงาน
 
