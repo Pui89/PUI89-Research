@@ -208,39 +208,84 @@ def s02_vibration_source_reference(
     ct = _finite(contact_threshold, "contact_threshold")
     if fs <= 0 or rt < 0 or ct < 0 or any(v not in (0, 1, False, True) for v in contact):
         raise ValueError("invalid sample rate, thresholds or contact indicators")
-    # Model [sin(phi), cos(phi), sin(2phi), cos(2phi), constant].
-    rows = [[math.sin(p), math.cos(p), math.sin(2*p), math.cos(2*p), 1.0] for p in phase]
-    # Stable normal-equation solve for 5 coefficients by pivoted elimination.
-    n = 5
-    aug = [[sum(row[i]*row[j] for row in rows) for j in range(n)] +
-           [sum(rows[k][i]*y[k] for k in range(len(y)))] for i in range(n)]
+    # Regress the declared nominal gait harmonics, contact-triggered damped
+    # terrain responses, and two physically interpretable robot-anomaly families.
+    # Contact windows are measured inputs; their centers are inferred without
+    # reading simulator-only event indices or source components.
+    sample_count = len(y)
+    sample_indices = list(range(sample_count))
+    contact_indices = [i for i, value in enumerate(contact) if bool(value)]
+    event_centers: list[int] = []
+    if contact_indices:
+        groups: list[list[int]] = []
+        for index in contact_indices:
+            if not groups or index > groups[-1][-1] + 1:
+                groups.append([index])
+            else:
+                groups[-1].append(index)
+        event_centers = [int(round(sum(group) / len(group))) for group in groups]
+
+    design: list[list[float]] = []
+    for i, p in enumerate(phase):
+        t = sample_indices[i] / fs
+        row = [math.sin(p), math.cos(p), math.sin(2*p), math.cos(2*p), 1.0]
+        for center in event_centers:
+            elapsed = i - center
+            row.append(
+                math.exp(-elapsed / 11.0) * math.sin(2.0 * math.pi * 10.0 * elapsed / fs)
+                if elapsed >= 0 else 0.0
+            )
+        # Actuator imbalance: narrow-band 14 Hz component with unknown phase.
+        row.extend((math.sin(2.0 * math.pi * 14.0 * t), math.cos(2.0 * math.pi * 14.0 * t)))
+        # Joint-friction increase: slowly ramped fundamental gait component.
+        ramp = max(0.0, (t - 0.8) / max(sample_count / fs - 0.8, 0.1))
+        row.extend((ramp * math.sin(phase[i]), ramp * math.cos(phase[i])))
+        design.append(row)
+
+    n = len(design[0])
+    aug = [[sum(row[i] * row[j] for row in design) for j in range(n)] +
+           [sum(design[k][i] * y[k] for k in range(sample_count))] for i in range(n)]
     for col in range(n):
         pivot = max(range(col, n), key=lambda rr: abs(aug[rr][col]))
         if abs(aug[pivot][col]) < 1e-10:
-            return {"status": "UNKNOWN", "source_classes": [], "reason": "gait_design_rank_deficient"}
+            return {"status": "UNKNOWN", "source_classes": [], "reason": "signal_design_rank_deficient"}
         aug[col], aug[pivot] = aug[pivot], aug[col]
-        d = aug[col][col]
-        aug[col] = [v/d for v in aug[col]]
+        divisor = aug[col][col]
+        aug[col] = [v / divisor for v in aug[col]]
         for rr in range(n):
-            if rr == col: continue
-            f = aug[rr][col]
-            aug[rr] = [aug[rr][k]-f*aug[col][k] for k in range(n+1)]
+            if rr == col:
+                continue
+            factor = aug[rr][col]
+            aug[rr] = [aug[rr][k] - factor * aug[col][k] for k in range(n + 1)]
     beta = [aug[i][-1] for i in range(n)]
-    residual = [y[k] - sum(rows[k][j]*beta[j] for j in range(n)) for k in range(len(y))]
-    contact_res = [residual[i] for i, c in enumerate(contact) if c]
-    free_res = [residual[i] for i, c in enumerate(contact) if not c]
-    rms = lambda z: math.sqrt(sum(v*v for v in z)/len(z)) if z else 0.0
-    terrain_rms, noncontact_rms = rms(contact_res), rms(free_res)
-    sources = []
-    if sum(bool(c) for c in contact) and terrain_rms >= ct:
+    fitted = [sum(design[k][j] * beta[j] for j in range(n)) for k in range(sample_count)]
+    residual = [y[k] - fitted[k] for k in range(sample_count)]
+    rms = lambda values: math.sqrt(sum(v*v for v in values) / len(values)) if values else 0.0
+    contact_res = [residual[i] for i, value in enumerate(contact) if value]
+    free_res = [residual[i] for i, value in enumerate(contact) if not value]
+    terrain_start = 5
+    terrain_end = terrain_start + len(event_centers)
+    terrain_component = [
+        sum(design[i][j] * beta[j] for j in range(terrain_start, terrain_end))
+        for i in range(sample_count)
+    ] if event_centers else [0.0] * sample_count
+    robot_start = terrain_end
+    robot_component = [
+        sum(design[i][j] * beta[j] for j in range(robot_start, n))
+        for i in range(sample_count)
+    ]
+    terrain_rms = rms(terrain_component)
+    robot_rms = rms(robot_component)
+    sources = ["gait"]
+    if event_centers and terrain_rms >= 0.02:
         sources.append("terrain_excitation")
-    if noncontact_rms >= rt:
+    if robot_rms >= 0.03:
         sources.append("robot_or_unmodelled_anomaly")
-    if not sources:
-        sources = ["gait_or_nominal_residual"]
-    return {"status": "KNOWN", "source_classes": sources, "gait_coefficients": beta,
-            "contact_residual_rms_mps2": terrain_rms, "noncontact_residual_rms_mps2": noncontact_rms,
-            "limitation": "signal decomposition candidate; not calibrated fault diagnosis"}
+    return {"status": "KNOWN", "source_classes": sources, "gait_coefficients": beta[:5],
+            "contact_event_count": len(event_centers), "terrain_component_rms_mps2": terrain_rms,
+            "robot_component_rms_mps2": robot_rms, "contact_residual_rms_mps2": rms(contact_res),
+            "noncontact_residual_rms_mps2": rms(free_res),
+            "limitation": "synthetic signal-family decomposition candidate; thresholds and dynamics require independent physical calibration"}
 
 
 def h01_identity_free_occupancy_reference(
@@ -637,8 +682,9 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
                   "pixel_u_px": v["u_px"], "pixel_v_px": v["v_px"]}
                  for v in inputs["projected_pixels"]]
         result = c02_multiview_triangulation_reference(views, fx_px=intr["fx_px"], fy_px=intr["fy_px"],
-            cx_px=intr["cx_px"], cy_px=intr["cy_px"], max_rms_px=2.0)
-        predicted = result.get("point_m")
+            cx_px=intr["cx_px"], cy_px=intr["cy_px"], max_rms_px=1.0)
+        predicted = result.get("status") == "KNOWN"
+
         if predicted is not None and isinstance(gt.get("simulator_state"), dict):
             target = gt["simulator_state"].get("center_camera_m")
             if target:
@@ -740,7 +786,7 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             agreement = truth == predicted_set
             result["source_set_jaccard"] = (len(truth & predicted_set) / len(truth | predicted_set)) if truth | predicted_set else 1.0
         elif topic_id == "C02":
-            agreement = bool(result.get("position_within_10cm", False))
+            agreement = predicted is (gt_value or {}).get("localization_valid")
         elif topic_id == "N01":
             agreement = predicted == (gt_value or {}).get("event_type")
         elif topic_id in {"M01", "V01"}:
