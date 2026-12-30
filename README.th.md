@@ -271,3 +271,13 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 ## รายงานตรวจสอบความปลอดภัยระยะที่ 2
 
 [รายงานตรวจสอบความปลอดภัย PUI89 ระยะที่ 2](docs/security/PUI89_PHASE2_STATIC_SECURITY_AUDIT_20261220.th.md) — ตรวจสอบ workflow และมาตรการจาก source โดยไม่รัน Actions
+
+## ผล audit synthetic reference ทั้ง 12 หัวข้อล่าสุด — 30 ธันวาคม 2026
+
+- [GitHub Actions Run 52775311816](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816): ผ่าน 4/4 jobs; 450 tests + 46 subtests ผ่าน
+- คัดกรอง/วางแผน 72 workstreams (12 primary + 60 adaptation); รัน synthetic 10 seeds ครบ **144,000 records**
+- Independent-reference audit: ประเมินได้ 111,476, agreement 111,476, disagreement 0, runtime errors 0; coverage 77.41%
+- M01/V01 ใช้ three-sigma uncertainty abstention; กรณีช่วง uncertainty ทับ threshold ให้เป็น UNKNOWN; coverage M01 61.85%, V01 63.39%
+- [Coverage register](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.th.md) และ [machine-readable register](config/independent_reference_gaps.v1.json)
+
+**ขอบเขตหลักฐาน:** เป็นเพียง synthetic software-consistency เท่านั้น ยังไม่ได้ทำ physical/real-world validation, Deep Learning training หรือ classical baseline fitting; novelty, rights, independent physical references, locked-test statistics และ Q1 readiness ยังคง BLOCKED
