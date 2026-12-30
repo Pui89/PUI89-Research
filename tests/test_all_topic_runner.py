@@ -24,7 +24,7 @@ class AllTopicRunnerTests(unittest.TestCase):
     def test_records_from_same_scene_never_cross_splits(self):
         rows = [
             {"record_id": "r1", "scene_id": "scene-a"},
-            {"record_id": "r2", "scene_id": "session-a"},
+            {"record_id": "r2", "scene_id": "scene-a"},
             {"record_id": "r3", "scene_id": "scene-b"},
         ]
         splits = assign_group_splits(rows, 89)
