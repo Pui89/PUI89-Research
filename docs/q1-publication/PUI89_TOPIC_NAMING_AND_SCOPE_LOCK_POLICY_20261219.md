@@ -62,3 +62,8 @@ The active methods are in [PUI89 Canonical 12-Topic Research Protocols v1.1](PUI
 ## 6. Status and evidence integrity
 
 Naming consistency does not establish scientific novelty or implementation. Keep Proposed, Discovered, Screened, Approved, Implemented, Trained, Tested and Validated as separate evidence stages. N02 remains Novelty HOLD until claim-level literature and patent review supports a defensible distinction.
+
+
+## 7. Founder-approved coconut manuscript workstream amendment (30 December 2026)
+
+The Founder-approved scope amendment at papers/coconut_synthetic_three_paper_portfolio/FOUNDER_APPROVED_SCOPE_AMENDMENT_20261230.md authorizes three coordinated coconut manuscripts while preserving six products and twelve canonical topic IDs. C01 anchors Paper 01; C02 anchors Paper 02 and its subordinate C02-R reachability study; C02-S is a system-level safety/recovery study integrating C02/C02-R outputs, not a new topic ID. Each output requires its own evidence. Localization accuracy cannot be used as reachability or safety evidence. The amendment does not authorize claims of novelty, implementation, training, testing, physical validation, or certification.
