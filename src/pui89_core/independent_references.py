@@ -786,7 +786,7 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             surface_visibility_estimate=visibility,
             camera_quality=inputs["camera_quality"],
             water_surface_reference_known=inputs["water_surface_reference_known"])
-        sigma_depth = float(inputs.get("depth_measurement_noise_sigma_mm", 43.0))
+        sigma_depth = float(inputs.get("depth_measurement_noise_sigma_mm", 8.0 + (1.0 - visibility) * 35.0))
         # Generator declares 8 mm + (1-visibility)*35 mm depth noise,
         # 0.08 m/s current noise and 0.04 visibility noise.
         depth_state = ("hazard" if depth > 100.0 + 2.0*sigma_depth else
