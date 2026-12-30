@@ -31,6 +31,16 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(splits["r1"], splits["r2"])
         self.assertIn(splits["r3"], {"train", "validation", "test"})
 
+    def test_records_from_same_episode_never_cross_splits(self):
+        rows = [
+            {"record_id": "r1", "scene_id": "scene-a", "episode_id": "episode-a"},
+            {"record_id": "r2", "scene_id": "scene-b", "episode_id": "episode-a"},
+            {"record_id": "r3", "scene_id": "scene-c", "episode_id": "episode-b"},
+        ]
+        splits = assign_group_splits(rows, 89)
+        self.assertEqual(splits["r1"], splits["r2"])
+        self.assertIn(splits["r3"], {"train", "validation", "test"})
+
     def test_v02_is_eligible_after_coverage_redesign_but_shortcut_topics_fail_closed(self):
         from scripts.run_all_topics import TRAINABLE
         self.assertNotIn("V02", BLOCKED_TRAINING)
@@ -42,6 +52,7 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertNotIn("M02", TRAINABLE)
         self.assertIn("overlapping sensor ranges", BLOCKED_TRAINING["H01"])
         self.assertIn("class-conditional observability", BLOCKED_TRAINING["N02"])
+        self.assertIn("residual-based title/protocol", BLOCKED_TRAINING["N02"])
 
     def test_current_scientific_blockers_remain_explicit_and_fail_closed(self):
         from scripts.run_all_topics import TRAINABLE
