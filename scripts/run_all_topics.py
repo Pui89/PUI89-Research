@@ -94,7 +94,7 @@ def assign_group_splits(rows: list[dict[str, Any]], seed: int) -> dict[str, str]
     record_splits: dict[str, str] = {}
     for row in rows:
         record_id = str(row["record_id"])
-        group_id = str(row.get("sequence_id") or record_id)
+        group_id = str(row.get("scene_id") or record_id)
         group_splits.setdefault(group_id, split_name(group_id, seed))
         record_splits[record_id] = group_splits[group_id]
     return record_splits
@@ -271,8 +271,8 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         "validation": score(model, val_rows, topic),
         "test": score(model, test_rows, topic),
         "split_counts": {"train": len(train_rows), "validation": len(val_rows), "test": len(test_rows)},
-        "split_method": "sha256_sequence_id_group_70_15_15",
-        "warning": "Synthetic sequence-group split; generated sequence IDs may be one-record groups and this is not scene/object/site/route/device holdout or independent physical validation.",
+        "split_method": "sha256_independent_scene_id_group_70_15_15",
+        "warning": "Synthetic independent-scene holdout: each generated record is one independently sampled scene with a unique scene_id. This is not a multi-frame sequence, site/route/device holdout, distribution-shift test, or independent physical validation.",
     }
     if topic == "C02":
         result["holdout"]["test"]["geometry_regression"] = evaluate_c02_geometry(test_rows)
