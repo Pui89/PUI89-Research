@@ -170,3 +170,19 @@ The run's own Q1 status remains `NOT_READY_UNTIL_NOVELTY_RIGHTS_INDEPENDENT_GT_L
 - Artifact: [pui89-q1-full-fast-track-52716530814.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52716530814/artifacts/18226791904), 167 files, 68,664,127 bytes, SHA-256 `ffaa1e1766ab0144fca0cfa7dd9f51ff6cba8bcf850ec5e0621a6e2d10598566`, retention to 2027-01-29.
 
 The candidate-reference cross-check is a synthetic software-consistency audit only. It does not establish physical GT, calibration, simulator fidelity, sim-to-real, safety, rights clearance, novelty or Q1 readiness. Deep-learning training and classical baseline fitting were not performed; physical and real-world validation were not performed. All 12 Q1 readiness gates remain BLOCKED.
+
+
+## Full-coverage remediation closeout — run 52769274275
+
+- Branch: `q1-12-topic-implementation-sprint-2026-12-29`; source commit: `b298984011380bba0b3db829f514607c66524b9c`.
+- CI: governance PASS; dossier/config validators PASS; **446 tests + 46 subtests PASS**; 4/4 workflow jobs SUCCESS.
+- 72 workstreams screened; 12 primary + 60 adaptation lanes. Screening is not 72 executed experiments.
+- 10 seeds × 12 topics × 1,200 records = 144,000 synthetic records; 12-worker reference audit; zero runtime errors.
+- 113,328 evaluable; 113,090 agreement; 238 disagreement; 78.70% coverage and 99.79% agreement on evaluable records.
+- C02: changed binary agreement to the declared reprojection-validity gate; 100% validity agreement. Continuous 3D position error median 0.0388 m, p90 0.1508 m, p95 0.2114 m, max 0.9525 m on this synthetic corpus.
+- S02: added contact-triggered terrain response and robot anomaly signal-family terms; 7,915/7,915 evaluable agreements. Fault-degraded signals remain UNKNOWN.
+- V02: stratified synthetic evidence/abstention scenarios; coverage 7,187/12,000 (59.89%) vs previous 313/12,000 (2.61%), about 22.96×. Scenario proportions are not field prevalence.
+- Remaining disagreements: M01 130, V01 108. No disagreements are hidden or promoted to PASS.
+- Artifact: [run 52769274275](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275/artifacts/18249286498), 167 files, 68,784,460 bytes, ZIP SHA-256 `741acba31dcdcbd24b46da42c584eba8c43f09587b0333e0a22a296bf5630b68`.
+
+Evidence boundary: all results are synthetic software-consistency diagnostics. Physical ground truth, simulator fidelity, sensor calibration, sim-to-real, safety, rights clearance, novelty and Q1 readiness are not established. Physical and real-world validation were NOT_PERFORMED; deep-learning training and classical baseline fitting were NOT_PERFORMED. All 12 Q1 gates remain BLOCKED.
