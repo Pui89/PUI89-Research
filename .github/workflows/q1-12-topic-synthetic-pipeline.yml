@@ -69,7 +69,7 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
 
-      - name: Run full 72-workstream fast-track and 12-topic synthetic generation audit
+      - name: Run parallel 72-workstream plan/screen and 12-topic synthetic generation audit
         env:
           PYTHONPATH: src
         run: |
@@ -81,11 +81,11 @@ jobs:
             --workstream-workers 72 \
             --timeout 1800
 
-      - name: Upload full fast-track evidence bundle
+      - name: Upload fast-track plan, screen and synthetic pipeline evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pui89-full-72-workstream-fast-track
+          name: pui89-72-workstream-plan-screen-and-12-topic-synthetic-pipeline
           path: ${{ runner.temp }}/pui89_full_fast_track/
           if-no-files-found: warn
           retention-days: 14
