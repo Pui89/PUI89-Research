@@ -1,12 +1,13 @@
-# PUI89 Coconut Research — Three Public Paper Drafts
+# PUI89 Coconut Research — Three Public Manuscripts
 
-This is the entry point for the three-paper synthetic-only coconut research portfolio.
+**Status:** Expanded synthetic-only manuscript protocols; empirical results are not yet available.
 
-**Status:** Public research drafts; not journal-submission-ready. Experiments, results, statistical analyses, and independent validation are not yet verified.
+- [Portfolio overview and shared research-integrity rules](papers/coconut_synthetic_three_paper_portfolio/README.md)
+- [Founder-approved scope amendment — 30 December 2026](papers/coconut_synthetic_three_paper_portfolio/FOUNDER_APPROVED_SCOPE_AMENDMENT_20261230.md)
+- [Paper 01 — external appearance classification (C01)](papers/coconut_synthetic_three_paper_portfolio/paper-01-external-appearance/MANUSCRIPT_DRAFT.md)
+- [Paper 02 — 3D localization and robotic reachability (C02/C02-R)](papers/coconut_synthetic_three_paper_portfolio/paper-02-3d-localization-reachability/MANUSCRIPT_DRAFT.md)
+- [Paper 03 — safety-aware harvesting and fault recovery (C02-S)](papers/coconut_synthetic_three_paper_portfolio/paper-03-safety-fault-recovery/MANUSCRIPT_DRAFT.md)
 
-- [Portfolio overview and research-integrity rules](papers/coconut_synthetic_three_paper_portfolio/README.md)
-- [Paper 01 — Coconut external appearance classification](papers/coconut_synthetic_three_paper_portfolio/paper-01-external-appearance/MANUSCRIPT_DRAFT.md)
-- [Paper 02 — Coconut-bunch 3D localization and robotic reachability](papers/coconut_synthetic_three_paper_portfolio/paper-02-3d-localization-reachability/MANUSCRIPT_DRAFT.md)
-- [Paper 03 — Safety-aware robotic harvesting and fault recovery](papers/coconut_synthetic_three_paper_portfolio/paper-03-safety-fault-recovery/MANUSCRIPT_DRAFT.md)
+The three manuscripts preserve the canonical six-product/twelve-topic invariant. C02-R and C02-S are subordinate work packages, not new topic IDs. Synthetic-only ground truth must be deterministic and traceable. No human annotation, manual label correction or pseudo-labeling is used in the proposed core method.
 
-All three studies use a synthetic-only research direction with deterministic simulator-grounded labels. No human annotation, manual label correction, or pseudo-labeling is part of the proposed core method. The manuscripts do not claim field trials, physical validation, safety certification, journal submission, acceptance, or publication.
+**Important:** These are not completed empirical papers or journal submissions. No experiment result, citation, novelty clearance, physical validation or safety certification is asserted without evidence.
