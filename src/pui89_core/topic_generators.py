@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random
 from typing import Any
-GENERATOR_VERSION="0.7.0"
+GENERATOR_VERSION="0.7.1"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -79,7 +79,8 @@ def _scenario(c,r):
   if motion_fault: motion=None
   if thermal_fault: thermal=None
   enough=not (motion_fault and thermal_fault)
-  return {"identity_features_required":False,"camera_in_private_zone":False,
+  return (
+   {"identity_features_required":False,"camera_in_private_zone":False,
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
    "pet_motion_confounder":pet_motion,"moving_curtain_confounder":moving_curtain,
    "heater_confounder":heater_active,"motion_sensor_fault":motion_fault,
@@ -89,6 +90,7 @@ def _scenario(c,r):
     "status":"KNOWN" if enough else "UNKNOWN",
     "source":"synthetic_scene_occupancy_geometry_with_overlapping_noisy_identity_free_sensors_and_nuisance_agents",
     "rule":"overlapping motion/thermal class distributions with pet, curtain, heater, motionless-occupant and thermal-occlusion confounders; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
+  )
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
   names=("water","smoke","temperature","electrical","humidity")
@@ -230,7 +232,8 @@ def _scenario(c,r):
    samples.append((imu_roll,imu_roll_rate,imu_yaw,left,right,contact))
   imu_roll,imu_roll_rate,imu_yaw,left,right,contact=samples[-1]
   wheel_valid=fault!="wheel_speed_dropout"; enough=wheel_valid
-  return {"timestamped_imu_roll_rad":_r(imu_roll,5),"timestamped_imu_roll_rate_rad_s":_r(imu_roll_rate,5),
+  return (
+   {"timestamped_imu_roll_rad":_r(imu_roll,5),"timestamped_imu_roll_rate_rad_s":_r(imu_roll_rate,5),
    "timestamped_imu_yaw_rate_rad_s":_r(imu_yaw,5),"left_wheel_speed_mps":_r(left,4) if wheel_valid else None,
    "right_wheel_speed_mps":_r(right,4) if wheel_valid else None,"steering_angle_rad":_r(steering,5),
    "vehicle_speed_mps":_r(speed,4),"surface_friction_estimate":_r(mu_est,4),"contact_load_n":_r(contact,3),
@@ -242,6 +245,7 @@ def _scenario(c,r):
     "status":"KNOWN" if enough else "UNKNOWN",
     "source":"latent_discrete_time_two_wheel_roll_yaw_contact_dynamics_with_injected_sensor_faults",
     "rule":"stability GT from hidden roll angle/rate trajectory thresholds; inputs are noisy timestamped IMU, wheel speeds, steering and contact observations; no reference yaw or algebraic yaw-residual target; simulation-only not a vehicle safety model"}
+  )
  raise ValueError(f"unsupported topic: {c}")
 
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
