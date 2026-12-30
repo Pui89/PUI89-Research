@@ -14,14 +14,14 @@ class FiveSeedOrchestratorTests(unittest.TestCase):
             root = Path(tmp)
             results = {}
             for topic in EXPECTED_TOPICS:
-                payload = ('{"topic":"' + topic + '"}\n').encode()
+                payload = (('{"topic":"' + topic + '"}\n').encode()) * 100
                 digest = hashlib.sha256(payload).hexdigest()
                 (root / f"{topic}.jsonl").write_bytes(payload)
                 (root / f"{topic}.manifest.json").write_text(
                     json.dumps({"sha256_jsonl": digest}), encoding="utf-8"
                 )
                 results[topic] = {
-                    "generated": 1, "known": 1, "unknown": 0,
+                    "generated": 100, "known": 100, "unknown": 0,
                     "dataset_sha256": digest,
                     "structural_validation": {"status": "PASS"},
                     "semantic_validation": {"status": "PASS"},
