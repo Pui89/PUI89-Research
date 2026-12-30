@@ -258,3 +258,29 @@ Physical validation remains **NOT DONE**; novelty/legal clearance remains **NOT 
 - H01 remains blocked because unique scene-per-record IDs do not establish episode/site/device group holdouts; add genuine multi-record episodes and confounder-stratified OOD/negative-control evaluation before training.
 - M02 remains blocked because the simplified roll-moment generator has no independent parameter calibration, independent dynamics review, or physical validation.
 - Physical validation: **NOT DONE**. Novelty/legal clearance: **NOT ESTABLISHED**. Q1 readiness: **HOLD**.
+
+
+## 15. Source remediation and full-pipeline defect audit — 31 December 2026
+
+This section supersedes earlier statements in sections 13–14 where those statements describe H01 as one-row scenes only or N02 as having no residual input features.
+
+### Changes implemented on the PR branch (source edits; tests not yet executed)
+- **Generator revision:** `0.7.3`.
+- **H01 grouped synthetic design:** five records per episode; ten episodes per site-device group; shared site/device sensor-bias confounders; episode-shared heater state. Group IDs, site IDs and device IDs are metadata, not model inputs. The semantic validator now checks episode consistency and site-device group identity/confounder consistency.
+- **H01 split isolation:** the all-topic runner now prioritizes `site_device_group_id` over `episode_id` when assigning group splits, so episodes from the same synthetic site-device group remain in one split. This is a synthetic grouping improvement only; independent real-site/device OOD and negative-control evidence are still absent.
+- **N02 residual features:** added a fixed nominal healthy two-node RC predictor (synthetic assumptions: core-to-sink resistance 0.17 K/W; sink-to-air resistance 0.75 K/W). Core and heatsink measured-minus-predicted residuals are explicit observable model inputs, not ground-truth fields. The residual model revision is recorded. Faulted or stale temperature telemetry yields UNKNOWN and null residuals. These parameters are not manufacturer values and are not calibrated.
+- **N02 remaining scope gap:** the full residual detector benchmark, frozen threshold/EWMA/CUSUM comparisons, energy-aware fan/load controller, workload/ambient and parameter-shift OOD, negative controls, sensitivity/ablation, statistical evaluation and external thermal calibration are not complete. N02 remains BLOCKED.
+- **M02 test correction:** updated a stale test that expected removed `imu_valid` and yaw-residual fields; the current model contract uses timestamped IMU roll/yaw observations and front/rear wheel observations. This does not validate physical dynamics.
+- **Critical full-pipeline defect found and fixed:** `research_tools/generate_audit_12topic_dataset.py` previously indexed `row["sequence_id"]`, but the current generator emitted scene/group IDs and no `sequence_id`. This would fail the generation stage before the Fast Track could finish. The pipeline now derives the group key from `site_device_group_id`, then `episode_id`, then `scene_id`, writes the compatibility `sequence_id`, and applies group-disjoint split assignment. Pipeline version is 1.1.0; split policy is `site_device_episode_group_hash_70_15_15_v2`.
+- Added/updated contract tests for N02 residual observability, H01 episode/site-device grouping, site-device split precedence, all-12 artifact generation/split isolation, and the corrected M02 contract.
+
+### Current execution and CI status
+- These source and test changes are committed on the PR branch, but **no Python test suite has been executed against this latest HEAD** in the available environment.
+- Latest-head Actions lookup still returns no run. The branch's workflow file includes the full Fast Track extension, but the current `main` workflow definition does not contain that extension. The connected GitHub operations do not expose workflow dispatch, and integration-created branch commits have not triggered a new run. Therefore neither the new workflow step nor the new tests are verified.
+- Run #51 remains a historical SUCCESS for its exact earlier snapshot only; it does not validate generator v0.7.3, the new H01 grouping, N02 residual features, the group-aware artifact split fix, or the current full workflow.
+
+### Current scientific disposition
+- **H01 BLOCKED:** grouped synthetic episodes now exist; still needs confounder-stratified OOD, group/site/device holdout analysis and explicit negative-control evaluation.
+- **N02 BLOCKED:** residual features are implemented; full residual detector benchmark and energy-aware controller remain missing, as do OOD/negative-control/statistical and external calibration evidence.
+- **M02 BLOCKED:** simplified uncalibrated roll simulator still needs independent dynamics review, sensor-fault/negative controls, episode-disjoint robustness and physical validation.
+- Physical validation: **NOT DONE**. Novelty/legal clearance: **NOT ESTABLISHED**. Q1 submission readiness: **HOLD**.
