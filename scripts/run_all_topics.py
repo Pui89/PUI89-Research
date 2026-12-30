@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import math
 import random
@@ -292,17 +294,27 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=8901)
+    parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1),
+                        help="parallel topic workers (1-12; default capped at 8)")
     parser.add_argument("--out", type=Path, default=Path("artifacts/research-run"))
     args = parser.parse_args()
     if not 100 <= args.count <= 100000:
         parser.error("--count must be between 100 and 100000")
+    if not 1 <= args.workers <= len(TOPICS):
+        parser.error(f"--workers must be between 1 and {len(TOPICS)}")
     args.out.mkdir(parents=True, exist_ok=True)
     results = {}
-    for topic in TOPICS:
-        try:
-            results[topic] = run_topic(topic, args, args.out)
-        except Exception as exc:
-            results[topic] = {"topic": topic, "status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}
+    # Each topic writes to distinct filenames, so process-level parallelism is safe.
+    # Keep a bounded worker count to avoid oversubscribing free/local CPU resources.
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futures = {pool.submit(run_topic, topic, args, args.out): topic for topic in TOPICS}
+        for future in as_completed(futures):
+            topic = futures[future]
+            try:
+                results[topic] = future.result()
+            except Exception as exc:
+                results[topic] = {"topic": topic, "status": "ERROR",
+                                  "error": f"{type(exc).__name__}: {exc}"}
     summary = {
         "run_id": f"pui89-all-topics-{args.seed}-{args.count}",
         "seed": args.seed,
