@@ -45,5 +45,15 @@ class IndependentReferenceRecordAdapterTests(unittest.TestCase):
         self.assertTrue(result["evaluable"])
 
 
+    def test_h02_known_flags_use_prethresholded_hazard_families(self):
+        records = generate_topic_records("H02", count=100, seed=8901)
+        known = [row for row in records if row["ground_truth"]["status"] == "KNOWN"]
+        self.assertTrue(known)
+        for row in known:
+            result = audit_synthetic_record("H02", row)
+            self.assertTrue(result["evaluable"])
+            self.assertTrue(result["agreement"])
+
+
 if __name__ == "__main__":
     unittest.main()

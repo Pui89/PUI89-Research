@@ -660,14 +660,14 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             result = s02_vibration_source_reference(inputs["measured_base_vertical_acceleration_mps2"],
                 inputs["gait_phase_rad"], inputs["foot_contact_indicator"],
                 sample_rate_hz=float(record.get("sample_rate_hz", 100.0)),
-                residual_threshold_mps2=0.05, contact_threshold=0.05)
+                residual_threshold_mps2=0.04, contact_threshold=0.08)
         predicted = result.get("source_classes")
     elif topic_id == "H01":
         result = h01_identity_free_sensor_reference(inputs["motion_energy_index"],
             inputs["thermal_presence_index"], inputs.get("door_event", False))
         predicted = result.get("occupancy_state")
     elif topic_id == "H02":
-        flags = {k: float(bool(v)) for k, v in inputs["observed_hazard_flags"].items()}
+        flags = {k: bool(v) for k, v in inputs["observed_hazard_flags"].items()}
         result = h02_hazard_evidence_reference(flags, inputs["sensor_fault"], inputs["sensor_age_ms"],
             max_age_ms=1000.0, minimum_usable_modalities=3)
         predicted = {"HAZARD_SUPPORTED": "hazard_supported",
