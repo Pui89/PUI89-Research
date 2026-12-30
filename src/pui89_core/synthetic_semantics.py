@@ -311,7 +311,7 @@ def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if episode_id in h01_episode_groups and h01_episode_groups[episode_id] != episode_signature:
                 errors.append(f"row_{index}:H01_episode_group_or_shared_confounder_inconsistent")
             h01_episode_groups[episode_id] = episode_signature
-            site_device_signature = (row.get("site_id"), row.get("device_id"))
+            site_device_signature = (row.get("site_id"), row.get("device_id"),\n                                     audit.get("motion_sensor_bias_audit_only"),\n                                     audit.get("thermal_sensor_bias_audit_only"))
             if group_id in h01_site_device_groups and h01_site_device_groups[group_id] != site_device_signature:
                 errors.append(f"row_{index}:H01_site_device_group_identity_inconsistent")
             h01_site_device_groups[group_id] = site_device_signature
