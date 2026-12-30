@@ -33,9 +33,9 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # C01/S01 now use noisy observations and audit-only latent truth on this branch;
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
-    "H01": "Synthetic occupancy channels are trivially separable: motion and thermal input ranges do not overlap by class; perfect holdout scores are a simulator-shortcut warning. Redesign nuisance/confounder and sensor-overlap scenarios before training.",
-    "N02": "Independent label-shuffle negative control performed on the five-seed artifact scored higher than the real-label baseline; fan-efficiency and airflow degradation are not observably separated in the current simplified thermal generator.",
-    "M02": "Anomaly residual label is directly computable from exposed yaw/reference inputs; dynamics are simplified.",
+    "H01": "Generator now includes overlapping sensor ranges and nuisance cases; remain blocked until independent negative-control, confounder-stratified, and grouped OOD audits pass.",
+    "N02": "Generator now uses separate core/heatsink nodes and distinct fan RPM/current/airflow responses; remain blocked until class-conditional observability, negative controls, parameter sensitivity, and external thermal calibration are independently verified.",
+    "M02": "Generator now uses latent roll/yaw/contact dynamics and removes exposed yaw-reference residual; remain blocked until stability labels, dynamics, sensor faults, and negative controls pass independent physical-model review.",
 }
 LABEL_PATHS = {
     "C02": ("localization_valid",),
