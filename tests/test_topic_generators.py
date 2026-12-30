@@ -52,6 +52,15 @@ def test_unknown_values_are_null_and_mixed_topic_data_is_rejected():
     assert validate_topic_records(mixed)["status"] == "FAIL"
 
 
+
+def test_duplicate_scene_id_is_rejected_to_prevent_group_identity_collisions():
+    rows = _rows("V01", 2, 1234)
+    rows[1]["scene_id"] = rows[0]["scene_id"]
+    result = validate_topic_records(rows)
+    assert result["status"] == "FAIL"
+    assert any("duplicate_scene_id" in error for error in result["errors"])
+
+
 def test_policy_validator_rejects_pseudo_and_model_labels():
     row = copy.deepcopy(_rows("C01", 1)[0])
     row["ground_truth"]["pseudo_label"] = True
