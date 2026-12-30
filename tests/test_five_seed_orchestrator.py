@@ -5,10 +5,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, validate_seed_output
+from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, default_worker_budget, validate_seed_output
 
 
 class FiveSeedOrchestratorTests(unittest.TestCase):
+    def test_default_worker_budget_never_exceeds_detected_cpu_count(self):
+        for cpu_count in (1, 2, 4, 8, 16, 32):
+            with self.subTest(cpu_count=cpu_count):
+                seed_workers, topic_workers = default_worker_budget(cpu_count)
+                self.assertGreaterEqual(seed_workers, 1)
+                self.assertLessEqual(seed_workers, 5)
+                self.assertGreaterEqual(topic_workers, 1)
+                self.assertLessEqual(topic_workers, 4)
+                self.assertLessEqual(seed_workers * topic_workers, cpu_count)
+
     def test_seed_output_hash_and_topic_contract(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
