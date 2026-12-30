@@ -1,4 +1,4 @@
-name: PUI89 All-Topic CPU Baselines
+name: PUI89 Five-Seed CPU Evidence
 
 # Expensive portfolio generation is intentionally manual-dispatch only.
 # GPT/local CPU preflight must be attempted first; use Actions only when needed.
@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: pui89-all-topic-cpu-baselines-${{ github.ref }}
+  group: pui89-five-seed-cpu-evidence-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  synthetic-baselines:
-    name: Generate and audit all 12 topics; fit eligible CPU baselines
+  five-seed-cpu-evidence:
+    name: Contract tests and audited five-seed CPU portfolio
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -31,18 +31,21 @@ jobs:
       - name: Test baseline runner helpers
         run: python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
 
-      - name: Test five-seed orchestration and hash gates\n        run: python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v\n\n      - name: Test all-topic generator and ground-truth contracts
+      - name: Test five-seed orchestration and hash gates
+        run: python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v
+
+      - name: Test all-topic generator and ground-truth contracts
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
 
-      - name: Generate and audit all 12 topics; train eligible classical baselines
+      - name: Generate and audit five-seed all-topic portfolio
         env:
           PYTHONPATH: src
         run: |
           python scripts/run_five_seed_portfolio.py --count 1200 --out "$RUNNER_TEMP/pui89_five_seed_portfolio"
 
-      - name: Upload reproducible synthetic baseline evidence
+      - name: Upload reproducible five-seed evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
