@@ -101,3 +101,8 @@ A pull-request synchronization was requested to invoke the existing `main`-branc
 - Added contract coverage for all-12 artifact generation, H01 group integrity/split isolation, N02 residual feature and UNKNOWN handling, and M02 current sensor schema.
 - **Execution status:** source changes are committed but not executed by Python or GitHub Actions on the latest HEAD. Run #51 is historical and does not validate these changes. The main-branch workflow does not yet contain the new full Fast Track step; branch workflow dispatch is unavailable through the connected GitHub operations.
 - **Disposition remains HOLD:** H01 OOD/negative controls, N02 residual benchmark/controller/calibration, M02 independent dynamics review/physical validation, legal/novelty clearance and Q1 readiness are still open.
+
+
+## 10. Final latest-HEAD audit — 31 December 2026
+
+Latest branch HEAD: `8c1dcc8be729ae377c9213945b1bf766cb4ab651`; comparison `main`: 189 ahead / 82 behind; diverged; PR #446 remains Draft/Open/Unmerged and mergeable=false. No Actions run or Python test result exists for this latest source snapshot. The main-branch workflow does not yet include the branch's extended Full Fast Track step, and the connected GitHub tools cannot dispatch it. H01 room-layout/count OOD and negative controls remain blocked; N02 residual baselines/controller/calibration remain blocked; M02 independent dynamics review and physical validation remain blocked. Novelty/legal clearance is not established; Q1 remains HOLD.
