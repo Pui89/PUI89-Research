@@ -51,6 +51,10 @@ def validate_seed_output(out_dir: Path, seed: int, count: int) -> dict:
             raise RuntimeError(f"seed {seed} {topic}: dataset or manifest missing")
         actual = sha256_file(data_path)
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        with data_path.open("rb") as stream:
+            actual_records = sum(1 for line in stream if line.strip())
+        if actual_records != count:
+            raise RuntimeError(f"seed {seed} {topic}: JSONL record count mismatch")
         if actual != manifest.get("sha256_jsonl") or actual != item.get("dataset_sha256"):
             raise RuntimeError(f"seed {seed} {topic}: SHA-256 mismatch")
         topic_audits[topic] = {
