@@ -31,5 +31,19 @@ class IndependentReferenceRecordAdapterTests(unittest.TestCase):
         self.assertEqual(m02_result["reference_status"], "UNKNOWN")
 
 
+    def test_known_n01_event_is_compared_to_event_type_field(self):
+        records = generate_topic_records("N01", count=32, seed=8901)
+        outcomes = [audit_synthetic_record("N01", row) for row in records]
+        self.assertTrue(all(row["evaluable"] for row in outcomes))
+        self.assertGreater(sum(row["agreement"] for row in outcomes), 24)
+
+    def test_v02_known_evidence_is_not_misreported_as_unknown(self):
+        row = generate_topic_records("V02", count=200, seed=8901)
+        known = next(x for x in row if x["ground_truth"]["status"] == "KNOWN")
+        result = audit_synthetic_record("V02", known)
+        self.assertEqual(result["reference_status"], "KNOWN")
+        self.assertTrue(result["evaluable"])
+
+
 if __name__ == "__main__":
     unittest.main()

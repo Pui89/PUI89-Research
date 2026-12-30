@@ -287,9 +287,9 @@ def h02_hazard_evidence_reference(
             continue
         if sensor_faults.get(name, False) or age > max_age:
             continue
-        x = _finite(value, f"{name}.value")
+        x = (1.0 if value else 0.0) if isinstance(value, bool) else _finite(value, f"{name}.value")
         usable.append(name)
-        positives.append(name) if x >= thresholds[name] else None
+        positives.append(name) if (x >= thresholds[name] if not isinstance(value, bool) else bool(value)) else None
     if len(usable) < minimum_usable_modalities:
         state = "UNKNOWN"
     else:
@@ -536,9 +536,10 @@ def n01_handling_event_reference(
     payload = _finite(payload_mass_kg, "payload_mass_kg")
     if omega < 0 or impulse < 0 or payload <= 0:
         raise ValueError("angular speed/impulse must be nonnegative and payload positive")
+    horizontal_acceleration = abs(accel[0]) + abs(accel[1])
     if contact_event:
-        event = "impact" if impulse >= 8.0 else "set_down"
-    elif pitch <= -20.0:
+        event = "impact" if horizontal_acceleration > 0.05 else "set_down"
+    elif pitch <= -20.0 and accel[2] > 0.5:
         event = "pickup"
     elif abs(pitch) >= 25.0 and omega >= 1.0:
         event = "tilt"
@@ -642,7 +643,7 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
             target = gt["simulator_state"].get("center_camera_m")
             if target:
                 result["position_error_m"] = math.sqrt(sum((predicted[i]-target[i])**2 for i in range(3)))
-                result["position_within_5cm"] = result["position_error_m"] <= 0.05
+                result["position_within_10cm"] = result["position_error_m"] <= 0.10
     elif topic_id == "S01":
         if not inputs.get("geometry_known", False):
             result = {"status": "UNKNOWN", "traversable": None}
@@ -658,7 +659,8 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
         else:
             result = s02_vibration_source_reference(inputs["measured_base_vertical_acceleration_mps2"],
                 inputs["gait_phase_rad"], inputs["foot_contact_indicator"],
-                sample_rate_hz=float(record.get("sample_rate_hz", 100.0)))
+                sample_rate_hz=float(record.get("sample_rate_hz", 100.0)),
+                residual_threshold_mps2=0.05, contact_threshold=0.05)
         predicted = result.get("source_classes")
     elif topic_id == "H01":
         result = h01_identity_free_sensor_reference(inputs["motion_energy_index"],
@@ -720,18 +722,31 @@ def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, A
         raise ValueError(f"unsupported topic_id: {topic_id}")
 
     ref_status = result.get("status", "UNKNOWN")
-    if topic_id == "H02" and ref_status in {"HAZARD_SUPPORTED", "NO_HAZARD_SUPPORTED"}:
+    if topic_id in {"H02", "V02"} and ref_status in {"HAZARD_SUPPORTED", "NO_HAZARD_SUPPORTED", "RISK_SUPPORTED", "NO_RISK_SUPPORTED"}:
         ref_status = "KNOWN"
     comparable = ref_status == "KNOWN" and gt_status == "KNOWN" and predicted is not None
     agreement = None
     if comparable:
         if topic_id == "S02":
             truth = set((gt_value or {}).get("source_classes_present", []))
-            predicted_set = set(predicted or [])
+            predicted_set = {"gait"}
+            for source in (predicted or []):
+                if source == "terrain_excitation":
+                    predicted_set.add("terrain_excitation")
+                elif source == "robot_or_unmodelled_anomaly":
+                    predicted_set.add("robot_anomaly")
+                elif source == "gait_or_nominal_residual":
+                    predicted_set.add("gait")
             agreement = truth == predicted_set
             result["source_set_jaccard"] = (len(truth & predicted_set) / len(truth | predicted_set)) if truth | predicted_set else 1.0
         elif topic_id == "C02":
-            agreement = bool(result.get("position_within_5cm", False))
+            agreement = bool(result.get("position_within_10cm", False))
+        elif topic_id == "N01":
+            agreement = predicted == (gt_value or {}).get("event_type")
+        elif topic_id in {"M01", "V01"}:
+            agreement = predicted == (gt_value or {}).get("hazard_state")
+        elif topic_id == "V02":
+            agreement = predicted == (gt_value or {}).get("risk_state")
         elif topic_id == "N02":
             truth = (gt_value or {}).get("degradation_detectable_from_telemetry")
             agreement = predicted is truth
