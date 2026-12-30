@@ -168,7 +168,7 @@ def _scenario(c,r):
    "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
    "temperature_sensor_stale":stale,"simulation_step_s":dt,"simulation_steps":steps,
    "measurement_model":"two_node_core_heatsink_rc;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
-  gt={"target":"cooling_degradation_state",
+  gt={"target":"cooling_degradation_and_energy_aware_control",
    "value":{"degradation_state":degradation} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
    "source":"two_node_synthetic_thermal_rc_with_independent_fan_actuator_and_airflow_fault_injection",
