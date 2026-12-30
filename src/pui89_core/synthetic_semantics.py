@@ -155,10 +155,16 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("H01_motion_fault_observation_mismatch")
         if x.get("thermal_sensor_fault") != (x.get("thermal_presence_index") is None):
             errors.append("H01_thermal_fault_observation_mismatch")
-        for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder"):
-            if not isinstance(x.get(key),bool): errors.append("H01_required_nuisance_scenario_missing")
+        nuisance_truth = gt.get("simulator_latent_truth_audit_only", {})
+        for key in ("pet_motion","moving_curtain","heater_active","motionless_occupant","thermal_occlusion"):
+            if not isinstance(nuisance_truth.get(key),bool):
+                errors.append("H01_required_nuisance_truth_missing")
+        if any(key in x for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder",
+                                    "motionless_occupant_case","thermal_occlusion_case")):
+            errors.append("H01_simulator_nuisance_oracle_exposed")
         for key in ("motion_energy_index","thermal_presence_index"):
-            if x.get(key) is not None and not 0.0 <= x[key] <= 1.0: errors.append("H01_sensor_observation_out_of_range")
+            if x.get(key) is not None and not 0.0 <= x[key] <= 1.0:
+                errors.append("H01_sensor_observation_out_of_range")
 
     elif code == "H02":
         names = ("water", "smoke", "temperature", "electrical", "humidity")
@@ -230,17 +236,44 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("M01_visibility_noise_scale_out_of_range")
 
     elif code == "M02":
-        if not x.get("wheel_speed_valid") and gt["status"] != "UNKNOWN":
+        wheel_valid = x.get("wheel_speed_valid") is True
+        if not wheel_valid and gt["status"] != "UNKNOWN":
             errors.append("M02_missing_wheel_speed_must_abstain")
-        if "reference_yaw_rate_rad_s" in x or "yaw_residual_rad_s" in x:
-            errors.append("M02_direct_yaw_residual_oracle_exposed")
+        if wheel_valid and (not isinstance(x.get("front_wheel_speed_mps"),(int,float))
+                            or not isinstance(x.get("rear_wheel_speed_mps"),(int,float))):
+            errors.append("M02_front_rear_wheel_observations_missing")
+        if not wheel_valid and (x.get("front_wheel_speed_mps") is not None
+                                or x.get("rear_wheel_speed_mps") is not None):
+            errors.append("M02_dropped_wheel_observation_must_be_null")
+        if any(key in x for key in ("reference_yaw_rate_rad_s","yaw_residual_rad_s","sensor_quality",
+                                    "left_wheel_speed_mps","right_wheel_speed_mps")):
+            errors.append("M02_reference_or_wrong_axle_oracle_exposed")
+        for key in ("imu_sample_timestamp_s","front_wheel_sample_timestamp_s",
+                    "rear_wheel_sample_timestamp_s","sample_period_s"):
+            if not isinstance(x.get(key),(int,float)):
+                errors.append("M02_sensor_timestamp_missing")
+        if isinstance(x.get("imu_sample_timestamp_s"),(int,float)):
+            for key in ("front_wheel_sample_timestamp_s","rear_wheel_sample_timestamp_s"):
+                if isinstance(x.get(key),(int,float)) and abs(x[key]-x["imu_sample_timestamp_s"]) > .02:
+                    errors.append("M02_sensor_timestamp_skew_exceeds_contract")
         if gt["status"] == "KNOWN":
             value=gt.get("value") or {}
             if value.get("stability_state") not in {"stable","unstable"}:
                 errors.append("M02_stability_state_invalid")
-            for key in ("timestamped_imu_roll_rad","timestamped_imu_roll_rate_rad_s","timestamped_imu_yaw_rate_rad_s","left_wheel_speed_mps","right_wheel_speed_mps","steering_angle_rad","contact_load_n"):
-                if not isinstance(x.get(key),(int,float)): errors.append("M02_missing_dynamic_observation")
-            if value.get("roll_angle_peak_rad") is None: errors.append("M02_missing_latent_roll_trajectory_metric")
+            for key in ("timestamped_imu_roll_rad","timestamped_imu_roll_rate_rad_s",
+                        "timestamped_imu_yaw_rate_rad_s","steering_angle_rad","vehicle_speed_mps",
+                        "surface_friction_estimate","contact_load_n"):
+                if not isinstance(x.get(key),(int,float)):
+                    errors.append("M02_missing_dynamic_observation")
+            if value.get("roll_angle_peak_rad") is None or value.get("roll_rate_peak_rad_s") is None:
+                errors.append("M02_missing_latent_roll_trajectory_metric")
+            if value.get("fault_injected") not in {"none","imu_bias","wheel_speed_dropout","friction_mismatch"}:
+                errors.append("M02_fault_state_invalid")
+            audit=gt.get("simulator_latent_truth_audit_only",{})
+            for key in ("mass_kg","track_width_m","com_height_m","roll_inertia_kg_m2","wheelbase_m",
+                        "speed_mps","surface_friction","steering_angle_rad"):
+                if not isinstance(audit.get(key),(int,float)):
+                    errors.append("M02_latent_physics_audit_missing")
     return errors
 
 def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
