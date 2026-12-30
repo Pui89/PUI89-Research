@@ -186,3 +186,14 @@ The candidate-reference cross-check is a synthetic software-consistency audit on
 - Artifact: [run 52769274275](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275/artifacts/18249286498), 167 files, 68,784,460 bytes, ZIP SHA-256 `741acba31dcdcbd24b46da42c584eba8c43f09587b0333e0a22a296bf5630b68`.
 
 Evidence boundary: all results are synthetic software-consistency diagnostics. Physical ground truth, simulator fidelity, sensor calibration, sim-to-real, safety, rights clearance, novelty and Q1 readiness are not established. Physical and real-world validation were NOT_PERFORMED; deep-learning training and classical baseline fitting were NOT_PERFORMED. All 12 Q1 gates remain BLOCKED.
+
+## Uncertainty-aware M01/V01 remediation — implementation committed, validation pending
+
+**Implementation commits:** `872ac3d0ebfe543bce1011daed1813a9ea3d13eb` (reference adapter) and `0dc7440fe7aad5a6df682979215ea3b0e2930f32` (regression tests).
+
+- M01 now abstains when the two-sigma measurement interval for depth, current, or visibility overlaps its declared hazard boundary. A definite hazard remains supported if any channel is unambiguously beyond its boundary; a no-hazard result requires all channels to be unambiguously clear.
+- V01 now propagates the declared distance and speed noise into TTC uncertainty and applies two-sigma decision margins to TTC, water depth, and friction. It abstains when the combined evidence cannot establish either a definite hazard or a definite clear state.
+- Added four regression cases covering M01/V01 threshold-band abstention and definite-hazard decisions.
+- No prior audit metrics have been overwritten. The previous M01/V01 disagreement counts remain the last verified audit results until the updated full ten-seed audit is run.
+- **Validation status: PENDING.** The GitHub connector did not expose a workflow-dispatch action; no workflow run is associated with commit `0dc7440fe7aad5a6df682979215ea3b0e2930f32` at the time of this update. Do not treat this implementation as tested or as a reduction in disagreement until CI and the full 12-topic × 10-seed audit complete.
+- Scientific boundary unchanged: synthetic candidate consistency only; no physical/real-world validation or Q1 readiness claim.
