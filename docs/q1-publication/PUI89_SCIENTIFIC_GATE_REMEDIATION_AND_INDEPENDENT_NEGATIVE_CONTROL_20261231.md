@@ -122,3 +122,32 @@ The downloaded Run #34 artifact was independently audited after upload:
 - Total records: 72,000; audit errors: **0**.
 
 Run #34 verifies the fail-closed code change and artifact generation. It does not mean the three blocked topics have been scientifically fixed. The portfolio remains **PARTIAL** by design, and physical validation remains **NOT DONE**.
+
+
+## 9. M02 defect disposition and regression closure
+
+**Disposition: BLOCKED / NOT TRAINABLE.** This is a deliberate fail-closed decision, not a scientific pass.
+
+GPT code review of `src/pui89_core/topic_generators.py` found that the current M02 target `yaw_residual_rad_s` is calculated as `abs(imu_yaw_rate_rad_s - reference_yaw_rate_rad_s)`, while both values are exposed in model inputs. The target is therefore algebraically reconstructable from the inputs. The reference yaw is itself produced by a simplified expression `yaw_rate = speed * steering * friction / 0.32`, not an independently validated two-wheel dynamics model. Training or reporting predictive performance on this target would be invalid due to direct target leakage and insufficient physics fidelity.
+
+### Corrective action applied
+- M02 remains in `BLOCKED_TRAINING` and is absent from `TRAINABLE`.
+- Added a regression test that verifies both the block reason and the exact algebraic leakage path from exposed inputs to target.
+- The test prevents accidental training eligibility until the target is generated from independent latent vehicle-state dynamics and sensor observations are kept separate from simulator truth.
+
+### Exit criteria before reopening M02
+1. Implement and document an independently specified two-wheel lateral/yaw/roll dynamics model with declared parameter envelope and assumptions.
+2. Generate instability ground truth from latent simulator state and physical constraints, never from observed residuals.
+3. Inject road disturbances and sensor faults independently, including bias, drift, dropout, scale error and timestamp faults.
+4. Remove simulator oracle/reference channels and any algebraically equivalent target fields from model inputs.
+5. Add unit tests for equations, limiting cases, numerical stability, and deterministic replay.
+6. Run group-disjoint episode holdouts, negative controls, label-shuffle controls, parameter/OOD shifts, and uncertainty/abstention evaluation.
+7. Only then run baselines; physical validation remains a separate later gate.
+
+### Run #35 evidence
+- Exact commit: `1512df4472fc52a9879243252d7a73b471e6e87a`
+- GitHub Actions Run #35: https://github.com/Pui89/PUI89-Research/actions/runs/52818294818
+- Workflow conclusion: SUCCESS; all configured validators, regression suites, five-seed generator/integrity checks and artifact upload completed.
+- Artifact ID: `18267224257`; SHA-256: `38244054ace33af964ab38be061cb94a9542281b26a4c3adb7d7830fcdc4e497`.
+
+Run #35 verifies the repository state before this M02-specific regression test was added. A new Actions run on the corrective commit is required to verify the new test. No claim is made that M02 is scientifically repaired, trainable, physically validated, or Q1-ready.
