@@ -1,17 +1,6 @@
 name: PUI89 Q1 12-Topic Synthetic Portfolio Pipeline
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "config/q1_experiments/**"
-      - "config/q1_topic_submission_dossiers.v1.json"
-      - "docs/q1-publication/**"
-      - "research_tools/**"
-      - "tests/**"
-      - "tools/validate_q1_*.py"
-      - "tools/shared_ai_core/**"
-      - ".github/workflows/q1-12-topic-synthetic-pipeline.yml"
   workflow_dispatch:
 
 permissions:
