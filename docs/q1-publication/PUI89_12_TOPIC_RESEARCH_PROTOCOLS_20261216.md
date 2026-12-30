@@ -37,6 +37,24 @@
 - **Ablations:** RGB vs RGB-D; single vs multi-view; occlusion; calibration perturbation; uncertainty on/off.
 - **Boundary:** Localization is not arm reachability, collision-free manipulation or safe harvesting.
 
+#### C02 approved subordinate work packages — coconut harvest research
+
+The Founder-approved amendment dated 30 December 2026 retains C02's canonical title and ID while authorizing two subordinate manuscript work packages. These are not additional topic IDs.
+
+**C02-R — Geometric reachability (Paper 02 extension)**
+- **Question:** Given a deterministically localized bunch pose, can a declared robot model reach a target tool pose without violating joint limits, collision constraints or predeclared geometric margins?
+- **Method:** Define the robot-base pose, link/tool geometry, kinematic chain, joint limits, target approach poses, collision scene and clearance threshold. Solve inverse kinematics and perform independent swept-volume or sampled-path collision checks. Include unreachable, boundary, occluded, invalid-transform and uncertain-pose cases.
+- **Ground truth:** Known robot/target transforms, kinematic parameters, joint constraints, collision meshes and deterministic geometric feasibility rules. Perception predictions are evaluated against these references, never used to create them.
+- **Metrics:** False-reachable rate (primary safety-oriented metric), false-unreachable rate, reachable-target recall, minimum clearance, joint-limit margin, pose error, solver failure rate and runtime. Report results by target distance, occlusion, pose uncertainty and boundary condition.
+- **Boundary:** Reachability is model-specific geometric feasibility, not safe manipulation, structural integrity, actuator capability or successful harvesting.
+
+**C02-S — Safety-aware planning and fault recovery (Paper 03 system-level extension)**
+- **Question:** Within a declared synthetic robot/orchard model, can a safety supervisor constrain harvesting plans and handle injected faults without unsafe restart?
+- **Method:** Define safety invariants and a state machine with continue, slow/constrained motion, stop, retreat, guarded recovery and terminal abort. Planner commands must be vetoable by an independent safety monitor. Recovery requires explicit preconditions and fresh valid state.
+- **Ground truth:** Deterministic world/robot state, collision geometry, fault injection state, controller state transitions and invariant evaluations.
+- **Metrics:** Collision/contact events, invariant violations, minimum clearance, safe-stop success, fault detection delay, recovery success/time, abort rate and unsafe-restart rate. Report all fault classes and failed episodes.
+- **Boundary:** Simulation-only evidence; no physical machinery safety, regulatory compliance, risk reduction or certification claim.
+
 ### S01 — Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation
 - **Question:** Can terrain geometry and robot configuration estimate traversability within a declared quadruped geometry, gait and operating envelope?
 - **Synthetic data:** Terrain meshes/height maps with slope, roughness, steps, gaps, loose/wet surfaces and obstacles; vary robot geometry, gait, payload, clearance and contact parameters.
