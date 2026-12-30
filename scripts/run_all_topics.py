@@ -33,9 +33,9 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # C01/S01 now use noisy observations and audit-only latent truth on this branch;
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
-    "H01": "Generator now includes overlapping sensor ranges and nuisance cases; remain blocked until independent negative-control, confounder-stratified, and grouped OOD audits pass.",
-    "N02": "Generator now uses separate core/heatsink nodes and distinct fan RPM/current/airflow responses; remain blocked until class-conditional observability, negative controls, parameter sensitivity, and external thermal calibration are independently verified.",
-    "M02": "Generator now uses latent roll/yaw/contact dynamics and removes exposed yaw-reference residual; remain blocked until stability labels, dynamics, sensor faults, and negative controls pass independent physical-model review.",
+    "H01": "Sensor ranges now overlap and nuisance injection flags are audit-only, but remain blocked until confounder-stratified, episode/group-disjoint OOD and negative-control audits demonstrate robust identity-free occupancy inference.",
+    "N02": "Two-node thermal and actuator channels are observable in synthetic tests, but the canonical residual-based title is not yet aligned with the current degradation-class generator; remain blocked pending scope reconciliation, negative controls, parameter sensitivity and external thermal calibration.",
+    "M02": "A dimensionally consistent simplified roll-moment simulator replaces the prior shortcut, but remains uncalibrated and independently unreviewed; remain blocked pending physical-dynamics review, sensor-fault/negative controls and meaningful episode-disjoint validation.",
 }
 LABEL_PATHS = {
     "C02": ("localization_valid",),
