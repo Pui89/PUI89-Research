@@ -284,3 +284,16 @@ This section supersedes earlier statements in sections 13–14 where those state
 - **N02 BLOCKED:** residual features are implemented; full residual detector benchmark and energy-aware controller remain missing, as do OOD/negative-control/statistical and external calibration evidence.
 - **M02 BLOCKED:** simplified uncalibrated roll simulator still needs independent dynamics review, sensor-fault/negative controls, episode-disjoint robustness and physical validation.
 - Physical validation: **NOT DONE**. Novelty/legal clearance: **NOT ESTABLISHED**. Q1 submission readiness: **HOLD**.
+
+
+## 16. Final latest-HEAD verification snapshot — 31 December 2026
+
+- Latest PR branch HEAD at this audit: `8c1dcc8be729ae377c9213945b1bf766cb4ab651`.
+- Comparison to `main`: **189 ahead / 82 behind**, `diverged`; PR #446 remains Draft/Open/Unmerged and `mergeable=false`.
+- Latest-head Actions lookup returned no workflow run. Run #51 remains an older snapshot only. No latest-source Python tests, 12-topic artifact generation, 72-workstream plan/screen, or five-seed rerun is claimed as executed.
+- Main-branch workflow does not contain the PR branch's extended full Fast Track step. A branch-specific `workflow_dispatch` cannot be invoked through the available connected GitHub operations.
+- H01 synthetic group structure is implemented, but the current simulator still does not implement canonical room-layout geometry/count estimation or independent site/device OOD; it remains BLOCKED.
+- N02 residual features are implemented as model inputs using fixed nominal synthetic RC parameters; residual detector baselines, the energy-aware fan/load controller, OOD/negative-control/statistical experiments and external calibration remain incomplete; it remains BLOCKED.
+- The artifact pipeline's missing-`sequence_id` defect is fixed in source and covered by new tests, but the fix remains unexecuted on GitHub Actions.
+- M02 remains uncalibrated and independently unreviewed; physical validation is NOT DONE.
+- Novelty/legal clearance is NOT ESTABLISHED; Q1 submission readiness remains **HOLD**.
