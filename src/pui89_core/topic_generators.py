@@ -220,7 +220,7 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  rng=random.Random(seed); rows=[]
  for i in range(count):
   inputs,gt=_scenario(c,rng)
-  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"sequence_id":f"{c}-sample-seq-{seed}-{i:06d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
+  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"scene_id":f"{c}-scene-{seed}-{i:06d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
  return rows
 
 def canonical_jsonl(rows):
@@ -229,17 +229,21 @@ def build_manifest(rows):
  if not rows: raise ValueError("cannot create manifest for empty dataset")
  return {"manifest_version":1,"dataset_id":f"PUI89-{rows[0]['topic_code']}-SYNTH-{rows[0]['seed']}","topic_code":rows[0]["topic_code"],"record_count":len(rows),"generator_version":GENERATOR_VERSION,"policy":POLICY,"data_class":"SYNTHETIC","human_annotation":False,"pseudo_labels":False,"ai_predictions_are_ground_truth":False,"sha256_jsonl":hashlib.sha256(canonical_jsonl(rows)).hexdigest(),"training_authorized":False,"evidence_status":"SYNTHETIC_GENERATED_NOT_PHYSICALLY_VALIDATED"}
 def validate_topic_records(rows):
- errors=[]; seen=set(); codes=set()
+ errors=[]; seen=set(); scene_ids=set(); codes=set()
  if not rows: errors.append("dataset_empty")
  for i,row in enumerate(rows):
   p=f"row_{i}"
   if not isinstance(row,dict): errors.append(f"{p}:not_object"); continue
-  required={"record_id","topic_code","product","sequence_id","sample_index","timestamp_s","seed","data_class","generator_version","inputs","ground_truth"}; missing=required-row.keys()
+  required={"record_id","topic_code","product","scene_id","sample_index","timestamp_s","seed","data_class","generator_version","inputs","ground_truth"}; missing=required-row.keys()
   if missing: errors.append(f"{p}:missing_fields:{','.join(sorted(missing))}"); continue
   c=row["topic_code"]; codes.add(c)
   if c not in TOPIC_PRODUCTS or row["product"]!=TOPIC_PRODUCTS.get(c): errors.append(f"{p}:topic_product_mismatch")
   if row["record_id"] in seen: errors.append(f"{p}:duplicate_record_id")
   seen.add(row["record_id"])
+  scene_id=row.get("scene_id")
+  if not isinstance(scene_id,str) or not scene_id: errors.append(f"{p}:missing_scene_id")
+  elif scene_id in scene_ids: errors.append(f"{p}:duplicate_scene_id")
+  else: scene_ids.add(scene_id)
   if row["data_class"]!="SYNTHETIC": errors.append(f"{p}:data_class_must_be_SYNTHETIC")
   gt=row["ground_truth"]
   if not isinstance(gt,dict): errors.append(f"{p}:ground_truth_not_object"); continue
