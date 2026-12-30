@@ -201,11 +201,8 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if gt["status"] == "KNOWN":
             for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c","fan_rpm","fan_current_a","airflow_proxy"):
                 if not isinstance(x.get(key),(int,float)): errors.append("N02_missing_observable_thermal_channel")
-            if (gt.get("value") or {}).get("fan_energy_wh") is None: errors.append("N02_missing_energy_integral_ground_truth")
         if not isinstance(x.get("fan_energy_wh"),(int,float)) or x["fan_energy_wh"]<0:
             errors.append("N02_invalid_fan_energy_integral")
-        elif gt["status"]=="KNOWN" and not _close((gt.get("value") or {}).get("fan_energy_wh"),x["fan_energy_wh"],1e-6):
-            errors.append("N02_ground_truth_energy_mismatch")
         if "healthy_reference_temperature_c" in x or "thermal_model_residual_c" in x:
             errors.append("N02_reference_residual_shortcut_input_exposed")
     elif code == "V01":

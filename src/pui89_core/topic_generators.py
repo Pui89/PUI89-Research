@@ -166,8 +166,8 @@ def _scenario(c,r):
    "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
    "temperature_sensor_stale":stale,"simulation_step_s":dt,"simulation_steps":steps,
    "measurement_model":"two_node_core_heatsink_rc;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
-  gt={"target":"cooling_degradation_and_energy_aware_control",
-   "value":{"degradation_state":degradation,"thermal_limit_exceeded":core>=82.0,"fan_energy_wh":_r(energy_wh,6)} if enough else None,
+  gt={"target":"cooling_degradation_state",
+   "value":{"degradation_state":degradation} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
    "source":"two_node_synthetic_thermal_rc_with_independent_fan_actuator_and_airflow_fault_injection",
    "rule":"heatsink resistance changes core-to-sink temperature gradient; fan efficiency changes RPM/current response to command; airflow obstruction changes delivered airflow proxy at measured RPM; no simulator-only reference state exposed; synthetic uncalibrated model"}

@@ -1,6 +1,7 @@
 """Standard-library contract tests for the current fast-track synthetic generators."""
 import hashlib
 import unittest
+import statistics
 
 from pui89_core.synthetic_semantics import validate_semantic_records
 from pui89_core.c02_geometry import evaluate_c02_geometry, triangulate_multiview
@@ -79,6 +80,17 @@ class FastTrackGeneratorContracts(unittest.TestCase):
                     self.assertIsInstance(x[key],float)
             else: self.assertIsNone(gt["value"])
         self.assertTrue(all(observed.values()))
+        # Deterministic class-conditional response checks for each injected fault.
+        known=[row for row in rows if row["ground_truth"]["status"]=="KNOWN"]
+        groups={label:[row["inputs"] for row in known if row["ground_truth"]["value"]["degradation_state"]==label] for label in allowed}
+        median=lambda values: statistics.median(values)
+        gradient=lambda xs: median([x["core_temperature_telemetry_c"]-x["heatsink_temperature_telemetry_c"] for x in xs])
+        self.assertGreater(gradient(groups["heatsink_resistance_increase"]),gradient(groups["healthy"]))
+        self.assertLess(median([x["fan_rpm"] for x in groups["fan_efficiency_loss"]]),median([x["fan_rpm"] for x in groups["healthy"]]))
+        self.assertLess(median([x["airflow_proxy"] for x in groups["airflow_obstruction"]]),median([x["airflow_proxy"] for x in groups["healthy"]]))
+        for row in rows:
+            self.assertNotIn("fan_energy_wh",row["ground_truth"].get("value") or {})
+            self.assertNotIn("thermal_limit_exceeded",row["ground_truth"].get("value") or {})
 
     def test_m02_dynamic_stability_labels_have_both_classes(self):
         rows=generate_topic_records("M02",1200,20261230)

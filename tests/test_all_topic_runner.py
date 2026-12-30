@@ -40,8 +40,8 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertNotIn("H01", TRAINABLE)
         self.assertNotIn("N02", TRAINABLE)
         self.assertNotIn("M02", TRAINABLE)
-        self.assertIn("do not overlap", BLOCKED_TRAINING["H01"])
-        self.assertIn("label-shuffle", BLOCKED_TRAINING["N02"])
+        self.assertIn("overlapping sensor ranges", BLOCKED_TRAINING["H01"])
+        self.assertIn("class-conditional observability", BLOCKED_TRAINING["N02"])
 
     def test_m02_remains_fail_closed_and_no_direct_yaw_residual_is_exposed(self):
         from scripts.run_all_topics import TRAINABLE
