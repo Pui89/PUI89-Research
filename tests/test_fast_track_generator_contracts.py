@@ -80,6 +80,16 @@ class FastTrackGeneratorContracts(unittest.TestCase):
             else: self.assertIsNone(gt["value"])
         self.assertTrue(all(observed.values()))
 
+    def test_m02_dynamic_stability_labels_have_both_classes(self):
+        rows=generate_topic_records("M02",1200,20261230)
+        counts={"stable":0,"unstable":0}
+        for row in rows:
+            gt=row["ground_truth"]
+            if gt["status"]=="KNOWN":
+                counts[gt["value"]["stability_state"]]+=1
+        self.assertGreater(counts["stable"],120)
+        self.assertGreater(counts["unstable"],120)
+
     def test_v02_has_usable_known_label_coverage_and_still_abstains(self):
         rows = generate_topic_records("V02", 1200, 20261230)
         known_rate = sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) / len(rows)
