@@ -114,3 +114,43 @@ Artifact: [167 files](https://github.com/Pui89/PUI89-Research/actions/runs/52716
 **Artifact:** [pui89-q1-full-fast-track-52769274275.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52769274275/artifacts/18249286498) — 167 files, 68,784,460 bytes, SHA-256 `741acba31dcdcbd24b46da42c584eba8c43f09587b0333e0a22a296bf5630b68`, เก็บถึง 29 มกราคม 2027
 
 สถานะ portfolio ยังคงเป็น `TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY` ยังไม่มี physical reference, calibration, physical/real-world validation, novelty clearance, data-rights clearance หรือ independent validation ครบถ้วน ยังไม่ได้ฝึก Deep Learning หรือ fit classical baselines และ Q1 readiness ทั้ง 12 หัวข้อยัง BLOCKED
+
+## ผลปิด M01/V01 ด้วย uncertainty-aware audit — Run 52775311816
+
+**GitHub Actions:** [Run 52775311816](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816) ผ่านครบ **4/4 workflow jobs**  
+**Commit:** `20895f30d70306772afd83d359e6087972e1fa3d`  
+**Python tests:** **450 passed + 46 subtests passed** ใน 34.57 วินาที  
+**Portfolio:** วางแผน/คัดกรอง 72 workstreams (12 primary + 60 adaptation); รัน synthetic 10 seeds ครบ 12 topics × 1,200 records × 10 = **144,000 records** และ independent-reference audit ด้วย 12 workers ไม่มี runtime errors
+
+- ประเมินเทียบได้ **111,476 / 144,000 (77.41%)**
+- Agreement: **111,476**
+- Disagreement: **0**
+- Agreement ในกลุ่มที่ประเมินได้: **100.00%**
+- Evidence class: `SYNTHETIC_REFERENCE_CANDIDATE_CONSISTENCY_ONLY`
+
+| หัวข้อ | ประเมินได้ / 12,000 | Agreement | Disagreement | Coverage |
+|---|---:|---:|---:|---:|
+| C01 | 10,853 | 10,853 | 0 | 90.44% |
+| C02 | 10,532 | 10,532 | 0 | 87.77% |
+| H01 | 12,000 | 12,000 | 0 | 100.00% |
+| H02 | 5,019 | 5,019 | 0 | 41.83% |
+| M01 | 7,422 | 7,422 | 0 | 61.85% |
+| M02 | 8,924 | 8,924 | 0 | 74.37% |
+| N01 | 12,000 | 12,000 | 0 | 100.00% |
+| N02 | 10,507 | 10,507 | 0 | 87.56% |
+| S01 | 11,510 | 11,510 | 0 | 95.92% |
+| S02 | 7,915 | 7,915 | 0 | 65.96% |
+| V01 | 7,607 | 7,607 | 0 | 63.39% |
+| V02 | 7,187 | 7,187 | 0 | 59.89% |
+
+### ผลแก้ M01/V01
+
+- เปลี่ยนช่วงตัดสินจาก 2-sigma เป็น **3-sigma uncertainty interval** ตาม measurement-noise model ที่ generator ประกาศไว้ สำหรับ depth, current, visibility, distance, speed, water depth และ friction
+- ถ้าช่วง uncertainty ทับซ้อน threshold ให้ตอบ UNKNOWN; จะยืนยัน hazard เมื่อมีช่องสัญญาณอย่างน้อยหนึ่งช่องเกินขอบเขตอย่างชัดเจน และจะยืนยัน clear เมื่อทุกช่องที่จำเป็นอยู่ฝั่ง clear อย่างชัดเจน
+- M01: ประเมินได้ 7,422/12,000 (61.85%), disagreement 0
+- V01: ประเมินได้ 7,607/12,000 (63.39%), disagreement 0
+- ยอมลด coverage บางส่วนเพื่อหลีกเลี่ยงความมั่นใจเกินหลักฐาน ผลนี้เป็น synthetic consistency เท่านั้น ไม่ใช่ confidence calibration หรือผลความปลอดภัยในโลกจริง
+
+**Artifact:** [pui89-q1-full-fast-track-52775311816.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816/artifacts/18251695569) — 167 files, 68,784,391 bytes, SHA-256 `375763bf1fcd6de1e402322fe10288c5781d0a0c24cb49e81160a97a429105eb`, หมดอายุ 29 มกราคม 2027
+
+**ขอบเขตหลักฐาน:** ยังไม่มี independent physical reference ครบทั้ง 12 หัวข้อ; physical/real-world validation ยัง NOT PERFORMED; ยังไม่ได้ฝึก Deep Learning หรือ fit classical baseline; novelty, rights, locked-test statistics, independent physical GT และ Q1 readiness ยังคง BLOCKED ผล disagreement ศูนย์บนข้อมูลสังเคราะห์ไม่ใช่หลักฐาน physical accuracy, simulator fidelity, product safety หรือการรับตีพิมพ์
