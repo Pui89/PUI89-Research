@@ -1,0 +1,101 @@
+# PUI89 — Scientific Gate Remediation and Independent Negative-Control Audit
+
+**Date:** 2026-12-31  
+**Repository:** `Pui89/PUI89-Research`  
+**Branch:** `gpt/parallel-12topic-runner-20261230`  
+**Input evidence:** Run #29, commit `406f2938d0c937c5088672b4b1e021d0fdaf22c6`  
+**Run:** https://github.com/Pui89/PUI89-Research/actions/runs/52816817242  
+**Artifact ID:** `18268256844`  
+**Artifact ZIP SHA-256:** `e5eb4be144ce6328eed3165a5f42c9ff54a6e4b777d523c5cc8565992f85fc88`
+
+## 1. Purpose and scope
+
+This is an independent post-run diagnostic of the downloaded synthetic evidence bundle. It is not a physical validation, independent real-world replication, or publication acceptance. The audit reimplemented the declared nearest-centroid baseline and deterministic split rule from the inspected runner and compared it with a negative control in which training labels were shuffled while input features and the test set were kept unchanged.
+
+All calculations use the five existing synthetic seeds. No new labels, human annotations, pseudo-labels, or external datasets were introduced.
+
+## 2. Negative-control results
+
+Mean across five seeds (accuracy / macro-F1):
+
+| Topic | Original labels | Shuffled training labels | Diagnostic |
+|---|---:|---:|---|
+| C01 | 0.8218 / 0.6822 | 0.1282 / 0.1162 | Original labels outperform control |
+| C02 | 0.9328 / 0.9153 | 0.6215 / 0.5937 | Original labels outperform control; audit derivability and geometry shortcuts |
+| H01 | 1.0000 / 1.0000 | 0.6831 / 0.6805 | Perfect result is a shortcut warning; block pending scenario redesign |
+| H02 | 0.7940 / 0.6788 | 0.5481 / 0.4087 | Original labels outperform control |
+| M01 | 0.8286 / 0.6792 | 0.5298 / 0.3910 | Original labels outperform control |
+| N01 | 0.7943 / 0.7923 | 0.1843 / 0.1668 | Original labels outperform control |
+| N02 | 0.2487 / 0.2341 | 0.2706 / 0.2438 | **Original labels underperform control; block** |
+| S01 | 0.8414 / 0.6964 | 0.5837 / 0.4592 | Original labels outperform control |
+| S02 | 0.6672 / 0.6655 | 0.3441 / 0.3400 | Original labels outperform control |
+| V01 | 0.7982 / 0.7126 | 0.5913 / 0.5071 | Original labels outperform control |
+| V02 | 0.9896 / 0.9893 | 0.5473 / 0.5452 | Original labels outperform control; high score still requires OOD/shortcut checks |
+| M02 | NOT RUN | NOT RUN | Existing direct target derivability gate remains BLOCKED |
+
+The shuffled-label control is a diagnostic, not a formal statistical test. It does not replace paired confidence intervals, repeated independent scenario groups, or pre-registered confirmatory tests.
+
+## 3. Mandatory fail-closed changes
+
+### H01 — identity-free occupancy
+
+Across 6,000 records, the observed input ranges are fully separated by class:
+
+- Motion energy: occupied 0.60004–0.83996; unoccupied 0.00000–0.19985.
+- Thermal presence: occupied 0.54008–0.81991; unoccupied 0.00000–0.23994.
+- Door event is never true in the unoccupied class.
+
+This creates a trivial synthetic decision boundary and explains why the nearest-centroid baseline reaches 1.00. It is not evidence of robustness to pets, heating sources, moving curtains, sensor placement, occlusion, multiple people, or benign nuisance activity.
+
+**Change:** add H01 to `BLOCKED_TRAINING`. Require a redesigned scenario generator with overlapping sensor distributions, explicit nuisance/confounder episodes, layout/device holdouts, UNKNOWN cases and negative controls before training or scoring is reinstated. Preserve privacy constraints: no face, voice, biometric or persistent identity data.
+
+### N02 — thermal degradation
+
+The independent nearest-centroid reproduction gives mean accuracy 0.2487 and macro-F1 0.2341. Shuffling training labels gives 0.2706 and 0.2438, respectively. The current four-class generator has three degradation states, but the observed thermal response is effectively distinguishable mainly for heatsink resistance increase; fan-efficiency loss and airflow obstruction are not observably separated under the current parameters. Simulated fan energy is also frequently zero or rounded to zero.
+
+**Change:** add N02 to `BLOCKED_TRAINING`. Redesign the thermal network and sensor-forward model before any classifier result is accepted. Require identifiable multi-node temperatures, calibrated fan RPM/current/power responses, controlled workload and ambient profiles, realistic fan/airflow coupling, class-conditional response checks, sensor-only faults and benign transient controls. Do not substitute a label directly computed from a visible residual as a new ML target.
+
+### M02 — two-wheel stability
+
+The current target anomaly is computed as `abs(imu_yaw_rate_rad_s - reference_yaw_rate_rad_s) > 0.25`, while both yaw-rate fields are exposed as model inputs. This is direct target derivability. The simplified formula is not a vehicle dynamics model.
+
+**Decision:** retain M02 as BLOCKED. Redesign around a declared time-evolving two-wheel roll/yaw/contact dynamics simulator. Define instability from simulator latent state and physical constraints; expose only noisy, timestamped IMU, wheel-speed, steering and contact observations. Include stable-road disturbances, true instability, sensor-only faults, mixed faults, missing/stale channels and UNKNOWN abstention. Prove the target cannot be reconstructed directly from any exposed feature before unblocking.
+
+## 4. Other topic interpretation
+
+C01, C02, H02, M01, N01, S01, S02, V01 and V02 outperform this particular shuffled-label control. That is only a minimum sanity check. They still require feature leakage review, class-specific error analysis, group-disjoint OOD tests, ablations, calibration/selective-risk evaluation, confidence intervals, effect sizes, and independent reproduction. C02 and V02 high scores especially require shortcut/coverage review.
+
+## 5. Physical / real-world validation gate
+
+No physical test can be truthfully run from the synthetic artifact or GitHub-hosted source code alone. No physical scooter, home sensor setup, thermal luggage assembly, instrumented robot, calibrated reference equipment, safety test facility, or independent real-world dataset was supplied in this task.
+
+Before any physical test:
+1. Freeze a hazard analysis, test plan, measurable acceptance criteria, emergency stop and safe operating envelope.
+2. Identify hardware revision, exact manufacturer/MPN datasheets, component origin/ownership evidence and calibration status.
+3. Use calibrated independent reference instrumentation with traceable calibration records.
+4. Pre-register test scenarios, repetitions, environmental bounds, failure/abort conditions and data-retention rules.
+5. Run supervised low-risk bench tests before controlled field tests; do not expose people or property to unvalidated autonomous control.
+6. Preserve raw observations, timestamps, calibration certificates, firmware/configuration hashes, incident logs and immutable dataset manifests.
+7. Have an independent reviewer reproduce the analysis and sign the evidence record.
+
+Until these are completed, physical validation remains **NOT DONE** and must not be converted to PASS by simulation.
+
+## 6. Current gate decisions
+
+| Gate | Decision |
+|---|---|
+| Existing Run #29 code/contract tests | PASS for the exact Run #29 head only |
+| Existing 72,000-record artifact integrity | PASS |
+| H01 experiment gate | BLOCKED pending simulator redesign |
+| N02 experiment gate | BLOCKED pending thermal model redesign |
+| M02 experiment gate | BLOCKED pending dynamics redesign |
+| Other nine scored topics | Exploratory synthetic baselines only; additional scientific validation required |
+| Physical / real-world validation | NOT DONE |
+| Scientific portfolio | PARTIAL — three topic gates blocked |
+| Q1 submission readiness | HOLD |
+
+## 7. Reproducibility and change boundary
+
+This report was generated from the Run #29 artifact and an independent diagnostic script executed locally in the analysis environment. The source changes to add H01/N02 fail-closed gates and the regression test are subsequent changes and are **not covered by Run #29**. A new Actions run on the resulting latest commit is required before claiming those changes pass.
+
+No physical validation, legal novelty clearance, data-rights approval, product safety certification, or Q1 acceptance is claimed.
