@@ -104,6 +104,10 @@ class FastTrackGeneratorContracts(unittest.TestCase):
         self.assertTrue(all(len(group_rows) == 5 for group_rows in episodes.values()))
         self.assertEqual(len(site_device), 24)
         self.assertTrue(all(len(group_rows) == 50 for group_rows in site_device.values()))
+        for group_rows in site_device.values():
+            audit = [r["ground_truth"]["simulator_latent_truth_audit_only"] for r in group_rows]
+            self.assertEqual(len({x["motion_sensor_bias_audit_only"] for x in audit}), 1)
+            self.assertEqual(len({x["thermal_sensor_bias_audit_only"] for x in audit}), 1)
         for group_rows in episodes.values():
             audit = [r["ground_truth"]["simulator_latent_truth_audit_only"] for r in group_rows]
             self.assertEqual(len({x["heater_active"] for x in audit}), 1)
