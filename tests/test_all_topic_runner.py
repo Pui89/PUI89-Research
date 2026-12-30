@@ -43,6 +43,15 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertIn("overlapping sensor ranges", BLOCKED_TRAINING["H01"])
         self.assertIn("class-conditional observability", BLOCKED_TRAINING["N02"])
 
+    def test_current_scientific_blockers_remain_explicit_and_fail_closed(self):
+        from scripts.run_all_topics import TRAINABLE
+        for topic in ("H01", "N02", "M02"):
+            self.assertIn(topic, BLOCKED_TRAINING)
+            self.assertNotIn(topic, TRAINABLE)
+        self.assertIn("episode/group-disjoint", BLOCKED_TRAINING["H01"])
+        self.assertIn("canonical residual-based title", BLOCKED_TRAINING["N02"])
+        self.assertIn("uncalibrated", BLOCKED_TRAINING["M02"])
+
     def test_m02_remains_fail_closed_and_no_direct_yaw_residual_is_exposed(self):
         from scripts.run_all_topics import TRAINABLE
         self.assertIn("M02",BLOCKED_TRAINING); self.assertNotIn("M02",TRAINABLE)
