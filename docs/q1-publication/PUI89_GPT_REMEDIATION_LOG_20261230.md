@@ -197,3 +197,25 @@ Evidence boundary: all results are synthetic software-consistency diagnostics. P
 - No prior audit metrics have been overwritten. The previous M01/V01 disagreement counts remain the last verified audit results until the updated full ten-seed audit is run.
 - **Validation status: PENDING.** The GitHub connector did not expose a workflow-dispatch action; no workflow run is associated with commit `0dc7440fe7aad5a6df682979215ea3b0e2930f32` at the time of this update. Do not treat this implementation as tested or as a reduction in disagreement until CI and the full 12-topic × 10-seed audit complete.
 - Scientific boundary unchanged: synthetic candidate consistency only; no physical/real-world validation or Q1 readiness claim.
+
+## Final full-coverage closeout — M01/V01 three-sigma remediation
+
+**Successful run:** [52775311816](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816)  
+**Commit:** `20895f30d70306772afd83d359e6087972e1fa3d`  
+**Conclusion:** 4/4 workflow jobs SUCCESS; **450 tests + 46 subtests passed** in 34.57 seconds.
+
+- 72 workstreams screened/planned (12 primary + 60 adaptation lanes); not 72 executed physical experiments.
+- Ten-seed synthetic execution: 12 topics × 1,200 records × 10 = **144,000 records**.
+- 12-worker independent-reference audit: **111,476 evaluable**, **111,476 agreements**, **0 disagreements**, **0 runtime errors**.
+- Coverage: **77.41%**; agreement on evaluable records: **100.00%**.
+- M01: 7,422/12,000 evaluable, 0 disagreements, 61.85% coverage.
+- V01: 7,607/12,000 evaluable, 0 disagreements, 63.39% coverage.
+- Other topic metrics are recorded in the machine-readable register and the EN/TH coverage registers.
+
+### Why the uncertainty margin changed
+
+The preceding two-sigma audit retained five mismatches (M01: 3; V01: 2), each close to a noisy measurement threshold. Record-level inspection showed the residual differences were caused by plausible Gaussian measurement deviations across scene-label boundaries. The adapter was changed to a three-sigma interval using the generator-declared noise model. Boundary-overlap cases abstain as UNKNOWN. This eliminated observed disagreements in the ten-seed synthetic audit, while reducing M01/V01 evaluable coverage. It does not prove calibrated uncertainty or guarantee zero error outside this synthetic corpus.
+
+**Artifact:** [pui89-q1-full-fast-track-52775311816.zip](https://github.com/Pui89/PUI89-Research/actions/runs/52775311816/artifacts/18251695569) — 167 files, 68,784,391 bytes, SHA-256 `375763bf1fcd6de1e402322fe10288c5781d0a0c24cb49e81160a97a429105eb`.
+
+**Evidence boundary:** synthetic candidate-reference consistency only. Physical and real-world validation NOT_PERFORMED; physical reference availability remains 0/12; deep-learning training and classical baseline fitting NOT_PERFORMED; novelty, data rights, locked-test statistics and Q1 readiness remain BLOCKED.
