@@ -178,6 +178,19 @@ def test_V02_asynchronous_faults_abstain_with_unknown_ground_truth():
             assert expected < 3 or x["estimate_spread"] > .2
 
 
+
+def test_V02_stratified_scenarios_provide_both_evaluable_and_abstention_coverage():
+    rows = _rows("V02", 2000, 20261230)
+    known = [row for row in rows if row["ground_truth"]["status"] == "KNOWN"]
+    unknown = [row for row in rows if row["ground_truth"]["status"] == "UNKNOWN"]
+    assert len(known) > 900
+    assert len(unknown) > 500
+    assert all(row["ground_truth"]["value"] is None for row in unknown)
+    assert all(row["inputs"]["usable_modality_count"] < 3 or
+               row["inputs"]["estimate_spread"] > .2 for row in unknown)
+    assert rows == _rows("V02", 2000, 20261230)
+
+
 def test_M01_visibility_dependent_depth_noise_and_reference_abstention():
     rows = _rows("M01", 500, 20261220)
     assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
