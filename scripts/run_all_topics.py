@@ -252,9 +252,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
     train_rows = [r for r in labelled if split[r["record_id"]] == "train"]
     val_rows = [r for r in labelled if split[r["record_id"]] == "validation"]
     test_rows = [r for r in labelled if split[r["record_id"]] == "test"]
-    train_groups = {str(r.get("sequence_id") or r["record_id"]) for r in train_rows}
-    val_groups = {str(r.get("sequence_id") or r["record_id"]) for r in val_rows}
-    test_groups = {str(r.get("sequence_id") or r["record_id"]) for r in test_rows}
+    train_groups = {str(r.get("scene_id") or r["record_id"]) for r in train_rows}
+    val_groups = {str(r.get("scene_id") or r["record_id"]) for r in val_rows}
+    test_groups = {str(r.get("scene_id") or r["record_id"]) for r in test_rows}
     if (train_groups & val_groups) or (train_groups & test_groups) or (val_groups & test_groups):
         result["training"] = {"status": "BLOCKED_GROUP_SPLIT_LEAKAGE"}
         return result
