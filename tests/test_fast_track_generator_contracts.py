@@ -49,6 +49,22 @@ class FastTrackGeneratorContracts(unittest.TestCase):
                 forbidden.issubset(row["ground_truth"]["simulator_latent_truth_audit_only"])
             )
 
+    def test_h01_has_overlapping_sensor_ranges_and_no_occupancy_oracle(self):
+        rows=generate_topic_records("H01",6000,20261231)
+        by_class={"occupied":[],"unoccupied":[]}
+        for row in rows:
+            x,gt=row["inputs"],row["ground_truth"]
+            self.assertNotIn("motionless_occupant_case",x)
+            self.assertNotIn("thermal_occlusion_case",x)
+            if gt["status"]=="KNOWN":
+                by_class[gt["value"]].append(x)
+        for key in ("motion_energy_index","thermal_presence_index"):
+            occ=[x[key] for x in by_class["occupied"] if x[key] is not None]
+            unocc=[x[key] for x in by_class["unoccupied"] if x[key] is not None]
+            self.assertLess(max(min(occ),min(unocc)),min(max(occ),max(unocc)))
+        self.assertTrue(any(x["pet_motion_confounder"] for x in by_class["unoccupied"]))
+        self.assertTrue(any(x["heater_confounder"] for x in by_class["unoccupied"]))
+
     def test_n02_has_distinct_observable_thermal_channels_and_no_reference_oracle(self):
         rows=generate_topic_records("N02",1200,20261230)
         allowed={"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}
