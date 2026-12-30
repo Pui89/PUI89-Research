@@ -210,7 +210,7 @@ def _scenario(c,r):
  if c=="M02":
   mass=r.uniform(35,75); track=r.uniform(.42,.62); com_height=r.uniform(.28,.52)
   inertia=r.uniform(2.5,6.5); speed=r.uniform(1.0,8.0); mu=r.uniform(.25,.95)
-  steering=r.uniform(-.30,.30); disturbance_scale=r.uniform(0,.9)
+  steering=r.uniform(-.30,.30); disturbance_scale=r.uniform(0,3.5)
   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
   imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
   mu_est=min(1.0,mu+r.uniform(.12,.30)) if fault=="friction_mismatch" else max(.05,min(1.0,mu+r.gauss(0,.035)))
