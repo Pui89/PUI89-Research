@@ -93,11 +93,17 @@ def summarize_metrics(seed_summaries: list[dict]) -> dict:
     return aggregate
 
 
+def maximum_worker_budget(cpu_count: int | None = None) -> int:
+    """Cap nested process/thread fan-out to protect memory-constrained hosts."""
+    detected = cpu_count if cpu_count is not None else (os.cpu_count() or 1)
+    return max(1, min(8, detected))
+
+
 def default_worker_budget(cpu_count: int | None = None) -> tuple[int, int]:
-    """Return (parallel seeds, topic workers per seed) within the CPU budget."""
-    cores = max(1, cpu_count if cpu_count is not None else (os.cpu_count() or 1))
-    seed_workers = min(len(CANONICAL_SEEDS), max(1, cores // 2))
-    topic_workers = max(1, min(4, cores // seed_workers))
+    """Return (parallel seeds, topic workers per seed) within the safe CPU budget."""
+    budget = maximum_worker_budget(cpu_count)
+    seed_workers = min(len(CANONICAL_SEEDS), max(1, budget // 2))
+    topic_workers = max(1, min(4, budget // seed_workers))
     return seed_workers, topic_workers
 
 
@@ -147,6 +153,19 @@ def main() -> int:
         parser.error(f"--seed-workers must be between 1 and {len(CANONICAL_SEEDS)}")
     if not 1 <= args.topic_workers <= 12:
         parser.error("--topic-workers must be between 1 and 12")
+    worker_total = args.seed_workers * args.topic_workers
+    worker_budget = maximum_worker_budget()
+    if worker_total > worker_budget:
+        parser.error(
+            f"nested worker count ({worker_total}) exceeds the safe host budget "
+            f"({worker_budget}); reduce --seed-workers or --topic-workers"
+        )
+    repo_root = Path(__file__).resolve().parents[1]
+    if not args.runner.is_absolute():
+        args.runner = (repo_root / args.runner).resolve()
+    if not args.runner.is_file():
+        parser.error(f"runner file does not exist: {args.runner}")
+    args.out = args.out.expanduser().resolve()
     args.out.mkdir(parents=True, exist_ok=True)
 
     completed_by_seed = {}
