@@ -10,6 +10,7 @@ on:
       - docs/q1-publication/PUI89_ACADEMIC_REVIEW_PACKAGE_12_TOPICS_2026-12-05.md
       - README.md
       - README.th.md
+      - .github/workflows/q1-research-validation.yml
       - config/**
       - docs/q1-publication/**
       - pyproject.toml
