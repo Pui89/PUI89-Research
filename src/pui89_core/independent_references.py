@@ -372,7 +372,8 @@ def n02_thermal_rc_reference(
 def v01_trajectory_water_hazard_reference(
     *, relative_position_m: Sequence[float], relative_velocity_mps: Sequence[float],
     water_depth_m: float, max_water_depth_m: float,
-    warning_ttc_s: float = 4.0
+    warning_ttc_s: float = 4.0, usable_modalities: int = 2,
+    friction_coefficient: float | None = None, minimum_friction: float = 0.25
 ) -> dict[str, Any]:
     """Analytic constant-relative-velocity TTC plus explicit water-depth gate."""
     p = _sequence(relative_position_m, "relative_position_m", 2)
@@ -381,16 +382,23 @@ def v01_trajectory_water_hazard_reference(
         raise ValueError("relative position and velocity must be 2D")
     depth, depth_limit, ttc_limit = (_finite(water_depth_m, "water_depth_m"),
         _finite(max_water_depth_m, "max_water_depth_m"), _finite(warning_ttc_s, "warning_ttc_s"))
-    if depth < 0 or depth_limit < 0 or ttc_limit < 0:
-        raise ValueError("water depths and TTC threshold must be nonnegative")
+    mu = None if friction_coefficient is None else _finite(friction_coefficient, "friction_coefficient")
+    mu_limit = _finite(minimum_friction, "minimum_friction")
+    if depth < 0 or depth_limit < 0 or ttc_limit < 0 or mu_limit < 0 or (mu is not None and mu < 0):
+        raise ValueError("water depths, friction and TTC threshold must be nonnegative")
+    if usable_modalities < 2:
+        return {"status": "UNKNOWN", "time_to_collision_s": None, "hazard_supported": None,
+                "reason": "insufficient_sensor_modalities"}
     distance = math.hypot(*p)
     closing = -(p[0]*v[0] + p[1]*v[1]) / max(distance, 1e-12)
     ttc = distance / closing if closing > 1e-12 else math.inf
     obstacle = ttc <= ttc_limit
     water = depth > depth_limit
+    low_friction = mu is not None and mu < mu_limit
     return {"status": "KNOWN", "time_to_collision_s": ttc if math.isfinite(ttc) else None,
             "closing_speed_mps": max(0.0, closing), "obstacle_hazard": obstacle,
-            "water_depth_hazard": water, "hazard_supported": obstacle or water,
+            "water_depth_hazard": water, "low_friction_hazard": low_friction,
+            "hazard_supported": obstacle or water or low_friction,
             "limitation": "constant-velocity 2D screening model; not a vehicle dynamics or wading certification"}
 
 
@@ -495,3 +503,243 @@ def m02_two_wheel_dynamics_reference(
     return {"status": "KNOWN", "predicted_lean_deg": lean, "lateral_acceleration_mps2": lateral_accel,
             "friction_utilization": demand, "stable": stable, "measured_lean_error_deg": measured_error,
             "limitation": "steady-state point-mass approximation; not a full rider/vehicle validation model"}
+
+
+def h01_identity_free_sensor_reference(
+    motion_energy_index: float, thermal_presence_index: float, door_event: bool,
+    *, motion_threshold: float = 0.5, thermal_threshold: float = 0.5
+) -> dict[str, Any]:
+    """Identity-free sensor-only occupancy evidence rule; no tracking or biometrics."""
+    motion = _finite(motion_energy_index, "motion_energy_index")
+    thermal = _finite(thermal_presence_index, "thermal_presence_index")
+    mt, tt = _finite(motion_threshold, "motion_threshold"), _finite(thermal_threshold, "thermal_threshold")
+    if not 0 <= motion <= 1 or not 0 <= thermal <= 1 or not 0 <= mt <= 1 or not 0 <= tt <= 1:
+        raise ValueError("presence indices and thresholds must be in [0, 1]")
+    occupied = motion >= mt or thermal >= tt or bool(door_event)
+    return {"status": "KNOWN", "occupancy_state": "occupied" if occupied else "unoccupied",
+            "identity_fields_used": False, "persistent_tracking_used": False,
+            "limitation": "simple identity-free sensor rule; not a privacy threat-model audit"}
+
+
+def n01_handling_event_reference(
+    *, orientation_pitch_deg: float, imu_accel_xyz_mps2: Sequence[float],
+    imu_angular_speed_rad_s: float, contact_event: bool,
+    contact_impulse_ns: float, payload_mass_kg: float
+) -> dict[str, Any]:
+    """Single-episode event classifier and impact-exposure recomputation."""
+    pitch = _finite(orientation_pitch_deg, "orientation_pitch_deg")
+    accel = _sequence(imu_accel_xyz_mps2, "imu_accel_xyz_mps2", 3)
+    if len(accel) != 3:
+        raise ValueError("imu_accel_xyz_mps2 must have exactly 3 values")
+    omega = _finite(imu_angular_speed_rad_s, "imu_angular_speed_rad_s")
+    impulse = _finite(contact_impulse_ns, "contact_impulse_ns")
+    payload = _finite(payload_mass_kg, "payload_mass_kg")
+    if omega < 0 or impulse < 0 or payload <= 0:
+        raise ValueError("angular speed/impulse must be nonnegative and payload positive")
+    if contact_event:
+        event = "impact" if impulse >= 8.0 else "set_down"
+    elif pitch <= -20.0:
+        event = "pickup"
+    elif abs(pitch) >= 25.0 and omega >= 1.0:
+        event = "tilt"
+    elif omega > 0.08 or math.sqrt(accel[0]**2 + accel[1]**2) > 0.2:
+        event = "rolling"
+    else:
+        event = "stationary"
+    peak = math.sqrt(sum(v*v for v in accel)) + impulse / max(payload, 1.0)
+    return {"status": "KNOWN", "event_type": event, "impact_event": bool(contact_event),
+            "impact_exposure_index": peak,
+            "limitation": "single-episode heuristic; temporal reconstruction requires synchronized time series"}
+
+
+def n02_thermal_residual_reference(
+    *, observed_temperature_c: float | None, healthy_reference_temperature_c: float,
+    sensor_fault: bool, sensor_stale: bool, residual_threshold_c: float = 1.0
+) -> dict[str, Any]:
+    """Independent residual threshold against a separately supplied healthy RC trajectory."""
+    if sensor_fault or sensor_stale or observed_temperature_c is None:
+        return {"status": "UNKNOWN", "residual_c": None, "degradation_detectable": None}
+    observed = _finite(observed_temperature_c, "observed_temperature_c")
+    healthy = _finite(healthy_reference_temperature_c, "healthy_reference_temperature_c")
+    threshold = _finite(residual_threshold_c, "residual_threshold_c")
+    if threshold < 0:
+        raise ValueError("residual_threshold_c must be nonnegative")
+    residual = observed - healthy
+    return {"status": "KNOWN", "residual_c": residual,
+            "degradation_detectable": residual > threshold,
+            "limitation": "residual screening only; the healthy trajectory and thermal parameters require independent calibration"}
+
+
+def m01_rider_view_hazard_reference(
+    *, water_depth_estimate_mm: float, water_current_estimate_mps: float,
+    surface_visibility_estimate: float, camera_quality: float,
+    water_surface_reference_known: bool
+) -> dict[str, Any]:
+    """Rider-view flood-hazard screening with explicit camera/reference abstention."""
+    quality = _finite(camera_quality, "camera_quality")
+    depth = _finite(water_depth_estimate_mm, "water_depth_estimate_mm")
+    current = _finite(water_current_estimate_mps, "water_current_estimate_mps")
+    visibility = _finite(surface_visibility_estimate, "surface_visibility_estimate")
+    if not 0 <= quality <= 1 or depth < 0 or current < 0 or not 0 <= visibility <= 1:
+        raise ValueError("invalid rider-view hazard inputs")
+    if quality < 0.25 or not water_surface_reference_known:
+        return {"status": "UNKNOWN", "hazard_state": None, "riding_authorized": False}
+    hazard = depth > 100.0 or current > 0.7 or visibility < 0.25
+    return {"status": "KNOWN", "hazard_state": "hazard" if hazard else "no_declared_hazard",
+            "riding_authorized": False,
+            "limitation": "synthetic screening threshold only; never authorizes riding or flood crossing"}
+
+
+def m02_yaw_residual_reference(
+    *, speed_mps: float, steering_fraction: float, friction_estimate: float,
+    imu_yaw_rate_rad_s: float | None, imu_valid: bool, wheel_speed_valid: bool,
+    residual_threshold_rad_s: float = 0.25
+) -> dict[str, Any]:
+    """Recompute two-wheel yaw reference and fault-aware residual from declared model."""
+    speed = _finite(speed_mps, "speed_mps")
+    steering = _finite(steering_fraction, "steering_fraction")
+    friction = _finite(friction_estimate, "friction_estimate")
+    threshold = _finite(residual_threshold_rad_s, "residual_threshold_rad_s")
+    if speed < 0 or friction < 0 or threshold < 0:
+        raise ValueError("speed, friction and threshold must be nonnegative")
+    reference = speed * steering * max(friction, 0.05) / 0.32
+    if not imu_valid or not wheel_speed_valid or imu_yaw_rate_rad_s is None:
+        return {"status": "UNKNOWN", "reference_yaw_rate_rad_s": reference,
+                "yaw_residual_rad_s": None, "anomaly": None}
+    measured = _finite(imu_yaw_rate_rad_s, "imu_yaw_rate_rad_s")
+    residual = abs(measured - reference)
+    return {"status": "KNOWN", "reference_yaw_rate_rad_s": reference,
+            "yaw_residual_rad_s": residual, "anomaly": residual > threshold,
+            "limitation": "declared simplified yaw equation; not a full two-wheel dynamics or safety model"}
+
+
+def audit_synthetic_record(topic_id: str, record: dict[str, Any]) -> dict[str, Any]:
+    """Run a topic-mapped analytical candidate against one synthetic record.
+
+    The generator's label is used only as a comparison target in this audit; it is
+    never fed into the reference calculation. The result is synthetic consistency
+    evidence, not independent physical truth.
+    """
+    inputs = record.get("inputs", {})
+    gt = record.get("ground_truth", {})
+    gt_status = gt.get("status", "UNKNOWN")
+    gt_value = gt.get("value")
+    result: dict[str, Any]
+    if topic_id == "C01":
+        result = c01_appearance_group_reference(inputs["visible_hue_deg"], inputs["saturation"],
+            inputs["brightness"], inputs["surface_texture_index"])
+        predicted = result.get("value")
+    elif topic_id == "C02":
+        intr = inputs["camera_intrinsics"]
+        offsets = inputs["camera_lateral_offsets_m"]
+        views = [{"camera_center_m": [offsets[v["view_id"]], 0.0, 0.0],
+                  "pixel_u_px": v["u_px"], "pixel_v_px": v["v_px"]}
+                 for v in inputs["projected_pixels"]]
+        result = c02_multiview_triangulation_reference(views, fx_px=intr["fx_px"], fy_px=intr["fy_px"],
+            cx_px=intr["cx_px"], cy_px=intr["cy_px"], max_rms_px=2.0)
+        predicted = result.get("point_m")
+        if predicted is not None and isinstance(gt.get("simulator_state"), dict):
+            target = gt["simulator_state"].get("center_camera_m")
+            if target:
+                result["position_error_m"] = math.sqrt(sum((predicted[i]-target[i])**2 for i in range(3)))
+                result["position_within_5cm"] = result["position_error_m"] <= 0.05
+    elif topic_id == "S01":
+        if not inputs.get("geometry_known", False):
+            result = {"status": "UNKNOWN", "traversable": None}
+        else:
+            result = s01_traversability_reference(slope_deg=inputs["slope_deg"],
+                roughness_index=inputs["roughness_index"], step_height_m=inputs["step_height_m"],
+                footprint_clearance_m=inputs["footprint_clearance_m"],
+                friction_coefficient=inputs["friction_coefficient"])
+        predicted = ("traversable" if result.get("traversable") else "non_traversable") if result.get("traversable") is not None else None
+    elif topic_id == "S02":
+        if inputs.get("sensor_quality_indicator") != "NOMINAL":
+            result = {"status": "UNKNOWN", "source_classes": []}
+        else:
+            result = s02_vibration_source_reference(inputs["measured_base_vertical_acceleration_mps2"],
+                inputs["gait_phase_rad"], inputs["foot_contact_indicator"],
+                sample_rate_hz=float(record.get("sample_rate_hz", 100.0)))
+        predicted = result.get("source_classes")
+    elif topic_id == "H01":
+        result = h01_identity_free_sensor_reference(inputs["motion_energy_index"],
+            inputs["thermal_presence_index"], inputs.get("door_event", False))
+        predicted = result.get("occupancy_state")
+    elif topic_id == "H02":
+        flags = {k: float(bool(v)) for k, v in inputs["observed_hazard_flags"].items()}
+        result = h02_hazard_evidence_reference(flags, inputs["sensor_fault"], inputs["sensor_age_ms"],
+            max_age_ms=1000.0, minimum_usable_modalities=3)
+        predicted = {"HAZARD_SUPPORTED": "hazard_supported",
+                     "NO_HAZARD_SUPPORTED": "no_hazard_supported"}.get(result.get("status"))
+    elif topic_id == "N01":
+        result = n01_handling_event_reference(orientation_pitch_deg=inputs["orientation_pitch_deg"],
+            imu_accel_xyz_mps2=inputs["imu_accel_xyz_mps2"],
+            imu_angular_speed_rad_s=inputs["imu_angular_speed_rad_s"],
+            contact_event=inputs["contact_event"], contact_impulse_ns=inputs["contact_impulse_ns"],
+            payload_mass_kg=inputs["payload_mass_kg"])
+        predicted = result.get("event_type")
+    elif topic_id == "N02":
+        result = n02_thermal_residual_reference(
+            observed_temperature_c=inputs.get("temperature_telemetry_c"),
+            healthy_reference_temperature_c=inputs["healthy_reference_temperature_c"],
+            sensor_fault=inputs["temperature_sensor_fault"],
+            sensor_stale=inputs["temperature_sensor_stale"])
+        predicted = result.get("degradation_detectable")
+    elif topic_id == "V01":
+        speed = max(float(inputs["ego_speed_measurement_mps"]), 0.1)
+        distance = float(inputs["hazard_distance_measurement_m"])
+        result = v01_trajectory_water_hazard_reference(
+            relative_position_m=[distance, 0.0], relative_velocity_mps=[-speed, 0.0],
+            water_depth_m=float(inputs["water_depth_measurement_mm"])/1000.0,
+            max_water_depth_m=0.3, warning_ttc_s=3.0,
+            usable_modalities=int(inputs["usable_modality_count"]),
+            friction_coefficient=float(inputs["road_friction_estimate"]), minimum_friction=0.25)
+        predicted = ("hazard" if result.get("hazard_supported") else "no_declared_hazard") if result.get("status") == "KNOWN" else None
+    elif topic_id == "V02":
+        quality, ages, estimates = inputs["modality_quality"], inputs["sensor_timestamp_age_s"], inputs["normalized_hazard_estimates"]
+        streams = {name: [{"timestamp_s": -float(ages[name]), "risk_score": float(estimates[name]),
+                           "healthy": float(quality[name]) >= 0.5}] for name in estimates}
+        result = v02_asynchronous_evidence_reference(streams, query_time_s=0.0,
+            max_skew_s=0.2, max_age_s=0.2, minimum_streams=3,
+            contradiction_range=0.2, risk_threshold=0.5)
+        predicted = ("hazard" if result.get("risk_score", 0.0) >= 0.5 else "no_declared_hazard") if result.get("status") in {"RISK_SUPPORTED","NO_RISK_SUPPORTED"} else None
+    elif topic_id == "M01":
+        result = m01_rider_view_hazard_reference(
+            water_depth_estimate_mm=inputs["rider_view_water_depth_estimate_mm"],
+            water_current_estimate_mps=inputs["water_current_estimate_mps"],
+            surface_visibility_estimate=inputs["surface_visibility_estimate"],
+            camera_quality=inputs["camera_quality"],
+            water_surface_reference_known=inputs["water_surface_reference_known"])
+        predicted = result.get("hazard_state")
+    elif topic_id == "M02":
+        result = m02_yaw_residual_reference(speed_mps=inputs["speed_mps"],
+            steering_fraction=inputs["steering_fraction"], friction_estimate=inputs["surface_friction_estimate"],
+            imu_yaw_rate_rad_s=inputs.get("imu_yaw_rate_rad_s"), imu_valid=inputs["imu_valid"],
+            wheel_speed_valid=inputs["wheel_speed_valid"])
+        predicted = ("detected" if result.get("anomaly") else "not_detected") if result.get("status") == "KNOWN" else None
+    else:
+        raise ValueError(f"unsupported topic_id: {topic_id}")
+
+    ref_status = result.get("status", "UNKNOWN")
+    comparable = ref_status == "KNOWN" and gt_status == "KNOWN" and predicted is not None
+    agreement = None
+    if comparable:
+        if topic_id == "S02":
+            truth = set((gt_value or {}).get("source_classes_present", []))
+            predicted_set = set(predicted or [])
+            agreement = truth == predicted_set
+            result["source_set_jaccard"] = (len(truth & predicted_set) / len(truth | predicted_set)) if truth | predicted_set else 1.0
+        elif topic_id == "C02":
+            agreement = bool(result.get("position_within_5cm", False))
+        elif topic_id == "N02":
+            truth = (gt_value or {}).get("degradation_detectable_from_telemetry")
+            agreement = predicted is truth
+        elif topic_id == "M02":
+            truth = (gt_value or {}).get("anomaly")
+            agreement = predicted == truth
+        else:
+            agreement = predicted == gt_value
+    return {"topic_id": topic_id, "reference_status": ref_status, "ground_truth_status": gt_status,
+            "evaluable": comparable, "agreement": agreement, "prediction": predicted,
+            "reference_result": result}
+
+
