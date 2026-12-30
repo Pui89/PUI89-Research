@@ -25,7 +25,7 @@ jobs:
   synthetic-portfolio:
     name: Five-seed 6x12 synthetic evidence pipeline
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 45
     steps:
       - name: Check out research repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -52,21 +52,34 @@ jobs:
       - name: Test fast-track CLI import paths
         run: python -m unittest discover -s tests -p "test_q1_fast_track_cli_imports.py" -v
 
-      - name: Run fail-closed 6x12, five-seed synthetic portfolio
-        run: |
-          python research_tools/run_q1_portfolio.py \
-            --output-dir "$RUNNER_TEMP/pui89_q1_portfolio" \
-            --count 1200 \
-            --seeds 8901 18901 28901 38901 48901 \
-            --workers 4 \
-            --workstream-workers 12 \
-            --timeout 2400
+      - name: Test all-topic baseline runner
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
 
-      - name: Upload immutable Q1 synthetic evidence bundle
+      - name: Test five-seed integrity and experiment gates
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v
+
+      - name: Test generator and ground-truth contracts
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
+
+      - name: Run five-seed all-12 generator and integrity audit
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/run_five_seed_portfolio.py \
+            --count 1200 \
+            --out "$RUNNER_TEMP/pui89_five_seed_portfolio"
+
+      - name: Upload immutable five-seed all-12 evidence bundle
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pui89-q1-12-topic-synthetic-evidence
-          path: ${{ runner.temp }}/pui89_q1_portfolio/
+          name: pui89-five-seed-all-12-synthetic-evidence
+          path: ${{ runner.temp }}/pui89_five_seed_portfolio/
           if-no-files-found: warn
           retention-days: 14
