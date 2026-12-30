@@ -1,0 +1,52 @@
+# ทะเบียนความครอบคลุม Independent Analytical Reference ทั้ง 12 หัวข้อ — 30 ธันวาคม 2026
+
+**สถานะ implementation:** ครบ 12/12 หัวข้อ และชุดทดสอบ CI ผ่านครบ  
+**Independent physical reference:** ยังไม่มี 0/12  
+**Physical validation:** ยังไม่ได้ดำเนินการ  
+**Q1 readiness:** ยัง BLOCKED ทั้ง 12 หัวข้อ
+
+## ขอบเขตการ Implement
+
+| หัวข้อ | Computational reference ที่ Implement | การทดสอบหลัก |
+|---|---|---|
+| C01 | คำนวณคะแนนและจัดกลุ่มลักษณะภายนอก 4 กลุ่ม | ทดสอบขอบเขตกลุ่มและ UNKNOWN |
+| C02 | Triangulation จากรังสี pinhole camera หลายมุม | ทดสอบการสร้างพิกัด 3 มิติและกรณี baseline เสื่อมสภาพ |
+| S01 | ตรวจเงื่อนไข traversability และระยะขอบ support polygon | ทดสอบ COM ภายใน/ภายนอก support polygon |
+| S02 | แยกองค์ประกอบ gait harmonic และวิเคราะห์ residual ตาม contact | ทดสอบสัญญาณ gait ปกติ |
+| H01 | นับ occupancy จากตำแหน่ง anonymous agent ภายใน polygon | ทดสอบการนับโดยไม่ใช้ identity |
+| H02 | ประเมิน hazard จาก threshold, sensor fault, freshness และจำนวน modality | ทดสอบหลักฐานเพียงพอและไม่เพียงพอ |
+| N01 | แบ่ง contact event และคำนวณ impulse ด้วย trapezoidal integration | ทดสอบแรงคงที่กับ impulse เชิงวิเคราะห์ |
+| N02 | จำลองการตอบสนอง thermal RC แบบ first-order | ทดสอบสมการ step response และ steady state |
+| V01 | คำนวณ TTC จาก relative velocity และตรวจ water-depth threshold | ทดสอบ TTC เชิงวิเคราะห์ |
+| V02 | จัดแนว timestamp แบบ asynchronous และ abstain เมื่อข้อมูลขัดแย้ง | ทดสอบการจัดแนวและ contradiction |
+| M01 | คำนวณจุดตัด camera ray กับระนาบถนน/ผิวน้ำ | ทดสอบความลึกจากระนาบแนวนอนและ ray ขนาน |
+| M02 | คำนวณ lean angle และ friction utilization ของรถสองล้อ | ทดสอบกรณีวิ่งตรงและ sensor fault |
+
+## ไฟล์ที่เกี่ยวข้อง
+
+- [โค้ด reference ทั้ง 12 หัวข้อ](../../src/pui89_core/independent_references.py)
+- [Unit tests](../../tests/test_independent_reference_coverage.py)
+- [Machine-readable register](../../config/independent_reference_gaps.v1.json)
+- [Validator](../../tools/validate_independent_reference_gaps.py)
+- [English report](PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.md)
+
+โค้ด reference แยกจาก generator และไม่ import `topic_generators.py` หรือฟังก์ชันสร้าง target ของ generator
+
+## ข้อจำกัดสำคัญ
+
+ผล CI **439 passed + 34 subtests passed** ยืนยันความสอดคล้องของซอฟต์แวร์และกรณีทดสอบเชิงวิเคราะห์เท่านั้น ไม่ได้ยืนยันว่าแบบจำลองตรงกับโลกจริง มี sensor calibration, simulator fidelity, physical ground truth, safety validation หรือ sim-to-real performance
+
+แบบจำลองมีสมมติฐานเฉพาะ เช่น pinhole camera ที่แกนกล้องขนาน, support polygon ที่กำหนดไว้, gait residual decomposition, threshold ของ sensor, single-node thermal RC, constant-velocity TTC, ระนาบถนน/ผิวน้ำ และ steady-state two-wheel dynamics
+
+## ผล Full Fast Track
+
+- GitHub Actions: [52712903414 — SUCCESS](https://github.com/Pui89/PUI89-Research/actions/runs/52712903414)
+- 4/4 workflow jobs ผ่าน
+- 72 workstreams: วางแผน 12 primary + 60 adaptation; ไม่ใช่ 72 การทดลองที่รันแล้ว
+- 10 seeds, 12 topics × 1,200 records × 10 = **144,000 synthetic records**
+- Semantic audits 120/120 ผ่าน ครอบคลุม 144,000 records
+- Structural audits 120/120 ผ่าน ครอบคลุม 144,000 records
+- Seed artifact/hash/group-split audits 10/10 ผ่าน
+- Artifact: [165 files](https://github.com/Pui89/PUI89-Research/actions/runs/52712903414/artifacts/18225805246)
+
+ยังไม่ได้ฝึก Deep Learning, ยังไม่ได้ fit classical baselines, ยังไม่มี physical/real-world validation และยังไม่มีการยืนยัน novelty หรือสิทธิข้อมูลครบถ้วน

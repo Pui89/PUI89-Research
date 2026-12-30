@@ -245,6 +245,10 @@ PUI89-Research เป็นโครงการวิจัยอิสระ �
 
 ใช้กับทั้ง 12 หัวข้อ: สร้าง label อัตโนมัติเท่านั้น ไม่ใช้ Human Annotation, Manual Correction หรือ Pseudo-Labels ใช้เฉพาะค่าจากเซนเซอร์ เรขาคณิตที่สอบเทียบ กฎ deterministic สมการฟิสิกส์ และ metadata ที่ตรวจสอบที่มาได้ หากหลักฐานไม่พอให้เป็น UNKNOWN ส่วน independent ground truth ต้องมาจากการวัดหรือ reference ที่แยกจากวิธีสร้าง label
 
+## Independent Analytical Reference — ครบ 12 หัวข้อ
+
+- [ทะเบียนความครอบคลุมภาษาไทย](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.th.md) · [English](docs/q1-publication/PUI89_INDEPENDENT_REFERENCE_GAP_REGISTER_20261230.md) — computational reference candidates ทั้ง 12 หัวข้อ พร้อม analytical tests และขอบเขตที่ยังไม่ผ่าน physical validation
+
 ## ทะเบียนช่องว่างหลักและตัวติดตามการดำเนินงาน
 
 - [ตัวติดตามการดำเนินงานภาษาไทย](docs/PUI89_MASTER_GAP_REGISTER_EXECUTION_TRACKER_20261216.th.md) — ทะเบียนงานตามลำดับความสำคัญ สถานะหลักฐาน dependency เกณฑ์วิศวกรรมของผลิตภัณฑ์ทั้ง 6 และลำดับดำเนินการแบบไม่มีค่าใช้จ่าย
