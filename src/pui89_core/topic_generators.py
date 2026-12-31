@@ -293,7 +293,12 @@ def _scenario(c,r,context=None):
   friction_saturation_steps=0; requested_lateral_peak=0.0
   curvature=math.tan(steering)/wheelbase
   for step in range(steps):
-   disturbance=disturbance_scale*r.uniform(-1,1) if step%9==0 else 0.0
+   if scenario_mode=="instability" and step%9<6:
+    disturbance=r.choice((-1.0,1.0))*r.uniform(10.0,disturbance_scale)
+   elif step%9==0:
+    disturbance=disturbance_scale*r.uniform(-1,1)
+   else:
+    disturbance=0.0
    requested_lateral_accel=speed*speed*curvature+disturbance
    friction_limit=mu*9.81
    actual_lateral_accel=max(-friction_limit,min(friction_limit,requested_lateral_accel))
