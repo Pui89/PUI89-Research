@@ -281,7 +281,11 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         labelled_for_audit = [r for r in rows if label_for(topic, r) is not None]
         result["group_split_audit"] = build_group_split_audit(labelled_for_audit, args.seed)
         if topic == "N02":
-            result["residual_baseline_diagnostics"] = evaluate_n02_residual_baselines(rows)
+            audit_split = assign_group_splits(labelled_for_audit, args.seed)
+            heldout_rows = [r for r in labelled_for_audit if audit_split[str(r["record_id"])] == "test"]
+            result["residual_baseline_diagnostics"] = evaluate_n02_residual_baselines(heldout_rows)
+            result["residual_baseline_diagnostics"]["evaluation_partition"] = "held_out_synthetic_thermal_parameter_groups"
+            result["residual_baseline_diagnostics"]["heldout_group_count"] = len({grouping_key_for(r)[1] for r in heldout_rows})
             result["controller_policy"] = {
                 "status": "RULE_SPECIFIED_NOT_SIMULATED",
                 "policy": "thermal_protect >=55C or >=25C above ambient: fan 1.0/load 0.50; balanced >=45C or >=18C above ambient: fan 0.75/load 0.75; battery conserve <=20% below 45C: fan 0.35/load 0.80; otherwise fan 0.50/load 1.0",
