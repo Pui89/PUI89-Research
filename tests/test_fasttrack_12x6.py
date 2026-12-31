@@ -65,6 +65,32 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertGreater(result["ablation"]["results"]["n_leave_one_view_evaluations"], 0)
         self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 4)
 
+    def test_m02_observed_yaw_residual_is_not_the_latent_ground_truth(self):
+        rows = generate_topic_records("M02", count=160, seed=8901)
+        known = [row for row in rows if row["ground_truth"]["status"] == "KNOWN"]
+        self.assertTrue(known)
+        differences = []
+        for row in known:
+            inputs = row["inputs"]
+            value = row["ground_truth"]["value"]
+            self.assertIn("yaw_residual_estimate_rad_s", inputs)
+            self.assertIn("evaluation_reference", row["ground_truth"])
+            differences.append(abs(inputs["yaw_residual_estimate_rad_s"] - value["yaw_residual_rad_s"]))
+        self.assertGreater(max(differences), 0.005)
+
+    def test_n02_observed_thermal_residual_is_not_the_latent_ground_truth(self):
+        rows = generate_topic_records("N02", count=160, seed=8901)
+        known = [row for row in rows if row["ground_truth"]["status"] == "KNOWN"]
+        self.assertTrue(known)
+        differences = []
+        for row in known:
+            inputs = row["inputs"]
+            value = row["ground_truth"]["value"]
+            self.assertIn("evaluation_reference", row["ground_truth"])
+            measured_residual = inputs["temperature_telemetry_c"] - inputs["healthy_reference_temperature_c"]
+            differences.append(abs(measured_residual - value["thermal_model_residual_c"]))
+        self.assertGreater(max(differences), 0.005)
+
     def test_s01_separates_noisy_geometry_from_latent_traversability_reference(self):
         rows = generate_topic_records("S01", count=200, seed=8901)
         for row in rows:
