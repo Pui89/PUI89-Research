@@ -227,6 +227,12 @@ def _scenario(c,r,context=None):
    "value":{"degradation_state":degradation} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
    "source":"two_node_synthetic_thermal_rc_with_independent_nominal_healthy_model_residuals_and_actuator_fault_injection",
+   "simulator_latent_truth_audit_only":{
+    "ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
+    "battery_state_pct":_r(battery,3),"r_core_sink_k_per_w":_r(r_core_sink,5),
+    "r_sink_air_k_per_w":_r(r_sink_air,5),"fan_efficiency_factor":_r(fan_efficiency,5),
+    "airflow_factor":_r(airflow_factor,5)
+   },
    "rule":"model inputs include independently computed measured-minus-nominal-healthy-two-node-RC residuals; injected plant degradation does not alter nominal predictor parameters; residuals are observations, not ground truth; all model parameters are synthetic uncalibrated assumptions"}
   return inputs,gt
  if c=="V01":
