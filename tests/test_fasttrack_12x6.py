@@ -53,14 +53,14 @@ class FastTrackPortfolioTests(unittest.TestCase):
                         self.assertTrue(gt.get("source"))
 
     def test_c02_uses_multiview_3d_triangulation_not_trivial_validity_classification(self):
-        payload, _ = build_topic_artifacts("C02", count=120, seed=8901)
+        payload, _ = build_topic_artifacts("C02", count=1200, seed=8901)
         rows = [json.loads(line) for line in payload.decode("utf-8").splitlines()]
         result = _score_topic(rows, "C02")
         self.assertEqual(result["status"], "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY")
         self.assertGreater(result["test_valid_triangulations"], 0)
         self.assertGreater(result["classical_baseline_comparison"]["single_view_median_range_mean_position_error_m"],
                            result["position_error_m"]["mean"])
-        self.assertEqual(result["calibration"]["status"], "NOT_COMPUTED_REGRESSION_UNCERTAINTY")
+        self.assertEqual(result["calibration"]["status"], "VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY")
 
     def test_s02_robot_anomaly_target_is_derived_from_deterministic_source_classes(self):
         rows = generate_topic_records("S02", count=300, seed=8901)
