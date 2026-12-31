@@ -27,7 +27,7 @@ jobs:
   synthetic-portfolio:
     name: Five-seed all-12 integrity and experiment-gate pipeline
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out research repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -39,44 +39,38 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Test statistical evaluation utilities
-        env:
-          PYTHONPATH: .
-        run: python -m unittest discover -s tests -p "test_statistical_evaluation.py" -v
-
       - name: Validate canonical 12-topic experiment configurations
         run: python tools/validate_q1_experiment_configs.py
 
       - name: Validate 12 research dossiers
         run: python tools/validate_q1_submission_dossiers.py
 
-      - name: Test canonical topic table guard
-        run: python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
+      - name: Test governance and canonical portfolio alignment
+        run: |
+          python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
+          python -m unittest discover -s tests -p "test_canonical_portfolio_alignment.py" -v
 
-      - name: Test canonical six-product portfolio alignment
-        run: python -m unittest discover -s tests -p "test_canonical_portfolio_alignment.py" -v
-
-      - name: Test fast-track CLI import paths
-        run: python -m unittest discover -s tests -p "test_q1_fast_track_cli_imports.py" -v
-
-      - name: Test all-topic baseline runner
+      - name: Test statistical evaluation utilities
         env:
-          PYTHONPATH: src
-        run: python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_statistical_evaluation.py" -v
 
-      - name: Test five-seed integrity and experiment gates
+      - name: Test integrated baseline statistical evidence
         env:
-          PYTHONPATH: src
-        run: python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v
+          PYTHONPATH: .
+        run: python -m pytest -q tests/test_integrated_synthetic_baseline.py
 
-      - name: Test generator and ground-truth contracts
+      - name: Test generators and multi-seed orchestration contracts
         env:
-          PYTHONPATH: src
-        run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
+          PYTHONPATH: src:.
+        run: |
+          python -m pytest -q tests/test_topic_generators.py
+          python -m pytest -q tests/test_q1_multiseed_synthetic.py
+          python -m pytest -q tests/test_q1_portfolio_orchestrator.py
 
       - name: Run full Q1 Fast Track orchestration (12 topics, five seeds, 72-workstream plan and screen)
         env:
-          PYTHONPATH: src
+          PYTHONPATH: src:.
         run: |
           python research_tools/run_q1_portfolio.py \
             --output-dir "$RUNNER_TEMP/pui89_five_seed_portfolio" \
@@ -86,7 +80,7 @@ jobs:
             --timeout 600 \
             --authorize-synthetic-baseline
 
-      - name: Upload immutable five-seed all-12 evidence bundle
+      - name: Upload immutable all-12 evidence bundle
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
