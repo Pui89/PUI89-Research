@@ -289,7 +289,9 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                 errors.append("M02_stability_state_invalid")
             for key in ("timestamped_imu_roll_rad","timestamped_imu_roll_rate_rad_s",
                         "timestamped_imu_yaw_rate_rad_s","steering_angle_rad","vehicle_speed_mps",
-                        "surface_friction_estimate","contact_load_n"):
+                        "surface_friction_estimate","contact_load_n","imu_roll_abs_peak_rad",
+                        "imu_roll_rate_abs_peak_rad_s","imu_yaw_rate_abs_peak_rad_s",
+                        "imu_roll_rms_rad","imu_roll_rate_rms_rad_s"):
                 if not isinstance(x.get(key),(int,float)):
                     errors.append("M02_missing_dynamic_observation")
             if value.get("roll_angle_peak_rad") is None or value.get("roll_rate_peak_rad_s") is None:
