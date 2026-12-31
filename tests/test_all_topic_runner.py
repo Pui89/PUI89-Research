@@ -165,22 +165,42 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertTrue(all(row["room_layout_group_id"].endswith(row["site_device_group_id"].split("-")[-1])
                             for row in rows))
 
-    def test_h01_has_anonymous_multi_occupant_count_proxy_and_no_identity_data(self):
+    def test_h01_has_anonymous_multi_occupant_tof_grid_and_no_identity_data(self):
         from pui89_core.topic_generators import generate_topic_records, validate_topic_records
         rows = generate_topic_records("H01", 1200, 8901)
         self.assertEqual(validate_topic_records(rows)["status"], "PASS")
-        counts = []
+        valid_cells = 0
         for row in rows:
             inputs = row["inputs"]
             latent = row["ground_truth"].get("simulator_latent_truth_audit_only", {})
             self.assertFalse(inputs["identity_features_required"])
+            self.assertFalse(inputs["raw_identity_data_collected"])
             self.assertIn(latent.get("occupancy_count"), (0, 1, 2, 3))
-            proxy = inputs["tof_anonymous_range_count_proxy"]
-            self.assertTrue(proxy is None or proxy in (0, 1, 2, 3))
-            if proxy is not None:
-                counts.append(proxy)
-        self.assertTrue(any(value >= 2 for value in counts))
+            self.assertNotIn("tof_anonymous_range_count_proxy", inputs)
+            grid = inputs["tof_range_grid_m"]
+            self.assertEqual(inputs["tof_range_grid_shape"], [4, 4])
+            self.assertEqual(len(grid), 4)
+            self.assertTrue(all(len(line) == 4 for line in grid))
+            cells = [value for line in grid for value in line]
+            self.assertAlmostEqual(inputs["tof_range_coverage_fraction"],
+                                   sum(value is not None for value in cells) / 16.0, places=4)
+            if inputs["tof_sensor_fault"]:
+                self.assertTrue(all(value is None for value in cells))
+            valid_cells += sum(value is not None for value in cells)
+        self.assertGreater(valid_cells, 0)
         self.assertTrue(any(row["ground_truth"]["simulator_latent_truth_audit_only"]["occupancy_count"] >= 2 for row in rows))
+
+    def test_h01_tof_connected_component_counter_handles_merging_and_sensor_abstention(self):
+        from scripts.run_all_topics import estimate_h01_tof_cluster_count
+        row = {"inputs": {"tof_sensor_fault": False, "tof_range_grid_m": [
+            [1.0, 1.1, None, None],
+            [None, None, None, None],
+            [None, 1.2, None, 1.3],
+            [None, None, None, None],
+        ]}}
+        self.assertEqual(estimate_h01_tof_cluster_count(row), 2)
+        row["inputs"]["tof_sensor_fault"] = True
+        self.assertIsNone(estimate_h01_tof_cluster_count(row))
 
     def test_n02_has_episode_residual_traces_and_shared_thermal_parameter_groups(self):
         from collections import Counter
