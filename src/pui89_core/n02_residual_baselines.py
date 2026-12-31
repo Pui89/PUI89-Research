@@ -148,7 +148,7 @@ def evaluate_n02_residual_baselines(
         "limitations": [
             "Synthetic two-node RC assumptions only; no external thermal calibration.",
             "No workload/ambient transient OOD or parameter-shift stress matrix.",
-            "No paired controller simulation, thermal-limit safety proof, or energy/throughput trade-off experiment.",
+            "Paired controller counterfactual is reported separately; no external thermal calibration, thermal-limit safety proof, or measured energy/throughput evidence.",
             "Thresholds calibrated on synthetic training/validation healthy episodes are not hardware-calibrated operating limits.",
         ],
         "training_authorized": False,
@@ -156,7 +156,7 @@ def evaluate_n02_residual_baselines(
     }
 
 
-def simulate_n02_controller_pair(row: dict[str, Any]) -> dict[str, Any] | None:
+def simulate_n02_controller_pair(row: dict[str, Any], policy_config: dict[str, float] | None = None) -> dict[str, Any] | None:
     """Run paired synthetic plant counterfactuals from identical episode parameters."""
     audit = row.get("ground_truth", {}).get("simulator_latent_truth_audit_only", {})
     required = ("ambient_temperature_c", "workload_heat_w", "battery_state_pct",
@@ -182,7 +182,7 @@ def simulate_n02_controller_pair(row: dict[str, Any]) -> dict[str, Any] | None:
         dt = 2.0
         for _ in range(900):
             if adaptive:
-                policy = rule_based_fan_load_policy(core, ambient, workload, battery)
+                policy = rule_based_fan_load_policy(core, ambient, workload, battery, policy_config=policy_config)
                 command = float(policy["fan_command_fraction"])
                 load_scale = float(policy["workload_scale"])
             else:
@@ -210,29 +210,33 @@ def simulate_n02_controller_pair(row: dict[str, Any]) -> dict[str, Any] | None:
     return {"baseline": run(False), "rule_policy": run(True)}
 
 
-def evaluate_n02_controller_counterfactual(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Aggregate paired controller results on held-out synthetic episodes only."""
-    paired = []
-    skipped = 0
-    for row in rows:
-        if row.get("ground_truth", {}).get("status") != "KNOWN":
-            skipped += 1
-            continue
-        result = simulate_n02_controller_pair(row)
-        if result is None:
-            skipped += 1
-            continue
-        paired.append(result)
-    if not paired:
-        return {"status": "NO_VALID_PAIRED_SYNTHETIC_EPISODES", "episodes": 0, "skipped": skipped}
+N02_CONTROLLER_CANDIDATES: tuple[dict[str, float], ...] = (
+    {"high_temperature_c": 52.0, "high_margin_c": 23.0, "high_fan": 0.70, "high_load": 0.92,
+     "mid_temperature_c": 47.0, "mid_margin_c": 19.0, "mid_fan": 0.48, "mid_load": 0.98,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.90, "normal_fan": 0.42},
+    {"high_temperature_c": 50.0, "high_margin_c": 21.0, "high_fan": 0.82, "high_load": 0.88,
+     "mid_temperature_c": 46.0, "mid_margin_c": 18.0, "mid_fan": 0.58, "mid_load": 0.96,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.90, "normal_fan": 0.48},
+    {"high_temperature_c": 48.0, "high_margin_c": 20.0, "high_fan": 0.90, "high_load": 0.84,
+     "mid_temperature_c": 44.0, "mid_margin_c": 17.0, "mid_fan": 0.65, "mid_load": 0.93,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.88, "normal_fan": 0.52},
+    {"high_temperature_c": 55.0, "high_margin_c": 25.0, "high_fan": 1.00, "high_load": 0.50,
+     "mid_temperature_c": 45.0, "mid_margin_c": 18.0, "mid_fan": 0.75, "mid_load": 0.75,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.80, "normal_fan": 0.50},
+)
+
+
+def _controller_summary(paired: list[dict[str, Any]], skipped: int,
+                        policy_config: dict[str, float]) -> dict[str, Any]:
     def mean(policy: str, metric: str) -> float:
         return sum(item[policy][metric] for item in paired) / len(paired)
     baseline_energy = mean("baseline", "fan_energy_wh")
     policy_energy = mean("rule_policy", "fan_energy_wh")
     baseline_work = mean("baseline", "delivered_work_ws")
     policy_work = mean("rule_policy", "delivered_work_ws")
+    baseline_violations = sum(item["baseline"]["thermal_limit_violation_steps"] > 0 for item in paired)
+    policy_violations = sum(item["rule_policy"]["thermal_limit_violation_steps"] > 0 for item in paired)
     return {
-        "status": "PAIRED_SYNTHETIC_CONTROLLER_COUNTERFACTUAL_ONLY_NOT_HARDWARE_VALIDATION",
         "episodes": len(paired),
         "skipped_episodes": skipped,
         "baseline_mean_max_core_temperature_c": mean("baseline", "max_core_temperature_c"),
@@ -243,9 +247,116 @@ def evaluate_n02_controller_counterfactual(rows: list[dict[str, Any]]) -> dict[s
         "baseline_mean_delivered_work_ws": baseline_work,
         "rule_policy_mean_delivered_work_ws": policy_work,
         "delivered_work_change_pct": ((policy_work - baseline_work) / baseline_work * 100.0) if baseline_work else None,
-        "baseline_thermal_violation_episodes": sum(any(x["baseline"]["thermal_limit_violation_steps"] > 0 for x in [item]) for item in paired),
-        "rule_policy_thermal_violation_episodes": sum(item["rule_policy"]["thermal_limit_violation_steps"] > 0 for item in paired),
-        "interpretation": "Paired counterfactual under the same synthetic plant assumptions; not an actuated controller, hardware-calibrated model, safety proof or energy/throughput claim.",
+        "baseline_thermal_violation_episodes": baseline_violations,
+        "rule_policy_thermal_violation_episodes": policy_violations,
+        "thermal_violation_episode_ratio": policy_violations / baseline_violations if baseline_violations else (0.0 if not policy_violations else None),
+        "policy_config": dict(policy_config),
+    }
+
+
+def _paired_controller_rows(rows: list[dict[str, Any]],
+                            policy_config: dict[str, float]) -> tuple[list[dict[str, Any]], int]:
+    paired = []
+    skipped = 0
+    for row in rows:
+        if row.get("ground_truth", {}).get("status") != "KNOWN":
+            skipped += 1
+            continue
+        result = simulate_n02_controller_pair(row, policy_config=policy_config)
+        if result is None:
+            skipped += 1
+            continue
+        paired.append(result)
+    return paired, skipped
+
+
+def tune_n02_controller_policy(calibration_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Select a transparent rule policy on TRAIN/VALIDATION synthetic episodes only."""
+    if len(calibration_rows) < 10:
+        return {
+            "status": "INSUFFICIENT_TRAIN_VALIDATION_EPISODES",
+            "calibration_partition": "TRAIN_AND_VALIDATION_ONLY",
+            "calibration_episodes": len(calibration_rows),
+            "selected_policy": dict(N02_CONTROLLER_CANDIDATES[0]),
+            "candidate_scores": [],
+            "tuned_on_test_data": False,
+        }
+    candidates = []
+    for index, config in enumerate(N02_CONTROLLER_CANDIDATES):
+        paired, skipped = _paired_controller_rows(calibration_rows, config)
+        if len(paired) < 10:
+            continue
+        metrics = _controller_summary(paired, skipped, config)
+        ratio = metrics["thermal_violation_episode_ratio"]
+        energy_delta = metrics["fan_energy_change_pct"]
+        work_delta = metrics["delivered_work_change_pct"]
+        # Predeclared composite objective: thermal violations dominate, while
+        # energy overhead and lost delivered-work proxy are explicit penalties.
+        score = (
+            100.0 * (ratio if ratio is not None else 1.0)
+            + 0.60 * max(0.0, energy_delta or 0.0)
+            + 0.80 * max(0.0, -(work_delta or 0.0))
+        )
+        candidates.append({
+            "candidate_index": index,
+            "objective_score": score,
+            "validation_metrics": metrics,
+        })
+    if not candidates:
+        return {
+            "status": "INSUFFICIENT_VALID_PAIRED_TRAIN_VALIDATION_EPISODES",
+            "calibration_partition": "TRAIN_AND_VALIDATION_ONLY",
+            "calibration_episodes": len(calibration_rows),
+            "selected_policy": dict(N02_CONTROLLER_CANDIDATES[0]),
+            "candidate_scores": [],
+            "tuned_on_test_data": False,
+        }
+    selected = min(candidates, key=lambda item: (item["objective_score"], item["candidate_index"]))
+    return {
+        "status": "TUNED_ON_SYNTHETIC_TRAIN_VALIDATION_ONLY",
+        "calibration_partition": "TRAIN_AND_VALIDATION_ONLY",
+        "calibration_episodes": len(calibration_rows),
+        "selected_candidate_index": selected["candidate_index"],
+        "selected_policy": dict(N02_CONTROLLER_CANDIDATES[selected["candidate_index"]]),
+        "selected_validation_metrics": selected["validation_metrics"],
+        "candidate_scores": [
+            {"candidate_index": item["candidate_index"], "objective_score": item["objective_score"]}
+            for item in candidates
+        ],
+        "objective": "100*thermal_violation_episode_ratio + 0.60*positive_fan_energy_change_pct + 0.80*positive_delivered_work_loss_pct",
+        "tuned_on_test_data": False,
+        "hardware_calibrated": False,
+    }
+
+
+def evaluate_n02_controller_counterfactual(
+    rows: list[dict[str, Any]],
+    calibration_rows: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Tune on TRAIN/VALIDATION only, then evaluate the selected policy on held-out rows."""
+    tuning = tune_n02_controller_policy(calibration_rows) if calibration_rows is not None else {
+        "status": "NOT_TUNED_NO_TRAIN_VALIDATION_ROWS",
+        "calibration_partition": "NONE",
+        "selected_policy": dict(N02_CONTROLLER_CANDIDATES[0]),
+        "candidate_scores": [],
+        "tuned_on_test_data": False,
+    }
+    config = tuning["selected_policy"]
+    paired, skipped = _paired_controller_rows(rows, config)
+    if not paired:
+        return {
+            "status": "NO_VALID_PAIRED_SYNTHETIC_EPISODES",
+            "episodes": 0,
+            "skipped_episodes": skipped,
+            "policy_tuning": tuning,
+        }
+    return {
+        "status": "PAIRED_SYNTHETIC_CONTROLLER_COUNTERFACTUAL_ONLY_NOT_HARDWARE_VALIDATION",
+        **_controller_summary(paired, skipped, config),
+        "policy_tuning": tuning,
+        "evaluation_partition": "HELD_OUT_SYNTHETIC_THERMAL_PARAMETER_GROUPS",
+        "tuned_on_test_data": False,
+        "interpretation": "Policy selection uses only synthetic train/validation episodes; reported counterfactuals use held-out synthetic groups. Neither establishes hardware performance, thermal safety, or production readiness.",
     }
 
 
@@ -254,29 +365,38 @@ def rule_based_fan_load_policy(
     ambient_temperature_c: float,
     workload_heat_w: float,
     battery_state_pct: float,
+    policy_config: dict[str, float] | None = None,
 ) -> dict[str, float | str]:
-    """Return a transparent rule proposal; does not actuate or simulate hardware."""
+    """Return a configurable transparent proposal; never actuates hardware."""
+    config = policy_config or {
+        "high_temperature_c": 55.0, "high_margin_c": 25.0,
+        "high_fan": 1.0, "high_load": 0.50,
+        "mid_temperature_c": 45.0, "mid_margin_c": 18.0,
+        "mid_fan": 0.75, "mid_load": 0.75,
+        "battery_threshold_pct": 20.0, "battery_fan": 0.35,
+        "battery_load": 0.80, "normal_fan": 0.50,
+    }
     margin = core_temperature_c - ambient_temperature_c
-    if core_temperature_c >= 55.0 or margin >= 25.0:
-        fan_command = 1.0
-        load_scale = 0.50
+    if core_temperature_c >= config["high_temperature_c"] or margin >= config["high_margin_c"]:
+        fan_command = config["high_fan"]
+        load_scale = config["high_load"]
         mode = "thermal_protect"
-    elif core_temperature_c >= 45.0 or margin >= 18.0:
-        fan_command = 0.75
-        load_scale = 0.75
+    elif core_temperature_c >= config["mid_temperature_c"] or margin >= config["mid_margin_c"]:
+        fan_command = config["mid_fan"]
+        load_scale = config["mid_load"]
         mode = "balanced_cooling"
-    elif battery_state_pct <= 20.0 and core_temperature_c < 45.0:
-        fan_command = 0.35
-        load_scale = 0.80
+    elif battery_state_pct <= config["battery_threshold_pct"] and core_temperature_c < config["mid_temperature_c"]:
+        fan_command = config["battery_fan"]
+        load_scale = config["battery_load"]
         mode = "battery_conserve"
     else:
-        fan_command = 0.50
+        fan_command = config["normal_fan"]
         load_scale = 1.0
         mode = "nominal"
     return {
         "mode": mode,
-        "fan_command_fraction": fan_command,
-        "workload_scale": load_scale,
+        "fan_command_fraction": max(0.0, min(1.0, fan_command)),
+        "workload_scale": max(0.0, min(1.0, load_scale)),
         "declared_workload_heat_w": max(0.0, workload_heat_w),
         "actuation_performed": False,
     }
