@@ -156,6 +156,99 @@ def evaluate_n02_residual_baselines(
     }
 
 
+def simulate_n02_controller_pair(row: dict[str, Any]) -> dict[str, Any] | None:
+    """Run paired synthetic plant counterfactuals from identical episode parameters."""
+    audit = row.get("ground_truth", {}).get("simulator_latent_truth_audit_only", {})
+    required = ("ambient_temperature_c", "workload_heat_w", "battery_state_pct",
+                "r_core_sink_k_per_w", "r_sink_air_k_per_w",
+                "fan_efficiency_factor", "airflow_factor")
+    if any(not isinstance(audit.get(key), (int, float)) for key in required):
+        return None
+    ambient = float(audit["ambient_temperature_c"])
+    workload = float(audit["workload_heat_w"])
+    battery = float(audit["battery_state_pct"])
+    r_core_sink = max(0.01, float(audit["r_core_sink_k_per_w"]))
+    r_sink_air = max(0.01, float(audit["r_sink_air_k_per_w"]))
+    fan_efficiency = max(0.1, min(1.2, float(audit["fan_efficiency_factor"])))
+    airflow_factor = max(0.1, min(2.0, float(audit["airflow_factor"])))
+
+    def run(adaptive: bool) -> dict[str, float]:
+        core = ambient + 3.0
+        sink = ambient + 1.5
+        energy_wh = 0.0
+        delivered_work = 0.0
+        max_core = core
+        thermal_violation_steps = 0
+        dt = 2.0
+        for _ in range(900):
+            if adaptive:
+                policy = rule_based_fan_load_policy(core, ambient, workload, battery)
+                command = float(policy["fan_command_fraction"])
+                load_scale = float(policy["workload_scale"])
+            else:
+                command = max(0.0, min(1.0, (core - 38.0) / 24.0))
+                load_scale = 1.0
+            commanded_rpm = 500.0 + 3500.0 * command
+            fan_rpm = commanded_rpm * fan_efficiency
+            airflow = (fan_rpm / 4200.0) * airflow_factor
+            q_core_sink = (core - sink) / r_core_sink
+            q_sink_air = (sink - ambient) * (1.0 / r_sink_air + 2.2 * airflow)
+            core += ((workload * load_scale - q_core_sink) / 900.0) * dt
+            sink += ((q_core_sink - q_sink_air) / 2200.0) * dt
+            fan_current = 0.18 + 0.00022 * fan_rpm
+            energy_wh += 12.0 * fan_current * dt / 3600.0
+            delivered_work += workload * load_scale * dt
+            max_core = max(max_core, core)
+            thermal_violation_steps += int(core > 55.0)
+        return {
+            "max_core_temperature_c": max_core,
+            "fan_energy_wh": energy_wh,
+            "delivered_work_ws": delivered_work,
+            "thermal_limit_violation_steps": float(thermal_violation_steps),
+        }
+
+    return {"baseline": run(False), "rule_policy": run(True)}
+
+
+def evaluate_n02_controller_counterfactual(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate paired controller results on held-out synthetic episodes only."""
+    paired = []
+    skipped = 0
+    for row in rows:
+        if row.get("ground_truth", {}).get("status") != "KNOWN":
+            skipped += 1
+            continue
+        result = simulate_n02_controller_pair(row)
+        if result is None:
+            skipped += 1
+            continue
+        paired.append(result)
+    if not paired:
+        return {"status": "NO_VALID_PAIRED_SYNTHETIC_EPISODES", "episodes": 0, "skipped": skipped}
+    def mean(policy: str, metric: str) -> float:
+        return sum(item[policy][metric] for item in paired) / len(paired)
+    baseline_energy = mean("baseline", "fan_energy_wh")
+    policy_energy = mean("rule_policy", "fan_energy_wh")
+    baseline_work = mean("baseline", "delivered_work_ws")
+    policy_work = mean("rule_policy", "delivered_work_ws")
+    return {
+        "status": "PAIRED_SYNTHETIC_CONTROLLER_COUNTERFACTUAL_ONLY_NOT_HARDWARE_VALIDATION",
+        "episodes": len(paired),
+        "skipped_episodes": skipped,
+        "baseline_mean_max_core_temperature_c": mean("baseline", "max_core_temperature_c"),
+        "rule_policy_mean_max_core_temperature_c": mean("rule_policy", "max_core_temperature_c"),
+        "baseline_mean_fan_energy_wh": baseline_energy,
+        "rule_policy_mean_fan_energy_wh": policy_energy,
+        "fan_energy_change_pct": ((policy_energy - baseline_energy) / baseline_energy * 100.0) if baseline_energy else None,
+        "baseline_mean_delivered_work_ws": baseline_work,
+        "rule_policy_mean_delivered_work_ws": policy_work,
+        "delivered_work_change_pct": ((policy_work - baseline_work) / baseline_work * 100.0) if baseline_work else None,
+        "baseline_thermal_violation_episodes": sum(any(x["baseline"]["thermal_limit_violation_steps"] > 0 for x in [item]) for item in paired),
+        "rule_policy_thermal_violation_episodes": sum(item["rule_policy"]["thermal_limit_violation_steps"] > 0 for item in paired),
+        "interpretation": "Paired counterfactual under the same synthetic plant assumptions; not an actuated controller, hardware-calibrated model, safety proof or energy/throughput claim.",
+    }
+
+
 def rule_based_fan_load_policy(
     core_temperature_c: float,
     ambient_temperature_c: float,
