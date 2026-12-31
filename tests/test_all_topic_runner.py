@@ -194,10 +194,12 @@ class AllTopicRunnerTests(unittest.TestCase):
         from scripts.run_all_topics import estimate_h01_tof_cluster_count
         row = {"inputs": {"tof_sensor_fault": False, "tof_range_grid_m": [
             [1.0, 1.1, None, None],
-            [None, None, None, None],
+            [None, 1.15, None, None],
             [None, 1.2, None, 1.3],
             [None, None, None, None],
         ]}}
+        # Three vertically/horizontally connected returns form one component;
+        # the isolated return forms a second component.
         self.assertEqual(estimate_h01_tof_cluster_count(row), 2)
         row["inputs"]["tof_sensor_fault"] = True
         self.assertIsNone(estimate_h01_tof_cluster_count(row))
