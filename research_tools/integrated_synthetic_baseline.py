@@ -15,7 +15,7 @@ from research_tools.statistical_evaluation import bootstrap_mean_ci, confusion_m
 
 TARGET_FIELDS = {
     "C01": None, "C02": "localization_valid", "S01": None,
-    "S02": "robot_anomaly", "H01": None, "H02": None,
+    "S02": None, "H01": None, "H02": None,
     "N01": "event_type", "N02": "degradation_state", "V01": "hazard_state",
     "V02": "risk_state", "M01": "hazard_state", "M02": "anomaly",
 }
@@ -57,6 +57,13 @@ def _label(row, topic):
     if not isinstance(gt, dict) or gt.get("status") != "KNOWN":
         return None
     value = gt.get("value")
+    if topic == "S02":
+        if not isinstance(value, dict):
+            return None
+        source_classes = value.get("source_classes_present", [])
+        if not isinstance(source_classes, list):
+            return None
+        return "robot_anomaly_present" if "robot_anomaly" in source_classes else "no_robot_anomaly"
     field = TARGET_FIELDS[topic]
     if field is None:
         return value if isinstance(value, (str, int, float, bool)) else None
@@ -235,7 +242,7 @@ def _score_topic(rows, topic):
     raw_feature_keys = set().union(*(_flatten(row.get("inputs", {})).keys() for row in rows))
     return {
         "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
-        "target_field": TARGET_FIELDS[topic] or "ground_truth.value",
+        "target_field": ("robot_anomaly_presence_derived_from_deterministic_source_classes" if topic == "S02" else (TARGET_FIELDS[topic] or "ground_truth.value")),
         "algorithm": "standardized_nearest_centroid",
         "classical_baseline_comparison": {
             "nearest_centroid": {"accuracy": round(correct / len(test), 6),
