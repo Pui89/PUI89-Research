@@ -59,12 +59,12 @@ model:
     - future information
     - split identifiers and label-encoding filenames
 baselines:
-  - name: "Fixed residual-magnitude threshold (1.0 C)"
-    status: "IMPLEMENTED_DIAGNOSTIC_ONLY_UNCALIBRATED"
-  - name: "EWMA residual detector (alpha 0.20; threshold 0.65 C)"
-    status: "IMPLEMENTED_DIAGNOSTIC_ONLY_UNCALIBRATED"
-  - name: "CUSUM residual detector (allowance 0.10 C; threshold 1.20 C)"
-    status: "IMPLEMENTED_DIAGNOSTIC_ONLY_UNCALIBRATED"
+  - name: "Fixed residual-magnitude threshold"
+    status: "IMPLEMENTED_SYNTHETIC_TRAIN_VALIDATION_CALIBRATED_DIAGNOSTIC_ONLY"
+  - name: "EWMA residual detector (alpha 0.20)"
+    status: "IMPLEMENTED_SYNTHETIC_TRAIN_VALIDATION_CALIBRATED_DIAGNOSTIC_ONLY"
+  - name: "CUSUM residual detector (allowance 0.10 C)"
+    status: "IMPLEMENTED_SYNTHETIC_TRAIN_VALIDATION_CALIBRATED_DIAGNOSTIC_ONLY"
   - name: "Rule-based fan/load policy"
     status: "SPECIFIED_NOT_SIMULATED"
 evaluation:
