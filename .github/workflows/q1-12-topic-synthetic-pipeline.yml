@@ -39,6 +39,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Test statistical evaluation utilities
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_statistical_evaluation.py" -v
+
       - name: Validate canonical 12-topic experiment configurations
         run: python tools/validate_q1_experiment_configs.py
 
