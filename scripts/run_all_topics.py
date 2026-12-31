@@ -26,6 +26,7 @@ from pui89_core.topic_generators import (
 )
 from pui89_core.synthetic_semantics import validate_semantic_records
 from pui89_core.c02_geometry import evaluate_c02_geometry
+from pui89_core.n02_residual_baselines import evaluate_n02_residual_baselines
 
 TOPICS = tuple(TOPIC_PRODUCTS)
 # Fail closed where labels are directly computable from exposed inputs or
@@ -34,7 +35,7 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
     "H01": "H01 synthetic observations have overlapping sensor ranges, nuisance flags are audit-only, and grouped synthetic site-device episodes exist; remain blocked pending room-layout/site/device/episode/group-disjoint OOD, confounder-stratified evaluation and explicit negative controls for robust identity-free occupancy/count inference.",
-    "N02": "The class-conditional observability has improved through explicit nominal two-node thermal-model residual inputs, but the full residual-detector benchmark and energy-aware fan/load controller are not implemented or evaluated; remain blocked pending frozen thresholds/EWMA-CUSUM baselines, workload/ambient and parameter-shift OOD, negative controls, sensitivity/ablation, statistical evaluation and external thermal calibration.",
+    "N02": "Episode-level nominal two-node RC residual traces and fixed-threshold/EWMA/CUSUM diagnostic baselines are implemented, but they are uncalibrated synthetic diagnostics, not a complete residual-detector benchmark; the rule-based fan/load policy is specified but not simulated. Remain blocked pending workload/ambient transient and parameter-shift OOD, predeclared negative controls, sensitivity/ablation, paired controller simulation, statistical evaluation and external thermal calibration.",
     "M02": "A dimensionally consistent simplified roll-moment simulator replaces the prior shortcut, but remains uncalibrated and independently unreviewed; remain blocked pending physical-dynamics review, sensor-fault/negative controls and meaningful episode-disjoint validation.",
 }
 LABEL_PATHS = {
@@ -278,6 +279,14 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
     if topic in BLOCKED_TRAINING:
         labelled_for_audit = [r for r in rows if label_for(topic, r) is not None]
         result["group_split_audit"] = build_group_split_audit(labelled_for_audit, args.seed)
+        if topic == "N02":
+            result["residual_baseline_diagnostics"] = evaluate_n02_residual_baselines(rows)
+            result["controller_policy"] = {
+                "status": "RULE_SPECIFIED_NOT_SIMULATED",
+                "policy": "thermal_protect >=55C or >=25C above ambient: fan 1.0/load 0.50; balanced >=45C or >=18C above ambient: fan 0.75/load 0.75; battery conserve <=20% below 45C: fan 0.35/load 0.80; otherwise fan 0.50/load 1.0",
+                "actuation_performed": False,
+                "plant_counterfactual_simulated": False,
+            }
         result["training"] = {"status": "BLOCKED_BY_RESEARCH_GATE", "reason": BLOCKED_TRAINING[topic]}
         return result
     if topic not in TRAINABLE:
