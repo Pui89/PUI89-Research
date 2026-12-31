@@ -20,10 +20,10 @@ research:
 data:
   evidence_class: "SYNTHETIC_SPECIFIED"
   modalities:
-    - Identity-free depth/range
+    - Identity-free depth/range, represented in the synthetic prototype by a 4x4 anonymous ToF-like range grid with missing-return cells.
     - PIR-like or environmental occupancy signals; simulator occupancy state is GT only.
     - Synthetic room-layout profile, room area and sensor-mount geometry metadata; no identity or persistent agent identifiers.
-  generator_revision: "0.7.4"
+  generator_revision: "0.7.5"
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Simulator room geometry, anonymous agent presence/position, obstacle geometry and sensor state. Physical evaluation requires separate privacy-safe instrumented references."
@@ -58,8 +58,8 @@ model:
     - future information
     - split identifiers and label-encoding filenames
 baselines:
-  - name: "Geometric occupancy counting"
-    status: "CANDIDATE_NOT_RUN"
+  - name: "4-connected components on anonymous 4x4 ToF range grid"
+    status: "IMPLEMENTED_NOT_YET_EXECUTED_ON_REVISION_0.7.5"
   - name: "depth/range thresholding"
     status: "CANDIDATE_NOT_RUN"
   - name: "classical state estimator."
@@ -97,7 +97,7 @@ statistics:
 mathematical_model:
   state: "room geometry G; anonymous agent positions p_i(t); occupancy O(t)"
   equations: "O_r(t)=Σ_i 1[p_i(t)∈r] for declared room/zone r. Estimate Ô_r from permitted sensor observations; report count error and occupancy classification without assigning persistent identities."
-  sensor_forward_model: "Range/depth: d(u,v)=Q(z_scene(u,v)+ε_d); PIR/occupancy-like channels: s_t=g(O(t),FOV,activity)+ε_s. Do not include identity-bearing features or persistent identifiers; specify modality-specific sampling/noise."
+  sensor_forward_model: "Synthetic ToF prototype: 4x4 low-resolution anonymous range grid with quantized noisy positive returns, empty cells for no return, nearby occupants allowed to merge, nuisance-object false returns, and whole-sensor dropout; report 4-connected component count. PIR/occupancy-like channels: s_t=g(O(t),FOV,activity)+ε_s. No identity-bearing features or persistent person identifiers."
   parameter_sources_and_units: "TBD; distinguish assumed, analytic, literature, manufacturer and measured values"
 reproducibility:
   repository_commit: "TBD"
