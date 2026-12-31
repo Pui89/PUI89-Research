@@ -43,11 +43,19 @@ def _scenario(c,r):
   return episode["inputs"],episode["ground_truth"]
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
-  # Identity-free synthetic sensor channels; no face, voice, biometric or persistent ID fields.
-  motion=_r(max(0.0,min(1.0,(.72 if present else .08)+r.uniform(-.12,.12))))
-  thermal=_r(max(0.0,min(1.0,(.68 if present else .10)+r.uniform(-.14,.14))))
+  background_motion=r.random(); thermal_reflection=r.random()
+  pet_motion=r.random(); curtain_motion=r.random()
+  # Identity-free channels include explicit nuisance sources to test false occupancy alarms.
+  motion=_r(max(0.0,min(1.0,(.72 if present else .08)+.12*background_motion
+                   +.16*pet_motion+.10*curtain_motion+r.uniform(-.12,.12))))
+  thermal=_r(max(0.0,min(1.0,(.68 if present else .10)+.16*thermal_reflection
+                    +.10*pet_motion+r.uniform(-.14,.14))))
   door_event=bool(present and r.random()<.25)
-  return {"identity_features_required":False,"camera_in_private_zone":False,"motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,"sensitive_action_visible":sensitive,"raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_and_agent_presence_state","rule":"occupancy label from simulator agent presence; sensor channels are noisy identity-free observations; sensitive-region visibility is handled separately by privacy policy"}
+  return {"identity_features_required":False,"camera_in_private_zone":False,
+   "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
+   "sensitive_action_visible":sensitive,"raw_identity_data_collected":False,
+   "background_motion_index":_r(background_motion),"thermal_reflection_index":_r(thermal_reflection),
+   "pet_motion_index":_r(pet_motion),"curtain_motion_index":_r(curtain_motion)},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_agent_presence_and_injected_nuisance_motion_thermal_reflection","rule":"occupancy label from simulator agent presence; motion and thermal channels include independent nuisance sources for pets, curtains, background movement and thermal reflections; identity-free observations only; sensitive-region visibility is handled separately by privacy policy"}
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
   quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
@@ -183,6 +191,91 @@ def _scenario(c,r):
   return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
  raise ValueError(f"unsupported topic: {c}")
 
+
+def _qbin(value, low, high, bins=4):
+ if not isinstance(value,(int,float)) or not math.isfinite(float(value)): return "NA"
+ if high<=low or bins<2: raise ValueError("invalid scenario bin specification")
+ return str(max(0,min(bins-1,int((float(value)-low)/(high-low)*bins))))
+
+def _mean_numeric(values):
+ numeric=[float(v) for v in values if isinstance(v,(int,float)) and math.isfinite(float(v))]
+ return sum(numeric)/len(numeric) if numeric else None
+
+def _scenario_group_id(topic, inputs, ground_truth):
+ value=ground_truth.get("value")
+ value=value if isinstance(value,dict) else {}
+ if topic=="C01":
+  parts=[_qbin(inputs["visible_hue_deg"],0,360,8),_qbin(inputs["saturation"],0,1,4),
+         _qbin(inputs["brightness"],0,1,4),_qbin(inputs["surface_texture_index"],0,1,4)]
+ elif topic=="C02":
+  mask="".join("1" if flag else "0" for flag in inputs["occlusion_mask"])
+  pixels=inputs["projected_pixels"]
+  parts=[mask,str(inputs["visible_views"]),_qbin(_mean_numeric([p["u_px"] for p in pixels]),0,1280,4),
+         _qbin(value.get("range_m"),4,12,4)]
+ elif topic=="H01":
+  parts=[_qbin(inputs["background_motion_index"],0,1,2),
+         _qbin(inputs["thermal_reflection_index"],0,1,2),
+         _qbin(inputs["pet_motion_index"],0,1,2),
+         _qbin(inputs["curtain_motion_index"],0,1,2),
+         _qbin(inputs["motion_energy_index"],0,1,2),
+         _qbin(inputs["thermal_presence_index"],0,1,2),
+         str(int(inputs["door_event"])),str(int(inputs["sensitive_action_visible"]))]
+ elif topic=="H02":
+  faults=inputs["sensor_fault"]
+  parts=["".join("1" if faults[k] else "0" for k in sorted(faults)),
+         str(inputs["usable_sensor_count"]),
+         str(sum(bool(v) for v in inputs["observed_hazard_flags"].values())),
+         _qbin(max(inputs["sensor_age_ms"].values()),0,1800,4)]
+ elif topic=="M01":
+  parts=[_qbin(inputs["rider_view_water_depth_estimate_mm"],0,450,4),
+         _qbin(inputs["water_current_estimate_mps"],0,2,4),
+         _qbin(inputs["surface_visibility_estimate"],0,1,4),
+         _qbin(inputs["road_edge_clearance_estimate_m"],.05,.8,4)]
+ elif topic=="M02":
+  parts=[_qbin(inputs["speed_mps"],0,15,4),_qbin(inputs["steering_fraction"],-.45,.45,4),
+         _qbin(inputs["surface_friction_estimate"],.12,.9,4),
+         _qbin(inputs["terrain_roughness_index"],0,1,4)]
+ elif topic=="N01":
+  accel=inputs["imu_accel_xyz_mps2"]
+  magnitude=math.sqrt(sum(float(x)**2 for x in accel if isinstance(x,(int,float))))
+  parts=[str(value.get("event_type","UNKNOWN")),_qbin(inputs["payload_mass_kg"],2,18,6),
+         _qbin(inputs["orientation_pitch_deg"],-80,80,6),_qbin(magnitude,0,10,6),
+         _qbin(inputs["imu_angular_speed_rad_s"],0,4,6)]
+ elif topic=="N02":
+  parts=[_qbin(inputs["ambient_temperature_c"],20,40,4),_qbin(inputs["workload_heat_w"],3,18,4),
+         _qbin(inputs["battery_state_pct"],35,95,4),_qbin(inputs["fan_rpm"],0,4200,4),
+         str(int(inputs["temperature_sensor_fault"])),str(int(inputs["temperature_sensor_stale"]))]
+ elif topic=="S01":
+  parts=[_qbin(inputs["slope_deg"],0,45,4),_qbin(inputs["roughness_index"],0,1,4),
+         _qbin(inputs["step_height_m"],0,.35,4),_qbin(inputs["friction_coefficient"],.1,1,4)]
+ elif topic=="S02":
+  contacts=inputs["foot_contact_indicator"]
+  acceleration=[abs(float(x)) for x in inputs["measured_base_vertical_acceleration_mps2"]
+                if isinstance(x,(int,float))]
+  parts=[str(inputs["sensor_quality_indicator"]),
+         _qbin(inputs["gait_phase_rad"][0],0,2*math.pi,6),
+         _qbin(_mean_numeric(contacts),0,1,6),
+         _qbin(_mean_numeric(acceleration),0,2,6),
+         _qbin(max(acceleration) if acceleration else None,0,4,6),
+         str(value.get("robot_fault_type","UNKNOWN")),
+         ",".join(sorted(value.get("source_classes_present",[]))),
+         str(len(value.get("terrain_event_indices",[])))]
+ elif topic=="V01":
+  parts=[_qbin(inputs["hazard_distance_measurement_m"],5,120,4),
+         _qbin(inputs["ego_speed_measurement_mps"],0,35,4),
+         _qbin(inputs["water_depth_measurement_mm"],0,900,4),
+         _qbin(inputs["road_friction_estimate"],.1,.9,4)]
+ elif topic=="V02":
+  quality=inputs["modality_quality"]; ages=inputs["sensor_timestamp_age_s"]
+  parts=[str(inputs["usable_modality_count"]),
+         _qbin(_mean_numeric(list(quality.values())),0,1,8),
+         _qbin(max(ages.values()),0,.5,8),
+         _qbin(inputs["estimate_spread"],0,.2,8)]
+ else:
+  raise ValueError(f"unsupported scenario-group topic: {topic}")
+ digest=hashlib.sha256(json.dumps([topic,*parts],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()[:16]
+ return f"{topic}-scenario-{digest}"
+
 def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[dict[str,Any]]:
  c=topic_code.upper()
  if c not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic code: {topic_code}")
@@ -190,7 +283,8 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  rng=random.Random(seed); rows=[]
  for i in range(count):
   inputs,gt=_scenario(c,rng)
-  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"sequence_id":f"{c}-sample-seq-{seed}-{i:06d}","sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
+  group_id=_scenario_group_id(c,inputs,gt)
+  rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"sequence_id":f"{c}-sample-seq-{seed}-{i:06d}","scenario_group_id":group_id,"sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
  return rows
 
 def canonical_jsonl(rows):
@@ -204,11 +298,13 @@ def validate_topic_records(rows):
  for i,row in enumerate(rows):
   p=f"row_{i}"
   if not isinstance(row,dict): errors.append(f"{p}:not_object"); continue
-  required={"record_id","topic_code","product","sequence_id","sample_index","timestamp_s","seed","data_class","generator_version","inputs","ground_truth"}; missing=required-row.keys()
+  required={"record_id","topic_code","product","sequence_id","scenario_group_id","sample_index","timestamp_s","seed","data_class","generator_version","inputs","ground_truth"}; missing=required-row.keys()
   if missing: errors.append(f"{p}:missing_fields:{','.join(sorted(missing))}"); continue
   c=row["topic_code"]; codes.add(c)
   if c not in TOPIC_PRODUCTS or row["product"]!=TOPIC_PRODUCTS.get(c): errors.append(f"{p}:topic_product_mismatch")
   if row["record_id"] in seen: errors.append(f"{p}:duplicate_record_id")
+  if not isinstance(row.get("scenario_group_id"),str) or not row["scenario_group_id"].startswith(f"{c}-scenario-"):
+   errors.append(f"{p}:invalid_scenario_group_id")
   seen.add(row["record_id"])
   if row["data_class"]!="SYNTHETIC": errors.append(f"{p}:data_class_must_be_SYNTHETIC")
   gt=row["ground_truth"]
