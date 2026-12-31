@@ -404,8 +404,12 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
             result["count_proxy_diagnostics"] = evaluate_h01_count_proxy(diagnostic_test)
         if topic == "N02":
             heldout_rows = diagnostic_test
-            result["residual_baseline_diagnostics"] = evaluate_n02_residual_baselines(heldout_rows)
+            calibration_rows = diagnostic_train + diagnostic_val
+            result["residual_baseline_diagnostics"] = evaluate_n02_residual_baselines(
+                heldout_rows, calibration_rows=calibration_rows, target_false_positive_rate=0.05
+            )
             result["residual_baseline_diagnostics"]["evaluation_partition"] = "held_out_synthetic_thermal_parameter_groups"
+            result["residual_baseline_diagnostics"]["calibration_partition"] = "train_plus_validation_synthetic_thermal_parameter_groups"
             result["residual_baseline_diagnostics"]["heldout_group_count"] = len(test_groups)
             result["controller_policy"] = {
                 "status": "RULE_SPECIFIED_NOT_SIMULATED",
