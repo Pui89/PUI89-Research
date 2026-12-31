@@ -24,7 +24,7 @@ data:
     - ambient temperature
     - workload/heat input
     - fan RPM/current and power channels; exact hardware sensors remain unspecified.
-  generator_revision: "0.7.4"
+  generator_revision: "0.7.5"
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Known simulator node temperatures, heat inputs, boundary conditions, component parameters and injected fault states. Physical GT, if later available, requires calibrated independent temperature references and measured fan RPM/current/power telemetry."
@@ -137,3 +137,15 @@ release_gates:
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
+run169_evidence:
+  run_url: "https://github.com/Pui89/PUI89-Research/actions/runs/53003330553"
+  evidence_commit: "1b0df9b0ce89d189d3bd48a30695192d24db1107"
+  status: "SYNTHETIC_DIAGNOSTIC_ONLY_RESEARCH_GATE_BLOCKED"
+  five_seed_accuracy_mean: 0.704330
+  five_seed_accuracy_sample_sd: 0.033804
+  five_seed_macro_f1_mean: 0.707416
+  five_seed_macro_f1_sample_sd: 0.034309
+  constrained_controller_heldout_fan_energy_change_pct: 39.37
+  constrained_controller_heldout_delivered_work_change_pct: -1.56
+  constrained_controller_heldout_thermal_violation_episode_ratio: 0.709
+  limitation: "All controller outcomes are synthetic proxies; no hardware thermal calibration, safety validation or measured energy/throughput."
