@@ -181,7 +181,7 @@ class FastTrackGeneratorContracts(unittest.TestCase):
         # Operating speed and steering ranges must overlap across control modes;
         # scenario identity must not be trivially encoded in these inputs.
         self.assertTrue(all(2.0 <= row["inputs"]["vehicle_speed_mps"] <= 5.0 for row in rows))
-        self.assertTrue(all(abs(row["inputs"]["steering_angle_rad"]) <= .0351 for row in rows))
+        self.assertTrue(all(abs(row["inputs"]["steering_angle_rad"]) <= .0051 for row in rows))
 
     def test_m02_orthogonal_negative_controls_are_grouped_and_repeatable(self):
         rows = generate_topic_records("M02", 1200, 20261231)
