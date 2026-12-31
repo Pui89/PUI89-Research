@@ -553,12 +553,23 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             ),
             "scenario_group_count": len(group_delta_means)
         }
-    shuffled_labels = list(y_train)
-    random.Random(8912).shuffle(shuffled_labels)
-    negative_predictions = _centroid_predict(x_train, shuffled_labels, x_test, classes)
-    negative_accuracy = sum(actual == predicted for actual, predicted in zip(y_test, negative_predictions)) / len(y_test)
+    permutation_accuracies = []
+    for replicate in range(10):
+        shuffled_labels = list(y_train)
+        random.Random(8912 + replicate * 7919).shuffle(shuffled_labels)
+        negative_predictions = _centroid_predict(x_train, shuffled_labels, x_test, classes)
+        permutation_accuracies.append(
+            sum(actual == predicted for actual, predicted in zip(y_test, negative_predictions)) / len(y_test)
+        )
     majority_accuracy = max(sum(actual == label for actual in y_test) for label in set(y_test)) / len(y_test)
-    negative_status = "PASS" if negative_accuracy <= majority_accuracy + 0.15 else "HOLD"
+    ordered_permutation_accuracies = sorted(permutation_accuracies)
+    negative_mean = sum(permutation_accuracies) / len(permutation_accuracies)
+    negative_p95 = ordered_permutation_accuracies[min(
+        len(ordered_permutation_accuracies) - 1, math.ceil(.95 * len(ordered_permutation_accuracies)) - 1
+    )]
+    negative_status = "PASS" if (
+        negative_mean <= majority_accuracy + 0.10 and negative_p95 <= majority_accuracy + 0.20
+    ) else "HOLD"
     stress = {}
     for sigma in (0.25, 0.5, 1.0):
         rng = random.Random(8913 + int(sigma * 100))
@@ -580,11 +591,14 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
         },
         "negative_control": {
             "method": "training_label_permutation_row_level",
-            "accuracy": negative_accuracy,
+            "permutation_replicates": len(permutation_accuracies),
+            "mean_accuracy": negative_mean,
+            "p95_accuracy": negative_p95,
             "majority_class_reference_accuracy": majority_accuracy,
-            "maximum_allowed_accuracy": majority_accuracy + 0.15,
+            "mean_maximum_allowed_accuracy": majority_accuracy + 0.10,
+            "p95_maximum_allowed_accuracy": majority_accuracy + 0.20,
             "status": negative_status,
-            "seed": 8912
+            "seed_sequence": "8912 + replicate * 7919"
         },
         "robustness_and_shift": {
             "method": "deterministic_standardized_feature_noise_and_global_shift",
