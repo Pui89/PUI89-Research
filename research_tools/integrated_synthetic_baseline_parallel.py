@@ -54,6 +54,19 @@ def run(dataset_dir, output, workers, authorized):
                 missing.append("per_class_or_confusion_evidence_missing")
             if not result.get("classical_baseline_comparison", {}).get("gaussian_naive_bayes"):
                 missing.append("classical_baseline_comparison_missing")
+            regression_required = {
+                "M01": ["scene_water_depth_mm"],
+                "M02": ["yaw_residual_rad_s"],
+                "N01": ["impact_exposure_index"],
+                "N02": ["thermal_model_residual_c"],
+                "V01": ["scene_water_depth_mm", "time_to_collision_s", "scene_friction"],
+                "V02": ["latent_hazard_score"],
+            }.get(topic, [])
+            regression_evidence = result.get("regression_evidence", {})
+            for task_name in regression_required:
+                task = regression_evidence.get(task_name, {})
+                if task.get("ci_status") != "ESTIMABLE_CONDITIONALLY" or not task.get("metrics"):
+                    missing.append(f"regression_evidence_incomplete:{task_name}")
         if missing:
             blockers[topic] = missing
     metrics_gate = {
