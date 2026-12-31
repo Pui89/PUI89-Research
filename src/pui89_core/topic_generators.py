@@ -410,9 +410,15 @@ def validate_topic_records(rows):
   if isinstance(row.get("inputs"),dict) and forbidden_by_topic.get(c,set()).intersection(row["inputs"]):
    errors.append(f"{p}:{c.lower()}_simulator_oracle_leakage")
   if c=="H01":
-   for key in ("episode_id","site_device_group_id","site_id","device_id"):
+   for key in ("episode_id","site_device_group_id","site_id","device_id","room_layout_group_id"):
     if not isinstance(row.get(key),str) or not row[key]:
      errors.append(f"{p}:h01_missing_group_metadata:{key}")
+  if c=="N02":
+   for key in ("thermal_group_id","thermal_parameter_set_id","episode_id"):
+    if not isinstance(row.get(key),str) or not row[key]: errors.append(f"{p}:n02_missing_group_metadata:{key}")
+  if c=="M02":
+   for key in ("dynamics_group_id","vehicle_rider_parameter_set_id","road_condition_group_id","episode_id"):
+    if not isinstance(row.get(key),str) or not row[key]: errors.append(f"{p}:m02_missing_group_metadata:{key}")
   if c=="N02" and isinstance(row.get("inputs"),dict):
    inputs=row["inputs"]
    forbidden_n02={"simulator_thermal_resistance_k_per_w","cooling_degradation_injected","degradation_severity",
@@ -429,9 +435,12 @@ def validate_topic_records(rows):
      if not isinstance(inputs.get(key),(int,float)): errors.append(f"{p}:n02_missing_observable:{key}")
     if inputs.get("residual_model_revision")!="nominal_two_node_rc_healthy_reference_v1":
      errors.append(f"{p}:n02_residual_model_revision_missing")
+    trace=inputs.get("thermal_model_residual_trace_c")
+    if not isinstance(trace,list) or len(trace)!=30 or any(not isinstance(pair,list) or len(pair)!=2 or any(not isinstance(v,(int,float)) for v in pair) for pair in trace):
+     errors.append(f"{p}:n02_residual_trace_must_have_30_numeric_pairs")
     if value.get("degradation_state") not in {"healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"}:
      errors.append(f"{p}:n02_invalid_degradation_state")
-   elif any(inputs.get(key) is not None for key in ("thermal_model_core_residual_c","thermal_model_heatsink_residual_c")):
+   elif any(inputs.get(key) is not None for key in ("thermal_model_core_residual_c","thermal_model_heatsink_residual_c","thermal_model_residual_trace_c")):
     errors.append(f"{p}:n02_unknown_residual_must_be_null")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
