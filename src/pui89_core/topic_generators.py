@@ -271,18 +271,20 @@ def _scenario(c,r,context=None):
   inertia=float(context.get("roll_inertia_kg_m2",r.uniform(2.5,6.5))); wheelbase=float(context.get("wheelbase_m",r.uniform(1.0,1.4)))
   scenario_mode=str(context.get("scenario_mode","randomized_exploratory"))
   mu=float(context.get("surface_friction",r.uniform(.25,.95)))
+  # Keep operating speed and steering distributions identical across control modes.
+  # Only the injected road excitation or sensor-integrity condition changes.
+  speed=r.uniform(2.0,5.0); steering=r.uniform(-.035,.035)
   if scenario_mode=="nominal_stable":
-   speed=r.uniform(2.0,4.0); steering=r.uniform(-.025,.025); disturbance_scale=.05; fault="none"
+   disturbance_scale=.05; fault="none"
   elif scenario_mode=="road_disturbance_only":
-   speed=r.uniform(2.5,4.0); steering=r.uniform(-.03,.03); disturbance_scale=r.uniform(.3,.7); fault="none"
+   disturbance_scale=r.uniform(.3,.7); fault="none"
   elif scenario_mode=="instability":
-   speed=r.uniform(7.0,8.0); steering=r.choice((-1,1))*r.uniform(.22,.30); disturbance_scale=r.uniform(.2,.8); fault="none"
+   disturbance_scale=r.uniform(10.0,12.0); fault="none"
   elif scenario_mode=="sensor_only_fault":
-   speed=r.uniform(2.0,4.0); steering=r.uniform(-.025,.025); disturbance_scale=.05; fault="imu_bias"
+   disturbance_scale=.05; fault="imu_bias"
   elif scenario_mode=="sensor_dropout":
-   speed=r.uniform(2.0,4.0); steering=r.uniform(-.025,.025); disturbance_scale=.05; fault="wheel_speed_dropout"
+   disturbance_scale=.05; fault="wheel_speed_dropout"
   else:
-   speed=r.uniform(1.0,8.0); steering=r.uniform(-.30,.30)
    disturbance_scale=float(context.get("disturbance_scale",r.uniform(0,3.5)))
    fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
   imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
