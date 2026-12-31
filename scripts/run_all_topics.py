@@ -397,7 +397,8 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
             }
 
         if topic == "M02":
-            diagnostic_test_all = [r for r in rows if diagnostic_split[str(r["record_id"])] == "test"]
+            all_record_splits = assign_group_splits(rows, args.seed)
+            diagnostic_test_all = [r for r in rows if all_record_splits[str(r["record_id"])] == "test"]
             result["m02_negative_control_diagnostics"] = evaluate_m02_scenario_controls(diagnostic_test_all, diagnostic_model)
         if topic == "H01":
             result["count_proxy_diagnostics"] = evaluate_h01_count_proxy(diagnostic_test)
