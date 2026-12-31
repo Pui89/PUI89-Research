@@ -263,6 +263,31 @@ class AllTopicRunnerTests(unittest.TestCase):
 
 
 
+    def test_n02_threshold_calibration_uses_only_train_validation_healthy_episodes(self):
+        from pui89_core.n02_residual_baselines import calibrate_n02_residual_thresholds, evaluate_n02_residual_baselines
+        calibration = [
+            {"ground_truth": {"status": "KNOWN", "value": {"degradation_state": "healthy"}},
+             "inputs": {"thermal_model_residual_trace_c": [[0.05 + i * 0.001, 0.04] for i in range(30)]}}
+            for _ in range(40)
+        ]
+        report = calibrate_n02_residual_thresholds(calibration, target_false_positive_rate=0.05)
+        self.assertEqual(report["status"], "CALIBRATED_ON_SYNTHETIC_TRAIN_VALIDATION_HEALTHY_EPISODES")
+        self.assertEqual(report["healthy_calibration_episodes"], 40)
+        self.assertEqual(report["calibration_partition"], "TRAIN_AND_VALIDATION_ONLY")
+        self.assertFalse(report["tuned_on_test_data"])
+        test_rows = [
+            {"ground_truth": {"status": "KNOWN", "value": {"degradation_state": "healthy"}},
+             "inputs": {"thermal_model_residual_trace_c": [[0.06, 0.04] for _ in range(30)]}},
+            {"ground_truth": {"status": "KNOWN", "value": {"degradation_state": "fan_efficiency_loss"}},
+             "inputs": {"thermal_model_residual_trace_c": [[1.8, 1.2] for _ in range(30)]}},
+        ]
+        evaluated = evaluate_n02_residual_baselines(test_rows, calibration_rows=calibration)
+        self.assertTrue(evaluated["thresholds"]["synthetic_train_validation_calibrated"])
+        self.assertFalse(evaluated["thresholds"]["calibrated_to_hardware"])
+        self.assertFalse(evaluated["thresholds"]["tuned_on_test_data"])
+        self.assertEqual(evaluated["threshold_calibration"]["healthy_calibration_episodes"], 40)
+        self.assertEqual(evaluated["detectors"]["cusum"]["fp"], 0)
+
     def test_n02_fixed_ewma_cusum_diagnostics_and_rule_policy_are_deterministic(self):
         from pui89_core.n02_residual_baselines import (
             evaluate_n02_residual_baselines,
