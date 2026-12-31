@@ -58,10 +58,12 @@ def _scenario(c,r):
   from .s02_vibration import generate_s02_episode
   sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
   episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
+  inputs=dict(episode["inputs"])
+  inputs["sample_rate_hz"]=episode["sample_rate_hz"]
   gt=dict(episode["ground_truth"])
   gt["scenario_context"]={"episode_family_id":episode["episode_family_id"],
                           "counterfactual_pair_id":episode["counterfactual_pair_id"]}
-  return episode["inputs"],gt
+  return inputs,gt
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
   background_motion=r.random(); thermal_reflection=r.random()
