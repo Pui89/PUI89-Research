@@ -65,6 +65,13 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertGreater(result["ablation"]["results"]["n_leave_one_view_evaluations"], 0)
         self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 4)
 
+    def test_s01_separates_noisy_geometry_from_latent_traversability_reference(self):
+        rows = generate_topic_records("S01", count=200, seed=8901)
+        for row in rows:
+            self.assertNotIn("evaluation_reference", row["inputs"])
+            self.assertIn("evaluation_reference", row["ground_truth"])
+            self.assertIn("slope_deg", row["ground_truth"]["evaluation_reference"])
+
     def test_s02_physics_guided_source_separation_recovers_all_components(self):
         rows = generate_topic_records("S02", count=120, seed=8901)
         result = _score_s02_source_separation(rows)
