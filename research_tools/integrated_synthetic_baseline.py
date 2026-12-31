@@ -764,7 +764,7 @@ def _score_s02_source_separation(rows):
     component_errors = {name: defaultdict(list) for name in ("gait", "terrain", "robot")}
     robot_truth, robot_pred = [], []
     no_contact_terrain_errors, no_robot_errors = [], []
-    noise_errors = {0.035: defaultdict(list), 0.07: defaultdict(list)}
+    noise_errors = {0.035: defaultdict(lambda: defaultdict(list)), 0.07: defaultdict(lambda: defaultdict(list))}
     for row in known_rows:
         inputs = row["inputs"]
         measured = [float(value) for value in inputs["measured_base_vertical_acceleration_mps2"]]
