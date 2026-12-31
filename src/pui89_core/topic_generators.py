@@ -58,7 +58,10 @@ def _scenario(c,r):
   from .s02_vibration import generate_s02_episode
   sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
   episode=generate_s02_episode(seed=r.getrandbits(32),episode_index=0,sensor_fault=sensor_fault)
-  return episode["inputs"],episode["ground_truth"]
+  gt=dict(episode["ground_truth"])
+  gt["scenario_context"]={"episode_family_id":episode["episode_family_id"],
+                          "counterfactual_pair_id":episode["counterfactual_pair_id"]}
+  return episode["inputs"],gt
  if c=="H01":
   sensitive=bool(r.getrandbits(1)); present=bool(r.getrandbits(1))
   background_motion=r.random(); thermal_reflection=r.random()
@@ -257,7 +260,8 @@ def _scenario_group_id(topic, inputs, ground_truth):
   mask="".join("1" if flag else "0" for flag in inputs["occlusion_mask"])
   pixels=inputs["projected_pixels"]
   parts=[mask,str(inputs["visible_views"]),_qbin(_mean_numeric([p["u_px"] for p in pixels]),0,1280,4),
-         _qbin(value.get("range_m"),4,12,4)]
+         _qbin(_mean_numeric([p["v_px"] for p in pixels]),0,720,4),
+         _qbin(_mean_numeric(inputs["camera_lateral_offsets_m"]),-0.5,0.5,4)]
  elif topic=="H01":
   parts=[_qbin(context["background_motion_index"],0,1,3),
          _qbin(context["thermal_reflection_index"],0,1,3),
@@ -284,9 +288,10 @@ def _scenario_group_id(topic, inputs, ground_truth):
  elif topic=="N01":
   accel=inputs["imu_accel_xyz_mps2"]
   magnitude=math.sqrt(sum(float(x)**2 for x in accel if isinstance(x,(int,float))))
-  parts=[str(value.get("event_type","UNKNOWN")),_qbin(inputs["payload_mass_kg"],2,18,6),
+  parts=[_qbin(inputs["payload_mass_kg"],2,18,6),
          _qbin(inputs["orientation_pitch_deg"],-80,80,6),_qbin(magnitude,0,10,6),
-         _qbin(inputs["imu_angular_speed_rad_s"],0,4,6)]
+         _qbin(inputs["imu_angular_speed_rad_s"],0,4,6),
+         _qbin(inputs["contact_impulse_ns"],0,20,6),str(int(inputs["contact_event"]))]
  elif topic=="N02":
   parts=[_qbin(inputs["ambient_temperature_c"],20,40,6),_qbin(inputs["workload_heat_w"],3,18,6),
          _qbin(inputs["battery_state_pct"],35,95,6),_qbin(inputs["fan_rpm"],0,4200,6),
@@ -295,17 +300,7 @@ def _scenario_group_id(topic, inputs, ground_truth):
   parts=[_qbin(inputs["slope_deg"],0,45,4),_qbin(inputs["roughness_index"],0,1,4),
          _qbin(inputs["step_height_m"],0,.35,4),_qbin(inputs["friction_coefficient"],.1,1,4)]
  elif topic=="S02":
-  contacts=inputs["foot_contact_indicator"]
-  acceleration=[abs(float(x)) for x in inputs["measured_base_vertical_acceleration_mps2"]
-                if isinstance(x,(int,float))]
-  parts=[str(inputs["sensor_quality_indicator"]),
-         _qbin(inputs["gait_phase_rad"][0],0,2*math.pi,6),
-         _qbin(_mean_numeric(contacts),0,1,6),
-         _qbin(_mean_numeric(acceleration),0,2,6),
-         _qbin(max(acceleration) if acceleration else None,0,4,6),
-         str(value.get("robot_fault_type","UNKNOWN")),
-         ",".join(sorted(value.get("source_classes_present",[]))),
-         str(len(value.get("terrain_event_indices",[])))]
+  parts=[str(context["episode_family_id"])]
  elif topic=="V01":
   parts=[_qbin(inputs["hazard_distance_measurement_m"],5,120,4),
          _qbin(inputs["ego_speed_measurement_mps"],0,35,4),
