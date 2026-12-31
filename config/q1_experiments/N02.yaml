@@ -65,8 +65,8 @@ baselines:
     status: "IMPLEMENTED_SYNTHETIC_TRAIN_VALIDATION_CALIBRATED_DIAGNOSTIC_ONLY"
   - name: "CUSUM residual detector (allowance 0.10 C)"
     status: "IMPLEMENTED_SYNTHETIC_TRAIN_VALIDATION_CALIBRATED_DIAGNOSTIC_ONLY"
-  - name: "Rule-based fan/load policy"
-    status: "SIMULATED_PAIRED_SYNTHETIC_COUNTERFACTUAL_ONLY"
+  - name: "Rule-based fan/load policy (12 predeclared candidates; <=2% delivered-work-loss constraint; train/validation tuning only)"
+    status: "SIMULATED_PAIRED_SYNTHETIC_COUNTERFACTUAL_ONLY_NOT_YET_VERIFIED_ON_CURRENT_REVISION"
 evaluation:
   metrics:
     - "Fault macro-F1/PR-AUC"
@@ -83,6 +83,8 @@ evaluation:
     - "fault type"
     - "ambient/workload shift"
     - "fan-only vs fan+load control."
+    - "workload-retention constrained policy selection (maximum 2% delivered-work loss)."
+    - "early fan intervention thresholds and fan-energy overhead."
   negative_controls:
     design: "Nominal cooling with no fault, benign workload transient, ambient change within declared envelope and sensor-only glitch. Do not confidently report cooling degradation from a benign transient or sensor fault."
     status: "PLANNED_NOT_RUN"
