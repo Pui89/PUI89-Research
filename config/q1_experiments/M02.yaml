@@ -68,7 +68,7 @@ evaluation:
     - "fault severity"
     - "speed/curvature/friction shift"
     - "temporal context."
-  negative_controls: "Predeclared synthetic modes: nominal stable; road-disturbance-only stable; instability-positive; sensor-only IMU-bias; wheel-speed dropout with UNKNOWN abstention. Keep speed and steering input ranges common across modes; report mode-specific false-positive rate and instability sensitivity. These synthetic controls do not establish physical validation."
+  negative_controls: "Predeclared synthetic modes: nominal stable; road-disturbance-only stable; instability-positive; sensor-only IMU-bias; wheel-speed dropout with UNKNOWN abstention. Keep speed and steering input ranges common across modes; define the instability-positive case as a severe repeated lateral-excitation stress test; report mode-specific false-positive rate and instability sensitivity. These synthetic controls do not establish physical validation."
   ood_robustness: "Held-out speed, curvature, friction assumptions, disturbance severity, IMU bias/drift/dropout, wheel-speed faults and timestamp offsets."
   uncertainty: "Calibration plus risk-coverage or task-appropriate selective metric; thresholds TBD"
 statistics:
