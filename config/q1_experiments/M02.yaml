@@ -17,7 +17,7 @@ data:
     - Simulated IMU
     - wheel-speed
     - steering and contact telemetry; simulator state is GT only.
-  generator_revision: "0.7.3"
+  generator_revision: "0.7.4"
   ground_truth:
     source: "Simulator vehicle/rider state, wheel/contact state, inputs, physical parameters and deterministic instability/fault rules."
     rule_revision: "TBD"
