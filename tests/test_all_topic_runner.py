@@ -61,7 +61,7 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertNotIn("N02", TRAINABLE)
         self.assertNotIn("M02", TRAINABLE)
         self.assertIn("overlapping sensor ranges", BLOCKED_TRAINING["H01"])
-        self.assertIn("class-conditional observability", BLOCKED_TRAINING["N02"])
+        self.assertIn("class-conditional observability", BLOCKED_TRAINING["N02"].lower())
         self.assertIn("residual-detector benchmark", BLOCKED_TRAINING["N02"])
 
     def test_current_scientific_blockers_remain_explicit_and_fail_closed(self):
