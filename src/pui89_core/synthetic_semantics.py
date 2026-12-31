@@ -147,6 +147,8 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
     elif code == "H01":
         if x.get("identity_features_required") is not False or x.get("raw_identity_data_collected") is not False:
             errors.append("H01_identity_free_input_policy_violation")
+        if not all(isinstance(row.get(key),str) and row.get(key) for key in ("episode_id","site_device_group_id","room_layout_group_id")):
+            errors.append("H01_room_episode_and_site_device_group_ids_required")
         if gt["status"] == "KNOWN" and gt.get("value") not in {"occupied", "unoccupied"}:
             errors.append("H01_invalid_occupancy_label")
         if gt["status"] == "UNKNOWN" and not (x.get("motion_sensor_fault") and x.get("thermal_sensor_fault")):
@@ -204,6 +206,8 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("N02_degradation_state_label_invalid")
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
             if gt["status"] != "UNKNOWN": errors.append("N02_faulty_or_stale_temperature_must_abstain")
+        if not all(isinstance(row.get(key),str) and row.get(key) for key in ("thermal_group_id","thermal_parameter_set_id","episode_id")):
+            errors.append("N02_thermal_parameter_and_episode_group_ids_required")
         if gt["status"] == "KNOWN":
             for key in ("core_temperature_telemetry_c","heatsink_temperature_telemetry_c",
                         "thermal_model_core_residual_c","thermal_model_heatsink_residual_c",
@@ -212,6 +216,9 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                     errors.append("N02_missing_observable_thermal_or_residual_channel")
             if x.get("residual_model_revision") != "nominal_two_node_rc_healthy_reference_v1":
                 errors.append("N02_residual_model_revision_missing")
+            trace=x.get("thermal_model_residual_trace_c")
+            if not isinstance(trace,list) or len(trace)!=30 or any(not isinstance(pair,list) or len(pair)!=2 or any(not isinstance(v,(int,float)) for v in pair) for pair in trace):
+                errors.append("N02_residual_trace_requires_30_numeric_pairs")
         elif any(x.get(key) is not None for key in
                  ("thermal_model_core_residual_c","thermal_model_heatsink_residual_c")):
             errors.append("N02_unavailable_residual_must_be_null")
@@ -247,6 +254,8 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
 
     elif code == "M02":
         wheel_valid = x.get("wheel_speed_valid") is True
+        if not all(isinstance(row.get(key),str) and row.get(key) for key in ("dynamics_group_id","vehicle_rider_parameter_set_id","road_condition_group_id","episode_id")):
+            errors.append("M02_dynamics_road_and_episode_group_ids_required")
         if not wheel_valid and gt["status"] != "UNKNOWN":
             errors.append("M02_missing_wheel_speed_must_abstain")
         if wheel_valid and (not isinstance(x.get("front_wheel_speed_mps"),(int,float))
@@ -292,6 +301,8 @@ def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
         errors.append("dataset_empty")
     h01_episode_groups = {}
     h01_site_device_groups = {}
+    n02_thermal_groups = {}
+    m02_dynamics_groups = {}
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
             errors.append(f"row_{index}:record_not_object")
@@ -317,6 +328,20 @@ def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if group_id in h01_site_device_groups and h01_site_device_groups[group_id] != site_device_signature:
                 errors.append(f"row_{index}:H01_site_device_group_identity_inconsistent")
             h01_site_device_groups[group_id] = site_device_signature
+        elif row.get("topic_code") == "N02":
+            group_id=row.get("thermal_group_id")
+            signature=(row.get("thermal_parameter_set_id"),)
+            if group_id in n02_thermal_groups and n02_thermal_groups[group_id] != signature:
+                errors.append(f"row_{index}:N02_thermal_group_parameter_set_inconsistent")
+            n02_thermal_groups[group_id]=signature
+        elif row.get("topic_code") == "M02":
+            group_id=row.get("dynamics_group_id")
+            audit=(row.get("ground_truth") or {}).get("simulator_latent_truth_audit_only") or {}
+            signature=tuple(audit.get(key) for key in ("mass_kg","track_width_m","com_height_m","roll_inertia_kg_m2","wheelbase_m","surface_friction","requested_lateral_accel_peak_mps2"))
+            parameter_signature=signature[:6]
+            if group_id in m02_dynamics_groups and m02_dynamics_groups[group_id] != parameter_signature:
+                errors.append(f"row_{index}:M02_dynamics_group_parameters_inconsistent")
+            m02_dynamics_groups[group_id]=parameter_signature
     return {
         "status": "PASS" if not errors else "FAIL",
         "records_checked": len(rows),
