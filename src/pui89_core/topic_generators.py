@@ -328,7 +328,7 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
   context=None; group_fields={}
   if c=="H01":
    episode_index=i//5
-   site_device_index=episode_index//10
+   site_device_index=episode_index//5
    if site_device_index not in h01_group_contexts:
     h01_group_contexts[site_device_index]={
      "motion_sensor_bias":rng.uniform(-.025,.025),
