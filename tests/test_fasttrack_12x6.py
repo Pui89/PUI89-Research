@@ -76,6 +76,24 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertGreater(known, 100)
         self.assertLess(known, len(rows))
 
+    def test_h01_keeps_nuisance_scenario_context_out_of_model_inputs(self):
+        rows = generate_topic_records("H01", count=200, seed=8901)
+        nuisance = {"background_motion_index", "thermal_reflection_index",
+                    "pet_motion_index", "curtain_motion_index", "sensitive_action_visible"}
+        for row in rows:
+            self.assertTrue(nuisance.isdisjoint(row["inputs"]))
+            self.assertTrue(nuisance.issubset(row["ground_truth"]["scenario_context"]))
+
+    def test_n01_event_labels_are_not_exposed_as_input_features(self):
+        rows = generate_topic_records("N01", count=1200, seed=8901)
+        self.assertTrue(any(row["ground_truth"]["status"] == "UNKNOWN" for row in rows))
+        for row in rows:
+            self.assertNotIn("event_type", row["inputs"])
+            if row["ground_truth"]["status"] == "UNKNOWN":
+                self.assertIsNone(row["ground_truth"]["value"])
+            self.assertIn("imu_valid", row["inputs"])
+            self.assertIn("contact_sensor_valid", row["inputs"])
+
     def test_n02_hides_simulator_oracle_state_and_abstains_on_sensor_faults(self):
         rows = generate_topic_records("N02", count=1000, seed=8901)
         forbidden_inputs = {
