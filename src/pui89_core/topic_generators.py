@@ -192,11 +192,13 @@ def _scenario(c,r,context=None):
   enough=not core_fault and not sink_fault and not stale
   core_residual=(core_obs-pred_core_obs) if enough else None
   sink_residual=(sink_obs-pred_sink_obs) if enough else None
+  residual_trace=[[_r(sample[0]-sample[5],4),_r(sample[1]-sample[6],4)] for sample in samples] if enough else None
   inputs={"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
    "battery_state_pct":_r(battery,3),"core_temperature_telemetry_c":_r(core_obs,4) if core_obs is not None else None,
    "heatsink_temperature_telemetry_c":_r(sink_obs,4) if sink_obs is not None else None,
    "thermal_model_core_residual_c":_r(core_residual,4) if core_residual is not None else None,
    "thermal_model_heatsink_residual_c":_r(sink_residual,4) if sink_residual is not None else None,
+   "thermal_model_residual_trace_c":residual_trace,
    "residual_model_revision":"nominal_two_node_rc_healthy_reference_v1",
    "fan_rpm":_r(rpm_obs,2),"fan_current_a":_r(current_obs,4),"airflow_proxy":_r(airflow_obs,4),
    "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
