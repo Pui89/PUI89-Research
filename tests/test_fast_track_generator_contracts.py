@@ -179,6 +179,35 @@ class FastTrackGeneratorContracts(unittest.TestCase):
         self.assertGreater(counts["stable"],120)
         self.assertGreater(counts["unstable"],120)
 
+    def test_m02_orthogonal_negative_controls_are_grouped_and_repeatable(self):
+        rows = generate_topic_records("M02", 1200, 20261231)
+        self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+        self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+        expected = {"nominal_stable", "road_disturbance_only", "instability", "sensor_only_fault", "sensor_dropout"}
+        counts = {mode: 0 for mode in expected}
+        groups = {}
+        for row in rows:
+            audit = row["ground_truth"]["simulator_latent_truth_audit_only"]
+            mode = audit["scenario_mode"]
+            counts[mode] += 1
+            groups.setdefault(row["dynamics_group_id"], set()).add(mode)
+            value = row["ground_truth"].get("value") or {}
+            if mode == "road_disturbance_only":
+                self.assertEqual(value.get("stability_state"), "stable")
+                self.assertEqual(value.get("fault_injected"), "none")
+                self.assertTrue(audit["road_disturbance_only"])
+            elif mode == "sensor_only_fault":
+                self.assertEqual(value.get("stability_state"), "stable")
+                self.assertEqual(value.get("fault_injected"), "imu_bias")
+            elif mode == "instability":
+                self.assertEqual(value.get("stability_state"), "unstable")
+            elif mode == "sensor_dropout":
+                self.assertEqual(row["ground_truth"]["status"], "UNKNOWN")
+                self.assertIsNone(row["ground_truth"]["value"])
+        self.assertEqual(set(counts.values()), {240})
+        self.assertEqual(len(groups), 240)
+        self.assertTrue(all(modes == expected for modes in groups.values()))
+
     def test_v02_has_usable_known_label_coverage_and_still_abstains(self):
         rows = generate_topic_records("V02", 1200, 20261230)
         known_rate = sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) / len(rows)
