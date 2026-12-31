@@ -82,6 +82,8 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertEqual(set(result["component_metrics"]), {"gait", "terrain", "robot"})
         self.assertEqual(result["negative_control"]["status"], "PASS")
         self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 2)
+        self.assertIn("additional_sensor_noise_sigma_0.035", result["robustness_and_shift"]["results"])
+        self.assertIn("gait", result["robustness_and_shift"]["results"]["additional_sensor_noise_sigma_0.035"])
 
     def test_s02_robot_anomaly_target_is_derived_from_deterministic_source_classes(self):
         rows = generate_topic_records("S02", count=300, seed=8901)
