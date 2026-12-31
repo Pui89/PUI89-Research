@@ -11,7 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research_tools.statistical_evaluation import bootstrap_mean_ci, confusion_matrix, per_class_metrics
+from research_tools.statistical_evaluation import bootstrap_mean_ci, calibration_metrics, confusion_matrix, per_class_metrics
 
 TARGET_FIELDS = {
     "C01": None, "C02": "localization_valid", "S01": None,
@@ -178,13 +178,16 @@ def _score_topic(rows, topic):
     known = [(row, _label(row, topic)) for row in rows]
     unknown_count = sum(label is None for _, label in known)
     train = [(row, label) for row, label in known if row.get("split") == "train" and label is not None]
+    validation = [(row, label) for row, label in known if row.get("split") == "validation" and label is not None]
     test = [(row, label) for row, label in known if row.get("split") == "test" and label is not None]
     if not train or not test:
         return {"status": "NOT_EVALUABLE", "known_records": len(train) + len(test),
                 "unknown_records": unknown_count, "reason": "no known train or test labels"}
     train_rows, y_train = zip(*train)
     test_rows, y_test = zip(*test)
+    validation_rows, y_validation = zip(*validation) if validation else ((), ())
     x_train, x_test, columns = _encode(train_rows, test_rows)
+    x_validation = _encode(train_rows, validation_rows)[1] if validation_rows else []
     means = [sum(vector[j] for vector in x_train) / len(x_train) for j in range(len(columns))]
     scales = []
     for j, mean in enumerate(means):
@@ -194,12 +197,60 @@ def _score_topic(rows, topic):
         return [[(value - means[j]) / scales[j] for j, value in enumerate(vector)]
                 for vector in matrix]
     x_train, x_test = normalize(x_train), normalize(x_test)
+    x_validation = normalize(x_validation) if x_validation else []
     classes = sorted(set(y_train), key=str)
     centroids = {}
     for label in classes:
         vectors = [vector for vector, actual in zip(x_train, y_train) if actual == label]
         centroids[label] = [sum(vector[j] for vector in vectors) / len(vectors)
                             for j in range(len(columns))]
+    def distance_logits(vector):
+        return {label: -sum((a - b) ** 2 for a, b in zip(vector, centroids[label]))
+                for label in classes}
+
+    def softmax_probabilities(logits, temperature):
+        scaled = {label: value / temperature for label, value in logits.items()}
+        peak = max(scaled.values())
+        exps = {label: math.exp(value - peak) for label, value in scaled.items()}
+        total = sum(exps.values())
+        return {str(label): exps[label] / total for label in classes}
+
+    calibration_result = {"status": "NOT_COMPUTED",
+                          "reason": "No known validation labels available for temperature fitting."}
+    if validation_rows and x_validation:
+        val_logits = [distance_logits(vector) for vector in x_validation]
+        usable_val = [(logits, label) for logits, label in zip(val_logits, y_validation) if label in classes]
+        if usable_val:
+            temperatures = (0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0)
+            losses = {}
+            for temperature in temperatures:
+                losses[temperature] = -sum(
+                    math.log(max(softmax_probabilities(logits, temperature)[str(label)], 1e-15))
+                    for logits, label in usable_val
+                ) / len(usable_val)
+            fitted_temperature = min(temperatures, key=lambda value: (losses[value], abs(value - 1.0)))
+            test_logits = [distance_logits(vector) for vector in x_test]
+            calibrated_rows = [
+                (str(label), softmax_probabilities(logits, fitted_temperature))
+                for logits, label in zip(test_logits, y_test) if label in classes
+            ]
+            if calibrated_rows:
+                metrics = calibration_metrics(
+                    [label for label, _ in calibrated_rows],
+                    [probabilities for _, probabilities in calibrated_rows],
+                    labels=[str(label) for label in classes],
+                )
+                calibration_result = {
+                    "status": "TEMPERATURE_SCALED_ON_VALIDATION",
+                    "method": "nearest_centroid_squared_distance_softmax",
+                    "temperature": fitted_temperature,
+                    "validation_known_records": len(usable_val),
+                    "test_known_records": len(calibrated_rows),
+                    "test_coverage": len(calibrated_rows) / len(test),
+                    "validation_nll_by_temperature": {str(k): v for k, v in losses.items()},
+                    **metrics,
+                    "interpretation": "Synthetic held-out calibration only; no physical or real-world calibration claim."
+                }
     predictions = [min(classes, key=lambda label: sum(
         (a - b) ** 2 for a, b in zip(vector, centroids[label]))) for vector in x_test]
     nb_predictions = _gaussian_nb_predict(x_train, y_train, x_test, classes)
@@ -223,6 +274,11 @@ def _score_topic(rows, topic):
         test_group_rows[str(row["scenario_group_id"])].append((actual, predicted))
     group_accuracy = [sum(actual == predicted for actual, predicted in members) / len(members)
                       for members in test_group_rows.values()]
+    group_macro_f1 = [
+        per_class_metrics([str(actual) for actual, _ in members],
+                          [str(predicted) for _, predicted in members])["macro_f1"]
+        for members in test_group_rows.values()
+    ]
     majority_label = max(classes, key=lambda label: sum(value == label for value in y_train))
     group_majority_delta, group_nb_delta = [], []
     for group_id, members in test_group_rows.items():
@@ -238,6 +294,7 @@ def _score_topic(rows, topic):
             - sum(actual == predicted for actual, predicted in members) / len(members))
     enough_groups = len(test_group_rows) >= 20
     ci = bootstrap_mean_ci(group_accuracy, seed=8901, replicates=5000) if enough_groups else None
+    f1_ci = bootstrap_mean_ci(group_macro_f1, seed=8904, replicates=5000) if enough_groups else None
     effect_ci = bootstrap_mean_ci(group_majority_delta, seed=8902, replicates=5000) if enough_groups else None
     nb_effect_ci = bootstrap_mean_ci(group_nb_delta, seed=8903, replicates=5000) if enough_groups else None
     raw_feature_keys = set().union(*(_flatten(row.get("inputs", {})).keys() for row in rows))
@@ -273,15 +330,14 @@ def _score_topic(rows, topic):
             "row_count": len(test_rows),
             "accuracy_mean": round(sum(group_accuracy) / len(group_accuracy), 6) if group_accuracy else None,
             "accuracy_95pct_bootstrap_ci": ci,
+            "macro_f1_group_mean": round(sum(group_macro_f1) / len(group_macro_f1), 6) if group_macro_f1 else None,
+            "macro_f1_95pct_bootstrap_ci": f1_ci,
             "ci_status": "ESTIMABLE_CONDITIONALLY" if enough_groups else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
             "minimum_groups_for_ci": 20,
             "independence_assumption": "scenario_group_id encodes a held-out combination of simulator condition factors; groups must be interpreted as independent simulated condition units, not physical-world samples",
             "warning": "Intervals are conditional synthetic-simulator uncertainty only; they do not establish real-world or physical generalization."
         },
-        "calibration": {
-            "status": "NOT_COMPUTED",
-            "reason": "Nearest-centroid distances are not calibrated probabilities; calibration requires a held-out validation-only temperature fit and separate test evaluation."
-        },
+        "calibration": calibration_result,
         "unseen_test_labels": sorted({str(label) for label in y_test if label not in classes}),
     }
 
