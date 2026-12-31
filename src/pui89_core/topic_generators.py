@@ -242,8 +242,8 @@ def _scenario_group_id(topic, inputs, ground_truth):
          _qbin(inputs["orientation_pitch_deg"],-80,80,6),_qbin(magnitude,0,10,6),
          _qbin(inputs["imu_angular_speed_rad_s"],0,4,6)]
  elif topic=="N02":
-  parts=[_qbin(inputs["ambient_temperature_c"],20,40,4),_qbin(inputs["workload_heat_w"],3,18,4),
-         _qbin(inputs["battery_state_pct"],35,95,4),_qbin(inputs["fan_rpm"],0,4200,4),
+  parts=[_qbin(inputs["ambient_temperature_c"],20,40,6),_qbin(inputs["workload_heat_w"],3,18,6),
+         _qbin(inputs["battery_state_pct"],35,95,6),_qbin(inputs["fan_rpm"],0,4200,6),
          str(int(inputs["temperature_sensor_fault"])),str(int(inputs["temperature_sensor_stale"]))]
  elif topic=="S01":
   parts=[_qbin(inputs["slope_deg"],0,45,4),_qbin(inputs["roughness_index"],0,1,4),
