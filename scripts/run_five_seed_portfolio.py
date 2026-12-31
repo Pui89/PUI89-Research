@@ -78,6 +78,19 @@ def validate_seed_output(out_dir: Path, seed: int, count: int) -> dict:
             "PASS" if training_status == "TRAINED_BASELINE"
             and holdout_gate_status == "PASS" and scored else "BLOCKED"
         )
+        diagnostic = item.get("exploratory_holdout", {})
+        diagnostic_test = diagnostic.get("test", {})
+        diagnostic_scored = (
+            diagnostic.get("status") == "SCORED_SYNTHETIC_DIAGNOSTIC_NOT_RESEARCH_GATE_PASS"
+            and diagnostic_test.get("status") == "SCORED_SYNTHETIC_HOLDOUT"
+            and isinstance(diagnostic_test.get("test_known"), int)
+            and diagnostic_test.get("test_known", 0) >= 30
+            and isinstance(diagnostic_test.get("accuracy"), (int, float))
+            and math.isfinite(float(diagnostic_test.get("accuracy")))
+            and isinstance(diagnostic_test.get("macro_f1"), (int, float))
+            and math.isfinite(float(diagnostic_test.get("macro_f1")))
+            and diagnostic.get("group_disjoint") is True
+        )
         topic_audits[topic] = {
             "records": item.get("generated"),
             "known": item.get("known"),
@@ -88,6 +101,13 @@ def validate_seed_output(out_dir: Path, seed: int, count: int) -> dict:
             "holdout_gate": holdout_gate_status,
             "test_status": test_result.get("status", "NOT_RUN"),
             "experiment_status": experiment_status,
+            "exploratory_diagnostic_status": diagnostic.get("status", "NOT_RUN"),
+            "exploratory_test_status": diagnostic_test.get("status", "NOT_RUN"),
+            "exploratory_test_known": diagnostic_test.get("test_known", 0),
+            "exploratory_accuracy": diagnostic_test.get("accuracy") if diagnostic_scored else None,
+            "exploratory_macro_f1": diagnostic_test.get("macro_f1") if diagnostic_scored else None,
+            "exploratory_group_disjoint": diagnostic.get("group_disjoint", False),
+            "exploratory_model_exported": diagnostic.get("model_exported", False),
             "experiment_block_reason": (
                 None if experiment_status == "PASS"
                 else item.get("training", {}).get("reason")
@@ -120,6 +140,42 @@ def summarize_metrics(seed_summaries: list[dict]) -> dict:
                 value = test.get(metric)
                 if isinstance(value, (int, float)) and math.isfinite(value):
                     values[metric].append(float(value))
+        aggregate[topic] = {}
+        for metric, observed in values.items():
+            aggregate[topic][metric] = {
+                "n_seeds_scored": len(observed),
+                "mean": statistics.mean(observed) if observed else None,
+                "sample_sd": statistics.stdev(observed) if len(observed) > 1 else (0.0 if observed else None),
+                "seed_values": observed,
+            }
+    return aggregate
+
+
+def summarize_exploratory_diagnostic_metrics(seed_summaries: list[dict]) -> dict:
+    """Aggregate blocked-topic diagnostics separately from experiment PASS metrics."""
+    aggregate = {}
+    for topic in ("H01", "N02", "M02"):
+        values = {"accuracy": [], "macro_f1": []}
+        scored_seeds = 0
+        for run in seed_summaries:
+            item = run["summary"]["results"][topic]
+            diagnostic = item.get("exploratory_holdout", {})
+            test = diagnostic.get("test", {})
+            valid = (
+                diagnostic.get("status") == "SCORED_SYNTHETIC_DIAGNOSTIC_NOT_RESEARCH_GATE_PASS"
+                and diagnostic.get("group_disjoint") is True
+                and test.get("status") == "SCORED_SYNTHETIC_HOLDOUT"
+                and isinstance(test.get("test_known"), int)
+                and test.get("test_known", 0) >= 30
+            )
+            if not valid:
+                continue
+            seed_scored = True
+            for metric in values:
+                value = test.get(metric)
+                if isinstance(value, (int, float)) and math.isfinite(value):
+                    values[metric].append(float(value))
+            scored_seeds += int(seed_scored)
         aggregate[topic] = {}
         for metric, observed in values.items():
             aggregate[topic][metric] = {
@@ -255,6 +311,7 @@ def main() -> int:
         "failed_seeds": failures,
         "seed_audits": [run["audit"] for run in runs],
         "per_topic_test_metric_summary": summarize_metrics(runs),
+        "per_topic_exploratory_diagnostic_metric_summary": summarize_exploratory_diagnostic_metrics(runs),
         "evidence_scope": "synthetic_only; exploratory CPU baseline; not physical validation, safety evidence, novelty clearance, or publication acceptance",
     }
     (args.out / "five_seed_portfolio_summary.json").write_text(
