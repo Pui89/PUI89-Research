@@ -115,22 +115,31 @@ def _scenario(c,r):
   airflow_factor=(1.0/severity) if degradation=="airflow_obstruction" else 1.0
   temp=ambient+2.0; healthy_ref_temp=ambient+2.0; fan_rpm=0.0; fan_power=0.0; samples=[]
   for step in range(steps):
-   # The same fan command drives degraded and healthy-reference trajectories.
-   fan_rpm=0.0 if temp<48 else min(4200.0,900.0+(temp-48.0)*115.0)
-   fan_power=0.0 if fan_rpm==0 else .7+2.3*(fan_rpm/4200.0)**2
-   fan_gain=(fan_rpm/4200.0)*.55*fan_efficiency*airflow_factor
+   # Healthy reference uses the commanded fan trajectory; degradation changes
+   # observable fan-current, airflow and pressure signatures.
+   command_rpm=0.0 if temp<48 else min(4200.0,900.0+(temp-48.0)*115.0)
+   fan_rpm=command_rpm*fan_efficiency
+   fan_current=(.12+.72*(command_rpm/4200.0)**2)*(severity if degradation=="fan_efficiency_loss" else 1.0)
+   airflow=(fan_rpm/4200.0)*.65*airflow_factor
+   pressure_drop=28.0+78.0*(1.0-airflow_factor)
+   fan_power=12.0*fan_current
+   fan_gain=(fan_rpm/4200.0)*.55*airflow_factor
    g_total=(1.0/rth)+fan_gain
    heat_out=max(0.0,(temp-ambient)*g_total)
    temp += ((workload-heat_out)/cth)*dt
-   healthy_gain=(fan_rpm/4200.0)*.55
+   healthy_gain=(command_rpm/4200.0)*.55
    healthy_g=(1.0/baseline_rth)+healthy_gain
    healthy_heat_out=max(0.0,(healthy_ref_temp-ambient)*healthy_g)
    healthy_ref_temp += ((workload-healthy_heat_out)/cth)*dt
    measured=temp+r.uniform(-.18,.18)
-   samples.append((measured,fan_rpm,fan_power,temp,healthy_ref_temp))
+   measured_current=max(0.0,fan_current+r.gauss(0,.025))
+   measured_airflow=max(0.0,airflow+r.gauss(0,.025))
+   measured_pressure=max(0.0,pressure_drop+r.gauss(0,3.0))
+   samples.append((measured,fan_rpm,fan_power,temp,healthy_ref_temp,command_rpm,
+                   measured_current,measured_airflow,measured_pressure))
   sensor_fault=r.random()<.08
   stale_sensor=r.random()<.05
-  final_measured,fan_rpm,fan_power,true_temp,predicted_temp=samples[-1]
+  final_measured,fan_rpm,fan_power,true_temp,predicted_temp,command_rpm,fan_current,airflow,pressure_drop=samples[-1]
   if stale_sensor: final_measured=samples[-12][0]
   if sensor_fault: final_measured=None
   residual=None if final_measured is None else _r(final_measured-predicted_temp,4)
@@ -145,7 +154,11 @@ def _scenario(c,r):
    "healthy_reference_temperature_c":_r(predicted_temp,4),
    "healthy_thermal_resistance_k_per_w":_r(baseline_rth,4),
    "temperature_telemetry_c":_r(final_measured,4) if final_measured is not None else None,
-   "fan_rpm":_r(fan_rpm,2),"fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
+   "fan_rpm":_r(fan_rpm,2),"fan_command_rpm":_r(command_rpm,2),
+   "fan_command_pct":_r(100.0*command_rpm/4200.0,3),
+   "fan_current_a":_r(fan_current,4),"airflow_estimate_lps":_r(airflow*10.0,4),
+   "fan_pressure_drop_pa":_r(pressure_drop,3),
+   "fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
    "temperature_sensor_fault":sensor_fault,"temperature_sensor_stale":stale_sensor,
    "workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"},  {"target":"cooling_degradation_and_energy_aware_control",
    "value":{"degradation_state":degradation,"degradation_detectable_from_telemetry":detected,
