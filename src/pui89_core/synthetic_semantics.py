@@ -164,6 +164,25 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if any(key in x for key in ("pet_motion_confounder","moving_curtain_confounder","heater_confounder",
                                     "motionless_occupant_case","thermal_occlusion_case")):
             errors.append("H01_simulator_nuisance_oracle_exposed")
+        grid = x.get("tof_range_grid_m")
+        if (not isinstance(grid, list) or len(grid) != 4
+                or any(not isinstance(row, list) or len(row) != 4 for row in grid)):
+            errors.append("H01_tof_range_grid_must_be_4x4")
+        else:
+            values = [value for row in grid for value in row]
+            if any(value is not None and (
+                    not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value <= 0
+            ) for value in values):
+                errors.append("H01_tof_range_grid_contains_invalid_range")
+            valid_count = sum(value is not None for value in values)
+            if not _close(x.get("tof_range_coverage_fraction"), valid_count / 16.0, 1e-4):
+                errors.append("H01_tof_grid_coverage_fraction_mismatch")
+            if x.get("tof_sensor_fault") and valid_count:
+                errors.append("H01_faulty_tof_sensor_must_abstain_with_empty_grid")
+        if x.get("tof_range_grid_shape") != [4, 4]:
+            errors.append("H01_tof_range_grid_shape_metadata_mismatch")
+        if "tof_anonymous_range_count_proxy" in x:
+            errors.append("H01_precomputed_count_proxy_must_not_replace_raw_range_grid")
         for key in ("motion_energy_index","thermal_presence_index"):
             if x.get(key) is not None and not 0.0 <= x[key] <= 1.0:
                 errors.append("H01_sensor_observation_out_of_range")
