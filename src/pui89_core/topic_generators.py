@@ -43,9 +43,9 @@ def _scenario(c,r):
   mu=_r(max(.01,min(1.0,true_mu+r.gauss(0,.05))))
   known=r.random()>.04
   safe=true_slope<=25 and true_rough<=.55 and true_step<=.18 and true_clear>=.18 and true_mu>=.35
-  reference={"slope_deg":_r(true_slope,3),"roughness_index":_r(true_rough),
-   "step_height_m":_r(true_step,3),"footprint_clearance_m":_r(true_clear,3),
-   "friction_coefficient":_r(true_mu)}
+  reference={"slope_deg":true_slope,"roughness_index":true_rough,
+   "step_height_m":true_step,"footprint_clearance_m":true_clear,
+   "friction_coefficient":true_mu}
   return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,
    "footprint_clearance_m":clear,"friction_coefficient":mu,
    "robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known,
