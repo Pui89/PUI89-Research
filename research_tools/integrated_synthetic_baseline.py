@@ -222,7 +222,9 @@ def _score_topic(rows, topic):
             sum(actual == predicted for actual, predicted in members) / len(members)
             - sum(actual == majority_label for actual, _ in members) / len(members))
         nb_members = [(actual, nb) for row, actual, nb in zip(test_rows, y_test, nb_predictions)
-                      if str(row["sequence_id"]) == group_id]
+                      if str(row["scenario_group_id"]) == group_id]
+        if not nb_members:
+            raise ValueError(f"{topic}: missing Gaussian NB predictions for scenario group {group_id}")
         group_nb_delta.append(
             sum(actual == predicted for actual, predicted in nb_members) / len(nb_members)
             - sum(actual == predicted for actual, predicted in members) / len(members))
