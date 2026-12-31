@@ -28,25 +28,39 @@ def run(dataset_dir, output, workers, authorized):
     blockers = {}
     for topic, result in results.items():
         missing = []
-        if result.get("status") != "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
-            missing.append("topic_not_evaluable")
-        stats = result.get("group_level_statistics", {})
-        if stats.get("ci_status") != "ESTIMABLE_CONDITIONALLY":
-            missing.append("fewer_than_20_known_test_scenario_groups")
-        if not stats.get("accuracy_95pct_bootstrap_ci") or not stats.get("macro_f1_95pct_bootstrap_ci"):
-            missing.append("group_bootstrap_confidence_intervals_missing")
-        if result.get("calibration", {}).get("status") != "TEMPERATURE_SCALED_ON_VALIDATION":
-            missing.append("validation_fitted_calibration_missing")
-        if not result.get("confusion_matrix") or not result.get("per_class"):
-            missing.append("per_class_or_confusion_evidence_missing")
-        if not result.get("classical_baseline_comparison", {}).get("gaussian_naive_bayes"):
-            missing.append("classical_baseline_comparison_missing")
+        if topic == "C02":
+            if result.get("status") != "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY":
+                missing.append("3d_localization_not_evaluable")
+            stats = result.get("group_level_statistics", {})
+            if stats.get("ci_status") != "ESTIMABLE_CONDITIONALLY":
+                missing.append("fewer_than_20_known_test_scenario_groups")
+            if not result.get("position_error_m", {}).get("mean") or not result.get("classical_baseline_comparison", {}).get("single_view_median_range_mean_position_error_m"):
+                missing.append("3d_position_error_or_classical_geometry_baseline_missing")
+            if result.get("uncertainty_evaluation", {}).get("status") != "CALIBRATED_3D_COVERAGE":
+                missing.append("3d_uncertainty_calibration_missing")
+        else:
+            if result.get("status") != "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
+                missing.append("topic_not_evaluable")
+            stats = result.get("group_level_statistics", {})
+            if stats.get("ci_status") != "ESTIMABLE_CONDITIONALLY":
+                missing.append("fewer_than_20_known_test_scenario_groups")
+            if not stats.get("accuracy_95pct_bootstrap_ci") or not stats.get("macro_f1_95pct_bootstrap_ci"):
+                missing.append("group_bootstrap_confidence_intervals_missing")
+            if result.get("calibration", {}).get("status") != "TEMPERATURE_SCALED_ON_VALIDATION":
+                missing.append("validation_fitted_calibration_missing")
+            if not result.get("confusion_matrix") or not result.get("per_class"):
+                missing.append("per_class_or_confusion_evidence_missing")
+            if not result.get("classical_baseline_comparison", {}).get("gaussian_naive_bayes"):
+                missing.append("classical_baseline_comparison_missing")
         if missing:
             blockers[topic] = missing
     metrics_gate = {
         "status": "PASS_SYNTHETIC_METRICS_COMPLETE" if not blockers else "HOLD_SYNTHETIC_METRICS_INCOMPLETE",
         "topics_expected": len(EXPECTED_TOPICS),
-        "topics_evaluated": sum(r.get("status") == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY" for r in results.values()),
+        "topics_evaluated": sum(r.get("status") in {
+            "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
+            "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY"
+        } for r in results.values()),
         "topics_with_complete_metrics": len(results) - len(blockers),
         "minimum_known_test_scenario_groups": 20,
         "blockers_by_topic": blockers,
@@ -57,7 +71,7 @@ def run(dataset_dir, output, workers, authorized):
         "status": metrics_gate["status"],
         "scientific_metrics_gate": metrics_gate,
         "evidence_class": "SYNTHETIC_ONLY", "physical_validated": False,
-        "model": "standardized_nearest_centroid", "execution": "parallel_per_topic",
+        "model": "topic_specific_classical_and_geometry_baselines", "execution": "parallel_per_topic",
         "workers": min(workers, len(EXPECTED_TOPICS)), "manifest_sha256": manifest_sha,
         "dataset_seed": manifest.get("seed"), "dataset_record_count": manifest.get("total_records"),
         "topic_count": len(results), "topics": results,
