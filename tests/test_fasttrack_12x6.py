@@ -77,6 +77,8 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertTrue(all("episode_family_id" in row["ground_truth"]["scenario_context"] for row in rows))
         self.assertTrue(all(row["inputs"]["sample_rate_hz"] == 100 for row in rows))
         self.assertEqual(len({row["scenario_group_id"] for row in rows}), len(rows))
+        for row in rows:
+            row["split"] = "test"
         result = _score_s02_source_separation(rows)
         expected_test_known = sum(row["split"] == "test" and row["ground_truth"]["status"] == "KNOWN" for row in rows)
         self.assertEqual(result["known_episodes"], expected_test_known)
