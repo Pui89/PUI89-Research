@@ -355,6 +355,7 @@ def tune_n02_controller_policy(calibration_rows: list[dict[str, Any]]) -> dict[s
         "selected_validation_metrics": selected["validation_metrics"],
         "candidate_scores": [
             {"candidate_index": item["candidate_index"], "objective_score": item["objective_score"],
+             "work_retention_constraint_pass": item["work_retention_constraint_pass"],
              "validation_metrics": item["validation_metrics"]}
             for item in candidates
         ],
