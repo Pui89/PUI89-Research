@@ -46,10 +46,10 @@ def _scenario(c,r):
   background_motion=r.random(); thermal_reflection=r.random()
   pet_motion=r.random(); curtain_motion=r.random()
   # Identity-free channels include explicit nuisance sources to test false occupancy alarms.
-  motion=_r(max(0.0,min(1.0,(.72 if present else .08)+.12*background_motion
-                   +.16*pet_motion+.10*curtain_motion+r.uniform(-.12,.12))))
-  thermal=_r(max(0.0,min(1.0,(.68 if present else .10)+.16*thermal_reflection
-                    +.10*pet_motion+r.uniform(-.14,.14))))
+  motion=_r(max(0.0,min(1.0,(.62 if present else .25)+.12*background_motion
+                   +.20*pet_motion+.10*curtain_motion+r.uniform(-.25,.25))))
+  thermal=_r(max(0.0,min(1.0,(.58 if present else .20)+.15*thermal_reflection
+                    +.12*pet_motion+r.uniform(-.25,.25))))
   door_event=bool(present and r.random()<.25)
   return {"identity_features_required":False,"camera_in_private_zone":False,
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
