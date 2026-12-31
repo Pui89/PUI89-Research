@@ -40,6 +40,12 @@ def run(dataset_dir, output, workers, authorized):
                 missing.append("3d_uncertainty_calibration_missing")
             if result.get("calibration", {}).get("status") != "VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY":
                 missing.append("validation_fitted_3d_calibration_missing")
+            if result.get("negative_control", {}).get("status") != "PASS":
+                missing.append("3d_correspondence_negative_control_not_passed")
+            if len(result.get("robustness_and_shift", {}).get("results", {})) < 4:
+                missing.append("3d_projection_robustness_tests_missing")
+            if not result.get("ablation", {}).get("results", {}).get("n_leave_one_view_evaluations"):
+                missing.append("3d_camera_view_ablation_missing")
         else:
             if result.get("status") != "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
                 missing.append("topic_not_evaluable")
