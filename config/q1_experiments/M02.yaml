@@ -68,7 +68,7 @@ evaluation:
     - "fault severity"
     - "speed/curvature/friction shift"
     - "temporal context."
-  negative_controls: "Stable nominal envelope; road disturbance without instability; sensor-only fault; stationary controls. Distinguish disturbance from instability; abstain if sensor integrity is inadequate."
+  negative_controls: "Predeclared synthetic modes: nominal stable; road-disturbance-only stable; instability-positive; sensor-only IMU-bias; wheel-speed dropout with UNKNOWN abstention. Distinguish road disturbance from instability and sensor-only faults; do not treat these synthetic controls as physical validation."
   ood_robustness: "Held-out speed, curvature, friction assumptions, disturbance severity, IMU bias/drift/dropout, wheel-speed faults and timestamp offsets."
   uncertainty: "Calibration plus risk-coverage or task-appropriate selective metric; thresholds TBD"
 statistics:
