@@ -106,3 +106,42 @@ A pull-request synchronization was requested to invoke the existing `main`-branc
 ## 10. Final latest-HEAD audit — 31 December 2026
 
 Latest branch HEAD: `8c1dcc8be729ae377c9213945b1bf766cb4ab651`; comparison `main`: 189 ahead / 82 behind; diverged; PR #446 remains Draft/Open/Unmerged and mergeable=false. No Actions run or Python test result exists for this latest source snapshot. The main-branch workflow does not yet include the branch's extended Full Fast Track step, and the connected GitHub tools cannot dispatch it. H01 room-layout/count OOD and negative controls remain blocked; N02 residual baselines/controller/calibration remain blocked; M02 independent dynamics review and physical validation remain blocked. Novelty/legal clearance is not established; Q1 remains HOLD.
+
+
+
+## 11. Current-source CI and evidence audit — 31 December 2026
+
+This section supersedes earlier statements in sections 9–10 about the absence of a current-HEAD Actions run. It records only evidence from the exact commit and run below.
+
+- **Verified HEAD:** `be28d777dd41dfae984a239e854afcbbe869e4b3`
+- **GitHub Actions:** [Run #62](https://github.com/Pui89/PUI89-Research/actions/runs/52923640057) — `SUCCESS`, event `push`, exact head SHA matched.
+- **Workflow trigger implementation:** branch-scoped `push` trigger added for `gpt/parallel-12topic-runner-20261230`; `pull_request` and `workflow_dispatch` retained. No change to `main`, no merge.
+- **Tests:** all 34 executed unit/contract tests passed across the all-topic runner, five-seed orchestrator and generator contracts; configuration, dossier, governance and canonical portfolio checks also passed.
+- **Full Fast Track plan/screen:** 72 workstreams planned and 72 screened; status counts are 60 `ADAPTATION_REVIEW_REQUIRED` and 12 `SCREENED_BLOCKED_MISSING_EVIDENCE`. Evidence manifest absent. **Workstreams executed: 0.** No rights, provenance, privacy, external dataset or ground-truth approvals were independently verified.
+- **12-topic synthetic generation:** 1,200 records/topic × 12 topics = 14,400 records, seed 8901, 12 workers. Structural and semantic audit passed; 12/12 topic datasets included; zero audit problems. This stage did not authorize or run classical baselines.
+- **Five-seed portfolio:** canonical seeds 8901, 18901, 28901, 38901, 48901; 72,000 records across 60 topic-seed JSONL datasets. Independent ZIP audit recomputed SHA-256 for all 60 JSONL files and matched all 60 manifests; all 60 record counts were 1,200; no duplicate record IDs or cross-split grouping-key overlaps were found. For topics without repeated episode/site/device metadata, the split key falls back to unique scene IDs and therefore does not establish meaningful episode/site/device/route OOD.
+- **Exploratory classical baselines:** trained for C01, C02, S01, S02, H02, N01, V01, V02 and M01 in all five seeds. H01, N02 and M02 remained blocked in all five seeds. Portfolio summary: 0 experiment-PASS seeds, 5 experiment-PARTIAL seeds, 0 failed seeds. A trained baseline is not a completed experiment or scientific validation.
+
+### Artifact digests
+
+- Full Fast Track plan/screen + 12-topic synthetic pipeline ZIP: `a96de20a5625314cd2b8f3b236101f90555ed71c9f7b0f2073cf07c035142ea6`
+- Five-seed all-12 evidence ZIP: `48170839255138ad6d77415eee02f02f8e9267e92034e8751e633a1186125d93`
+
+### Topic-level five-seed macro-F1 (synthetic exploratory baselines)
+
+| Topic | Mean macro-F1 | Seed scores | Disposition |
+|---|---:|---:|---|
+| C01 | 0.6822 | 5/5 | Exploratory baseline only |
+| C02 | 0.9153 | 5/5 | Exploratory localizability baseline only; 3D reconstruction remains unvalidated |
+| S01 | 0.6964 | 5/5 | Exploratory baseline only |
+| S02 | 0.6655 | 5/5 | Exploratory baseline only |
+| H01 | — | 0/5 | BLOCKED; room-layout/count and confounder-stratified OOD/negative controls remain open |
+| H02 | 0.6788 | 5/5 | Exploratory baseline only |
+| N01 | 0.7923 | 5/5 | Exploratory baseline only |
+| N02 | — | 0/5 | BLOCKED; residual-detector benchmark, energy-aware controller and external thermal calibration remain open |
+| V01 | 0.7126 | 5/5 | Exploratory baseline only |
+| V02 | 0.9893 | 5/5 | Exploratory baseline only |
+| M01 | 0.6792 | 5/5 | Exploratory baseline only |
+| M02 | — | 0/5 | BLOCKED; independent dynamics review and physical validation remain open |
+
+**Evidence boundary:** all data and baselines are synthetic-only. Physical validation, simulator-to-hardware calibration, novelty/legal clearance, independent scientific reproduction and Q1 readiness are NOT ESTABLISHED. H01, N02 and M02 remain blocked. Overall publication disposition remains **HOLD**.
