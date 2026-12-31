@@ -238,6 +238,20 @@ N02_CONTROLLER_CANDIDATES: tuple[dict[str, float], ...] = (
     {"high_temperature_c": 55.0, "high_margin_c": 25.0, "high_fan": 1.00, "high_load": 1.00,
      "mid_temperature_c": 45.0, "mid_margin_c": 18.0, "mid_fan": 0.75, "mid_load": 1.00,
      "battery_threshold_pct": 20.0, "battery_fan": 0.40, "battery_load": 1.00, "normal_fan": 0.50},
+    # Additional candidates limit compute shedding to <=2% while moving fan
+    # intervention earlier; all are evaluated only on synthetic train/validation.
+    {"high_temperature_c": 52.0, "high_margin_c": 23.0, "high_fan": 1.00, "high_load": 0.98,
+     "mid_temperature_c": 46.0, "mid_margin_c": 18.0, "mid_fan": 0.85, "mid_load": 0.98,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.55, "battery_load": 0.98, "normal_fan": 0.58},
+    {"high_temperature_c": 50.0, "high_margin_c": 21.0, "high_fan": 1.00, "high_load": 0.98,
+     "mid_temperature_c": 44.0, "mid_margin_c": 17.0, "mid_fan": 0.95, "mid_load": 0.98,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.60, "battery_load": 0.98, "normal_fan": 0.65},
+    {"high_temperature_c": 48.0, "high_margin_c": 20.0, "high_fan": 1.00, "high_load": 0.98,
+     "mid_temperature_c": 42.0, "mid_margin_c": 16.0, "mid_fan": 1.00, "mid_load": 0.98,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.65, "battery_load": 0.98, "normal_fan": 0.70},
+    {"high_temperature_c": 46.0, "high_margin_c": 18.0, "high_fan": 1.00, "high_load": 0.98,
+     "mid_temperature_c": 40.0, "mid_margin_c": 14.0, "mid_fan": 1.00, "mid_load": 0.98,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.70, "battery_load": 0.98, "normal_fan": 0.75},
 )
 
 
@@ -305,16 +319,21 @@ def tune_n02_controller_policy(calibration_rows: list[dict[str, Any]]) -> dict[s
         ratio = metrics["thermal_violation_episode_ratio"]
         energy_delta = metrics["fan_energy_change_pct"]
         work_delta = metrics["delivered_work_change_pct"]
-        # Predeclared composite objective: thermal violations dominate, while
-        # energy overhead and lost delivered-work proxy are explicit penalties.
+        # Enforce a predeclared <=2% delivered-work loss constraint before
+        # ranking thermal violations and fan-energy overhead. This prevents
+        # a large throughput sacrifice from winning merely by cooling harder.
+        work_loss_pct = max(0.0, -(work_delta or 0.0))
+        feasible = work_loss_pct <= 2.0
         score = (
-            100.0 * (ratio if ratio is not None else 1.0)
-            + 1.50 * (energy_delta if energy_delta is not None else 100.0)
-            + 2.00 * max(0.0, -(work_delta or 0.0))
+            (0.0 if feasible else 1_000_000.0)
+            + 100.0 * (ratio if ratio is not None else 1.0)
+            + 0.50 * max(0.0, energy_delta if energy_delta is not None else 100.0)
+            + 2.00 * work_loss_pct
         )
         candidates.append({
             "candidate_index": index,
             "objective_score": score,
+            "work_retention_constraint_pass": feasible,
             "validation_metrics": metrics,
         })
     if not candidates:
@@ -339,7 +358,8 @@ def tune_n02_controller_policy(calibration_rows: list[dict[str, Any]]) -> dict[s
              "validation_metrics": item["validation_metrics"]}
             for item in candidates
         ],
-        "objective": "100*thermal_violation_episode_ratio + 1.50*fan_energy_change_pct + 2.00*positive_delivered_work_loss_pct",
+        "objective": "feasible only if delivered_work_loss_pct<=2.0; then 100*thermal_violation_episode_ratio + 0.50*positive_fan_energy_change_pct + 2.00*delivered_work_loss_pct",
+        "selection_constraints": {"maximum_delivered_work_loss_pct": 2.0, "partition": "TRAIN_AND_VALIDATION_ONLY"},
         "tuned_on_test_data": False,
         "hardware_calibrated": False,
     }
