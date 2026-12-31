@@ -70,6 +70,11 @@ def _scenario(c,r,context=None):
   heater_active=context["heater_active"] if "heater_active" in context else r.random()<.20
   motion_bias=float(context.get("motion_sensor_bias",0.0))
   thermal_bias=float(context.get("thermal_sensor_bias",0.0))
+  room_area=float(context.get("room_area_m2",24.0))
+  mount_height=float(context.get("sensor_mount_height_m",2.1))
+  wall_offset=float(context.get("sensor_wall_offset_m",.25))
+  room_profile=str(context.get("room_layout_profile","rectangular"))
+  geometry_gain=max(.65,min(1.25,1.15/math.sqrt(max(.25,room_area/24.0))))
   motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
   motion_latent=r.uniform(.02,.48) if present else r.uniform(0,.38)
   if pet_motion: motion_latent+=r.uniform(.12,.38)
@@ -78,8 +83,8 @@ def _scenario(c,r,context=None):
   thermal_latent=r.uniform(.12,.72) if present else r.uniform(.08,.62)
   if heater_active: thermal_latent+=r.uniform(.08,.25)
   if thermal_occlusion: thermal_latent*=r.uniform(.35,.75)
-  motion=_r(max(0.0,min(1.0,motion_latent+motion_bias+r.gauss(0,.09))))
-  thermal=_r(max(0.0,min(1.0,thermal_latent+thermal_bias+r.gauss(0,.10))))
+  motion=_r(max(0.0,min(1.0,motion_latent*geometry_gain+motion_bias+r.gauss(0,.09))))
+  thermal=_r(max(0.0,min(1.0,thermal_latent*geometry_gain+thermal_bias+r.gauss(0,.10))))
   door_event=r.random()<(.18 if present else .14)
   motion_fault=r.random()<.025; thermal_fault=r.random()<.025
   if motion_fault: motion=None
@@ -87,6 +92,8 @@ def _scenario(c,r,context=None):
   enough=not (motion_fault and thermal_fault)
   return (
    {"identity_features_required":False,"camera_in_private_zone":False,
+    "room_layout_profile":room_profile,"room_area_m2":_r(room_area,3),
+    "sensor_mount_height_m":_r(mount_height,3),"sensor_wall_offset_m":_r(wall_offset,3),
     "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
     "motion_sensor_fault":motion_fault,"thermal_sensor_fault":thermal_fault,
     "sensitive_action_visible":bool(r.getrandbits(1)),"raw_identity_data_collected":False},
@@ -326,6 +333,10 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
     h01_group_contexts[site_device_index]={
      "motion_sensor_bias":rng.uniform(-.025,.025),
      "thermal_sensor_bias":rng.uniform(-.035,.035),
+     "room_area_m2":rng.uniform(12.0,48.0),
+     "sensor_mount_height_m":rng.uniform(1.8,2.6),
+     "sensor_wall_offset_m":rng.uniform(.1,.6),
+     "room_layout_profile":rng.choice(("compact_rectangular","wide_rectangular","open_plan","offset_l_shape")),
     }
    if episode_index not in h01_episode_contexts:
     h01_episode_contexts[episode_index]={"heater_active":rng.random()<.20}
