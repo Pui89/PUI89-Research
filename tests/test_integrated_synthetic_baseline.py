@@ -54,7 +54,14 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
             assert topic["group_level_statistics"]["group_key"] == "scenario_group_id"
             assert topic["group_level_statistics"]["test_group_count"] >= 1
             assert "accuracy_95pct_bootstrap_ci" in topic["group_level_statistics"]
-            assert topic["calibration"]["status"] == "NOT_COMPUTED"
+            assert "macro_f1_95pct_bootstrap_ci" in topic["group_level_statistics"]
+            assert topic["group_level_statistics"]["ci_status"] in {
+                "ESTIMABLE_CONDITIONALLY", "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS"
+            }
+            assert topic["classical_baseline_comparison"]["gaussian_naive_bayes"]["accuracy"] >= 0
+            assert topic["calibration"]["status"] in {
+                "TEMPERATURE_SCALED_ON_VALIDATION", "NOT_COMPUTED"
+            }
 
 
 def test_baseline_rejects_tampered_dataset_hash(tmp_path):
