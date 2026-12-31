@@ -247,25 +247,65 @@ def score(model: dict[str, Any], rows: list[dict[str, Any]], topic: str) -> dict
         "confusion_matrix": {truth: dict(counts) for truth, counts in confusion.items()},
     }
 
+def estimate_h01_tof_cluster_count(row: dict[str, Any]) -> int | None:
+    """Count 4-connected anonymous range clusters in a low-resolution ToF grid."""
+    inputs = row.get("inputs", {})
+    grid = inputs.get("tof_range_grid_m")
+    if inputs.get("tof_sensor_fault") or not isinstance(grid, list) or len(grid) != 4:
+        return None
+    if any(not isinstance(line, list) or len(line) != 4 for line in grid):
+        return None
+    active = set()
+    for rr, line in enumerate(grid):
+        for cc, value in enumerate(line):
+            if isinstance(value, (int, float)) and math.isfinite(float(value)) and value > 0:
+                active.add((rr, cc))
+            elif value is not None:
+                return None
+    components = 0
+    while active:
+        components += 1
+        pending = [active.pop()]
+        while pending:
+            rr, cc = pending.pop()
+            for neighbor in ((rr - 1, cc), (rr + 1, cc), (rr, cc - 1), (rr, cc + 1)):
+                if neighbor in active:
+                    active.remove(neighbor)
+                    pending.append(neighbor)
+    return components
+
+
 def evaluate_h01_count_proxy(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Score a noisy anonymous range-count proxy against simulator-only count GT."""
+    """Evaluate a simple anonymous 4-connected ToF range-grid count baseline."""
     errors = []
     exact = 0
+    confusion: dict[str, Counter[str]] = defaultdict(Counter)
+    abstained = 0
     for row in rows:
         gt = row.get("ground_truth", {})
         latent = gt.get("simulator_latent_truth_audit_only", {})
         truth = latent.get("occupancy_count")
-        estimate = row.get("inputs", {}).get("tof_anonymous_range_count_proxy")
-        if gt.get("status") != "KNOWN" or not isinstance(truth, int) or not isinstance(estimate, int):
+        if gt.get("status") != "KNOWN" or not isinstance(truth, int):
+            abstained += 1
+            continue
+        estimate = estimate_h01_tof_cluster_count(row)
+        if estimate is None:
+            abstained += 1
             continue
         errors.append(abs(estimate - truth))
         exact += estimate == truth
+        confusion[str(truth)][str(estimate)] += 1
+    scored = len(errors)
     return {
-        "status": "SYNTHETIC_COUNT_PROXY_DIAGNOSTIC_ONLY",
-        "scored_records": len(errors),
-        "mean_absolute_error_persons": sum(errors) / len(errors) if errors else None,
-        "exact_count_accuracy": exact / len(errors) if errors else None,
-        "interpretation": "Noisy anonymous ToF-like proxy versus simulator-only occupancy count; not a physical sensor result or independent ground truth.",
+        "status": "SYNTHETIC_TOF_GRID_CONNECTED_COMPONENT_COUNT_DIAGNOSTIC_ONLY",
+        "counting_method": "4_CONNECTED_COMPONENTS_ON_ANONYMOUS_4X4_RANGE_GRID",
+        "scored_records": scored,
+        "abstained_records": abstained,
+        "coverage": scored / (scored + abstained) if scored + abstained else 0.0,
+        "mean_absolute_error_persons": sum(errors) / scored if scored else None,
+        "exact_count_accuracy": exact / scored if scored else None,
+        "count_confusion_matrix": {truth: dict(counts) for truth, counts in confusion.items()},
+        "interpretation": "Synthetic low-resolution ToF-like grid and simulator-only count GT; adjacent occupants may merge and nuisance objects may create false clusters. Not a physical sensor result or independent ground truth.",
     }
 
 
