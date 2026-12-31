@@ -63,7 +63,8 @@ def _scenario(c,r,context=None):
   return episode["inputs"],episode["ground_truth"]
  if c=="H01":
   context=context or {}
-  present=bool(r.getrandbits(1))
+  occupant_count=r.choices((0,1,2,3),(0.38,0.40,0.17,0.05))[0]
+  present=occupant_count>0
   pet_motion=r.random()<.22; moving_curtain=r.random()<.18
   # Heater state and small sensor offsets are shared within an episode/site-device
   # group to make grouped holdouts meaningful rather than one-row pseudo-groups.
@@ -76,11 +77,17 @@ def _scenario(c,r,context=None):
   room_profile=str(context.get("room_layout_profile","rectangular"))
   geometry_gain=max(.65,min(1.25,1.15/math.sqrt(max(.25,room_area/24.0))))
   motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
-  motion_latent=r.uniform(.02,.48) if present else r.uniform(0,.38)
+  tof_detection_probability=max(.55,min(.96,.92-.04*(mount_height-2.1)-.10*(room_area/48.0)-(.18 if thermal_occlusion else 0.0)))
+  tof_detected_count=sum(1 for _ in range(occupant_count) if r.random()<tof_detection_probability)
+  tof_false_returns=1 if (pet_motion or moving_curtain) and r.random()<.08 else 0
+  tof_count_proxy=min(3,tof_detected_count+tof_false_returns)
+  tof_fault=r.random()<.02
+  if tof_fault: tof_count_proxy=None
+  motion_latent=(r.uniform(.02,.48)*(1.0+.18*max(0,occupant_count-1))) if present else r.uniform(0,.38)
   if pet_motion: motion_latent+=r.uniform(.12,.38)
   if moving_curtain: motion_latent+=r.uniform(.05,.28)
   if motionless_occupant: motion_latent*=r.uniform(.05,.35)
-  thermal_latent=r.uniform(.12,.72) if present else r.uniform(.08,.62)
+  thermal_latent=(r.uniform(.12,.72)*(1.0+.10*max(0,occupant_count-1))) if present else r.uniform(.08,.62)
   if heater_active: thermal_latent+=r.uniform(.08,.25)
   if thermal_occlusion: thermal_latent*=r.uniform(.35,.75)
   motion=_r(max(0.0,min(1.0,motion_latent*geometry_gain+motion_bias+r.gauss(0,.09))))
@@ -89,23 +96,24 @@ def _scenario(c,r,context=None):
   motion_fault=r.random()<.025; thermal_fault=r.random()<.025
   if motion_fault: motion=None
   if thermal_fault: thermal=None
-  enough=not (motion_fault and thermal_fault)
+  enough=not (motion_fault and thermal_fault and tof_fault)
   return (
    {"identity_features_required":False,"camera_in_private_zone":False,
     "room_layout_profile":room_profile,"room_area_m2":_r(room_area,3),
     "sensor_mount_height_m":_r(mount_height,3),"sensor_wall_offset_m":_r(wall_offset,3),
     "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
+    "tof_anonymous_range_count_proxy":tof_count_proxy,"tof_range_coverage_fraction":_r(tof_detection_probability,4),"tof_sensor_fault":tof_fault,
     "motion_sensor_fault":motion_fault,"thermal_sensor_fault":thermal_fault,
     "sensitive_action_visible":bool(r.getrandbits(1)),"raw_identity_data_collected":False},
    {"target":"identity_free_occupancy_state","value":("occupied" if present else "unoccupied") if enough else None,
     "status":"KNOWN" if enough else "UNKNOWN",
-    "simulator_latent_truth_audit_only":{"occupancy_present":present,"pet_motion":pet_motion,
+    "simulator_latent_truth_audit_only":{"occupancy_present":present,"occupancy_count":occupant_count,"pet_motion":pet_motion,
      "moving_curtain":moving_curtain,"heater_active":heater_active,
      "motionless_occupant":motionless_occupant,"thermal_occlusion":thermal_occlusion,
      "motion_sensor_bias_audit_only":_r(motion_bias,5),
      "thermal_sensor_bias_audit_only":_r(thermal_bias,5)},
     "source":"synthetic_grouped_episode_occupancy_geometry_with_identity_free_sensors_and_shared_site_device_confounders",
-    "rule":"overlapping motion/thermal class distributions; heater state and sensor biases are episode/group-shared audit-only confounders; nuisance states never model inputs; UNKNOWN only when both primary sensors fail; no identity or biometric data"}
+    "rule":"anonymous occupancy count 0-3 is simulator-only GT; a noisy low-resolution ToF-like range-return count proxy is model-visible; motion/thermal distributions overlap and include shared heater/sensor confounders; no identity or biometric data; UNKNOWN only when all primary modalities fail"}
   )
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
@@ -208,6 +216,10 @@ def _scenario(c,r,context=None):
    "thermal_model_residual_trace_c":residual_trace,
    "residual_model_revision":"nominal_two_node_rc_healthy_reference_v1",
    "fan_rpm":_r(rpm_obs,2),"fan_current_a":_r(current_obs,4),"airflow_proxy":_r(airflow_obs,4),
+   "fan_command_fraction":_r(command,4),"fan_commanded_rpm":_r(nominal_rpm,2),
+   "fan_speed_ratio":_r(rpm_obs/max(nominal_rpm,1.0),4),
+   "airflow_to_fan_speed_ratio":_r(airflow_obs/max(rpm_obs/4200.0,.05),4),
+   "core_heatsink_delta_c":_r(core_obs-sink_obs,4) if core_obs is not None and sink_obs is not None else None,
    "fan_energy_wh":_r(energy_wh,6),"temperature_sensor_fault":core_fault or sink_fault,
    "temperature_sensor_stale":stale,"simulation_step_s":dt,"simulation_steps":steps,
    "measurement_model":"two_node_core_heatsink_rc;nominal_model_residuals;fan_rpm_current_airflow_proxy_noisy;simulation_only"}
