@@ -867,6 +867,13 @@ def _s01_safety_evidence(test_rows, y_test, predictions):
     false_unsafe = 0
     actual_traversable = 0
     by_group = defaultdict(lambda: {"false_safe": 0, "nontraversable": 0})
+    conservative_false_safe = 0
+    conservative_nontraversable = 0
+    conservative_false_unsafe = 0
+    conservative_traversable = 0
+    conservative_decided = 0
+    conservative_by_group = defaultdict(lambda: {"false_safe": 0, "nontraversable": 0})
+    conservative_decisions = []
     for row, actual, predicted in zip(test_rows, y_test, predictions):
         if actual == "non_traversable":
             actual_nontraversable += 1
@@ -878,24 +885,91 @@ def _s01_safety_evidence(test_rows, y_test, predictions):
             actual_traversable += 1
             if predicted == "non_traversable":
                 false_unsafe += 1
+        inputs = row["inputs"]
+        slope = float(inputs["slope_deg"])
+        rough = float(inputs["roughness_index"])
+        step = float(inputs["step_height_m"])
+        clearance = float(inputs["footprint_clearance_m"])
+        friction = float(inputs["friction_coefficient"])
+        # Conservative margins are tied to the declared measurement-noise model.
+        definitely_safe = (
+            slope <= 20.0 and rough <= .45 and step <= .14 and clearance >= .22 and friction >= .45
+        )
+        definitely_unsafe = (
+            slope >= 30.0 or rough >= .65 or step >= .22 or clearance <= .14 or friction <= .25
+        )
+        decision = "traversable" if definitely_safe else ("non_traversable" if definitely_unsafe else "UNKNOWN")
+        conservative_decisions.append(decision)
+        if decision != "UNKNOWN":
+            conservative_decided += 1
+        if actual == "non_traversable":
+            conservative_nontraversable += 1
+            conservative_by_group[row["scenario_group_id"]]["nontraversable"] += 1
+            if decision == "traversable":
+                conservative_false_safe += 1
+                conservative_by_group[row["scenario_group_id"]]["false_safe"] += 1
+        elif actual == "traversable" and decision == "non_traversable":
+            conservative_false_unsafe += 1
+        if actual == "traversable":
+            conservative_traversable += 1
     group_rates = [
         values["false_safe"] / values["nontraversable"]
         for values in by_group.values() if values["nontraversable"] > 0
     ]
+    conservative_group_rates = [
+        values["false_safe"] / values["nontraversable"]
+        for values in conservative_by_group.values() if values["nontraversable"] > 0
+    ]
     enough = len(group_rates) >= 20
+    conservative_enough = len(conservative_group_rates) >= 20
+    n = len(test_rows)
+    conservative_coverage = conservative_decided / n if n else 0.0
     return {
-        "false_safe_count": false_safe,
-        "actual_nontraversable_count": actual_nontraversable,
-        "false_safe_rate": false_safe / actual_nontraversable if actual_nontraversable else None,
-        "false_unsafe_count": false_unsafe,
-        "actual_traversable_count": actual_traversable,
-        "false_unsafe_rate": false_unsafe / actual_traversable if actual_traversable else None,
-        "scenario_groups_with_nontraversable": len(group_rates),
-        "false_safe_rate_95pct_scenario_group_bootstrap_ci": (
-            bootstrap_mean_ci(group_rates, seed=8925, replicates=5000) if enough else None
-        ),
-        "ci_status": "ESTIMABLE_CONDITIONALLY" if enough else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
-        "safety_interpretation": "Synthetic false-safe diagnostic only; not a certified safety threshold."
+        "classifier": {
+            "false_safe_count": false_safe,
+            "actual_nontraversable_count": actual_nontraversable,
+            "false_safe_rate": false_safe / actual_nontraversable if actual_nontraversable else None,
+            "false_unsafe_count": false_unsafe,
+            "actual_traversable_count": actual_traversable,
+            "false_unsafe_rate": false_unsafe / actual_traversable if actual_traversable else None,
+            "scenario_groups_with_nontraversable": len(group_rates),
+            "false_safe_rate_95pct_scenario_group_bootstrap_ci": (
+                bootstrap_mean_ci(group_rates, seed=8925, replicates=5000) if enough else None
+            ),
+            "ci_status": "ESTIMABLE_CONDITIONALLY" if enough else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
+        },
+        "conservative_reference_policy": {
+            "method": "uncertainty_margin_rule_with_explicit_UNKNOWN_abstention",
+            "margins": {
+                "slope_safe_max_deg": 20.0, "roughness_safe_max": .45, "step_safe_max_m": .14,
+                "clearance_safe_min_m": .22, "friction_safe_min": .45,
+                "slope_unsafe_min_deg": 30.0, "roughness_unsafe_min": .65,
+                "step_unsafe_min_m": .22, "clearance_unsafe_max_m": .14,
+                "friction_unsafe_max": .25
+            },
+            "false_safe_count": conservative_false_safe,
+            "actual_nontraversable_count": conservative_nontraversable,
+            "false_safe_rate": (
+                conservative_false_safe / conservative_nontraversable if conservative_nontraversable else None
+            ),
+            "false_unsafe_count": conservative_false_unsafe,
+            "actual_traversable_count": conservative_traversable,
+            "coverage": conservative_coverage,
+            "abstention_rate": 1.0 - conservative_coverage,
+            "scenario_groups_with_nontraversable": len(conservative_group_rates),
+            "false_safe_rate_95pct_scenario_group_bootstrap_ci": (
+                bootstrap_mean_ci(conservative_group_rates, seed=8926, replicates=5000)
+                if conservative_enough else None
+            ),
+            "ci_status": "ESTIMABLE_CONDITIONALLY" if conservative_enough else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
+            "decisions": {
+                "traversable": conservative_decisions.count("traversable"),
+                "non_traversable": conservative_decisions.count("non_traversable"),
+                "UNKNOWN": conservative_decisions.count("UNKNOWN")
+            },
+            "interpretation": "Synthetic conservative decision policy only; not a certified robot safety threshold."
+        },
+        "safety_interpretation": "Synthetic false-safe diagnostics only; no physical or certified safety claim."
     }
 
 
