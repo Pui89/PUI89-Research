@@ -22,6 +22,7 @@ from pui89_core.topic_generators import (
 from pui89_core.synthetic_semantics import validate_semantic_records
 from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
 from research_tools.run_q1_fasttrack_parallel import build_72_cell_matrix
+from research_tools.integrated_synthetic_baseline import _label
 
 
 class FastTrackPortfolioTests(unittest.TestCase):
@@ -50,6 +51,20 @@ class FastTrackPortfolioTests(unittest.TestCase):
                         self.assertIsNone(gt["value"])
                     else:
                         self.assertTrue(gt.get("source"))
+
+    def test_s02_robot_anomaly_target_is_derived_from_deterministic_source_classes(self):
+        rows = generate_topic_records("S02", count=300, seed=8901)
+        known = [row for row in rows if row["ground_truth"]["status"] == "KNOWN"]
+        labels = {_label(row, "S02") for row in known}
+        self.assertIn("robot_anomaly_present", labels)
+        self.assertIn("no_robot_anomaly", labels)
+        self.assertTrue(all(_label(row, "S02") is not None for row in known))
+
+    def test_v02_has_sufficient_synthetic_sensor_availability_coverage(self):
+        rows = generate_topic_records("V02", count=1200, seed=8901)
+        known = sum(row["ground_truth"]["status"] == "KNOWN" for row in rows)
+        self.assertGreater(known, 100)
+        self.assertLess(known, len(rows))
 
     def test_n02_hides_simulator_oracle_state_and_abstains_on_sensor_faults(self):
         rows = generate_topic_records("N02", count=1000, seed=8901)
