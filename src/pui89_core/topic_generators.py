@@ -34,8 +34,26 @@ def _scenario(c,r):
   d=_r(sum(v*v for v in xyz)**.5)
   return {"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
  if c=="S01":
-  s=_r(r.uniform(0,45),3); rough=_r(r.random()); step=_r(r.uniform(0,.35),3); clear=_r(r.uniform(0,.45),3); mu=_r(r.uniform(.1,1)); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
-  return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,"footprint_clearance_m":clear,"friction_coefficient":mu,"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
+  true_slope=r.uniform(0,45); true_rough=r.random(); true_step=r.uniform(0,.35)
+  true_clear=r.uniform(0,.45); true_mu=r.uniform(.1,1.0)
+  s=_r(true_slope+r.gauss(0,3.0),3)
+  rough=_r(max(0.0,min(1.0,true_rough+r.gauss(0,.08))))
+  step=_r(max(0.0,true_step+r.gauss(0,.025)),3)
+  clear=_r(max(0.0,true_clear+r.gauss(0,.03)),3)
+  mu=_r(max(.01,min(1.0,true_mu+r.gauss(0,.05))))
+  known=r.random()>.04
+  safe=true_slope<=25 and true_rough<=.55 and true_step<=.18 and true_clear>=.18 and true_mu>=.35
+  reference={"slope_deg":_r(true_slope,3),"roughness_index":_r(true_rough),
+   "step_height_m":_r(true_step,3),"footprint_clearance_m":_r(true_clear,3),
+   "friction_coefficient":_r(true_mu)}
+  return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,
+   "footprint_clearance_m":clear,"friction_coefficient":mu,
+   "robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known,
+   "measurement_noise_model":"slope_sigma_3deg;roughness_sigma_0.08;step_sigma_0.025m;clearance_sigma_0.03m;friction_sigma_0.05"},{
+   "target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,
+   "status":"KNOWN" if known else "UNKNOWN","source":"latent_terrain_mesh_geometry_and_noisy_robot_conditioned_measurements",
+   "rule":"labels use latent terrain geometry and declared robot limits; model inputs are noisy observations; slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35",
+   "evaluation_reference":reference}
  if c=="S02":
   from .s02_vibration import generate_s02_episode
   sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
