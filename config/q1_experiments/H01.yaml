@@ -22,6 +22,7 @@ data:
   modalities:
     - Identity-free depth/range
     - PIR-like or environmental occupancy signals; simulator occupancy state is GT only.
+    - Synthetic room-layout profile, room area and sensor-mount geometry metadata; no identity or persistent agent identifiers.
   generator_revision: "0.7.3"
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
@@ -39,7 +40,7 @@ data:
     privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
-  group_key: "Current synthetic grouping: site_device_group_id (ten episodes per group) with nested episode_id (five records per episode). This does NOT yet represent held-out room-layout geometry, independent physical sites/devices, or agent-trajectory sequence OOD; those remain required before G3/G4."
+  group_key: "room_layout_group_id (currently aligned to one synthetic site/device group; ten episodes per group and five records per episode). Room profile/area/mount geometry vary by group. This is synthetic group holdout only, not independent physical room/site/device OOD."
   train_fraction: "TBD"
   validation_fraction: "TBD"
   test_fraction: "TBD"
@@ -73,7 +74,7 @@ evaluation:
   ablations:
     - "Sensor modality"
     - "occlusion"
-    - "room layout"
+    - "room layout profile, area and sensor-mount geometry"
     - "temporal smoothing"
     - "privacy transformation."
   negative_controls:
