@@ -78,6 +78,8 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertTrue(all(row["inputs"]["sample_rate_hz"] == 100 for row in rows))
         self.assertEqual(len({row["scenario_group_id"] for row in rows}), len(rows))
         result = _score_s02_source_separation(rows)
+        expected_test_known = sum(row["split"] == "test" and row["ground_truth"]["status"] == "KNOWN" for row in rows)
+        self.assertEqual(result["known_episodes"], expected_test_known)
         self.assertEqual(result["status"], "COMPLETED_SYNTHETIC_PHYSICS_GUIDED_SOURCE_SEPARATION")
         self.assertEqual(set(result["component_metrics"]), {"gait", "terrain", "robot"})
         self.assertEqual(result["negative_control"]["status"], "PASS")
