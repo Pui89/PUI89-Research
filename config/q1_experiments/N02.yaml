@@ -41,7 +41,7 @@ data:
     privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
-  group_key: "thermal-network parameter set × enclosure/airflow assumption × workload/ambient episode × fault-injection seed."
+  group_key: "thermal_group_id / thermal_parameter_set_id (five independent workload/fault episodes per shared synthetic thermal parameter set); workload and ambient are varied per episode. This is synthetic parameter-group holdout, not calibrated hardware OOD."
   train_fraction: "TBD"
   validation_fraction: "TBD"
   test_fraction: "TBD"
@@ -59,14 +59,14 @@ model:
     - future information
     - split identifiers and label-encoding filenames
 baselines:
-  - name: "Fixed temperature thresholds"
-    status: "CANDIDATE_NOT_RUN"
-  - name: "first-principles thermal-network residual thresholds"
-    status: "CANDIDATE_NOT_RUN"
-  - name: "EWMA/CUSUM residual detector"
-    status: "CANDIDATE_NOT_RUN"
-  - name: "rule-based energy-aware controller."
-    status: "CANDIDATE_NOT_RUN"
+  - name: "Fixed residual-magnitude threshold (1.0 C)"
+    status: "IMPLEMENTED_DIAGNOSTIC_ONLY_UNCALIBRATED"
+  - name: "EWMA residual detector (alpha 0.20; threshold 0.65 C)"
+    status: "IMPLEMENTED_DIAGNOSTIC_ONLY_UNCALIBRATED"
+  - name: "CUSUM residual detector (allowance 0.10 C; threshold 1.20 C)"
+    status: "IMPLEMENTED_DIAGNOSTIC_ONLY_UNCALIBRATED"
+  - name: "Rule-based fan/load policy"
+    status: "SPECIFIED_NOT_SIMULATED"
 evaluation:
   metrics:
     - "Fault macro-F1/PR-AUC"
@@ -107,6 +107,9 @@ mathematical_model:
   parameter_sources_and_units: "Synthetic assumptions only; distinguish assumed, analytic, literature, manufacturer and measured values"
   residual_model:
     revision: "nominal_two_node_rc_healthy_reference_v1"
+    episode_trace_samples: 30
+    detector_thresholds_are_calibrated: false
+    residual_trace_is_ground_truth: false
     nominal_core_sink_thermal_resistance_k_per_w: 0.17
     nominal_sink_air_thermal_resistance_k_per_w: 0.75
     parameters_are_calibrated: false
