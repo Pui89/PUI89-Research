@@ -692,6 +692,169 @@ def _topic_regression_evidence(topic, test_rows):
     return evidence
 
 
+def _solve_least_squares(design, observed, ridge=1e-8):
+    width = len(design[0])
+    gram = [[sum(row[i] * row[j] for row in design) + (ridge if i == j else 0.0)
+             for j in range(width)] for i in range(width)]
+    rhs = [sum(row[i] * value for row, value in zip(design, observed)) for i in range(width)]
+    matrix = [gram[i][:] + [rhs[i]] for i in range(width)]
+    for col in range(width):
+        pivot = max(range(col, width), key=lambda row: abs(matrix[row][col]))
+        if abs(matrix[pivot][col]) < 1e-12:
+            return [0.0] * width
+        matrix[col], matrix[pivot] = matrix[pivot], matrix[col]
+        scale = matrix[col][col]
+        matrix[col] = [value / scale for value in matrix[col]]
+        for row in range(width):
+            if row == col:
+                continue
+            factor = matrix[row][col]
+            matrix[row] = [a - factor * b for a, b in zip(matrix[row], matrix[col])]
+    return [matrix[i][-1] for i in range(width)]
+
+
+def _s02_fit_components(inputs, measured):
+    phases = [float(value) for value in inputs["gait_phase_rad"]]
+    contacts = [int(value) for value in inputs["foot_contact_indicator"]]
+    fs = float(inputs["sample_rate_hz"])
+    n = len(measured)
+    segments, start = [], None
+    for index, value in enumerate(contacts + [0]):
+        if value and start is None:
+            start = index
+        elif not value and start is not None:
+            segments.append((start, index - 1))
+            start = None
+    event_indices = [round((a + b) / 2) for a, b in segments]
+    gait_a = [math.sin(phase) for phase in phases]
+    gait_b = [math.sin(2.0 * phase + .3) for phase in phases]
+    terrain_templates = []
+    for event in event_indices:
+        terrain_templates.append([
+            math.exp(-(i - event) / 11.0) * math.sin(2.0 * math.pi * 10.0 * (i - event) / fs)
+            if i >= event else 0.0 for i in range(n)
+        ])
+    actuator = [math.sin(2.0 * math.pi * 14.0 * i / fs + .4) for i in range(n)]
+    duration = n / fs
+    friction = [
+        max(0.0, (i / fs - .8) / max(duration - .8, .1)) * math.sin(phases[i] + .9)
+        for i in range(n)
+    ]
+    columns = [gait_a, gait_b] + terrain_templates + [actuator, friction]
+    design = [[column[i] for column in columns] for i in range(n)]
+    coefficients = _solve_least_squares(design, measured)
+    gait = [coefficients[0] * gait_a[i] + coefficients[1] * gait_b[i] for i in range(n)]
+    terrain_start = 2
+    terrain_end = terrain_start + len(terrain_templates)
+    terrain = [sum(coefficients[j] * terrain_templates[j - terrain_start][i]
+                   for j in range(terrain_start, terrain_end)) for i in range(n)]
+    robot = [coefficients[terrain_end] * actuator[i] + coefficients[terrain_end + 1] * friction[i]
+             for i in range(n)]
+    return {"gait": gait, "terrain": terrain, "robot": robot,
+            "coefficients": coefficients, "event_count": len(event_indices)}
+
+
+def _rmse(a, b):
+    return math.sqrt(sum((float(x) - float(y)) ** 2 for x, y in zip(a, b)) / max(1, len(a)))
+
+
+def _score_s02_source_separation(rows):
+    known_rows = [row for row in rows if row.get("ground_truth", {}).get("status") == "KNOWN"
+                  and isinstance(row.get("ground_truth", {}).get("simulator_latent_truth_audit_only"), dict)]
+    component_errors = {name: defaultdict(list) for name in ("gait", "terrain", "robot")}
+    robot_truth, robot_pred = [], []
+    no_contact_terrain_errors, no_robot_errors = [], []
+    noise_errors = {0.035: defaultdict(list), 0.07: defaultdict(list)}
+    for row in known_rows:
+        inputs = row["inputs"]
+        measured = [float(value) for value in inputs["measured_base_vertical_acceleration_mps2"]]
+        latent = row["ground_truth"]["simulator_latent_truth_audit_only"]
+        truth = {
+            "gait": [float(value) for value in latent["gait_component_mps2"]],
+            "terrain": [float(value) for value in latent["terrain_component_mps2"]],
+            "robot": [float(value) for value in latent["robot_anomaly_component_mps2"]],
+        }
+        fitted = _s02_fit_components(inputs, measured)
+        for name in component_errors:
+            component_errors[name][row["scenario_group_id"]].append(_rmse(fitted[name], truth[name]))
+        robot_energy = math.sqrt(sum(value * value for value in truth["robot"]) / len(truth["robot"]))
+        predicted_robot_energy = math.sqrt(sum(value * value for value in fitted["robot"]) / len(fitted["robot"]))
+        robot_truth.append("present" if robot_energy > .02 else "absent")
+        robot_pred.append("present" if predicted_robot_energy > .055 else "absent")
+        zero_terrain = [0.0] * len(truth["terrain"])
+        no_contact_terrain_errors.append(_rmse(zero_terrain, truth["terrain"]))
+        no_robot_errors.append(_rmse([0.0] * len(truth["robot"]), truth["robot"]))
+        for sigma in noise_errors:
+            rng_seed = int(hashlib.sha256(f"{row['record_id']}:{sigma}".encode()).hexdigest()[:8], 16)
+            rng = random.Random(rng_seed)
+            noisy = [value + rng.gauss(0.0, sigma) for value in measured]
+            noisy_fit = _s02_fit_components(inputs, noisy)
+            for name in component_errors:
+                noise_errors[sigma][name].setdefault(row["scenario_group_id"], []).append(
+                    _rmse(noisy_fit[name], truth[name])
+                )
+    metrics, group_ci = {}, {}
+    for name, grouped in component_errors.items():
+        group_means = [sum(values) / len(values) for values in grouped.values()]
+        record_errors = [value for values in grouped.values() for value in values]
+        metrics[name] = {
+            "rmse_mps2": math.sqrt(sum(value * value for value in record_errors) / max(1, len(record_errors))),
+            "mae_mps2": sum(record_errors) / max(1, len(record_errors)),
+            "scenario_group_count": len(grouped)
+        }
+        group_ci[name] = bootstrap_mean_ci(group_means, seed=8920 + len(group_means), replicates=3000)             if len(group_means) >= 20 else None
+    robot_presence = per_class_metrics(robot_truth, robot_pred, labels=["absent", "present"]) if robot_truth else {}
+    full_terrain_mae = metrics["terrain"]["mae_mps2"]
+    zero_terrain_mae = sum(no_contact_terrain_errors) / max(1, len(no_contact_terrain_errors))
+    full_robot_mae = metrics["robot"]["mae_mps2"]
+    zero_robot_mae = sum(no_robot_errors) / max(1, len(no_robot_errors))
+    negative_control_status = "PASS" if (
+        zero_terrain_mae > full_terrain_mae * 1.10 and zero_robot_mae > full_robot_mae * 1.10
+    ) else "HOLD"
+    robustness = {}
+    for sigma, grouped in noise_errors.items():
+        robustness[f"additional_sensor_noise_sigma_{sigma}"] = {
+            name: sum(value for values in grouped[name].values() for value in values)
+                  / max(1, sum(len(values) for values in grouped[name].values()))
+            for name in component_errors
+        }
+    return {
+        "status": "COMPLETED_SYNTHETIC_PHYSICS_GUIDED_SOURCE_SEPARATION",
+        "method": "least_squares_gait_harmonics_contact_impulse_templates_and_robot_fault_basis",
+        "known_episodes": len(known_rows),
+        "component_metrics": metrics,
+        "component_group_bootstrap_ci": group_ci,
+        "robot_anomaly_presence": robot_presence,
+        "ablation": {
+            "method": "remove_contact_source_or_robot_source_basis",
+            "results": {
+                "zero_terrain_component_mae_mps2": zero_terrain_mae,
+                "zero_robot_component_mae_mps2": zero_robot_mae,
+                "full_terrain_component_mae_mps2": full_terrain_mae,
+                "full_robot_component_mae_mps2": full_robot_mae
+            }
+        },
+        "negative_control": {
+            "method": "zero_source_component_reference",
+            "status": negative_control_status,
+            "zero_terrain_mae_mps2": zero_terrain_mae,
+            "estimated_terrain_mae_mps2": full_terrain_mae,
+            "zero_robot_mae_mps2": zero_robot_mae,
+            "estimated_robot_mae_mps2": full_robot_mae
+        },
+        "robustness_and_shift": {
+            "method": "additional_gaussian_sensor_noise",
+            "results": robustness,
+            "interpretation": "Synthetic component recovery under injected noise only; not physical robot validation."
+        },
+        "limitations": [
+            "The source templates match the declared synthetic generator family and may overstate identifiability.",
+            "Ground-truth components are simulator audit references and are used only for evaluation.",
+            "Real robot dynamics, terrain transfer, actuator variability and sensor synchronization remain unvalidated."
+        ]
+    }
+
+
 def _score_topic(rows, topic):
     if topic == "C02":
         return _score_c02(rows)
@@ -852,6 +1015,7 @@ def _score_topic(rows, topic):
         "macro_f1": round(sum(f1_values) / len(f1_values), 6) if f1_values else 0.0,
         "per_class": per_class,
         "regression_evidence": _topic_regression_evidence(topic, test_rows),
+        "source_separation_evidence": _score_s02_source_separation(rows) if topic == "S02" else None,
         **_classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
                                           test_rows, predictions, classes),
         "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
