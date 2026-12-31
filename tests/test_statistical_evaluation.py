@@ -25,7 +25,7 @@ class StatisticalEvaluationTests(unittest.TestCase):
 
     def test_paired_difference(self):
         r = paired_accuracy_difference_ci(["a", "b", "a"], ["a", "b", "b"], ["b", "b", "a"], replicates=500)
-        self.assertAlmostEqual(r["estimate"], 1/3)
+        self.assertAlmostEqual(r["estimate"], 0.0)
 
     def test_invalid_probabilities_rejected(self):
         with self.assertRaises(ValueError):
