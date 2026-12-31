@@ -172,6 +172,10 @@ class FastTrackGeneratorContracts(unittest.TestCase):
             self.assertIn("front_wheel_sample_timestamp_s",x)
             self.assertIn("rear_wheel_sample_timestamp_s",x)
             if gt["status"]=="KNOWN":
+                for key in ("imu_roll_abs_peak_rad","imu_roll_rate_abs_peak_rad_s",
+                            "imu_yaw_rate_abs_peak_rad_s","imu_roll_rms_rad","imu_roll_rate_rms_rad_s"):
+                    self.assertIsInstance(x[key],float)
+                    self.assertGreaterEqual(x[key],0.0)
                 counts[gt["value"]["stability_state"]]+=1
                 self.assertIn(gt["value"]["fault_injected"],{"none","imu_bias","friction_mismatch"})
             else:
