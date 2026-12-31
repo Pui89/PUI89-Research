@@ -79,10 +79,30 @@ def _scenario(c,r,context=None):
   motionless_occupant=present and r.random()<.28; thermal_occlusion=present and r.random()<.24
   tof_detection_probability=max(.55,min(.96,.92-.04*(mount_height-2.1)-.10*(room_area/48.0)-(.18 if thermal_occlusion else 0.0)))
   tof_detected_count=sum(1 for _ in range(occupant_count) if r.random()<tof_detection_probability)
-  tof_false_returns=1 if (pet_motion or moving_curtain) and r.random()<.08 else 0
-  tof_count_proxy=min(3,tof_detected_count+tof_false_returns)
+  # Anonymous 4x4 low-resolution range grid: each detected occupant creates
+  # one or two adjacent range returns. Nearby people may merge at this resolution.
+  tof_grid=[[None for _ in range(4)] for _ in range(4)]
+  for _ in range(tof_detected_count):
+   rr=r.randrange(4); cc=r.randrange(4)
+   depth=max(.25,r.uniform(.35,2.2)+r.gauss(0,.035))
+   tof_grid[rr][cc]=_r(depth,3)
+   if r.random()<.55:
+    neighbors=[(rr-1,cc),(rr+1,cc),(rr,cc-1),(rr,cc+1)]
+    neighbors=[(nr,nc) for nr,nc in neighbors if 0<=nr<4 and 0<=nc<4]
+    if neighbors:
+     nr,nc=r.choice(neighbors)
+     if tof_grid[nr][nc] is None:
+      tof_grid[nr][nc]=_r(max(.25,depth+r.gauss(0,.025)),3)
+  # Nuisance returns model pets/curtains without exposing their latent labels.
+  if (pet_motion or moving_curtain) and r.random()<.08:
+   rr=r.randrange(4); cc=r.randrange(4)
+   if tof_grid[rr][cc] is None:
+    tof_grid[rr][cc]=_r(r.uniform(.35,2.2),3)
   tof_fault=r.random()<.02
-  if tof_fault: tof_count_proxy=None
+  if tof_fault:
+   tof_grid=[[None for _ in range(4)] for _ in range(4)]
+  tof_valid=sum(value is not None for row in tof_grid for value in row)
+  tof_coverage=tof_valid/16.0
   motion_latent=(r.uniform(.02,.48)*(1.0+.18*max(0,occupant_count-1))) if present else r.uniform(0,.38)
   if pet_motion: motion_latent+=r.uniform(.12,.38)
   if moving_curtain: motion_latent+=r.uniform(.05,.28)
@@ -102,7 +122,8 @@ def _scenario(c,r,context=None):
     "room_layout_profile":room_profile,"room_area_m2":_r(room_area,3),
     "sensor_mount_height_m":_r(mount_height,3),"sensor_wall_offset_m":_r(wall_offset,3),
     "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
-    "tof_anonymous_range_count_proxy":tof_count_proxy,"tof_range_coverage_fraction":_r(tof_detection_probability,4),"tof_sensor_fault":tof_fault,
+    "tof_range_grid_m":tof_grid,"tof_range_grid_shape":[4,4],
+    "tof_range_coverage_fraction":_r(tof_coverage,4),"tof_sensor_fault":tof_fault,
     "motion_sensor_fault":motion_fault,"thermal_sensor_fault":thermal_fault,
     "sensitive_action_visible":bool(r.getrandbits(1)),"raw_identity_data_collected":False},
    {"target":"identity_free_occupancy_state","value":("occupied" if present else "unoccupied") if enough else None,
@@ -113,8 +134,8 @@ def _scenario(c,r,context=None):
      "motion_sensor_bias_audit_only":_r(motion_bias,5),
      "thermal_sensor_bias_audit_only":_r(thermal_bias,5)},
     "source":"synthetic_grouped_episode_occupancy_geometry_with_identity_free_sensors_and_shared_site_device_confounders",
-    "rule":"anonymous occupancy count 0-3 is simulator-only GT; a noisy low-resolution ToF-like range-return count proxy is model-visible; motion/thermal distributions overlap and include shared heater/sensor confounders; no identity or biometric data; UNKNOWN only when all primary modalities fail"}
-  )
+    "rule":"anonymous occupancy count 0-3 is simulator-only GT; model-visible ToF input is a noisy 4x4 range grid with connected-component count baseline; nearby occupants may merge, nuisance returns may create false components; no identity or biometric data; UNKNOWN only when all primary modalities fail"}
+   )
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
   names=("water","smoke","temperature","electrical","humidity")
