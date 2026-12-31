@@ -165,13 +165,14 @@ def _scenario(c,r):
   final_measured,fan_rpm,fan_power,true_temp,predicted_temp,command_rpm,fan_current,airflow,pressure_drop=samples[-1]
   if stale_sensor: final_measured=samples[-12][0]
   if sensor_fault: final_measured=None
-  residual=None if final_measured is None else _r(final_measured-predicted_temp,4)
+  measured_residual=None if final_measured is None else _r(final_measured-predicted_temp,4)
+  latent_residual=_r(true_temp-predicted_temp,4)
   enough=not sensor_fault and not stale_sensor
-  detected=(residual is not None and residual>1.0)
+  detected=(measured_residual is not None and measured_residual>1.0)
   energy_wh=_r(sum(x[2] for x in samples)*dt/3600.0,6)
-  # Only operationally observable/calibrated values enter inputs. Injected
-  # degradation parameters and simulator-only true temperature remain hidden.
-  return {"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
+  # Only operationally observable/calibrated values enter inputs. The latent
+  # temperature and latent residual are evaluation references, never model inputs.
+  inputs={"ambient_temperature_c":_r(ambient,3),"workload_heat_w":_r(workload,3),
    "battery_state_pct":_r(battery,3),"thermal_capacitance_j_per_k":cth,
    "simulation_step_s":dt,"simulation_steps":steps,
    "healthy_reference_temperature_c":_r(predicted_temp,4),
@@ -183,13 +184,18 @@ def _scenario(c,r):
    "fan_pressure_drop_pa":_r(pressure_drop,3),
    "fan_power_w":_r(fan_power,4),"fan_energy_wh":energy_wh,
    "temperature_sensor_fault":sensor_fault,"temperature_sensor_stale":stale_sensor,
-   "workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"},  {"target":"cooling_degradation_and_energy_aware_control",
+   "workload_control_policy":"fan_off_below_48c_variable_speed_above_48c_simulation_only"}
+  gt={"target":"cooling_degradation_and_energy_aware_control",
    "value":{"degradation_state":degradation,"degradation_detectable_from_telemetry":detected,
-    "thermal_model_residual_c":residual,"fan_energy_wh":energy_wh,
+    "thermal_model_residual_c":latent_residual,"fan_energy_wh":energy_wh,
     "thermal_limit_exceeded":true_temp>=75.0} if enough else None,
    "status":"KNOWN" if enough else "UNKNOWN",
    "source":"known_lumped_thermal_rc_simulator_parameters_state_and_injected_sensor_faults",
-   "rule":"compare observed temperature telemetry with a healthy-reference RC trajectory driven by the same fan command; residual>1C flags detectable cooling degradation; injected degradation parameters and true simulator temperature are hidden from model inputs; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
+   "rule":"latent thermal residual is true simulator temperature minus healthy-reference RC temperature; measured residual is computed from noisy telemetry; injected degradation parameters and true simulator temperature are hidden from model inputs; stale_or_faulty_temperature_sensor_means_UNKNOWN; energy is integrated simulated fan power; thermal_limit_75C_is_a_simulator_threshold_not_a_product_safety_claim"}
+  if enough:
+   gt["evaluation_reference"]={"true_temperature_c":true_temp,"healthy_reference_temperature_c":predicted_temp,
+                               "thermal_model_residual_c":true_temp-predicted_temp}
+  return inputs,gt
  if c=="V01":
   dist=r.uniform(5,120); speed=r.uniform(0,35); water=r.uniform(0,900); mu=r.uniform(.1,.9)
   camera_q=r.random(); radar_q=r.random(); wheel_q=r.random()
@@ -233,11 +239,31 @@ def _scenario(c,r):
   true_yaw=speed*steer*max(mu,.05)/.32
   model_yaw=speed*steer*max(mu_observed,.05)/.32
   observed_yaw=true_yaw+imu_bias+r.gauss(0,.035)
-  wheel_speed= None if not wheel_valid else speed+r.gauss(0,.035)
-  residual=abs(observed_yaw-model_yaw) if imu_valid else None
+  wheel_speed=None if not wheel_valid else speed+r.gauss(0,.035)
+  residual_estimate=abs(observed_yaw-model_yaw) if imu_valid else None
+  sensor_error=abs(observed_yaw-true_yaw)
+  model_error=abs(model_yaw-true_yaw)
+  latent_residual=max(sensor_error,model_error)
   known=imu_valid and wheel_valid
-  anomaly=(residual is not None and residual>.25)
-  return {"speed_mps":_r(speed,3),"steering_fraction":_r(steer),"surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),"wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,"imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,"reference_yaw_rate_rad_s":_r(model_yaw,4),"imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,"yaw_model":"yaw_rate=v*steering*friction/0.32"},{"target":"two_wheel_stability_anomaly_under_sensor_faults","value":{"anomaly":"detected" if anomaly else "not_detected","yaw_residual_rad_s":_r(residual,4) if residual is not None else None,"fault_injected":fault} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"declared_two_wheel_reference_dynamics_and_injected_sensor_fault_state","rule":"compare IMU yaw against friction-estimate-conditioned reference yaw; injected IMU bias and friction-estimate mismatch produce residuals; UNKNOWN if required IMU or wheel-speed channel is unavailable; simplified dynamics only, not a vehicle safety model"}
+  anomaly=latent_residual>.25
+  inputs={"speed_mps":_r(speed,3),"steering_fraction":_r(steer),
+   "surface_friction_estimate":_r(mu_observed),"terrain_roughness_index":_r(terrain_roughness),
+   "wheel_speed_mps":_r(wheel_speed,4) if wheel_speed is not None else None,
+   "imu_yaw_rate_rad_s":_r(observed_yaw,4) if imu_valid else None,
+   "reference_yaw_rate_rad_s":_r(model_yaw,4),
+   "yaw_residual_estimate_rad_s":_r(residual_estimate,4) if residual_estimate is not None else None,
+   "imu_valid":imu_valid,"wheel_speed_valid":wheel_valid,
+   "yaw_model":"yaw_rate=v*steering*friction/0.32"}
+  gt={"target":"two_wheel_stability_anomaly_under_sensor_faults",
+   "value":{"anomaly":"detected" if anomaly else "not_detected",
+    "yaw_residual_rad_s":_r(latent_residual,4),"fault_injected":fault} if known else None,
+   "status":"KNOWN" if known else "UNKNOWN",
+   "source":"latent_two_wheel_yaw_state_with_independent_imu_and_friction_model_error",
+   "rule":"ground-truth yaw residual is max of IMU measurement error and friction-conditioned model error relative to latent true yaw; observable residual is an estimate only; UNKNOWN if wheel-speed or IMU channel unavailable; simplified dynamics only, not a vehicle safety model"}
+  if known:
+   gt["evaluation_reference"]={"true_yaw_rate_rad_s":true_yaw,"sensor_yaw_error_rad_s":sensor_error,
+                               "friction_model_error_rad_s":model_error,"latent_yaw_residual_rad_s":latent_residual}
+  return inputs,gt
  raise ValueError(f"unsupported topic: {c}")
 
 
