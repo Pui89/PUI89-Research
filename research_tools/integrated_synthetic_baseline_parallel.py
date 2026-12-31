@@ -79,6 +79,21 @@ def run(dataset_dir, output, workers, authorized):
                 missing.append("negative_control_not_passed")
             if len(result.get("robustness_and_shift", {}).get("results", {})) < 4:
                 missing.append("robustness_and_shift_tests_missing")
+            if topic == "S02":
+                source = result.get("source_separation_evidence", {})
+                if source.get("status") != "COMPLETED_SYNTHETIC_PHYSICS_GUIDED_SOURCE_SEPARATION":
+                    missing.append("physics_guided_source_separation_missing")
+                component_metrics = source.get("component_metrics", {})
+                component_ci = source.get("component_group_bootstrap_ci", {})
+                for component in ("gait", "terrain", "robot"):
+                    if component not in component_metrics or component_metrics[component].get("scenario_group_count", 0) < 20:
+                        missing.append(f"s02_{component}_component_group_evidence_missing")
+                    if not component_ci.get(component):
+                        missing.append(f"s02_{component}_component_confidence_interval_missing")
+                if source.get("negative_control", {}).get("status") != "PASS":
+                    missing.append("s02_source_separation_negative_control_not_passed")
+                if len(source.get("robustness_and_shift", {}).get("results", {})) < 2:
+                    missing.append("s02_source_separation_robustness_missing")
         if missing:
             blockers[topic] = missing
     metrics_gate = {
