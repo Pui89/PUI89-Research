@@ -17,7 +17,7 @@ data:
     - Simulated IMU
     - wheel-speed
     - steering and contact telemetry; simulator state is GT only.
-  generator_revision: "0.7.4"
+  generator_revision: "0.7.5"
   ground_truth:
     source: "Simulator vehicle/rider state, wheel/contact state, inputs, physical parameters and deterministic instability/fault rules."
     rule_revision: "TBD"
@@ -99,3 +99,12 @@ release_gates:
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
+run169_evidence:
+  run_url: "https://github.com/Pui89/PUI89-Research/actions/runs/53003330553"
+  evidence_commit: "1b0df9b0ce89d189d3bd48a30695192d24db1107"
+  status: "SYNTHETIC_DIAGNOSTIC_ONLY_RESEARCH_GATE_BLOCKED"
+  five_seed_accuracy_mean: 0.960190
+  five_seed_accuracy_sample_sd: 0.005555
+  five_seed_macro_f1_mean: 0.943762
+  five_seed_macro_f1_sample_sd: 0.008241
+  limitation: "Simplified uncalibrated planar roll model; diagnostic score is not evidence of real scooter stability or safety."
