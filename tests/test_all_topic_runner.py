@@ -327,9 +327,12 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(first["evaluation_partition"], "HELD_OUT_SYNTHETIC_THERMAL_PARAMETER_GROUPS")
         self.assertEqual(first["episodes"], 1)
         self.assertEqual(len(first["policy_tuning"]["candidate_scores"]), len(N02_CONTROLLER_CANDIDATES))
-        self.assertEqual(len(N02_CONTROLLER_CANDIDATES), 8)
-        self.assertTrue(all(candidate["high_load"] == 1.0 for candidate in N02_CONTROLLER_CANDIDATES[4:]))
+        self.assertEqual(len(N02_CONTROLLER_CANDIDATES), 12)
+        self.assertTrue(all(candidate["high_load"] >= 0.98 for candidate in N02_CONTROLLER_CANDIDATES[8:]))
         self.assertIn("validation_metrics", first["policy_tuning"]["candidate_scores"][0])
+        self.assertTrue(first["policy_tuning"]["selection_constraints"]["maximum_delivered_work_loss_pct"] == 2.0)
+        self.assertTrue(first["policy_tuning"]["selected_validation_metrics"]["delivered_work_change_pct"] >= -2.0)
+        self.assertTrue(all("work_retention_constraint_pass" in item for item in first["policy_tuning"]["candidate_scores"]))
         self.assertFalse(first["policy_tuning"].get("hardware_calibrated", True))
 
     def test_n02_paired_controller_counterfactual_is_deterministic_and_non_actuating(self):
