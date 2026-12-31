@@ -74,13 +74,17 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
 
-      - name: Run five-seed all-12 generator and integrity audit
+      - name: Run full Q1 Fast Track orchestration (12 topics, five seeds, 72-workstream plan and screen)
         env:
           PYTHONPATH: src
         run: |
-          python scripts/run_five_seed_portfolio.py \
+          python research_tools/run_q1_portfolio.py \
+            --output-dir "$RUNNER_TEMP/pui89_five_seed_portfolio" \
             --count 1200 \
-            --out "$RUNNER_TEMP/pui89_five_seed_portfolio"
+            --workers 2 \
+            --workstream-workers 4 \
+            --timeout 600 \
+            --authorize-synthetic-baseline
 
       - name: Upload immutable five-seed all-12 evidence bundle
         if: always()
