@@ -30,13 +30,12 @@ class StatisticalEvaluationTests(unittest.TestCase):
     def test_invalid_probabilities_rejected(self):
         with self.assertRaises(ValueError):
             calibration_metrics(["a"], [{"a": .2, "b": .2}], ["a", "b"])
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_regression_metrics(self):
         result = regression_metrics([1.0, 2.0, 3.0], [1.1, 1.8, 3.2])
         self.assertEqual(result["n"], 3)
         self.assertAlmostEqual(result["mae"], 1 / 6)
         self.assertGreater(result["rmse"], 0)
         self.assertLess(result["p95_absolute_error"], 0.3)
+
+if __name__ == "__main__":
+    unittest.main()
