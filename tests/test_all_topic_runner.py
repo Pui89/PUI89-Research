@@ -206,5 +206,31 @@ class AllTopicRunnerTests(unittest.TestCase):
 
 
 
+    def test_n02_fixed_ewma_cusum_diagnostics_and_rule_policy_are_deterministic(self):
+        from pui89_core.n02_residual_baselines import (
+            evaluate_n02_residual_baselines,
+            rule_based_fan_load_policy,
+        )
+        high = {"ground_truth": {"status": "KNOWN", "value": {"degradation_state": "fan_efficiency_loss"}},
+                "inputs": {"thermal_model_residual_trace_c": [[1.8, 1.2] for _ in range(30)]}}
+        low = {"ground_truth": {"status": "KNOWN", "value": {"degradation_state": "healthy"}},
+               "inputs": {"thermal_model_residual_trace_c": [[0.02, 0.03] for _ in range(30)]}}
+        unknown = {"ground_truth": {"status": "UNKNOWN", "value": None},
+                   "inputs": {"thermal_model_residual_trace_c": None}}
+        report = evaluate_n02_residual_baselines([high, low, unknown])
+        self.assertEqual(report["status"], "DIAGNOSTIC_ONLY_NOT_A_COMPLETE_N02_EXPERIMENT")
+        self.assertEqual(report["skipped_unknown_episodes"], 1)
+        for method in ("fixed_threshold", "ewma", "cusum"):
+            metrics = report["detectors"][method]
+            self.assertEqual(metrics["tp"], 1)
+            self.assertEqual(metrics["tn"], 1)
+            self.assertEqual(metrics["fp"], 0)
+            self.assertEqual(metrics["fn"], 0)
+        self.assertEqual(rule_based_fan_load_policy(56.0, 25.0, 35.0, 80.0)["mode"], "thermal_protect")
+        self.assertEqual(rule_based_fan_load_policy(40.0, 25.0, 20.0, 15.0)["mode"], "battery_conserve")
+        self.assertFalse(rule_based_fan_load_policy(56.0, 25.0, 35.0, 80.0)["actuation_performed"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
