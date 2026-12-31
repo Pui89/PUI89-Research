@@ -23,7 +23,7 @@ data:
     - Identity-free depth/range
     - PIR-like or environmental occupancy signals; simulator occupancy state is GT only.
     - Synthetic room-layout profile, room area and sensor-mount geometry metadata; no identity or persistent agent identifiers.
-  generator_revision: "0.7.3"
+  generator_revision: "0.7.4"
   seed_policy: "Explicit deterministic seeds; record every seed"
   ground_truth:
     source: "Simulator room geometry, anonymous agent presence/position, obstacle geometry and sensor state. Physical evaluation requires separate privacy-safe instrumented references."
