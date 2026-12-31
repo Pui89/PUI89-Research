@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random, math
 from typing import Any
-GENERATOR_VERSION="0.6.0"
+GENERATOR_VERSION="0.7.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -53,9 +53,7 @@ def _scenario(c,r):
   door_event=bool(present and r.random()<.25)
   return {"identity_features_required":False,"camera_in_private_zone":False,
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
-   "sensitive_action_visible":sensitive,"raw_identity_data_collected":False,
-   "background_motion_index":_r(background_motion),"thermal_reflection_index":_r(thermal_reflection),
-   "pet_motion_index":_r(pet_motion),"curtain_motion_index":_r(curtain_motion)},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_agent_presence_and_injected_nuisance_motion_thermal_reflection","rule":"occupancy label from simulator agent presence; motion and thermal channels include independent nuisance sources for pets, curtains, background movement and thermal reflections; identity-free observations only; sensitive-region visibility is handled separately by privacy policy"}
+   "raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_agent_presence_and_injected_nuisance_motion_thermal_reflection","rule":"occupancy label from simulator agent presence; motion and thermal channels include independent nuisance sources for pets, curtains, background movement and thermal reflections; nuisance factors remain simulator-only scenario context and are not model inputs; identity-free observations only; sensitive-region visibility is handled separately by privacy policy","scenario_context":{"background_motion_index":_r(background_motion),"thermal_reflection_index":_r(thermal_reflection),"pet_motion_index":_r(pet_motion),"curtain_motion_index":_r(curtain_motion),"sensitive_action_visible":sensitive}}
  if c=="H02":
   leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
   quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
@@ -75,20 +73,35 @@ def _scenario(c,r):
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
   ax=ay=az=0.0; omega=0.0; impulse=0.0; contact=False
   if event=="pickup":
-   orientation=r.uniform(-65,-20); az=r.uniform(1.0,3.0); omega=r.uniform(.2,1.5)
+   orientation=r.uniform(-55,-5); az=r.uniform(.4,3.2); omega=r.uniform(.1,2.0)
   elif event=="set_down":
-   orientation=r.uniform(-12,12); az=r.uniform(-5,-1); impulse=r.uniform(2,9); contact=True
+   orientation=r.uniform(-20,20); az=r.uniform(-5,-.5); impulse=r.uniform(1,12); contact=True
   elif event=="impact":
-   orientation=r.uniform(-25,25); ax=r.uniform(-2,2); ay=r.uniform(-2,2); az=r.uniform(-8,-2); impulse=r.uniform(8,18); contact=True
+   orientation=r.uniform(-35,35); ax=r.uniform(-3,3); ay=r.uniform(-3,3); az=r.uniform(-8,-1); impulse=r.uniform(4,20); contact=True
   elif event=="tilt":
-   orientation=r.choice((-1,1))*r.uniform(25,80); omega=r.uniform(1.0,4.0)
+   orientation=r.choice((-1,1))*r.uniform(15,80); omega=r.uniform(.6,3.8)
   elif event=="rolling":
-   orientation=r.uniform(-8,8); ax=r.uniform(-.8,.8); ay=r.uniform(-.8,.8); omega=r.uniform(.1,.8)
+   orientation=r.uniform(-20,20); ax=r.uniform(-1.2,1.2); ay=r.uniform(-1.2,1.2); omega=r.uniform(.05,1.2)
   else:
-   orientation=r.uniform(-2,2); ax=r.uniform(-.08,.08); ay=r.uniform(-.08,.08); az=r.uniform(-.08,.08); omega=r.uniform(0,.05)
-  accel=[_r(ax,4),_r(ay,4),_r(az,4)]
+   orientation=r.uniform(-10,10); ax=r.uniform(-.25,.25); ay=r.uniform(-.25,.25); az=r.uniform(-.25,.25); omega=r.uniform(0,.25)
+  # Sensor observations include overlapping noise and occasional channel invalidity.
+  measured_payload=max(.1,payload+r.gauss(0,.35))
+  measured_orientation=orientation+r.gauss(0,5.0)
+  accel=[_r(ax+r.gauss(0,.35),4),_r(ay+r.gauss(0,.35),4),_r(az+r.gauss(0,.45),4)]
+  measured_omega=max(0.0,omega+r.gauss(0,.18))
+  measured_impulse=max(0.0,impulse+r.gauss(0,2.0))
+  contact_valid=r.random()>.025; imu_valid=r.random()>.02
+  measured_contact=(contact if contact_valid else bool(r.random()<.05))
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
-  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),"payload_mass_kg":_r(payload,3),"orientation_pitch_deg":_r(orientation,3),"imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(omega,4),"contact_event":contact,"contact_impulse_ns":_r(impulse,4)},{"target":"luggage_handling_event_reconstruction","value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact},"status":"KNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_event_conditioned_inertial_measurements","rule":"event-conditioned orientation, inertial response and contact impulse; pickup/tilt/rolling/stationary have no impact contact; set_down/impact include contact impulse; impact exposure is not proof of damage"}
+  known=contact_valid and imu_valid
+  return {"event_timestamp_s":_r(t0,4),"sensor_timestamp_offset_s":_r(sensor_offset,5),
+   "payload_mass_kg":_r(measured_payload,3),"orientation_pitch_deg":_r(measured_orientation,3),
+   "imu_accel_xyz_mps2":accel,"imu_angular_speed_rad_s":_r(measured_omega,4),
+   "contact_event":measured_contact,"contact_impulse_ns":_r(measured_impulse,4),
+   "imu_valid":imu_valid,"contact_sensor_valid":contact_valid},{"target":"luggage_handling_event_reconstruction",
+   "value":{"event_type":event,"event_time_s":_r(t0,4),"impact_exposure_index":_r(peak,4),"impact_event":contact} if known else None,
+   "status":"KNOWN" if known else "UNKNOWN","source":"rigid_body_simulator_event_state_contact_impulse_and_noisy_inertial_measurements",
+   "rule":"event-conditioned inertial response and contact impulse with overlapping class distributions, measurement noise and explicit sensor invalidity; UNKNOWN when IMU or contact sensor is invalid; impact exposure is not proof of damage"}
  if c=="N02":
   # Simplified lumped thermal RC simulator. Hidden simulator state is reserved for
   # deterministic ground truth and MUST NOT be exposed as model input features.
@@ -204,6 +217,8 @@ def _mean_numeric(values):
 def _scenario_group_id(topic, inputs, ground_truth):
  value=ground_truth.get("value")
  value=value if isinstance(value,dict) else {}
+ context=ground_truth.get("scenario_context")
+ context=context if isinstance(context,dict) else {}
  if topic=="C01":
   parts=[_qbin(inputs["visible_hue_deg"],0,360,8),_qbin(inputs["saturation"],0,1,4),
          _qbin(inputs["brightness"],0,1,4),_qbin(inputs["surface_texture_index"],0,1,4)]
@@ -213,13 +228,13 @@ def _scenario_group_id(topic, inputs, ground_truth):
   parts=[mask,str(inputs["visible_views"]),_qbin(_mean_numeric([p["u_px"] for p in pixels]),0,1280,4),
          _qbin(value.get("range_m"),4,12,4)]
  elif topic=="H01":
-  parts=[_qbin(inputs["background_motion_index"],0,1,3),
-         _qbin(inputs["thermal_reflection_index"],0,1,3),
-         _qbin(inputs["pet_motion_index"],0,1,3),
-         _qbin(inputs["curtain_motion_index"],0,1,3),
+  parts=[_qbin(context["background_motion_index"],0,1,3),
+         _qbin(context["thermal_reflection_index"],0,1,3),
+         _qbin(context["pet_motion_index"],0,1,3),
+         _qbin(context["curtain_motion_index"],0,1,3),
          _qbin(inputs["motion_energy_index"],0,1,2),
          _qbin(inputs["thermal_presence_index"],0,1,2),
-         str(int(inputs["door_event"])),str(int(inputs["sensitive_action_visible"]))]
+         str(int(inputs["door_event"])),str(int(context["sensitive_action_visible"]))]
  elif topic=="H02":
   faults=inputs["sensor_fault"]
   parts=["".join("1" if faults[k] else "0" for k in sorted(faults)),
