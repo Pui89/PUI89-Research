@@ -31,7 +31,7 @@ class WorkstreamAdaptationReviewTests(unittest.TestCase):
         self.assertEqual(decisions.get("CONDITIONAL_METHOD_TRANSFER_ONLY"), 12)
         self.assertEqual(decisions.get("NOT_APPLICABLE_CURRENT_SCOPE"), 48)
         self.assertEqual(sum(row["execution_status"] == "NOT_APPROVED_FOR_IMPLEMENTATION" for row in rows), 12)
-        self.assertEqual(sum(row["status"] == "CLOSED_AS_NOT_APPLICABLE" for row in rows), 48)
+        self.assertEqual(sum(row["execution_status"] == "CLOSED_AS_NOT_APPLICABLE" for row in rows), 48)
 
     def test_primary_topics_keep_canonical_owner_pairings(self):
         intake = read_rows(INTAKE)
