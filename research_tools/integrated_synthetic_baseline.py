@@ -6,7 +6,7 @@ Simulator/latent/true-state fields are excluded from model inputs. Model fitting
 requires an explicit SYNTHETIC_ONLY acknowledgement.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, time, sys
+import argparse, hashlib, json, math, time, sys, random
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -216,6 +216,69 @@ def _c02_reprojection_rmse(inputs, xyz):
     return math.sqrt(sum(value * value for value in residuals) / len(residuals)) if residuals else None
 
 
+def _c02_monte_carlo_uncertainty(inputs, record_id, draws=64):
+    sigma = float(inputs.get("projection_noise_sigma_px", 0.35))
+    rng_seed = int(hashlib.sha256(str(record_id).encode()).hexdigest()[:8], 16)
+    rng = random.Random(rng_seed)
+    estimates = []
+    for _ in range(draws):
+        perturbed = dict(inputs)
+        pixels = []
+        for pixel in inputs["projected_pixels"]:
+            item = dict(pixel)
+            if not item.get("occluded"):
+                item["u_px"] = float(item["u_px"]) + rng.gauss(0.0, sigma)
+                item["v_px"] = float(item["v_px"]) + rng.gauss(0.0, sigma)
+            pixels.append(item)
+        perturbed["projected_pixels"] = pixels
+        estimate = _triangulate_c02(perturbed)
+        if estimate is not None:
+            estimates.append(estimate)
+    if len(estimates) < max(20, draws // 2):
+        return None
+    center = [sum(point[i] for point in estimates) / len(estimates) for i in range(3)]
+    radii = sorted(math.dist(point, center) for point in estimates)
+    ranges = sorted(math.sqrt(sum(value * value for value in point)) for point in estimates)
+    q025 = ranges[max(0, math.ceil(.025 * len(ranges)) - 1)]
+    q975 = ranges[min(len(ranges) - 1, math.ceil(.975 * len(ranges)) - 1)]
+    return {
+        "position_radius_95_m": radii[min(len(radii) - 1, math.ceil(.95 * len(radii)) - 1)],
+        "range_interval_95_m": [q025, q975],
+        "range_interval_width_m": q975 - q025,
+        "draws_used": len(estimates)
+    }
+
+
+def _c02_coverage(rows, scale):
+    position_hits, range_hits, radii, widths = [], [], [], []
+    group_hits = defaultdict(list)
+    for row in rows:
+        estimate = _triangulate_c02(row["inputs"])
+        uncertainty = _c02_monte_carlo_uncertainty(row["inputs"], row["record_id"])
+        if estimate is None or uncertainty is None:
+            continue
+        truth = [float(v) for v in row["ground_truth"]["value"]["center_camera_m"]]
+        true_range = float(row["ground_truth"]["value"]["range_m"])
+        position_hit = float(math.dist(estimate, truth) <= uncertainty["position_radius_95_m"] * scale)
+        low, high = uncertainty["range_interval_95_m"]
+        midpoint = (low + high) / 2
+        halfwidth = (high - low) * scale / 2
+        range_hit = float(midpoint - halfwidth <= true_range <= midpoint + halfwidth)
+        position_hits.append(position_hit)
+        range_hits.append(range_hit)
+        radii.append(uncertainty["position_radius_95_m"] * scale)
+        widths.append(uncertainty["range_interval_width_m"] * scale)
+        group_hits[row["scenario_group_id"]].append(position_hit)
+    return {
+        "position_coverage": sum(position_hits) / len(position_hits) if position_hits else None,
+        "range_coverage": sum(range_hits) / len(range_hits) if range_hits else None,
+        "mean_position_radius_95_m": sum(radii) / len(radii) if radii else None,
+        "mean_range_interval_width_95_m": sum(widths) / len(widths) if widths else None,
+        "n": len(position_hits),
+        "group_position_coverage": [sum(values) / len(values) for values in group_hits.values()]
+    }
+
+
 def _score_c02(rows):
     groups = defaultdict(set)
     for row in rows:
@@ -228,6 +291,7 @@ def _score_c02(rows):
     known = [row for row in rows if row.get("ground_truth", {}).get("status") == "KNOWN"
              and isinstance(row.get("ground_truth", {}).get("value"), dict)]
     train = [row for row in known if row.get("split") == "train"]
+    validation = [row for row in known if row.get("split") == "validation"]
     test = [row for row in known if row.get("split") == "test"]
     unknown = sum(row.get("ground_truth", {}).get("status") == "UNKNOWN" for row in rows)
     if not train or not test:
@@ -265,6 +329,21 @@ def _score_c02(rows):
     enough_groups = len(group_rows) >= 20
     error_ci = bootstrap_mean_ci(group_errors, seed=8901, replicates=5000) if enough_groups else None
     improvement_ci = bootstrap_mean_ci(group_improvement, seed=8902, replicates=5000) if enough_groups else None
+    validation_uncertainty = _c02_coverage(validation, 1.0)
+    scale_grid = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0)
+    fitted_scale = None
+    validation_coverage_by_scale = {}
+    if validation_uncertainty["n"] >= 20:
+        for scale in scale_grid:
+            coverage = _c02_coverage(validation, scale)["position_coverage"]
+            validation_coverage_by_scale[str(scale)] = coverage
+        fitted_scale = min(scale_grid, key=lambda scale: (
+            abs(validation_coverage_by_scale[str(scale)] - .95), abs(scale - 1.0)))
+    test_uncertainty = _c02_coverage(test, fitted_scale) if fitted_scale is not None else None
+    coverage_ci = None
+    if test_uncertainty and len(test_uncertainty["group_position_coverage"]) >= 20:
+        coverage_ci = bootstrap_mean_ci(test_uncertainty["group_position_coverage"],
+                                        seed=8905, replicates=5000)
     errors = [x["position_error_m"] for x in per_record]
     baseline_errors = [x["baseline_position_error_m"] for x in per_record]
     axis_mae = [sum(x["axis_errors_m"][i] for x in per_record) / len(per_record) for i in range(3)]
@@ -302,13 +381,28 @@ def _score_c02(rows):
             "interpretation": "Conditional synthetic scenario-group bootstrap; not physical-world uncertainty."
         },
         "uncertainty_evaluation": {
-            "status": "REPROJECTION_RESIDUAL_DIAGNOSTIC_ONLY",
+            "status": "CALIBRATED_3D_COVERAGE" if test_uncertainty and test_uncertainty["n"] else "NOT_ESTIMABLE",
+            "method": "64-draw pixel-noise Monte Carlo; validation-only multiplicative radius calibration",
+            "validation_fitted_scale": fitted_scale,
+            "validation_coverage_by_scale": validation_coverage_by_scale,
+            "test_position_coverage_95": test_uncertainty["position_coverage"] if test_uncertainty else None,
+            "test_range_coverage_95": test_uncertainty["range_coverage"] if test_uncertainty else None,
+            "test_position_coverage_95_group_bootstrap_ci": coverage_ci,
+            "mean_test_position_radius_95_m": test_uncertainty["mean_position_radius_95_m"] if test_uncertainty else None,
+            "mean_test_range_interval_width_95_m": test_uncertainty["mean_range_interval_width_95_m"] if test_uncertainty else None,
             "mean_reprojection_rmse_px": sum(x["reprojection_rmse_px"] for x in per_record if x["reprojection_rmse_px"] is not None)
                 / max(1, sum(x["reprojection_rmse_px"] is not None for x in per_record)),
-            "note": "Residual consistency is not yet a calibrated 3D covariance or coverage guarantee."
+            "target_coverage": 0.95,
+            "scope": "Synthetic pixel-noise model only; no physical sensor calibration claim."
         },
-        "calibration": {"status": "NOT_COMPUTED_REGRESSION_UNCERTAINTY",
-                        "reason": "A held-out 3D covariance/coverage calibration procedure remains to be implemented."}
+        "calibration": {
+            "status": "VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY" if fitted_scale is not None and test_uncertainty else "NOT_COMPUTED_REGRESSION_UNCERTAINTY",
+            "validation_fitted_scale": fitted_scale,
+            "test_position_coverage_95": test_uncertainty["position_coverage"] if test_uncertainty else None,
+            "test_range_coverage_95": test_uncertainty["range_coverage"] if test_uncertainty else None,
+            "target_coverage": 0.95,
+            "interpretation": "Synthetic-only coverage calibration; not physical camera calibration."
+        }
     }
 
 
