@@ -34,9 +34,9 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # C01/S01 now use noisy observations and audit-only latent truth on this branch;
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
-    "H01": "H01 synthetic observations have overlapping sensor ranges, nuisance flags are audit-only, and grouped synthetic site-device episodes exist; remain blocked pending room-layout/site/device/episode/group-disjoint OOD, confounder-stratified evaluation and explicit negative controls for robust identity-free occupancy/count inference.",
+    "H01": "H01 now includes synthetic room-layout profiles, room area, sensor-mount geometry and repeated room/site-device groups (five episodes per group); these are simulator-generated proxies, not independent real rooms/sites/devices. Remain blocked pending true room-layout/trajectory OOD, count ground truth, confounder-stratified negative controls and privacy/non-linkability evaluation.",
     "N02": "Class-conditional observability has improved: episode-level nominal two-node RC residual traces and fixed-threshold/EWMA/CUSUM diagnostic baselines are implemented, but they are uncalibrated synthetic diagnostics, not a complete residual-detector benchmark. The energy-aware fan/load controller policy is specified but not simulated. Remain blocked pending workload/ambient transient and parameter-shift OOD, predeclared negative controls, sensitivity/ablation, paired controller simulation, statistical evaluation and external thermal calibration.",
-    "M02": "A dimensionally consistent simplified roll-moment simulator replaces the prior shortcut, but remains uncalibrated and independently unreviewed; remain blocked pending physical-dynamics review, sensor-fault/negative controls and meaningful episode-disjoint validation.",
+    "M02": "M02 now shares vehicle/rider/road-condition parameter sets across five independent synthetic dynamics episodes, and stability labels support group-split audit only; the planar roll-moment model remains simplified, uncalibrated and independently unreviewed. Remain blocked pending full two-wheel dynamics review, road-disturbance versus sensor-fault negative controls and physical validation.",
 }
 LABEL_PATHS = {
     "C02": ("localization_valid",),
