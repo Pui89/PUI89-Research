@@ -247,6 +247,28 @@ def score(model: dict[str, Any], rows: list[dict[str, Any]], topic: str) -> dict
         "confusion_matrix": {truth: dict(counts) for truth, counts in confusion.items()},
     }
 
+def evaluate_h01_count_proxy(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Score a noisy anonymous range-count proxy against simulator-only count GT."""
+    errors = []
+    exact = 0
+    for row in rows:
+        gt = row.get("ground_truth", {})
+        latent = gt.get("simulator_latent_truth_audit_only", {})
+        truth = latent.get("occupancy_count")
+        estimate = row.get("inputs", {}).get("tof_anonymous_range_count_proxy")
+        if gt.get("status") != "KNOWN" or not isinstance(truth, int) or not isinstance(estimate, int):
+            continue
+        errors.append(abs(estimate - truth))
+        exact += estimate == truth
+    return {
+        "status": "SYNTHETIC_COUNT_PROXY_DIAGNOSTIC_ONLY",
+        "scored_records": len(errors),
+        "mean_absolute_error_persons": sum(errors) / len(errors) if errors else None,
+        "exact_count_accuracy": exact / len(errors) if errors else None,
+        "interpretation": "Noisy anonymous ToF-like proxy versus simulator-only occupancy count; not a physical sensor result or independent ground truth.",
+    }
+
+
 def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, Any]:
     rows = generate_topic_records(topic, args.count, args.seed)
     structural = validate_topic_records(rows)
@@ -326,6 +348,8 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
                 "group_disjoint": diagnostic_disjoint,
             }
 
+        if topic == "H01":
+            result["count_proxy_diagnostics"] = evaluate_h01_count_proxy(diagnostic_test)
         if topic == "N02":
             heldout_rows = diagnostic_test
             result["residual_baseline_diagnostics"] = evaluate_n02_residual_baselines(heldout_rows)
