@@ -1,6 +1,6 @@
 """Topic-specific deterministic synthetic scenarios and automatic GT for PUI89."""
 from __future__ import annotations
-import hashlib, json, random
+import hashlib, json, random, math
 from typing import Any
 GENERATOR_VERSION="0.5.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
