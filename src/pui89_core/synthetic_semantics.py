@@ -136,13 +136,19 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("H02_evidence_threshold_contract_mismatch")
 
     elif code == "N01":
-        event = (gt.get("value") or {}).get("event_type")
-        if event not in {"pickup", "set_down", "tilt", "impact", "rolling", "stationary"}:
-            errors.append("N01_event_reconstruction_label_invalid")
-        if x.get("contact_event") != (event in {"set_down", "impact"}):
-            errors.append("N01_contact_event_physics_rule_mismatch")
-        if event in {"pickup", "tilt", "rolling", "stationary"} and x.get("contact_impulse_ns") != 0:
-            errors.append("N01_noncontact_event_has_contact_impulse")
+        if gt["status"] == "UNKNOWN":
+            if x.get("imu_valid") is not False and x.get("contact_sensor_valid") is not False:
+                errors.append("N01_unknown_without_invalid_sensor")
+        else:
+            event = (gt.get("value") or {}).get("event_type")
+            if event not in {"pickup", "set_down", "tilt", "impact", "rolling", "stationary"}:
+                errors.append("N01_event_reconstruction_label_invalid")
+            if x.get("imu_valid") is not True or x.get("contact_sensor_valid") is not True:
+                errors.append("N01_known_with_invalid_sensor")
+            if x.get("contact_event") != (event in {"set_down", "impact"}):
+                errors.append("N01_contact_event_physics_rule_mismatch")
+            if event in {"pickup", "tilt", "rolling", "stationary"} and not 0 <= x.get("contact_impulse_ns", -1) <= 6:
+                errors.append("N01_noncontact_impulse_outside_noise_bound")
     elif code == "N02":
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
             if gt["status"] != "UNKNOWN":
