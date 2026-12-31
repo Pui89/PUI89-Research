@@ -1,8 +1,8 @@
-"""Predeclared, CPU-only N02 residual detector diagnostics.
+"""Predeclared, CPU-only N02 residual detector and controller diagnostics.
 
-These simple baselines operate on episode residual traces. They are diagnostic
-references only: thresholds are uncalibrated synthetic assumptions, not
-hardware limits, and their scores do not unblock N02.
+Residual thresholds and fan/load policy candidates may be calibrated/tuned on
+synthetic TRAIN/VALIDATION groups only. They remain diagnostic references, not
+hardware limits, and do not unblock N02.
 """
 from __future__ import annotations
 
@@ -211,6 +211,7 @@ def simulate_n02_controller_pair(row: dict[str, Any], policy_config: dict[str, f
 
 
 N02_CONTROLLER_CANDIDATES: tuple[dict[str, float], ...] = (
+    # Conservative fan/load trade-off candidates.
     {"high_temperature_c": 52.0, "high_margin_c": 23.0, "high_fan": 0.70, "high_load": 0.92,
      "mid_temperature_c": 47.0, "mid_margin_c": 19.0, "mid_fan": 0.48, "mid_load": 0.98,
      "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.90, "normal_fan": 0.42},
@@ -220,9 +221,23 @@ N02_CONTROLLER_CANDIDATES: tuple[dict[str, float], ...] = (
     {"high_temperature_c": 48.0, "high_margin_c": 20.0, "high_fan": 0.90, "high_load": 0.84,
      "mid_temperature_c": 44.0, "mid_margin_c": 17.0, "mid_fan": 0.65, "mid_load": 0.93,
      "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.88, "normal_fan": 0.52},
+    # Original aggressive rule retained as a reference candidate, not privileged.
     {"high_temperature_c": 55.0, "high_margin_c": 25.0, "high_fan": 1.00, "high_load": 0.50,
      "mid_temperature_c": 45.0, "mid_margin_c": 18.0, "mid_fan": 0.75, "mid_load": 0.75,
      "battery_threshold_pct": 20.0, "battery_fan": 0.35, "battery_load": 0.80, "normal_fan": 0.50},
+    # Fan-first candidates preserve full workload instead of shedding compute.
+    {"high_temperature_c": 52.0, "high_margin_c": 23.0, "high_fan": 0.78, "high_load": 1.00,
+     "mid_temperature_c": 47.0, "mid_margin_c": 19.0, "mid_fan": 0.58, "mid_load": 1.00,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.38, "battery_load": 1.00, "normal_fan": 0.48},
+    {"high_temperature_c": 50.0, "high_margin_c": 21.0, "high_fan": 0.90, "high_load": 1.00,
+     "mid_temperature_c": 46.0, "mid_margin_c": 18.0, "mid_fan": 0.68, "mid_load": 1.00,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.40, "battery_load": 1.00, "normal_fan": 0.52},
+    {"high_temperature_c": 48.0, "high_margin_c": 20.0, "high_fan": 1.00, "high_load": 1.00,
+     "mid_temperature_c": 44.0, "mid_margin_c": 17.0, "mid_fan": 0.80, "mid_load": 1.00,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.42, "battery_load": 1.00, "normal_fan": 0.55},
+    {"high_temperature_c": 55.0, "high_margin_c": 25.0, "high_fan": 1.00, "high_load": 1.00,
+     "mid_temperature_c": 45.0, "mid_margin_c": 18.0, "mid_fan": 0.75, "mid_load": 1.00,
+     "battery_threshold_pct": 20.0, "battery_fan": 0.40, "battery_load": 1.00, "normal_fan": 0.50},
 )
 
 
@@ -294,8 +309,8 @@ def tune_n02_controller_policy(calibration_rows: list[dict[str, Any]]) -> dict[s
         # energy overhead and lost delivered-work proxy are explicit penalties.
         score = (
             100.0 * (ratio if ratio is not None else 1.0)
-            + 0.60 * max(0.0, energy_delta or 0.0)
-            + 0.80 * max(0.0, -(work_delta or 0.0))
+            + 1.50 * (energy_delta if energy_delta is not None else 100.0)
+            + 2.00 * max(0.0, -(work_delta or 0.0))
         )
         candidates.append({
             "candidate_index": index,
@@ -320,10 +335,11 @@ def tune_n02_controller_policy(calibration_rows: list[dict[str, Any]]) -> dict[s
         "selected_policy": dict(N02_CONTROLLER_CANDIDATES[selected["candidate_index"]]),
         "selected_validation_metrics": selected["validation_metrics"],
         "candidate_scores": [
-            {"candidate_index": item["candidate_index"], "objective_score": item["objective_score"]}
+            {"candidate_index": item["candidate_index"], "objective_score": item["objective_score"],
+             "validation_metrics": item["validation_metrics"]}
             for item in candidates
         ],
-        "objective": "100*thermal_violation_episode_ratio + 0.60*positive_fan_energy_change_pct + 0.80*positive_delivered_work_loss_pct",
+        "objective": "100*thermal_violation_episode_ratio + 1.50*fan_energy_change_pct + 2.00*positive_delivered_work_loss_pct",
         "tuned_on_test_data": False,
         "hardware_calibrated": False,
     }
