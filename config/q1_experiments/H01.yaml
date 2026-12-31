@@ -40,7 +40,7 @@ data:
     privacy_and_origin_control_screen: "Required"
 split:
   strategy: "GROUP_DISJOINT"
-  group_key: "room_layout_group_id (currently aligned to one synthetic site/device group; ten episodes per group and five records per episode). Room profile/area/mount geometry vary by group. This is synthetic group holdout only, not independent physical room/site/device OOD."
+  group_key: "room_layout_group_id (currently aligned to one synthetic site/device group; five episodes per group and five records per episode). Room profile/area/mount geometry vary by group. This is synthetic group holdout only, not independent physical room/site/device OOD."
   train_fraction: "TBD"
   validation_fraction: "TBD"
   test_fraction: "TBD"
