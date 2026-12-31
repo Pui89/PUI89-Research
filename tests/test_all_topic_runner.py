@@ -189,7 +189,7 @@ class AllTopicRunnerTests(unittest.TestCase):
         from scripts.run_all_topics import run_topic
 
         with tempfile.TemporaryDirectory() as tmp:
-            args = argparse.Namespace(count=600, seed=8901)
+            args = argparse.Namespace(count=1200, seed=8901)
             for topic in ("H01", "N02", "M02"):
                 with self.subTest(topic=topic):
                     result = run_topic(topic, args, Path(tmp))
