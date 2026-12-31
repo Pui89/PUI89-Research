@@ -71,6 +71,11 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
             assert topic["negative_control"]["permutation_replicates"] == 20
             assert len(topic["ablation"]["results"]) > 0
             assert len(topic["robustness_and_shift"]["results"]) == 4
+            if topic_id == "S01":
+                conservative = topic["safety_evidence"]["conservative_reference_policy"]
+                assert conservative["ci_status"] == "ESTIMABLE_CONDITIONALLY"
+                assert conservative["false_safe_rate"] <= 0.05
+                assert conservative["abstention_rate"] >= 0.0
             if topic_id in {"M01", "M02", "N01", "N02", "V01", "V02"}:
                 assert topic["regression_evidence"]
                 assert all(item["metrics"]["n"] > 0 for item in topic["regression_evidence"].values())
