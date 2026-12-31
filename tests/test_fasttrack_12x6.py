@@ -9,6 +9,7 @@ physical fidelity, novelty, real-world performance, or authorize model training.
 from __future__ import annotations
 
 import hashlib
+import json
 import unittest
 from collections import Counter
 
@@ -124,6 +125,14 @@ class FastTrackPortfolioTests(unittest.TestCase):
                 payload, metadata = build_topic_artifacts(topic, count=120, seed=8901)
                 self.assertEqual(hashlib.sha256(payload).hexdigest(), metadata["sha256_jsonl"])
                 self.assertEqual(metadata["record_count"], 120)
+                self.assertGreaterEqual(metadata["scenario_group_count"], 3)
+                rows = [json.loads(line) for line in payload.decode("utf-8").splitlines()]
+                group_splits = {}
+                for row in rows:
+                    self.assertTrue(row["scenario_group_id"].startswith(f"{topic}-scenario-"))
+                    group_splits.setdefault(row["scenario_group_id"], set()).add(row["split"])
+                self.assertTrue(all(len(splits) == 1 for splits in group_splits.values()))
+                self.assertEqual(len(group_splits), metadata["scenario_group_count"])
                 self.assertEqual(metadata["structural_audit"]["status"], "PASS")
                 self.assertEqual(metadata["semantic_audit"]["status"], "PASS")
                 self.assertEqual(set(metadata["split_record_counts"]), {"train", "validation", "test"})
