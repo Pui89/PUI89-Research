@@ -59,7 +59,7 @@ model:
     - split identifiers and label-encoding filenames
 baselines:
   - name: "4-connected components on anonymous 4x4 ToF range grid"
-    status: "IMPLEMENTED_NOT_YET_EXECUTED_ON_REVISION_0.7.5"
+    status: "RUN_169_SYNTHETIC_DIAGNOSTIC_ONLY_RESEARCH_GATE_BLOCKED"
   - name: "depth/range thresholding"
     status: "CANDIDATE_NOT_RUN"
   - name: "classical state estimator."
@@ -119,3 +119,12 @@ release_gates:
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
+run169_evidence:
+  run_url: "https://github.com/Pui89/PUI89-Research/actions/runs/53003330553"
+  evidence_commit: "1b0df9b0ce89d189d3bd48a30695192d24db1107"
+  status: "SYNTHETIC_DIAGNOSTIC_ONLY_RESEARCH_GATE_BLOCKED"
+  five_seed_accuracy_mean: 0.872533
+  five_seed_accuracy_sample_sd: 0.020604
+  five_seed_macro_f1_mean: 0.869347
+  five_seed_macro_f1_sample_sd: 0.019125
+  limitation: "Synthetic room/site-device groups are not independent physical rooms or devices; no physical ToF calibration."
