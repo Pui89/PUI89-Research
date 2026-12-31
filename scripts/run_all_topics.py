@@ -411,7 +411,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
             result["residual_baseline_diagnostics"]["evaluation_partition"] = "held_out_synthetic_thermal_parameter_groups"
             result["residual_baseline_diagnostics"]["calibration_partition"] = "train_plus_validation_synthetic_thermal_parameter_groups"
             result["residual_baseline_diagnostics"]["heldout_group_count"] = len(test_groups)
-            result["controller_counterfactual_diagnostics"] = evaluate_n02_controller_counterfactual(\n                heldout_rows, calibration_rows=calibration_rows\n            )
+            result["controller_counterfactual_diagnostics"] = evaluate_n02_controller_counterfactual(
+                heldout_rows, calibration_rows=calibration_rows
+            )
             result["controller_policy"] = {
                 "status": "PAIRED_SYNTHETIC_COUNTERFACTUAL_SIMULATED_NOT_HARDWARE_VALIDATED",
                 "policy": "thermal_protect >=55C or >=25C above ambient: fan 1.0/load 0.50; balanced >=45C or >=18C above ambient: fan 0.75/load 0.75; battery conserve <=20% below 45C: fan 0.35/load 0.80; otherwise fan 0.50/load 1.0",
