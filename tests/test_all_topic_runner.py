@@ -226,6 +226,16 @@ class AllTopicRunnerTests(unittest.TestCase):
                     self.assertFalse(diagnostic["model_exported"])
                     self.assertGreaterEqual(diagnostic["test"]["test_known"], 30)
                     self.assertGreaterEqual(len(diagnostic["test"]["labels"]), 2)
+                    if topic == "M02":
+                        controls = result["m02_negative_control_diagnostics"]
+                        self.assertEqual(controls["status"], "SYNTHETIC_CONTROL_DIAGNOSTICS_ONLY_NOT_RESEARCH_GATE_PASS")
+                        modes = controls["by_scenario_mode"]
+                        for mode in ("nominal_stable", "road_disturbance_only", "instability", "sensor_only_fault", "sensor_dropout"):
+                            self.assertIn(mode, modes)
+                        self.assertGreaterEqual(modes["road_disturbance_only"]["known"], 10)
+                        self.assertIsNotNone(modes["road_disturbance_only"]["false_positive_rate"])
+                        self.assertGreaterEqual(modes["sensor_dropout"]["unknown_abstentions"], 10)
+                        self.assertIsNotNone(modes["instability"]["sensitivity"])
 
     def test_m02_has_shared_dynamics_groups_and_consistent_latent_parameters(self):
         from collections import Counter
