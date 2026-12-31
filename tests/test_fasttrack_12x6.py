@@ -22,7 +22,7 @@ from pui89_core.topic_generators import (
 from pui89_core.synthetic_semantics import validate_semantic_records
 from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
 from research_tools.run_q1_fasttrack_parallel import build_72_cell_matrix
-from research_tools.integrated_synthetic_baseline import _label, _score_topic
+from research_tools.integrated_synthetic_baseline import _label, _score_topic, _score_s02_source_separation
 
 
 class FastTrackPortfolioTests(unittest.TestCase):
@@ -64,6 +64,14 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertEqual(result["negative_control"]["status"], "PASS")
         self.assertGreater(result["ablation"]["results"]["n_leave_one_view_evaluations"], 0)
         self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 4)
+
+    def test_s02_physics_guided_source_separation_recovers_all_components(self):
+        rows = generate_topic_records("S02", count=120, seed=8901)
+        result = _score_s02_source_separation(rows)
+        self.assertEqual(result["status"], "COMPLETED_SYNTHETIC_PHYSICS_GUIDED_SOURCE_SEPARATION")
+        self.assertEqual(set(result["component_metrics"]), {"gait", "terrain", "robot"})
+        self.assertEqual(result["negative_control"]["status"], "PASS")
+        self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 2)
 
     def test_s02_robot_anomaly_target_is_derived_from_deterministic_source_classes(self):
         rows = generate_topic_records("S02", count=300, seed=8901)
