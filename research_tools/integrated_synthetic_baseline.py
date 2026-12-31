@@ -406,6 +406,84 @@ def _score_c02(rows):
     }
 
 
+def _centroid_predict(x_train, y_train, x_test, classes):
+    centroids = {
+        label: [sum(vector[j] for vector, actual in zip(x_train, y_train) if actual == label)
+                / sum(actual == label for actual in y_train) for j in range(len(x_train[0]))]
+        for label in classes
+    }
+    return [min(classes, key=lambda label: sum(
+        (a - b) ** 2 for a, b in zip(vector, centroids[label]))) for vector in x_test]
+
+
+def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
+                                    test_rows, full_predictions, classes):
+    feature_groups = sorted({column.split(".", 1)[0].split("[", 1)[0] for column in columns})
+    ablations = {}
+    for group in feature_groups:
+        keep = [index for index, column in enumerate(columns)
+                if column.split(".", 1)[0].split("[", 1)[0] != group]
+        if not keep:
+            continue
+        train_reduced = [[row[index] for index in keep] for row in x_train]
+        test_reduced = [[row[index] for index in keep] for row in x_test]
+        predictions = _centroid_predict(train_reduced, y_train, test_reduced, classes)
+        accuracy = sum(actual == predicted for actual, predicted in zip(y_test, predictions)) / len(y_test)
+        group_delta = defaultdict(list)
+        for row, actual, full, ablated in zip(test_rows, y_test, full_predictions, predictions):
+            group_delta[row["scenario_group_id"]].append(float(actual == full) - float(actual == ablated))
+        group_delta_means = [sum(values) / len(values) for values in group_delta.values()]
+        ablations[group] = {
+            "accuracy_without_feature_group": accuracy,
+            "delta_accuracy_vs_full_model": accuracy - (
+                sum(actual == predicted for actual, predicted in zip(y_test, full_predictions)) / len(y_test)),
+            "paired_group_delta_95pct_ci": (
+                bootstrap_mean_ci(group_delta_means, seed=8911, replicates=2000)
+                if len(group_delta_means) >= 20 else None
+            ),
+            "scenario_group_count": len(group_delta_means)
+        }
+    shuffled_labels = list(y_train)
+    random.Random(8912).shuffle(shuffled_labels)
+    negative_predictions = _centroid_predict(x_train, shuffled_labels, x_test, classes)
+    negative_accuracy = sum(actual == predicted for actual, predicted in zip(y_test, negative_predictions)) / len(y_test)
+    majority_accuracy = max(sum(actual == label for actual in y_test) for label in set(y_test)) / len(y_test)
+    negative_status = "PASS" if negative_accuracy <= majority_accuracy + 0.15 else "HOLD"
+    stress = {}
+    for sigma in (0.25, 0.5, 1.0):
+        rng = random.Random(8913 + int(sigma * 100))
+        noisy = [[value + rng.gauss(0.0, sigma) for value in row] for row in x_test]
+        predictions = _centroid_predict(x_train, y_train, noisy, classes)
+        stress[f"gaussian_feature_noise_sigma_{sigma}"] = {
+            "accuracy": sum(actual == predicted for actual, predicted in zip(y_test, predictions)) / len(y_test)
+        }
+    shifted = [[value + 1.0 for value in row] for row in x_test]
+    shifted_predictions = _centroid_predict(x_train, y_train, shifted, classes)
+    stress["global_feature_shift_plus_1_train_sd"] = {
+        "accuracy": sum(actual == predicted for actual, predicted in zip(y_test, shifted_predictions)) / len(y_test)
+    }
+    return {
+        "ablation": {
+            "method": "leave_one_top_level_input_feature_group_out",
+            "feature_group_count": len(ablations),
+            "results": ablations
+        },
+        "negative_control": {
+            "method": "training_label_permutation_row_level",
+            "accuracy": negative_accuracy,
+            "majority_class_reference_accuracy": majority_accuracy,
+            "maximum_allowed_accuracy": majority_accuracy + 0.15,
+            "status": negative_status,
+            "seed": 8912
+        },
+        "robustness_and_shift": {
+            "method": "deterministic_standardized_feature_noise_and_global_shift",
+            "results": stress,
+            "interpretation": "Synthetic perturbation stress tests only; not physical OOD generalization."
+        }
+    }
+
+
 def _topic_regression_evidence(topic, test_rows):
     """Sensor/physics-derived regression baselines against independent simulator references."""
     tasks = defaultdict(lambda: {"truth": [], "prediction": [], "groups": []})
@@ -645,6 +723,8 @@ def _score_topic(rows, topic):
         "macro_f1": round(sum(f1_values) / len(f1_values), 6) if f1_values else 0.0,
         "per_class": per_class,
         "regression_evidence": _topic_regression_evidence(topic, test_rows),
+        **_classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
+                                          test_rows, predictions, classes),
         "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
         "group_level_statistics": {
             "group_key": "scenario_group_id",
