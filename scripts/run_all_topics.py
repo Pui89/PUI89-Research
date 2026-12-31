@@ -26,7 +26,7 @@ from pui89_core.topic_generators import (
 )
 from pui89_core.synthetic_semantics import validate_semantic_records
 from pui89_core.c02_geometry import evaluate_c02_geometry
-from pui89_core.n02_residual_baselines import evaluate_n02_residual_baselines
+from pui89_core.n02_residual_baselines import evaluate_n02_residual_baselines, evaluate_n02_controller_counterfactual
 
 TOPICS = tuple(TOPIC_PRODUCTS)
 # Fail closed where labels are directly computable from exposed inputs or
@@ -411,11 +411,13 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
             result["residual_baseline_diagnostics"]["evaluation_partition"] = "held_out_synthetic_thermal_parameter_groups"
             result["residual_baseline_diagnostics"]["calibration_partition"] = "train_plus_validation_synthetic_thermal_parameter_groups"
             result["residual_baseline_diagnostics"]["heldout_group_count"] = len(test_groups)
+            result["controller_counterfactual_diagnostics"] = evaluate_n02_controller_counterfactual(heldout_rows)
             result["controller_policy"] = {
-                "status": "RULE_SPECIFIED_NOT_SIMULATED",
+                "status": "PAIRED_SYNTHETIC_COUNTERFACTUAL_SIMULATED_NOT_HARDWARE_VALIDATED",
                 "policy": "thermal_protect >=55C or >=25C above ambient: fan 1.0/load 0.50; balanced >=45C or >=18C above ambient: fan 0.75/load 0.75; battery conserve <=20% below 45C: fan 0.35/load 0.80; otherwise fan 0.50/load 1.0",
                 "actuation_performed": False,
-                "plant_counterfactual_simulated": False,
+                "plant_counterfactual_simulated": True,
+                "evaluation_partition": "held_out_synthetic_thermal_parameter_groups",
             }
         result["training"] = {"status": "BLOCKED_BY_RESEARCH_GATE", "reason": BLOCKED_TRAINING[topic]}
         return result
