@@ -74,6 +74,8 @@ class FastTrackPortfolioTests(unittest.TestCase):
 
     def test_s02_physics_guided_source_separation_recovers_all_components(self):
         rows = generate_topic_records("S02", count=120, seed=8901)
+        self.assertTrue(all("episode_family_id" in row["ground_truth"]["scenario_context"] for row in rows))
+        self.assertEqual(len({row["scenario_group_id"] for row in rows}), len(rows))
         result = _score_s02_source_separation(rows)
         self.assertEqual(result["status"], "COMPLETED_SYNTHETIC_PHYSICS_GUIDED_SOURCE_SEPARATION")
         self.assertEqual(set(result["component_metrics"]), {"gait", "terrain", "robot"})
