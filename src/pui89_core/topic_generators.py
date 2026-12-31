@@ -149,7 +149,9 @@ def _scenario(c,r,context=None):
   # than revealing per-record simulator parameters. Values are assumptions,
   # not calibrated hardware parameters.
   nominal_r_core_sink=.17; nominal_r_sink_air=.75
-  r_core_sink=r.uniform(.12,.22); r_sink_air=r.uniform(.55,.95)
+  context=context or {}
+  r_core_sink=float(context.get("r_core_sink",r.uniform(.12,.22)))
+  r_sink_air=float(context.get("r_sink_air",r.uniform(.55,.95)))
   degradation=r.choice(("healthy","heatsink_resistance_increase","fan_efficiency_loss","airflow_obstruction"))
   severity=r.uniform(1.25,1.8) if degradation!="healthy" else 1.0
   if degradation=="heatsink_resistance_increase": r_core_sink*=severity
@@ -242,10 +244,12 @@ def _scenario(c,r,context=None):
   hazard=water>100 or current>.7 or vis<.25
   return {"rider_view_water_depth_estimate_mm":_r(observed_water,2),"water_current_estimate_mps":_r(observed_current,3),"surface_visibility_estimate":_r(observed_visibility),"road_edge_clearance_estimate_m":_r(observed_edge,3),"camera_quality":_r(camera_q),"water_surface_reference_known":reference_known,"depth_measurement_noise_sigma_mm":_r(depth_noise,2)},{"target":"rider_view_flood_hazard_assessment","value":{"hazard_state":"hazard" if hazard else "no_declared_hazard","scene_water_depth_mm":_r(water,2),"scene_current_mps":_r(current,3),"scene_visibility":_r(vis)} if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_synthetic_water_surface_and_road_geometry_with_visibility_dependent_camera_measurement_noise","rule":"scene ground truth from synthetic water/road geometry; camera depth noise increases as visibility decreases; UNKNOWN when camera quality<0.25 or water-surface reference is unavailable; depth>100mm_or_current>0.7mps_or_visibility<0.25; never_authorizes_riding"}
  if c=="M02":
-  mass=r.uniform(35,75); track=r.uniform(.42,.62); com_height=r.uniform(.28,.52)
-  inertia=r.uniform(2.5,6.5); wheelbase=r.uniform(1.0,1.4)
-  speed=r.uniform(1.0,8.0); mu=r.uniform(.25,.95)
-  steering=r.uniform(-.30,.30); disturbance_scale=r.uniform(0,3.5)
+  context=context or {}
+  mass=float(context.get("mass_kg",r.uniform(35,75))); track=float(context.get("track_width_m",r.uniform(.42,.62)))
+  com_height=float(context.get("com_height_m",r.uniform(.28,.52)))
+  inertia=float(context.get("roll_inertia_kg_m2",r.uniform(2.5,6.5))); wheelbase=float(context.get("wheelbase_m",r.uniform(1.0,1.4)))
+  speed=r.uniform(1.0,8.0); mu=float(context.get("surface_friction",r.uniform(.25,.95)))
+  steering=r.uniform(-.30,.30); disturbance_scale=float(context.get("disturbance_scale",r.uniform(0,3.5)))
   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
   imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
   mu_est=min(1.0,mu+r.uniform(.12,.30)) if fault=="friction_mismatch" else max(.05,min(1.0,mu+r.gauss(0,.035)))
@@ -310,7 +314,7 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
  c=topic_code.upper()
  if c not in TOPIC_PRODUCTS: raise ValueError(f"unknown topic code: {topic_code}")
  if not 1<=count<=100000: raise ValueError("count must be between 1 and 100000")
- rng=random.Random(seed); rows=[]; h01_group_contexts={}; h01_episode_contexts={}
+ rng=random.Random(seed); rows=[]; h01_group_contexts={}; h01_episode_contexts={}; n02_group_contexts={}; m02_group_contexts={}
  for i in range(count):
   context=None; group_fields={}
   if c=="H01":
@@ -326,10 +330,31 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
    context={**h01_group_contexts[site_device_index],**h01_episode_contexts[episode_index]}
    group_fields={
     "episode_id":f"H01-episode-{seed}-{episode_index:05d}",
+    "room_layout_group_id":f"H01-room-layout-{seed}-{site_device_index:04d}",
     "site_device_group_id":f"H01-site-device-{seed}-{site_device_index:04d}",
     "site_id":f"H01-site-{seed}-{site_device_index:04d}",
     "device_id":f"H01-device-{seed}-{site_device_index:04d}",
    }
+  if c=="N02":
+   group_index=i//5
+   if group_index not in n02_group_contexts:
+    n02_group_contexts[group_index]={"r_core_sink":rng.uniform(.12,.22),"r_sink_air":rng.uniform(.55,.95)}
+   context=n02_group_contexts[group_index]
+   group_fields={"thermal_group_id":f"N02-thermal-group-{seed}-{group_index:05d}",
+    "thermal_parameter_set_id":f"N02-parameter-set-{seed}-{group_index:05d}",
+    "episode_id":f"N02-episode-{seed}-{i:06d}"}
+  if c=="M02":
+   group_index=i//5
+   if group_index not in m02_group_contexts:
+    m02_group_contexts[group_index]={"mass_kg":rng.uniform(35,75),"track_width_m":rng.uniform(.42,.62),
+     "com_height_m":rng.uniform(.28,.52),"roll_inertia_kg_m2":rng.uniform(2.5,6.5),
+     "wheelbase_m":rng.uniform(1.0,1.4),"surface_friction":rng.uniform(.25,.95),
+     "disturbance_scale":rng.uniform(0,3.5)}
+   context=m02_group_contexts[group_index]
+   group_fields={"dynamics_group_id":f"M02-dynamics-group-{seed}-{group_index:05d}",
+    "vehicle_rider_parameter_set_id":f"M02-vehicle-rider-{seed}-{group_index:05d}",
+    "road_condition_group_id":f"M02-road-condition-{seed}-{group_index:05d}",
+    "episode_id":f"M02-episode-{seed}-{i:06d}"}
   inputs,gt=_scenario(c,rng,context)
   rows.append({"schema_version":1,"record_id":f"{c}-topic-v1-{seed}-{i:06d}","topic_code":c,"product":TOPIC_PRODUCTS[c],"scene_id":f"{c}-scene-{seed}-{i:06d}",**group_fields,"sample_index":i,"timestamp_s":_r(i*.1,3),"seed":seed,"data_class":"SYNTHETIC","generator_version":GENERATOR_VERSION,"inputs":inputs,"ground_truth":{**gt,"human_annotation":False,"manual_label_correction":False,"pseudo_label":False,"ai_prediction_used_as_ground_truth":False}})
  return rows
