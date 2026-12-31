@@ -157,14 +157,18 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if x.get("temperature_sensor_fault") or x.get("temperature_sensor_stale"):
             if gt["status"] != "UNKNOWN":
                 errors.append("N02_faulty_or_stale_temperature_must_abstain")
-        measured = x.get("temperature_telemetry_c")
-        reference = x.get("healthy_reference_temperature_c")
+        evaluation = gt.get("evaluation_reference") if gt["status"] == "KNOWN" else None
         residual = (gt.get("value") or {}).get("thermal_model_residual_c") if gt["status"] == "KNOWN" else None
         if gt["status"] == "KNOWN":
-            if measured is None or reference is None or not isinstance(residual, (int, float)):
-                errors.append("N02_known_record_missing_residual_evidence")
-            elif not _close(residual, float(measured) - float(reference), .002):
-                errors.append("N02_thermal_residual_calculation_mismatch")
+            if not isinstance(evaluation, dict) or not isinstance(residual, (int, float)):
+                errors.append("N02_known_record_missing_independent_thermal_reference")
+            elif not _close(residual, float(evaluation.get("true_temperature_c", 0.0)) -
+                            float(evaluation.get("healthy_reference_temperature_c", 0.0)), .002):
+                errors.append("N02_latent_thermal_residual_reference_mismatch")
+            elif not _close(residual, float(evaluation.get("thermal_model_residual_c", 0.0)), .002):
+                errors.append("N02_thermal_residual_reference_value_mismatch")
+            if x.get("temperature_telemetry_c") is None or x.get("healthy_reference_temperature_c") is None:
+                errors.append("N02_known_record_missing_observed_temperature")
         if not isinstance(x.get("fan_energy_wh"), (int, float)) or x["fan_energy_wh"] < 0:
             errors.append("N02_invalid_fan_energy_integral")
         elif gt["status"] == "KNOWN" and not _close((gt.get("value") or {}).get("fan_energy_wh"), x["fan_energy_wh"], 1e-6):
@@ -198,10 +202,23 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("M02_missing_wheel_speed_must_abstain")
         if gt["status"] == "KNOWN":
             value = gt.get("value") or {}
+            evaluation = gt.get("evaluation_reference")
             if value.get("fault_injected") not in {"none", "imu_bias", "wheel_speed_dropout", "friction_mismatch"}:
                 errors.append("M02_ground_truth_fault_state_invalid")
-            if value.get("yaw_residual_rad_s") is None:
-                errors.append("M02_known_record_missing_yaw_residual")
+            if value.get("yaw_residual_rad_s") is None or not isinstance(evaluation, dict):
+                errors.append("M02_known_record_missing_independent_yaw_reference")
+            else:
+                latent = max(float(evaluation.get("sensor_yaw_error_rad_s", 0.0)),
+                             float(evaluation.get("friction_model_error_rad_s", 0.0)))
+                if not _close(value["yaw_residual_rad_s"], latent, .002):
+                    errors.append("M02_latent_yaw_residual_reference_mismatch")
+                observed = x.get("imu_yaw_rate_rad_s")
+                reference = x.get("reference_yaw_rate_rad_s")
+                estimate = x.get("yaw_residual_estimate_rad_s")
+                if observed is None or reference is None or estimate is None:
+                    errors.append("M02_missing_observable_yaw_residual_estimate")
+                elif not _close(estimate, abs(float(observed)-float(reference)), .002):
+                    errors.append("M02_observable_yaw_residual_estimate_mismatch")
     return errors
 
 def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
