@@ -137,5 +137,74 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(predict(model, rows[-1]), "high")
 
 
+    def test_topic_specific_hierarchical_groups_drive_disjoint_splits(self):
+        rows = [
+            {"record_id": "h1", "room_layout_group_id": "room-a", "episode_id": "h-1"},
+            {"record_id": "h2", "room_layout_group_id": "room-a", "episode_id": "h-2"},
+            {"record_id": "n1", "thermal_group_id": "thermal-a", "episode_id": "n-1"},
+            {"record_id": "n2", "thermal_group_id": "thermal-a", "episode_id": "n-2"},
+            {"record_id": "m1", "dynamics_group_id": "dynamics-a", "episode_id": "m-1"},
+            {"record_id": "m2", "dynamics_group_id": "dynamics-a", "episode_id": "m-2"},
+        ]
+        splits = assign_group_splits(rows, 8901)
+        self.assertEqual(splits["h1"], splits["h2"])
+        self.assertEqual(splits["n1"], splits["n2"])
+        self.assertEqual(splits["m1"], splits["m2"])
+
+    def test_h01_room_layout_groups_are_repeated_and_explicit(self):
+        from collections import Counter
+        from pui89_core.topic_generators import generate_topic_records, validate_topic_records
+        from pui89_core.synthetic_semantics import validate_semantic_records
+        rows = generate_topic_records("H01", 200, 8901)
+        self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+        self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+        counts = Counter(row["room_layout_group_id"] for row in rows)
+        self.assertEqual(len(counts), 4)
+        self.assertEqual(set(counts.values()), {50})
+        self.assertTrue(all(row["room_layout_group_id"].endswith(row["site_device_group_id"].split("-")[-1])
+                            for row in rows))
+
+    def test_n02_has_episode_residual_traces_and_shared_thermal_parameter_groups(self):
+        from collections import Counter
+        from pui89_core.topic_generators import generate_topic_records, validate_topic_records
+        from pui89_core.synthetic_semantics import validate_semantic_records
+        rows = generate_topic_records("N02", 100, 8901)
+        self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+        self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+        counts = Counter(row["thermal_group_id"] for row in rows)
+        self.assertEqual(len(counts), 20)
+        self.assertEqual(set(counts.values()), {5})
+        for row in rows:
+            trace = row["inputs"]["thermal_model_residual_trace_c"]
+            if row["ground_truth"]["status"] == "KNOWN":
+                self.assertEqual(len(trace), 30)
+                self.assertTrue(all(len(pair) == 2 for pair in trace))
+            else:
+                self.assertIsNone(trace)
+
+    def test_m02_has_shared_dynamics_groups_and_consistent_latent_parameters(self):
+        from collections import Counter
+        from pui89_core.topic_generators import generate_topic_records, validate_topic_records
+        from pui89_core.synthetic_semantics import validate_semantic_records
+        rows = generate_topic_records("M02", 100, 8901)
+        self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+        self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+        counts = Counter(row["dynamics_group_id"] for row in rows)
+        self.assertEqual(len(counts), 20)
+        self.assertEqual(set(counts.values()), {5})
+        signatures = {}
+        for row in rows:
+            audit = row["ground_truth"].get("simulator_latent_truth_audit_only") or {}
+            signature = tuple(audit.get(key) for key in (
+                "mass_kg", "track_width_m", "com_height_m", "roll_inertia_kg_m2",
+                "wheelbase_m", "surface_friction"
+            ))
+            group = row["dynamics_group_id"]
+            if group in signatures:
+                self.assertEqual(signatures[group], signature)
+            signatures[group] = signature
+
+
+
 if __name__ == "__main__":
     unittest.main()
