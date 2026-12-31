@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, default_worker_budget, maximum_worker_budget, validate_seed_output
+from scripts.run_five_seed_portfolio import EXPECTED_TOPICS, default_worker_budget, maximum_worker_budget, validate_seed_output, summarize_exploratory_diagnostic_metrics
 
 
 class FiveSeedOrchestratorTests(unittest.TestCase):
@@ -120,6 +120,42 @@ class FiveSeedOrchestratorTests(unittest.TestCase):
             self.assertEqual(audit["artifact_integrity_status"], "PASS")
             self.assertEqual(audit["experiment_status"], "BLOCKED")
             self.assertEqual(audit["experiment_pass_topics"], 0)
+
+    def test_exploratory_diagnostic_metrics_aggregate_separately_without_gate_promotion(self):
+        summaries = []
+        for seed, accuracy, macro_f1 in (
+            (8901, 0.56, 0.55),
+            (18901, 0.60, 0.59),
+        ):
+            results = {}
+            for topic in EXPECTED_TOPICS:
+                results[topic] = {
+                    "holdout": {"test": {"status": "NOT_RUN"}},
+                    "training": {"status": "BLOCKED_BY_RESEARCH_GATE"},
+                }
+            for topic in ("H01", "N02", "M02"):
+                results[topic]["exploratory_holdout"] = {
+                    "status": "SCORED_SYNTHETIC_DIAGNOSTIC_NOT_RESEARCH_GATE_PASS",
+                    "group_disjoint": True,
+                    "model_exported": False,
+                    "test": {
+                        "status": "SCORED_SYNTHETIC_HOLDOUT",
+                        "test_known": 80,
+                        "accuracy": accuracy,
+                        "macro_f1": macro_f1,
+                    },
+                }
+            summaries.append({"summary": {"seed": seed, "results": results}})
+        report = summarize_exploratory_diagnostic_metrics(summaries)
+        for topic in ("H01", "N02", "M02"):
+            self.assertEqual(report[topic]["accuracy"]["n_seeds_scored"], 2)
+            self.assertAlmostEqual(report[topic]["accuracy"]["mean"], 0.58)
+            self.assertAlmostEqual(report[topic]["macro_f1"]["mean"], 0.57)
+        # The diagnostic summary is intentionally separate from experiment gate status.
+        self.assertTrue(all(
+            run["summary"]["results"][topic]["training"]["status"] == "BLOCKED_BY_RESEARCH_GATE"
+            for run in summaries for topic in ("H01", "N02", "M02")
+        ))
 
     def test_hash_mismatch_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
