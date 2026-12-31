@@ -38,6 +38,8 @@ def run(dataset_dir, output, workers, authorized):
                 missing.append("3d_position_error_or_classical_geometry_baseline_missing")
             if result.get("uncertainty_evaluation", {}).get("status") != "CALIBRATED_3D_COVERAGE":
                 missing.append("3d_uncertainty_calibration_missing")
+            if result.get("calibration", {}).get("status") != "VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY":
+                missing.append("validation_fitted_3d_calibration_missing")
         else:
             if result.get("status") != "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
                 missing.append("topic_not_evaluable")
