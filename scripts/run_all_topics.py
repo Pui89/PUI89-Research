@@ -34,7 +34,7 @@ TOPICS = tuple(TOPIC_PRODUCTS)
 # their CPU baselines are exploratory and remain synthetic-only.
 BLOCKED_TRAINING = {
     "H01": "H01 synthetic observations have overlapping sensor ranges, nuisance flags are audit-only, and grouped synthetic site-device episodes exist; remain blocked pending room-layout/site/device/episode/group-disjoint OOD, confounder-stratified evaluation and explicit negative controls for robust identity-free occupancy/count inference.",
-    "N02": "Nominal two-node thermal-model residuals are now explicit observable inputs, but the full residual-detector benchmark and energy-aware fan/load controller are not implemented or evaluated; remain blocked pending frozen thresholds/EWMA-CUSUM baselines, workload/ambient and parameter-shift OOD, negative controls, sensitivity/ablation, statistical evaluation and external thermal calibration.",
+    "N02": "Class-conditional observability has improved through explicit nominal two-node thermal-model residual inputs, but the full residual-detector benchmark and energy-aware fan/load controller are not implemented or evaluated; remain blocked pending frozen thresholds/EWMA-CUSUM baselines, workload/ambient and parameter-shift OOD, negative controls, sensitivity/ablation, statistical evaluation and external thermal calibration.",
     "M02": "A dimensionally consistent simplified roll-moment simulator replaces the prior shortcut, but remains uncalibrated and independently unreviewed; remain blocked pending physical-dynamics review, sensor-fault/negative controls and meaningful episode-disjoint validation.",
 }
 LABEL_PATHS = {
