@@ -164,6 +164,23 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertTrue(all(row["room_layout_group_id"].endswith(row["site_device_group_id"].split("-")[-1])
                             for row in rows))
 
+    def test_h01_has_anonymous_multi_occupant_count_proxy_and_no_identity_data(self):
+        from pui89_core.topic_generators import generate_topic_records, validate_topic_records
+        rows = generate_topic_records("H01", 1200, 8901)
+        self.assertEqual(validate_topic_records(rows)["status"], "PASS")
+        counts = []
+        for row in rows:
+            inputs = row["inputs"]
+            latent = row["ground_truth"].get("simulator_latent_truth_audit_only", {})
+            self.assertFalse(inputs["identity_features_required"])
+            self.assertIn(latent.get("occupancy_count"), (0, 1, 2, 3))
+            proxy = inputs["tof_anonymous_range_count_proxy"]
+            self.assertTrue(proxy is None or proxy in (0, 1, 2, 3))
+            if proxy is not None:
+                counts.append(proxy)
+        self.assertTrue(any(value >= 2 for value in counts))
+        self.assertTrue(any(row["ground_truth"]["simulator_latent_truth_audit_only"]["occupancy_count"] >= 2 for row in rows))
+
     def test_n02_has_episode_residual_traces_and_shared_thermal_parameter_groups(self):
         from collections import Counter
         from pui89_core.topic_generators import generate_topic_records, validate_topic_records
@@ -179,6 +196,12 @@ class AllTopicRunnerTests(unittest.TestCase):
             if row["ground_truth"]["status"] == "KNOWN":
                 self.assertEqual(len(trace), 30)
                 self.assertTrue(all(len(pair) == 2 for pair in trace))
+                self.assertIn("fan_command_fraction", row["inputs"])
+                self.assertIn("fan_commanded_rpm", row["inputs"])
+                self.assertIn("fan_speed_ratio", row["inputs"])
+                self.assertIn("airflow_to_fan_speed_ratio", row["inputs"])
+                self.assertTrue(0.0 <= row["inputs"]["fan_speed_ratio"] <= 1.2)
+                self.assertGreaterEqual(row["inputs"]["airflow_to_fan_speed_ratio"], 0.0)
             else:
                 self.assertIsNone(trace)
 
