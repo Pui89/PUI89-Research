@@ -17,7 +17,7 @@ data:
     - Simulated IMU
     - wheel-speed
     - steering and contact telemetry; simulator state is GT only.
-  generator_revision: "TBD"
+  generator_revision: "0.7.3-grouped-parameter-development"
   ground_truth:
     source: "Simulator vehicle/rider state, wheel/contact state, inputs, physical parameters and deterministic instability/fault rules."
     rule_revision: "TBD"
@@ -38,7 +38,7 @@ data:
     required_before_admission: true
 split:
   strategy: "GROUP_DISJOINT"
-  group_key: "vehicle/rider parameter set × road condition × speed/curvature episode × injected-fault seed"
+  group_key: "dynamics_group_id / vehicle_rider_parameter_set_id / road_condition_group_id (five independent episodes share one synthetic parameter and road-condition group); speed, steering and fault injection vary per episode. This is synthetic group holdout, not physical vehicle/rider OOD."
   fractions: "TBD — freeze before generation"
   test_set_sealed: true
   frame_random_split_as_primary: false
