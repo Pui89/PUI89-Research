@@ -30,7 +30,7 @@ from pui89_core.topic_generators import (  # noqa: E402
 )
 from pui89_core.synthetic_semantics import validate_semantic_records  # noqa: E402
 
-PIPELINE_VERSION = "1.0.0"
+PIPELINE_VERSION = "1.1.0"
 SPLIT_POLICY = "scenario_group_id_hash_60_15_25_v4"
 
 
@@ -43,7 +43,7 @@ def _group_split_map(topic: str, rows: list[dict[str, Any]]) -> dict[str, str]:
     for group_id in group_ids[3:]:
         digest = hashlib.sha256(f"{topic}:{group_id}".encode("utf-8")).hexdigest()
         bucket = int(digest[:8], 16) % 100
-        assigned[group_id] = "train" if bucket < 70 else "validation" if bucket < 85 else "test"
+        assigned[group_id] = "train" if bucket < 60 else "validation" if bucket < 75 else "test"
     return assigned
 
 
