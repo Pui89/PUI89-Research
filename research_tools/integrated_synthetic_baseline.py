@@ -7,6 +7,7 @@ requires an explicit SYNTHETIC_ONLY acknowledgement.
 """
 from __future__ import annotations
 import argparse, hashlib, json, math, time
+from research_tools.statistical_evaluation import bootstrap_mean_ci, confusion_matrix
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -181,6 +182,23 @@ def _score_topic(rows, topic):
                                  "precision": round(precision, 6),
                                  "recall": round(recall, 6), "f1": round(f1, 6)}
         f1_values.append(f1)
+    # Group/episode-level uncertainty: never bootstrap correlated rows as if independent.
+    test_group_rows = defaultdict(list)
+    for row, actual, predicted in zip(test_rows, y_test, predictions):
+        test_group_rows[str(row["sequence_id"])].append((actual, predicted))
+    group_accuracy = [
+        sum(actual == predicted for actual, predicted in members) / len(members)
+        for members in test_group_rows.values()
+    ]
+    group_majority_delta = []
+    majority_label = max(classes, key=lambda label: sum(value == label for value in y_train))
+    for members in test_group_rows.values():
+        group_majority_delta.append(
+            sum(actual == predicted for actual, predicted in members) / len(members)
+            - sum(actual == majority_label for actual, _ in members) / len(members)
+        )
+    ci = bootstrap_mean_ci(group_accuracy, seed=8901, replicates=5000) if len(group_accuracy) >= 2 else None
+    effect_ci = bootstrap_mean_ci(group_majority_delta, seed=8902, replicates=5000) if len(group_majority_delta) >= 2 else None
     raw_feature_keys = set().union(*(_flatten(row.get("inputs", {})).keys() for row in rows))
     return {
         "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
@@ -195,6 +213,22 @@ def _score_topic(rows, topic):
         "accuracy": round(correct / len(test), 6),
         "macro_f1": round(sum(f1_values) / len(f1_values), 6) if f1_values else 0.0,
         "per_class": per_class,
+        "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
+        "group_level_statistics": {
+            "group_key": "sequence_id",
+            "test_group_count": len(test_group_rows),
+            "row_count": len(test_rows),
+            "accuracy_mean": round(sum(group_accuracy) / len(group_accuracy), 6) if group_accuracy else None,
+            "accuracy_95pct_bootstrap_ci": ci,
+            "paired_group_accuracy_difference_vs_majority_baseline": effect_ci,
+            "majority_class_baseline": str(majority_label),
+            "independence_assumption": "sequence_id must identify independent episodes; verify semantic independence before inferential claims",
+            "warning": "If sequence_id values are singleton or not independently sampled, confidence intervals are descriptive only."
+        },
+        "calibration": {
+            "status": "NOT_COMPUTED",
+            "reason": "Nearest-centroid distances are not calibrated probabilities; calibration requires a held-out validation-only temperature fit and separate test evaluation."
+        },
         "unseen_test_labels": sorted({str(label) for label in y_test if label not in classes}),
     }
 
