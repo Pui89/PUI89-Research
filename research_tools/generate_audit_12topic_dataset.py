@@ -31,7 +31,7 @@ from pui89_core.topic_generators import (  # noqa: E402
 from pui89_core.synthetic_semantics import validate_semantic_records  # noqa: E402
 
 PIPELINE_VERSION = "1.0.0"
-SPLIT_POLICY = "scenario_group_id_hash_65_15_20_v3"
+SPLIT_POLICY = "scenario_group_id_hash_60_15_25_v4"
 
 
 def _group_split_map(topic: str, rows: list[dict[str, Any]]) -> dict[str, str]:
