@@ -90,16 +90,49 @@ def split_name(group_id: str, seed: int) -> str:
     return "train" if bucket < 70 else ("validation" if bucket < 85 else "test")
 
 
+def grouping_key_for(row: dict[str, Any]) -> tuple[str, str]:
+    """Return the strongest declared synthetic OOD group available for a topic."""
+    for field in ("room_layout_group_id", "thermal_group_id", "dynamics_group_id",
+                  "site_device_group_id", "episode_id", "scene_id"):
+        if row.get(field):
+            return field, str(row[field])
+    return "record_id", str(row["record_id"])
+
+
 def assign_group_splits(rows: list[dict[str, Any]], seed: int) -> dict[str, str]:
-    """Assign every record in a sequence/session group to exactly one split."""
+    """Assign every record sharing the strongest declared group to one split."""
     group_splits: dict[str, str] = {}
     record_splits: dict[str, str] = {}
     for row in rows:
-        record_id = str(row["record_id"])
-        group_id = str(row.get("site_device_group_id") or row.get("episode_id") or row.get("scene_id") or record_id)
+        _, group_id = grouping_key_for(row)
         group_splits.setdefault(group_id, split_name(group_id, seed))
-        record_splits[record_id] = group_splits[group_id]
+        record_splits[str(row["record_id"])] = group_splits[group_id]
     return record_splits
+
+
+def build_group_split_audit(rows: list[dict[str, Any]], seed: int) -> dict[str, Any]:
+    split = assign_group_splits(rows, seed)
+    groups: dict[str, str] = {}
+    split_records = Counter()
+    split_groups = Counter()
+    for row in rows:
+        field, group_id = grouping_key_for(row)
+        name = split[str(row["record_id"])]
+        if group_id in groups and groups[group_id] != name:
+            return {"status": "FAIL_GROUP_LEAKAGE", "grouping_field": field}
+        groups[group_id] = name
+        split_records[name] += 1
+    for name in groups.values():
+        split_groups[name] += 1
+    return {
+        "status": "PASS_SYNTHETIC_GROUP_DISJOINT",
+        "grouping_field": grouping_key_for(rows[0])[0] if rows else "none",
+        "unique_groups": len(groups),
+        "groups_by_split": dict(split_groups),
+        "records_by_split": dict(split_records),
+        "group_disjoint": True,
+        "physical_or_external_ood_established": False,
+    }
 
 def fit_encoder(train_rows: list[dict[str, Any]]) -> tuple[list[str], dict[str, Any]]:
     flattened = [flatten_inputs(row["inputs"]) for row in train_rows]
@@ -243,6 +276,8 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         result["training"] = {"status": "BLOCKED_VALIDATION_FAILURE"}
         return result
     if topic in BLOCKED_TRAINING:
+        labelled_for_audit = [r for r in rows if label_for(topic, r) is not None]
+        result["group_split_audit"] = build_group_split_audit(labelled_for_audit, args.seed)
         result["training"] = {"status": "BLOCKED_BY_RESEARCH_GATE", "reason": BLOCKED_TRAINING[topic]}
         return result
     if topic not in TRAINABLE:
@@ -254,9 +289,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
     train_rows = [r for r in labelled if split[r["record_id"]] == "train"]
     val_rows = [r for r in labelled if split[r["record_id"]] == "validation"]
     test_rows = [r for r in labelled if split[r["record_id"]] == "test"]
-    train_groups = {str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in train_rows}
-    val_groups = {str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in val_rows}
-    test_groups = {str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in test_rows}
+    train_groups = {grouping_key_for(r)[1] for r in train_rows}
+    val_groups = {grouping_key_for(r)[1] for r in val_rows}
+    test_groups = {grouping_key_for(r)[1] for r in test_rows}
     if (train_groups & val_groups) or (train_groups & test_groups) or (val_groups & test_groups):
         result["training"] = {"status": "BLOCKED_GROUP_SPLIT_LEAKAGE"}
         return result
@@ -273,10 +308,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
         "validation": score(model, val_rows, topic),
         "test": score(model, test_rows, topic),
         "split_counts": {"train": len(train_rows), "validation": len(val_rows), "test": len(test_rows)},
-        "split_method": "sha256_episode_or_site_device_group_or_scene_70_15_15",
-        "grouping_unit": ("site_device_group_id" if all(r.get("site_device_group_id") for r in labelled) else
-                          "episode_id" if all(r.get("episode_id") for r in labelled) else "scene_id"),
-        "unique_group_count": len({str(r.get("site_device_group_id") or r.get("episode_id") or r.get("scene_id") or r["record_id"]) for r in labelled}),
+        "split_method": "sha256_topic_specific_hierarchical_group_70_15_15",
+        "grouping_unit": grouping_key_for(labelled[0])[0] if labelled else "none",
+        "unique_group_count": len({grouping_key_for(r)[1] for r in labelled}),
         "warning": ("H01 now has synthetic repeated episode_id and site_device_group_id groups with shared site/device confounders; the group split is synthetic only and does not establish independently sourced site/device OOD or physical validation." if topic == "H01" else "Other current generators still emit one independently sampled scene per record; unique scene splits prevent record overlap only and are not meaningful episode/site/device/route OOD, multi-frame sequence, distribution-shift, or independent physical validation."),
     }
     if topic == "C02":
