@@ -150,7 +150,11 @@ class FastTrackPortfolioTests(unittest.TestCase):
                 payload, metadata = build_topic_artifacts(topic, count=120, seed=8901)
                 self.assertEqual(hashlib.sha256(payload).hexdigest(), metadata["sha256_jsonl"])
                 self.assertEqual(metadata["record_count"], 120)
+                self.assertEqual(metadata["split_policy"], "scenario_group_id_hash_60_15_25_v4")
                 self.assertGreaterEqual(metadata["scenario_group_count"], 3)
+                test_group_ratio = metadata["split_group_counts"]["test"] / metadata["scenario_group_count"]
+                self.assertGreaterEqual(test_group_ratio, 0.18)
+                self.assertLessEqual(test_group_ratio, 0.32)
                 rows = [json.loads(line) for line in payload.decode("utf-8").splitlines()]
                 group_splits = {}
                 for row in rows:
