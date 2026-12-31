@@ -67,6 +67,12 @@ def run(dataset_dir, output, workers, authorized):
                 task = regression_evidence.get(task_name, {})
                 if task.get("ci_status") != "ESTIMABLE_CONDITIONALLY" or not task.get("metrics"):
                     missing.append(f"regression_evidence_incomplete:{task_name}")
+            if not result.get("ablation", {}).get("results"):
+                missing.append("feature_group_ablation_missing")
+            if result.get("negative_control", {}).get("status") != "PASS":
+                missing.append("negative_control_not_passed")
+            if len(result.get("robustness_and_shift", {}).get("results", {})) < 4:
+                missing.append("robustness_and_shift_tests_missing")
         if missing:
             blockers[topic] = missing
     metrics_gate = {
