@@ -182,6 +182,28 @@ class AllTopicRunnerTests(unittest.TestCase):
             else:
                 self.assertIsNone(trace)
 
+    def test_blocked_topics_receive_separate_exploratory_scores_without_gate_waiver(self):
+        import argparse
+        import tempfile
+        from pathlib import Path
+        from scripts.run_all_topics import run_topic
+
+        with tempfile.TemporaryDirectory() as tmp:
+            args = argparse.Namespace(count=600, seed=8901)
+            for topic in ("H01", "N02", "M02"):
+                with self.subTest(topic=topic):
+                    result = run_topic(topic, args, Path(tmp))
+                    self.assertEqual(result["training"]["status"], "BLOCKED_BY_RESEARCH_GATE")
+                    diagnostic = result["exploratory_holdout"]
+                    self.assertEqual(
+                        diagnostic["status"],
+                        "SCORED_SYNTHETIC_DIAGNOSTIC_NOT_RESEARCH_GATE_PASS",
+                    )
+                    self.assertTrue(diagnostic["group_disjoint"])
+                    self.assertFalse(diagnostic["model_exported"])
+                    self.assertGreaterEqual(diagnostic["test"]["test_known"], 30)
+                    self.assertGreaterEqual(len(diagnostic["test"]["labels"]), 2)
+
     def test_m02_has_shared_dynamics_groups_and_consistent_latent_parameters(self):
         from collections import Counter
         from pui89_core.topic_generators import generate_topic_records, validate_topic_records
