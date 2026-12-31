@@ -269,6 +269,54 @@ def evaluate_h01_count_proxy(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def evaluate_m02_scenario_controls(rows: list[dict[str, Any]], model: dict[str, Any]) -> dict[str, Any]:
+    """Evaluate predeclared M02 controls separately; never promotes the research gate."""
+    expected = {
+        "nominal_stable": "stable",
+        "road_disturbance_only": "stable",
+        "instability": "unstable",
+        "sensor_only_fault": "stable",
+        "sensor_dropout": "UNKNOWN",
+    }
+    counts: dict[str, Counter] = {name: Counter() for name in expected}
+    for row in rows:
+        audit = row.get("ground_truth", {}).get("simulator_latent_truth_audit_only", {})
+        mode = audit.get("scenario_mode")
+        if mode not in counts:
+            continue
+        gt = row.get("ground_truth", {})
+        if gt.get("status") != "KNOWN":
+            counts[mode]["unknown"] += 1
+            continue
+        truth = label_for("M02", row)
+        prediction = predict(model, row)
+        counts[mode]["known"] += 1
+        counts[mode]["correct"] += int(prediction == truth)
+        counts[mode]["false_unstable"] += int(truth == "stable" and prediction == "unstable")
+        counts[mode]["true_unstable"] += int(truth == "unstable" and prediction == "unstable")
+        counts[mode]["false_stable"] += int(truth == "unstable" and prediction == "stable")
+    by_mode = {}
+    for mode, count in counts.items():
+        known = count["known"]
+        row = {
+            "expected_truth": expected[mode],
+            "known": known,
+            "unknown_abstentions": count["unknown"],
+            "accuracy": count["correct"] / known if known else None,
+        }
+        if expected[mode] == "stable":
+            row["false_positive_rate"] = count["false_unstable"] / known if known else None
+        elif expected[mode] == "unstable":
+            row["sensitivity"] = count["true_unstable"] / known if known else None
+            row["false_negative_rate"] = count["false_stable"] / known if known else None
+        by_mode[mode] = row
+    return {
+        "status": "SYNTHETIC_CONTROL_DIAGNOSTICS_ONLY_NOT_RESEARCH_GATE_PASS",
+        "by_scenario_mode": by_mode,
+        "interpretation": "Mode-stratified synthetic control results; not an independent dynamics benchmark or physical validation.",
+    }
+
+
 def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, Any]:
     rows = generate_topic_records(topic, args.count, args.seed)
     structural = validate_topic_records(rows)
@@ -348,6 +396,9 @@ def run_topic(topic: str, args: argparse.Namespace, out_dir: Path) -> dict[str, 
                 "group_disjoint": diagnostic_disjoint,
             }
 
+        if topic == "M02":
+            diagnostic_test_all = [r for r in rows if diagnostic_split[str(r["record_id"])] == "test"]
+            result["m02_negative_control_diagnostics"] = evaluate_m02_scenario_controls(diagnostic_test_all, diagnostic_model)
         if topic == "H01":
             result["count_proxy_diagnostics"] = evaluate_h01_count_proxy(diagnostic_test)
         if topic == "N02":
