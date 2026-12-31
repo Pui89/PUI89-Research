@@ -527,7 +527,7 @@ def _centroid_predict(x_train, y_train, x_test, classes):
 
 
 def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
-                                    test_rows, full_predictions, classes):
+                                    train_rows, test_rows, full_predictions, classes):
     feature_groups = sorted({column.split(".", 1)[0].split("[", 1)[0] for column in columns})
     ablations = {}
     for group in feature_groups:
@@ -553,15 +553,21 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             ),
             "scenario_group_count": len(group_delta_means)
         }
+    if len(train_rows) != len(y_train):
+        raise ValueError("negative-control row/label alignment mismatch")
     permutation_accuracies = []
-    seed_material = "|".join(str(value) for value in y_train) + "|" + "|".join(columns)
-    permutation_root = int(hashlib.sha256(seed_material.encode("utf-8")).hexdigest()[:8], 16)
+    seed_material = "|".join(row["record_id"] for row in train_rows) + "|" + "|".join(columns)
     for replicate in range(20):
-        shuffled_labels = list(y_train)
-        permutation_seed = int(hashlib.sha256(
-            f"PUI89-NEGCTRL:{permutation_root}:{replicate}".encode("utf-8")
-        ).hexdigest()[:8], 16)
-        random.Random(permutation_seed).shuffle(shuffled_labels)
+        order = sorted(
+            range(len(train_rows)),
+            key=lambda index: hashlib.sha256(
+                f"PUI89-NEGCTRL:{seed_material}:{replicate}:{train_rows[index]['record_id']}".encode("utf-8")
+            ).digest()
+        )
+        source_labels = list(y_train)
+        shuffled_labels = [None] * len(y_train)
+        for rank, index in enumerate(order):
+            shuffled_labels[index] = source_labels[rank]
         negative_predictions = _centroid_predict(x_train, shuffled_labels, x_test, classes)
         permutation_accuracies.append(
             sum(actual == predicted for actual, predicted in zip(y_test, negative_predictions)) / len(y_test)
@@ -595,7 +601,7 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             "results": ablations
         },
         "negative_control": {
-            "method": "training_label_permutation_row_level",
+            "method": "cryptographic_record_id_ordered_training_label_permutation",
             "permutation_replicates": len(permutation_accuracies),
             "mean_accuracy": negative_mean,
             "p95_accuracy": negative_p95,
@@ -603,7 +609,7 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             "mean_maximum_allowed_accuracy": majority_accuracy + 0.10,
             "p95_maximum_allowed_accuracy": majority_accuracy + 0.20,
             "status": negative_status,
-            "seed_sequence": "SHA256(PUI89-NEGCTRL, training-label digest, replicate)"
+            "seed_sequence": "SHA256(PUI89-NEGCTRL, training record IDs, feature schema, replicate)"
         },
         "robustness_and_shift": {
             "method": "deterministic_standardized_feature_noise_and_global_shift",
@@ -1056,7 +1062,7 @@ def _score_topic(rows, topic):
         "source_separation_evidence": _score_s02_source_separation(rows) if topic == "S02" else None,
         "safety_evidence": _s01_safety_evidence(test_rows, y_test, predictions) if topic == "S01" else None,
         **_classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
-                                          test_rows, predictions, classes),
+                                          train_rows, test_rows, predictions, classes),
         "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
         "group_level_statistics": {
             "group_key": "scenario_group_id",
