@@ -102,8 +102,8 @@ class FastTrackGeneratorContracts(unittest.TestCase):
             site_device.setdefault(group, []).append(row)
         self.assertEqual(len(episodes), 240)
         self.assertTrue(all(len(group_rows) == 5 for group_rows in episodes.values()))
-        self.assertEqual(len(site_device), 24)
-        self.assertTrue(all(len(group_rows) == 50 for group_rows in site_device.values()))
+        self.assertEqual(len(site_device), 48)
+        self.assertTrue(all(len(group_rows) == 25 for group_rows in site_device.values()))
         for group_rows in site_device.values():
             audit = [r["ground_truth"]["simulator_latent_truth_audit_only"] for r in group_rows]
             self.assertEqual(len({x["motion_sensor_bias_audit_only"] for x in audit}), 1)
@@ -155,7 +155,7 @@ class FastTrackGeneratorContracts(unittest.TestCase):
             assignments.setdefault(group_id, set()).add(row["split"])
             self.assertEqual(row["sequence_id"], group_id)
         self.assertTrue(all(len(splits) == 1 for splits in assignments.values()))
-        self.assertEqual(len(assignments), 24)
+        self.assertEqual(len(assignments), 48)
 
     def test_m02_dynamic_stability_labels_have_both_classes(self):
         rows=generate_topic_records("M02",1200,20261230)
