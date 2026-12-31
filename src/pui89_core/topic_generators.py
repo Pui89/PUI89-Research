@@ -321,6 +321,12 @@ def _scenario(c,r,context=None):
             or max(abs(v) for v in latent_roll_rate)>1.25
             or friction_saturation_steps>=5)
   imu_roll,imu_roll_rate,imu_yaw,front,rear,contact=samples[-1]
+  # Episode-level summaries are computed from noisy sensor observations, not latent state.
+  imu_roll_abs_peak=max(abs(sample[0]) for sample in samples)
+  imu_roll_rate_abs_peak=max(abs(sample[1]) for sample in samples)
+  imu_yaw_rate_abs_peak=max(abs(sample[2]) for sample in samples)
+  imu_roll_rms=math.sqrt(sum(sample[0]*sample[0] for sample in samples)/len(samples))
+  imu_roll_rate_rms=math.sqrt(sum(sample[1]*sample[1] for sample in samples)/len(samples))
   wheel_valid=fault!="wheel_speed_dropout"; enough=wheel_valid
   sample_time=_r((steps-1)*dt,5)
   front_time=_r(sample_time+r.uniform(-.008,.008),5)
@@ -333,6 +339,11 @@ def _scenario(c,r,context=None):
     "front_wheel_sample_timestamp_s":front_time,"rear_wheel_sample_timestamp_s":rear_time,
     "steering_angle_rad":_r(steering,5),"vehicle_speed_mps":_r(speed,4),
     "surface_friction_estimate":_r(mu_est,4),"contact_load_n":_r(contact,3),
+    "imu_roll_abs_peak_rad":_r(imu_roll_abs_peak,5),
+    "imu_roll_rate_abs_peak_rad_s":_r(imu_roll_rate_abs_peak,5),
+    "imu_yaw_rate_abs_peak_rad_s":_r(imu_yaw_rate_abs_peak,5),
+    "imu_roll_rms_rad":_r(imu_roll_rms,5),
+    "imu_roll_rate_rms_rad_s":_r(imu_roll_rate_rms,5),
     "wheel_speed_valid":wheel_valid,"sample_period_s":dt,"episode_samples":steps},
    {"target":"two_wheel_stability_anomaly_under_sensor_faults",
     "value":{"stability_state":"unstable" if unstable else "stable",
