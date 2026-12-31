@@ -46,6 +46,7 @@ LABEL_PATHS = {
     "V01": ("hazard_state",),
     "V02": ("risk_state",),
     "M01": ("hazard_state",),
+    "M02": ("stability_state",),
 }
 # For H01 the label is the scalar GT value; the remaining paths address nested GT.
 TRAINABLE = {"C01", "C02", "S01", "S02", "H02", "N01", "V01", "V02", "M01"}
