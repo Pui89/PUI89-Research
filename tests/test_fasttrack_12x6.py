@@ -61,6 +61,9 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertGreater(result["classical_baseline_comparison"]["single_view_median_range_mean_position_error_m"],
                            result["position_error_m"]["mean"])
         self.assertEqual(result["calibration"]["status"], "VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY")
+        self.assertEqual(result["negative_control"]["status"], "PASS")
+        self.assertGreater(result["ablation"]["results"]["n_leave_one_view_evaluations"], 0)
+        self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 4)
 
     def test_s02_robot_anomaly_target_is_derived_from_deterministic_source_classes(self):
         rows = generate_topic_records("S02", count=300, seed=8901)
