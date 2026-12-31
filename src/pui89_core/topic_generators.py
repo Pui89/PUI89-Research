@@ -89,7 +89,7 @@ def _scenario(c,r):
   measured_orientation=orientation+r.gauss(0,5.0)
   accel=[_r(ax+r.gauss(0,.35),4),_r(ay+r.gauss(0,.35),4),_r(az+r.gauss(0,.45),4)]
   measured_omega=max(0.0,omega+r.gauss(0,.18))
-  measured_impulse=max(0.0,impulse+r.gauss(0,2.0))
+  measured_impulse=max(0.0,impulse+r.gauss(0,2.0)) if contact else max(0.0,min(6.0,r.gauss(0,2.0)))
   contact_valid=r.random()>.025; imu_valid=r.random()>.02
   measured_contact=(contact if contact_valid else bool(r.random()<.05))
   peak=(ax*ax+ay*ay+az*az)**.5+impulse/max(payload,1)
