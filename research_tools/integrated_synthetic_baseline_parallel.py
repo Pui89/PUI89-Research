@@ -79,6 +79,10 @@ def run(dataset_dir, output, workers, authorized):
                 missing.append("negative_control_not_passed")
             if len(result.get("robustness_and_shift", {}).get("results", {})) < 4:
                 missing.append("robustness_and_shift_tests_missing")
+            if topic == "S01":
+                safety = result.get("safety_evidence", {})
+                if safety.get("ci_status") != "ESTIMABLE_CONDITIONALLY" or safety.get("false_safe_rate") is None:
+                    missing.append("s01_false_safe_group_evidence_missing")
             if topic == "S02":
                 source = result.get("source_separation_evidence", {})
                 if source.get("status") != "COMPLETED_SYNTHETIC_PHYSICS_GUIDED_SOURCE_SEPARATION":
