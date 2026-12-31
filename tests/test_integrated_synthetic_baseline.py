@@ -43,11 +43,19 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
         "C01", "C02", "S01", "S02", "H01", "H02",
         "N01", "N02", "V01", "V02", "M01", "M02",
     }
-    for topic in report["topics"].values():
+    for topic_id, topic in report["topics"].items():
         assert topic["status"] in {
-            "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY", "NOT_EVALUABLE"
+            "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
+            "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY",
+            "NOT_EVALUABLE"
         }
-        if topic["status"] == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
+        if topic_id == "C02" and topic["status"] == "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY":
+            assert topic["position_error_m"]["mean"] >= 0
+            assert topic["group_level_statistics"]["group_key"] == "scenario_group_id"
+            assert topic["uncertainty_evaluation"]["status"] in {
+                "CALIBRATED_3D_COVERAGE", "NOT_ESTIMABLE"
+            }
+        elif topic["status"] == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
             assert 0 <= topic["accuracy"] <= 1
             assert 0 <= topic["macro_f1"] <= 1
             assert topic["confusion_matrix"]["n"] == topic["test_known_records"]
