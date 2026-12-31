@@ -279,6 +279,114 @@ def _c02_coverage(rows, scale):
     }
 
 
+def _c02_stress_evidence(test_rows, baseline_mean_error):
+    rng_groups = defaultdict(list)
+    for row in test_rows:
+        visible_ids = tuple(sorted(pixel["view_id"] for pixel in row["inputs"]["projected_pixels"]
+                                   if not pixel.get("occluded")))
+        rng_groups[visible_ids].append(row)
+    shuffled_source = {}
+    for visible_ids, group in rng_groups.items():
+        if len(group) > 1:
+            for index, row in enumerate(group):
+                shuffled_source[row["record_id"]] = group[(index + 1) % len(group)]["inputs"]["projected_pixels"]
+    negative_errors = []
+    leave_one_view_errors = []
+    noise_errors = {0.35: [], 0.7: []}
+    shifted_errors = []
+    for row in test_rows:
+        truth = [float(v) for v in row["ground_truth"]["value"]["center_camera_m"]]
+        inputs = row["inputs"]
+        base_ids = [pixel["view_id"] for pixel in inputs["projected_pixels"] if not pixel.get("occluded")]
+        if len(base_ids) >= 3:
+            for drop_id in base_ids:
+                reduced = dict(inputs)
+                reduced["projected_pixels"] = [
+                    dict(pixel, occluded=True) if pixel["view_id"] == drop_id else dict(pixel)
+                    for pixel in inputs["projected_pixels"]
+                ]
+                estimate = _triangulate_c02(reduced)
+                if estimate is not None:
+                    leave_one_view_errors.append(math.dist(estimate, truth))
+        for sigma in noise_errors:
+            rng = random.Random(int(hashlib.sha256(f"{row['record_id']}:{sigma}".encode()).hexdigest()[:8], 16))
+            perturbed = dict(inputs)
+            pixels = []
+            for pixel in inputs["projected_pixels"]:
+                item = dict(pixel)
+                if not item.get("occluded"):
+                    item["u_px"] += rng.gauss(0.0, sigma)
+                    item["v_px"] += rng.gauss(0.0, sigma)
+                pixels.append(item)
+            perturbed["projected_pixels"] = pixels
+            estimate = _triangulate_c02(perturbed)
+            if estimate is not None:
+                noise_errors[sigma].append(math.dist(estimate, truth))
+        shifted = dict(inputs)
+        shifted["projected_pixels"] = [
+            dict(pixel, u_px=float(pixel["u_px"]) + 1.0, v_px=float(pixel["v_px"]) - 1.0)
+            if not pixel.get("occluded") else dict(pixel)
+            for pixel in inputs["projected_pixels"]
+        ]
+        estimate = _triangulate_c02(shifted)
+        if estimate is not None:
+            shifted_errors.append(math.dist(estimate, truth))
+        source_pixels = shuffled_source.get(row["record_id"])
+        if source_pixels is not None:
+            shuffled = dict(inputs)
+            source_by_view = {pixel["view_id"]: pixel for pixel in source_pixels if not pixel.get("occluded")}
+            shuffled["projected_pixels"] = [
+                dict(pixel, u_px=source_by_view[pixel["view_id"]]["u_px"],
+                     v_px=source_by_view[pixel["view_id"]]["v_px"])
+                if not pixel.get("occluded") and pixel["view_id"] in source_by_view else dict(pixel)
+                for pixel in inputs["projected_pixels"]
+            ]
+            estimate = _triangulate_c02(shuffled)
+            if estimate is not None:
+                negative_errors.append(math.dist(estimate, truth))
+    mean_negative = sum(negative_errors) / len(negative_errors) if negative_errors else None
+    return {
+        "ablation": {
+            "method": "leave_one_camera_view_out",
+            "results": {
+                "mean_position_error_after_dropping_one_view_m": (
+                    sum(leave_one_view_errors) / len(leave_one_view_errors) if leave_one_view_errors else None
+                ),
+                "n_leave_one_view_evaluations": len(leave_one_view_errors)
+            }
+        },
+        "negative_control": {
+            "method": "cross_record_pixel_correspondence_permutation_within_matching_view_masks",
+            "mean_position_error_m": mean_negative,
+            "baseline_multiview_position_error_m": baseline_mean_error,
+            "n": len(negative_errors),
+            "status": "PASS" if mean_negative is not None and mean_negative > baseline_mean_error * 1.10 else "HOLD"
+        },
+        "robustness_and_shift": {
+            "method": "pixel_noise_and_systematic_projection_shift",
+            "results": {
+                "leave_one_camera_view_out": {
+                    "mean_position_error_m": sum(leave_one_view_errors) / len(leave_one_view_errors)
+                    if leave_one_view_errors else None
+                },
+                "pixel_noise_sigma_0_35": {
+                    "mean_position_error_m": sum(noise_errors[0.35]) / len(noise_errors[0.35])
+                    if noise_errors[0.35] else None
+                },
+                "pixel_noise_sigma_0_70": {
+                    "mean_position_error_m": sum(noise_errors[0.7]) / len(noise_errors[0.7])
+                    if noise_errors[0.7] else None
+                },
+                "systematic_pixel_shift_plus_minus_1": {
+                    "mean_position_error_m": sum(shifted_errors) / len(shifted_errors)
+                    if shifted_errors else None
+                }
+            },
+            "interpretation": "Synthetic projection perturbation stress only; not physical camera robustness."
+        }
+    }
+
+
 def _score_c02(rows):
     groups = defaultdict(set)
     for row in rows:
@@ -349,8 +457,10 @@ def _score_c02(rows):
     axis_mae = [sum(x["axis_errors_m"][i] for x in per_record) / len(per_record) for i in range(3)]
     sorted_errors = sorted(errors)
     p95 = sorted_errors[min(len(sorted_errors) - 1, math.ceil(.95 * len(sorted_errors)) - 1)]
+    c02_stress = _c02_stress_evidence(test, sum(errors) / len(errors))
     return {
         "status": "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY",
+        **c02_stress,
         "target_field": "ground_truth.value.center_camera_m",
         "algorithm": "calibrated_multiview_least_squares_triangulation",
         "train_known_records": len(train), "test_known_records": len(test),
