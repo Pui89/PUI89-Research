@@ -137,3 +137,46 @@
 - Journal quartile, APC and zero-fee status are a separate verification gate; no journal is recommended or declared Q1 by this ledger.
 
 **No Q1 acceptance, novelty clearance, exhaustive review, or full-text appraisal completion is claimed.**
+
+## Targeted full-text appraisal notes added in this pass
+
+The following notes are based on publisher full-text sections inspected on 2027-01-01. They are targeted appraisals, not a complete systematic review.
+
+### H01 — PIR occupancy review (Shokrollahi et al., 2024)
+
+- The review maps PIR occupancy monitoring approaches and discusses sensing modalities, feature extraction and ML approaches. It distinguishes occupancy detection, counting, identity, tracking and location as different task levels.
+- It reports that non-camera sensing can reduce privacy concerns, but the literature includes systems that infer more than binary presence. PUI89 must keep its target strictly at identity-free room/floor occupancy state.
+- **Design consequence:** test pets, curtains, background movement, thermal reflections, stationary occupants and room/layout shifts; report false occupancy and false absence separately. Do not inherit activity recognition or identity claims from adjacent PIR literature.
+
+### H02 — Sensor-failure detection in ambient assisted living (Elhady et al., 2020)
+
+- The paper uses sensor-sensor correlations and association rules, with an offline correlation extraction stage and online rule-fulfilment monitoring.
+- Its stated assumption is one sensor failure at a time. It evaluates precision, recall, F1 and ROC/AUC across six temporal test segments.
+- The paper discusses limitations of activity-labelled approaches, sensor-appliance assumptions and scalability of multiple classifiers.
+- **Design consequence:** H02 must test simultaneous/correlated sensor faults, contradictory hazard evidence, missing modalities, UNKNOWN/ABSTAIN and false-safe behaviour. It should distinguish *sensor health* from *hazard state*; do not claim novelty for sensor-failure detection alone.
+
+### M01 / V01 — Water-depth estimation from accelerometric signals (Riahi et al., 2022)
+
+- The full text reports an experimental vehicle setup and a relationship between filtered accelerometer-signal amplitude and measured water depth.
+- The reported test program covers three road surfaces and two vehicle speeds. The authors state that the fitted water-depth curve is speed-dependent and that further testing is needed to validate the curve and the relationship to road-surface properties.
+- The paper explains that surface texture alone does not fully explain measured water depth; porosity/void structure also matters.
+- **Design consequence:** this is close prior art for vehicle-derived water-depth estimation. M01/V01 novelty cannot be based on “estimating road water depth” alone. Differentiate the rider/vehicle viewpoint, sensor configuration, operating envelope, road/water geometry, uncertainty and false-safe analysis. Do not claim safe passage from a depth estimate.
+
+### M02 — Two-wheel roll-angle estimation (Chuang et al., 2022)
+
+- The full text describes a two-step measurement Kalman-filter estimator using IMU acceleration/angular velocity and a kinematic model. It reports real-time bicycle experiments in steady turns, double-lane changes and sine-wave turns.
+- The paper's contribution is roll-angle estimation accuracy; it is not a sensor-fault-aware instability anomaly detector.
+- **Design consequence:** M02 must separate roll/yaw state estimation from anomaly detection, test IMU bias, wheel-speed dropout, friction mismatch, roughness and false alarms. The simplified bicycle model is not a motorcycle safety model.
+
+### S01 — Vision plus terrain probing (Frontiers in Robotics and AI, 2022)
+
+- The full text describes a quadruped (AlienGo) with RGB-D point-cloud analysis and a two-degree-of-freedom probing arm. The probing stage estimates terrain collapsibility and updates a traversability map.
+- The authors describe physical probing with a force reference on hard ground and a strategy that probes semantically clustered questionable areas to reduce time.
+- **Design consequence:** traversability assessment using vision/probing is established prior art. PUI89 must identify its robot-specific limits, uncertainty, false-safe rate and sensor-only versus probing assumptions. A generic slope/roughness threshold is not a sufficient novelty claim.
+
+### S02 — Foot-ground contact-force sensing (Sensors, 2025)
+
+- The full text describes a wheel-legged robot tire/contact experiment using a PVDF sensor and a three-dimensional force sensor, with contact position and load controlled during measurements.
+- This supports contact-force sensing as established prior art, but does not by itself solve separation of gait, terrain excitation and robot-originated anomaly components.
+- **Design consequence:** S02 must show independent component-recovery metrics, component-wise error, contact-event ablation, sensor-fault negative controls and cross-terrain shifts. Because the current simulator uses declared synthetic signal templates, its recovery results remain synthetic-only and must not be presented as physical robot validation.
+
