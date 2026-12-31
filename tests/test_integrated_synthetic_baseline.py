@@ -50,6 +50,11 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
         if topic["status"] == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
             assert 0 <= topic["accuracy"] <= 1
             assert 0 <= topic["macro_f1"] <= 1
+            assert topic["confusion_matrix"]["n"] == topic["test_known_records"]
+            assert topic["group_level_statistics"]["group_key"] == "sequence_id"
+            assert topic["group_level_statistics"]["test_group_count"] >= 1
+            assert "accuracy_95pct_bootstrap_ci" in topic["group_level_statistics"]
+            assert topic["calibration"]["status"] == "NOT_COMPUTED"
 
 
 def test_baseline_rejects_tampered_dataset_hash(tmp_path):
