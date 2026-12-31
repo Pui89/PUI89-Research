@@ -210,12 +210,11 @@ def main(argv: list[str] | None = None) -> int:
         and screen_json is not None and screen_json.get("workstreams_screened") == 72
         and screen_json.get("training_started") is False
         and screen_json.get("dataset_download_started") is False
+        and screen_counts.get("ADAPTATION_REVIEW_REQUIRED") == 60
+        and sum(value for key, value in screen_counts.items() if key != "ADAPTATION_REVIEW_REQUIRED") == 12
         and (
             screen_manifest_found
-            or (
-                screen_counts.get("SCREENED_BLOCKED_MISSING_EVIDENCE") == 12
-                and screen_counts.get("ADAPTATION_REVIEW_REQUIRED") == 60
-            )
+            or screen_counts.get("SCREENED_BLOCKED_MISSING_EVIDENCE") == 12
         )
     )
     seed_pass = (
