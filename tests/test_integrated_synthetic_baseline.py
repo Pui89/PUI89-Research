@@ -68,7 +68,7 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
             }
             assert topic["classical_baseline_comparison"]["gaussian_naive_bayes"]["accuracy"] >= 0
             assert topic["negative_control"]["status"] in {"PASS", "HOLD"}
-            assert topic["negative_control"]["permutation_replicates"] == 10
+            assert topic["negative_control"]["permutation_replicates"] == 20
             assert len(topic["ablation"]["results"]) > 0
             assert len(topic["robustness_and_shift"]["results"]) == 4
             if topic_id in {"M01", "M02", "N01", "N02", "V01", "V02"}:
