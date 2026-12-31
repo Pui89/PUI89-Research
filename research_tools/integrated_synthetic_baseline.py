@@ -11,7 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research_tools.statistical_evaluation import bootstrap_mean_ci, calibration_metrics, confusion_matrix, per_class_metrics
+from research_tools.statistical_evaluation import bootstrap_mean_ci, calibration_metrics, confusion_matrix, per_class_metrics, regression_metrics
 
 TARGET_FIELDS = {
     "C01": None, "C02": "localization_valid", "S01": None,
@@ -406,6 +406,85 @@ def _score_c02(rows):
     }
 
 
+def _topic_regression_evidence(topic, test_rows):
+    """Sensor/physics-derived regression baselines against independent simulator references."""
+    tasks = defaultdict(lambda: {"truth": [], "prediction": [], "groups": []})
+    for row in test_rows:
+        inputs = row.get("inputs", {})
+        gt = row.get("ground_truth", {}).get("value")
+        if not isinstance(gt, dict):
+            continue
+        if topic == "N01" and isinstance(gt.get("impact_exposure_index"), (int, float)):
+            accel = inputs.get("imu_accel_xyz_mps2", [])
+            magnitude = math.sqrt(sum(float(x) ** 2 for x in accel if isinstance(x, (int, float))))
+            payload = max(float(inputs.get("payload_mass_kg") or 0.1), 0.1)
+            prediction = magnitude + float(inputs.get("contact_impulse_ns") or 0.0) / payload
+            name, truth = "impact_exposure_index", float(gt["impact_exposure_index"])
+        elif topic == "N02" and isinstance(gt.get("thermal_model_residual_c"), (int, float)):
+            telemetry = inputs.get("temperature_telemetry_c")
+            reference = inputs.get("healthy_reference_temperature_c")
+            if telemetry is None or reference is None:
+                continue
+            prediction = float(telemetry) - float(reference)
+            name, truth = "thermal_model_residual_c", float(gt["thermal_model_residual_c"])
+        elif topic == "M01" and isinstance(gt.get("scene_water_depth_mm"), (int, float)):
+            prediction = float(inputs["rider_view_water_depth_estimate_mm"])
+            name, truth = "scene_water_depth_mm", float(gt["scene_water_depth_mm"])
+        elif topic == "M02" and isinstance(gt.get("yaw_residual_rad_s"), (int, float)):
+            observed, reference = inputs.get("imu_yaw_rate_rad_s"), inputs.get("reference_yaw_rate_rad_s")
+            if observed is None or reference is None:
+                continue
+            prediction = abs(float(observed) - float(reference))
+            name, truth = "yaw_residual_rad_s", float(gt["yaw_residual_rad_s"])
+        elif topic == "V01":
+            if isinstance(gt.get("scene_water_depth_mm"), (int, float)):
+                tasks["scene_water_depth_mm"]["truth"].append(float(gt["scene_water_depth_mm"]))
+                tasks["scene_water_depth_mm"]["prediction"].append(float(inputs["water_depth_measurement_mm"]))
+                tasks["scene_water_depth_mm"]["groups"].append(row["scenario_group_id"])
+            if isinstance(gt.get("time_to_collision_s"), (int, float)):
+                speed = max(float(inputs["ego_speed_measurement_mps"]), 0.1)
+                tasks["time_to_collision_s"]["truth"].append(float(gt["time_to_collision_s"]))
+                tasks["time_to_collision_s"]["prediction"].append(float(inputs["hazard_distance_measurement_m"]) / speed)
+                tasks["time_to_collision_s"]["groups"].append(row["scenario_group_id"])
+            if isinstance(gt.get("scene_friction"), (int, float)):
+                tasks["scene_friction"]["truth"].append(float(gt["scene_friction"]))
+                tasks["scene_friction"]["prediction"].append(float(inputs["road_friction_estimate"]))
+                tasks["scene_friction"]["groups"].append(row["scenario_group_id"])
+            continue
+        elif topic == "V02" and isinstance(gt.get("latent_hazard_score"), (int, float)):
+            usable = [float(value) for name, value in inputs["normalized_hazard_estimates"].items()
+                      if inputs["modality_quality"][name] >= .5 and inputs["sensor_timestamp_age_s"][name] <= .2]
+            if len(usable) < 3:
+                continue
+            prediction = sum(usable) / len(usable)
+            name, truth = "latent_hazard_score", float(gt["latent_hazard_score"])
+        else:
+            continue
+        tasks[name]["truth"].append(truth)
+        tasks[name]["prediction"].append(prediction)
+        tasks[name]["groups"].append(row["scenario_group_id"])
+    evidence = {}
+    for name, values in tasks.items():
+        if not values["truth"]:
+            continue
+        group_errors = defaultdict(list)
+        for truth, prediction, group in zip(values["truth"], values["prediction"], values["groups"]):
+            group_errors[group].append(abs(prediction - truth))
+        group_mae = [sum(errors) / len(errors) for errors in group_errors.values()]
+        enough = len(group_mae) >= 20
+        evidence[name] = {
+            "method": "direct_sensor_or_physics_residual_baseline",
+            "metrics": regression_metrics(values["truth"], values["prediction"]),
+            "scenario_group_count": len(group_mae),
+            "mae_95pct_scenario_group_bootstrap_ci": (
+                bootstrap_mean_ci(group_mae, seed=8910, replicates=5000) if enough else None
+            ),
+            "ci_status": "ESTIMABLE_CONDITIONALLY" if enough else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
+            "interpretation": "Synthetic simulator reference only; not physical sensor accuracy or external validation."
+        }
+    return evidence
+
+
 def _score_topic(rows, topic):
     if topic == "C02":
         return _score_c02(rows)
@@ -565,6 +644,7 @@ def _score_topic(rows, topic):
         "accuracy": round(correct / len(test), 6),
         "macro_f1": round(sum(f1_values) / len(f1_values), 6) if f1_values else 0.0,
         "per_class": per_class,
+        "regression_evidence": _topic_regression_evidence(topic, test_rows),
         "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
         "group_level_statistics": {
             "group_key": "scenario_group_id",
@@ -598,36 +678,3 @@ def run(root: Path, output: Path, authorize: bool):
         "model": "standardized_nearest_centroid",
         "manifest_sha256": manifest_sha,
         "dataset_seed": manifest.get("seed"),
-        "dataset_record_count": manifest.get("total_records"),
-        "topic_count": len(results), "topics": results,
-        "limitations": [
-            "Classical ML only; no deep-learning weights or model checkpoint.",
-            "Simulator/latent/true-state feature fields are excluded from model inputs.",
-            "UNKNOWN ground truth remains UNKNOWN and is excluded from supervised scoring; coverage is reported.",
-            "Scores measure agreement with synthetic generator rules, not real-world accuracy or simulator fidelity.",
-            "No physical validation, safety evidence, novelty clearance or Q1 readiness is established.",
-        ],
-        "duration_seconds": round(time.perf_counter() - started, 6),
-    }
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return report
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset-dir", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=Path("reports/benchmarks/pui89_integrated_12topic_baseline.json"))
-    parser.add_argument("--authorize-synthetic-baseline", action="store_true",
-                        help="acknowledge classical model fitting on SYNTHETIC_ONLY data")
-    args = parser.parse_args()
-    try:
-        report = run(args.dataset_dir, args.output, args.authorize_synthetic_baseline)
-    except (OSError, ValueError, KeyError, json.JSONDecodeError, PermissionError) as exc:
-        print(json.dumps({"status": "HOLD", "error": str(exc), "training_authorized": False}, ensure_ascii=False))
-        return 2
-    print(json.dumps({"status": report["status"], "topic_count": report["topic_count"],
-                      "output": str(args.output), "evidence_class": report["evidence_class"]}, indent=2))
-    return 0
-
-if __name__ == "__main__":
-    raise SystemExit(main())
