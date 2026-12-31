@@ -161,10 +161,10 @@ def _gaussian_nb_predict(x_train, y_train, x_test, classes):
 def _score_topic(rows, topic):
     groups = defaultdict(set)
     for row in rows:
-        sequence, split = row.get("sequence_id"), row.get("split")
-        if not isinstance(sequence, str) or split not in ("train", "validation", "test"):
-            raise ValueError(f"{topic}: missing sequence_id or invalid split")
-        groups[sequence].add(split)
+        group_id, split = row.get("scenario_group_id"), row.get("split")
+        if not isinstance(group_id, str) or not group_id.startswith(f"{topic}-scenario-") or split not in ("train", "validation", "test"):
+            raise ValueError(f"{topic}: missing scenario_group_id or invalid split")
+        groups[group_id].add(split)
     if any(len(splits) != 1 for splits in groups.values()):
         raise ValueError(f"{topic}: sequence-group split leakage")
     known = [(row, _label(row, topic)) for row in rows]
@@ -212,7 +212,7 @@ def _score_topic(rows, topic):
         f1_values.append(f1)
     test_group_rows = defaultdict(list)
     for row, actual, predicted in zip(test_rows, y_test, predictions):
-        test_group_rows[str(row["sequence_id"])].append((actual, predicted))
+        test_group_rows[str(row["scenario_group_id"])].append((actual, predicted))
     group_accuracy = [sum(actual == predicted for actual, predicted in members) / len(members)
                       for members in test_group_rows.values()]
     majority_label = max(classes, key=lambda label: sum(value == label for value in y_train))
@@ -226,9 +226,10 @@ def _score_topic(rows, topic):
         group_nb_delta.append(
             sum(actual == predicted for actual, predicted in nb_members) / len(nb_members)
             - sum(actual == predicted for actual, predicted in members) / len(members))
-    ci = bootstrap_mean_ci(group_accuracy, seed=8901, replicates=5000) if len(group_accuracy) >= 2 else None
-    effect_ci = bootstrap_mean_ci(group_majority_delta, seed=8902, replicates=5000) if len(group_majority_delta) >= 2 else None
-    nb_effect_ci = bootstrap_mean_ci(group_nb_delta, seed=8903, replicates=5000) if len(group_nb_delta) >= 2 else None
+    enough_groups = len(test_group_rows) >= 20
+    ci = bootstrap_mean_ci(group_accuracy, seed=8901, replicates=5000) if enough_groups else None
+    effect_ci = bootstrap_mean_ci(group_majority_delta, seed=8902, replicates=5000) if enough_groups else None
+    nb_effect_ci = bootstrap_mean_ci(group_nb_delta, seed=8903, replicates=5000) if enough_groups else None
     raw_feature_keys = set().union(*(_flatten(row.get("inputs", {})).keys() for row in rows))
     return {
         "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
@@ -257,13 +258,15 @@ def _score_topic(rows, topic):
         "per_class": per_class,
         "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
         "group_level_statistics": {
-            "group_key": "sequence_id",
+            "group_key": "scenario_group_id",
             "test_group_count": len(test_group_rows),
             "row_count": len(test_rows),
             "accuracy_mean": round(sum(group_accuracy) / len(group_accuracy), 6) if group_accuracy else None,
             "accuracy_95pct_bootstrap_ci": ci,
-            "independence_assumption": "sequence_id must identify independent episodes; verify semantic independence before inferential claims",
-            "warning": "If sequence_id values are singleton or not independently sampled, confidence intervals are descriptive only."
+            "ci_status": "ESTIMABLE_CONDITIONALLY" if enough_groups else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
+            "minimum_groups_for_ci": 20,
+            "independence_assumption": "scenario_group_id encodes a held-out combination of simulator condition factors; groups must be interpreted as independent simulated condition units, not physical-world samples",
+            "warning": "Intervals are conditional synthetic-simulator uncertainty only; they do not establish real-world or physical generalization."
         },
         "calibration": {
             "status": "NOT_COMPUTED",
