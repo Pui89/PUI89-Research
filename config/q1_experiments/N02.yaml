@@ -66,7 +66,7 @@ baselines:
   - name: "CUSUM residual detector (allowance 0.10 C)"
     status: "IMPLEMENTED_SYNTHETIC_TRAIN_VALIDATION_CALIBRATED_DIAGNOSTIC_ONLY"
   - name: "Rule-based fan/load policy (12 predeclared candidates; <=2% delivered-work-loss constraint; train/validation tuning only)"
-    status: "SIMULATED_PAIRED_SYNTHETIC_COUNTERFACTUAL_ONLY_NOT_YET_VERIFIED_ON_CURRENT_REVISION"
+    status: "VERIFIED_RUN_167_SYNTHETIC_TRAIN_VALIDATION_TUNING_AND_HELD_OUT_COUNTERFACTUAL_ONLY_NOT_HARDWARE_VALIDATION"
 evaluation:
   metrics:
     - "Fault macro-F1/PR-AUC"
