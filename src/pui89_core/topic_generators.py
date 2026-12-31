@@ -213,10 +213,10 @@ def _scenario_group_id(topic, inputs, ground_truth):
   parts=[mask,str(inputs["visible_views"]),_qbin(_mean_numeric([p["u_px"] for p in pixels]),0,1280,4),
          _qbin(value.get("range_m"),4,12,4)]
  elif topic=="H01":
-  parts=[_qbin(inputs["background_motion_index"],0,1,2),
-         _qbin(inputs["thermal_reflection_index"],0,1,2),
-         _qbin(inputs["pet_motion_index"],0,1,2),
-         _qbin(inputs["curtain_motion_index"],0,1,2),
+  parts=[_qbin(inputs["background_motion_index"],0,1,3),
+         _qbin(inputs["thermal_reflection_index"],0,1,3),
+         _qbin(inputs["pet_motion_index"],0,1,3),
+         _qbin(inputs["curtain_motion_index"],0,1,3),
          _qbin(inputs["motion_energy_index"],0,1,2),
          _qbin(inputs["thermal_presence_index"],0,1,2),
          str(int(inputs["door_event"])),str(int(inputs["sensitive_action_visible"]))]
@@ -224,8 +224,8 @@ def _scenario_group_id(topic, inputs, ground_truth):
   faults=inputs["sensor_fault"]
   parts=["".join("1" if faults[k] else "0" for k in sorted(faults)),
          str(inputs["usable_sensor_count"]),
-         str(sum(bool(v) for v in inputs["observed_hazard_flags"].values())),
-         _qbin(max(inputs["sensor_age_ms"].values()),0,1800,4)]
+         _qbin(max(inputs["sensor_age_ms"].values()),0,1800,6),
+         _qbin(_mean_numeric(list(inputs["sensor_quality"].values())),0,1,4)]
  elif topic=="M01":
   parts=[_qbin(inputs["rider_view_water_depth_estimate_mm"],0,450,4),
          _qbin(inputs["water_current_estimate_mps"],0,2,4),
