@@ -23,16 +23,26 @@ data:
     rule_revision: "TBD"
     human_annotation: false
     manual_correction: false
+    manual_label_correction: false
     pseudo_labels: false
     ai_prediction_as_ground_truth: false
+    ai_predictions_as_ground_truth: false
     unknown_policy: "UNKNOWN when unobservable or rule preconditions fail"
   rights_status: "NOT_YET_VERIFIED"
+  synthetic_results_are_physical_evidence: false
+  commercial_use_and_ai_training:
+    status: "NOT_YET_VERIFIED"
+    authorization: "NOT_GRANTED"
+  provenance_and_sha256:
+    status: "NOT_YET_VERIFIED"
+    required_before_admission: true
 split:
   strategy: "GROUP_DISJOINT"
   group_key: "vehicle/rider parameter set × road condition × speed/curvature episode × injected-fault seed"
   fractions: "TBD — freeze before generation"
   test_set_sealed: true
   frame_random_split_as_primary: false
+  random_frame_split_as_primary: false
 model:
   family: "TBD after baseline screening"
   checkpoint: "None approved"
