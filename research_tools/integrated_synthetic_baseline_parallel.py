@@ -25,9 +25,37 @@ def run(dataset_dir, output, workers, authorized):
             topic, result = future.result()
             results[topic] = result
     results = {topic: results[topic] for topic in sorted(results)}
+    blockers = {}
+    for topic, result in results.items():
+        missing = []
+        if result.get("status") != "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
+            missing.append("topic_not_evaluable")
+        stats = result.get("group_level_statistics", {})
+        if stats.get("ci_status") != "ESTIMABLE_CONDITIONALLY":
+            missing.append("fewer_than_20_known_test_scenario_groups")
+        if not stats.get("accuracy_95pct_bootstrap_ci") or not stats.get("macro_f1_95pct_bootstrap_ci"):
+            missing.append("group_bootstrap_confidence_intervals_missing")
+        if result.get("calibration", {}).get("status") != "TEMPERATURE_SCALED_ON_VALIDATION":
+            missing.append("validation_fitted_calibration_missing")
+        if not result.get("confusion_matrix") or not result.get("per_class"):
+            missing.append("per_class_or_confusion_evidence_missing")
+        if not result.get("classical_baseline_comparison", {}).get("gaussian_naive_bayes"):
+            missing.append("classical_baseline_comparison_missing")
+        if missing:
+            blockers[topic] = missing
+    metrics_gate = {
+        "status": "PASS_SYNTHETIC_METRICS_COMPLETE" if not blockers else "HOLD_SYNTHETIC_METRICS_INCOMPLETE",
+        "topics_expected": len(EXPECTED_TOPICS),
+        "topics_evaluated": sum(r.get("status") == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY" for r in results.values()),
+        "topics_with_complete_metrics": len(results) - len(blockers),
+        "minimum_known_test_scenario_groups": 20,
+        "blockers_by_topic": blockers,
+        "scope": "Synthetic simulator evaluation only; not external validation, novelty clearance, or Q1 readiness."
+    }
     report = {
         "schema_version": "1.0", "created_utc": datetime.now(timezone.utc).isoformat(),
-        "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
+        "status": metrics_gate["status"],
+        "scientific_metrics_gate": metrics_gate,
         "evidence_class": "SYNTHETIC_ONLY", "physical_validated": False,
         "model": "standardized_nearest_centroid", "execution": "parallel_per_topic",
         "workers": min(workers, len(EXPECTED_TOPICS)), "manifest_sha256": manifest_sha,
@@ -35,6 +63,7 @@ def run(dataset_dir, output, workers, authorized):
         "topic_count": len(results), "topics": results,
         "limitations": [
             "Classical ML only; no deep-learning weights or checkpoint.",
+            "A complete synthetic metrics gate does not establish novelty, external validation, ablation, robustness, OOD or negative-control completion.",
             "Synthetic-label agreement is not real-world accuracy or simulator-fidelity evidence.",
             "UNKNOWN labels remain excluded from supervised scoring and coverage is reported.",
             "No physical validation, safety evidence, novelty clearance or Q1 readiness."],
@@ -61,7 +90,7 @@ def main():
     print(json.dumps({"status": r["status"], "topic_count": r["topic_count"],
         "workers": r["workers"], "output": str(a.output),
         "evidence_class": r["evidence_class"]}, indent=2))
-    return 0
+    return 0 if r["scientific_metrics_gate"]["status"] == "PASS_SYNTHETIC_METRICS_COMPLETE" else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())
