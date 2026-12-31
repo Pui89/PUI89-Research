@@ -273,7 +273,7 @@ def _scenario(c,r,context=None):
   mu=float(context.get("surface_friction",r.uniform(.25,.95)))
   # Keep operating speed and steering distributions identical across control modes.
   # Only the injected road excitation or sensor-integrity condition changes.
-  speed=r.uniform(2.0,5.0); steering=r.uniform(-.035,.035)
+  speed=r.uniform(2.0,5.0); steering=r.uniform(-.005,.005)
   if scenario_mode=="nominal_stable":
    disturbance_scale=.05; fault="none"
   elif scenario_mode=="road_disturbance_only":
