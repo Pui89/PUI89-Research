@@ -301,6 +301,23 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                         "speed_mps","surface_friction","steering_angle_rad"):
                 if not isinstance(audit.get(key),(int,float)):
                     errors.append("M02_latent_physics_audit_missing")
+        audit=gt.get("simulator_latent_truth_audit_only",{})
+        scenario=audit.get("scenario_mode")
+        if scenario not in {"nominal_stable","road_disturbance_only","instability","sensor_only_fault","sensor_dropout","randomized_exploratory"}:
+            errors.append("M02_negative_control_scenario_missing_or_invalid")
+        if scenario=="sensor_dropout" and gt["status"]!="UNKNOWN":
+            errors.append("M02_sensor_dropout_must_abstain")
+        if scenario=="road_disturbance_only" and gt["status"]=="KNOWN":
+            value=gt.get("value") or {}
+            if value.get("stability_state")!="stable" or value.get("fault_injected")!="none":
+                errors.append("M02_road_disturbance_negative_control_failed")
+        if scenario=="sensor_only_fault" and gt["status"]=="KNOWN":
+            value=gt.get("value") or {}
+            if value.get("stability_state")!="stable" or value.get("fault_injected")!="imu_bias":
+                errors.append("M02_sensor_only_negative_control_failed")
+        if scenario=="instability" and gt["status"]=="KNOWN":
+            if (gt.get("value") or {}).get("stability_state")!="unstable":
+                errors.append("M02_instability_positive_control_failed")
     return errors
 
 def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
