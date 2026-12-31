@@ -103,3 +103,29 @@ def paired_accuracy_difference_ci(y_true: Sequence[str], pred_a: Sequence[str], 
                 "accuracy_a": sum(a == y for y, a in zip(y_true, pred_a)) / len(y_true),
                 "accuracy_b": sum(b == y for y, b in zip(y_true, pred_b)) / len(y_true)})
     return out
+
+def regression_metrics(y_true: Sequence[float], y_pred: Sequence[float]) -> dict:
+    """Deterministic regression diagnostics; callers must keep independent groups separate."""
+    if not y_true or len(y_true) != len(y_pred):
+        raise ValueError("equal non-empty regression arrays required")
+    actual = [float(v) for v in y_true]
+    predicted = [float(v) for v in y_pred]
+    if any(not math.isfinite(v) for v in actual + predicted):
+        raise ValueError("regression values must be finite")
+    errors = [p - a for a, p in zip(actual, predicted)]
+    absolute = sorted(abs(v) for v in errors)
+    mse = sum(v * v for v in errors) / len(errors)
+    mean_actual = sum(actual) / len(actual)
+    total = sum((v - mean_actual) ** 2 for v in actual)
+    residual = sum(v * v for v in errors)
+    r2 = 1.0 - residual / total if total > 0 else None
+    p95 = absolute[min(len(absolute) - 1, math.ceil(0.95 * len(absolute)) - 1)]
+    return {
+        "n": len(actual),
+        "mae": sum(absolute) / len(absolute),
+        "rmse": math.sqrt(mse),
+        "mean_error_bias": sum(errors) / len(errors),
+        "median_absolute_error": absolute[len(absolute) // 2],
+        "p95_absolute_error": p95,
+        "r2": r2,
+    }
