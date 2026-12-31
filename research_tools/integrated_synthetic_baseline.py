@@ -554,9 +554,14 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             "scenario_group_count": len(group_delta_means)
         }
     permutation_accuracies = []
-    for replicate in range(10):
+    seed_material = "|".join(str(value) for value in y_train) + "|" + "|".join(columns)
+    permutation_root = int(hashlib.sha256(seed_material.encode("utf-8")).hexdigest()[:8], 16)
+    for replicate in range(20):
         shuffled_labels = list(y_train)
-        random.Random(8912 + replicate * 7919).shuffle(shuffled_labels)
+        permutation_seed = int(hashlib.sha256(
+            f"PUI89-NEGCTRL:{permutation_root}:{replicate}".encode("utf-8")
+        ).hexdigest()[:8], 16)
+        random.Random(permutation_seed).shuffle(shuffled_labels)
         negative_predictions = _centroid_predict(x_train, shuffled_labels, x_test, classes)
         permutation_accuracies.append(
             sum(actual == predicted for actual, predicted in zip(y_test, negative_predictions)) / len(y_test)
@@ -598,7 +603,7 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             "mean_maximum_allowed_accuracy": majority_accuracy + 0.10,
             "p95_maximum_allowed_accuracy": majority_accuracy + 0.20,
             "status": negative_status,
-            "seed_sequence": "8912 + replicate * 7919"
+            "seed_sequence": "SHA256(PUI89-NEGCTRL, training-label digest, replicate)"
         },
         "robustness_and_shift": {
             "method": "deterministic_standardized_feature_noise_and_global_shift",
