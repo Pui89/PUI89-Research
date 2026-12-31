@@ -804,9 +804,9 @@ def _score_s02_source_separation(rows):
         }
         group_ci[name] = bootstrap_mean_ci(group_means, seed=8920 + len(group_means), replicates=3000)             if len(group_means) >= 20 else None
     robot_presence = per_class_metrics(robot_truth, robot_pred, labels=["absent", "present"]) if robot_truth else {}
-    full_terrain_mae = metrics["terrain"]["mae_mps2"]
+    full_terrain_mae = metrics["terrain"]["mean_episode_rmse_mps2"]
     zero_terrain_mae = sum(no_contact_terrain_errors) / max(1, len(no_contact_terrain_errors))
-    full_robot_mae = metrics["robot"]["mae_mps2"]
+    full_robot_mae = metrics["robot"]["mean_episode_rmse_mps2"]
     zero_robot_mae = sum(no_robot_errors) / max(1, len(no_robot_errors))
     negative_control_status = "PASS" if (
         zero_terrain_mae > full_terrain_mae * 1.10 and zero_robot_mae > full_robot_mae * 1.10
