@@ -297,3 +297,56 @@ This section supersedes earlier statements in sections 13–14 where those state
 - The artifact pipeline's missing-`sequence_id` defect is fixed in source and covered by new tests, but the fix remains unexecuted on GitHub Actions.
 - M02 remains uncalibrated and independently unreviewed; physical validation is NOT DONE.
 - Novelty/legal clearance is NOT ESTABLISHED; Q1 submission readiness remains **HOLD**.
+
+
+
+## 17. Run #99 — verified latest branch HEAD and Full Fast Track execution — 31 December 2026
+
+### Exact execution identity
+- PR #446 branch: `gpt/parallel-12topic-runner-20261230`
+- Exact checked-out HEAD: `6bfa82c812a71f10be74fa06992e9ea597104f8b`
+- GitHub Actions Run #99: https://github.com/Pui89/PUI89-Research/actions/runs/52973535845
+- Run ID: `52973535845`; job ID: `164015077983`
+- Workflow conclusion: **SUCCESS**. The job log confirms checkout of the exact HEAD above and successful completion of all configured steps.
+
+### Automated checks
+- Canonical 12-topic experiment configuration validation: completed.
+- 12 research dossier validation: completed.
+- Canonical portfolio alignment tests: **4/4 PASS**.
+- All-topic runner tests: **18/18 PASS**.
+- Five-seed orchestrator tests: **7/7 PASS**.
+- Fast-track generator/ground-truth/artifact contract tests: **11/11 PASS**.
+- The CLI-import discovery step reported **0 tests**, so it is not counted as substantive test coverage.
+- Total substantive unit tests reported in these four suites: **40/40 PASS**. Structural/configuration validators also completed successfully.
+
+### Full Fast Track result — execution boundary must remain explicit
+- Workstreams planned: **72**.
+- Workstreams screened: **72**.
+- Workstreams executed: **0**.
+- The 72-workstream stage is a manifest plan/screen only. It did not execute rights, provenance, privacy, physical-GT, product-adaptation, or external verification work.
+- Twelve-topic synthetic generation and audit: **PASS_SYNTHETIC_DATA_AND_AUDIT_ONLY**.
+- Five-seed portfolio: 12 topics × 1,200 records × 5 seeds = **72,000 synthetic records**.
+- Portfolio artifact integrity: **PASS**.
+- Per-seed experiment gate: **9/12 exploratory synthetic PASS; 3/12 BLOCKED**.
+
+### Five-seed topic disposition
+- **Exploratory synthetic PASS (9):** C01, C02, H02, M01, N01, S01, S02, V01, V02.
+- **BLOCKED (3):** H01, M02, N02. For all five seeds, these topics have `experiment_status=BLOCKED`, `holdout_gate=NOT_RUN`, and `test_status=NOT_RUN`.
+- The nine passes are limited to the declared synthetic pipeline. They do not establish physical performance, safety, novelty, publication acceptance, or product readiness.
+
+### Immutable evidence artifacts
+- 72-workstream plan/screen + 12-topic synthetic pipeline artifact ID: `18332898025`; size 7,368,785 bytes; expires 2027-01-14.
+- Five-seed all-12 synthetic evidence artifact ID: `18332803329`; size 36,799,136 bytes; ZIP SHA-256: `b6606355a31172d07c9a3c79e52b87fa6a587586ac726857a81ac68f257ead7b`; expires 2027-01-14.
+- Both artifacts are attached to Run #99 and should be retrieved from the Actions run page before expiry.
+
+### Remaining blockers — do not waive
+- **H01:** the current model target is binary occupancy; count is only retained in simulator audit truth and is not yet a scored count-estimation endpoint. Room-layout profiles and room/site-device group IDs are synthetic proxies, not independent real rooms/sites/devices. Need a count-estimation endpoint/baseline, explicit geometry/trajectory OOD, confounder-stratified negative controls, and privacy/non-linkability evaluation. No physical room/sensor validation.
+- **M02:** the current generator is a simplified planar roll-moment model, not an independently reviewed full two-wheel dynamics model. Need independent dynamics review, orthogonal road-disturbance vs sensor-fault negative controls, parameter/OOD robustness, and physical validation. Do not describe the current simulator as a validated scooter model.
+- **N02:** fixed nominal two-node RC residual features and fixed-threshold/EWMA/CUSUM diagnostics exist, but thresholds are uncalibrated. The energy-aware fan/load controller is only specified and not simulated. Need workload/ambient transient and parameter-shift OOD, negative controls, sensitivity/ablation, paired controller simulation, statistical evaluation, and external thermal calibration.
+- Across all topics: physical validation remains **NOT DONE**; data rights/provenance review remains **NOT VERIFIED** where specified; novelty/prior-art/legal clearance remains **NOT ESTABLISHED**; Q1 submission readiness remains **HOLD**.
+
+### PR and integration status at this audit
+- PR #446 remains Draft/Open/Unmerged.
+- The branch was 239 commits ahead and 82 behind `main` at the time of the Run #99 audit; comparison status was `diverged`.
+- Do not merge or force-rebase this branch without a separate conflict-aware integration review.
+- Run #99 is the first verified full configured Fast Track + five-seed execution for the exact HEAD above. It does not close the scientific blockers listed here.
