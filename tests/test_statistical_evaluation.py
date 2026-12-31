@@ -21,7 +21,7 @@ class StatisticalEvaluationTests(unittest.TestCase):
 
     def test_calibration(self):
         r = calibration_metrics(["a", "b"], [{"a": .9, "b": .1}, {"a": .2, "b": .8}], ["a", "b"], bins=5)
-        self.assertAlmostEqual(r["top_label_ece"], .15)
+        self.assertAlmostEqual(r["top_label_ece"], .15, places=12)
 
     def test_paired_difference(self):
         r = paired_accuracy_difference_ci(["a", "b", "a"], ["a", "b", "b"], ["b", "b", "a"], replicates=500)
