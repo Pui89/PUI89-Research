@@ -855,6 +855,44 @@ def _score_s02_source_separation(rows):
     }
 
 
+def _s01_safety_evidence(test_rows, y_test, predictions):
+    false_safe = 0
+    actual_nontraversable = 0
+    false_unsafe = 0
+    actual_traversable = 0
+    by_group = defaultdict(lambda: {"false_safe": 0, "nontraversable": 0})
+    for row, actual, predicted in zip(test_rows, y_test, predictions):
+        if actual == "non_traversable":
+            actual_nontraversable += 1
+            by_group[row["scenario_group_id"]]["nontraversable"] += 1
+            if predicted == "traversable":
+                false_safe += 1
+                by_group[row["scenario_group_id"]]["false_safe"] += 1
+        elif actual == "traversable":
+            actual_traversable += 1
+            if predicted == "non_traversable":
+                false_unsafe += 1
+    group_rates = [
+        values["false_safe"] / values["nontraversable"]
+        for values in by_group.values() if values["nontraversable"] > 0
+    ]
+    enough = len(group_rates) >= 20
+    return {
+        "false_safe_count": false_safe,
+        "actual_nontraversable_count": actual_nontraversable,
+        "false_safe_rate": false_safe / actual_nontraversable if actual_nontraversable else None,
+        "false_unsafe_count": false_unsafe,
+        "actual_traversable_count": actual_traversable,
+        "false_unsafe_rate": false_unsafe / actual_traversable if actual_traversable else None,
+        "scenario_groups_with_nontraversable": len(group_rates),
+        "false_safe_rate_95pct_scenario_group_bootstrap_ci": (
+            bootstrap_mean_ci(group_rates, seed=8925, replicates=5000) if enough else None
+        ),
+        "ci_status": "ESTIMABLE_CONDITIONALLY" if enough else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
+        "safety_interpretation": "Synthetic false-safe diagnostic only; not a certified safety threshold."
+    }
+
+
 def _score_topic(rows, topic):
     if topic == "C02":
         return _score_c02(rows)
@@ -1016,6 +1054,7 @@ def _score_topic(rows, topic):
         "per_class": per_class,
         "regression_evidence": _topic_regression_evidence(topic, test_rows),
         "source_separation_evidence": _score_s02_source_separation(rows) if topic == "S02" else None,
+        "safety_evidence": _s01_safety_evidence(test_rows, y_test, predictions) if topic == "S01" else None,
         **_classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
                                           test_rows, predictions, classes),
         "confusion_matrix": confusion_matrix([str(v) for v in y_test], [str(v) for v in predictions]),
