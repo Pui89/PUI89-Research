@@ -166,7 +166,155 @@ def _gaussian_nb_predict(x_train, y_train, x_test, classes):
     return predictions
 
 
+def _triangulate_c02(inputs):
+    """Least-squares 3D reconstruction from calibrated lateral multi-view pinhole observations."""
+    intrinsics = inputs["camera_intrinsics"]
+    fx, fy = float(intrinsics["fx_px"]), float(intrinsics["fy_px"])
+    cx, cy = float(intrinsics["cx_px"]), float(intrinsics["cy_px"])
+    offsets = inputs["camera_lateral_offsets_m"]
+    observations = []
+    for pixel in inputs["projected_pixels"]:
+        if pixel.get("occluded"):
+            continue
+        view_id = int(pixel["view_id"])
+        if not 0 <= view_id < len(offsets):
+            continue
+        ray_x = (float(pixel["u_px"]) - cx) / fx
+        ray_y = (float(pixel["v_px"]) - cy) / fy
+        observations.append((ray_x, ray_y, float(offsets[view_id])))
+    n = len(observations)
+    if n < 2:
+        return None
+    sum_rx = sum(item[0] for item in observations)
+    sum_rx2 = sum(item[0] ** 2 for item in observations)
+    sum_offset = sum(item[2] for item in observations)
+    sum_rx_offset = sum(item[0] * item[2] for item in observations)
+    determinant = n * sum_rx2 - sum_rx ** 2
+    if abs(determinant) < 1e-12:
+        return None
+    x = (sum_offset * sum_rx2 - sum_rx * sum_rx_offset) / determinant
+    z = (-n * sum_rx_offset + sum_rx * sum_offset) / determinant
+    if not math.isfinite(z) or z <= 0:
+        return None
+    y = z * sum(item[1] for item in observations) / n
+    return [x, y, z]
+
+
+def _c02_reprojection_rmse(inputs, xyz):
+    intrinsics = inputs["camera_intrinsics"]
+    fx, fy = float(intrinsics["fx_px"]), float(intrinsics["fy_px"])
+    cx, cy = float(intrinsics["cx_px"]), float(intrinsics["cy_px"])
+    offsets = inputs["camera_lateral_offsets_m"]
+    residuals = []
+    for pixel in inputs["projected_pixels"]:
+        if pixel.get("occluded"):
+            continue
+        offset = float(offsets[int(pixel["view_id"])])
+        predicted_u = fx * (xyz[0] - offset) / xyz[2] + cx
+        predicted_v = fy * xyz[1] / xyz[2] + cy
+        residuals.extend((float(pixel["u_px"]) - predicted_u, float(pixel["v_px"]) - predicted_v))
+    return math.sqrt(sum(value * value for value in residuals) / len(residuals)) if residuals else None
+
+
+def _score_c02(rows):
+    groups = defaultdict(set)
+    for row in rows:
+        group_id, split = row.get("scenario_group_id"), row.get("split")
+        if not isinstance(group_id, str) or split not in ("train", "validation", "test"):
+            raise ValueError("C02: missing scenario group or invalid split")
+        groups[group_id].add(split)
+    if any(len(splits) != 1 for splits in groups.values()):
+        raise ValueError("C02: scenario-group split leakage")
+    known = [row for row in rows if row.get("ground_truth", {}).get("status") == "KNOWN"
+             and isinstance(row.get("ground_truth", {}).get("value"), dict)]
+    train = [row for row in known if row.get("split") == "train"]
+    test = [row for row in known if row.get("split") == "test"]
+    unknown = sum(row.get("ground_truth", {}).get("status") == "UNKNOWN" for row in rows)
+    if not train or not test:
+        return {"status": "NOT_EVALUABLE", "reason": "no known train/test 3D geometry",
+                "train_known_records": len(train), "test_known_records": len(test), "unknown_records": unknown}
+    train_ranges = [float(row["ground_truth"]["value"]["range_m"]) for row in train]
+    train_ranges.sort()
+    median_range = train_ranges[len(train_ranges) // 2]
+    per_record, group_rows = [], defaultdict(list)
+    for row in test:
+        estimate = _triangulate_c02(row["inputs"])
+        if estimate is None:
+            continue
+        truth = [float(v) for v in row["ground_truth"]["value"]["center_camera_m"]]
+        error = math.dist(estimate, truth)
+        baseline = [0.0, 0.0, median_range]
+        baseline_error = math.dist(baseline, truth)
+        axis_errors = [abs(estimate[i] - truth[i]) for i in range(3)]
+        reprojection = _c02_reprojection_rmse(row["inputs"], estimate)
+        item = {"group": row["scenario_group_id"], "position_error_m": error,
+                "baseline_position_error_m": baseline_error, "axis_errors_m": axis_errors,
+                "range_error_m": abs(math.sqrt(sum(v * v for v in estimate)) -
+                                     float(row["ground_truth"]["value"]["range_m"])),
+                "reprojection_rmse_px": reprojection}
+        per_record.append(item)
+        group_rows[item["group"]].append(item)
+    if not per_record:
+        return {"status": "NOT_EVALUABLE", "reason": "no valid multi-view triangulations",
+                "train_known_records": len(train), "test_known_records": len(test), "unknown_records": unknown}
+    group_errors = [sum(x["position_error_m"] for x in values) / len(values)
+                    for values in group_rows.values()]
+    group_baseline = [sum(x["baseline_position_error_m"] for x in values) / len(values)
+                      for values in group_rows.values()]
+    group_improvement = [b - e for b, e in zip(group_baseline, group_errors)]
+    enough_groups = len(group_rows) >= 20
+    error_ci = bootstrap_mean_ci(group_errors, seed=8901, replicates=5000) if enough_groups else None
+    improvement_ci = bootstrap_mean_ci(group_improvement, seed=8902, replicates=5000) if enough_groups else None
+    errors = [x["position_error_m"] for x in per_record]
+    baseline_errors = [x["baseline_position_error_m"] for x in per_record]
+    axis_mae = [sum(x["axis_errors_m"][i] for x in per_record) / len(per_record) for i in range(3)]
+    sorted_errors = sorted(errors)
+    p95 = sorted_errors[min(len(sorted_errors) - 1, math.ceil(.95 * len(sorted_errors)) - 1)]
+    return {
+        "status": "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY",
+        "target_field": "ground_truth.value.center_camera_m",
+        "algorithm": "calibrated_multiview_least_squares_triangulation",
+        "train_known_records": len(train), "test_known_records": len(test),
+        "test_valid_triangulations": len(per_record), "unknown_records_all_splits": unknown,
+        "test_label_coverage": len(per_record) / max(1, len(test)),
+        "position_error_m": {
+            "mean": sum(errors) / len(errors), "median": sorted_errors[len(sorted_errors) // 2],
+            "p95": p95, "rmse": math.sqrt(sum(x * x for x in errors) / len(errors)),
+            "axis_mae_x_y_z": axis_mae,
+            "range_mae_m": sum(x["range_error_m"] for x in per_record) / len(per_record)
+        },
+        "reprojection_rmse_px": {
+            "mean": sum(x["reprojection_rmse_px"] for x in per_record if x["reprojection_rmse_px"] is not None)
+                    / max(1, sum(x["reprojection_rmse_px"] is not None for x in per_record)),
+            "measurement_noise_sigma_px": .35
+        },
+        "classical_baseline_comparison": {
+            "multiview_triangulation_mean_position_error_m": sum(errors) / len(errors),
+            "single_view_median_range_mean_position_error_m": sum(baseline_errors) / len(baseline_errors),
+            "paired_group_improvement_median_range_minus_triangulation": improvement_ci
+        },
+        "group_level_statistics": {
+            "group_key": "scenario_group_id", "test_group_count": len(group_rows),
+            "position_error_95pct_bootstrap_ci_m": error_ci,
+            "paired_improvement_95pct_bootstrap_ci_m": improvement_ci,
+            "ci_status": "ESTIMABLE_CONDITIONALLY" if enough_groups else "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS",
+            "minimum_groups_for_ci": 20,
+            "interpretation": "Conditional synthetic scenario-group bootstrap; not physical-world uncertainty."
+        },
+        "uncertainty_evaluation": {
+            "status": "REPROJECTION_RESIDUAL_DIAGNOSTIC_ONLY",
+            "mean_reprojection_rmse_px": sum(x["reprojection_rmse_px"] for x in per_record if x["reprojection_rmse_px"] is not None)
+                / max(1, sum(x["reprojection_rmse_px"] is not None for x in per_record)),
+            "note": "Residual consistency is not yet a calibrated 3D covariance or coverage guarantee."
+        },
+        "calibration": {"status": "NOT_COMPUTED_REGRESSION_UNCERTAINTY",
+                        "reason": "A held-out 3D covariance/coverage calibration procedure remains to be implemented."}
+    }
+
+
 def _score_topic(rows, topic):
+    if topic == "C02":
+        return _score_c02(rows)
     groups = defaultdict(set)
     for row in rows:
         group_id, split = row.get("scenario_group_id"), row.get("split")
