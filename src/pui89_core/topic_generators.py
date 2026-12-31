@@ -269,9 +269,22 @@ def _scenario(c,r,context=None):
   mass=float(context.get("mass_kg",r.uniform(35,75))); track=float(context.get("track_width_m",r.uniform(.42,.62)))
   com_height=float(context.get("com_height_m",r.uniform(.28,.52)))
   inertia=float(context.get("roll_inertia_kg_m2",r.uniform(2.5,6.5))); wheelbase=float(context.get("wheelbase_m",r.uniform(1.0,1.4)))
-  speed=r.uniform(1.0,8.0); mu=float(context.get("surface_friction",r.uniform(.25,.95)))
-  steering=r.uniform(-.30,.30); disturbance_scale=float(context.get("disturbance_scale",r.uniform(0,3.5)))
-  fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
+  scenario_mode=str(context.get("scenario_mode","randomized_exploratory"))
+  mu=float(context.get("surface_friction",r.uniform(.25,.95)))
+  if scenario_mode=="nominal_stable":
+   speed=r.uniform(2.0,4.0); steering=r.uniform(-.025,.025); disturbance_scale=.05; fault="none"
+  elif scenario_mode=="road_disturbance_only":
+   speed=r.uniform(2.5,4.0); steering=r.uniform(-.03,.03); disturbance_scale=r.uniform(.3,.7); fault="none"
+  elif scenario_mode=="instability":
+   speed=r.uniform(7.0,8.0); steering=r.choice((-1,1))*r.uniform(.22,.30); disturbance_scale=r.uniform(.2,.8); fault="none"
+  elif scenario_mode=="sensor_only_fault":
+   speed=r.uniform(2.0,4.0); steering=r.uniform(-.025,.025); disturbance_scale=.05; fault="imu_bias"
+  elif scenario_mode=="sensor_dropout":
+   speed=r.uniform(2.0,4.0); steering=r.uniform(-.025,.025); disturbance_scale=.05; fault="wheel_speed_dropout"
+  else:
+   speed=r.uniform(1.0,8.0); steering=r.uniform(-.30,.30)
+   disturbance_scale=float(context.get("disturbance_scale",r.uniform(0,3.5)))
+   fault=r.choice(("none","imu_bias","wheel_speed_dropout","friction_mismatch"))
   imu_bias=r.uniform(.06,.22) if fault=="imu_bias" else 0.0
   mu_est=min(1.0,mu+r.uniform(.12,.30)) if fault=="friction_mismatch" else max(.05,min(1.0,mu+r.gauss(0,.035)))
   dt=.02; steps=150; roll=0.0; roll_rate=0.0; samples=[]; latent_roll=[]; latent_roll_rate=[]
@@ -325,7 +338,10 @@ def _scenario(c,r,context=None):
      "wheelbase_m":_r(wheelbase,4),"speed_mps":_r(speed,4),
      "surface_friction":_r(mu,4),"steering_angle_rad":_r(steering,5),
      "requested_lateral_accel_peak_mps2":_r(requested_lateral_peak,4),
-     "friction_saturation_steps":friction_saturation_steps},
+     "friction_saturation_steps":friction_saturation_steps,
+     "scenario_mode":scenario_mode,"sensor_fault_mode":fault,
+     "road_disturbance_scale_mps2":_r(disturbance_scale,4),
+     "road_disturbance_only":scenario_mode=="road_disturbance_only"},
     "source":"latent_planar_cornering_and_roll_moment_balance_with_friction_limited_tire_force_and_injected_sensor_faults",
     "rule":"dimensionally consistent simplified roll-moment balance; front/rear wheel observations for a two-wheel scooter; simulator parameters and true friction are audit-only; UNKNOWN on wheel-speed dropout; synthetic simulation only, not a vehicle safety model"}
   )
@@ -375,7 +391,8 @@ def generate_topic_records(topic_code: str,count: int=100,seed: int=89) -> list[
      "com_height_m":rng.uniform(.28,.52),"roll_inertia_kg_m2":rng.uniform(2.5,6.5),
      "wheelbase_m":rng.uniform(1.0,1.4),"surface_friction":rng.uniform(.25,.95),
      "disturbance_scale":rng.uniform(0,3.5)}
-   context=m02_group_contexts[group_index]
+   scenario_modes=("nominal_stable","road_disturbance_only","instability","sensor_only_fault","sensor_dropout")
+   context={**m02_group_contexts[group_index],"scenario_mode":scenario_modes[i%len(scenario_modes)]}
    group_fields={"dynamics_group_id":f"M02-dynamics-group-{seed}-{group_index:05d}",
     "vehicle_rider_parameter_set_id":f"M02-vehicle-rider-{seed}-{group_index:05d}",
     "road_condition_group_id":f"M02-road-condition-{seed}-{group_index:05d}",
