@@ -263,6 +263,50 @@ class AllTopicRunnerTests(unittest.TestCase):
 
 
 
+    def test_n02_controller_policy_tuning_uses_train_validation_only(self):
+        from pui89_core.n02_residual_baselines import evaluate_n02_controller_counterfactual
+        calibration = []
+        for i in range(12):
+            audit = {
+                "ambient_temperature_c": 24.0 + (i % 4),
+                "workload_heat_w": 48.0 + (i % 5) * 3.0,
+                "battery_state_pct": 65.0 + (i % 3) * 10.0,
+                "r_core_sink_k_per_w": 0.12 + (i % 4) * 0.015,
+                "r_sink_air_k_per_w": 0.28 + (i % 3) * 0.04,
+                "fan_efficiency_factor": 0.78 + (i % 4) * 0.05,
+                "airflow_factor": 0.82 + (i % 3) * 0.08,
+            }
+            calibration.append({
+                "ground_truth": {
+                    "status": "KNOWN",
+                    "value": {"degradation_state": "healthy"},
+                    "simulator_latent_truth_audit_only": audit,
+                }
+            })
+        held_out = [{
+            "ground_truth": {
+                "status": "KNOWN",
+                "value": {"degradation_state": "fan_efficiency_loss"},
+                "simulator_latent_truth_audit_only": {
+                    "ambient_temperature_c": 37.0, "workload_heat_w": 70.0,
+                    "battery_state_pct": 55.0, "r_core_sink_k_per_w": 0.19,
+                    "r_sink_air_k_per_w": 0.88, "fan_efficiency_factor": 0.68,
+                    "airflow_factor": 0.72,
+                },
+            }
+        }]
+        first = evaluate_n02_controller_counterfactual(held_out, calibration_rows=calibration)
+        second = evaluate_n02_controller_counterfactual(held_out, calibration_rows=calibration)
+        self.assertEqual(first, second)
+        self.assertEqual(first["policy_tuning"]["status"], "TUNED_ON_SYNTHETIC_TRAIN_VALIDATION_ONLY")
+        self.assertEqual(first["policy_tuning"]["calibration_episodes"], 12)
+        self.assertEqual(first["policy_tuning"]["calibration_partition"], "TRAIN_AND_VALIDATION_ONLY")
+        self.assertFalse(first["policy_tuning"]["tuned_on_test_data"])
+        self.assertEqual(first["evaluation_partition"], "HELD_OUT_SYNTHETIC_THERMAL_PARAMETER_GROUPS")
+        self.assertEqual(first["episodes"], 1)
+        self.assertEqual(len(first["policy_tuning"]["candidate_scores"]), 4)
+        self.assertFalse(first["policy_tuning"].get("hardware_calibrated", True))
+
     def test_n02_paired_controller_counterfactual_is_deterministic_and_non_actuating(self):
         from pui89_core.n02_residual_baselines import evaluate_n02_controller_counterfactual
         audit = {
