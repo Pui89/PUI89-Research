@@ -759,7 +759,7 @@ def _rmse(a, b):
 
 
 def _score_s02_source_separation(rows):
-    known_rows = [row for row in rows if row.get("ground_truth", {}).get("status") == "KNOWN"
+    known_rows = [row for row in rows if row.get("split") == "test" and row.get("ground_truth", {}).get("status") == "KNOWN"
                   and isinstance(row.get("ground_truth", {}).get("simulator_latent_truth_audit_only"), dict)]
     component_errors = {name: defaultdict(list) for name in ("gait", "terrain", "robot")}
     robot_truth, robot_pred = [], []
