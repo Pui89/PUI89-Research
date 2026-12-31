@@ -9,18 +9,22 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Mapping
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from tools.shared_ai_core.fast_track_coordinator import (
     REQUIRED_EXECUTION_GATES,
     build_packets,
 )
 
-ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PORTFOLIO = ROOT / "tools" / "shared_ai_core" / "portfolio_12x6.json"
 DEFAULT_MANIFEST = ROOT / "runs" / "pui89_fast_track" / "evidence_manifest.json"
 
