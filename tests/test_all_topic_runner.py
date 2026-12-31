@@ -157,7 +157,8 @@ class AllTopicRunnerTests(unittest.TestCase):
         from pui89_core.synthetic_semantics import validate_semantic_records
         rows = generate_topic_records("H01", 200, 8901)
         self.assertEqual(validate_topic_records(rows)["status"], "PASS")
-        self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
+        semantic = validate_semantic_records(rows)
+        self.assertEqual(semantic["status"], "PASS", semantic["errors"][:30])
         counts = Counter(row["room_layout_group_id"] for row in rows)
         self.assertEqual(len(counts), 8)
         self.assertEqual(set(counts.values()), {25})
@@ -216,7 +217,8 @@ class AllTopicRunnerTests(unittest.TestCase):
             for topic in ("H01", "N02", "M02"):
                 with self.subTest(topic=topic):
                     result = run_topic(topic, args, Path(tmp))
-                    self.assertEqual(result["training"]["status"], "BLOCKED_BY_RESEARCH_GATE")
+                    self.assertEqual(result["training"]["status"], "BLOCKED_BY_RESEARCH_GATE",
+                                     result.get("semantic_validation", {}).get("errors", []))
                     diagnostic = result["exploratory_holdout"]
                     self.assertEqual(
                         diagnostic["status"],
