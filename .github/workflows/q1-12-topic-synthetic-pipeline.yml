@@ -53,6 +53,12 @@ jobs:
           python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
           python -m unittest discover -s tests -p "test_canonical_portfolio_alignment.py" -v
 
+      - name: Test canonical 72-workstream adaptation review
+        run: python -m unittest discover -s tests -p "test_72_workstream_adaptation_review.py" -v
+
+      - name: Test fail-closed 72-workstream evidence screening
+        run: python -m unittest discover -s tools/shared_ai_core/tests -p "test_screen_fast_track.py" -v
+
       - name: Test statistical evaluation utilities
         env:
           PYTHONPATH: .
