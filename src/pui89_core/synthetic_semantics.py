@@ -218,8 +218,8 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         if not isinstance(x.get("fan_energy_wh"),(int,float)) or x["fan_energy_wh"]<0:
             errors.append("N02_invalid_fan_energy_integral")
         if ("healthy_reference_temperature_c" in x or "thermal_model_residual_c" in x
-                or "thermal_model_core_residual_c" in gt.get("value",{})
-                or "thermal_model_heatsink_residual_c" in gt.get("value",{})):
+                or "thermal_model_core_residual_c" in (gt.get("value") or {})
+                or "thermal_model_heatsink_residual_c" in (gt.get("value") or {})):
             errors.append("N02_reference_or_ground_truth_residual_shortcut_exposed")
     elif code == "V01":
         usable = sum(x.get(k, 0) >= .35 for k in
