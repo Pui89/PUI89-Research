@@ -1,6 +1,6 @@
 import unittest
 from research_tools.statistical_evaluation import (
-    bootstrap_mean_ci, calibration_metrics, cohens_h, paired_accuracy_difference_ci, per_class_metrics,
+    bootstrap_mean_ci, calibration_metrics, cohens_h, paired_accuracy_difference_ci, per_class_metrics, regression_metrics,
 )
 
 class StatisticalEvaluationTests(unittest.TestCase):
@@ -33,3 +33,10 @@ class StatisticalEvaluationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_regression_metrics(self):
+        result = regression_metrics([1.0, 2.0, 3.0], [1.1, 1.8, 3.2])
+        self.assertEqual(result["n"], 3)
+        self.assertAlmostEqual(result["mae"], 1 / 6)
+        self.assertGreater(result["rmse"], 0)
+        self.assertLess(result["p95_absolute_error"], 0.3)
