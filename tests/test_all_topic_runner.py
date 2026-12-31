@@ -263,6 +263,26 @@ class AllTopicRunnerTests(unittest.TestCase):
 
 
 
+    def test_n02_paired_controller_counterfactual_is_deterministic_and_non_actuating(self):
+        from pui89_core.n02_residual_baselines import evaluate_n02_controller_counterfactual
+        audit = {
+            "ambient_temperature_c": 25.0, "workload_heat_w": 70.0,
+            "battery_state_pct": 80.0, "r_core_sink_k_per_w": 0.12,
+            "r_sink_air_k_per_w": 0.28, "fan_efficiency_factor": 0.82,
+            "airflow_factor": 0.9,
+        }
+        rows = [
+            {"ground_truth": {"status": "KNOWN", "value": {"degradation_state": "healthy"},
+                              "simulator_latent_truth_audit_only": audit}}
+            for _ in range(3)
+        ]
+        report = evaluate_n02_controller_counterfactual(rows)
+        self.assertEqual(report["status"], "PAIRED_SYNTHETIC_CONTROLLER_COUNTERFACTUAL_ONLY_NOT_HARDWARE_VALIDATION")
+        self.assertEqual(report["episodes"], 3)
+        self.assertEqual(report["skipped_episodes"], 0)
+        self.assertIsInstance(report["fan_energy_change_pct"], float)
+        self.assertIsInstance(report["delivered_work_change_pct"], float)
+
     def test_n02_threshold_calibration_uses_only_train_validation_healthy_episodes(self):
         from pui89_core.n02_residual_baselines import calibrate_n02_residual_thresholds, evaluate_n02_residual_baselines
         calibration = [
