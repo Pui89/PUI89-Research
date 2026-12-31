@@ -799,7 +799,7 @@ def _score_s02_source_separation(rows):
         record_errors = [value for values in grouped.values() for value in values]
         metrics[name] = {
             "rmse_mps2": math.sqrt(sum(value * value for value in record_errors) / max(1, len(record_errors))),
-            "mae_mps2": sum(record_errors) / max(1, len(record_errors)),
+            "mean_episode_rmse_mps2": sum(record_errors) / max(1, len(record_errors)),
             "scenario_group_count": len(grouped)
         }
         group_ci[name] = bootstrap_mean_ci(group_means, seed=8920 + len(group_means), replicates=3000)             if len(group_means) >= 20 else None
@@ -828,8 +828,8 @@ def _score_s02_source_separation(rows):
         "ablation": {
             "method": "remove_contact_source_or_robot_source_basis",
             "results": {
-                "zero_terrain_component_mae_mps2": zero_terrain_mae,
-                "zero_robot_component_mae_mps2": zero_robot_mae,
+                "zero_terrain_mean_episode_rmse_mps2": zero_terrain_mae,
+                "zero_robot_mean_episode_rmse_mps2": zero_robot_mae,
                 "full_terrain_component_mae_mps2": full_terrain_mae,
                 "full_robot_component_mae_mps2": full_robot_mae
             }
@@ -838,9 +838,9 @@ def _score_s02_source_separation(rows):
             "method": "zero_source_component_reference",
             "status": negative_control_status,
             "zero_terrain_mae_mps2": zero_terrain_mae,
-            "estimated_terrain_mae_mps2": full_terrain_mae,
+            "estimated_terrain_mean_episode_rmse_mps2": full_terrain_mae,
             "zero_robot_mae_mps2": zero_robot_mae,
-            "estimated_robot_mae_mps2": full_robot_mae
+            "estimated_robot_mean_episode_rmse_mps2": full_robot_mae
         },
         "robustness_and_shift": {
             "method": "additional_gaussian_sensor_noise",
