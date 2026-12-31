@@ -159,8 +159,8 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertEqual(validate_topic_records(rows)["status"], "PASS")
         self.assertEqual(validate_semantic_records(rows)["status"], "PASS")
         counts = Counter(row["room_layout_group_id"] for row in rows)
-        self.assertEqual(len(counts), 4)
-        self.assertEqual(set(counts.values()), {50})
+        self.assertEqual(len(counts), 8)
+        self.assertEqual(set(counts.values()), {25})
         self.assertTrue(all(row["room_layout_group_id"].endswith(row["site_device_group_id"].split("-")[-1])
                             for row in rows))
 
