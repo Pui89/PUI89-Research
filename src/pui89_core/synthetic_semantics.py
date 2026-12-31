@@ -167,6 +167,14 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         for key in ("motion_energy_index","thermal_presence_index"):
             if x.get(key) is not None and not 0.0 <= x[key] <= 1.0:
                 errors.append("H01_sensor_observation_out_of_range")
+        if x.get("room_layout_profile") not in {"compact_rectangular","wide_rectangular","open_plan","offset_l_shape"}:
+            errors.append("H01_room_layout_profile_invalid")
+        if not 12.0 <= float(x.get("room_area_m2",0)) <= 48.0:
+            errors.append("H01_room_area_out_of_declared_range")
+        if not 1.8 <= float(x.get("sensor_mount_height_m",0)) <= 2.6:
+            errors.append("H01_sensor_mount_height_out_of_declared_range")
+        if not .1 <= float(x.get("sensor_wall_offset_m",0)) <= .6:
+            errors.append("H01_sensor_wall_offset_out_of_declared_range")
 
     elif code == "H02":
         names = ("water", "smoke", "temperature", "electrical", "humidity")
@@ -322,7 +330,7 @@ def validate_semantic_records(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if episode_id in h01_episode_groups and h01_episode_groups[episode_id] != episode_signature:
                 errors.append(f"row_{index}:H01_episode_group_or_shared_confounder_inconsistent")
             h01_episode_groups[episode_id] = episode_signature
-            site_device_signature = (row.get("site_id"), row.get("device_id"),
+            site_device_signature = (row.get("site_id"), row.get("device_id"), row.get("room_layout_group_id"),
                                      audit.get("motion_sensor_bias_audit_only"),
                                      audit.get("thermal_sensor_bias_audit_only"))
             if group_id in h01_site_device_groups and h01_site_device_groups[group_id] != site_device_signature:
