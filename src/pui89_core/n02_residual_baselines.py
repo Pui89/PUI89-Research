@@ -7,6 +7,7 @@ hardware limits, and their scores do not unblock N02.
 from __future__ import annotations
 
 from collections import Counter
+import math
 from typing import Any
 
 FIXED_THRESHOLD_C = 1.0
@@ -26,18 +27,57 @@ def residual_magnitudes(row: dict[str, Any]) -> list[float] | None:
         return None
 
 
-def _detector_flags(series: list[float]) -> dict[str, bool]:
-    fixed = any(value >= FIXED_THRESHOLD_C for value in series)
+def _detector_statistics(series: list[float]) -> dict[str, float]:
     ewma = 0.0
-    ewma_alarm = False
+    max_ewma = 0.0
     cusum = 0.0
-    cusum_alarm = False
+    max_cusum = 0.0
     for value in series:
         ewma = EWMA_ALPHA * value + (1.0 - EWMA_ALPHA) * ewma
-        ewma_alarm = ewma_alarm or ewma >= EWMA_THRESHOLD_C
+        max_ewma = max(max_ewma, ewma)
         cusum = max(0.0, cusum + value - CUSUM_ALLOWANCE_C)
-        cusum_alarm = cusum_alarm or cusum >= CUSUM_THRESHOLD_C
-    return {"fixed_threshold": fixed, "ewma": ewma_alarm, "cusum": cusum_alarm}
+        max_cusum = max(max_cusum, cusum)
+    return {"fixed_threshold": max(series, default=0.0), "ewma": max_ewma, "cusum": max_cusum}
+
+
+def calibrate_n02_residual_thresholds(rows: list[dict[str, Any]], target_false_positive_rate: float = 0.05) -> dict[str, Any]:
+    """Calibrate thresholds on known-healthy TRAIN/VALIDATION episodes only."""
+    if not 0.0 < target_false_positive_rate < 0.5:
+        raise ValueError("target_false_positive_rate must be in (0, 0.5)")
+    observations = {"fixed_threshold": [], "ewma": [], "cusum": []}
+    healthy_episodes = 0
+    for row in rows:
+        gt = row.get("ground_truth", {})
+        if gt.get("status") != "KNOWN" or (gt.get("value") or {}).get("degradation_state") != "healthy":
+            continue
+        series = residual_magnitudes(row)
+        if not series:
+            continue
+        healthy_episodes += 1
+        for name, value in _detector_statistics(series).items():
+            observations[name].append(value)
+    if healthy_episodes < 10:
+        return {"status": "INSUFFICIENT_HEALTHY_CALIBRATION_EPISODES",
+                "healthy_calibration_episodes": healthy_episodes,
+                "target_false_positive_rate": target_false_positive_rate,
+                "thresholds": None, "calibration_partition": "TRAIN_AND_VALIDATION_ONLY"}
+    thresholds = {}
+    for name, values in observations.items():
+        ordered = sorted(values)
+        index = max(0, min(len(ordered)-1, math.ceil((1.0-target_false_positive_rate)*len(ordered))-1))
+        thresholds[name] = ordered[index] + 1e-9
+    return {"status": "CALIBRATED_ON_SYNTHETIC_TRAIN_VALIDATION_HEALTHY_EPISODES",
+            "healthy_calibration_episodes": healthy_episodes,
+            "target_false_positive_rate": target_false_positive_rate,
+            "thresholds": thresholds, "calibration_partition": "TRAIN_AND_VALIDATION_ONLY",
+            "tuned_on_test_data": False}
+
+
+def _detector_flags(series: list[float], thresholds: dict[str, float] | None = None) -> dict[str, bool]:
+    thresholds = thresholds or {"fixed_threshold": FIXED_THRESHOLD_C,
+                                 "ewma": EWMA_THRESHOLD_C, "cusum": CUSUM_THRESHOLD_C}
+    stats = _detector_statistics(series)
+    return {name: stats[name] >= thresholds[name] for name in stats}
 
 
 def _binary_metrics(pairs: list[tuple[bool, bool]]) -> dict[str, Any]:
@@ -59,10 +99,16 @@ def _binary_metrics(pairs: list[tuple[bool, bool]]) -> dict[str, Any]:
     }
 
 
-def evaluate_n02_residual_baselines(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    pairs: dict[str, list[tuple[bool, bool]]] = {
-        "fixed_threshold": [], "ewma": [], "cusum": []
-    }
+def evaluate_n02_residual_baselines(
+    rows: list[dict[str, Any]],
+    calibration_rows: list[dict[str, Any]] | None = None,
+    target_false_positive_rate: float = 0.05,
+) -> dict[str, Any]:
+    pairs: dict[str, list[tuple[bool, bool]]] = {"fixed_threshold": [], "ewma": [], "cusum": []}
+    calibration = calibrate_n02_residual_thresholds(calibration_rows, target_false_positive_rate) if calibration_rows is not None else None
+    calibrated = bool(calibration and calibration.get("status") == "CALIBRATED_ON_SYNTHETIC_TRAIN_VALIDATION_HEALTHY_EPISODES")
+    thresholds = calibration["thresholds"] if calibrated else {
+        "fixed_threshold": FIXED_THRESHOLD_C, "ewma": EWMA_THRESHOLD_C, "cusum": CUSUM_THRESHOLD_C}
     skipped_unknown = 0
     for row in rows:
         gt = row.get("ground_truth", {})
@@ -77,19 +123,25 @@ def evaluate_n02_residual_baselines(rows: list[dict[str, Any]]) -> dict[str, Any
             skipped_unknown += 1
             continue
         actual = state != "healthy"
-        for name, predicted in _detector_flags(series).items():
+        for name, predicted in _detector_flags(series, thresholds).items():
             pairs[name].append((actual, predicted))
     return {
         "status": "DIAGNOSTIC_ONLY_NOT_A_COMPLETE_N02_EXPERIMENT",
         "method": "max_abs_core_or_heatsink_residual_per_sample",
         "thresholds": {
-            "fixed_threshold_c": FIXED_THRESHOLD_C,
+            "fixed_threshold_c": thresholds["fixed_threshold"],
             "ewma_alpha": EWMA_ALPHA,
-            "ewma_threshold_c": EWMA_THRESHOLD_C,
+            "ewma_threshold_c": thresholds["ewma"],
             "cusum_allowance_c": CUSUM_ALLOWANCE_C,
-            "cusum_threshold_c": CUSUM_THRESHOLD_C,
+            "cusum_threshold_c": thresholds["cusum"],
             "calibrated_to_hardware": False,
             "tuned_on_test_data": False,
+            "calibration_source": calibration.get("calibration_partition") if calibration else "FIXED_UNCALIBRATED_DEFAULTS",
+            "synthetic_train_validation_calibrated": calibrated,
+        },
+        "threshold_calibration": calibration or {
+            "status": "NOT_CALIBRATED_NO_TRAIN_VALIDATION_ROWS",
+            "calibration_partition": "NONE", "tuned_on_test_data": False,
         },
         "skipped_unknown_episodes": skipped_unknown,
         "detectors": {name: _binary_metrics(values) for name, values in pairs.items()},
@@ -97,7 +149,7 @@ def evaluate_n02_residual_baselines(rows: list[dict[str, Any]]) -> dict[str, Any
             "Synthetic two-node RC assumptions only; no external thermal calibration.",
             "No workload/ambient transient OOD or parameter-shift stress matrix.",
             "No paired controller simulation, thermal-limit safety proof, or energy/throughput trade-off experiment.",
-            "Thresholds are fixed diagnostic values, not selected or validated operating limits.",
+            "Thresholds calibrated on synthetic training/validation healthy episodes are not hardware-calibrated operating limits.",
         ],
         "training_authorized": False,
         "release_gate": "HOLD",
