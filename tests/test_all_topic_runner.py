@@ -284,7 +284,7 @@ class AllTopicRunnerTests(unittest.TestCase):
 
 
     def test_n02_controller_policy_tuning_uses_train_validation_only(self):
-        from pui89_core.n02_residual_baselines import evaluate_n02_controller_counterfactual
+        from pui89_core.n02_residual_baselines import evaluate_n02_controller_counterfactual, N02_CONTROLLER_CANDIDATES
         calibration = []
         for i in range(12):
             audit = {
@@ -324,7 +324,10 @@ class AllTopicRunnerTests(unittest.TestCase):
         self.assertFalse(first["policy_tuning"]["tuned_on_test_data"])
         self.assertEqual(first["evaluation_partition"], "HELD_OUT_SYNTHETIC_THERMAL_PARAMETER_GROUPS")
         self.assertEqual(first["episodes"], 1)
-        self.assertEqual(len(first["policy_tuning"]["candidate_scores"]), 4)
+        self.assertEqual(len(first["policy_tuning"]["candidate_scores"]), len(N02_CONTROLLER_CANDIDATES))
+        self.assertEqual(len(N02_CONTROLLER_CANDIDATES), 8)
+        self.assertTrue(all(candidate["high_load"] == 1.0 for candidate in N02_CONTROLLER_CANDIDATES[4:]))
+        self.assertIn("validation_metrics", first["policy_tuning"]["candidate_scores"][0])
         self.assertFalse(first["policy_tuning"].get("hardware_calibrated", True))
 
     def test_n02_paired_controller_counterfactual_is_deterministic_and_non_actuating(self):
