@@ -129,6 +129,10 @@ class FastTrackPortfolioTests(unittest.TestCase):
                     value["degradation_detectable_from_telemetry"],
                     expected_residual > 1.0,
                 )
+        for row in rows:
+            self.assertIn("fan_current_a", row["inputs"])
+            self.assertIn("airflow_estimate_lps", row["inputs"])
+            self.assertIn("fan_pressure_drop_pa", row["inputs"])
         self.assertGreater(unknown_count, 0)
         self.assertTrue(any(r["inputs"]["temperature_sensor_fault"] for r in rows))
         self.assertTrue(any(r["inputs"]["temperature_sensor_stale"] for r in rows))
