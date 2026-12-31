@@ -67,6 +67,9 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
                 "ESTIMABLE_CONDITIONALLY", "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS"
             }
             assert topic["classical_baseline_comparison"]["gaussian_naive_bayes"]["accuracy"] >= 0
+            if topic_id in {"M01", "M02", "N01", "N02", "V01", "V02"}:
+                assert topic["regression_evidence"]
+                assert all(item["metrics"]["n"] > 0 for item in topic["regression_evidence"].values())
             assert topic["calibration"]["status"] in {
                 "TEMPERATURE_SCALED_ON_VALIDATION", "NOT_COMPUTED"
             }
