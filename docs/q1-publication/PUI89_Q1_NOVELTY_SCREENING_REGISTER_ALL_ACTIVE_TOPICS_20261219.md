@@ -92,4 +92,14 @@ This is a targeted discovery update, not a systematic review. The following sour
 
 ### Search gaps preserved
 
-No sufficiently specific new primary source was confirmed in this search pass for N01 personal-luggage handling-event reconstruction, N02 workload-conditioned thermal-model residual diagnosis, or S02 causal separation of terrain excitation from robot/system faults. These are unresolved search gaps, not evidence of novelty. M01/M02 distinctions require deeper claim-level searches. All 12 topics remain G1 HOLD pending systematic searches, full-text comparison and, where relevant, official patent-family review.
+No sufficiently specific new primary source was confirmed in this search pass for N02 workload-conditioned thermal-model residual diagnosis or S02 causal separation of terrain excitation from robot/system faults. These are unresolved search gaps, not evidence of novelty. M01/M02 distinctions require deeper claim-level searches. All 12 topics remain G1 HOLD pending systematic searches, full-text comparison and, where relevant, official patent-family review.
+
+
+### N01 focused search update — 1 January 2027
+
+Additional sources retrieved:
+- Kavaliauskas, Ž., Šajev, I., Blažiūnas, G., Gecevičius, G., and Kazlauskas, S. (2024). “Development and Investigation of a Smart Impact Detector for Monitoring the Shipment Transport Process.” *Applied Sciences*, 14(16), 7102. DOI: 10.3390/app14167102. The primary article describes an accelerometer-based shipment shock detector, continuous impact-magnitude recording, route tracking and a physical prototype/test. This establishes direct adjacent prior art for impact monitoring and shipment telemetry.
+- Honeywell International Inc. (2017). “Systems and methods of tracking smart luggage.” EP3181460A1, granted as EP3181460B1 (2020). The published claims describe an accelerometer sensor system associated with luggage identifying exit/trajectory events and triggering tracking-system state changes. This is directly relevant patent prior art for smart-luggage accelerometer-based event detection and tracking.
+- US10365150B2 (2019), “Travel facilitation system,” includes accelerometer-based shock detection and reporting for luggage.
+
+**N01 decision impact:** These sources do not establish that all six handling classes, payload-conditioned event classification or contact-impulse reconstruction are already disclosed in the same combination. They do establish that smart-luggage movement tracking and impact/shock monitoring are not novel. N01 must show a specific advance beyond those functions. The current generator's single event-conditioned feature vector also falls short of the canonical temporal event-reconstruction question. G1 HOLD remains.
