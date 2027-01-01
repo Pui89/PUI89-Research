@@ -4,43 +4,44 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Latest CI recheck:** [Run 53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383)  
-**Current PR HEAD:** `660422b34ed349b72d717b7395c600f74584a02d`  
+**Current PR HEAD:** `ac13a85b2d1741b51ef13c93ad8e2a8758da98f4`  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update
 
-The current Founder order supersedes the older H02 dependency freeze: **continue all 12 workstreams independently; do not hold C01, C02, N01 or any other topic because H02 is HOLD.** N02 remains excluded from experimental claims by the Canonical Registry, but its literature and methods draft may continue.
+The explicit Founder order is to continue all 12 workstreams independently. The previous H02 dependency freeze is superseded; H02 or N02 must not block the other topics. N02 remains excluded from experimental claims by the Canonical Registry, but its literature and proposed-method draft may continue.
 
 - All-12 ten-seed run #53200873905 generated 144,000 synthetic records. Independent audit verified 173/173 artifact hashes, all 120 dataset files at 1,200 records, no duplicate record IDs and no scenario-group split leakage. Eleven topics had complete synthetic metrics in each seed; H02's KNOWN test-group count prevented group-bootstrap intervals in that portfolio run. The portfolio runner correctly returned HOLD.
-- N02's generated outputs are not admissible research evidence because the current registry says PROPOSED / DOCUMENTED ONLY and Novelty HOLD.
-- H02's dedicated 3,600-record-per-seed run #53201938955 generated 36,000 records; all ten seeds had 20–29 KNOWN held-out groups and group-bootstrap intervals were estimable. KNOWN coverage was 27.41%; UNKNOWN was 72.59%; the scientific gate remains HOLD.
-- CI recheck #53203202383 passed the repository governance guard and all configured tests. The H02 seed datasets and seed reports matched the previous 3,600-record run exactly; this is a deterministic recheck, not a new independent replication.
-- The All-12 evidence audit is [here](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md); the latest H02 evidence audit is [here](evidence/H02_TEN_SEED_3600_RECORD_EVIDENCE_20270102.md).
+- N02 outputs are not admissible research evidence because the current registry says PROPOSED / DOCUMENTED ONLY and Novelty HOLD.
+- H02 dedicated 3,600-record-per-seed run #53201938955 generated 36,000 records; all ten seeds had 20–29 KNOWN held-out groups and group-bootstrap intervals were estimable. KNOWN coverage was 27.41%; UNKNOWN was 72.59%; the scientific gate remains HOLD.
+- CI rechecks #53203202383 and #53203819803 passed the repository governance guard and configured tests. The H02 seed datasets and reports matched exactly across the rechecks; these are reproducibility checks, not independent replications.
+- All-12 evidence audit: [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md). H02 evidence: [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDENCE_20270102.md).
 
-### Current manuscript inventory and completion levels
+### Current manuscript inventory
 
-Raw Markdown word counts below include headings, references and figure captions; they are approximate and not final main-text counts. The 15,000–20,000-word target is not met.
+Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 38,054 words. The 15,000–20,000-word target is not yet met.
 
-| Topic | Words | Current evidence summary | Completion level |
+| Topic | Words | Current work / evidence boundary | Level |
 |---|---:|---|---|
-| C01 | 3,841 | 6,000-image synthetic benchmark plus structured ten-seed baseline; no expert biological validation | Level 1 — FULL PAPER DRAFT |
-| C02 | 4,588 | Ten-seed synthetic triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 — FULL PAPER DRAFT |
-| H01 | 1,802 | Ten-seed synthetic occupancy; no real-home privacy validation | Below Level 1 |
-| H02 | 4,242 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 — FULL PAPER DRAFT |
-| N01 | 2,453 | Ten-seed event-feature classification; temporal reconstruction untested | Below Level 1 |
-| N02 | 1,953 | Proposed/documented only; no accepted experimental results | Below Level 1 |
-| M01 | 1,770 | Below majority baseline in 10/10 seeds | Below Level 1 |
-| M02 | 1,789 | Synthetic stability baseline only; no physical dynamics | Below Level 1 |
-| S01 | 1,799 | Below majority baseline in 10/10 seeds | Below Level 1 |
-| S02 | 3,395 | Below majority baseline in 7/10 seeds | Level 1 — FULL PAPER DRAFT |
-| V01 | 1,711 | Below majority baseline in 10/10 seeds | Below Level 1 |
-| V02 | 1,763 | High conditional score, 28.06% coverage | Below Level 1 |
+| C01 | 3,841 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
+| C02 | 4,588 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
+| H01 | 2,758 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
+| H02 | 4,242 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
+| N01 | 3,095 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
+| N02 | 2,772 | Proposed thermal observer and control protocol only; canonical scope lock prohibits accepted results | Below Level 1 |
+| M01 | 2,595 | Flood-depth prior art and scalar noise model; below majority baseline in 10/10 | Level 1 draft |
+| M02 | 2,613 | Two-wheel roll/fault prior art and simplified yaw residual; no physical dynamics | Level 1 draft |
+| S01 | 2,635 | Quadruped traversability prior art and robot-conditioned rule; below majority in 10/10 | Level 1 draft |
+| S02 | 4,018 | Vibration-source literature and signal decomposition; below majority in 7/10 | Level 1 draft |
+| V01 | 2,424 | Vehicle-flood literature and scenario hazard model; below majority in 10/10 | Level 1 draft |
+| V02 | 2,473 | Asynchronous fusion literature and quality/timestamp abstention; mean coverage 28.06% | Level 1 draft |
 
-**Current level counts:** 4/12 Level 1 drafts; 8/12 below Level 1; 0/12 Evidence-Complete; 0/12 G6; 0/12 Professor Review Ready. The current total is approximately 31,106 raw Markdown words, well below the 180,000–240,000 main-text target. No word padding is permitted.
+**Completion counts:** 11/12 Level 1 Full Paper Draft; 1/12 below Level 1 (N02); 0/12 Evidence-Complete; 0/12 G6; 0/12 Professor Review Ready. Level 1 does not mean word target achieved, novelty cleared or submission ready.
 
-### Negative and scope findings
+### Critical negative and scope findings
 
-M01, S01 and V01 are below their majority-class references in all ten seeds; S02 is below in seven of ten. These are negative results and must remain visible. H02's high conditional metrics must be interpreted with its 72.59% UNKNOWN burden. C01 structured-feature metrics are not the 6,000-image benchmark. N01 does not yet reconstruct temporal episodes. The 60 cross-product workstream records are screens, not transfer experiments. N02's artifact outputs are excluded by canonical scope.
+M01, S01 and V01 are below majority in all ten seeds; S02 is below in seven of ten. H02 conditional metrics must be interpreted with its 72.59% UNKNOWN burden. C01 structured-feature metrics are not the 6,000-image benchmark. N01 does not yet reconstruct temporal episodes. The 60 cross-product workstream entries are screens, not transfer experiments. N02 outputs remain excluded by canonical scope.
+
 
 ## Verified manuscript change — C01 prior-art and claim boundary (2027-01-01)
 
