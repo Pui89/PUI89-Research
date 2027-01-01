@@ -45,6 +45,9 @@ jobs:
       - name: Compile Python source, tools and tests
         run: python -m compileall -q research_tools src/pui89_core tests
 
+      - name: Install pinned test dependency
+        run: python -m pip install -e ".[test]"
+
       - name: Run topic generator and semantic contract tests (including H02 sensor faults)
         env:
           PYTHONPATH: src:.
