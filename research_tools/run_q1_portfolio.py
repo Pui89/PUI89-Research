@@ -82,6 +82,12 @@ def parse_json_stdout(stage: dict[str, Any]) -> dict[str, Any] | None:
         return None
 
 
+def find_multiseed_stage(stages: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Return the current ten-seed stage, with legacy five-seed fallback."""
+    return (next((s for s in stages if s.get("stage") == "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None)
+            or next((s for s in stages if s.get("stage") == "FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("runs/pui89_q1_portfolio"))
@@ -197,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
 
     plan_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_PLAN"), None)
     screen_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_EVIDENCE_SCREEN"), None)
-    seed_result = next((s for s in stages if s["stage"] == "FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None)
+    seed_result = find_multiseed_stage(stages)
     plan_json = parse_json_stdout(plan_result) if plan_result else None
     screen_json = parse_json_stdout(screen_result) if screen_result else None
     seed_json = parse_json_stdout(seed_result) if seed_result else None
