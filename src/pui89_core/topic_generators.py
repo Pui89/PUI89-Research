@@ -113,13 +113,14 @@ def _scenario(c,r):
   enough=len(usable)>=3 and not conflict
   value=("hazard_supported" if True in reports else "no_hazard_supported") if enough else None
   return {"sensor_quality":{k:_r(v) for k,v in quality.items()},
-   "sensor_fault":fault,"sensor_fault_mode":injected,"sensor_age_ms":sensor_age,
+   "sensor_fault":fault,"sensor_age_ms":sensor_age,
    "observed_hazard_flags":observed,"usable_sensor_count":len(usable),
    "cross_sensor_conflict":conflict},{"target":"multimodal_home_hazard_evidence_state",
    "value":value,"status":"KNOWN" if enough else "UNKNOWN",
    "source":"simulator_shared_latent_home_hazard_state_with_independent_modality_detection_and_injected_sensor_errors",
    "rule":"each modality estimates the same aggregate home-hazard-present state using declared sensitivity/specificity; false-positive, false-negative, stuck-positive and stuck-negative faults are injected; only fresh nonfaulty sensors are usable; require at least three usable sensors and unanimous reports; disagreement or insufficient usable sensors yields UNKNOWN",
-   "evaluation_reference":{"latent_hazard_present":hazard,"hazard_families":latent}}
+   "evaluation_reference":{"latent_hazard_present":hazard,"hazard_families":latent,
+                           "sensor_fault_mode":injected}}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
