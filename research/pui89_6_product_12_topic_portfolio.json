@@ -10,7 +10,7 @@
   },
   "shared_ai_core": {
     "is_product": false,
-    "owned_research_topics": 10,
+    "owned_research_topics": 12,
     "product_topic_infrastructure_slots": 72
   },
   "execution_lanes": [
@@ -39,7 +39,10 @@
     {
       "id": "P1",
       "name": "Coconut Harvest AI",
-      "topics": [],
+      "topics": [
+        "C01",
+        "C02"
+      ],
       "hardware_status": "CONCEPT_ONLY"
     },
     {
@@ -89,6 +92,20 @@
     }
   ],
   "topics": [
+    {
+      "id": "C01",
+      "title": "Automatic Coconut Appearance-Group Classification under Visual Variations",
+      "product_id": "P1",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "C02",
+      "title": "Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction",
+      "product_id": "P1",
+      "execution_status": "NOT_RUN",
+      "evidence_class": "NOT_ESTABLISHED"
+    },
     {
       "id": "S01",
       "title": "Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation",
@@ -159,6 +176,5 @@
       "execution_status": "NOT_RUN",
       "evidence_class": "NOT_ESTABLISHED"
     }
-  ],
-  "portfolio_status": "10_ACTIVE_TOPICS; C01_AND_C02_RETIRED_2027-01-02"
+  ]
 }
