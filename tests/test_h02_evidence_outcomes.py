@@ -24,7 +24,7 @@ def make(latent, status, value, mode_by_sensor=None, estimate_by_sensor=None, co
         "observed_hazard_flags":flags,"usable_sensor_count":len(usable),"usable_sensor_count_by_family":by_family,
         "cross_sensor_conflict":conflict,"cross_sensor_conflict_by_family":conflict_map},
       "ground_truth":{"status":status,"value":value,"evaluation_reference":{"latent_hazard_present":latent,
-        "hazard_families":{f:(latent and f=="water_leak") for f in FAMILIES},
+        "hazard_families":{f:latent for f in FAMILIES},
         "sensor_fault_mode":modes,"sensor_fault_truth":truth}}}
 
 class H02EvidenceAuditTests(unittest.TestCase):
@@ -38,7 +38,7 @@ class H02EvidenceAuditTests(unittest.TestCase):
         modes={n:"none" for n in COVERAGE}; estimates={n:False for n in COVERAGE}
         modes["water"]="false_positive"; estimates["water"]=False
         modes["smoke"]="none"; estimates["smoke"]=True
-        row=make(False,"KNOWN","no_hazard_supported",modes,estimates)
+        row=make(False,"UNKNOWN",None,modes,estimates)
         result=audit_rows([row],7)
         self.assertGreater(result["fault_diagnostic"]["fn"],0)
         self.assertGreater(result["fault_diagnostic"]["fp"],0)
