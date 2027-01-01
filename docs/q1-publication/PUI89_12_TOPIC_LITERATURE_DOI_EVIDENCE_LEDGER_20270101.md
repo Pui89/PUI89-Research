@@ -110,6 +110,53 @@
 
 **Appraisal still required:** distinguish roll/yaw estimation from instability anomaly detection; define fault/noise/road-disturbance identifiability and false-safe/false-alarm costs.
 
+## Additional publisher-verified sources added on 2027-01-02
+
+This update records additional directly relevant 2025–2027 publications checked during the current manuscript pass. Verification levels are stated conservatively: publisher/DOI metadata and abstracts were inspected unless a full-text inspection is explicitly noted. These records strengthen prior-art coverage but **do not complete a systematic review, establish novelty, or verify journal quartiles**.
+
+### C01 — Coconut appearance and maturity imagery
+
+- **Rajapaksha, P., Adikaram, K. K. L. B., & Palihakkara, I. (2026).** *Coconut Bunch Intelligence System: Image-Based Maturity Classification and Nut Count Prediction.* 2026 International Conference on Image Processing and Robotics (ICIPRoB). DOI: [10.1109/ICIPRoB69625.2026.11497814](https://doi.org/10.1109/ICIPRoB69625.2026.11497814). **Verification:** IEEE publisher metadata/abstract inspected. **Relevance:** 3,000 labelled coconut images and four maturity stages, plus bunch-level nut counting. **Boundary:** maturity-stage labels are not C01's four non-maturity operational appearance groups; nevertheless, this is a direct collision with generic claims to four-class coconut image classification.
+
+### C02 — Occlusion-aware fruit localization
+
+- **Liu, Z., Abeyrathna, R. M. R. D., Sampurno, R. M., Nakaguchi, V. M., & Ahamed, T. (2025).** *A new occlusion-avoidance and dual-view fruit localization method with a 6-DoF manipulator for orchard harvesting.* *Computers and Electronics in Agriculture*, 237(Part B), 110634. DOI: [10.1016/j.compag.2025.110634](https://doi.org/10.1016/j.compag.2025.110634). **Verification:** publisher metadata and abstract inspected. **Relevance:** explicit occlusion-avoidance fruit-center estimation, dual-view matching and manipulator-kinematic transforms; reported center RMSE ranges from 3.13 mm at 30 cm to 24.72 mm at 150 cm. **Boundary:** C02's current known-correspondence synthetic triangulation is not comparable to this physical orchard/manipulator evaluation and cannot claim generic novelty in occlusion-aware dual-view fruit localization.
+
+### H01 — Privacy-preserving occupancy
+
+- **Mah, D., & Tzempelikos, A. (2026).** *A two-stage privacy-preserving framework for occupancy and internal heat gain estimation in buildings using deep learning.* *Energy and Buildings*, 368, 117817. DOI: [10.1016/j.enbuild.2026.117817](https://doi.org/10.1016/j.enbuild.2026.117817). **Verification:** publisher metadata and abstract inspected. **Relevance:** experimentally evaluated masked-autoencoder features and token-level local differential privacy for occupancy inference. **Boundary:** different camera/feature pipeline; it demonstrates that privacy-aware occupancy estimation and formal privacy mechanisms are already prior art.
+- **Jeong, J., & Park, W.-K. (2025).** *Privacy-preserving labeling-free occupancy counting sensor based on ToF camera and clustering.* *ETRI Journal*, 47(5), 841–854. DOI: [10.4218/etrij.2025-0022](https://doi.org/10.4218/etrij.2025-0022). **Verification:** publisher metadata and accessible full text inspected. **Relevance:** ToF depth sensing and mean-shift clustering for real-time, labeling-free occupancy counting; the reported study includes 27 entry/exit events and approximately 270 depth frames, with over 90% accuracy in standard single-entry/exit cases. **Limitations:** a small, constrained doorway dataset and limited edge-case coverage; the paper's privacy characterization does not replace an independent attack/linkability evaluation for H01.
+
+### H02 — Degradation-aware hazard fusion
+
+- **Heng, J. B. W., Teo, T. H., & Kok, C. L. (2026).** *IoT-Based Hazard Detection Utilizing Degradation-Aware Learned Multimodal Fusion.* *Sensors*, 26(23), 7472. DOI: [10.3390/s26237472](https://doi.org/10.3390/s26237472). **Verification:** PubMed/MDPI bibliographic records and abstract inspected. **Relevance:** 640 physically captured audio-visual trials over real noise, low-light and physical-occlusion conditions, with embedded deployment analysis. **Boundary:** audio-visual hazard-sign/alarm recognition is not home leak/heat hazard assessment, but this is a direct methods comparator for degradation-aware multimodal fusion and demonstrates why synthetic corruption alone is insufficient.
+
+### N01 — Baggage handling and impact monitoring
+
+- **Koenig, F., Found, P. A., & Kumar, M. (2019).** *Condition monitoring for airport baggage handling in the era of Industry 4.0.* *Journal of Quality in Maintenance Engineering*, 25(3), 435–451. DOI: [10.1108/JQME-03-2018-0014](https://doi.org/10.1108/JQME-03-2018-0014). **Verification:** publisher record/abstract inspected. **Relevance:** six-month vibration-monitoring pilot on baggage-handling equipment at Heathrow Terminal 5. **Boundary:** equipment/cart condition monitoring is not suitcase-level temporal event reconstruction, but it further establishes vibration-based monitoring in baggage infrastructure.
+
+### N02 — Battery and cooling thermal fault diagnosis
+
+- **Naguib, M., Chen, J., Kollmeyer, P., & Emadi, A. (2025).** *Thermal fault detection of lithium-ion battery packs through an integrated physics and deep neural network based model.* *Communications Engineering*, 4, 79. DOI: [10.1038/s44172-025-00409-2](https://doi.org/10.1038/s44172-025-00409-2). **Verification:** Nature publisher full text and PubMed metadata inspected. **Relevance:** physics-plus-neural thermal prediction and residual-based detection/isolation of sensor, fan/pump and airflow faults on a 72-cell air-cooled battery pack; eight temperature sensors were used, with reported detection times of 13–45 minutes. **Boundary:** battery-pack hardware and fixed fan conditions differ from mobile edge-AI luggage, but generic claims to thermal RC residuals, airflow blockage detection or cooling-fault isolation are not novel.
+
+### S01 — Policy-dependent quadruped traversability
+
+- **Yan, C., Jiang, Y., Liu, Q., & Qin, J. (2026).** *Learning Policy-Dependent Traversability for Terrain-Aware Quadruped Navigation.* *IEEE Transactions on Automation Science and Engineering*, 23, 10325–10336. DOI: [10.1109/TASE.2026.3696520](https://doi.org/10.1109/TASE.2026.3696520). **Verification:** IEEE publisher metadata/abstract inspected. **Relevance:** policy-conditioned traversability estimates, policy-feasible costmaps, and multi-policy planning across unstructured terrain. **Boundary:** direct collision with generic robot/gait-conditioned traversability novelty claims; PUI89 must demonstrate a narrower, independently calibrated false-safe or sensor-uncertainty contribution.
+
+### M01 — Metric flood depth from vehicle imagery
+
+- **Chen, G., Booth, B. G., Vlaminck, M., Truong, A. M., De Baets, M., Philips, W., & Luong, H. (2026).** *Flood depth estimation using images of vehicles: A new image retrieval framework with annotated datasets.* *International Journal of Disaster Risk Reduction*, 147, 106541. DOI: [10.1016/j.ijdrr.2026.106541](https://doi.org/10.1016/j.ijdrr.2026.106541). **Verification:** ScienceDirect full text inspected. **Relevance:** 13,752 rendered vehicle references across viewpoints/depths, plus separate 200-image synthetic and 200-image real-world annotated datasets; reported MAE is 9.63 cm synthetic and 10.91 cm real. **Boundary:** car imagery is not rider-view scooter geometry, but metric vehicle-image flood-depth estimation is already established.
+
+### M02 — Motorcycle roll/lean estimation
+
+- **Nogueira, D. W. P., Leão, L. R., & Bacurau, R. M. (2026).** *Lean angle estimation for single-track vehicles using inertial drift compensation.* *Vehicle System Dynamics*. DOI: [10.1080/00423114.2026.2682933](https://doi.org/10.1080/00423114.2026.2682933). **Verification:** publisher metadata/abstract inspected. **Relevance:** instrumented Yamaha MT-03 naturalistic validation; reported roll-angle RMSE below 2° and MAE below 1.5°. **Boundary:** lean-angle estimation is not fault-aware instability anomaly diagnosis, but generic motorcycle roll-estimation claims are not novel.
+- **“High-Performance Motorbike Lean Angle Estimation.” (2025).** *IEEE Transactions on Control Systems Technology*, 33(6), 1983–1994. DOI: [10.1109/TCST.2025.3570866](https://doi.org/10.1109/TCST.2025.3570866). **Verification:** IEEE publisher metadata/abstract inspected. **Relevance:** inertial/GNSS-based lean-angle estimation with race-track testing. **Boundary:** another direct prior-art comparator for roll/lean state estimation.
+
+### V02 — Fault-resilient and asynchronous vehicle fusion
+
+- **Lu, Y., Li, G., Li, Z., & Wang, Z. (2026).** *Distributed State Estimation and Fault-Resilient Strategy for Safe Autonomous Driving under Multisensor Faults.* *IEEE Systems Journal*, Early Access. DOI: [10.1109/JSYST.2026.3720665](https://doi.org/10.1109/JSYST.2026.3720665). **Verification:** IEEE publisher metadata/abstract inspected. **Relevance:** distributed multisensor estimation, fault detection/isolation, reconstruction from healthy channels and constrained path tracking. **Boundary:** vehicle motion-state estimation/control is not identical to risk-evidence abstention, but generic fault-resilient multisensor fusion is established.
+- **Razm, S., & Olawoyin, R. (2027).** *Bayesian Multimodal Estimation of Driver Readiness via Adaptive Sensor Fusion for Safety-Critical Driving under Uncertainty.* *Reliability Engineering & System Safety*, 277, 113375. DOI: [10.1016/j.ress.2026.113375](https://doi.org/10.1016/j.ress.2026.113375). **Verification:** publisher metadata/abstract inspected. **Relevance:** latent dynamic state with adaptive Bayesian fusion for asynchronous, noisy and incomplete modalities. **Boundary:** driver readiness differs from road/water risk, but temporal asynchronous reliability-aware fusion is not new in isolation.
+
 ## Coverage and outstanding literature work
 
 | Topic | DOI records listed | Full-text appraisal status | Novelty status |
