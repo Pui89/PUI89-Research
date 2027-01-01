@@ -31,7 +31,7 @@ Five generator seeds: 18901, 28901, 38901, 48901, 8901. Each seed generated 1,20
 | 48901 | 207 | 36 | 0.072794 | 0.049707 | 0.213422 | 0.072573 | 0.196128 | 97.58% | 97.10% |
 | 8901 | 219 | 36 | 0.076546 | 0.042768 | 0.247077 | 0.076321 | 0.194481 | 92.69% | 93.15% |
 
-Unweighted across-seed means: mean 3D error 0.070823 m (SD 0.003989 m); median error 0.043736 m (SD 0.004046 m); P95 error 0.220206 m (SD 0.015195 m); range MAE 0.070614 m (SD 0.003976 m); position coverage 94.013% (SD 2.136 percentage points); range coverage 94.216% (SD 1.666 percentage points); reprojection RMSE 0.199625 px (SD 0.007917 px).
+Unweighted across-seed means: mean 3D error 0.070823 m (SD 0.003989 m); median error 0.043736 m (SD 0.004046 m); P95 error 0.220206 m (SD 0.015195 m); range MAE 0.070614 m (SD 0.003976 m); position coverage 94.013% (SD 2.136 percentage points); range coverage 94.216% (SD 1.666 percentage points); reprojection RMSE 0.199625 px (SD 0.007917 px). Mean 95% position radius by seed was 0.157873, 0.159092, 0.162482, 0.202242 and 0.171276 m; mean 95% range interval width was 0.325744, 0.328948, 0.333892, 0.419248 and 0.350581 m.
 
 ## Group-level bootstrap
 
