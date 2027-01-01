@@ -1,4 +1,6 @@
-# H02 Current-HEAD Synthetic Execution and Scientific Audit
+# H02 Historical Five-Seed Synthetic Execution and Scientific Audit
+
+> **SUPERSEDED for current H02 status by [H02 Ten-Seed Priority Execution Evidence](H02_TEN_SEED_PRIORITY_EVIDENCE_20270102.md).** This file remains as a historical audit of the earlier generator/evidence revision; do not use its five-seed metrics or v0.8.0 findings as current v1.0.1 evidence.
 
 **Audit date:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
