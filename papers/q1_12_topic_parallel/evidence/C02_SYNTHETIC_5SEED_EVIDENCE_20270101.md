@@ -31,7 +31,28 @@ Five generator seeds: 18901, 28901, 38901, 48901, 8901. Each seed generated 1,20
 | 48901 | 207 | 36 | 0.072794 | 0.049707 | 0.213422 | 0.072573 | 0.196128 | 97.58% | 97.10% |
 | 8901 | 219 | 36 | 0.076546 | 0.042768 | 0.247077 | 0.076321 | 0.194481 | 92.69% | 93.15% |
 
-Unweighted across-seed means: mean 3D error 0.070823 m (SD 0.003989 m); median error 0.043736 m (SD 0.004046 m); P95 error 0.220206 m (SD 0.015195 m); range MAE 0.070614 m (SD 0.003976 m); position coverage 94.013% (SD 2.136 percentage points); range coverage 94.216% (SD 1.666 percentage points); reprojection RMSE 0.199625 px (SD 0.007917 px). Mean 95% position radius by seed was 0.157873, 0.159092, 0.162482, 0.202242 and 0.171276 m; mean 95% range interval width was 0.325744, 0.328948, 0.333892, 0.419248 and 0.350581 m.
+Unweighted across-seed means for the geometry metrics: mean 3D error 0.070823 m (SD 0.003989 m); median error 0.043736 m (SD 0.004046 m); P95 error 0.220206 m (SD 0.015195 m); range MAE 0.070614 m (SD 0.003976 m); reprojection RMSE 0.199625 px (SD 0.007917 px). The coverage values in the original integrated report were produced by the superseded nearest-to-target selector; they are preserved in the historical table below, not treated as the corrected analysis.
+
+## Calibration selector audit and local re-analysis
+
+The original code selected the grid scale minimizing absolute distance from 95% validation coverage. This selected scale 1.0 even when validation coverage was below target in four seeds (91.74%–94.06%). The selector was corrected to choose the smallest scale that achieves at least 95% validation position coverage, or return no scale (HOLD) if none qualifies.
+
+- Corrected source commit: `49a8e9a1236cdfc123723902d718154a052e380e`.
+- Unit-test addition: `a3840a3f7dced11ba93ab5087a239fcd55e40fe5`.
+- Local selector assertions: 3/3 PASS.
+- Full integrated pipeline and full unit-test suite: NOT YET RERUN.
+- The following corrected results are a local re-analysis of the immutable five-seed datasets using the existing triangulation and 64-draw Monte Carlo functions with the revised selector. They are not a new GitHub Actions result.
+
+| Seed | Original selected scale | Original position coverage | Original range coverage | Corrected validation coverage at scale 1.25 | Corrected test position coverage | Corrected test range coverage | Corrected 95% group-bootstrap CI for position coverage |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 18901 | 1.00 | 92.19% | 93.23% | 99.15% | 96.88% | 97.40% | [95.09%, 99.19%] |
+| 28901 | 1.00 | 94.20% | 94.20% | 98.02% | 97.10% | 97.58% | [92.03%, 98.68%] |
+| 38901 | 1.00 | 93.40% | 93.40% | 98.11% | 97.17% | 98.11% | [96.39%, 99.64%] |
+| 48901 | 1.25 | 97.58% | 97.10% | 96.69% | 97.58% | 97.10% | [94.75%, 99.47%] |
+| 8901 | 1.00 | 92.69% | 93.15% | 98.28% | 97.26% | 98.17% | [94.33%, 99.23%] |
+| **Unweighted mean** | — | **94.01%** | **94.22%** | **98.05%** | **97.20%** | **97.67%** | — |
+
+All five empirical point estimates exceed 95% after the conservative selector. However, the group-bootstrap lower bound falls below 95% in three of five seeds. The result is promising but does not yet establish robust nominal calibration. The average 95% position radius increases to 0.20312 m and average 95% range interval width to 0.41864 m, exposing the coverage/precision trade-off.
 
 ## Group-level bootstrap
 
@@ -60,7 +81,8 @@ The resampling unit is scenario group, not individual record. The estimate is th
 3. Five seeds establish repeatability only under this generator.
 4. The single-view median-range baseline is a weak sanity-check reference, not a state-of-the-art comparator.
 5. Novelty clearance remains HOLD for C02; no claim-level prior-art clearance is established.
-6. Bibliography verification and independent scientific audit are incomplete.
+6. The corrected calibration selector has not been exercised by the integrated pipeline or full unit suite; only the helper assertions and local immutable-data re-analysis have been run.
+7. Bibliography verification and independent scientific audit are incomplete.
 7. The all-12 workflow remains HOLD because H01 and V02 negative controls fail across all five seeds and N02 fails in one seed.
 8. No professor review, journal submission or physical validation has occurred.
 
