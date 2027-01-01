@@ -82,6 +82,9 @@ Across all five seeds:
 
 The last result confirms the principal scientific limitation: the evidence policy receives an oracle-perfect fault indicator. The zero false-safe/false-alarm counts apply only to the KNOWN subset of this synthetic generator and must not be generalized to real homes, physical sensors, or unseen fault diagnostics. The 74.87% abstention rate is material and must be reported, not hidden.
 
+
+The cross-paper experimental protocol specifies at least **10 independent seeds** for initial synthetic studies. The audited workflow used five seeds; therefore it meets the workflow's local five-seed minimum but does **not** meet the broader protocol's 10-seed requirement. A 10-seed confirmatory run must follow, not precede, correction and protocol freeze of the H02 fault-diagnostic and sensor-coverage model.
+
 ## 5. Gate disposition
 
 | Gate | Status | Evidence / reason |
