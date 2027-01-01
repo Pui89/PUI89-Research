@@ -1,6 +1,4 @@
-> **Portfolio change — 2 January 2027:** Founder retired C01 and C02. Active portfolio is now 10 topics. All C01/C02 artifacts are retained for audit only; no further experiments or journal submission work is authorized under these topic IDs.
-
-# 10-Topic International Journal Manuscript Portfolio — Current Evidence Status
+# 12-Topic International Journal Manuscript Portfolio — Current Evidence Status
 
 **Last updated:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
@@ -8,7 +6,7 @@
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
 **Current PR HEAD:** `3c5e0776d3c499377ea29a66387696c60dafd3ca`  
 **Latest CI:** [Run #53204539588](https://github.com/Pui89/PUI89-Research/actions/runs/53204539588) — success; mandatory repository governance guard and configured tests passed.  
-**Portfolio disposition:** 10 active manuscripts in development; C01 and C02 archived; no evidence-complete or G6 paper confirmed.
+**Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
 ## 1. Latest verified execution
 
