@@ -54,3 +54,16 @@ The only plausible candidate is a narrowly defined, reproducible uncertainty-cov
 A December 2026 *Pattern Recognition* article by Dong and Li (180, Part C, Article 114249; DOI 10.1016/j.patcog.2026.114249) proposes split-conformal confidence calibration for multi-view 3D reconstruction. It uses visibility-aware geometric/photometric residuals and group-wise calibration to account for cross-view and within-scene dependence, and evaluates on DTU, ETH3D and Tanks and Temples. This is directly relevant to C02's uncertainty-coverage framing. It does not duplicate C02's coconut-specific synthetic geometry task, but it weakens any claim that scenario-group calibration or uncertainty coverage alone is a novel contribution. C02 must compare its empirical validation-scale selector and group-bootstrap reporting against conformal calibration, explain why its method is scientifically distinct, and report the limits of marginal versus group-conditional coverage. **G1 remains HOLD.**
 
 Source: https://doi.org/10.1016/j.patcog.2026.114249 (Mianqi Dong and Yi Li, *Conformalized confidence calibration for multi-view 3D reconstruction*, *Pattern Recognition*, December 2026, 180(C), 114249).
+
+## Additional orchard prior-art update — 1 January 2027
+
+Two December/September 2026 papers directly expand the collision zone:
+
+9. Zhao, K., Kang, C., Rogiers, S., Ghannoum, O., and Guo, Y. (2026). “Adapting SAM3 for 3D fruit counting with cross-view contrastive learning and Hough voting.” *Computers and Electronics in Agriculture*, 251, 112325. DOI: 10.1016/j.compag.2026.112325. The method fuses multi-view evidence to count and localize occluded fruit in 3D, with synthetic orchard and real apple/greenhouse fruit datasets. It is a close collision for the broad multi-view occluded-fruit localization claim.
+10. Liu, W., Chen, M., Wei, H., Xiao, H., Wang, J., Zou, X., and Luo, L. (2026). “Surface reconstruction of orchard crops under weak covisibility enhanced by iterative semantic cues and geometric priors.” *Computers and Electronics in Agriculture*, 251, 111989. DOI: 10.1016/j.compag.2026.111989. It addresses multi-view crop reconstruction under weak view overlap, semantic correspondence and geometric priors with real-orchard evidence.
+
+**Updated interpretation:** Alongside the 2025 dual-view fruit localization paper and Dong & Li's 2026 group-wise conformal calibration, these studies establish that multi-view, occlusion-aware 3D fruit/crop localization and reconstruction are active, directly overlapping areas. C02's remaining candidate is a narrowly specified four-view coconut pinhole-projection uncertainty benchmark, not a novel triangulation or fruit-localization algorithm. The usefulness and novelty of that benchmark are still unproven. **G1 HOLD remains.**
+
+Sources:
+- https://doi.org/10.1016/j.compag.2026.112325
+- https://doi.org/10.1016/j.compag.2026.111989
