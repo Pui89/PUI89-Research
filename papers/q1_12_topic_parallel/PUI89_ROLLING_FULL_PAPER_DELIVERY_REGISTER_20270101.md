@@ -1,3 +1,5 @@
+> **Founder portfolio decision — 2 January 2027:** C01 and C02 are retired and excluded from the active paper inventory. Historical drafts, evidence and source are retained for audit only. The active portfolio is 10 topics; no C01/C02 journal submission is planned.
+
 # PUI89 — Rolling Full-Paper Delivery Register
 
 **Last updated:** 2027-01-02  
@@ -5,7 +7,7 @@
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Latest CI recheck:** [Run 53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383)  
 **Current PR HEAD:** `3c5e0776d3c499377ea29a66387696c60dafd3ca`  
-**Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
+**Portfolio status:** 10 active working manuscripts; C01 and C02 archived; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update
 
@@ -23,8 +25,8 @@ Raw Markdown counts include headings, references and figure captions; they are n
 
 | Topic | Words | Current work / evidence boundary | Level |
 |---|---:|---|---|
-| C01 | 3,841 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
-| C02 | 4,604 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
+| C01 (ARCHIVED) | 3,841 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
+| C02 (ARCHIVED) | 4,604 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
 | H01 | 2,758 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
 | H02 | 4,802 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
 | N01 | 3,095 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
