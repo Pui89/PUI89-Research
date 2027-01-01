@@ -23,7 +23,7 @@ from pui89_core.synthetic_semantics import validate_semantic_records
 from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
 from research_tools.run_q1_fasttrack_parallel import build_72_cell_matrix
 from research_tools.integrated_synthetic_baseline import (
-    _label, _score_topic, _score_s02_source_separation, _select_c02_validation_scale,
+    _label, _score_topic, _score_s02_source_separation, _select_c02_validation_scale, _negative_control_gate,
 )
 
 
@@ -53,6 +53,29 @@ class FastTrackPortfolioTests(unittest.TestCase):
                         self.assertIsNone(gt["value"])
                     else:
                         self.assertTrue(gt.get("source"))
+
+    def test_negative_control_uses_mean_confidence_bound_not_high_p95_tail(self):
+        # A high-variance null can have a large sample p95 while its mean and
+        # one-sided upper confidence bound remain within the allowed margin.
+        values = [0.0] * 10 + [0.9] * 10
+        result = _negative_control_gate(values, majority_accuracy=0.60)
+        self.assertGreater(result["p95_accuracy"], result["p95_maximum_allowed_accuracy"])
+        self.assertLessEqual(
+            result["mean_accuracy_upper_95_ci"],
+            result["mean_upper_95_maximum_allowed_accuracy"],
+        )
+        self.assertEqual(result["status"], "PASS")
+        self.assertTrue(result["p95_is_diagnostic_only"])
+
+    def test_negative_control_holds_when_permutation_mean_exceeds_limit(self):
+        result = _negative_control_gate([0.8] * 20, majority_accuracy=0.50)
+        self.assertGreater(result["mean_accuracy"], result["mean_maximum_allowed_accuracy"])
+        self.assertEqual(result["status"], "HOLD")
+
+    def test_negative_control_requires_at_least_twenty_permutations(self):
+        result = _negative_control_gate([0.1] * 19, majority_accuracy=0.50)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertEqual(result["gate_method"], "HOLD_requires_at_least_20_permutation_replicates")
 
     def test_c02_uses_multiview_3d_triangulation_not_trivial_validity_classification(self):
         payload, _ = build_topic_artifacts("C02", count=1200, seed=8901)

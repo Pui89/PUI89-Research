@@ -546,6 +546,64 @@ def _centroid_predict(x_train, y_train, x_test, classes):
         (a - b) ** 2 for a, b in zip(vector, centroids[label]))) for vector in x_test]
 
 
+
+def _negative_control_gate(permutation_accuracies, majority_accuracy):
+    """Gate on a one-sided confidence bound for the mean shuffled-label accuracy.
+
+    The sample p95 remains diagnostic only: with 20 permutations it is the
+    second-highest draw and can be dominated by a high-variance random partition.
+    """
+    values = [float(value) for value in permutation_accuracies]
+    if not values:
+        return {
+            "mean_accuracy": 1.0,
+            "mean_accuracy_sd": 0.0,
+            "mean_accuracy_upper_95_ci": 1.0,
+            "p95_accuracy": 1.0,
+            "mean_maximum_allowed_accuracy": float(majority_accuracy) + 0.10,
+            "mean_upper_95_maximum_allowed_accuracy": float(majority_accuracy) + 0.20,
+            "p95_maximum_allowed_accuracy": float(majority_accuracy) + 0.20,
+            "p95_is_diagnostic_only": True,
+            "gate_method": "one_sided_t_95_upper_confidence_bound_for_permutation_mean",
+            "status": "HOLD",
+        }
+    ordered = sorted(values)
+    n = len(values)
+    mean_accuracy = sum(values) / n
+    variance = (
+        sum((value - mean_accuracy) ** 2 for value in values) / (n - 1)
+        if n > 1 else 0.0
+    )
+    standard_deviation = math.sqrt(max(0.0, variance))
+    p95_accuracy = ordered[min(n - 1, math.ceil(0.95 * n) - 1)]
+    mean_limit = float(majority_accuracy) + 0.10
+    upper_limit = float(majority_accuracy) + 0.20
+    if n < 20:
+        upper_95 = 1.0
+        gate_method = "HOLD_requires_at_least_20_permutation_replicates"
+    else:
+        # One-sided t(19) 95% critical value for the standard 20-replicate run.
+        # For larger samples, 1.96 is conservative relative to the t critical value.
+        t_critical = 1.729 if n == 20 else 1.96
+        upper_95 = min(1.0, mean_accuracy + t_critical * standard_deviation / math.sqrt(n))
+        gate_method = "one_sided_t_95_upper_confidence_bound_for_permutation_mean"
+    status = "PASS" if (
+        n >= 20 and mean_accuracy <= mean_limit and upper_95 <= upper_limit
+    ) else "HOLD"
+    return {
+        "mean_accuracy": mean_accuracy,
+        "mean_accuracy_sd": standard_deviation,
+        "mean_accuracy_upper_95_ci": upper_95,
+        "p95_accuracy": p95_accuracy,
+        "mean_maximum_allowed_accuracy": mean_limit,
+        "mean_upper_95_maximum_allowed_accuracy": upper_limit,
+        "p95_maximum_allowed_accuracy": upper_limit,
+        "p95_is_diagnostic_only": True,
+        "gate_method": gate_method,
+        "status": status,
+    }
+
+
 def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
                                     train_rows, test_rows, full_predictions, classes):
     feature_groups = sorted({column.split(".", 1)[0].split("[", 1)[0] for column in columns})
@@ -593,14 +651,10 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             sum(actual == predicted for actual, predicted in zip(y_test, negative_predictions)) / len(y_test)
         )
     majority_accuracy = max(sum(actual == label for actual in y_test) for label in set(y_test)) / len(y_test)
-    ordered_permutation_accuracies = sorted(permutation_accuracies)
-    negative_mean = sum(permutation_accuracies) / len(permutation_accuracies)
-    negative_p95 = ordered_permutation_accuracies[min(
-        len(ordered_permutation_accuracies) - 1, math.ceil(.95 * len(ordered_permutation_accuracies)) - 1
-    )]
-    negative_status = "PASS" if (
-        negative_mean <= majority_accuracy + 0.10 and negative_p95 <= majority_accuracy + 0.20
-    ) else "HOLD"
+    negative_summary = _negative_control_gate(permutation_accuracies, majority_accuracy)
+    negative_mean = negative_summary["mean_accuracy"]
+    negative_p95 = negative_summary["p95_accuracy"]
+    negative_status = negative_summary["status"]
     stress = {}
     for sigma in (0.25, 0.5, 1.0):
         rng = random.Random(8913 + int(sigma * 100))
@@ -624,10 +678,15 @@ def _classification_stress_evidence(x_train, y_train, x_test, y_test, columns,
             "method": "cryptographic_record_id_ordered_training_label_permutation",
             "permutation_replicates": len(permutation_accuracies),
             "mean_accuracy": negative_mean,
+            "mean_accuracy_sd": negative_summary["mean_accuracy_sd"],
+            "mean_accuracy_upper_95_ci": negative_summary["mean_accuracy_upper_95_ci"],
             "p95_accuracy": negative_p95,
+            "p95_is_diagnostic_only": True,
             "majority_class_reference_accuracy": majority_accuracy,
-            "mean_maximum_allowed_accuracy": majority_accuracy + 0.10,
-            "p95_maximum_allowed_accuracy": majority_accuracy + 0.20,
+            "mean_maximum_allowed_accuracy": negative_summary["mean_maximum_allowed_accuracy"],
+            "mean_upper_95_maximum_allowed_accuracy": negative_summary["mean_upper_95_maximum_allowed_accuracy"],
+            "p95_maximum_allowed_accuracy": negative_summary["p95_maximum_allowed_accuracy"],
+            "gate_method": negative_summary["gate_method"],
             "status": negative_status,
             "seed_sequence": "SHA256(PUI89-NEGCTRL, training record IDs, feature schema, replicate)"
         },
