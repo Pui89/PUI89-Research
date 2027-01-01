@@ -150,6 +150,10 @@ def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
         assert ev["latent_hazard_present"] is any(ev["hazard_families"].values())
     assert fault_fn > 0 and fault_fp > 0
     assert fault_tp + fault_fp + fault_fn + fault_tn == 5000 * 5
+    assert sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) >= 500
+    assert any(r["ground_truth"]["value"] == "hazard_supported" for r in rows)
+    assert any(r["ground_truth"]["value"] == "no_hazard_supported" for r in rows)
+    assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
