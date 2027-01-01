@@ -387,6 +387,19 @@ def _c02_stress_evidence(test_rows, baseline_mean_error):
     }
 
 
+def _select_c02_validation_scale(validation_coverage_by_scale, target=0.95):
+    """Choose the smallest scale that attains nominal coverage on validation data.
+
+    Selecting the nearest observed coverage can under-calibrate when the closest
+    grid point is below target. If no scale reaches target, fail closed.
+    """
+    eligible = [
+        float(scale) for scale, coverage in validation_coverage_by_scale.items()
+        if coverage is not None and math.isfinite(float(coverage)) and float(coverage) >= target
+    ]
+    return min(eligible) if eligible else None
+
+
 def _score_c02(rows):
     groups = defaultdict(set)
     for row in rows:
@@ -445,8 +458,7 @@ def _score_c02(rows):
         for scale in scale_grid:
             coverage = _c02_coverage(validation, scale)["position_coverage"]
             validation_coverage_by_scale[str(scale)] = coverage
-        fitted_scale = min(scale_grid, key=lambda scale: (
-            abs(validation_coverage_by_scale[str(scale)] - .95), abs(scale - 1.0)))
+        fitted_scale = _select_c02_validation_scale(validation_coverage_by_scale, target=0.95)
     test_uncertainty = _c02_coverage(test, fitted_scale) if fitted_scale is not None else None
     coverage_ci = None
     if test_uncertainty and len(test_uncertainty["group_position_coverage"]) >= 20:
@@ -491,8 +503,12 @@ def _score_c02(rows):
             "interpretation": "Conditional synthetic scenario-group bootstrap; not physical-world uncertainty."
         },
         "uncertainty_evaluation": {
-            "status": "CALIBRATED_3D_COVERAGE" if test_uncertainty and test_uncertainty["n"] else "NOT_ESTIMABLE",
-            "method": "64-draw pixel-noise Monte Carlo; validation-only multiplicative radius calibration",
+            "status": ("CALIBRATED_3D_COVERAGE" if test_uncertainty and test_uncertainty["n"]
+                       else "HOLD_VALIDATION_COVERAGE_TARGET_NOT_REACHED"),
+            "method": ("64-draw pixel-noise Monte Carlo; smallest validation-only scale achieving "
+                       "at least nominal position coverage; fail closed if no scale reaches target"),
+            "scale_selection_rule": "smallest_grid_scale_with_validation_position_coverage_at_least_target",
+            "validation_target_met": fitted_scale is not None,
             "validation_fitted_scale": fitted_scale,
             "validation_coverage_by_scale": validation_coverage_by_scale,
             "test_position_coverage_95": test_uncertainty["position_coverage"] if test_uncertainty else None,
@@ -506,7 +522,11 @@ def _score_c02(rows):
             "scope": "Synthetic pixel-noise model only; no physical sensor calibration claim."
         },
         "calibration": {
-            "status": "VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY" if fitted_scale is not None and test_uncertainty else "NOT_COMPUTED_REGRESSION_UNCERTAINTY",
+            "status": ("VALIDATION_FITTED_MONTE_CARLO_3D_UNCERTAINTY"
+                       if fitted_scale is not None and test_uncertainty
+                       else "HOLD_VALIDATION_COVERAGE_TARGET_NOT_REACHED"),
+            "scale_selection_rule": "smallest_grid_scale_with_validation_position_coverage_at_least_target",
+            "validation_target_met": fitted_scale is not None,
             "validation_fitted_scale": fitted_scale,
             "test_position_coverage_95": test_uncertainty["position_coverage"] if test_uncertainty else None,
             "test_range_coverage_95": test_uncertainty["range_coverage"] if test_uncertainty else None,
