@@ -135,7 +135,7 @@ def _scenario(c,r):
   all_negative=all(len(reports)>=2 and all(not flag for flag in reports)
                    for reports in reports_by_family.values())
   known=(not conflict) and (positive_supported or all_negative)
-  value="hazard_supported" if positive_supported else ("no_hazard_supported" if all_negative else None)
+  value=("hazard_supported" if positive_supported else "no_hazard_supported") if known else None
   return {"sensor_quality":quality,"sensor_health_score":health_score,
    "sensor_fault":fault_estimate,"sensor_age_ms":sensor_age,
    "sensor_coverage":{k:list(v) for k,v in H02_SENSOR_COVERAGE.items()},
