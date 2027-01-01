@@ -26,7 +26,7 @@ This file is the source of truth for topic ID, product ownership, canonical work
 
 ## Founder-approved Coconut three-paper workstream (30 December 2026)
 
-The Founder approved a controlled clarification that preserves the 12-topic / six-product invariant. C01 anchors Paper 01. C02 anchors Paper 02 localization and the subordinate C02-R reachability sub-study. C02-S is a system-level safety-aware planning and fault-recovery sub-study integrating C02/C02-R outputs; it is not a thirteenth topic or a new product. Localization metrics must never be presented as reachability or safety evidence. See [Founder-approved scope amendment](../../papers/coconut_synthetic_three_paper_portfolio/FOUNDER_APPROVED_SCOPE_AMENDMENT_20261230.md) for boundaries and gates.
+The Founder approved a controlled clarification that preserves the 12-topic / six-product invariant. C01 anchors Paper 01. C02 anchors Paper 02 localization and the subordinate C02-R reachability sub-study. C02-S is a system-level safety-aware planning and fault-recovery sub-study integrating C02/C02-R outputs; it is not a thirteenth topic or a new product. Localization metrics must never be presented as reachability or safety evidence. See [Founder-approved scope clarification](#founder-approved-coconut-three-paper-workstream-30-december-2026) for boundaries and gates.
 
 ## AI NOMAD N02 status and scope lock
 

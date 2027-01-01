@@ -203,7 +203,20 @@ def main(argv: list[str] | None = None) -> int:
     seed_json = parse_json_stdout(seed_result) if seed_result else None
 
     plan_pass = plan_result is not None and plan_result["status"] == "PASS" and plan_json is not None and plan_json.get("workstreams") == 72
-    screen_pass = screen_result is not None and screen_result["status"] == "PASS" and screen_json is not None and screen_json.get("workstreams_screened") == 72
+    screen_counts = (screen_json or {}).get("status_counts", {})
+    screen_manifest_found = (screen_json or {}).get("manifest_found", False)
+    screen_pass = (
+        screen_result is not None and screen_result["status"] == "PASS"
+        and screen_json is not None and screen_json.get("workstreams_screened") == 72
+        and screen_json.get("training_started") is False
+        and screen_json.get("dataset_download_started") is False
+        and screen_counts.get("ADAPTATION_REVIEW_REQUIRED") == 60
+        and sum(value for key, value in screen_counts.items() if key != "ADAPTATION_REVIEW_REQUIRED") == 12
+        and (
+            screen_manifest_found
+            or screen_counts.get("SCREENED_BLOCKED_MISSING_EVIDENCE") == 12
+        )
+    )
     seed_pass = (
         args.plan_only or (
             seed_result is not None and seed_result["status"] == "PASS"
@@ -247,6 +260,16 @@ def main(argv: list[str] | None = None) -> int:
                       "experiment_config_result": config_json},
         "workstream_plan": plan_json,
         "workstream_screen": screen_json,
+        "workstream_execution_scope": {
+            "product_topic_pairs": 72,
+            "primary_topic_pipelines": 12,
+            "cross_product_adaptation_reviews": 60,
+            "separate_72_dataset_or_72_paper_claim": False,
+            "adaptation_execution_authorized": False,
+            "screening_status_counts": screen_counts,
+            "manifest_found": screen_manifest_found,
+            "interpretation": "The 72 lanes are a product-topic applicability matrix; only 12 owner-product topics are primary. The 60 adaptation lanes remain review-only until independently approved."
+        },
         "multiseed_summary": seed_json,
         "stages": stages,
         "artifacts": hash_artifacts(output),
@@ -272,7 +295,10 @@ def main(argv: list[str] | None = None) -> int:
         "portfolio_status": portfolio_status,
         "products": 6, "topics": 12, "workstreams": 72,
         "governance_pass": governance_pass, "dossier_structure_pass": dossier_pass,
-        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass, "five_seed_execution_pass": seed_pass,
+        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass,
+        "screening_status_counts": screen_counts,
+        "adaptation_lanes_authorized": 0,
+        "five_seed_execution_pass": seed_pass,
         "expected_synthetic_records": report["execution"]["expected_synthetic_records"],
         "report": str(report_path),
         "q1_readiness": report["q1_readiness"],

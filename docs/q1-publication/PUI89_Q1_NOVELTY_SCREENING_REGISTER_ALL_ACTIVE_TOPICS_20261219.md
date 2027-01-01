@@ -73,3 +73,33 @@ Next search batches: C01/C02/S01/S02; H01/H02/N01/N02; V01/V02/M01/M02. Each bat
 ## 6. Current decision
 
 **All 12: NOVELTY HOLD / NOT CLEARED.** This register is now aligned to the canonical topic IDs, titles and scope boundaries. The evidence listed above is a preliminary collision sample only. No topic is rejected or approved for training on the basis of this document.
+
+
+## Search expansion — 1 January 2027 (new primary-source leads)
+
+This is a targeted discovery update, not a systematic review. The following sources sharpen existing collision zones; none changes a G1 decision to PASS.
+
+| Topic | Newly retrieved source | Evidence of overlap | Consequence for the canonical claim |
+|---|---|---|---|
+| C01 | Suneetha et al. (2026), *Indian Journal of Science and Technology* 19(38), 2639–2648, DOI 10.17485/IJST/v19i38.1293 | 3,050 coconut images; tender/mature/overmature labels informed by external appearance including colour, size, shape and husk; MobileNetV2 + LBP | No novelty claim for coconut external appearance/texture classification. C01 must defend its non-maturity label contract and benchmark protocol as useful and distinct. |
+| C01 | He et al. (2026), *Artificial Intelligence Review* 59, 259, DOI 10.1007/s10462-026-11658-8 | Systematic review of agricultural synthetic data; stresses realism, diversity, expert plausibility and real-domain transfer evaluation | C01 synthetic-only OOD evidence cannot establish real-world transfer. |
+| H01 | “Privacy-preserving labeling-free occupancy counting sensor based on ToF camera and clustering” (2025), *ETRI Journal* 47(5), 841–854, DOI 10.4218/etrij.2025-0022 | Privacy-preserving occupancy counting from ToF depth without identity-bearing RGB imagery | Identity-free occupancy utility is not novel by itself; H01 must distinguish its sensor combination, threat model and non-linkability evaluation. |
+| H02 | Xu et al. (2026), “SAFE: Sensor-Aware Fusion Engine for Fault-resilient In-home Health Activity Monitoring,” IEEE/ACM CHASE 2026, pp. 118–129, DOI 10.1109/CHASE69719.2026.00018 | Dynamic reliability-based reweighting suppresses degraded modalities in in-home sensor fusion | Generic sensor-aware fusion under faults is established. H02's possible distinction must be its explicit hazard / supported-no-hazard / UNKNOWN evidence contract and risk–coverage evaluation, not fusion alone. |
+| S01 | Kang et al. (2023), *Journal of Field Robotics* 40, 1130–1150, DOI 10.1002/rob.22175; Haddeler et al. (2022), *Frontiers in Robotics and AI*, DOI 10.3389/frobt.2022.887910 | Quadruped traversability mapping with IMU/LiDAR/camera/leg odometry, simulation and physical tests; terrain probing for collapsibility | Geometry-based traversability and robot-ground interaction are established. A threshold-only synthetic classifier is not a sufficient novel contribution; uncertainty and robot/gait conditioning must be materially differentiated. |
+| M02 | Formentin et al. (2012), “Fault detection in roll angle estimation for two-wheeled vehicles,” real-motorcycle fault injection study | Two-wheeler lean/roll estimation reliability and coherence/hardware fault detection already studied | M02 cannot claim novelty for motorcycle IMU/roll-angle fault detection alone; must show its distinct road-excitation versus incipient-instability separation under declared dynamics. |
+| V01 / M01 | Rozsa et al. (2021), “Water Hazard Depth Estimation for Safe Navigation of Intelligent Vehicles”; Riahi et al. (2022), *Sensors* 22(22), 8940, DOI 10.3390/s22228940; Zamanizadeh et al. (2025), *Environmental Modelling & Software* 192, 106572, DOI 10.1016/j.envsoft.2025.106572 | Real vehicle water-hazard depth estimation, accelerometric road-water depth estimation, and camera/LiDAR/DEM street-flood depth estimation | Water-depth estimation is established. M01 must distinguish rider-view and two-wheel hazard envelope; V01 must distinguish vehicle-centric road/water geometry under its declared adverse-condition scope. |
+| V02 | Fan et al. (2025), “Robust sensor fusion against on-vehicle sensor staleness,” arXiv:2506.05780; Razm & Olawoyin (2027), *Reliability Engineering & System Safety* 277, 113375, DOI 10.1016/j.ress.2026.113375 | Explicit timestamp offsets/staleness in vehicle fusion; Bayesian multimodal handling of asynchronous, noisy and missing signals | Asynchronous fusion and reliability weighting are not novel by themselves. V02 must demonstrate a distinct risk-calibrated abstention mechanism and measurable false-safe/risk–coverage advantage. |
+
+### Search gaps preserved
+
+No sufficiently specific new primary source was confirmed in this search pass for N02 workload-conditioned thermal-model residual diagnosis or S02 causal separation of terrain excitation from robot/system faults. These are unresolved search gaps, not evidence of novelty. M01/M02 distinctions require deeper claim-level searches. All 12 topics remain G1 HOLD pending systematic searches, full-text comparison and, where relevant, official patent-family review.
+
+
+### N01 focused search update — 1 January 2027
+
+Additional sources retrieved:
+- Kavaliauskas, Ž., Šajev, I., Blažiūnas, G., Gecevičius, G., and Kazlauskas, S. (2024). “Development and Investigation of a Smart Impact Detector for Monitoring the Shipment Transport Process.” *Applied Sciences*, 14(16), 7102. DOI: 10.3390/app14167102. The primary article describes an accelerometer-based shipment shock detector, continuous impact-magnitude recording, route tracking and a physical prototype/test. This establishes direct adjacent prior art for impact monitoring and shipment telemetry.
+- Honeywell International Inc. (2017). “Systems and methods of tracking smart luggage.” EP3181460A1, granted as EP3181460B1 (2020). The published claims describe an accelerometer sensor system associated with luggage identifying exit/trajectory events and triggering tracking-system state changes. This is directly relevant patent prior art for smart-luggage accelerometer-based event detection and tracking.
+- US10365150B2 (2019), “Travel facilitation system,” includes accelerometer-based shock detection and reporting for luggage.
+
+**N01 decision impact:** These sources do not establish that all six handling classes, payload-conditioned event classification or contact-impulse reconstruction are already disclosed in the same combination. They do establish that smart-luggage movement tracking and impact/shock monitoring are not novel. N01 must show a specific advance beyond those functions. The current generator's single event-conditioned feature vector also falls short of the canonical temporal event-reconstruction question. G1 HOLD remains.
