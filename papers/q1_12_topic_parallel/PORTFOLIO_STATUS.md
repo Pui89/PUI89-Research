@@ -4,7 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Latest CI-verified commit:** `65c3833bca35928e3bf5663301f4e038351f6e7d` — [Run #53210362599](https://github.com/Pui89/PUI89-Research/actions/runs/53210362599) succeeded, including checkout, canonical validation, mandatory governance guard, compile/tests, H02 ten-seed priority pipeline and immutable evidence upload. The next commit consolidates manuscript metadata and portfolio-register updates; its CI recheck is pending.  
+**Latest CI-verified commit:** `cbe0da7fa90bbe9ec48d9f73bbe81e51d798b0d3` — [Run #53212363065](https://github.com/Pui89/PUI89-Research/actions/runs/53212363065) succeeded, including repository checkout, canonical validation, mandatory governance guard, compile/tests, H02 ten-seed priority pipeline and immutable evidence upload. The following commit contains manuscript placeholder cleanup and portfolio status/register text only; it requires its own CI recheck.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
 ## 1. Latest verified execution
@@ -65,6 +65,13 @@ Raw Markdown word counts are approximate and include headings, references and fi
 | S02 | 4,524 | Expanded vibration-source literature and signal decomposition formulation; baseline below majority reference in 7/10 seeds; inverse-crime risk remains | Level 1 — FULL PAPER DRAFT |
 | V01 | 2,995 | Expanded vehicle-as-flood-gauge literature and scenario hazard formulation; baseline below majority reference in 10/10 seeds; no synchronized trajectories | Level 1 — FULL PAPER DRAFT |
 | V02 | 3,285 | Expanded asynchronous fusion literature and explicit quality/timestamp abstention formulation; 28.06% mean coverage remains low | Level 1 — FULL PAPER DRAFT |
+
+
+## 2C. Q1 journal candidate screening
+
+A preliminary all-topic journal matrix now records primary and secondary candidates for all 12 topics, with category-specific **SCImago/SJR 2025 Q1** evidence and exact source links: [PUI89 All-12 Q1 Journal Candidate Matrix](../../docs/q1-publication/PUI89_ALL12_Q1_JOURNAL_CANDIDATE_MATRIX_20270102.md). This is not a JCR quartile claim. No journal is finally selected; current author guidelines, live indexing, exact category/year, mandatory fees and submission declarations remain to be checked at the final target-journal gate. No APC or submission is authorized.
+
+The protocol coverage audit is available at [All-12 Protocol-to-Manuscript Gap Audit](evidence/ALL12_PROTOCOL_TO_MANUSCRIPT_GAP_AUDIT_20270102.md). It is an internal gap audit, not an independent external scientific audit.
 
 ## 3. Completion levels
 

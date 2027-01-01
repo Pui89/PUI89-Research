@@ -3,7 +3,7 @@
 **Last updated:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
-**Latest CI-verified commit:** `65c3833bca35928e3bf5663301f4e038351f6e7d` — [Run #53210362599](https://github.com/Pui89/PUI89-Research/actions/runs/53210362599) success, including governance guard and H02 ten-seed priority pipeline. Subsequent consolidated manuscript/status commit awaits its own CI recheck.  
+**Latest CI-verified commit:** `cbe0da7fa90bbe9ec48d9f73bbe81e51d798b0d3` — [Run #53212363065](https://github.com/Pui89/PUI89-Research/actions/runs/53212363065) success, including governance guard and H02 ten-seed priority pipeline. The following commit contains manuscript placeholder cleanup and portfolio status/register text only; its CI recheck remains pending.  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update
@@ -25,6 +25,11 @@ The latest manuscript pass added or corrected topic-specific prior-art analysis 
 ### 2027-01-02 — Claim matrices, declarations and literature search log
 
 All 12 manuscripts now include a topic-specific claim-level prior-art comparison matrix and link to the dated literature discovery log and central DOI ledger. Provisional publication declarations have been added, with funding, conflicts, final authorship/CRediT roles, approvals and target-journal AI disclosures explicitly pending author confirmation. Direct 2025–2027 comparator records were added across the portfolio. Abstracts and results for H01, M01, M02, S01, V01 and V02 were reconciled with the ten-seed evidence; negative results and coverage limitations are explicit. N02 remains PROPOSED / DOCUMENTED ONLY and has no accepted experimental results. This pass does not complete PRISMA systematic reviews, patent landscapes, independent audits, Q1 quartile verification or journal-specific submission versions.
+
+
+### 2027-01-02 — Q1 journal candidate screening and protocol coverage audit
+
+A preliminary all-topic journal candidate matrix now records primary and secondary targets for all 12 papers, with SJR 2025 category-specific Q1 evidence and source links. This is not a JCR claim and does not mean any manuscript is submission-ready. Current author guidelines, live indexing, mandatory fee routes and final declarations remain unresolved. The internal protocol-to-manuscript gap audit maps each topic's current evidence against its active research protocol; it is not an independent external scientific review.
 
 ### Current manuscript inventory
 
