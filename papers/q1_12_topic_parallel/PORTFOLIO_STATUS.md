@@ -21,7 +21,7 @@
 |---|---|
 | G0 — existing work inspected | Manuscript inventory and current evidence inspected; topic-level code/protocol review continues |
 | G1 — research design and novelty clearance | HOLD — all 12 topics |
-| G2 — experimental evidence generated and verified | Partial; topic-specific holds remain; C02 calibration selector correction awaits integrated rerun |
+| G2 — experimental evidence generated and verified | Partial — nine topics pass five-seed synthetic baseline and negative control; H01/V02 hold 5/5 and N02 holds 1/5. C02 selector is integrated-run verified; OOD/physical evidence remains incomplete |
 | G3 — statistical analysis completed | Partial; synthetic metrics exist, full topic-wise audit/integration remains |
 | G4 — Full Paper completed | HOLD — all 12 |
 | G5 — independent scientific and academic audit | HOLD — all 12 |
