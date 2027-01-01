@@ -89,6 +89,6 @@ def audit_dataset(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--input-root",type=Path,required=True); p.add_argument("--output",type=Path,required=True); a=p.parse_args()
     report=audit_dataset(a.input_root); a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    a.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"status":report["status"],"seed_count":report["seed_count"],"aggregate":report["aggregate"]},indent=2))
 if __name__=="__main__": main()
