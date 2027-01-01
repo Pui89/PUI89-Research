@@ -118,14 +118,27 @@ def test_H01_identity_free_occupancy_inputs():
         assert "face_embedding" not in row["inputs"] and "person_id" not in row["inputs"]
 
 
-def test_H02_distinct_hazard_modalities_do_not_create_false_conflicts():
-    for row in _rows("H02", 300, 20261220):
+def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
+    rows = _rows("H02", 5000, 20261220)
+    assert validate_topic_records(rows)["status"] == "PASS"
+    assert validate_semantic_records(rows)["status"] == "PASS"
+    assert any(r["inputs"]["cross_sensor_conflict"] for r in rows)
+    modes = {mode for r in rows for mode in r["inputs"]["sensor_fault_mode"].values()}
+    assert {"false_positive", "false_negative", "stuck_positive", "stuck_negative"} <= modes
+    assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
+    assert any(r["ground_truth"]["value"] == "hazard_supported" for r in rows)
+    assert any(r["ground_truth"]["value"] == "no_hazard_supported" for r in rows)
+    for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert x["cross_sensor_conflict"] is False
-        assert gt["status"] == ("KNOWN" if x["usable_sensor_count"] >= 3 else "UNKNOWN")
+        assert set(x["observed_hazard_flags"]) == {
+            "water", "smoke", "temperature", "electrical", "humidity"
+        }
+        assert "latent_hazard_present" not in x
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
-        assert "simulator_hazard_state" not in x
+        if x["cross_sensor_conflict"]:
+            assert gt["status"] == "UNKNOWN"
+        assert isinstance(gt["evaluation_reference"]["latent_hazard_present"], bool)
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
