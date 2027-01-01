@@ -97,3 +97,15 @@ International-journal versions: Nuanmanee Phromnil as first author; Olarik Surin
 - C02 novelty screen: `75eba662aa20b9514bbc19d342bd5dc430f45308`.
 
 **Release principle:** any topic that independently reaches G6 must be added to the Professor Review Queue immediately; it must not wait for the other 11 topics. No topic currently meets that release condition.
+
+
+## Latest integrated execution — run 53134031750 (2027-01-01)
+
+- Workflow run: [53134031750](https://github.com/Pui89/PUI89-Research/actions/runs/53134031750), run number 448; workflow conclusion **failure / portfolio HOLD**. Run head commit: `2a29ec0f015f4ca65a8f6bb6731b08682012c02a`.
+- Artifact: `pui89-five-seed-all-12-synthetic-evidence`, artifact ID `18398989260`, 36,237,599 bytes; ZIP SHA-256 `9cc31f763591d5f39519141bc143901a49b6232c529da93a4fb97c5d207b456a`. Retained through 2027-01-15 per GitHub artifact metadata.
+- All five seeds completed the 12-topic data-generation stage, structural/semantic/hash/split audit, and 6×12 evidence-matrix construction. Each seed contains 14,400 records; portfolio total is 72,000 synthetic records. This is synthetic evidence only.
+- The 15-test Fast Track suite passed in this run. The integrated baseline evaluated all 12 topic lanes per seed, but its scientific-metrics gate reported only 10/12 topics complete in each seed. H01 and V02 were the blockers in all five seeds because the executed commit still used the legacy high-p95 permutation gate. N02 remains PROPOSED / DOCUMENTED only under the canonical registry and its legacy diagnostics do not advance G2.
+- The current working branch subsequently contains a proposed mean-confidence-bound negative-control gate and regression tests; these changes were not part of run 53134031750. They remain **awaiting integrated verification**. Do not rewrite this run's HOLD as PASS or claim H01/V02 G2 clearance.
+- C02's conservative validation-scale selector was exercised by the C02 unit test and integrated baseline in the archived run: seed 18901 selected scale 1.25, with test position coverage 96.88% and group-bootstrap CI [95.09%, 99.19%]. Across five seeds the empirical point-coverage mean was 97.20%; group-bootstrap lower bounds remained below 95% in three seeds. Synthetic projection evidence only; no physical camera/orchard validation.
+- C02 novelty screening was updated with Dong & Li (2026), *Pattern Recognition*, DOI 10.1016/j.patcog.2026.114249, on group-wise conformal calibration for multi-view 3D reconstruction. This increases the burden for any generic uncertainty-calibration novelty claim. C02 remains G1 HOLD and is not G6.
+- Professor Review Queue remains empty; no paper was sent. No journal package has reached G8; no G9 submission is authorized.
