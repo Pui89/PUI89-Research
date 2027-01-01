@@ -1,7 +1,7 @@
-# PUI89 — Canonical 12-Topic Research Registry
+# PUI89 — Canonical Research Registry (10 Active Topics)
 
 **Version:** 1.4 (Founder-approved retirement of Coconut research topics C01 and C02)  
-**Date:** 30 December 2026  
+**Date:** 2 January 2027  
 **Status:** UPDATED — 10 active research topic IDs remain after Founder-approved retirement of Coconut topics C01 and C02 on 2 January 2027. Their source code, datasets, manuscripts and evidence are preserved in the archive and are not active research or publication work. N02 remains subject to novelty review. This is not evidence of research completion.  
 **Portfolio invariant:** 10 active research topics remain across the six-product portfolio. Coconut Harvest AI remains a product concept but currently has no active canonical research topic. Shared AI Core is infrastructure, not a seventh product.
 
