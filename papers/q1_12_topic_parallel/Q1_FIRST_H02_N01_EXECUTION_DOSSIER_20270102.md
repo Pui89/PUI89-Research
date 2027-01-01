@@ -33,9 +33,8 @@ Five-seed synthetic baseline: 6,000 records; standardized nearest-centroid; mean
 
 ## Current execution record — 2027-01-02
 
-- Current PR #451 remains Draft and unmerged. Branch is 220 commits ahead of main; its 71 changed files make it too broad to merge without separate scope review.
-- Latest source-code CI run [53190437627](https://github.com/Pui89/PUI89-Research/actions/runs/53190437627) succeeded on commit `45a17b321aba82561a42d959e64078ad8bc5225c`; it ran all 16 workflow steps and uploaded the five-seed evidence artifact. Later branch commits added audit tooling and documentation.
-- A new all-12 workflow run [53195994119](https://github.com/Pui89/PUI89-Research/actions/runs/53195994119) is in progress on commit `0a22ab98768ae3e0b448238cfc25649c3561128a`; as of this dossier update, its preflight, compile, topic tests and contract suites have passed, while the full orchestration step is still running.
+- Current PR #451 remains Draft and unmerged. Branch is 225 commits ahead of main; its 71 changed files make it too broad to merge without separate scope review.
+- Original data run [53190437627](https://github.com/Pui89/PUI89-Research/actions/runs/53190437627) succeeded on generator commit `45a17b321aba82561a42d959e64078ad8bc5225c`. Latest all-12 workflow [53196269010](https://github.com/Pui89/PUI89-Research/actions/runs/53196269010) succeeded on PR HEAD `9c6069b58c32d987ea7924a366ec34988f8006d5`; all 16 steps passed, including **21 pytest tests**, five-seed orchestration and artifact upload. The H02 generator was unchanged from the original data commit; the latest artifact digest is `33e894c29a774d0eafe1aa8244f40a61fed9c49b743d24f23efd9bdf05e078fe`.
 - H02's current evidence and scientific HOLD are recorded in the current-head audit and latent-outcome audit. The H02 manuscript's results, discussion and conclusion were aligned to current evidence; prior 2026/2027-01-01 figures are no longer represented as current results.
 - N01 has not been advanced in this execution lane. Its older static event-feature baseline is historical and does not satisfy the temporal episode-reconstruction requirement. N01 remains blocked by the required H02-first sequence.
 - No merge, publication, submission, physical validation or certification was performed.
