@@ -37,7 +37,7 @@ def _mean_sd(values: list[float]) -> dict[str, float | None]:
     }
 
 
-def build_h02_seed(output: Path, seed: int, count: int) -> dict[str, Any]:
+def build_h02_seed(output: Path, seed: int, count: int, evaluate_baseline: bool = True) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=False)
     payload, metadata = build_topic_artifacts("H02", count, seed)
     metadata = {**metadata, "path": "H02.jsonl", "bytes": len(payload)}
@@ -59,7 +59,7 @@ def build_h02_seed(output: Path, seed: int, count: int) -> dict[str, Any]:
     (output / "manifest.json").write_bytes(manifest_bytes)
     rows = [json.loads(line) for line in payload.decode("utf-8").splitlines() if line.strip()]
     audit = audit_rows(rows, seed)
-    baseline = _score_topic(rows, "H02")
+    baseline = _score_topic(rows, "H02") if evaluate_baseline else {"status": "NOT_RUN"}
     result = {
         "seed": seed,
         "record_count": len(rows),
