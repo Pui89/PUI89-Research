@@ -11,8 +11,9 @@
 - Synthetic classical baseline plus negative control passed 5/5 seeds for C01, C02, H02, M01, M02, N01, S01, S02 and V01.
 - H01 and V02 negative-control gates remain HOLD in all five seeds.
 - N02 negative-control gate remains HOLD in seed 8901; four other seeds passed.
-- C02 has a results-bearing working-draft update and two SVG result figures. A selector defect was corrected in source; local re-analysis yields test position/range point coverage above 95% in all five seeds, but group-bootstrap lower bounds remain below 95% in three seeds. Integrated rerun and full suite are pending.
-- The integrated all-topic workflow remains HOLD/failure. Synthetic software evidence is not physical validation or journal-ready research.
+- C02 has a results-bearing working-draft update and two SVG result figures. The corrected selector was verified in integrated run 53132766336: scale 1.25 and point coverage above 95% in all five seeds; group-bootstrap lower bounds remain below 95% in three seeds.
+- S02 has a results-bearing working-draft update with five-seed component RMSE and bootstrap intervals. Its main source-attribution classifier is below majority accuracy in all five seeds; template-family matching and lack of OOD/physical evidence keep it on HOLD.
+- The integrated all-topic workflow 53132766336 remains HOLD/failure because H01 and V02 negative controls fail in all five seeds and N02 fails in one seed. The 15-test Fast Track unit suite passed. Synthetic software evidence is not physical validation or journal-ready research.
 
 ## Gate status
 
@@ -31,7 +32,7 @@
 
 ## Current detailed register
 
-See [PUI89 Rolling Full-Paper Delivery Register](PUI89_ROLLING_FULL_PAPER_DELIVERY_REGISTER_20270101.md) for topic-by-topic experiment, evidence, statistics, figures, manuscript, academic audit, G6, professor queue, journal and G9 statuses.
+See [PUI89 Rolling Full-Paper Delivery Register](PUI89_ROLLING_FULL_PAPER_DELIVERY_REGISTER_20270101.md) for topic-by-topic experiment, evidence, statistics, figures, manuscript, academic audit, G6, professor queue, journal and G9 statuses. S02 evidence and novelty records are linked from that register.
 
 ## C02 evidence and novelty
 

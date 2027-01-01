@@ -12,7 +12,7 @@
 | Topic | Synthetic baseline / 5 seeds | Integrity and split audit | Statistics | Results figures | Full Paper | G1 novelty | G2 evidence | G3 statistics | G4 Full Paper | G5 academic audit | G6 Professor review | Professor queue | Journal package | G9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | C01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| C02 | 5/5 complete | PASS | 5-seed metrics, group bootstrap; corrected local coverage analysis above 95% pointwise, group CI below 95% in 3/5; integrated rerun pending | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — corrected selector not yet integrated-run verified | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary Q1/Q2 journal screen completed; see C02_JOURNAL_TARGET_SCREEN_20270101.md; no package/G8 | Not authorized |
+| C02 | 5/5 complete; corrected selector integrated | PASS | 5-seed metrics; point coverage above 95% all seeds; group CI lower below 95% in 3/5 | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — no OOD/physical evidence | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary Q1/Q2 screen; no G8 package | Not authorized |
 | H01 | 5/5 baseline computed; negative control HOLD 5/5 | PASS | In run report; gate unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | H02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | M01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
@@ -45,9 +45,17 @@
 - Added editable SVG Figures 4 and 5.
 - Added [C02 five-seed evidence record](evidence/C02_SYNTHETIC_5SEED_EVIDENCE_20270101.md).
 - Added [C02 preliminary novelty screen](evidence/C02_NOVELTY_SCREENING_20270101.md).
-- C02 mean 3D position error across seeds: 0.0708 m; mean range MAE: 0.0706 m. The original nearest-target selector produced 94.01% mean position coverage; after correcting it to choose the smallest validation scale reaching at least 95%, local re-analysis yielded 97.20% mean test position coverage and 97.67% mean range coverage. Group-bootstrap lower bounds remain below 95% in 3/5 seeds; integrated rerun and full tests are pending.
+- C02 mean 3D position error: 0.0708 m; mean range MAE: 0.0706 m. Corrected selector is verified in integrated run 53132766336; scale 1.25 selected in all five seeds, with mean held-out position/range point coverage 97.20%/97.67%. Group-bootstrap lower bounds remain below 95% in 3/5 seeds. The 15-test Fast Track suite passed; overall portfolio remains HOLD due H01, V02 and N02.
 - C02 remains G1 HOLD because existing work already covers multi-camera fruit triangulation, occlusion-aware localization and multi-view fusion. Its potential benchmark/uncertainty contribution is not yet established.
 - C02 is **not G6**. No professor package has been sent or placed in the review queue.
+
+## S02 rolling release record
+
+- S02 has five-seed component reconstruction results and 95% scenario-group bootstrap intervals; its main source-attribution classifier is below majority accuracy in all five seeds.
+- The auxiliary anomaly-threshold indicator has 100% precision but only 66.22% mean recall; it is not a validated fault alarm.
+- Independent input audit found no latent component arrays in the 6,000 S02 inputs; both legacy source-availability flags were false throughout.
+- Added [S02 five-seed evidence record](evidence/S02_SYNTHETIC_5SEED_EVIDENCE_20270101.md) and [S02 novelty screen](evidence/S02_NOVELTY_SCREENING_20270101.md).
+- S02 remains G1 HOLD: 2023 outdoor mobile-robot studies already distinguish terrain- and system-induced vibration; current matched generator/estimator templates create inverse-crime risk. No OOD or physical robot validation.
 
 ## Current blockers and next executable work
 
@@ -66,7 +74,7 @@ International-journal versions: Nuanmanee Phromnil as first author; Olarik Surin
 
 ## Evidence and version history
 
-- Evidence workflow: run `53113553129`; artifact SHA-256 `9294818979b254f099fe6d1bdf7da53bfe2da9c86dcab30fb2decfaa9d3237a9`.
+- Evidence workflow: run `53132766336`; artifact ID `18399311508`; artifact SHA-256 `e3c696f0c0b83d45f9f54f91e6a6f1e2ef9c2e18e0d7bcbf1f5a3dbcfb4f78d6`. Fast Track unit suite: 15/15 PASS; full portfolio result HOLD.
 - C02 results manuscript update: `40bce3e64c1bd50c771339968bee3a4d4b32a629`.
 - C02 evidence record: `d6c6dc4a57070b86a24aa0aa4381ac7a8a7152cc`.
 - C02 Figures 4–5: `e13d2b3697d02bd97e5acea6daeae39ffce40106`, `a46bd3af3cdafd4d29a7853bfa1b1b367ccf3a0c`.

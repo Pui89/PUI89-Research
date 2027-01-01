@@ -4,10 +4,11 @@
 **Evidence class:** SYNTHETIC ONLY  
 **Status:** Topic-specific synthetic baseline complete across five seeds; NOT G6; NOT submission-ready  
 **Repository:** `Pui89/PUI89-Research`  
-**Evidence commit:** `70de17572b98f8442ed4ab84b2572e2c69580de9`  
-**Workflow:** [GitHub Actions run 53113553129](https://github.com/Pui89/PUI89-Research/actions/runs/53113553129)  
+**Evidence commit:** `5dbf798e09549a4bb8d9b824c67e35e2bad929dd`  
+**Workflow:** [GitHub Actions run 53132766336](https://github.com/Pui89/PUI89-Research/actions/runs/53132766336)  
+**Artifact ID:** `18399311508`
 **Artifact:** `pui89-five-seed-all-12-synthetic-evidence`  
-**Artifact SHA-256:** `9294818979b254f099fe6d1bdf7da53bfe2da9c86dcab30fb2decfaa9d3237a9`
+**Artifact SHA-256:** `e3c696f0c0b83d45f9f54f91e6a6f1e2ef9c2e18e0d7bcbf1f5a3dbcfb4f78d6`
 
 ## Reproducibility and integrity
 
@@ -40,8 +41,10 @@ The original code selected the grid scale minimizing absolute distance from 95% 
 - Corrected source commit: `49a8e9a1236cdfc123723902d718154a052e380e`.
 - Unit-test addition: `a3840a3f7dced11ba93ab5087a239fcd55e40fe5`.
 - Local selector assertions: 3/3 PASS.
-- Full integrated pipeline and full unit-test suite: NOT YET RERUN.
-- The following corrected results are a local re-analysis of the immutable five-seed datasets using the existing triangulation and 64-draw Monte Carlo functions with the revised selector. They are not a new GitHub Actions result.
+- Fast Track unit suite: **15/15 PASS** in workflow run 53132766336, including the corrected selector test.
+- Integrated five-seed run: C02 topic outputs generated and negative control passed 5/5; corrected selector chose 1.25 in all five seeds.
+- Overall all-topic workflow returned HOLD because H01 and V02 negative controls failed in all seeds and N02 failed in one seed. Aggregate seed completion is zero because each all-topic seed contains at least one topic-level HOLD.
+- Group-bootstrap coverage intervals below were independently recalculated locally from 36 held-out scenario groups per seed; the integrated report does not emit these coverage intervals.
 
 | Seed | Original selected scale | Original position coverage | Original range coverage | Corrected validation coverage at scale 1.25 | Corrected test position coverage | Corrected test range coverage | Corrected 95% group-bootstrap CI for position coverage |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -86,4 +89,4 @@ The resampling unit is scenario group, not individual record. The estimate is th
 7. The all-12 workflow remains HOLD because H01 and V02 negative controls fail across all five seeds and N02 fails in one seed.
 8. No professor review, journal submission or physical validation has occurred.
 
-**Decision:** C02 has a reproducible, topic-specific synthetic geometry baseline and a results-bearing manuscript update. It does not pass G6. The immediate next research work is uncertainty under-coverage diagnosis and claim-level novelty review; do not promote this evidence to physical performance or a complete perception-system claim.
+**Decision:** C02 has a reproducible, topic-specific synthetic geometry baseline; corrected integrated calibration point estimates exceed 95% in all five seeds, while group-bootstrap lower bounds remain below 95% in three seeds. It does not pass G6. The next work is claim-level novelty clearance, broader waveform/camera-model OOD design, physical validation and independent academic audit; do not promote this evidence to physical performance or a complete perception-system claim.
