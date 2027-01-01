@@ -120,6 +120,8 @@ This update records additional directly relevant 2025–2027 publications checke
 
 ### C02 — Occlusion-aware fruit localization
 
+- **Hu, S., Sun, M., Zhao, C., & Xiong, Y. (2026).** *Calibration-enhanced multi-view RGB-D vision for robust recognition and 3D localization of strawberries under occlusions.* *Computers and Electronics in Agriculture*, 241, 111221. DOI: 10.1016/j.compag.2025.111221. **Verification:** ScienceDirect publisher metadata/abstract inspected. **Relevance:** dual RGB-D calibration and multi-view fusion for occluded strawberry localization; the abstract reports 6.31 mm RMSE under mild and 12.62 mm under moderate occlusion, with greenhouse platform validation. **Boundary:** strawberry crop and RGB-D pipeline differ from C02's synthetic coconut pinhole geometry, but this is a direct method comparator for occlusion-aware multi-view fruit localization.
+
 - **Liu, Z., Abeyrathna, R. M. R. D., Sampurno, R. M., Nakaguchi, V. M., & Ahamed, T. (2025).** *A new occlusion-avoidance and dual-view fruit localization method with a 6-DoF manipulator for orchard harvesting.* *Computers and Electronics in Agriculture*, 237(Part B), 110634. DOI: [10.1016/j.compag.2025.110634](https://doi.org/10.1016/j.compag.2025.110634). **Verification:** publisher metadata and abstract inspected. **Relevance:** explicit occlusion-avoidance fruit-center estimation, dual-view matching and manipulator-kinematic transforms; reported center RMSE ranges from 3.13 mm at 30 cm to 24.72 mm at 150 cm. **Boundary:** C02's current known-correspondence synthetic triangulation is not comparable to this physical orchard/manipulator evaluation and cannot claim generic novelty in occlusion-aware dual-view fruit localization.
 
 ### H01 — Privacy-preserving occupancy

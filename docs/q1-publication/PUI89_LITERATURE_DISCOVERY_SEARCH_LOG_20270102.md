@@ -46,6 +46,7 @@ The following query strings were issued during the 2027-01-02 pass. They are rep
 23. `"Coconut Bunch Intelligence System: Image-Based Maturity Classification and Nut Count Prediction" authors DOI 10.1109/ICIPRoB69625.2026.11497814`
 24. `"Lean angle estimation for single-track vehicles using inertial drift compensation" authors 10.1080/00423114.2026.2682933`
 25. `"Privacy-preserving labeling-free occupancy counting sensor based on ToF camera and clustering" authors ETRI Journal 47 5 841 854 2025`
+26. `10.1016/j.compag.2025.111221 fruit localization RGB-D occlusion Hu`
 
 ## 3. Source-level verification and appraisal register
 
