@@ -185,3 +185,17 @@ This is an initial parallel screen for all 12 pipelines, not a G8 package and no
 ### Journal-screen decision boundary
 
 The clearest verified $0-author-publication-fee routes in this initial screen are the subscription route at Computers and Electronics in Agriculture and the subscription route at IJITSR. However, CEA's own guide cautions that algorithm-prototyping papers based on previously published datasets are preliminary and expects a more scientifically rigorous author-collected dataset under controlled and reported conditions. C01 and C02 are currently synthetic-only, so CEA is a scope/quality candidate for later only after a real-data validation study; it is not a presently viable G8 target. Smart Agricultural Technology similarly emphasizes practical farm-scale/production-environment systems and own field-collected data, so the synthetic-only coconut papers are not ready for that venue either. IEEE traditional publication routes avoid the OA APC but can still incur mandatory overlength charges; exact page limits and any other charges must be checked against the final manuscript type. Fully OA options such as Smart Agricultural Technology, AgriEngineering and IET Wireless Sensor Systems require APC payment unless a documented waiver or institutional agreement applies. No APC waiver has been assumed. No journal is selected as the final target, and no G8 package is claimed complete.
+
+
+## Latest verified execution — run 53157554240 (2027-01-01)
+
+Workflow run: https://github.com/Pui89/PUI89-Research/actions/runs/53157554240
+Commit: `7907c3e63f57295cf308321397b4c92bc02348fb`
+Result: workflow and all job steps succeeded. The run compiled source, validated canonical configurations and dossiers, ran governance/statistical/orchestration/12×6 contract tests, executed the five-seed all-12 orchestration and uploaded an immutable artifact.
+
+Artifact: `pui89-five-seed-all-12-synthetic-evidence`; ID `18408502665`; 36,239,329 bytes; ZIP SHA-256 `bc1dc197ef4d585fa412ac69da07972377d4588aa973398c92b06186bdd685f1`; retention through 2027-01-15.
+
+**Interpretation boundary:** the workflow reports `FIVE_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY`, 6 products, 12 topics, 72 workstreams, 72,000 expected synthetic records, and successful governance/configuration/plan/screen checks. However, the fail-closed adaptation screen reports 12 `SCREENED_BLOCKED_MISSING_EVIDENCE`, 60 `ADAPTATION_REVIEW_REQUIRED`, and **0 adaptation lanes authorized**. The run therefore does not establish topic-level experimental completion, novelty, independent ground-truth validity, locked-test statistics, independent validation, G1/G2/G3, or G6. Workflow success is infrastructure/orchestration success, not scientific paper acceptance.
+
+The run used two portfolio workers and four workstream workers; no additional Actions run was triggered by this update. G6/Professor Review Queue remains empty. Continue topic-specific work only when its evidence and adaptation authorization exist; do not convert screened workstream plans into experimental results.
+
