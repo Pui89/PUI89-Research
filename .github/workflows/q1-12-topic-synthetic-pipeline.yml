@@ -45,6 +45,11 @@ jobs:
       - name: Compile Python source, tools and tests
         run: python -m compileall -q research_tools src/pui89_core tests
 
+      - name: Run topic generator and semantic contract tests (including H02 sensor faults)
+        env:
+          PYTHONPATH: src:.
+        run: python -m pytest tests/test_topic_generators.py -q
+
       - name: Validate 12 research dossiers
         run: python tools/validate_q1_submission_dossiers.py
 
