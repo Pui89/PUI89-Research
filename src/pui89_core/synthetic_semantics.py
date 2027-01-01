@@ -45,7 +45,7 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2", "terrain_component_mps2",
                 "robot_anomaly_component_mps2", "sensor_noise_component_mps2", "terrain_event_indices",
                 "robot_fault_type", "terrain_type", "sensor_fault_injected"},
-        "H02": {"simulator_hazard_state"},
+        "H02": {"simulator_hazard_state", "latent_hazard_present", "hazard_families", "sensor_fault_truth", "sensor_fault_mode"},
         "N01": {"simulator_event_state", "peak_impact_exposure_index"},
         "N02": {"simulator_thermal_resistance_k_per_w", "cooling_degradation_injected",
                 "degradation_severity", "fan_efficiency_factor", "airflow_factor",
@@ -194,7 +194,7 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
         expected_known = (not conflict) and (positive_supported or all_negative)
         if (gt["status"] == "KNOWN") != expected_known:
             errors.append("H02_evidence_threshold_contract_mismatch")
-        expected_value = "hazard_supported" if positive_supported else ("no_hazard_supported" if all_negative else None)
+        expected_value = ("hazard_supported" if positive_supported else "no_hazard_supported") if expected_known else None
         if gt.get("value") != expected_value:
             errors.append("H02_evidence_state_mismatch")
         if isinstance(flags, dict):
