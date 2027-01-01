@@ -410,13 +410,19 @@ def validate_topic_records(rows):
     if gt.get("status")!="UNKNOWN": errors.append(f"{p}:n02_faulted_telemetry_must_be_UNKNOWN")
    if gt.get("status")=="KNOWN":
     value=gt.get("value") or {}
-    telemetry=inputs.get("temperature_telemetry_c")
-    reference=inputs.get("healthy_reference_temperature_c")
+    evaluation_reference=gt.get("evaluation_reference") or {}
+    true_temperature=evaluation_reference.get("true_temperature_c")
+    reference_temperature=evaluation_reference.get("healthy_reference_temperature_c")
     residual=value.get("thermal_model_residual_c")
-    if telemetry is None or reference is None or not isinstance(residual,(int,float)):
+    telemetry=inputs.get("temperature_telemetry_c")
+    observed_reference=inputs.get("healthy_reference_temperature_c")
+    if (true_temperature is None or reference_temperature is None
+        or not isinstance(residual,(int,float)) or telemetry is None or observed_reference is None):
      errors.append(f"{p}:n02_known_record_missing_residual_inputs")
-    elif abs(residual-round(float(telemetry)-float(reference),4))>0.0002:
-     errors.append(f"{p}:n02_residual_inconsistent_with_observations")
+    elif abs(float(residual)-round(float(true_temperature)-float(reference_temperature),4))>0.0002:
+     errors.append(f"{p}:n02_latent_residual_inconsistent_with_simulator_reference")
+    elif abs(round(float(telemetry)-float(observed_reference),4)-float(residual))>0.181:
+     errors.append(f"{p}:n02_observed_residual_exceeds_declared_sensor_noise")
  if len(codes)>1: errors.append("mixed_topic_dataset_not_allowed")
  return {"status":"PASS" if not errors else "FAIL","records_checked":len(rows),"topic_codes":sorted(codes),"errors":errors,"human_annotation_used":False,"pseudo_labels_used":False,"training_authorized":False}
 def generate_topic_dataset(topic_code,count=100,seed=89):
