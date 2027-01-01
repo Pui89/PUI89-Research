@@ -3,21 +3,23 @@
 **Audit date:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
 **Branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
-**Audited HEAD:** `45a17b321aba82561a42d959e64078ad8bc5225c`  
-**Workflow:** [Run 53190437627](https://github.com/Pui89/PUI89-Research/actions/runs/53190437627)  
+**Original generator-evidence commit:** `45a17b321aba82561a42d959e64078ad8bc5225c`  
+**Latest validated PR HEAD:** `9c6069b58c32d987ea7924a366ec34988f8006d5` (H02 generator unchanged since the original evidence commit)  
+**Original data run:** [Run 53190437627](https://github.com/Pui89/PUI89-Research/actions/runs/53190437627)  
+**Latest full validation:** [Run 53196269010](https://github.com/Pui89/PUI89-Research/actions/runs/53196269010)  
 **PR:** [#451 — H02: conflict-aware multimodal sensor fault simulation](https://github.com/Pui89/PUI89-Research/pull/451)  
-**Evidence artifact:** `pui89-five-seed-all-12-synthetic-evidence`, ID `18421632056`  
-**Artifact ZIP SHA-256:** `372a2bbd1e3827e6dfa755d3e5624465f436cac62dc06ffbe528eddd344fe55c`
+**Original evidence artifact:** ID `18421632056`; ZIP SHA-256 `372a2bbd1e3827e6dfa755d3e5624465f436cac62dc06ffbe528eddd344fe55c`  
+**Latest validation artifact:** ID `18422859589`; ZIP SHA-256 `33e894c29a774d0eafe1aa8244f40a61fed9c49b743d24f23efd9bdf05e078fe`
 
 ## 1. Verified execution facts
 
 - Workflow ran on the audited HEAD above and completed with `conclusion=success`.
 - All 16 workflow steps completed successfully, including canonical configuration structure checks, compileall, pytest, dossier structure checks, governance tests, workstream screening tests, statistical utility tests, scenario split tests, five-seed orchestration and artifact upload.
-- Topic generator and semantic contract tests: **18 passed**.
+- Original source test suite: **18 passed**. Latest validation on PR HEAD 9c6069 ran **21 tests passed** (including the new H02 latent-outcome audit tests).
 - The five-seed runner completed seeds `8901, 18901, 28901, 38901, 48901`.
 - Each seed generated 1,200 synthetic records per topic × 12 topics = 14,400 records. Portfolio total: 72,000 synthetic records, including 6,000 H02 records.
 - Each seed's H02 structural and semantic audit reports PASS. This is a record-integrity/contract result, not scientific validity or physical validation.
-- Artifact archive digest was independently recomputed locally and matches the GitHub Actions artifact digest.
+- Both artifact archive digests were independently recomputed locally and match their GitHub Actions artifact digests. The latest artifact was extracted and its five H02 per-seed baseline metrics matched the original dataset exactly.
 
 ## 2. H02 per-seed baseline results
 
@@ -113,3 +115,11 @@ The cross-paper experimental protocol specifies at least **10 independent seeds*
 PR #451 is still a Draft PR with 204 commits and 67 changed files relative to `main`. Its scope is substantially broader than the H02 title. No merge was performed. A successful workflow does not justify merging this divergent branch.
 
 **Evidence boundary:** This audit concerns generated synthetic records and software execution only. No real home sensor, physical hazard, physical robot, consumer product or certified alarm was tested.
+
+## 7. Latest validation addendum — 2027-01-02
+
+- Latest validated PR HEAD: `9c6069b58c32d987ea7924a366ec34988f8006d5`; the H02 generator and semantic implementation remain unchanged from original generator-evidence commit `45a17b321aba82561a42d959e64078ad8bc5225c`.
+- Latest workflow [53196269010](https://github.com/Pui89/PUI89-Research/actions/runs/53196269010) completed **SUCCESS** with all 16 steps. The targeted pytest step reported **21 passed**. Full all-12 five-seed orchestration completed and uploaded artifact ID `18422859589`.
+- Latest artifact SHA-256 was independently recomputed: `33e894c29a774d0eafe1aa8244f40a61fed9c49b743d24f23efd9bdf05e078fe`. Re-extracted H02 per-seed results exactly matched the original 6,000-record dataset.
+- PR #451 remains OPEN / DRAFT / UNMERGED. At this validation snapshot it contains 225 commits and 71 changed files relative to `main`; no merge was performed.
+- This latest CI success validates software, audit tests and reproducible synthetic execution. It does not change H02's scientific HOLD disposition.
