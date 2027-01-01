@@ -20,7 +20,7 @@
 | N01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | N02 | 4/5 negative controls PASS; 1/5 HOLD (seed 8901) | PASS | In run report; one seed unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | S01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| S02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
+| S02 | 5/5 complete; zero-component control PASS 5/5 | PASS; no latent input leakage | Component RMSE + group bootstrap; main classifier below majority in 5/5; anomaly recall 66.22% | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD — 2023 prior art; matched-template risk | Partial/HOLD — no OOD/physical data | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | V01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | V02 | 5/5 baseline computed; negative control HOLD 5/5 | PASS | In run report; gate unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 
@@ -48,6 +48,14 @@
 - C02 mean 3D position error: 0.0708 m; mean range MAE: 0.0706 m. Corrected selector is verified in integrated run 53132766336; scale 1.25 selected in all five seeds, with mean held-out position/range point coverage 97.20%/97.67%. Group-bootstrap lower bounds remain below 95% in 3/5 seeds. The 15-test Fast Track suite passed; overall portfolio remains HOLD due H01, V02 and N02.
 - C02 remains G1 HOLD because existing work already covers multi-camera fruit triangulation, occlusion-aware localization and multi-view fusion. Its potential benchmark/uncertainty contribution is not yet established.
 - C02 is **not G6**. No professor package has been sent or placed in the review queue.
+
+## S02 rolling release record
+
+- S02 has five-seed component reconstruction results and 95% scenario-group bootstrap intervals; its main source-attribution classifier is below majority accuracy in all five seeds.
+- The auxiliary anomaly-threshold indicator has 100% precision but only 66.22% mean recall; it is not a validated fault alarm.
+- Independent input audit found no latent component arrays in the 6,000 S02 inputs; both legacy source-availability flags were false throughout.
+- Added [S02 five-seed evidence record](evidence/S02_SYNTHETIC_5SEED_EVIDENCE_20270101.md) and [S02 novelty screen](evidence/S02_NOVELTY_SCREENING_20270101.md).
+- S02 remains G1 HOLD: 2023 outdoor mobile-robot studies already distinguish terrain- and system-induced vibration; current matched generator/estimator templates create inverse-crime risk. No OOD or physical robot validation.
 
 ## S02 rolling release record
 
