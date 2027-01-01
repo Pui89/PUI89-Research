@@ -1,12 +1,14 @@
-# PUI89 — Active International Journal Manuscript Programme (10 Topics)
+# PUI89 — Twelve Parallel Q1 Manuscript Programme
 
-**Portfolio:** 6 products × 10 active topic lanes  
+**Portfolio:** 6 products × 12 topic lanes  
 **Status:** Manuscript scaffolds committed for review; none is submission-ready.  
 **Execution:** Synthetic generator and paper experiments are NOT YET RUN in this change.  
 **Policy:** zero-cost research; no human annotation, manual label correction or AI pseudo-labels; deterministic GT only; UNKNOWN for insufficient evidence; no fabricated results; no unapproved CI or paid compute.
 
 ## Portfolio
 
+- [C01](C01.md) — Deterministic Synthetic Ground Truth for Four-Class Observable Coconut Surface-Appearance Grouping (Coconut Harvest AI)
+- [C02](C02.md) — Multi-View Geometry-Based Three-Dimensional Localization of Coconut Harvest Targets under Occlusion (Coconut Harvest AI)
 - [S01](S01.md) — Robot-Specific Terrain Traversability Assessment from Geometric and Contact-Related Synthetic Ground Truth (PUI89 Sentinel)
 - [S02](S02.md) — Signal-Based Vibration Source Attribution for a Quadruped Inspection Robot under Sensor Faults (PUI89 Sentinel)
 - [H01](H01.md) — Identity-Free Indoor Occupancy-State Estimation from Privacy-Constrained Multimodal Signals (AI HOME)
@@ -17,10 +19,6 @@
 - [V02](V02.md) — Asynchronous Multimodal Vehicle-Risk Evidence Fusion with Quality- and Freshness-Aware Abstention (PUI89 AI Global SUV)
 - [M01](M01.md) — Rider-View Flood-Hazard Assessment with Visibility-Dependent Water-Depth Uncertainty (AI Step-Through Scooter)
 - [M02](M02.md) — Two-Wheel Stability-Anomaly Detection under IMU and Wheel-Speed Sensor Faults (AI Step-Through Scooter)
-
-## Archived Coconut topics
-
-C01 and C02 were retired by Founder instruction on 2 January 2027. Historical files remain available for audit only and are not active manuscripts, experiments or submission candidates. See [Coconut topic retirement register](COCONUT_C01_C02_RETIREMENT_REGISTER_20270102.md).
 
 ## Mandatory release gates for every paper
 
