@@ -3,8 +3,8 @@
 **Last updated:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
-**Latest CI recheck:** [Run 53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — in progress; earlier completed rechecks are historical evidence only  
-**Current PR HEAD:** `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`  
+**Latest CI recheck:** [Run 53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — success on manuscript commit `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`; status/register-only commit `9a2a854` was not separately rerun  
+**Current PR HEAD:** `9a2a8545d865b36d7c892e894f46be3e82e04ea6`  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update

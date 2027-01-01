@@ -4,8 +4,8 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Current PR HEAD:** `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`  
-**Latest completed CI:** [Run #53204539588](https://github.com/Pui89/PUI89-Research/actions/runs/53204539588) — success on commit `3c5e0776d3c499377ea29a66387696c60dafd3ca`. **Current HEAD recheck:** [Run #53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — in progress; no PASS claimed for the latest edits yet.  
+**Current PR HEAD:** `9a2a8545d865b36d7c892e894f46be3e82e04ea6`  
+**Latest completed CI:** [Run #53204539588](https://github.com/Pui89/PUI89-Research/actions/runs/53204539588) — success on commit `3c5e0776d3c499377ea29a66387696c60dafd3ca`. **Latest manuscript CI:** [Run #53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — success on manuscript commit `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`; H02 priority lane and configured tests passed. The subsequent `9a2a854` commit only updates portfolio status/register text and was not separately rerun.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
 ## 1. Latest verified execution
