@@ -86,7 +86,7 @@ def _scenario(c,r):
           "humidity_event":r.random()<.10}
   hazard=any(latent.values())
   quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
-  fault={name:(quality[name]<.10) for name in quality}
+  fault={}
   sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
   sensitivity={"water":.91,"smoke":.94,"temperature":.90,"electrical":.92,"humidity":.88}
   specificity={"water":.97,"smoke":.98,"temperature":.96,"electrical":.97,"humidity":.95}
@@ -96,6 +96,9 @@ def _scenario(c,r):
    mode=r.choices(("none","false_positive","false_negative","stuck_positive","stuck_negative"),
                   weights=(.78,.07,.07,.04,.04),k=1)[0]
    injected[name]=mode
+   # Injected sensor errors are explicitly fault-flagged; a faulty channel
+   # must never contribute to the supported/unsupported evidence decision.
+   fault[name]=(quality[name]<.10 or mode!="none")
    if mode=="stuck_positive": flag=True
    elif mode=="stuck_negative": flag=False
    elif mode=="false_positive": flag=True if not hazard else (r.random()<sensitivity[name])
