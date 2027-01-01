@@ -42,6 +42,9 @@ jobs:
       - name: Validate canonical 12-topic experiment configurations
         run: python tools/validate_q1_experiment_configs.py
 
+      - name: Run mandatory repository governance guard
+        run: python research_tools/pui89_governance_guard.py --root .
+
       - name: Compile Python source, tools and tests
         run: python -m compileall -q research_tools src/pui89_core tests
 
