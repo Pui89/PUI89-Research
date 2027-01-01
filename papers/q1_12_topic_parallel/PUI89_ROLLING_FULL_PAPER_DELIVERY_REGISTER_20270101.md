@@ -7,6 +7,14 @@
 **Evidence commit:** `70de17572b98f8442ed4ab84b2572e2c69580de9`  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
+## Verified manuscript change — C01 prior-art and claim boundary (2027-01-01)
+
+Updated C01 manuscript commit: [074de7c7c62f890996c7a13da44a124673a15549](https://github.com/Pui89/PUI89-Research/commit/074de7c7c62f890996c7a13da44a124673a15549).
+
+The C01 Related Work section now contains a claim-level comparison against coconut maturity classification (Parvathi & Tamil Selvi, 2021; Suneetha et al., 2026), occlusion-conditioned coconut-cluster detection (2022), and the 2026 agricultural synthetic-data review. The manuscript now explicitly narrows the candidate contribution to the four operational, non-biological appearance groups and deterministic synthetic appearance-parameter benchmark. It does not claim novelty for coconut classification, occlusion handling, or synthetic agricultural imagery generally.
+
+This is a substantive literature-positioning correction, not G1 clearance. The C01 G1 status remains HOLD; G6 remains NOT PASSED. The closest-paper full-text/patent search, expert validation of the four operational groups, and any defensible real-domain validation remain open.
+
 ## Consolidated topic register
 
 | Topic | Synthetic baseline / 5 seeds | Integrity and split audit | Statistics | Results figures | Full Paper | G1 novelty | G2 evidence | G3 statistics | G4 Full Paper | G5 academic audit | G6 Professor review | Professor queue | Journal package | G9 |
