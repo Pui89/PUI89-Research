@@ -1,5 +1,5 @@
 # PUI89 topic experiment configuration — H02
-# Status: specification only; values marked TBD must be approved before execution.
+# Status: ten-seed synthetic execution completed; confirmatory protocol and scientific acceptance remain HOLD.
 schema_version: "1.0"
 topic:
   id: "H02"
@@ -8,7 +8,7 @@ topic:
   registry: "docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
   protocol: "docs/q1-publication/PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md"
   dossier: "docs/q1-publication/research_dossiers/H02.md"
-  status: "DOCUMENTED"
+  status: "SYNTHETIC_EXECUTION_COMPLETE_SCIENTIFIC_HOLD"
   novelty_status: "NOT_YET_CLEARED"
 research:
   question: "Can the system distinguish supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities?"
@@ -118,11 +118,25 @@ physical_validation:
   status: "NOT_YET_VERIFIED"
   separate_protocol_required: true
   synthetic_results_are_physical_evidence: false
+execution_evidence:
+  status: "PASS_SYNTHETIC_EXECUTION_ONLY"
+  workflow_run: "53201181717"
+  pr_source_head: "1ca1ba4af576afb5b043ef679414dd633d9cb745"
+  workflow_checkout_commit: "77acae692bd386d1446c658d40089755d03b15e9"
+  artifact_id: "18425777231"
+  artifact_sha256: "83b095bdf5c45ca17f240c78d72eb4e1b3bd7ebfc87a148df29c908b1c172352"
+  seeds: [8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901]
+  records_per_seed: 1200
+  total_records: 12000
+  mean_known_coverage: 0.27125
+  unknown_rate: 0.72875
+  group_bootstrap_status: "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS_ALL_SEEDS"
+  scientific_gate: "HOLD"
 release_gates:
-  G0_scope_and_protocol: "DOCUMENTED"
+  G0_scope_and_protocol: "DOCUMENTED_NOT_FROZEN"
   G1_data_rights_integrity: "NOT_YET_VERIFIED"
-  G2_generator_and_ground_truth: "V1.0.1_CI_AND_10_SEED_CONFIRMATION_PENDING"
-  G3_benchmark_and_statistics: "NOT_YET_VERIFIED"
+  G2_generator_and_ground_truth: "V1.0.1_TEN_SEED_SYNTHETIC_EXECUTION_PASS_SCIENTIFIC_HOLD"
+  G3_benchmark_and_statistics: "HOLD_GROUP_COUNT_BASELINES_AND_RISK_COVERAGE_INCOMPLETE"
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"
