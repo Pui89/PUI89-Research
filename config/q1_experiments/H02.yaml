@@ -20,10 +20,12 @@ research:
 data:
   evidence_class: "SYNTHETIC_SPECIFIED"
   modalities:
-    - Declared water/leak
-    - humidity
-    - temperature
-    - electrical-load and environmental telemetry; simulator event state is GT only.
+    - Water/leak observations
+    - Smoke observations
+    - Temperature observations
+    - Electrical-load observations
+    - Humidity observations
+    - Sensor coverage is a declared synthetic assumption, not a hardware specification.
   generator_revision: "1.0.1"
   seed_policy: "At least 10 independent deterministic seeds; record every seed and dataset/split manifest hash"
   ground_truth:
@@ -61,18 +63,21 @@ model:
 baselines:
   - name: "Per-sensor thresholds"
     status: "CANDIDATE_NOT_RUN"
-  - name: "rule-based evidence fusion"
+  - name: "Naive OR and majority fusion"
     status: "CANDIDATE_NOT_RUN"
-  - name: "logistic regression/Random Forest using identical eligible observations."
+  - name: "Coverage-aware three-state deterministic evidence rule"
+    status: "IMPLEMENTED_IN_GENERATOR; COMPARATIVE_METRICS_PENDING"
+  - name: "Logistic regression/Random Forest using identical eligible observations"
     status: "CANDIDATE_NOT_RUN"
 evaluation:
   metrics:
-    - "Hazard precision/recall"
-    - "false alarms"
-    - "detection delay"
-    - "fault detection"
-    - "three-state evidence accuracy"
-    - "calibration and UNKNOWN coverage."
+    - "False-safe rate among KNOWN hazard-present scenarios"
+    - "False-alarm rate among KNOWN no-hazard scenarios"
+    - "Three-state evidence-rule accuracy and UNKNOWN coverage"
+    - "Risk-coverage/selective risk"
+    - "Fault-diagnostic sensitivity, specificity, false alarms and missed faults"
+    - "Per-hazard-family conflict and usable-coverage rates"
+    - "Calibration and group-held-out performance"
   ablations:
     - "Single vs fused sensors"
     - "fault injection"
@@ -88,7 +93,7 @@ evaluation:
   uncertainty:
     calibration_metric: "TBD by output type"
     selective_metric: "Risk-coverage or task-appropriate equivalent"
-    abstention_policy: "TBD and freeze before evaluation"
+    abstention_policy: "UNKNOWN on same-family conflict, insufficient required coverage, or absence of a corroborated positive / complete negative evidence state; confirmatory cost threshold remains to be frozen."
 statistics:
   independent_unit: "Independent unit is the held-out scenario_group_id representing a home-scene/hazard/fault condition group. Report group-bootstrap CIs, false-safe/false-alarm rates and coverage."
   confidence_intervals: "Required"
@@ -116,7 +121,7 @@ physical_validation:
 release_gates:
   G0_scope_and_protocol: "DOCUMENTED"
   G1_data_rights_integrity: "NOT_YET_VERIFIED"
-  G2_generator_and_ground_truth: "IMPLEMENTATION_TESTS_PASS; CONFIRMATORY_10_SEED_EXECUTION_PENDING"
+  G2_generator_and_ground_truth: "V1.0.1_CI_AND_10_SEED_CONFIRMATION_PENDING"
   G3_benchmark_and_statistics: "NOT_YET_VERIFIED"
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
