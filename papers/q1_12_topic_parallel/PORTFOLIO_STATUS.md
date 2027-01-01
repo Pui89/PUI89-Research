@@ -4,8 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Current PR HEAD:** `9a2a8545d865b36d7c892e894f46be3e82e04ea6`  
-**Latest completed CI:** [Run #53204539588](https://github.com/Pui89/PUI89-Research/actions/runs/53204539588) — success on commit `3c5e0776d3c499377ea29a66387696c60dafd3ca`. **Latest manuscript CI:** [Run #53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — success on manuscript commit `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`; H02 priority lane and configured tests passed. The subsequent `9a2a854` commit only updates portfolio status/register text and was not separately rerun.  
+**Latest CI-verified commit:** `65c3833bca35928e3bf5663301f4e038351f6e7d` — [Run #53210362599](https://github.com/Pui89/PUI89-Research/actions/runs/53210362599) succeeded, including checkout, canonical validation, mandatory governance guard, compile/tests, H02 ten-seed priority pipeline and immutable evidence upload. The next commit consolidates manuscript metadata and portfolio-register updates; its CI recheck is pending.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
 ## 1. Latest verified execution
@@ -38,24 +37,34 @@ See [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDE
 - Latest run [#53203819803](https://github.com/Pui89/PUI89-Research/actions/runs/53203819803) also passed the mandatory repository governance guard, compile/test suites, dossier and portfolio structural validators, and H02 priority pipeline after the manuscript expansions.
 - These are CI/reproducibility rechecks, not independent scientific replications. The latest recheck #53204362072 also passed after the three SVG figures and manuscript links were added. The latest workflow still runs the H02 priority lane only; it does not re-run the full All-12 scientific portfolio.
 
+
+## 2A. Latest manuscript completion work — 2027-01-02
+
+- All 12 manuscripts now contain a topic-specific claim-level prior-art comparison matrix; these matrices distinguish what the comparator actually tested from the PUI89 synthetic baseline and state the remaining novelty tests.
+- All 12 manuscripts contain provisional publication-declaration blocks that explicitly leave funding, conflicts, final CRediT roles, author approval and journal-specific AI disclosure for author confirmation. These are not submission-complete declarations.
+- All 12 manuscripts link to the dated literature discovery search log and central DOI evidence ledger. The search pass is targeted discovery, not a completed PRISMA review or patent landscape.
+- The 2025–2027 direct comparator set was expanded for coconut maturity/localization, privacy-preserving occupancy, physically degraded multimodal hazard fusion, baggage condition monitoring, thermal fault diagnosis, quadruped traversability, vehicle-image flood depth, motorcycle lean estimation and fault-resilient asynchronous vehicle fusion.
+- H01, M01, M02, S01, V01 and V02 abstracts/results were reconciled with the ten-seed synthetic evidence. Negative results and low coverage are now explicit; N02 remains PROPOSED / DOCUMENTED ONLY.
+- Front-matter evidence classes are being aligned to the actual synthetic evidence state. No manuscript is represented as physical or real-world validated.
+
 ## 2. Topic-by-topic manuscript status
 
-Raw Markdown word counts are approximate and include headings, references and figure captions; they are not final main-text counts. Total is approximately **40,088 raw words** across the 12 manuscripts. The requested 15,000–20,000 main-text words per paper are **not yet reached**. The latest writing pass expanded prior-art analysis and cleaned DOI metadata across the 12 topic files; this does not constitute completed systematic reviews or novelty clearance.
+Raw Markdown word counts are approximate and include headings, references and figure captions; they are not final main-text counts. Total is approximately **47,516 raw Markdown words** across the 12 manuscripts. The approximate current content split is **40,557 main-text words**, **1,971 abstract words**, **3,602 reference words**, and **zero appendices or separately packaged supplementary words** across the 12 Markdown manuscripts. Counts are token-based approximations, not journal word-processor counts. The average main text is approximately 3,380 words per topic; the 15,000–20,000-word depth target is not yet reached in any paper. The latest writing pass expanded prior-art analysis and cleaned DOI metadata across the 12 topic files; this does not constitute completed systematic reviews or novelty clearance.
 
 | Topic | Raw words | Latest manuscript work and evidence boundary | Completion level |
 |---|---:|---|---|
-| C01 | 3,848 | 6,000-image synthetic benchmark plus separate ten-seed structured-feature baseline; no expert-validated biological maturity or real-image validation | Level 1 — FULL PAPER DRAFT |
-| C02 | 4,764 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | Level 1 — FULL PAPER DRAFT |
-| H01 | 3,083 | Expanded PIR/thermal privacy-related work, nuisance-source model and ten-seed synthetic occupancy baseline; no real-home privacy attack or non-linkability test | Level 1 — FULL PAPER DRAFT |
-| H02 | 4,882 | 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | Level 1 — FULL PAPER DRAFT |
-| N01 | 3,195 | Expanded luggage-impact prior art and event-conditioned formulation; no continuous temporal episode reconstruction or boundary metrics | Level 1 — FULL PAPER DRAFT |
-| N02 | 2,908 | Expanded thermal-observer literature and proposed RC-network/control formulation; no results accepted under canonical PROPOSED / DOCUMENTED ONLY scope | Below Level 1 — scope-locked working draft |
-| M01 | 2,669 | Expanded flood-depth prior art and scalar noise model; baseline below majority reference in 10/10 seeds; no rider-view imagery or physical flood trial | Level 1 — FULL PAPER DRAFT |
-| M02 | 2,780 | Expanded two-wheel roll/fault prior art and simplified yaw-residual formulation; no validated vehicle dynamics or physical riding trial | Level 1 — FULL PAPER DRAFT |
-| S01 | 2,716 | Expanded quadruped traversability prior art and robot-conditioned threshold formulation; baseline below majority reference in 10/10 seeds; no physical robot validation | Level 1 — FULL PAPER DRAFT |
-| S02 | 4,050 | Expanded vibration-source literature and signal decomposition formulation; baseline below majority reference in 7/10 seeds; inverse-crime risk remains | Level 1 — FULL PAPER DRAFT |
-| V01 | 2,545 | Expanded vehicle-as-flood-gauge literature and scenario hazard formulation; baseline below majority reference in 10/10 seeds; no synchronized trajectories | Level 1 — FULL PAPER DRAFT |
-| V02 | 2,648 | Expanded asynchronous fusion literature and explicit quality/timestamp abstention formulation; 28.06% mean coverage remains low | Level 1 — FULL PAPER DRAFT |
+| C01 | 4,472 | 6,000-image synthetic benchmark plus separate ten-seed structured-feature baseline; no expert-validated biological maturity or real-image validation | Level 1 — FULL PAPER DRAFT |
+| C02 | 5,422 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | Level 1 — FULL PAPER DRAFT |
+| H01 | 3,815 | Expanded PIR/thermal privacy-related work, nuisance-source model and ten-seed synthetic occupancy baseline; no real-home privacy attack or non-linkability test | Level 1 — FULL PAPER DRAFT |
+| H02 | 5,410 | 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | Level 1 — FULL PAPER DRAFT |
+| N01 | 3,776 | Expanded luggage-impact prior art and event-conditioned formulation; no continuous temporal episode reconstruction or boundary metrics | Level 1 — FULL PAPER DRAFT |
+| N02 | 3,622 | Expanded thermal-observer literature and proposed RC-network/control formulation; no results accepted under canonical PROPOSED / DOCUMENTED ONLY scope | Below Level 1 — scope-locked working draft |
+| M01 | 3,352 | Expanded flood-depth prior art and scalar noise model; baseline below majority reference in 10/10 seeds; no rider-view imagery or physical flood trial | Level 1 — FULL PAPER DRAFT |
+| M02 | 3,463 | Expanded two-wheel roll/fault prior art and simplified yaw-residual formulation; no validated vehicle dynamics or physical riding trial | Level 1 — FULL PAPER DRAFT |
+| S01 | 3,380 | Expanded quadruped traversability prior art and robot-conditioned threshold formulation; baseline below majority reference in 10/10 seeds; no physical robot validation | Level 1 — FULL PAPER DRAFT |
+| S02 | 4,524 | Expanded vibration-source literature and signal decomposition formulation; baseline below majority reference in 7/10 seeds; inverse-crime risk remains | Level 1 — FULL PAPER DRAFT |
+| V01 | 2,995 | Expanded vehicle-as-flood-gauge literature and scenario hazard formulation; baseline below majority reference in 10/10 seeds; no synchronized trajectories | Level 1 — FULL PAPER DRAFT |
+| V02 | 3,285 | Expanded asynchronous fusion literature and explicit quality/timestamp abstention formulation; 28.06% mean coverage remains low | Level 1 — FULL PAPER DRAFT |
 
 ## 3. Completion levels
 

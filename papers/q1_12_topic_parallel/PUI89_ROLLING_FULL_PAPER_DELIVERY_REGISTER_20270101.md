@@ -3,8 +3,7 @@
 **Last updated:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
-**Latest CI recheck:** [Run 53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — success on manuscript commit `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`; status/register-only commit `9a2a854` was not separately rerun  
-**Current PR HEAD:** `9a2a8545d865b36d7c892e894f46be3e82e04ea6`  
+**Latest CI-verified commit:** `65c3833bca35928e3bf5663301f4e038351f6e7d` — [Run #53210362599](https://github.com/Pui89/PUI89-Research/actions/runs/53210362599) success, including governance guard and H02 ten-seed priority pipeline. Subsequent consolidated manuscript/status commit awaits its own CI recheck.  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update
@@ -22,24 +21,29 @@ The explicit Founder order is to continue all 12 workstreams independently. The 
 
 The latest manuscript pass added or corrected topic-specific prior-art analysis and DOI metadata in C01, C02, H01, H02, N01, N02, M01, M02, S01, S02, V01 and V02. Directly checked comparator sources include identity-free occupancy and sensor-fault diagnosis, battery/fan thermal residual diagnosis, two-wheel roll/fault estimation, quadruped traversability, vibration-based terrain/condition monitoring, vehicle flood-depth perception, coconut 3D phenotyping and luggage-handling trajectory monitoring. Each edited manuscript records the scope of its bibliography check and retains systematic-review/novelty HOLD where search completeness or full-text claim appraisal is unfinished. No G1 or G6 gate is advanced by metadata verification alone.
 
+
+### 2027-01-02 — Claim matrices, declarations and literature search log
+
+All 12 manuscripts now include a topic-specific claim-level prior-art comparison matrix and link to the dated literature discovery log and central DOI ledger. Provisional publication declarations have been added, with funding, conflicts, final authorship/CRediT roles, approvals and target-journal AI disclosures explicitly pending author confirmation. Direct 2025–2027 comparator records were added across the portfolio. Abstracts and results for H01, M01, M02, S01, V01 and V02 were reconciled with the ten-seed evidence; negative results and coverage limitations are explicit. N02 remains PROPOSED / DOCUMENTED ONLY and has no accepted experimental results. This pass does not complete PRISMA systematic reviews, patent landscapes, independent audits, Q1 quartile verification or journal-specific submission versions.
+
 ### Current manuscript inventory
 
-Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 40,088 words. The 15,000–20,000-word target is not yet met.
+Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 47,516 raw Markdown words. Approximate aggregate split: 40,557 main-text words, 1,971 abstract words, 3,602 reference words, and no separately packaged appendices/supplementary words. Average main text is approximately 3,380 words per paper; no paper has reached the 15,000–20,000-word depth target.
 
 | Topic | Words | Current work / evidence boundary | Level |
 |---|---:|---|---|
-| C01 | 3,848 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
-| C02 | 4,764 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
-| H01 | 3,083 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
-| H02 | 4,882 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
-| N01 | 3,195 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
-| N02 | 2,908 | Proposed thermal observer and control protocol only; canonical scope lock prohibits accepted results | Below Level 1 |
-| M01 | 2,669 | Flood-depth prior art and scalar noise model; below majority baseline in 10/10 | Level 1 draft |
-| M02 | 2,780 | Two-wheel roll/fault prior art and simplified yaw residual; no physical dynamics | Level 1 draft |
-| S01 | 2,716 | Quadruped traversability prior art and robot-conditioned rule; below majority in 10/10 | Level 1 draft |
-| S02 | 4,050 | Vibration-source literature and signal decomposition; below majority in 7/10 | Level 1 draft |
-| V01 | 2,545 | Vehicle-flood literature and scenario hazard model; below majority in 10/10 | Level 1 draft |
-| V02 | 2,648 | Asynchronous fusion literature and quality/timestamp abstention; mean coverage 28.06% | Level 1 draft |
+| C01 | 4,472 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
+| C02 | 5,422 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
+| H01 | 3,815 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
+| H02 | 5,410 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
+| N01 | 3,776 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
+| N02 | 3,622 | Proposed thermal observer and control protocol only; canonical scope lock prohibits accepted results | Below Level 1 |
+| M01 | 3,352 | Flood-depth prior art and scalar noise model; below majority baseline in 10/10 | Level 1 draft |
+| M02 | 3,463 | Two-wheel roll/fault prior art and simplified yaw residual; no physical dynamics | Level 1 draft |
+| S01 | 3,380 | Quadruped traversability prior art and robot-conditioned rule; below majority in 10/10 | Level 1 draft |
+| S02 | 4,524 | Vibration-source literature and signal decomposition; below majority in 7/10 | Level 1 draft |
+| V01 | 2,995 | Vehicle-flood literature and scenario hazard model; below majority in 10/10 | Level 1 draft |
+| V02 | 3,285 | Asynchronous fusion literature and quality/timestamp abstention; mean coverage 28.06% | Level 1 draft |
 
 **Completion counts:** 11/12 Level 1 Full Paper Draft; 1/12 below Level 1 (N02); 0/12 Evidence-Complete; 0/12 G6; 0/12 Professor Review Ready. Level 1 does not mean word target achieved, novelty cleared or submission ready.
 
