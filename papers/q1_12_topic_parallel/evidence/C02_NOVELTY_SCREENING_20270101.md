@@ -67,3 +67,10 @@ Two December/September 2026 papers directly expand the collision zone:
 Sources:
 - https://doi.org/10.1016/j.compag.2026.112325
 - https://doi.org/10.1016/j.compag.2026.111989
+
+
+## Comparative baseline update — group-max conformal experiment
+
+A local deterministic reanalysis was run over the five archived C02 datasets using the same 64-draw Monte Carlo position-radius score family as the existing selector. A finite-sample group-max split-conformal quantile was calibrated on validation scenario groups and evaluated on held-out test groups. Mean all-records-in-group coverage increased from 84.44% (existing scale 1.25) to 95.56%, while mean radius increased 24.4% (0.2031 m to 0.2528 m). Per-seed group coverage for the comparator was 100.00%, 94.44%, 94.44%, 91.67% and 97.22%; calibration groups numbered only 19–20, and the quantile was the maximum calibration-group score in every seed.
+
+This is a synthetic comparative baseline, not a reproduction of Dong and Li (2026). It demonstrates that the existing selector does not attain 95% all-records-in-group test coverage in this experiment, and that group-max calibration trades tighter intervals for higher observed group coverage. It does not establish group exchangeability, physical calibration or novelty. The comparator and evidence are recorded in C02_GROUP_CONFORMAL_COMPARISON_20270101.md; reproducible code is research_tools/c02_group_conformal_baseline.py. G1 remains HOLD.
