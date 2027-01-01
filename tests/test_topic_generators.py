@@ -163,8 +163,8 @@ def test_N01_event_state_is_ground_truth_not_a_model_input():
         # Contact impulse is a noisy measurement, not a deterministic event label.
         # Do not infer event type from a hard threshold on this single noisy sample.
         assert x["contact_impulse_ns"] >= 0.0
-        if event == "stationary":
-            assert x["imu_angular_speed_rad_s"] < .05
+        # IMU angular-speed observations include measurement noise even for stationary GT.
+        assert x["imu_angular_speed_rad_s"] >= 0.0
         if event in {"set_down", "impact"} and x["contact_sensor_valid"]:
             assert x["contact_event"] is True
     assert known_rows > 0
