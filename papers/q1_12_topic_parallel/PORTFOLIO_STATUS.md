@@ -5,7 +5,7 @@
 
 ## Current verified evidence
 
-- Five synthetic seeds × 12 topics = 72,000 structured synthetic records.
+- Legacy integrated baseline: five synthetic seeds × 12 topics = 72,000 structured synthetic records for the non-H02 historical portfolio evidence. H02 is superseded by its isolated ten-seed v1.0.1 priority run; do not combine these generations as one current experiment.
 - All 60 topic JSONL files independently passed SHA-256, record-count, unique-record-ID and scenario-group split-isolation checks.
 - Generator audit reports 14,400 records audited per seed with zero reported problems.
 - Synthetic classical baseline plus negative control passed 5/5 seeds for C01, C02, H02, M01, M02, N01, S01, S02 and V01. C01 additionally has a balanced 6,000-image synthetic image benchmark, an image-only baseline and four nuisance-specific group-disjoint holdouts; its image files, labels, SHA-256 hashes and splits independently validate locally.
@@ -15,7 +15,7 @@
 - S02 has a results-bearing working-draft update with five-seed component RMSE and bootstrap intervals. Its main source-attribution classifier is below majority accuracy in all five seeds; template-family matching and lack of OOD/physical evidence keep it on HOLD.
 - The immutable integrated workflow 53132766336 remains HOLD/failure under its legacy p95 gate. The revised mean-CI gate and three additional unit tests are committed with Actions skipped to conserve quota; local reassessment passes all 10 H01/V02 cases, but no new integrated PASS is claimed. N02 remains excluded from G2 under the canonical registry. Synthetic software evidence is not physical validation or journal-ready research.
 
-- **H02 v1.0.1 priority update (2027-01-02):** ten-seed H02-only execution is recorded in `evidence/H02_TEN_SEED_PRIORITY_EVIDENCE_20270102.md` and the working manuscript. The run generated 12,000 synthetic records, with 27.13% KNOWN coverage and 72.88% UNKNOWN; fault-diagnostic sensitivity/specificity were 88.61%/89.22%. All ten held-out test splits had only 12–19 groups, below the 20-group minimum, and per-sensor/naive-fusion baselines and risk–coverage remain incomplete. H02 stays HOLD; N01 is not advanced. The earlier five-seed audit is historical/superseded.
+- **H02 v1.0.1 priority update (2027-01-02):** ten-seed H02-only execution is recorded in `evidence/H02_TEN_SEED_PRIORITY_EVIDENCE_20270102.md` and the working manuscript. The run generated 12,000 synthetic records, with 27.13% KNOWN coverage and 72.88% UNKNOWN; fault-diagnostic sensitivity/specificity were 88.61%/89.22%. Each seed had 43–60 total test groups but only 12–19 KNOWN-label-bearing test groups, below the 20-known-group bootstrap minimum; per-sensor/naive-fusion baselines and risk–coverage remain incomplete. H02 stays HOLD; N01 is not advanced. The earlier five-seed audit is historical/superseded.
 
 ## Gate status
 

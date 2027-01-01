@@ -20,7 +20,7 @@
 
 ## 2. Ten-seed held-out baseline results
 
-| Seed | KNOWN | UNKNOWN | KNOWN coverage | Conflicts | Fault sensitivity | Fault specificity | Known test | Test coverage | Nearest-centroid accuracy | Nearest-centroid macro-F1 | Gaussian NB accuracy | Majority accuracy | Test groups |
+| Seed | KNOWN | UNKNOWN | KNOWN coverage | Conflicts | Fault sensitivity | Fault specificity | Known test | Test coverage | Nearest-centroid accuracy | Nearest-centroid macro-F1 | Gaussian NB accuracy | Majority accuracy | KNOWN test groups |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 8901 | 318 | 882 | 26.50% | 261 | 86.81% | 88.97% | 49 | 17.31% | 91.84% | 87.44% | 100.00% | 16.33% | 19 |
 | 18901 | 351 | 849 | 29.25% | 249 | 89.86% | 89.60% | 53 | 18.73% | 94.34% | 90.38% | 100.00% | 15.09% | 19 |
@@ -62,7 +62,7 @@ The score is sampled from declared overlapping Beta distributions conditional on
 
 ## 5. Statistical limitation — group bootstrap not estimable
 
-Each seed had only **12–19 held-out scenario groups**, below the predeclared minimum of 20. The runner therefore marked group-level bootstrap confidence intervals **NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS** for every seed. Do not report confirmatory confidence intervals from this run. Increasing row count alone is insufficient unless the number and diversity of independent scenario groups also increase.
+Each seed had **43–60 total held-out scenario groups**, but only **12–19 groups contained KNOWN test labels**. The KNOWN-only baseline group bootstrap therefore marked confidence intervals **NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS** for every seed because the number of evaluable KNOWN groups was below the predeclared minimum of 20. Do not report confirmatory confidence intervals from this run. Increasing row count alone is insufficient unless the number and diversity of KNOWN-label-bearing scenario groups also increase.
 
 The held-out KNOWN sample ranged from 44 to 64 records per seed. These are small conditional test samples, and the observed per-seed variation in majority accuracy (mean 46.06%, SD 35.14 pp) illustrates substantial class/split instability.
 
@@ -100,7 +100,7 @@ The held-out KNOWN sample ranged from 44 to 64 records per seed. These are small
 ## 8. Next required H02 work
 
 1. Freeze the safety-cost rationale, practical-significance threshold and multiple-comparison policy before confirmatory analysis.
-2. Expand scenario-group diversity so every seed has at least 20 independent held-out groups; seal the test split and regenerate hashes.
+2. Expand scenario-group diversity and/or KNOWN-label coverage so every seed has at least 20 independent held-out KNOWN-label-bearing test groups; retain at least 20 total test groups, seal the test split and regenerate hashes.
 3. Implement per-sensor threshold, naive OR, sensor-majority and deterministic-rule comparators using identical deployable inputs and identical splits.
 4. Add a three-state predictor or formally justify and evaluate the rule-only method; report risk–coverage, selective risk and UNKNOWN by latent hazard family.
 5. Conduct ablations for fault diagnostics, coverage, quality/age gating, same-family conflict and two-observer corroboration.

@@ -100,7 +100,7 @@ statistics:
   effect_sizes: "Required"
   paired_comparison: "Use when scenarios are matched"
   multiple_comparison_policy: "TBD before confirmatory analysis"
-  sample_size_rationale: "At least 10 independent seeds; require at least 20 held-out scenario groups per seed for group-bootstrap intervals, otherwise increase per-seed records before confirmatory evaluation."
+  sample_size_rationale: "At least 10 independent seeds; require at least 20 held-out KNOWN-label-bearing scenario groups per seed for KNOWN-only group-bootstrap intervals, otherwise increase per-seed records before confirmatory evaluation."
 mathematical_model:
   state: "hazard/event state z_t; physical-source variables s_t; sensor health/fault vector f_t"
   equations: "y_i(t)=h_i(s_t,z_t)+ε_i(t), with fault transform F_i(f_i). Evidence state E_t∈{SUPPORTED_HAZARD,SUPPORTED_NO_HAZARD,INSUFFICIENT_EVIDENCE}; output is determined by prespecified evidence rules and validated estimator, not by assuming missing evidence means safe."
