@@ -148,12 +148,13 @@ def test_N01_event_state_is_ground_truth_not_a_model_input():
         assert "simulator_event_state" not in x
         assert "peak_impact_exposure_index" not in x
         assert x["contact_event"] == (event in {"set_down", "impact"})
-        if event in {"pickup", "tilt", "rolling", "stationary"}:
-            assert x["contact_impulse_ns"] == 0.0
+        # Contact impulse is a noisy measurement, not a deterministic event label.
+        # Do not infer event type from a hard threshold on this single noisy sample.
+        assert x["contact_impulse_ns"] >= 0.0
         if event == "stationary":
             assert x["imu_angular_speed_rad_s"] < .05
-        if event == "impact":
-            assert x["contact_impulse_ns"] >= 8.0
+        if event in {"set_down", "impact"} and x["contact_sensor_valid"]:
+            assert x["contact_event"] is True
 
 
 def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
@@ -171,8 +172,13 @@ def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
             assert x["temperature_sensor_fault"] or x["temperature_sensor_stale"]
         else:
             residual = gt["value"]["thermal_model_residual_c"]
-            assert abs(residual - (x["temperature_telemetry_c"] -
-                                   x["healthy_reference_temperature_c"])) <= .002
+            reference = gt["evaluation_reference"]
+            latent_residual = (reference["true_temperature_c"] -
+                               reference["healthy_reference_temperature_c"])
+            observed_residual = (x["temperature_telemetry_c"] -
+                                 x["healthy_reference_temperature_c"])
+            assert abs(residual - latent_residual) <= .0002
+            assert abs(observed_residual - residual) <= .181
             assert abs(gt["value"]["fan_energy_wh"] - x["fan_energy_wh"]) <= 1e-6
 
 
@@ -226,9 +232,13 @@ def test_S01_robot_conditioned_traversability_uses_declared_limits():
     for row in _rows("S01", 500, 20261220):
         x, gt = row["inputs"], row["ground_truth"]
         if gt["status"] == "KNOWN":
-            expected = (x["slope_deg"] <= 25 and x["roughness_index"] <= .55 and
-                        x["step_height_m"] <= .18 and x["footprint_clearance_m"] >= .18 and
-                        x["friction_coefficient"] >= .35)
+            # Labels use latent terrain geometry; model inputs are noisy measurements.
+            reference = gt["evaluation_reference"]
+            expected = (reference["slope_deg"] <= 25 and
+                        reference["roughness_index"] <= .55 and
+                        reference["step_height_m"] <= .18 and
+                        reference["footprint_clearance_m"] >= .18 and
+                        reference["friction_coefficient"] >= .35)
             assert gt["value"] == ("traversable" if expected else "non_traversable")
 
 
