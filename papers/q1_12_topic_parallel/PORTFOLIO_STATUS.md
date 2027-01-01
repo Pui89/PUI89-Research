@@ -4,7 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Current PR HEAD:** `6e1984b4124d6ed52a7a6ad3660a132ec9bdfafe`  
+**Current PR HEAD:** `fda8017a0658945337c5a1e05d4d650afb764c87`  
 **Latest CI:** [Run #53203819803](https://github.com/Pui89/PUI89-Research/actions/runs/53203819803) — success; mandatory repository governance guard and configured tests passed.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
@@ -40,14 +40,14 @@ See [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDE
 
 ## 2. Topic-by-topic manuscript status
 
-Raw Markdown word counts are approximate and include headings, references and figure captions; they are not final main-text counts. Total is approximately **38,054 raw words** across the 12 manuscripts. The requested 15,000–20,000 main-text words per paper are **not yet reached**.
+Raw Markdown word counts are approximate and include headings, references and figure captions; they are not final main-text counts. Total is approximately **38,594 raw words** across the 12 manuscripts. The requested 15,000–20,000 main-text words per paper are **not yet reached**.
 
 | Topic | Raw words | Latest manuscript work and evidence boundary | Completion level |
 |---|---:|---|---|
 | C01 | 3,841 | 6,000-image synthetic benchmark plus separate ten-seed structured-feature baseline; no expert-validated biological maturity or real-image validation | Level 1 — FULL PAPER DRAFT |
 | C02 | 4,588 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | Level 1 — FULL PAPER DRAFT |
 | H01 | 2,758 | Expanded PIR/thermal privacy-related work, nuisance-source model and ten-seed synthetic occupancy baseline; no real-home privacy attack or non-linkability test | Level 1 — FULL PAPER DRAFT |
-| H02 | 4,242 | 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | Level 1 — FULL PAPER DRAFT |
+| H02 | 4,782 | 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | Level 1 — FULL PAPER DRAFT |
 | N01 | 3,095 | Expanded luggage-impact prior art and event-conditioned formulation; no continuous temporal episode reconstruction or boundary metrics | Level 1 — FULL PAPER DRAFT |
 | N02 | 2,772 | Expanded thermal-observer literature and proposed RC-network/control formulation; no results accepted under canonical PROPOSED / DOCUMENTED ONLY scope | Below Level 1 — scope-locked working draft |
 | M01 | 2,595 | Expanded flood-depth prior art and scalar noise model; baseline below majority reference in 10/10 seeds; no rider-view imagery or physical flood trial | Level 1 — FULL PAPER DRAFT |

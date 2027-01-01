@@ -4,7 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Latest CI recheck:** [Run 53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383)  
-**Current PR HEAD:** `6e1984b4124d6ed52a7a6ad3660a132ec9bdfafe`  
+**Current PR HEAD:** `fda8017a0658945337c5a1e05d4d650afb764c87`  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update
@@ -19,14 +19,14 @@ The explicit Founder order is to continue all 12 workstreams independently. The 
 
 ### Current manuscript inventory
 
-Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 38,054 words. The 15,000–20,000-word target is not yet met.
+Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 38,594 words. The 15,000–20,000-word target is not yet met.
 
 | Topic | Words | Current work / evidence boundary | Level |
 |---|---:|---|---|
 | C01 | 3,841 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
 | C02 | 4,588 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
 | H01 | 2,758 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
-| H02 | 4,242 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
+| H02 | 4,782 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
 | N01 | 3,095 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
 | N02 | 2,772 | Proposed thermal observer and control protocol only; canonical scope lock prohibits accepted results | Below Level 1 |
 | M01 | 2,595 | Flood-depth prior art and scalar noise model; below majority baseline in 10/10 | Level 1 draft |
