@@ -133,21 +133,32 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
     elif code == "H02":
         names = ("water", "smoke", "temperature", "electrical", "humidity")
         faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
+        quality, health = x.get("sensor_quality", {}), x.get("sensor_health_score", {})
         evaluation = gt.get("evaluation_reference", {})
         modes = evaluation.get("sensor_fault_mode", {}) if isinstance(evaluation, dict) else {}
+        fault_truth = evaluation.get("sensor_fault_truth", {}) if isinstance(evaluation, dict) else {}
         flags = x.get("observed_hazard_flags", {})
-        if "sensor_fault_mode" in x:
+        if "sensor_fault_mode" in x or "sensor_fault_truth" in x:
             errors.append("H02_injected_fault_oracle_leaked_into_inputs")
         for name in names:
             if modes.get(name) not in {"none", "false_positive", "false_negative",
                                        "stuck_positive", "stuck_negative"}:
                 errors.append("H02_sensor_fault_mode_invalid")
-            elif modes[name] != "none" and faults.get(name) is not True:
-                errors.append("H02_injected_sensor_error_not_fault_flagged")
+            if fault_truth.get(name) is not (modes.get(name) != "none"):
+                errors.append("H02_sensor_fault_truth_mismatch")
+            score = health.get(name)
+            if not isinstance(score, (int, float)) or not 0.0 <= score <= 1.0:
+                errors.append("H02_sensor_health_score_invalid")
+            elif faults.get(name) is not (score < .5):
+                errors.append("H02_fault_diagnostic_threshold_mismatch")
+            if not isinstance(quality.get(name), (int, float)) or not 0.0 <= quality[name] <= 1.0:
+                errors.append("H02_sensor_quality_invalid")
         usable_names = [k for k in names
                         if faults.get(k, True) is False
                         and isinstance(ages.get(k), (int, float))
-                        and ages[k] <= 1000]
+                        and ages[k] <= 1000
+                        and isinstance(quality.get(k), (int, float))
+                        and quality[k] >= .10]
         usable = len(usable_names)
         if usable != x.get("usable_sensor_count"):
             errors.append("H02_usable_sensor_count_mismatch")
@@ -164,11 +175,10 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                 errors.append("H02_evidence_state_mismatch")
         if set(flags) != set(names) or any(not isinstance(flags.get(k), bool) for k in names):
             errors.append("H02_sensor_reports_invalid")
-        if not isinstance(gt.get("evaluation_reference"), dict):
+        if not isinstance(evaluation, dict):
             errors.append("H02_missing_latent_evaluation_reference")
-        elif not isinstance(gt["evaluation_reference"].get("latent_hazard_present"), bool):
+        elif not isinstance(evaluation.get("latent_hazard_present"), bool):
             errors.append("H02_invalid_latent_hazard_reference")
-
     elif code == "N01":
         if gt["status"] == "UNKNOWN":
             if x.get("imu_valid") is not False and x.get("contact_sensor_valid") is not False:
