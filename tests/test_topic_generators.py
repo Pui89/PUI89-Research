@@ -123,10 +123,12 @@ def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
     assert validate_topic_records(rows)["status"] == "PASS"
     assert validate_semantic_records(rows)["status"] == "PASS"
     assert any(r["inputs"]["cross_sensor_conflict"] for r in rows)
-    modes = {mode for r in rows for mode in r["inputs"]["sensor_fault_mode"].values()}
+    modes = {mode for r in rows
+             for mode in r["ground_truth"]["evaluation_reference"]["sensor_fault_mode"].values()}
     assert {"false_positive", "false_negative", "stuck_positive", "stuck_negative"} <= modes
     for row in rows:
-        for name, mode in row["inputs"]["sensor_fault_mode"].items():
+        assert "sensor_fault_mode" not in row["inputs"]
+        for name, mode in row["ground_truth"]["evaluation_reference"]["sensor_fault_mode"].items():
             if mode != "none":
                 assert row["inputs"]["sensor_fault"][name] is True
     assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
@@ -146,8 +148,14 @@ def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
+    known_rows = 0
     for row in _rows("N01", 600, 20261220):
-        x, gt = row["inputs"], row["ground_truth"]["value"]
+        record = row["ground_truth"]
+        if record["status"] == "UNKNOWN":
+            assert record["value"] is None
+            continue
+        known_rows += 1
+        x, gt = row["inputs"], record["value"]
         event = gt["event_type"]
         assert "simulator_event_state" not in x
         assert "peak_impact_exposure_index" not in x
@@ -159,6 +167,7 @@ def test_N01_event_state_is_ground_truth_not_a_model_input():
             assert x["imu_angular_speed_rad_s"] < .05
         if event in {"set_down", "impact"} and x["contact_sensor_valid"]:
             assert x["contact_event"] is True
+    assert known_rows > 0
 
 
 def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
