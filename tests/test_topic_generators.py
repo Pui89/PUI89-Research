@@ -131,24 +131,23 @@ def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
         x, gt = row["inputs"], row["ground_truth"]
         ev = gt["evaluation_reference"]
         assert "sensor_fault_mode" not in x and "sensor_fault_truth" not in x
-        assert set(x["sensor_health_score"]) == {"water", "smoke", "temperature", "electrical", "humidity"}
+        assert "latent_hazard_present" not in x
+        assert set(x["sensor_coverage"]) == {"water", "smoke", "temperature", "electrical", "humidity"}
         for name, mode in ev["sensor_fault_mode"].items():
-            truth = ev["sensor_fault_truth"][name]
-            estimate = x["sensor_fault"][name]
+            truth, estimate = ev["sensor_fault_truth"][name], x["sensor_fault"][name]
             assert truth is (mode != "none")
             assert estimate is (x["sensor_health_score"][name] < .5)
             if truth and estimate: fault_tp += 1
             elif truth and not estimate: fault_fn += 1
             elif not truth and estimate: fault_fp += 1
             else: fault_tn += 1
-        assert any(isinstance(v, bool) for v in x["observed_hazard_flags"].values())
-        assert "latent_hazard_present" not in x
+        assert any(isinstance(v, bool) for channel in x["observed_hazard_flags"].values() for v in channel.values())
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
         if x["cross_sensor_conflict"]:
             assert gt["status"] == "UNKNOWN"
         assert isinstance(ev["latent_hazard_present"], bool)
-    # Imperfect diagnostic must include both missed injected faults and false alarms.
+        assert ev["latent_hazard_present"] is any(ev["hazard_families"].values())
     assert fault_fn > 0 and fault_fp > 0
     assert fault_tp + fault_fp + fault_fn + fault_tn == 5000 * 5
 
