@@ -93,7 +93,7 @@ jobs:
         run: |
           python research_tools/run_h02_priority.py \
             --output-dir "$RUNNER_TEMP/pui89_h02_priority" \
-            --count 2400 \
+            --count 3600 \
             --authorize-synthetic-baseline
 
       - name: Upload immutable H02 priority evidence bundle
