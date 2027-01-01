@@ -11,6 +11,8 @@
 - Measured occlusion overlap: mean 0.1110; maximum 0.26927.
 - Manifest SHA-256: 7eb6e47ca0b0979b0e11dee77caf08642906f6368fe4b544f4996ffbaf7d9ff3.
 - Evidence class: synthetic only; no real coconut photographs.
+- Independent validation: PASS — 6,000 images decoded; all per-image SHA-256 values and unique IDs verified; 1,200 groups × 5 views; 1,500 images per class; group-disjoint train/validation/test; deterministic label recomputation matched all rows; OOD group holdouts were disjoint from non-target training groups.
+- Validation report: C01_v12_independent_validation.json; validation script: validate_c01_v12.py.
 
 ## In-distribution image-only model
 
