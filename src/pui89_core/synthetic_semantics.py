@@ -133,8 +133,11 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
     elif code == "H02":
         names = ("water", "smoke", "temperature", "electrical", "humidity")
         faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
-        modes = x.get("sensor_fault_mode", {})
+        evaluation = gt.get("evaluation_reference", {})
+        modes = evaluation.get("sensor_fault_mode", {}) if isinstance(evaluation, dict) else {}
         flags = x.get("observed_hazard_flags", {})
+        if "sensor_fault_mode" in x:
+            errors.append("H02_injected_fault_oracle_leaked_into_inputs")
         for name in names:
             if modes.get(name) not in {"none", "false_positive", "false_negative",
                                        "stuck_positive", "stuck_negative"}:
