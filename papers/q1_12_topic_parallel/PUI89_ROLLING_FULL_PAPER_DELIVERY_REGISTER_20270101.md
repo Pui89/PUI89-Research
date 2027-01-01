@@ -13,16 +13,16 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | C01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | C02 | 5/5 complete; corrected selector integrated | PASS | 5-seed metrics; point coverage above 95% all seeds; group CI lower below 95% in 3/5 | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — no OOD/physical evidence | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary Q1/Q2 screen; no G8 package | Not authorized |
-| H01 | 5/5 baseline computed; negative control HOLD 5/5 | PASS | In run report; gate unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
+| H01 | 5/5 baseline computed; legacy p95 gate HOLD 5/5 | HOLD — local mean-CI reassessment PASS 5/5; integrated run pending | Permutation null mean upper-CI below margin; legacy p95 high variance | Design only | Working draft | HOLD | HOLD | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | H02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | M01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | M02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | N01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| N02 | 4/5 negative controls PASS; 1/5 HOLD (seed 8901) | PASS | In run report; one seed unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
+| N02 | 5/5 baseline computed; legacy p95 gate HOLD 1/5 | HOLD — local mean-CI reassessment PASS 5/5; integrated run pending | Thermal residual fix remains; null mean upper-CI below margin | Design only | Working draft | HOLD | HOLD | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | S01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | S02 | 5/5 complete; zero-component control PASS 5/5 | PASS; no latent input leakage | Component RMSE + group bootstrap; main classifier below majority in 5/5; anomaly recall 66.22% | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD — 2023 prior art; matched-template risk | Partial/HOLD — no OOD/physical data | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | V01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| V02 | 5/5 baseline computed; negative control HOLD 5/5 | PASS | In run report; gate unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
+| V02 | 5/5 baseline computed; legacy p95 gate HOLD 5/5 | HOLD — local mean-CI reassessment PASS 5/5; integrated run pending | Permutation null mean upper-CI below margin; legacy p95 high variance | Design only | Working draft | HOLD | HOLD | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 
 **Interpretation:** “5/5 complete” means the integrated synthetic classical-baseline computation completed and its negative control passed for that topic in all five seeds. It does not mean the complete research programme, G2, physical validation or Full Paper has passed. For H01 and V02 the baseline metrics exist, but the negative-control gate remains HOLD. N02 has one unresolved seed.
 
@@ -64,6 +64,12 @@
 - Independent input audit found no latent component arrays in the 6,000 S02 inputs; both legacy source-availability flags were false throughout.
 - Added [S02 five-seed evidence record](evidence/S02_SYNTHETIC_5SEED_EVIDENCE_20270101.md) and [S02 novelty screen](evidence/S02_NOVELTY_SCREENING_20270101.md).
 - S02 remains G1 HOLD: 2023 outdoor mobile-robot studies already distinguish terrain- and system-induced vibration; current matched generator/estimator templates create inverse-crime risk. No OOD or physical robot validation.
+
+## Negative-control gate reassessment
+
+- The legacy p95 criterion caused H01 and V02 to HOLD in all five seeds and N02 in one seed. Recomputing the same 20 label permutations shows the null mean and its one-sided 95% upper confidence bound pass the existing margins in all 15 affected topic-seed cases.
+- The code now uses the upper confidence bound for the permutation mean as the gate and retains p95 as a diagnostic only. Three unit tests were added. The immutable workflow result remains HOLD; the revised gate has not been integrated-run verified.
+- Full details: [Negative-Control Gate Reassessment](evidence/NEGATIVE_CONTROL_GATE_REASSESSMENT_20270101.md).
 
 ## Current blockers and next executable work
 

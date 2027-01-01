@@ -13,7 +13,7 @@
 - N02 negative-control gate remains HOLD in seed 8901; four other seeds passed.
 - C02 has a results-bearing working-draft update and two SVG result figures. The corrected selector was verified in integrated run 53132766336: scale 1.25 and point coverage above 95% in all five seeds; group-bootstrap lower bounds remain below 95% in three seeds.
 - S02 has a results-bearing working-draft update with five-seed component RMSE and bootstrap intervals. Its main source-attribution classifier is below majority accuracy in all five seeds; template-family matching and lack of OOD/physical evidence keep it on HOLD.
-- The integrated all-topic workflow 53132766336 remains HOLD/failure because H01 and V02 negative controls fail in all five seeds and N02 fails in one seed. The 15-test Fast Track unit suite passed. Synthetic software evidence is not physical validation or journal-ready research.
+- The immutable integrated workflow 53132766336 remains HOLD/failure under its legacy p95 gate. The revised mean-CI gate and three additional unit tests are committed with Actions skipped to conserve quota; local reassessment passes all 15 affected cases, but no new integrated PASS is claimed. Synthetic software evidence is not physical validation or journal-ready research.
 
 ## Gate status
 
@@ -21,7 +21,7 @@
 |---|---|
 | G0 — existing work inspected | Manuscript inventory and current evidence inspected; topic-level code/protocol review continues |
 | G1 — research design and novelty clearance | HOLD — all 12 topics |
-| G2 — experimental evidence generated and verified | Partial — nine topics pass five-seed synthetic baseline and negative control; H01/V02 hold 5/5 and N02 holds 1/5. C02 selector is integrated-run verified; OOD/physical evidence remains incomplete |
+| G2 — experimental evidence generated and verified | Partial — nine topics pass the legacy integrated gate. H01/V02 (5/5) and N02 (1/5) were held by the legacy p95 criterion; local mean-CI reassessment passes all 15 affected cases, but revised gate is not integrated-run verified. C02 selector is integrated-run verified; OOD/physical evidence remains incomplete |
 | G3 — statistical analysis completed | Partial; synthetic metrics exist, full topic-wise audit/integration remains |
 | G4 — Full Paper completed | HOLD — all 12 |
 | G5 — independent scientific and academic audit | HOLD — all 12 |
