@@ -1,7 +1,7 @@
 # 12 Q1 Manuscript Portfolio — Current Evidence Status
 
 **Status:** 12 independent working manuscripts; no topic has passed G6.  
-**Last updated:** 2027-01-01.
+**Last updated:** 2027-01-02.
 
 ## Current verified evidence
 
@@ -14,6 +14,8 @@
 - C02 has a results-bearing working-draft update and two SVG result figures. The corrected selector was verified in integrated run 53132766336: scale 1.25 and point coverage above 95% in all five seeds; group-bootstrap lower bounds remain below 95% in three seeds.
 - S02 has a results-bearing working-draft update with five-seed component RMSE and bootstrap intervals. Its main source-attribution classifier is below majority accuracy in all five seeds; template-family matching and lack of OOD/physical evidence keep it on HOLD.
 - The immutable integrated workflow 53132766336 remains HOLD/failure under its legacy p95 gate. The revised mean-CI gate and three additional unit tests are committed with Actions skipped to conserve quota; local reassessment passes all 10 H01/V02 cases, but no new integrated PASS is claimed. N02 remains excluded from G2 under the canonical registry. Synthetic software evidence is not physical validation or journal-ready research.
+
+- **H02 current-HEAD correction (2027-01-02):** five-seed current-HEAD execution and independent latent-outcome audit are recorded in `evidence/H02_CURRENT_HEAD_SYNTHETIC_AUDIT_20270102.md` and `evidence/H02_LATENT_OUTCOME_AUDIT_20270102.json`. The classifier's 100% KNOWN-only score is a deterministic rule-reconstruction result under oracle-perfect injected-fault flags, not validated hazard-detection performance. H02 remains HOLD; N01 is not advanced until H02 passes.
 
 ## Gate status
 
