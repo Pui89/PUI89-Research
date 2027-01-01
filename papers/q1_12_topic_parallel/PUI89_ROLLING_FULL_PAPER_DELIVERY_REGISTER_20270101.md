@@ -12,7 +12,7 @@
 | Topic | Synthetic baseline / 5 seeds | Integrity and split audit | Statistics | Results figures | Full Paper | G1 novelty | G2 evidence | G3 statistics | G4 Full Paper | G5 academic audit | G6 Professor review | Professor queue | Journal package | G9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | C01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| C02 | 5/5 complete | PASS | 5-seed metrics, group bootstrap, coverage analysis; under-coverage remains | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary literature screen only | Not authorized |
+| C02 | 5/5 complete | PASS | 5-seed metrics, group bootstrap; corrected local coverage analysis above 95% pointwise, group CI below 95% in 3/5; integrated rerun pending | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — corrected selector not yet integrated-run verified | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary literature screen only | Not authorized |
 | H01 | 5/5 baseline computed; negative control HOLD 5/5 | PASS | In run report; gate unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | H02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | M01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
@@ -43,7 +43,7 @@
 - Added editable SVG Figures 4 and 5.
 - Added [C02 five-seed evidence record](evidence/C02_SYNTHETIC_5SEED_EVIDENCE_20270101.md).
 - Added [C02 preliminary novelty screen](evidence/C02_NOVELTY_SCREENING_20270101.md).
-- C02 mean 3D position error across seeds: 0.0708 m; mean range MAE: 0.0706 m; average nominal 95% position coverage: 94.01%, below target in four of five seeds.
+- C02 mean 3D position error across seeds: 0.0708 m; mean range MAE: 0.0706 m. The original nearest-target selector produced 94.01% mean position coverage; after correcting it to choose the smallest validation scale reaching at least 95%, local re-analysis yielded 97.20% mean test position coverage and 97.67% mean range coverage. Group-bootstrap lower bounds remain below 95% in 3/5 seeds; integrated rerun and full tests are pending.
 - C02 remains G1 HOLD because existing work already covers multi-camera fruit triangulation, occlusion-aware localization and multi-view fusion. Its potential benchmark/uncertainty contribution is not yet established.
 - C02 is **not G6**. No professor package has been sent or placed in the review queue.
 
@@ -52,7 +52,7 @@
 1. **G1, all topics:** canonical novelty clearance is not yet established. Build topic-specific claim-level comparison against primary papers and relevant patent families; do not replace topic scope.
 2. **H01 and V02:** negative-control gate HOLD across all five seeds. Diagnose the permutation null and classifier behaviour without relaxing thresholds or marking PASS by assertion.
 3. **N02:** investigate the seed-8901 negative-control failure and preserve the other four seed results.
-4. **C02:** investigate uncertainty under-coverage by range, visible-view count, occlusion and noise regime; do not claim 95% calibration until achieved on a locked test set. Continue full prior-art review.
+4. **C02:** conservative selector correction committed; local re-analysis exceeds 95% point coverage, but group-bootstrap lower bounds remain below 95% in 3/5 seeds. Run the integrated pipeline and full tests before upgrading evidence status; do not claim robust calibration yet. Continue full prior-art review.
 5. **Remaining ten manuscripts:** integrate only verified topic-specific outputs, then complete the missing experiments and academic review independently.
 6. **Journal research:** current scope, article type, indexing/quartile by category/year, mandatory fees/APCs and zero-cost route are not yet verified for any topic.
 7. **Professor review:** queue remains empty until a topic passes G6. No paper has been sent, received or approved.
