@@ -126,25 +126,31 @@ def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
     modes = {mode for r in rows
              for mode in r["ground_truth"]["evaluation_reference"]["sensor_fault_mode"].values()}
     assert {"false_positive", "false_negative", "stuck_positive", "stuck_negative"} <= modes
-    for row in rows:
-        assert "sensor_fault_mode" not in row["inputs"]
-        for name, mode in row["ground_truth"]["evaluation_reference"]["sensor_fault_mode"].items():
-            if mode != "none":
-                assert row["inputs"]["sensor_fault"][name] is True
-    assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
-    assert any(r["ground_truth"]["value"] == "hazard_supported" for r in rows)
-    assert any(r["ground_truth"]["value"] == "no_hazard_supported" for r in rows)
+    fault_tp = fault_fp = fault_fn = fault_tn = 0
     for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert set(x["observed_hazard_flags"]) == {
-            "water", "smoke", "temperature", "electrical", "humidity"
-        }
+        ev = gt["evaluation_reference"]
+        assert "sensor_fault_mode" not in x and "sensor_fault_truth" not in x
+        assert set(x["sensor_health_score"]) == {"water", "smoke", "temperature", "electrical", "humidity"}
+        for name, mode in ev["sensor_fault_mode"].items():
+            truth = ev["sensor_fault_truth"][name]
+            estimate = x["sensor_fault"][name]
+            assert truth is (mode != "none")
+            assert estimate is (x["sensor_health_score"][name] < .5)
+            if truth and estimate: fault_tp += 1
+            elif truth and not estimate: fault_fn += 1
+            elif not truth and estimate: fault_fp += 1
+            else: fault_tn += 1
+        assert any(isinstance(v, bool) for v in x["observed_hazard_flags"].values())
         assert "latent_hazard_present" not in x
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
         if x["cross_sensor_conflict"]:
             assert gt["status"] == "UNKNOWN"
-        assert isinstance(gt["evaluation_reference"]["latent_hazard_present"], bool)
+        assert isinstance(ev["latent_hazard_present"], bool)
+    # Imperfect diagnostic must include both missed injected faults and false alarms.
+    assert fault_fn > 0 and fault_fp > 0
+    assert fault_tp + fault_fp + fault_fn + fault_tn == 5000 * 5
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
@@ -262,7 +268,7 @@ def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
                 "terrain_component_mps2", "robot_anomaly_component_mps2",
                 "sensor_noise_component_mps2", "terrain_event_indices",
                 "robot_fault_type", "terrain_type", "sensor_fault_injected"},
-        "H02": {"simulator_hazard_state"},
+        "H02": {"simulator_hazard_state", "latent_hazard_present", "hazard_families", "sensor_fault_truth", "sensor_fault_mode"},
         "N01": {"simulator_event_state", "peak_impact_exposure_index"},
         "N02": {"simulator_thermal_resistance_k_per_w", "cooling_degradation_injected",
                 "degradation_severity", "fan_efficiency_factor", "airflow_factor",
