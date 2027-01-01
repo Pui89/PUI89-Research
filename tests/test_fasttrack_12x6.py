@@ -159,6 +159,7 @@ class FastTrackPortfolioTests(unittest.TestCase):
             "thermal_model_residual_c",
         }
         unknown_count = 0
+        observed_latent_residual_differences = []
         for row in rows:
             inputs = row["inputs"]
             gt = row["ground_truth"]
@@ -170,20 +171,27 @@ class FastTrackPortfolioTests(unittest.TestCase):
                 self.assertTrue(inputs["temperature_sensor_fault"] or inputs["temperature_sensor_stale"])
             else:
                 value = gt["value"]
-                expected_residual = round(
+                reference = gt["evaluation_reference"]
+                expected_latent_residual = round(
+                    reference["true_temperature_c"] - reference["healthy_reference_temperature_c"], 4
+                )
+                observed_residual = round(
                     inputs["temperature_telemetry_c"] - inputs["healthy_reference_temperature_c"], 4
                 )
-                self.assertLessEqual(abs(value["thermal_model_residual_c"] - expected_residual), 0.0002)
+                self.assertLessEqual(abs(value["thermal_model_residual_c"] - expected_latent_residual), 0.0002)
+                self.assertLessEqual(abs(observed_residual - value["thermal_model_residual_c"]), 0.181)
+                observed_latent_residual_differences.append(abs(observed_residual - expected_latent_residual))
                 self.assertEqual(value["fan_energy_wh"], inputs["fan_energy_wh"])
                 self.assertEqual(
                     value["degradation_detectable_from_telemetry"],
-                    expected_residual > 1.0,
+                    observed_residual > 1.0,
                 )
         for row in rows:
             self.assertIn("fan_current_a", row["inputs"])
             self.assertIn("airflow_estimate_lps", row["inputs"])
             self.assertIn("fan_pressure_drop_pa", row["inputs"])
         self.assertGreater(unknown_count, 0)
+        self.assertGreater(max(observed_latent_residual_differences), 0.005)
         self.assertTrue(any(r["inputs"]["temperature_sensor_fault"] for r in rows))
         self.assertTrue(any(r["inputs"]["temperature_sensor_stale"] for r in rows))
         leaked = dict(rows[0])
