@@ -11,7 +11,7 @@
 - Synthetic classical baseline plus negative control passed 5/5 seeds for C01, C02, H02, M01, M02, N01, S01, S02 and V01.
 - H01 and V02 negative-control gates remain HOLD in all five seeds.
 - N02 negative-control gate remains HOLD in seed 8901; four other seeds passed.
-- C02 has a results-bearing working-draft update and two new SVG result figures. Its nominal 95% uncertainty coverage remains below target in four of five seeds.
+- C02 has a results-bearing working-draft update and two SVG result figures. A selector defect was corrected in source; local re-analysis yields test position/range point coverage above 95% in all five seeds, but group-bootstrap lower bounds remain below 95% in three seeds. Integrated rerun and full suite are pending.
 - The integrated all-topic workflow remains HOLD/failure. Synthetic software evidence is not physical validation or journal-ready research.
 
 ## Gate status
@@ -20,7 +20,7 @@
 |---|---|
 | G0 — existing work inspected | Manuscript inventory and current evidence inspected; topic-level code/protocol review continues |
 | G1 — research design and novelty clearance | HOLD — all 12 topics |
-| G2 — experimental evidence generated and verified | Partial; topic-specific holds remain |
+| G2 — experimental evidence generated and verified | Partial; topic-specific holds remain; C02 calibration selector correction awaits integrated rerun |
 | G3 — statistical analysis completed | Partial; synthetic metrics exist, full topic-wise audit/integration remains |
 | G4 — Full Paper completed | HOLD — all 12 |
 | G5 — independent scientific and academic audit | HOLD — all 12 |
