@@ -18,7 +18,7 @@
 | M01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | M02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | N01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| N02 | 5/5 baseline computed; legacy p95 gate HOLD 1/5 | HOLD — local mean-CI reassessment PASS 5/5; integrated run pending | Thermal residual fix remains; null mean upper-CI below margin | Design only | Working draft | HOLD | HOLD | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
+| N02 | PROPOSED / DOCUMENTED ONLY — canonical registry scope lock | EXCLUDED FROM G2; no implementation, training or testing claimed | Legacy pipeline outputs are not accepted as current research evidence | No results-bearing paper advancement | Working draft / scope note only | HOLD — novelty review required | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | S01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | S02 | 5/5 complete; zero-component control PASS 5/5 | PASS; no latent input leakage | Component RMSE + group bootstrap; main classifier below majority in 5/5; anomaly recall 66.22% | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD — 2023 prior art; matched-template risk | Partial/HOLD — no OOD/physical data | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | V01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
@@ -67,8 +67,8 @@
 
 ## Negative-control gate reassessment
 
-- The legacy p95 criterion caused H01 and V02 to HOLD in all five seeds and N02 in one seed. Recomputing the same 20 label permutations shows the null mean and its one-sided 95% upper confidence bound pass the existing margins in all 15 affected topic-seed cases.
-- The code now uses the upper confidence bound for the permutation mean as the gate and retains p95 as a diagnostic only. Three unit tests were added. The immutable workflow result remains HOLD; the revised gate has not been integrated-run verified.
+- The legacy p95 criterion caused H01 and V02 to HOLD in all five seeds. Recomputing the same 20 label permutations shows the null mean and its one-sided 95% upper confidence bound pass the existing margins in all 10 H01/V02 topic-seed cases. N02 is excluded from G2 by the canonical registry and is not counted in this reassessment.
+- The code now uses the upper confidence bound for the permutation mean as the gate and retains p95 as a diagnostic only. Three unit tests were added. The immutable workflow result remains HOLD; the revised gate has not been integrated-run verified. N02 remains PROPOSED / DOCUMENTED ONLY under the canonical registry; its legacy synthetic outputs do not advance G2.
 - Full details: [Negative-Control Gate Reassessment](evidence/NEGATIVE_CONTROL_GATE_REASSESSMENT_20270101.md).
 
 ## Current blockers and next executable work
