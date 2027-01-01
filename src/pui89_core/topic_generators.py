@@ -2,9 +2,18 @@
 from __future__ import annotations
 import hashlib, json, random, math
 from typing import Any
-GENERATOR_VERSION="0.9.0"
+GENERATOR_VERSION="1.0.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
+H02_SENSOR_COVERAGE = {
+ "water": ("water_leak", "humidity_event"),
+ "smoke": ("smoke_event",),
+ "temperature": ("smoke_event", "overheat_event", "electrical_overload_event"),
+ "electrical": ("overheat_event", "electrical_overload_event"),
+ "humidity": ("water_leak", "humidity_event"),
+}
+H02_HAZARD_FAMILIES = ("water_leak", "smoke_event", "overheat_event",
+                       "electrical_overload_event", "humidity_event")
 def _r(v,n=5): return round(float(v),n)
 def _scenario(c,r):
  if c=="C01":
@@ -78,54 +87,65 @@ def _scenario(c,r):
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
    "raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_agent_presence_and_injected_nuisance_motion_thermal_reflection","rule":"occupancy label from simulator agent presence; motion and thermal channels include independent nuisance sources for pets, curtains, background movement and thermal reflections; nuisance factors remain simulator-only scenario context and are not model inputs; identity-free observations only; sensitive-region visibility is handled separately by privacy policy","scenario_context":{"background_motion_index":_r(background_motion),"thermal_reflection_index":_r(thermal_reflection),"pet_motion_index":_r(pet_motion),"curtain_motion_index":_r(curtain_motion),"sensitive_action_visible":sensitive}}
  if c=="H02":
-  # Shared latent aggregate hazard is retained as an explicitly synthetic
-  # abstraction. Injected fault truth is GT-only; the model sees an imperfect
-  # health diagnostic score and its thresholded estimate, never the injected mode.
+  # Explicit synthetic coverage: each hazard family is observed by at least
+  # two declared channels. The matrix is an assumption, not a hardware claim.
   latent={"water_leak":r.random()<.10,"smoke_event":r.random()<.08,
           "overheat_event":r.random()<.10,"electrical_overload_event":r.random()<.08,
           "humidity_event":r.random()<.10}
   hazard=any(latent.values())
-  quality={name:_r(r.random(),5) for name in ("water","smoke","temperature","electrical","humidity")}
+  quality={name:_r(r.random(),5) for name in H02_SENSOR_COVERAGE}
   sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
-  sensitivity={"water":.91,"smoke":.94,"temperature":.90,"electrical":.92,"humidity":.88}
+  sensitivity={"water":.92,"smoke":.94,"temperature":.90,"electrical":.92,"humidity":.89}
   specificity={"water":.97,"smoke":.98,"temperature":.96,"electrical":.97,"humidity":.95}
   observed={}
   injected={}
   fault_truth={}
   health_score={}
   fault_estimate={}
-  for name in quality:
+  for name, covered_families in H02_SENSOR_COVERAGE.items():
    mode=r.choices(("none","false_positive","false_negative","stuck_positive","stuck_negative"),
                   weights=(.78,.07,.07,.04,.04),k=1)[0]
    injected[name]=mode
    truth=(mode!="none")
    fault_truth[name]=truth
-   # Overlapping Beta distributions create observable but imperfect fault
-   # diagnostics (both missed faults and false alarms are possible).
    score=r.betavariate(2.0,5.0) if truth else r.betavariate(5.0,2.0)
    health_score[name]=_r(score,4)
    fault_estimate[name]=health_score[name]<.5
-   if mode=="stuck_positive": flag=True
-   elif mode=="stuck_negative": flag=False
-   elif mode=="false_positive": flag=True if not hazard else (r.random()<sensitivity[name])
-   elif mode=="false_negative": flag=False if hazard else (r.random()>=specificity[name])
-   else:
-    probability=sensitivity[name] if hazard else (1.0-specificity[name])
-    flag=r.random()<probability
-   observed[name]=bool(flag)
-  usable=[name for name in quality
+   channel_reports={}
+   for family in covered_families:
+    present=latent[family]
+    if mode=="stuck_positive": flag=True
+    elif mode=="stuck_negative": flag=False
+    elif mode=="false_positive": flag=True if not present else (r.random()<sensitivity[name])
+    elif mode=="false_negative": flag=False if present else (r.random()>=specificity[name])
+    else:
+     probability=sensitivity[name] if present else (1.0-specificity[name])
+     flag=r.random()<probability
+    channel_reports[family]=bool(flag)
+   observed[name]=channel_reports
+  usable=[name for name in H02_SENSOR_COVERAGE
           if not fault_estimate[name] and quality[name]>=.10 and sensor_age[name]<=1000]
-  reports={observed[name] for name in usable}
-  conflict=len(reports)>1
-  enough=len(usable)>=3 and not conflict
-  value=("hazard_supported" if True in reports else "no_hazard_supported") if enough else None
+  reports_by_family={
+   family:[observed[name][family] for name in usable if family in H02_SENSOR_COVERAGE[name]]
+   for family in H02_HAZARD_FAMILIES}
+  usable_by_family={family:len(reports) for family,reports in reports_by_family.items()}
+  conflict_by_family={family:len(set(reports))>1 for family,reports in reports_by_family.items()}
+  conflict=any(conflict_by_family.values())
+  positive_supported=any(len(reports)>=2 and all(reports) for reports in reports_by_family.values())
+  all_negative=all(len(reports)>=2 and all(not flag for flag in reports)
+                   for reports in reports_by_family.values())
+  known=(not conflict) and (positive_supported or all_negative)
+  value="hazard_supported" if positive_supported else ("no_hazard_supported" if all_negative else None)
   return {"sensor_quality":quality,"sensor_health_score":health_score,
    "sensor_fault":fault_estimate,"sensor_age_ms":sensor_age,
+   "sensor_coverage":{k:list(v) for k,v in H02_SENSOR_COVERAGE.items()},
    "observed_hazard_flags":observed,"usable_sensor_count":len(usable),
+   "usable_sensor_count_by_family":usable_by_family,
+   "cross_sensor_conflict_by_family":conflict_by_family,
    "cross_sensor_conflict":conflict},{"target":"multimodal_home_hazard_evidence_state",
-   "value":value,"status":"KNOWN" if enough else "UNKNOWN",
-   "source":"synthetic_shared_hazard_abstraction_with_imperfect_sensor_health_diagnostics_and_injected_faults",
-   "rule":"each modality estimates the shared aggregate hazard abstraction; injected fault modes affect sensor reports and are retained only in GT; model-visible health scores have overlapping healthy/faulty distributions and sensor_fault is the score-threshold estimate; only channels with estimated healthy state, quality >=0.10 and age <=1000 ms are usable; require at least three usable channels and unanimous reports; disagreement or insufficient usable channels yields UNKNOWN",
+   "value":value,"status":"KNOWN" if known else "UNKNOWN",
+   "source":"synthetic_sensor_specific_hazard_coverage_with_imperfect_health_diagnostics_and_injected_faults",
+   "rule":"each hazard family has two declared observing channels; injected sensor faults affect only their channel and are GT-only; model-visible health scores have overlapping healthy/faulty distributions and sensor_fault is the score-threshold estimate; only channels with estimated healthy state, quality >=0.10 and age <=1000 ms are usable; contradictory reports for the same hazard family yield UNKNOWN; hazard is supported by at least two agreeing positive observers for any family; no-hazard is supported only when every family has at least two agreeing negative observers; otherwise UNKNOWN",
    "evaluation_reference":{"latent_hazard_present":hazard,"hazard_families":latent,
                            "sensor_fault_mode":injected,"sensor_fault_truth":fault_truth}}
  if c=="N01":
