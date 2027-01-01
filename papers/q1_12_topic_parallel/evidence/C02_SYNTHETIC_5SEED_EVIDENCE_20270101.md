@@ -23,13 +23,13 @@ Five generator seeds: 18901, 28901, 38901, 48901, 8901. Each seed generated 1,20
 
 ## Per-seed metrics
 
-| Seed | Test n | Groups | Mean 3D error (m) | Median (m) | P95 (m) | Range MAE (m) | Reprojection RMSE (px) | Position coverage | Range coverage |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18901 | 192 | 36 | 0.070148 | 0.045661 | 0.209864 | 0.069950 | 0.213009 | 92.19% | 93.23% |
-| 28901 | 207 | 36 | 0.066333 | 0.039499 | 0.214618 | 0.066143 | 0.200544 | 94.20% | 94.20% |
-| 38901 | 212 | 36 | 0.068292 | 0.041045 | 0.216052 | 0.068084 | 0.193962 | 93.40% | 93.40% |
-| 48901 | 207 | 36 | 0.072794 | 0.049707 | 0.213422 | 0.072573 | 0.196128 | 97.58% | 97.10% |
-| 8901 | 219 | 36 | 0.076546 | 0.042768 | 0.247077 | 0.076321 | 0.194481 | 92.69% | 93.15% |
+| Seed | Test n | Groups | Mean 3D error (m) | Median (m) | P95 (m) | Range MAE (m) | Reprojection RMSE (px) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 18901 | 192 | 36 | 0.070148 | 0.045661 | 0.209864 | 0.069950 | 0.213009 |
+| 28901 | 207 | 36 | 0.066333 | 0.039499 | 0.214618 | 0.066143 | 0.200544 |
+| 38901 | 212 | 36 | 0.068292 | 0.041045 | 0.216052 | 0.068084 | 0.193962 |
+| 48901 | 207 | 36 | 0.072794 | 0.049707 | 0.213422 | 0.072573 | 0.196128 |
+| 8901 | 219 | 36 | 0.076546 | 0.042768 | 0.247077 | 0.076321 | 0.194481 |
 
 Unweighted across-seed means for the geometry metrics: mean 3D error 0.070823 m (SD 0.003989 m); median error 0.043736 m (SD 0.004046 m); P95 error 0.220206 m (SD 0.015195 m); range MAE 0.070614 m (SD 0.003976 m); reprojection RMSE 0.199625 px (SD 0.007917 px). The coverage values in the original integrated report were produced by the superseded nearest-to-target selector; they are preserved in the historical table below, not treated as the corrected analysis.
 
