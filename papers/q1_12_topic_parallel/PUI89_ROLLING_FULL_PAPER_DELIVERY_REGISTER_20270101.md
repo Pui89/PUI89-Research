@@ -11,7 +11,7 @@
 
 | Topic | Synthetic baseline / 5 seeds | Integrity and split audit | Statistics | Results figures | Full Paper | G1 novelty | G2 evidence | G3 statistics | G4 Full Paper | G5 academic audit | G6 Professor review | Professor queue | Journal package | G9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
+| C01 | 5/5 structured baseline + 6,000-image balanced synthetic extension; 4 OOD holdouts | Synthetic G2/G3 evidence locally generated; integrated scientific audit pending | Image-only accuracy 0.6892; macro-F1 0.6821; OOD accuracy 0.515–0.640 | Full working draft updated | Evidence-updated working draft; not submission-ready | HOLD — preliminary prior-art screen | HOLD pending independent audit | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | C02 | 5/5 complete; corrected selector integrated | PASS | 5-seed metrics; point coverage above 95% all seeds; group CI lower below 95% in 3/5 | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — no OOD/physical evidence | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary Q1/Q2 screen; no G8 package | Not authorized |
 | H01 | 5/5 baseline computed; legacy p95 gate HOLD 5/5 | HOLD — local mean-CI reassessment PASS 5/5; integrated run pending | Permutation null mean upper-CI below margin; legacy p95 high variance | Design only | Working draft | HOLD | HOLD | Partial/HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | H02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
@@ -64,6 +64,13 @@
 - Independent input audit found no latent component arrays in the 6,000 S02 inputs; both legacy source-availability flags were false throughout.
 - Added [S02 five-seed evidence record](evidence/S02_SYNTHETIC_5SEED_EVIDENCE_20270101.md) and [S02 novelty screen](evidence/S02_NOVELTY_SCREENING_20270101.md).
 - S02 remains G1 HOLD: 2023 outdoor mobile-robot studies already distinguish terrain- and system-induced vibration; current matched generator/estimator templates create inverse-crime risk. No OOD or physical robot validation.
+
+## C01 image-benchmark update
+
+- C01 now includes a balanced, group-disjoint 6,000-image procedural benchmark, five seeds, four classes, 1,200 object groups, five views per group, image-only baselines, structured-parameter references and four nuisance-specific synthetic holdouts.
+- Image-only HSV RBF-SVM: pooled accuracy 0.6892, macro-F1 0.6821; group-bootstrap 95% CIs 0.6467–0.7300 and 0.6421–0.7191. OOD accuracy ranges from 0.5151 (unseen background) to 0.6399 (extreme viewpoint).
+- The C01 full working draft and preliminary novelty screen are updated. G1 remains HOLD because coconut maturity/quality computer vision is established and the operational taxonomy is not expert-validated. No G6 or professor-review release.
+- Evidence: [C01 Synthetic Image Benchmark](evidence/C01_IMAGE_BENCHMARK_EVIDENCE_20270101.md); [C01 Preliminary Novelty Screen](evidence/C01_NOVELTY_SCREEN_20270101.md).
 
 ## Negative-control gate reassessment
 
