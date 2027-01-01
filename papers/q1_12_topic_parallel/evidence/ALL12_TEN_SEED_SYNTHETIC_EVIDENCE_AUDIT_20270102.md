@@ -26,6 +26,8 @@ The run is **SYNTHETIC_ONLY**. Deep-learning training, real-world validation and
 
 ## 2. Ten-seed results — record-level classification baselines
 
+![Figure 1. Mean nearest-centroid accuracy and majority-class reference across eligible portfolio topics. N02 is excluded by canonical scope; N01's majority field is omitted because it failed baseline audit.](../figures/all12_baseline_vs_majority.svg)
+
 Values are mean ± sample SD across ten deterministic seeds. The 95% intervals are Student-t intervals across the ten seed-level metrics; they describe variation across generator seeds and are not physical-world confidence intervals. Group-bootstrap intervals were computed within each seed.
 
 | Topic | Accuracy % (mean ± SD) | 95% seed-level t interval | Macro-F1 % (mean ± SD) | 95% seed-level t interval | KNOWN/test coverage % | Mean held-out groups | Group-bootstrap CI estimable |

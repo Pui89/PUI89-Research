@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="white"/>
+<text x="500" y="36" font-family="Arial" font-size="23" text-anchor="middle" fill="#111">H02: evidence coverage and conditional diagnostics</text>
+<text x="500" y="63" font-family="Arial" font-size="14" text-anchor="middle" fill="#444">Ten seeds × 3,600 synthetic records; total n = 36,000</text>
+<text x="80" y="125" font-family="Arial" font-size="16" fill="#111">Evidence state</text>
+<rect x="80" y="145" width="246.7" height="48" fill="#333"/><rect x="326.7" y="145" width="653.3" height="48" fill="#bbb"/>
+<text x="203" y="175" font-family="Arial" font-size="16" text-anchor="middle" fill="white">KNOWN 27.41%</text><text x="653" y="175" font-family="Arial" font-size="16" text-anchor="middle" fill="#111">UNKNOWN 72.59%</text>
+<text x="80" y="245" font-family="Arial" font-size="16" fill="#111">Conditional hazard classification among KNOWN only</text>
+<text x="80" y="288" font-family="Arial" font-size="14" fill="#222">Sensitivity</text><rect x="230" y="270" width="600" height="25" fill="#eee" stroke="#aaa"/><rect x="230" y="270" width="597.9000000000001" height="25" fill="#444"/><text x="850" y="288" font-family="Arial" font-size="14" fill="#111">99.65%</text><text x="80" y="336" font-family="Arial" font-size="14" fill="#222">Specificity</text><rect x="230" y="318" width="600" height="25" fill="#eee" stroke="#aaa"/><rect x="230" y="318" width="590.76" height="25" fill="#444"/><text x="850" y="336" font-family="Arial" font-size="14" fill="#111">98.46%</text>
+<text x="80" y="390" font-family="Arial" font-size="16" fill="#111">Simulated sensor-fault diagnostic</text>
+<text x="80" y="433" font-family="Arial" font-size="14" fill="#222">Sensitivity</text><rect x="230" y="415" width="600" height="25" fill="#eee" stroke="#aaa"/><rect x="230" y="415" width="533.76" height="25" fill="#777"/><text x="850" y="433" font-family="Arial" font-size="14" fill="#111">88.96%</text><text x="80" y="481" font-family="Arial" font-size="14" fill="#222">Specificity</text><rect x="230" y="463" width="600" height="25" fill="#eee" stroke="#aaa"/><rect x="230" y="463" width="534.72" height="25" fill="#777"/><text x="850" y="481" font-family="Arial" font-size="14" fill="#111">89.12%</text>
+<text x="500" y="535" font-family="Arial" font-size="12" text-anchor="middle" fill="#555">Conditional metrics do not offset 72.59% UNKNOWN; synthetic-only, not real sensor validation.</text>
+</svg>
