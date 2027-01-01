@@ -3,8 +3,8 @@
 **Last updated:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
-**Latest CI recheck:** [Run 53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383)  
-**Current PR HEAD:** `3c5e0776d3c499377ea29a66387696c60dafd3ca`  
+**Latest CI recheck:** [Run 53205809056](https://github.com/Pui89/PUI89-Research/actions/runs/53205809056) — in progress; earlier completed rechecks are historical evidence only  
+**Current PR HEAD:** `9ffc85f1b7867bc6776eda6e874d1a6eb257d827`  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update
@@ -17,24 +17,29 @@ The explicit Founder order is to continue all 12 workstreams independently. The 
 - CI rechecks #53203202383 and #53203819803 passed the repository governance guard and configured tests. The H02 seed datasets and reports matched exactly across the rechecks; these are reproducibility checks, not independent replications.
 - All-12 evidence audit: [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md). H02 evidence: [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDENCE_20270102.md).
 
+
+### 2027-01-02 — Verified prior-art and bibliography expansion
+
+The latest manuscript pass added or corrected topic-specific prior-art analysis and DOI metadata in C01, C02, H01, H02, N01, N02, M01, M02, S01, S02, V01 and V02. Directly checked comparator sources include identity-free occupancy and sensor-fault diagnosis, battery/fan thermal residual diagnosis, two-wheel roll/fault estimation, quadruped traversability, vibration-based terrain/condition monitoring, vehicle flood-depth perception, coconut 3D phenotyping and luggage-handling trajectory monitoring. Each edited manuscript records the scope of its bibliography check and retains systematic-review/novelty HOLD where search completeness or full-text claim appraisal is unfinished. No G1 or G6 gate is advanced by metadata verification alone.
+
 ### Current manuscript inventory
 
-Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 38,630 words. The 15,000–20,000-word target is not yet met.
+Raw Markdown counts include headings, references and figure captions; they are not final main-text counts. Total approximately 40,088 words. The 15,000–20,000-word target is not yet met.
 
 | Topic | Words | Current work / evidence boundary | Level |
 |---|---:|---|---|
-| C01 | 3,841 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
-| C02 | 4,604 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
-| H01 | 2,758 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
-| H02 | 4,802 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
-| N01 | 3,095 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
-| N02 | 2,772 | Proposed thermal observer and control protocol only; canonical scope lock prohibits accepted results | Below Level 1 |
-| M01 | 2,595 | Flood-depth prior art and scalar noise model; below majority baseline in 10/10 | Level 1 draft |
-| M02 | 2,613 | Two-wheel roll/fault prior art and simplified yaw residual; no physical dynamics | Level 1 draft |
-| S01 | 2,635 | Quadruped traversability prior art and robot-conditioned rule; below majority in 10/10 | Level 1 draft |
-| S02 | 4,018 | Vibration-source literature and signal decomposition; below majority in 7/10 | Level 1 draft |
-| V01 | 2,424 | Vehicle-flood literature and scenario hazard model; below majority in 10/10 | Level 1 draft |
-| V02 | 2,473 | Asynchronous fusion literature and quality/timestamp abstention; mean coverage 28.06% | Level 1 draft |
+| C01 | 3,848 | Synthetic image benchmark and structured ten-seed baseline; no expert biological validation | Level 1 draft |
+| C02 | 4,764 | Ten-seed triangulation; group coverage lower bound ≥95% in 3/10 seeds only | Level 1 draft |
+| H01 | 3,083 | Expanded occupancy/privacy literature and nuisance-source formulation; no real-home privacy validation | Level 1 draft |
+| H02 | 4,882 | 36,000 synthetic records; group CIs estimable; low KNOWN coverage and incomplete baselines | Level 1 draft |
+| N01 | 3,195 | Expanded impact-monitoring prior art; temporal reconstruction not implemented | Level 1 draft |
+| N02 | 2,908 | Proposed thermal observer and control protocol only; canonical scope lock prohibits accepted results | Below Level 1 |
+| M01 | 2,669 | Flood-depth prior art and scalar noise model; below majority baseline in 10/10 | Level 1 draft |
+| M02 | 2,780 | Two-wheel roll/fault prior art and simplified yaw residual; no physical dynamics | Level 1 draft |
+| S01 | 2,716 | Quadruped traversability prior art and robot-conditioned rule; below majority in 10/10 | Level 1 draft |
+| S02 | 4,050 | Vibration-source literature and signal decomposition; below majority in 7/10 | Level 1 draft |
+| V01 | 2,545 | Vehicle-flood literature and scenario hazard model; below majority in 10/10 | Level 1 draft |
+| V02 | 2,648 | Asynchronous fusion literature and quality/timestamp abstention; mean coverage 28.06% | Level 1 draft |
 
 **Completion counts:** 11/12 Level 1 Full Paper Draft; 1/12 below Level 1 (N02); 0/12 Evidence-Complete; 0/12 G6; 0/12 Professor Review Ready. Level 1 does not mean word target achieved, novelty cleared or submission ready.
 
