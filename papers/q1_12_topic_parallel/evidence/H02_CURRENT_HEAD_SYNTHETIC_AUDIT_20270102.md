@@ -69,7 +69,20 @@ UNKNOWN is assigned by the simulator/evidence rule whenever fewer than three fre
 - `papers/q1_12_topic_parallel/H02.md` is a WORKING DRAFT and its abstract still reports the older 81.91% / 79.50% baseline and the earlier no-conflict generator behavior. Those figures do not describe the audited HEAD experiment and must not be reused as current results.
 - The existing five-seed evidence note dated 2027-01-01 cites an earlier workflow/commit. This audit supersedes it for current-HEAD execution provenance but does not erase the historical record.
 
-## 4. Gate disposition
+## 4. Independent latent-outcome audit of all 6,000 H02 records
+
+A separate reproducible audit was added at `research_tools/audit_h02_evidence_outcomes.py`, with tests in `tests/test_h02_evidence_outcomes.py` and machine-readable results in [H02_LATENT_OUTCOME_AUDIT_20270102.json](H02_LATENT_OUTCOME_AUDIT_20270102.json). The audit verifies each seed's manifest SHA-256 before reading its records.
+
+Across all five seeds:
+
+- 6,000 H02 synthetic records; 1,508 KNOWN (25.13%) and 4,492 UNKNOWN (74.87%).
+- 545 cross-sensor conflicts were generated and abstained as UNKNOWN.
+- Among KNOWN records, comparison with simulator-only latent hazard truth yielded TP=541, FP=0, FN=0, TN=967 (conditional sensitivity and specificity both 100%).
+- **30,000/30,000 input sensor-fault flags exactly matched injected fault truth (100%).**
+
+The last result confirms the principal scientific limitation: the evidence policy receives an oracle-perfect fault indicator. The zero false-safe/false-alarm counts apply only to the KNOWN subset of this synthetic generator and must not be generalized to real homes, physical sensors, or unseen fault diagnostics. The 74.87% abstention rate is material and must be reported, not hidden.
+
+## 5. Gate disposition
 
 | Gate | Status | Evidence / reason |
 |---|---|---|
@@ -82,7 +95,7 @@ UNKNOWN is assigned by the simulator/evidence rule whenever fewer than three fre
 
 **H02 overall: HOLD. Do not advance to N01 under the founder's strict dependency rule.**
 
-## 5. Required correction before rerunning confirmatory H02 experiments
+## 6. Required correction before rerunning confirmatory H02 experiments
 
 1. Replace oracle-perfect `sensor_fault` inputs with an explicitly defined observable sensor-health diagnostic estimate; keep injected fault truth only in the evaluation reference. Test both missed faults and false fault alarms.
 2. Define physically defensible sensor coverage per hazard family. Do not let every sensor detect every hazard unless the sensor model explicitly justifies it.
@@ -92,7 +105,7 @@ UNKNOWN is assigned by the simulator/evidence rule whenever fewer than three fre
 6. Add tests that fail if injected fault truth is directly exposed as an input, if the sensor coverage model is violated, or if the manuscript/configuration disagrees with the executed generator revision.
 7. Update the manuscript only after the corrected protocol and new experiments are executed; retain the old evidence as historical/superseded rather than deleting it.
 
-## 6. Repository governance
+## 7. Repository governance
 
 PR #451 is still a Draft PR with 204 commits and 67 changed files relative to `main`. Its scope is substantially broader than the H02 title. No merge was performed. A successful workflow does not justify merging this divergent branch.
 
