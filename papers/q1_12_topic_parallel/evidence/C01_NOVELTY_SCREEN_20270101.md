@@ -37,3 +37,20 @@ This is a benchmark contribution hypothesis, not yet a demonstrated novelty clai
 5. Obtain independent scientific review of the taxonomy and the synthetic benchmark design.
 
 Until these are complete, G1 remains HOLD, the manuscript is not G6, and no Professor Review Queue release is permitted.
+
+
+## Additional primary-source search — 1 January 2027
+
+A targeted search identified a directly relevant 2026 external-appearance/maturity study not present in the initial screen:
+
+6. **Suneetha, Rashmi B. S., and Nandini H. M. (2026).** “A Hybrid Deep–Texture Feature Fusion Framework for Coconut Maturity Classification Using MobileNetV2 and Local Binary Patterns.” *Indian Journal of Science and Technology*, 19(38), 2639–2648. DOI: 10.17485/IJST/v19i38.1293. The article reports a dataset of 3,050 coconuts labelled tender, mature and overmature, with image-based labels informed by external visual parameters including colour, overall appearance, size, shape and husk characteristics. Its method combines MobileNetV2 and LBP texture features. This is close prior art for the use of coconut external appearance and texture to distinguish operational categories. The canonical C01 labels are not maturity stages, so the tasks are not identical; nevertheless, C01 must explain why a four-bin synthetic appearance score is scientifically useful beyond relabelling or simplifying existing visual appearance classification. The paper's companion dataset is linked from the article, but dataset reuse is NOT approved until its rights, provenance and suitability are independently checked.
+
+7. **He, W., Li, X., Chen, Y., Raj, P., Fleming, C., Chen, D., Karkee, M., et al. (2026).** “From 2D image synthesis to 3D scene generation: a comprehensive review of synthetic data for agricultural vision.” *Artificial Intelligence Review*, 59, article 259. Published 31 July 2026. DOI: 10.1007/s10462-026-11658-8. This systematic review identifies realism/diversity, generalization and sim-to-real transfer as central issues and discusses expert plausibility checks and controlled comparisons on real-world test sets. It directly reinforces C01's existing external-validity limitation: procedural images and group-disjoint OOD tests do not demonstrate transfer to real coconut images.
+
+### Revised G1 interpretation
+
+The contribution hypothesis remains a synthetic benchmark, not a validated coconut appearance taxonomy. The 2026 Suneetha et al. article narrows the available novelty space: C01 cannot claim novelty for image-based external appearance/texture classification of coconut. The only remaining potentially distinguishable element is the benchmark protocol's explicit non-maturity operational label boundary, deterministic group construction, multi-view group-disjoint evaluation and nuisance-specific held-out testing. The usefulness and novelty of that exact combination remain unproven. **G1 HOLD remains unchanged.**
+
+Sources:
+- https://indjst.org/articles/a-hybrid-deeptexture-feature-fusion-framework-for-coconut-maturity-classification-using-mobilenetv2-and-local-binary-patterns
+- https://link.springer.com/article/10.1007/s10462-026-11658-8
