@@ -1,6 +1,6 @@
 > **Portfolio change — 2 January 2027:** Founder retired C01 and C02. Active portfolio is now 10 topics. All C01/C02 artifacts are retained for audit only; no further experiments or journal submission work is authorized under these topic IDs.
 
-# 12-Topic International Journal Manuscript Portfolio — Current Evidence Status
+# 10-Topic International Journal Manuscript Portfolio — Current Evidence Status
 
 **Last updated:** 2027-01-02  
 **Repository:** `Pui89/PUI89-Research`  
