@@ -199,3 +199,47 @@ Artifact: `pui89-five-seed-all-12-synthetic-evidence`; ID `18408502665`; 36,239,
 
 The run used two portfolio workers and four workstream workers; no additional Actions run was triggered by this update. G6/Professor Review Queue remains empty. Continue topic-specific work only when its evidence and adaptation authorization exist; do not convert screened workstream plans into experimental results.
 
+
+
+## 12-topic parallel manuscript integration and independent artifact audit — 2027-01-02
+
+Working branch: `gpt/h02-n01-full-execution-20270102` (isolated from the Q1 remediation branch; based on `96dcaedd06530cb76f650a1189a903ae0c2ab4a9`). Canonical registry was not modified.
+
+### Artifact-integrity verification
+
+The Run #463 artifact (run ID `53157554240`, artifact ID `18408502665`, ZIP SHA-256 `bc1dc197ef4d585fa412ac69da07972377d4588aa973398c92b06186bdd685f1`) was downloaded and independently checked locally.
+
+- 60/60 JSONL file hashes matched the execution report.
+- 72,000/72,000 rows parsed and matched expected counts.
+- Record IDs were unique and scenario groups did not cross the train/validation/test partitions.
+- The read-only structural GT policy/provenance audit reported no issue.
+- Five-seed report records showed negative-control status PASS for 60/60 topic-seed runs.
+- Local auditor unit tests passed 4/4. No new GitHub Actions run was started.
+
+This is an evidence-bundle integrity result only; it is not an independent reproduction of model fitting, external validation, novelty clearance or scientific G6 acceptance.
+
+### Manuscript integration
+
+The existing five-seed results have now been integrated into the Results and Abstract of all seven proposal-only manuscripts:
+- H01 — `d979e143d2f6812760bd971fa6a58b009e286b39`
+- M01 — `6643504b0bc60a6443936deef9ec13dfe46f0fb3`
+- M02 — `0ef5081d9667ad6a2bf7031f9851dfc9ed080459`
+- N02 — `3e984115a65ac42af96e0e89b78445ad1418a5bb`
+- S01 — `33987036ff8818690b1e0533060f9e8eef589c03`
+- V01 — `40121bf228043795e4b0e265e54ddcc6f604dadd`
+- V02 — `8e211ab9b995791e6f0db351303c02af83267fe8`
+
+C01, C02, H02, N01 and S02 already contained results-bearing five-seed sections and were preserved. Each updated paper explicitly limits claims to its existing synthetic baseline; no new metric or experiment is asserted by this editorial integration.
+
+### Added audit assets
+
+- `papers/q1_12_topic_parallel/evidence/PUI89_12_TOPIC_ARTIFACT_INTEGRITY_AUDIT_20270102.md` — `e38ed2e63b7a10cf28e1594e792c246de5bda15b`
+- `research_tools/verify_q1_artifact_bundle.py` — `299e1e060da2876b5ccd58fb98f0276f486b6e7b`
+- `tests/test_q1_artifact_bundle_audit.py` — `9c6d79b55ad8b35169ac50beefa04abb3114dd73`
+- `papers/q1_12_topic_parallel/evidence/PUI89_12_TOPIC_A_F_GATE_MATRIX_20270102.md` — `0359d3d91a05badd2de4b4dc2e5065a56339ae15`
+
+### Current per-topic gate result
+
+All 12 topics now have Results-bearing working drafts, but none has passed G6. The A–F matrix records the actual blockers per topic. Key canonical mismatches remain: H02 has no same-hazard contradictions or model-predicted UNKNOWN; N01 remains static event classification rather than temporal reconstruction; V02 has only 27.5% mean KNOWN test coverage; C02/C01 novelty remains HOLD; S02 classification is below its majority baseline in all five seeds. No Professor Review Queue entry was created.
+
+The next independent implementation priorities remain H02 three-state contradiction-aware sensing and N01 timestamped temporal episodes. Other topic workstreams continue independently. No journal submission or fees were authorized.
