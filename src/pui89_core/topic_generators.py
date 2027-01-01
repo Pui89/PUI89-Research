@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random, math
 from typing import Any
-GENERATOR_VERSION="1.0.0"
+GENERATOR_VERSION="1.0.1"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 H02_SENSOR_COVERAGE = {
@@ -93,8 +93,8 @@ def _scenario(c,r):
           "overheat_event":r.random()<.10,"electrical_overload_event":r.random()<.08,
           "humidity_event":r.random()<.10}
   hazard=any(latent.values())
-  quality={name:_r(r.random(),5) for name in H02_SENSOR_COVERAGE}
-  sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
+  quality={name:_r(r.uniform(0,.09) if r.random()<.05 else r.uniform(.4,1.0),5) for name in H02_SENSOR_COVERAGE}
+  sensor_age={name:_r(r.uniform(1000,1800) if r.random()<.05 else r.uniform(0,800),1) for name in quality}
   sensitivity={"water":.92,"smoke":.94,"temperature":.90,"electrical":.92,"humidity":.89}
   specificity={"water":.97,"smoke":.98,"temperature":.96,"electrical":.97,"humidity":.95}
   observed={}
@@ -104,7 +104,7 @@ def _scenario(c,r):
   fault_estimate={}
   for name, covered_families in H02_SENSOR_COVERAGE.items():
    mode=r.choices(("none","false_positive","false_negative","stuck_positive","stuck_negative"),
-                  weights=(.78,.07,.07,.04,.04),k=1)[0]
+                  weights=(.95,.015,.015,.01,.01),k=1)[0]
    injected[name]=mode
    truth=(mode!="none")
    fault_truth[name]=truth
