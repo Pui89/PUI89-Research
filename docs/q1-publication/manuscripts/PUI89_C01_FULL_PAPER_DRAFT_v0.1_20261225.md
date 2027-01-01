@@ -1,10 +1,8 @@
-> **FOUNDER DECISION — RETIRED 2027-01-02:** This topic is removed from the active research portfolio and journal-submission plan. This file is preserved as historical research/evidence only. Do not schedule new experiments, advance gates, count it among active topics, or submit it. Existing results and limitations remain part of the audit trail.
-
 # C01 Full-Paper Manuscript Draft v0.1
 
 **Canonical topic:** C01 — Automatic Coconut Appearance-Group Classification under Visual Variations  
 **Product:** Coconut Harvest AI  
-**Manuscript status:** ARCHIVED — NOT FOR JOURNAL SUBMISSION (Founder decision 2027-01-02).
+**Manuscript status:** WORKING DRAFT — NOT SUBMISSION READY  
 **Evidence status:** Protocol documented; dataset generation, implementation, training, testing and validation are NOT YET VERIFIED.  
 **Version date:** 25 December 2026  
 **Author details:** [Author names, affiliations, corresponding-author details and contribution statements to be confirmed by the human author.]  
