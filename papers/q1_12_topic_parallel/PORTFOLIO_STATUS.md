@@ -4,7 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Current PR HEAD:** `ac13a85b2d1741b51ef13c93ad8e2a8758da98f4`  
+**Current PR HEAD:** `6e1984b4124d6ed52a7a6ad3660a132ec9bdfafe`  
 **Latest CI:** [Run #53203819803](https://github.com/Pui89/PUI89-Research/actions/runs/53203819803) — success; mandatory repository governance guard and configured tests passed.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
