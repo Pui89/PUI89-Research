@@ -131,13 +131,33 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
             errors.append("H01_invalid_occupancy_label")
 
     elif code == "H02":
+        names = ("water", "smoke", "temperature", "electrical", "humidity")
         faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
-        usable = sum(not faults.get(k, True) and ages.get(k, float("inf")) <= 1000 for k in
-                     ("water","smoke","temperature","electrical","humidity"))
+        flags = x.get("observed_hazard_flags", {})
+        usable_names = [k for k in names
+                        if faults.get(k, True) is False
+                        and isinstance(ages.get(k), (int, float))
+                        and ages[k] <= 1000]
+        usable = len(usable_names)
         if usable != x.get("usable_sensor_count"):
             errors.append("H02_usable_sensor_count_mismatch")
-        if (gt["status"] == "KNOWN") != (usable >= 3):
+        reports = {flags.get(k) for k in usable_names}
+        conflict = len(reports) > 1
+        if conflict != x.get("cross_sensor_conflict"):
+            errors.append("H02_sensor_conflict_flag_mismatch")
+        expected_known = usable >= 3 and not conflict
+        if (gt["status"] == "KNOWN") != expected_known:
             errors.append("H02_evidence_threshold_contract_mismatch")
+        if expected_known:
+            expected_value = "hazard_supported" if True in reports else "no_hazard_supported"
+            if gt.get("value") != expected_value:
+                errors.append("H02_evidence_state_mismatch")
+        if set(flags) != set(names) or any(not isinstance(flags.get(k), bool) for k in names):
+            errors.append("H02_sensor_reports_invalid")
+        if not isinstance(gt.get("evaluation_reference"), dict):
+            errors.append("H02_missing_latent_evaluation_reference")
+        elif not isinstance(gt["evaluation_reference"].get("latent_hazard_present"), bool):
+            errors.append("H02_invalid_latent_hazard_reference")
 
     elif code == "N01":
         if gt["status"] == "UNKNOWN":
