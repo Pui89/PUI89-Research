@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinate PUI89's fail-closed Q1 preparation and five-seed 6x12 pipeline.
+"""Coordinate PUI89's fail-closed Q1 preparation and ten-seed 6x12 pipeline.
 
 Governance, dossier, 72-workstream plan/screen, and the 12-topic synthetic
 replicates are coordinated locally. No GitHub Actions, downloads, deployments,
@@ -27,7 +27,7 @@ CONFIG_VALIDATOR = ROOT / "tools" / "validate_q1_experiment_configs.py"
 PLAN_RUNNER = ROOT / "tools" / "shared_ai_core" / "run_fast_track_plan.py"
 SCREEN_RUNNER = ROOT / "tools" / "shared_ai_core" / "screen_fast_track.py"
 MULTISEED_RUNNER = ROOT / "research_tools" / "run_q1_multiseed_synthetic.py"
-DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901)
+DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901)
 
 
 def run_stage(name: str, command: list[str], root: Path, timeout: int) -> dict[str, Any]:
@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
             ]
             if args.authorize_synthetic_baseline:
                 multiseed_command.append("--authorize-synthetic-baseline")
-            parallel_jobs.append(("FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION", multiseed_command))
+            parallel_jobs.append(("TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION", multiseed_command))
 
         with ThreadPoolExecutor(max_workers=len(parallel_jobs)) as pool:
             futures = {
@@ -222,6 +222,8 @@ def main(argv: list[str] | None = None) -> int:
             seed_result is not None and seed_result["status"] == "PASS"
             and seed_json is not None and seed_json.get("status") == "PASS_ALL_SEEDS_SYNTHETIC_ONLY"
             and seed_json.get("completed_seed_count") == len(args.seeds)
+            and len(args.seeds) >= 10
+            and seed_json.get("seed_count_meets_policy") is True
         )
     )
 
@@ -232,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.plan_only and plan_pass and screen_pass:
         portfolio_status = "PLAN_AND_SCREEN_COMPLETE_NOT_EXECUTED"
     elif plan_pass and screen_pass and seed_pass and dossier_pass:
-        portfolio_status = "FIVE_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY"
+        portfolio_status = "TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY"
     elif plan_pass and screen_pass and seed_pass:
         portfolio_status = "SYNTHETIC_EXECUTION_COMPLETE_DOSSIER_HOLD_NOT_Q1_READY"
     else:
@@ -298,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
         "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass,
         "screening_status_counts": screen_counts,
         "adaptation_lanes_authorized": 0,
-        "five_seed_execution_pass": seed_pass,
+        "ten_seed_execution_pass": seed_pass,
         "expected_synthetic_records": report["execution"]["expected_synthetic_records"],
         "report": str(report_path),
         "q1_readiness": report["q1_readiness"],

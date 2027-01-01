@@ -1,4 +1,4 @@
-name: PUI89 All-12 Five-Seed Synthetic Integrity Pipeline
+name: PUI89 All-12 Ten-Seed Synthetic Integrity Pipeline
 
 on:
   pull_request:
@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   synthetic-portfolio:
-    name: Five-seed all-12 integrity and experiment-gate pipeline
+    name: Ten-seed all-12 integrity and experiment-gate pipeline
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -84,12 +84,12 @@ jobs:
           PYTHONPATH: src:.
         run: python -m unittest discover -s tests -p "test_fasttrack_12x6.py" -v
 
-      - name: Run full Q1 Fast Track orchestration (12 topics, five seeds, 72-workstream plan and screen)
+      - name: Run full Q1 Fast Track orchestration (12 topics, ten seeds, 72-workstream plan and screen)
         env:
           PYTHONPATH: src:.
         run: |
           python research_tools/run_q1_portfolio.py \
-            --output-dir "$RUNNER_TEMP/pui89_five_seed_portfolio" \
+            --output-dir "$RUNNER_TEMP/pui89_ten_seed_portfolio" \
             --count 1200 \
             --workers 2 \
             --workstream-workers 4 \
@@ -100,7 +100,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pui89-five-seed-all-12-synthetic-evidence
+          name: pui89-ten-seed-all-12-synthetic-evidence
           path: ${{ runner.temp }}/pui89_five_seed_portfolio/
           if-no-files-found: warn
           retention-days: 14
