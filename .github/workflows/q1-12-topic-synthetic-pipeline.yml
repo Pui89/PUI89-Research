@@ -1,4 +1,4 @@
-name: PUI89 All-12 Ten-Seed Synthetic Integrity Pipeline
+name: PUI89 H02 Priority Ten-Seed Synthetic Evidence Pipeline
 
 on:
   pull_request:
@@ -20,12 +20,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: q1-12-topic-synthetic-pipeline-${{ github.ref }}
+  group: q1-h02-priority-pipeline-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   synthetic-portfolio:
-    name: Ten-seed all-12 integrity and experiment-gate pipeline
+    name: H02-only ten-seed integrity and synthetic baseline pipeline
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -51,7 +51,7 @@ jobs:
       - name: Run topic generator and semantic contract tests (including H02 sensor faults)
         env:
           PYTHONPATH: src:.
-        run: python -m pytest tests/test_topic_generators.py tests/test_h02_evidence_outcomes.py -q
+        run: python -m pytest tests/test_topic_generators.py tests/test_h02_evidence_outcomes.py tests/test_h02_priority_runner.py -q
 
       - name: Validate 12 research dossiers
         run: python tools/validate_q1_submission_dossiers.py
@@ -84,23 +84,20 @@ jobs:
           PYTHONPATH: src:.
         run: python -m unittest discover -s tests -p "test_fasttrack_12x6.py" -v
 
-      - name: Run full Q1 Fast Track orchestration (12 topics, ten seeds, 72-workstream plan and screen)
+      - name: Run H02 priority lane only (ten seeds; downstream topics gated)
         env:
           PYTHONPATH: src:.
         run: |
-          python research_tools/run_q1_portfolio.py \
-            --output-dir "$RUNNER_TEMP/pui89_ten_seed_portfolio" \
+          python research_tools/run_h02_priority.py \
+            --output-dir "$RUNNER_TEMP/pui89_h02_priority" \
             --count 1200 \
-            --workers 2 \
-            --workstream-workers 4 \
-            --timeout 600 \
             --authorize-synthetic-baseline
 
-      - name: Upload immutable all-12 evidence bundle
+      - name: Upload immutable H02 priority evidence bundle
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pui89-ten-seed-all-12-synthetic-evidence
-          path: ${{ runner.temp }}/pui89_ten_seed_portfolio/
+          name: pui89-h02-ten-seed-priority-evidence
+          path: ${{ runner.temp }}/pui89_h02_priority/
           if-no-files-found: warn
           retention-days: 14
