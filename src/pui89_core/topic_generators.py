@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random, math
 from typing import Any
-GENERATOR_VERSION="0.8.0"
+GENERATOR_VERSION="0.9.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -78,27 +78,33 @@ def _scenario(c,r):
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
    "raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_agent_presence_and_injected_nuisance_motion_thermal_reflection","rule":"occupancy label from simulator agent presence; motion and thermal channels include independent nuisance sources for pets, curtains, background movement and thermal reflections; nuisance factors remain simulator-only scenario context and are not model inputs; identity-free observations only; sensitive-region visibility is handled separately by privacy policy","scenario_context":{"background_motion_index":_r(background_motion),"thermal_reflection_index":_r(thermal_reflection),"pet_motion_index":_r(pet_motion),"curtain_motion_index":_r(curtain_motion),"sensitive_action_visible":sensitive}}
  if c=="H02":
-  # One shared latent home-hazard state is independently observed by five
-  # modalities. This makes disagreement meaningful (unlike comparing unrelated
-  # smoke and water event flags). Latent state is GT-only and never an input.
+  # Shared latent aggregate hazard is retained as an explicitly synthetic
+  # abstraction. Injected fault truth is GT-only; the model sees an imperfect
+  # health diagnostic score and its thresholded estimate, never the injected mode.
   latent={"water_leak":r.random()<.10,"smoke_event":r.random()<.08,
           "overheat_event":r.random()<.10,"electrical_overload_event":r.random()<.08,
           "humidity_event":r.random()<.10}
   hazard=any(latent.values())
-  quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
-  fault={}
+  quality={name:_r(r.random(),5) for name in ("water","smoke","temperature","electrical","humidity")}
   sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
   sensitivity={"water":.91,"smoke":.94,"temperature":.90,"electrical":.92,"humidity":.88}
   specificity={"water":.97,"smoke":.98,"temperature":.96,"electrical":.97,"humidity":.95}
   observed={}
   injected={}
+  fault_truth={}
+  health_score={}
+  fault_estimate={}
   for name in quality:
    mode=r.choices(("none","false_positive","false_negative","stuck_positive","stuck_negative"),
                   weights=(.78,.07,.07,.04,.04),k=1)[0]
    injected[name]=mode
-   # Injected sensor errors are explicitly fault-flagged; a faulty channel
-   # must never contribute to the supported/unsupported evidence decision.
-   fault[name]=(quality[name]<.10 or mode!="none")
+   truth=(mode!="none")
+   fault_truth[name]=truth
+   # Overlapping Beta distributions create observable but imperfect fault
+   # diagnostics (both missed faults and false alarms are possible).
+   score=r.betavariate(2.0,5.0) if truth else r.betavariate(5.0,2.0)
+   health_score[name]=_r(score,4)
+   fault_estimate[name]=health_score[name]<.5
    if mode=="stuck_positive": flag=True
    elif mode=="stuck_negative": flag=False
    elif mode=="false_positive": flag=True if not hazard else (r.random()<sensitivity[name])
@@ -107,20 +113,21 @@ def _scenario(c,r):
     probability=sensitivity[name] if hazard else (1.0-specificity[name])
     flag=r.random()<probability
    observed[name]=bool(flag)
-  usable=[name for name in quality if not fault[name] and sensor_age[name]<=1000]
+  usable=[name for name in quality
+          if not fault_estimate[name] and quality[name]>=.10 and sensor_age[name]<=1000]
   reports={observed[name] for name in usable}
   conflict=len(reports)>1
   enough=len(usable)>=3 and not conflict
   value=("hazard_supported" if True in reports else "no_hazard_supported") if enough else None
-  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},
-   "sensor_fault":fault,"sensor_age_ms":sensor_age,
+  return {"sensor_quality":quality,"sensor_health_score":health_score,
+   "sensor_fault":fault_estimate,"sensor_age_ms":sensor_age,
    "observed_hazard_flags":observed,"usable_sensor_count":len(usable),
    "cross_sensor_conflict":conflict},{"target":"multimodal_home_hazard_evidence_state",
    "value":value,"status":"KNOWN" if enough else "UNKNOWN",
-   "source":"simulator_shared_latent_home_hazard_state_with_independent_modality_detection_and_injected_sensor_errors",
-   "rule":"each modality estimates the same aggregate home-hazard-present state using declared sensitivity/specificity; false-positive, false-negative, stuck-positive and stuck-negative faults are injected; only fresh nonfaulty sensors are usable; require at least three usable sensors and unanimous reports; disagreement or insufficient usable sensors yields UNKNOWN",
+   "source":"synthetic_shared_hazard_abstraction_with_imperfect_sensor_health_diagnostics_and_injected_faults",
+   "rule":"each modality estimates the shared aggregate hazard abstraction; injected fault modes affect sensor reports and are retained only in GT; model-visible health scores have overlapping healthy/faulty distributions and sensor_fault is the score-threshold estimate; only channels with estimated healthy state, quality >=0.10 and age <=1000 ms are usable; require at least three usable channels and unanimous reports; disagreement or insufficient usable channels yields UNKNOWN",
    "evaluation_reference":{"latent_hazard_present":hazard,"hazard_families":latent,
-                           "sensor_fault_mode":injected}}
+                           "sensor_fault_mode":injected,"sensor_fault_truth":fault_truth}}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
@@ -420,7 +427,7 @@ def validate_topic_records(rows):
    "S02":{"simulator_latent_truth_audit_only","gait_component_mps2","terrain_component_mps2",
     "robot_anomaly_component_mps2","sensor_noise_component_mps2","terrain_event_indices",
     "robot_fault_type","terrain_type","sensor_fault_injected"},
-   "H02":{"simulator_hazard_state"},
+   "H02":{"simulator_hazard_state","latent_hazard_present","hazard_families","sensor_fault_truth","sensor_fault_mode"},
    "N01":{"simulator_event_state","peak_impact_exposure_index"},
    "N02":{"simulator_thermal_resistance_k_per_w","cooling_degradation_injected",
     "degradation_severity","fan_efficiency_factor","airflow_factor","simulator_true_temperature_c",
