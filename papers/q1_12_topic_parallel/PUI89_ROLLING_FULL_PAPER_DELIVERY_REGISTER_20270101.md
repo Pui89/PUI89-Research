@@ -12,7 +12,7 @@
 | Topic | Synthetic baseline / 5 seeds | Integrity and split audit | Statistics | Results figures | Full Paper | G1 novelty | G2 evidence | G3 statistics | G4 Full Paper | G5 academic audit | G6 Professor review | Professor queue | Journal package | G9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | C01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
-| C02 | 5/5 complete | PASS | 5-seed metrics, group bootstrap; corrected local coverage analysis above 95% pointwise, group CI below 95% in 3/5; integrated rerun pending | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — corrected selector not yet integrated-run verified | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary literature screen only | Not authorized |
+| C02 | 5/5 complete | PASS | 5-seed metrics, group bootstrap; corrected local coverage analysis above 95% pointwise, group CI below 95% in 3/5; integrated rerun pending | Figures 4–5 added | Results-bearing working draft; not submission-ready | HOLD | HOLD — corrected selector not yet integrated-run verified | Partial/HOLD | HOLD | HOLD | NO | Not queued | Preliminary Q1/Q2 journal screen completed; see C02_JOURNAL_TARGET_SCREEN_20270101.md; no package/G8 | Not authorized |
 | H01 | 5/5 baseline computed; negative control HOLD 5/5 | PASS | In run report; gate unresolved | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | H02 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
 | M01 | 5/5 complete | PASS | In run report; manuscript integration pending | Design only | Working draft | HOLD | HOLD | HOLD | HOLD | HOLD | NO | Not queued | Not prepared | Not authorized |
@@ -38,6 +38,8 @@
 - Workflow outcome remains **HOLD/failure**, not portfolio PASS: H01 and V02 negative controls failed in every seed; N02 failed in one seed.
 
 ## C02 rolling release record
+
+- Preliminary Q1/Q2 journal screen saved in [C02 journal target screen](evidence/C02_JOURNAL_TARGET_SCREEN_20270101.md). No G8 package is ready; zero-cost subscription options identified, but novelty and physical evidence remain blockers.
 
 - Manuscript updated with actual five-seed synthetic results, group-bootstrap intervals, negative control, ablation, projection stress, uncertainty coverage and explicit limitations.
 - Added editable SVG Figures 4 and 5.
