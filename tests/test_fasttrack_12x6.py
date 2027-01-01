@@ -22,7 +22,9 @@ from pui89_core.topic_generators import (
 from pui89_core.synthetic_semantics import validate_semantic_records
 from research_tools.generate_audit_12topic_dataset import build_topic_artifacts
 from research_tools.run_q1_fasttrack_parallel import build_72_cell_matrix
-from research_tools.integrated_synthetic_baseline import _label, _score_topic, _score_s02_source_separation
+from research_tools.integrated_synthetic_baseline import (
+    _label, _score_topic, _score_s02_source_separation, _select_c02_validation_scale,
+)
 
 
 class FastTrackPortfolioTests(unittest.TestCase):
@@ -64,6 +66,19 @@ class FastTrackPortfolioTests(unittest.TestCase):
         self.assertEqual(result["negative_control"]["status"], "PASS")
         self.assertGreater(result["ablation"]["results"]["n_leave_one_view_evaluations"], 0)
         self.assertGreaterEqual(len(result["robustness_and_shift"]["results"]), 4)
+
+    def test_c02_validation_scale_meets_or_fails_closed_on_nominal_coverage(self):
+        # Nearest-to-95% selection incorrectly chose 1.0 at 94%; conservative
+        # validation calibration must choose the smallest scale at or above 95%.
+        coverage = {"0.5": 0.68, "0.75": 0.84, "1.0": 0.94, "1.25": 0.98, "1.5": 1.0}
+        self.assertEqual(_select_c02_validation_scale(coverage, target=0.95), 1.25)
+        self.assertEqual(
+            _select_c02_validation_scale({"1.0": 0.95, "1.25": 0.99}, target=0.95),
+            1.0,
+        )
+        self.assertIsNone(
+            _select_c02_validation_scale({"0.5": 0.60, "1.0": 0.91, "1.25": 0.94}, target=0.95)
+        )
 
     def test_m02_observed_yaw_residual_is_not_the_latent_ground_truth(self):
         rows = generate_topic_records("M02", count=160, seed=8901)
