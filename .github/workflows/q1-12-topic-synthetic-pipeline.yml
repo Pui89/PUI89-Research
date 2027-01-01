@@ -51,7 +51,7 @@ jobs:
       - name: Run topic generator and semantic contract tests (including H02 sensor faults)
         env:
           PYTHONPATH: src:.
-        run: python -m pytest tests/test_topic_generators.py -q
+        run: python -m pytest tests/test_topic_generators.py tests/test_h02_evidence_outcomes.py -q
 
       - name: Validate 12 research dossiers
         run: python tools/validate_q1_submission_dossiers.py
