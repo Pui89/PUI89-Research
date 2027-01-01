@@ -125,6 +125,10 @@ def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
     assert any(r["inputs"]["cross_sensor_conflict"] for r in rows)
     modes = {mode for r in rows for mode in r["inputs"]["sensor_fault_mode"].values()}
     assert {"false_positive", "false_negative", "stuck_positive", "stuck_negative"} <= modes
+    for row in rows:
+        for name, mode in row["inputs"]["sensor_fault_mode"].items():
+            if mode != "none":
+                assert row["inputs"]["sensor_fault"][name] is True
     assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
     assert any(r["ground_truth"]["value"] == "hazard_supported" for r in rows)
     assert any(r["ground_truth"]["value"] == "no_hazard_supported" for r in rows)
