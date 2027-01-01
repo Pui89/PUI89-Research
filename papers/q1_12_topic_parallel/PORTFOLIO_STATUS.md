@@ -1,48 +1,100 @@
-# 12 Q1 Manuscript Portfolio — Current Evidence Status
+# 12-Topic International Journal Manuscript Portfolio — Current Evidence Status
 
-**Status:** 12 independent working manuscripts; no topic has passed G6.  
-**Last updated:** 2027-01-02.
+**Last updated:** 2027-01-02  
+**Repository:** `Pui89/PUI89-Research`  
+**Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
+**Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
+**Latest CI recheck:** [Run #53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383) — success  
+**Portfolio disposition:** 12 manuscripts in development; no G6 paper confirmed.
 
-## Current verified evidence
+## 1. Latest verified execution
 
-- Legacy integrated baseline: five synthetic seeds × 12 topics = 72,000 structured synthetic records for the non-H02 historical portfolio evidence. H02 is superseded by its isolated ten-seed v1.0.1 priority run; do not combine these generations as one current experiment.
-- All 60 topic JSONL files independently passed SHA-256, record-count, unique-record-ID and scenario-group split-isolation checks.
-- Generator audit reports 14,400 records audited per seed with zero reported problems.
-- Synthetic classical baseline plus negative control passed 5/5 seeds for C01, C02, H02, M01, M02, N01, S01, S02 and V01. C01 additionally has a balanced 6,000-image synthetic image benchmark, an image-only baseline and four nuisance-specific group-disjoint holdouts; its image files, labels, SHA-256 hashes and splits independently validate locally.
-- H01 and V02 negative-control gates remain HOLD in all five seeds.
-- N02 is PROPOSED / DOCUMENTED ONLY under the canonical registry; legacy pipeline outputs are excluded from current G2 and are not treated as implementation, training or testing evidence.
-- C02 has a results-bearing working-draft update and two SVG result figures. The corrected selector was verified in integrated run 53132766336: scale 1.25 and point coverage above 95% in all five seeds; group-bootstrap lower bounds remain below 95% in three seeds.
-- S02 has a results-bearing working-draft update with five-seed component RMSE and bootstrap intervals. Its main source-attribution classifier is below majority accuracy in all five seeds; template-family matching and lack of OOD/physical evidence keep it on HOLD.
-- The immutable integrated workflow 53132766336 remains HOLD/failure under its legacy p95 gate. The revised mean-CI gate and three additional unit tests are committed with Actions skipped to conserve quota; local reassessment passes all 10 H01/V02 cases, but no new integrated PASS is claimed. N02 remains excluded from G2 under the canonical registry. Synthetic software evidence is not physical validation or journal-ready research.
+### All-12 portfolio run
 
-- **H02 v1.0.1 priority update (2027-01-02):** ten-seed H02-only execution is recorded in `evidence/H02_TEN_SEED_PRIORITY_EVIDENCE_20270102.md` and the working manuscript. The run generated 12,000 synthetic records, with 27.13% KNOWN coverage and 72.88% UNKNOWN; fault-diagnostic sensitivity/specificity were 88.61%/89.22%. Each seed had 43–60 total test groups but only 12–19 KNOWN-label-bearing test groups, below the 20-known-group bootstrap minimum; per-sensor/naive-fusion baselines and risk–coverage remain incomplete. H02 stays HOLD; N01 is not advanced. The earlier five-seed audit is historical/superseded.
+- Workflow [#53200873905](https://github.com/Pui89/PUI89-Research/actions/runs/53200873905), source commit `adfd3bffb35166e81a0a020f443222622f009276`.
+- Ten deterministic seeds × 1,200 records × 12 topic IDs = **144,000 synthetic records** across 120 datasets.
+- Independent post-download verification: **173/173** artifact file hashes and byte counts matched; all 120 JSONL datasets had 1,200 rows; no duplicate record IDs; no scenario-group split leakage.
+- All 12 negative-control statuses passed 10/10 in the artifact. The integrated metrics gate nevertheless returned HOLD because H02 had fewer than 20 KNOWN-label-bearing test groups in every seed; 11/12 topics had complete synthetic metrics per seed.
+- The orchestrator's `completed_seed_count=0` is its fail-closed portfolio gate result; it does not mean datasets and metrics were not generated.
+- **N02 is excluded from accepted research evidence.** The canonical registry and scope policy retain N02 as PROPOSED / DOCUMENTED ONLY and Novelty HOLD. The artifact contains N02 outputs, but they must not be used as N02 results or used to advance its evidence stage without approved scope/governance change control.
 
-## Gate status
+See [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md).
 
-| Gate | Current portfolio status |
+### H02 dedicated priority run
+
+- Workflow [#53201938955](https://github.com/Pui89/PUI89-Research/actions/runs/53201938955); 10 seeds × 3,600 records = **36,000 H02 synthetic records**.
+- All 10 seeds had 20–29 KNOWN-label-bearing held-out groups; group-bootstrap intervals were estimable in 10/10.
+- Artifact ID `18426795696`; 31/31 internal SHA-256 entries verified.
+- Mean KNOWN coverage 27.41%; UNKNOWN 72.59%; conditional latent-outcome sensitivity 99.65%, specificity 98.46%; fault-diagnostic sensitivity/specificity 88.96%/89.12%; nearest-centroid accuracy 93.09% ±3.32 pp; Gaussian NB 100% in all seeds.
+- Scientific gate remains HOLD: per-sensor/naive-fusion comparators, end-to-end three-state prediction, complete risk–coverage, independent physical ground truth, novelty and physical validation remain incomplete.
+- The 3,600-record run is an exploratory sample-size adjustment using the same deterministic seeds after smaller runs failed the group-count criterion. It is not an independent confirmatory replication.
+
+See [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDENCE_20270102.md).
+
+### Latest CI recheck
+
+Workflow [#53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383) passed the mandatory repository governance guard, compile/test suites, dossier and portfolio structural validators, and the H02 3,600-record priority execution. Its H02 dataset and per-seed report hashes were identical to run #53201938955. This is a deterministic CI recheck on the updated PR, **not an independent scientific replication**. The PR remains Draft and has not been merged.
+
+## 2. Topic-by-topic manuscript status
+
+Raw Markdown word counts are approximate and include headings, references and figure captions; they are not the final main-text count. The 15,000–20,000-word target is not met. Current total is approximately **31,106 raw words** across the 12 manuscripts.
+
+| Topic | Raw words | Latest evidence / key limitation | Current completion level |
+|---|---:|---|---|
+| C01 | 3,841 | 6,000-image synthetic benchmark plus separate ten-seed structured-feature baseline; no expert-validated biological maturity or real-image validation | **Level 1 — FULL PAPER DRAFT** |
+| C02 | 4,588 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | **Level 1 — FULL PAPER DRAFT** |
+| H01 | 1,802 | Ten-seed synthetic occupancy baseline; no real-home privacy attack, non-linkability test or measured privacy–utility frontier | Below Level 1 — incomplete working draft |
+| H02 | 4,242 | Dedicated 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | **Level 1 — FULL PAPER DRAFT** |
+| N01 | 2,453 | Ten-seed static event-feature classification; no continuous temporal episode reconstruction or boundary metrics | Below Level 1 — incomplete working draft |
+| N02 | 1,953 | Canonical status PROPOSED / DOCUMENTED ONLY; novelty HOLD; no experiment results accepted | Below Level 1 — scope-locked working draft |
+| M01 | 1,770 | Ten-seed accuracy below majority baseline in 10/10 seeds; no rider-view imagery or physical flood trial | Below Level 1 — incomplete working draft |
+| M02 | 1,789 | Ten-seed synthetic stability classification; no validated two-wheel/rider/tire dynamics or physical riding trial | Below Level 1 — incomplete working draft |
+| S01 | 1,799 | Ten-seed accuracy below majority baseline in 10/10 seeds; no physical quadruped/gait/terrain validation | Below Level 1 — incomplete working draft |
+| S02 | 3,395 | Ten-seed accuracy below majority baseline in 7/10 seeds; inverse-crime risk and no physical robot evidence | **Level 1 — FULL PAPER DRAFT** |
+| V01 | 1,711 | Ten-seed accuracy below majority baseline in 10/10 seeds; no continuous synchronized vehicle trajectories or road tests | Below Level 1 — incomplete working draft |
+| V02 | 1,763 | Ten-seed high conditional score but only 28.06% mean coverage; no validated physical fault-aware abstention | Below Level 1 — incomplete working draft |
+
+## 3. Portfolio completion levels
+
+| Level | Current count |
+|---|---:|
+| Level 1 — FULL PAPER DRAFT | 4/12 |
+| Below Level 1 — incomplete working draft | 8/12 |
+| Level 2 — EVIDENCE-COMPLETE PAPER | **0/12** |
+| Level 3 — G6-QUALIFIED | **0/12** |
+| Level 4 — PROFESSOR REVIEW READY | **0/12** |
+
+No manuscript is submission-ready. The current word count is substantially below the requested 15,000–20,000 main-text target. Do not inflate word counts with repeated prose or unsupported results.
+
+## 4. Cross-topic findings requiring explicit treatment
+
+- C01's ten-seed portfolio result is a structured-parameter baseline and must not be conflated with its separate 6,000-image benchmark.
+- C02's nominal point coverage is not consistently supported by group-bootstrap lower bounds.
+- M01, S01 and V01 fail to beat their majority-class references in all ten seeds.
+- S02 is below its majority reference in seven of ten seeds.
+- H02's conditional accuracy cannot be reported without its 72.59% UNKNOWN burden.
+- N01's current event-conditioned records do not demonstrate temporal reconstruction.
+- N02 outputs from the All-12 artifact are not admissible under the current canonical scope.
+- The 60 cross-product entries are screening records, not executed transfer experiments.
+
+## 5. Governance and publication gates
+
+| Gate | Current status |
 |---|---|
-| G0 — existing work inspected | Manuscript inventory and current evidence inspected; topic-level code/protocol review continues |
-| G1 — research design and novelty clearance | HOLD — all 12 topics |
-| G2 — experimental evidence generated and verified | Partial — C01 synthetic image evidence independently validates locally; nine topics passed the legacy integrated gate. H01/V02 were held by the legacy p95 criterion; local mean-CI reassessment passes all 10 affected cases, but revised gate is not integrated-run verified. N02 is PROPOSED / DOCUMENTED ONLY and excluded from G2. No physical evidence is claimed |
-| G3 — statistical analysis completed | Partial — C01 has five-seed image metrics, 5,000-group bootstrap, four OOD holdouts and paired occlusion ablation; remaining topics require topic-wise statistical audit/integration |
-| G4 — Full Paper completed | Partial — C01 complete synthetic-benchmark Full Paper draft; other 11 remain incomplete or results-bearing working drafts |
-| G5 — independent scientific and academic audit | HOLD — all 12 |
-| G6 — ready for Professor review | **0 topics** |
-| G7 — professor feedback incorporated | Not started |
-| G8 — journal-specific package ready | Not started |
-| G9 — Founder-authorized journal submission | Not authorized |
+| Canonical scope and structural governance | PASS on latest CI |
+| All-12 artifact integrity and split isolation | PASS in independent artifact audit |
+| Synthetic baseline completeness | PARTIAL — H02 blocked the All-12 gate; N02 outputs excluded |
+| Independent ground truth / real-world validation | NOT PERFORMED |
+| Physical validation | NOT PERFORMED |
+| Claim-level novelty and patent review | HOLD — all 12 |
+| Evidence-complete papers | 0 |
+| Independent scientific G6 audit | 0 passed |
+| Professor review queue | Empty |
+| Journal-specific packages | Not prepared |
+| Founder-authorized submissions | None; no submission or APC authorized |
 
-## Current detailed register
+## 6. Execution policy
 
-See [PUI89 Rolling Full-Paper Delivery Register](PUI89_ROLLING_FULL_PAPER_DELIVERY_REGISTER_20270101.md) for topic-by-topic experiment, evidence, statistics, figures, manuscript, academic audit, G6, professor queue, journal and G9 statuses. S02 evidence and novelty records are linked from that register.
+Continue the 12 workstreams independently. H02 or N02 must not block progress on the other topics. Preserve the current Canonical Registry and scope lock. Use the best verified baseline, preserve historical results, and do not claim PASS, evidence completion, G6 or Professor Review Ready without the corresponding evidence. No merge, journal submission, APC or external commitment is authorized.
 
-## C02 evidence and novelty
-
-- [C02 five-seed synthetic evidence record](evidence/C02_SYNTHETIC_5SEED_EVIDENCE_20270101.md)
-- [C02 preliminary novelty screening](evidence/C02_NOVELTY_SCREENING_20270101.md)
-
-C02's current implementation is structured synthetic projection triangulation with known correspondences; it does not evaluate image detection, RGB-D fusion or physical orchard localization. Prior work already covers multi-camera fruit triangulation and occlusion-aware multi-view localization. Novelty remains HOLD pending claim-level review.
-
-## Publication release rule
-
-A paper enters the Professor Review Queue immediately after that topic independently passes G6. No paper is held for portfolio-wide completion. No paper is sent, approved, or submitted without evidence and the required authorization. No paid APIs or external AI services are introduced.
+The previous H02 evidence note's recommendation to defer other topics is superseded by the Founder's 2027-01-02 explicit order to continue all 12 workstreams in parallel.

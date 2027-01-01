@@ -103,3 +103,16 @@ The 3,600-record run is an exploratory sample-size adjustment, not a preregister
 ## 8. Reproducibility
 
 Workflow run #53201938955, artifact ID 18426795696, ZIP SHA-256 `6e061b5ba98a6416be5b38933c9b39386c24b465555e30260fc4909554118946`. Ten seeds: `8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901`. Records per seed: 3,600. Total records: 36,000. Evidence class: SYNTHETIC_ONLY. Deep-learning training, real-world validation and physical validation were not performed.
+
+## 9. Deterministic CI recheck after manuscript integration
+
+A later PR update triggered workflow [#53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383), which again passed the repository governance guard, configuration and dossier validators, compile/test suites, and the H02 3,600-record priority lane.
+
+- Recheck artifact ID: `18425394938`
+- Recheck ZIP SHA-256: `100372fdff6ff57480de68705043a54261701d2d8874145cc0c51bdaf82be3dd`
+- Internal hashes: **31/31 verified**.
+- Ten seeds, 3,600 records per seed, 36,000 total.
+- KNOWN held-out test groups: 20–29 in all ten seeds.
+- The ten per-seed H02 dataset hashes and ten per-seed report hashes were identical to the previous 3,600-record artifact from run #53201938955.
+
+This is a deterministic reproducibility/CI recheck on the updated PR, not a new independent scientific replication. It does not change the exploratory status of the sample-size adjustment and does not clear the remaining H02 scientific gates.
