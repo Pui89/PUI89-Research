@@ -4,7 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Latest CI recheck:** [Run 53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383)  
-**Current PR HEAD:** `fda8017a0658945337c5a1e05d4d650afb764c87`  
+**Current PR HEAD:** `8c8f59e7cfa972fdab050bbaa58332f36fc51748`  
 **Portfolio status:** 12 separate working manuscripts; no G6 paper confirmed.
 
 ## 2027-01-02 — Current All-12 Execution and Manuscript Delivery Update

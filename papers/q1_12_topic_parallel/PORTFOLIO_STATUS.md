@@ -4,8 +4,8 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Current PR HEAD:** `fda8017a0658945337c5a1e05d4d650afb764c87`  
-**Latest CI:** [Run #53203819803](https://github.com/Pui89/PUI89-Research/actions/runs/53203819803) — success; mandatory repository governance guard and configured tests passed.  
+**Current PR HEAD:** `8c8f59e7cfa972fdab050bbaa58332f36fc51748`  
+**Latest CI:** [Run #53204362072](https://github.com/Pui89/PUI89-Research/actions/runs/53204362072) — success; mandatory repository governance guard and configured tests passed.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
 ## 1. Latest verified execution
@@ -19,7 +19,7 @@
 - The orchestrator's `completed_seed_count=0` is its fail-closed portfolio gate result; it does not mean datasets and metrics were not generated.
 - **N02 is excluded from accepted research evidence.** The canonical registry and scope policy retain N02 as PROPOSED / DOCUMENTED ONLY and Novelty HOLD. The artifact contains N02 outputs, but they must not be used as N02 results or used to advance its evidence stage without approved scope/governance change control.
 
-See [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md).
+See [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md). Three vector figures were added: all-topic baseline vs majority, C02 group-bootstrap coverage, and H02 KNOWN/UNKNOWN plus conditional diagnostic metrics.
 
 ### H02 dedicated priority run
 
@@ -36,7 +36,7 @@ See [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDE
 
 - Run [#53203202383](https://github.com/Pui89/PUI89-Research/actions/runs/53203202383) passed the mandatory repository governance guard and configured tests. Its ten H02 dataset hashes and ten per-seed report hashes matched run #53201938955.
 - Latest run [#53203819803](https://github.com/Pui89/PUI89-Research/actions/runs/53203819803) also passed the mandatory repository governance guard, compile/test suites, dossier and portfolio structural validators, and H02 priority pipeline after the manuscript expansions.
-- These are CI/reproducibility rechecks, not independent scientific replications. The latest workflow still runs the H02 priority lane only; it does not re-run the full All-12 scientific portfolio.
+- These are CI/reproducibility rechecks, not independent scientific replications. The latest recheck #53204362072 also passed after the three SVG figures and manuscript links were added. The latest workflow still runs the H02 priority lane only; it does not re-run the full All-12 scientific portfolio.
 
 ## 2. Topic-by-topic manuscript status
 
