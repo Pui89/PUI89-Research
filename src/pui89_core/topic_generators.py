@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, random, math
 from typing import Any
-GENERATOR_VERSION="0.7.0"
+GENERATOR_VERSION="0.8.0"
 POLICY="pui89-no-human-label-no-pseudo-label-v1"
 TOPIC_PRODUCTS={"C01":"Coconut Harvest AI","C02":"Coconut Harvest AI","S01":"PUI89 Sentinel","S02":"PUI89 Sentinel","H01":"AI HOME","H02":"AI HOME","N01":"AI NOMAD","N02":"AI NOMAD","V01":"PUI89 AI Global SUV","V02":"PUI89 AI Global SUV","M01":"AI Step-Through Scooter","M02":"AI Step-Through Scooter"}
 def _r(v,n=5): return round(float(v),n)
@@ -78,19 +78,45 @@ def _scenario(c,r):
    "motion_energy_index":motion,"thermal_presence_index":thermal,"door_event":door_event,
    "raw_identity_data_collected":False},{"target":"identity_free_occupancy_state","value":"occupied" if present else "unoccupied","status":"KNOWN","source":"synthetic_scene_occupancy_geometry_agent_presence_and_injected_nuisance_motion_thermal_reflection","rule":"occupancy label from simulator agent presence; motion and thermal channels include independent nuisance sources for pets, curtains, background movement and thermal reflections; nuisance factors remain simulator-only scenario context and are not model inputs; identity-free observations only; sensitive-region visibility is handled separately by privacy policy","scenario_context":{"background_motion_index":_r(background_motion),"thermal_reflection_index":_r(thermal_reflection),"pet_motion_index":_r(pet_motion),"curtain_motion_index":_r(curtain_motion),"sensitive_action_visible":sensitive}}
  if c=="H02":
-  leak=r.random()<.12; smoke=r.uniform(0,.8); temp=r.uniform(18,75); current=r.uniform(0,24); humidity=r.uniform(25,98)
+  # One shared latent home-hazard state is independently observed by five
+  # modalities. This makes disagreement meaningful (unlike comparing unrelated
+  # smoke and water event flags). Latent state is GT-only and never an input.
+  latent={"water_leak":r.random()<.10,"smoke_event":r.random()<.08,
+          "overheat_event":r.random()<.10,"electrical_overload_event":r.random()<.08,
+          "humidity_event":r.random()<.10}
+  hazard=any(latent.values())
   quality={name:r.random() for name in ("water","smoke","temperature","electrical","humidity")}
-  fault={name:(quality[name]<.18) for name in quality}
+  fault={name:(quality[name]<.10) for name in quality}
   sensor_age={name:_r(r.uniform(0,1800),1) for name in quality}
-  latent={"water_leak":leak,"smoke_level":smoke,"temperature_c":temp,"electrical_current_a":current,"humidity_pct":humidity}
-  observed={"water":leak,"smoke":smoke>.25,"temperature":temp>55,"electrical":current>18,"humidity":humidity>85}
+  sensitivity={"water":.91,"smoke":.94,"temperature":.90,"electrical":.92,"humidity":.88}
+  specificity={"water":.97,"smoke":.98,"temperature":.96,"electrical":.97,"humidity":.95}
+  observed={}
+  injected={}
+  for name in quality:
+   mode=r.choices(("none","false_positive","false_negative","stuck_positive","stuck_negative"),
+                  weights=(.78,.07,.07,.04,.04),k=1)[0]
+   injected[name]=mode
+   if mode=="stuck_positive": flag=True
+   elif mode=="stuck_negative": flag=False
+   elif mode=="false_positive": flag=True if not hazard else (r.random()<sensitivity[name])
+   elif mode=="false_negative": flag=False if hazard else (r.random()>=specificity[name])
+   else:
+    probability=sensitivity[name] if hazard else (1.0-specificity[name])
+    flag=r.random()<probability
+   observed[name]=bool(flag)
   usable=[name for name in quality if not fault[name] and sensor_age[name]<=1000]
-  # These channels observe different hazard families; disagreement between (for
-  # example) smoke and water flags is not a sensor conflict.
-  enough=len(usable)>=3
-  hazard=any(observed[name] for name in usable)
-  value=("hazard_supported" if hazard else "no_hazard_supported") if enough else None
-  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},"sensor_fault":fault,"sensor_age_ms":sensor_age,"observed_hazard_flags":observed,"usable_sensor_count":len(usable),"cross_sensor_conflict":False},{"target":"multimodal_home_hazard_evidence_state","value":value,"status":"KNOWN" if enough else "UNKNOWN","source":"simulator_physical_event_state_sensor_response_and_injected_faults","rule":"require_at_least_3_fresh_nonfaulty_modalities; modalities represent distinct hazard families so cross-family positive/negative flags are not treated as conflict; hazard if any usable modality crosses its declared physical threshold; UNKNOWN otherwise"}
+  reports={observed[name] for name in usable}
+  conflict=len(reports)>1
+  enough=len(usable)>=3 and not conflict
+  value=("hazard_supported" if True in reports else "no_hazard_supported") if enough else None
+  return {"sensor_quality":{k:_r(v) for k,v in quality.items()},
+   "sensor_fault":fault,"sensor_fault_mode":injected,"sensor_age_ms":sensor_age,
+   "observed_hazard_flags":observed,"usable_sensor_count":len(usable),
+   "cross_sensor_conflict":conflict},{"target":"multimodal_home_hazard_evidence_state",
+   "value":value,"status":"KNOWN" if enough else "UNKNOWN",
+   "source":"simulator_shared_latent_home_hazard_state_with_independent_modality_detection_and_injected_sensor_errors",
+   "rule":"each modality estimates the same aggregate home-hazard-present state using declared sensitivity/specificity; false-positive, false-negative, stuck-positive and stuck-negative faults are injected; only fresh nonfaulty sensors are usable; require at least three usable sensors and unanimous reports; disagreement or insufficient usable sensors yields UNKNOWN",
+   "evaluation_reference":{"latent_hazard_present":hazard,"hazard_families":latent}}
  if c=="N01":
   event=r.choice(("pickup","set_down","tilt","impact","rolling","stationary")); payload=r.uniform(2,18)
   t0=r.uniform(0,2); sensor_offset=r.uniform(-.025,.025)
