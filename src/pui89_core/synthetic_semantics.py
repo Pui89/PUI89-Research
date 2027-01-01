@@ -132,14 +132,26 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
 
     elif code == "H02":
         names = ("water", "smoke", "temperature", "electrical", "humidity")
+        coverage = {
+            "water": ("water_leak", "humidity_event"),
+            "smoke": ("smoke_event",),
+            "temperature": ("smoke_event", "overheat_event", "electrical_overload_event"),
+            "electrical": ("overheat_event", "electrical_overload_event"),
+            "humidity": ("water_leak", "humidity_event"),
+        }
+        families = ("water_leak", "smoke_event", "overheat_event",
+                    "electrical_overload_event", "humidity_event")
         faults, ages = x.get("sensor_fault", {}), x.get("sensor_age_ms", {})
         quality, health = x.get("sensor_quality", {}), x.get("sensor_health_score", {})
         evaluation = gt.get("evaluation_reference", {})
         modes = evaluation.get("sensor_fault_mode", {}) if isinstance(evaluation, dict) else {}
         fault_truth = evaluation.get("sensor_fault_truth", {}) if isinstance(evaluation, dict) else {}
+        latent_families = evaluation.get("hazard_families", {}) if isinstance(evaluation, dict) else {}
         flags = x.get("observed_hazard_flags", {})
-        if "sensor_fault_mode" in x or "sensor_fault_truth" in x:
+        if "sensor_fault_mode" in x or "sensor_fault_truth" in x or "latent_hazard_present" in x:
             errors.append("H02_injected_fault_oracle_leaked_into_inputs")
+        if x.get("sensor_coverage") != {k: list(v) for k, v in coverage.items()}:
+            errors.append("H02_sensor_coverage_contract_mismatch")
         for name in names:
             if modes.get(name) not in {"none", "false_positive", "false_negative",
                                        "stuck_positive", "stuck_negative"}:
@@ -155,30 +167,48 @@ def validate_semantic_record(row: dict[str, Any]) -> list[str]:
                 errors.append("H02_sensor_quality_invalid")
         usable_names = [k for k in names
                         if faults.get(k, True) is False
-                        and isinstance(ages.get(k), (int, float))
-                        and ages[k] <= 1000
-                        and isinstance(quality.get(k), (int, float))
-                        and quality[k] >= .10]
-        usable = len(usable_names)
-        if usable != x.get("usable_sensor_count"):
-            errors.append("H02_usable_sensor_count_mismatch")
-        reports = {flags.get(k) for k in usable_names}
-        conflict = len(reports) > 1
+                        and isinstance(ages.get(k), (int, float)) and ages[k] <= 1000
+                        and isinstance(quality.get(k), (int, float)) and quality[k] >= .10]
+        flags_valid = isinstance(flags, dict) and set(flags) == set(names)
+        if not flags_valid:
+            errors.append("H02_sensor_reports_invalid")
+        reports_by_family = {
+            family: [flags[name].get(family) for name in usable_names
+                     if family in coverage[name] and isinstance(flags.get(name), dict)]
+            for family in families
+        }
+        usable_by_family = {family: len(reports) for family, reports in reports_by_family.items()}
+        if usable_by_family != x.get("usable_sensor_count_by_family"):
+            errors.append("H02_family_usable_count_mismatch")
+        conflict_by_family = {family: len(set(reports)) > 1 for family, reports in reports_by_family.items()}
+        if conflict_by_family != x.get("cross_sensor_conflict_by_family"):
+            errors.append("H02_family_conflict_map_mismatch")
+        conflict = any(conflict_by_family.values())
         if conflict != x.get("cross_sensor_conflict"):
             errors.append("H02_sensor_conflict_flag_mismatch")
-        expected_known = usable >= 3 and not conflict
+        if len(usable_names) != x.get("usable_sensor_count"):
+            errors.append("H02_usable_sensor_count_mismatch")
+        positive_supported = any(len(reports) >= 2 and all(reports) for reports in reports_by_family.values())
+        all_negative = all(len(reports) >= 2 and all(not flag for flag in reports)
+                           for reports in reports_by_family.values())
+        expected_known = (not conflict) and (positive_supported or all_negative)
         if (gt["status"] == "KNOWN") != expected_known:
             errors.append("H02_evidence_threshold_contract_mismatch")
-        if expected_known:
-            expected_value = "hazard_supported" if True in reports else "no_hazard_supported"
-            if gt.get("value") != expected_value:
-                errors.append("H02_evidence_state_mismatch")
-        if set(flags) != set(names) or any(not isinstance(flags.get(k), bool) for k in names):
-            errors.append("H02_sensor_reports_invalid")
-        if not isinstance(evaluation, dict):
-            errors.append("H02_missing_latent_evaluation_reference")
-        elif not isinstance(evaluation.get("latent_hazard_present"), bool):
+        expected_value = "hazard_supported" if positive_supported else ("no_hazard_supported" if all_negative else None)
+        if gt.get("value") != expected_value:
+            errors.append("H02_evidence_state_mismatch")
+        if isinstance(flags, dict):
+            for name in names:
+                if not isinstance(flags.get(name), dict) or set(flags[name]) != set(coverage[name]):
+                    errors.append("H02_sensor_coverage_observations_invalid")
+                elif any(not isinstance(v, bool) for v in flags[name].values()):
+                    errors.append("H02_sensor_reports_invalid")
+        if not isinstance(evaluation, dict) or not isinstance(evaluation.get("latent_hazard_present"), bool):
             errors.append("H02_invalid_latent_hazard_reference")
+        elif not isinstance(latent_families, dict) or set(latent_families) != set(families) or any(not isinstance(v, bool) for v in latent_families.values()):
+            errors.append("H02_invalid_hazard_family_reference")
+        elif evaluation["latent_hazard_present"] is not any(latent_families.values()):
+            errors.append("H02_latent_aggregate_hazard_mismatch")
     elif code == "N01":
         if gt["status"] == "UNKNOWN":
             if x.get("imu_valid") is not False and x.get("contact_sensor_valid") is not False:
