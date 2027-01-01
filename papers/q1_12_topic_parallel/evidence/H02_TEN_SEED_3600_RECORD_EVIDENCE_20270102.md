@@ -21,6 +21,8 @@ The sample count was increased because the earlier 1,200- and 2,400-record runs 
 
 ## 2. Per-seed results
 
+![Figure H02. KNOWN and UNKNOWN evidence coverage, conditional hazard metrics and simulated sensor-fault diagnostics.](../figures/H02_evidence_coverage.svg)
+
 | Seed | Records | KNOWN | UNKNOWN | KNOWN coverage | Conflicts | KNOWN test records | KNOWN test groups | Nearest-centroid accuracy | Macro-F1 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 8901 | 3,600 | 962 | 2,638 | 26.72% | 765 | 136 | 25 | 92.65% | 86.92% |
