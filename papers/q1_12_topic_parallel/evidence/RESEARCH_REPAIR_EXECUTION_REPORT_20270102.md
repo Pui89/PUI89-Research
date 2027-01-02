@@ -133,3 +133,45 @@ Internal topic-specific reviewer briefs exist. No Valency or third-party review 
 No manuscript is Q1-READY. No real-world or physical validation is claimed. Synthetic visual panels are schematics, not data. Small smoke-run metrics must not replace manuscript results. Code repairs are on this development branch only; the branch has not been merged to `main`, published as a release, or submitted to a journal.
 
 **Final portfolio disposition: Q1 RELEASE HOLD.**
+
+---
+
+# Post-Report Execution Addendum — 2027-01-03
+
+This addendum extends, and does not overwrite, the 2027-01-02 baseline report. It records additional local re-executions and manuscript corrections on the same development branch. It does not change the portfolio disposition from DEVELOPMENT / Q1 HOLD.
+
+## A. N01 temporal 10-seed re-execution and evidence reconciliation
+
+- Added the archived evaluator `research_tools/n01_temporal_10seed_eval.py` and machine-readable report writer `research_tools/n01_temporal_10seed_evidence_writer.py`.
+- Verified the evaluator and writer Git blob SHAs against the local source copies.
+- Re-executed ten seeds (600 trajectories per seed, 120 frames each): 6,000 trajectories and 720,000 frames total.
+- All ten trajectory split-leakage checks passed.
+- Nearest-centroid accuracy: 0.97667 (SD 0.01772); macro-F1: 0.97505 (SD 0.02045).
+- Gaussian Naive Bayes accuracy and macro-F1: 1.000 in all ten seeds; this is a synthetic target-separability warning.
+- Deterministic group-level negative-control gate: 9/10 seeds passed; seed 18901 remains HOLD.
+- Corrected pooled frame F1: 0.77990 (SD 0.02464); frame recall: 0.63981 (SD 0.03323); event-sequence detection recall: 0.82222 (SD 0.04506); onset/offset MAE: 0.04505/0.06548 s.
+- The first JSON artifact's frame metrics did not reproduce and has been explicitly marked SUPERSEDED. Manuscript, supplementary materials and evidence report now use the reproduced evaluator output. The reconciliation is documented in `evidence/N01_TEMPORAL_10SEED_EVIDENCE_20270103.md`.
+- N01 disposition remains **C — SCIENTIFIC HOLD** because of one failed negative-control seed, perfect Gaussian NB separability, uncalibrated threshold, single-generator dependence and no physical validation.
+
+## B. H02 current-branch 10-seed re-execution
+
+- Re-executed `research_tools/run_h02_priority.py` with 3,600 records per seed and ten unique seeds (36,000 synthetic records).
+- Verified the local source copies of the H02 runner, dataset generator, semantic registry, outcome auditor and baseline code against current-branch Git blob SHAs.
+- All 10/10 seeds completed with structural and semantic execution checks.
+- Recomputed all 31 artifact SHA-256 entries: 31/31 matched, zero mismatches.
+- KNOWN coverage: 27.4083% (SD 0.6587 pp); UNKNOWN: 72.5917%.
+- Nearest-centroid accuracy on KNOWN records: 0.930909 (SD 0.033170); macro-F1: 0.882341 (SD 0.047161); Gaussian NB accuracy/macro-F1: 1.000.
+- Simulated fault-diagnostic sensitivity/specificity: 0.889472/0.891237.
+- Local H02 tests: 7 passed. These are local source-snapshot tests, not a GitHub Actions run.
+- The separate H02 repair ZIP associated with commit `2a8c572...` belongs to a branch that is diverged from the current development branch and reports different model scores. It is not mixed into current-branch manuscript evidence.
+- H02 disposition remains **C — SCIENTIFIC HOLD** because of high UNKNOWN burden, generator-defined labels, perfect NB target reconstructibility, missing per-sensor/naive fusion comparators, incomplete risk–coverage analysis and no physical validation.
+
+## C. Test execution and remaining portfolio status
+
+- N01 temporal evaluation + temporal sequence tests on the local source snapshot: **27 passed**.
+- H02 evidence outcome + priority runner tests: **7 passed**.
+- Current core source files were checked against the development branch by Git blob SHA. These local tests are not GitHub Actions results.
+- N01 and H02 manuscripts and supplementary/evidence documents were updated. No external peer review was received, no target journal guidelines were verified, no patent/FTO clearance was completed, and no physical validation was performed.
+- No merge to `main`, release publication, journal submission, external manuscript upload or paid service was performed.
+
+**Portfolio disposition remains Q1 RELEASE HOLD.** This addendum records reproducible synthetic software execution and corrected evidence only; it does not certify novelty, external validity, physical safety or Q1 submission readiness.
