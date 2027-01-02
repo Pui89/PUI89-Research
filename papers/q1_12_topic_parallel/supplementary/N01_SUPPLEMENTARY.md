@@ -4,9 +4,9 @@ This file contains material moved from the Main Paper to preserve the eight-page
 
 ## Extended figure set
 
-![Figure 2. Shared 12-topic experimental design](figures/PUI89_Fig2_Experimental_Design.svg)
+![Figure 2. Shared 12-topic experimental design](../figures/PUI89_Fig2_Experimental_Design.svg)
 
-![Figure 3. Simulator, sensor model and independent ground-truth separation](figures/PUI89_Fig3_Simulator_GroundTruth_Separation.svg)
+![Figure 3. Simulator, sensor model and independent ground-truth separation](../figures/PUI89_Fig3_Simulator_GroundTruth_Separation.svg)
 
 ---
 
