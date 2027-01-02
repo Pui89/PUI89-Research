@@ -14,18 +14,18 @@ Counts below are raw whitespace-token counts from the current branch-head Markdo
 
 | ID | Main Paper words | Internal PDF pages | Main-paper figures | Scientific evidence status | Internal reviewer outcome |
 |---|---:|---:|---:|---|---|
-| C01 | 5,105 | 7 | 1 | Synthetic image/structured benchmark; real orchard NOT YET EVALUATED | Major revision |
-| C02 | 5,225 | 8 | 1 | Synthetic triangulation; no detector/matcher or physical orchard validation | Major revision |
-| S01 | 3,895 | 6 | 3 | Synthetic baseline below majority in all ten seeds | Major revision |
-| S02 | 5,155 | 7 | 2 | Synthetic signal classification below majority in seven of ten seeds; source separation unproven | Major revision |
-| H01 | 4,337 | 6 | 3 | Synthetic occupancy utility; no privacy attack or real-home validation | Major revision |
-| H02 | 5,068 | 7 | 1 | Ten-seed synthetic hazard/fault evidence; high UNKNOWN burden; coupling audit pending | Major revision; safety HOLD |
-| N01 | 3,912 | 6 | 1 | Synthetic event-conditioned classification/regression; continuous reconstruction not tested | Major revision |
-| N02 | 4,172 | 7 | 3 | PROPOSED / DOCUMENTED ONLY; no implementation or experiment | Not ready for empirical review; novelty HOLD |
-| V01 | 3,485 | 6 | 3 | Synthetic scenario-state baseline below majority; no real camera validation | Major revision |
-| V02 | 3,756 | 6 | 3 | Synthetic eligibility baseline; no learned asynchronous fusion validation | Major revision; novelty HOLD |
-| M01 | 3,843 | 6 | 3 | Synthetic scalar scenario baseline below majority; no rider-view image test | Major revision |
-| M02 | 3,920 | 6 | 3 | Simplified synthetic yaw/fault baseline; no validated vehicle dynamics | Major revision; novelty/safety HOLD |
+| C01 | 5,140 | 8 | 2 | Synthetic image/structured benchmark; real orchard NOT YET EVALUATED | Major revision |
+| C02 | 5,262 | 8 | 2 | Synthetic triangulation; no detector/matcher or physical orchard validation | Major revision |
+| S01 | 3,917 | 6 | 2 | Synthetic baseline below majority in all ten seeds | Major revision |
+| S02 | 5,192 | 8 | 3 | Synthetic signal classification below majority in seven of ten seeds; source separation unproven | Major revision |
+| H01 | 4,359 | 6 | 2 | Synthetic occupancy utility; no privacy attack or real-home validation | Major revision |
+| H02 | 5,105 | 7 | 2 | Ten-seed synthetic hazard/fault evidence; high UNKNOWN burden; coupling audit pending | Major revision; safety HOLD |
+| N01 | 3,949 | 6 | 2 | Synthetic event-conditioned classification/regression; continuous reconstruction not tested | Major revision |
+| N02 | 4,194 | 6 | 2 | PROPOSED / DOCUMENTED ONLY; no implementation or experiment | Not ready for empirical review; novelty HOLD |
+| V01 | 3,507 | 5 | 2 | Synthetic scenario-state baseline below majority; no real camera validation | Major revision |
+| V02 | 3,778 | 6 | 2 | Synthetic eligibility baseline; no learned asynchronous fusion validation | Major revision; novelty HOLD |
+| M01 | 3,863 | 6 | 2 | Synthetic scalar scenario baseline below majority; no rider-view image test | Major revision |
+| M02 | 3,942 | 6 | 2 | Simplified synthetic yaw/fault baseline; no validated vehicle dynamics | Major revision; novelty/safety HOLD |
 
 The 12 internal PDFs use generic single-column A4 ReportLab layout. These page counts verify the requested internal eight-page ceiling only; they are not journal-template page counts and do not establish compliance with any selected journal.
 
@@ -54,7 +54,7 @@ Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md
 - Rendered PDF: 12/12 GENERATED; extracted text and file-size checks passed.
 - Internal eight-page ceiling: 12/12 PASS (C01 7; C02 8; S01 6; S02 7; H01 6; H02 7; N01 6; N02 7; V01 6; V02 6; M01 6; M02 6).
 - Supplementary folders: 12/12 PRESENT; detailed material, topic figures, configs, evidence and reviewer reports packaged where available.
-- Main-paper figures: 27 embedded across the 12 DOCX files; C01 and S02 now include topic-specific figures.
+- Main-paper figures: 25 embedded across the 12 DOCX files after replacing redundant portfolio-level diagrams with 12 topic-specific synthetic panels; C01 and S02 now include topic-specific figures.
 - SHA-256 manifest: 298 entries; independent local re-hash found zero mismatches.
 - Consolidated ZIP: integrity test PASS.
 - GitHub Actions build workflow: SUCCESS; H02 priority ten-seed integrity/synthetic pipeline: SUCCESS.
