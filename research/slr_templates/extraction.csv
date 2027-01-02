@@ -1,0 +1,1 @@
+record_id,topic_id,study_design,setting,unit_of_analysis,sample_size,population_or_objects,task,intervention_or_method,comparator,modality_or_sensors,dataset,ground_truth_method,operating_conditions,endpoint,metric_definition,unit,reported_value,variance_or_ci,p_value,table_figure_page,limitations,funding_conflicts,extractor,verification_status,second_verifier,discrepancy_notes
