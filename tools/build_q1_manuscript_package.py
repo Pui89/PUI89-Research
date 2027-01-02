@@ -180,9 +180,11 @@ def main():
         supp=OUT/"supplementary"/topic; supp.mkdir(parents=True)
         figure_dir=supp/"figures"; figure_dir.mkdir(parents=True)
         figure_sources=[]
-        for image_src in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text):
-            source,_=resolve_figure(image_src,topic)
-            if source not in figure_sources: figure_sources.append(source)
+        parsed_blocks=html_blocks(text)
+        for parsed in parsed_blocks:
+            for image_node in parsed.find_all("img"):
+                source,_=resolve_figure(image_node.get("src",""),topic)
+                if source not in figure_sources: figure_sources.append(source)
         for source in figure_sources: shutil.copy2(source,figure_dir/source.name)
         review=report_dir/f"{topic}_REVIEW.md"
         if review.exists(): shutil.copy2(review,supp/review.name)
@@ -214,7 +216,7 @@ def main():
         encoding="utf-8")
     for topic in IDS:
         doc_check=Document(OUT/f"{topic}.docx")
-        expected_images=len(re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text))
+        expected_images=sum(len(block.find_all("img")) for block in html_blocks(text))
         if len(doc_check.paragraphs)<20: raise SystemExit(f"DOCX structure collapsed: {topic}")
         if len(doc_check.inline_shapes)!=expected_images: raise SystemExit(f"DOCX figure count mismatch for {topic}: {len(doc_check.inline_shapes)} != {expected_images}")
         if (OUT/f"{topic}.pdf").stat().st_size<1000: raise SystemExit(f"PDF too small: {topic}")
