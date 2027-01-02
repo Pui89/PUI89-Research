@@ -58,4 +58,8 @@ These are software-level results from a deterministic synthetic simulator. They 
 - `research_tools/test_n02_thermal_sim.py`
 - `research_tools/test_pui89_governance_guard.py` (stale assertion corrected to explicitly declare a Canonical Title column).
 
-Three sequential branch commits were created. No merge, main-branch update, release publication or journal submission was performed. CI has not yet been rerun on the updated branch commits.
+Three sequential branch commits were created. After the code updates, the following branch CI workflows completed successfully on commit `4654d6919de95659d8bc3cb6a233b6694a59f484`:
+- Manuscript document build run [#53324342040](https://github.com/Pui89/PUI89-Research/actions/runs/53324342040): success; 12 DOCX/PDF outputs and ZIP generated.
+- H02 priority workflow run [#53324342063](https://github.com/Pui89/PUI89-Research/actions/runs/53324342063): success; compilation and H02-only ten-seed pipeline passed.
+- The CI workflows did not explicitly run the N02-specific thermal simulator test module. N02-specific and full-suite verification remains the local result reported above (149 passed).
+No merge, main-branch update, release publication or journal submission was performed.
