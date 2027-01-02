@@ -22,6 +22,8 @@ GROUP_FIELDS = ("sha256", "group_id", "source_id")
 
 def audit_rows(rows: list[dict[str, str]]) -> dict[str, Any]:
     errors: list[dict[str, Any]] = []
+    if not rows:
+        errors.append({"type": "empty_dataset", "line": None})
     seen_ids: dict[str, int] = {}
     values: dict[str, dict[str, set[str]]] = {
         field: defaultdict(set) for field in GROUP_FIELDS
