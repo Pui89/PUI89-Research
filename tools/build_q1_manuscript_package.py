@@ -134,7 +134,7 @@ def build_pdf(text,path,topic):
         if imgs:
             for img in imgs:
                 _,png=resolve_figure(img.get("src",""),topic)
-                story.append(RLImage(str(png),width=170*mm,height=105*mm,kind="proportional"))
+                story.append(RLImage(str(png),width=92*mm,height=58*mm,kind="proportional"))
                 if img.get("alt"): story.append(Paragraph(escape(img.get("alt")),styles["SmallX"]))
             continue
         n=block.name; txt=block.get_text(" ",strip=True)
@@ -218,12 +218,16 @@ def main():
         figure_dir=supp/"figures"; figure_dir.mkdir(parents=True)
         figure_sources=[]
         parsed_blocks=html_blocks(text)
-        for parsed in parsed_blocks:
+        supplementary_source=PAPER_DIR/"supplementary"/f"{topic}_SUPPLEMENTARY.md"
+        supplementary_text=supplementary_source.read_text(encoding="utf-8") if supplementary_source.exists() else ""
+        for parsed in parsed_blocks + html_blocks(supplementary_text):
             for image_node in parsed.find_all("img"):
                 source,_=resolve_figure(image_node.get("src",""),topic)
                 if source not in figure_sources: figure_sources.append(source)
         for source in figure_sources: shutil.copy2(source,figure_dir/source.name)
-        expected_figures[topic]=len(figure_sources)
+        expected_figures[topic]=sum(len(parsed.find_all("img")) for parsed in parsed_blocks)
+        if supplementary_source.exists():
+            shutil.copy2(supplementary_source,supp/f"{topic}_SUPPLEMENTARY.md")
         cfg=ROOT/"config"/"q1_experiments"/f"{topic}.yaml"
         if cfg.exists():
             cfg_dir=supp/"config"; cfg_dir.mkdir(parents=True,exist_ok=True); shutil.copy2(cfg,cfg_dir/cfg.name)
