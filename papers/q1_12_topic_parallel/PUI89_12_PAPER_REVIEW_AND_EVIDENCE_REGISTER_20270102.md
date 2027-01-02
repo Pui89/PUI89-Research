@@ -8,23 +8,26 @@
 ## Scope-control decision
 The canonical registry remains authoritative. N02 is exclusively **Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage** under AI NOMAD. The alternate Human-Aware Navigation wording in a later execution prompt is not adopted. A scope change requires explicit Founder approval, claim-level impact review, a versioned registry update and synchronized downstream changes. The other eleven topics proceed without waiting for N02.
 
-## Verified manuscript word counts after reviewer refinement
-Counts were computed from the actual Markdown files at the branch head after the reviewer-round additions. They are raw whitespace-token counts and may differ from journal word-count rules.
+## Verified manuscript word counts and current document status
 
-| ID | Words | Evidence status | Reviewer outcome |
-|---|---:|---|---|
-| C01 | 5,094 | Synthetic image/structured benchmark; real orchard NOT YET EVALUATED | Major revision |
-| C02 | 6,147 | Synthetic triangulation; no detector/matcher or physical orchard validation | Major revision |
-| S01 | 3,895 | Synthetic baseline below majority in all ten seeds | Major revision; predictive advantage unsupported |
-| S02 | 5,133 | Synthetic signal classification below majority in seven of ten seeds | Major revision; source separation unproven |
-| H01 | 4,337 | Synthetic occupancy utility; no privacy attack or real-home validation | Major revision; privacy guarantee unsubstantiated |
-| H02 | 6,006 | Ten-seed synthetic hazard/fault evidence; high UNKNOWN burden; coupling audit pending | Major revision; safety HOLD |
-| N01 | 4,343 | Synthetic event-conditioned classification/regression; continuous reconstruction not tested | Major revision |
-| N02 | 4,172 | PROPOSED / DOCUMENTED ONLY; no implementation or experiment | Not ready for empirical review; novelty HOLD |
-| V01 | 3,485 | Synthetic scenario-state baseline below majority; no real camera validation | Major revision |
-| V02 | 3,756 | Synthetic eligibility baseline; no learned asynchronous fusion validation | Major revision; novelty HOLD |
-| M01 | 3,843 | Synthetic scalar scenario baseline below majority; no rider-view image test | Major revision |
-| M02 | 3,920 | Simplified synthetic yaw/fault baseline; no validated vehicle dynamics | Major revision; novelty/safety HOLD |
+Counts below are raw whitespace-token counts from the current branch-head Markdown Main Papers after page-limit editing; journal-specific counting rules may differ.
+
+| ID | Main Paper words | Internal PDF pages | Main-paper figures | Scientific evidence status | Internal reviewer outcome |
+|---|---:|---:|---:|---|---|
+| C01 | 5,105 | 7 | 1 | Synthetic image/structured benchmark; real orchard NOT YET EVALUATED | Major revision |
+| C02 | 5,225 | 8 | 1 | Synthetic triangulation; no detector/matcher or physical orchard validation | Major revision |
+| S01 | 3,895 | 6 | 3 | Synthetic baseline below majority in all ten seeds | Major revision |
+| S02 | 5,155 | 7 | 2 | Synthetic signal classification below majority in seven of ten seeds; source separation unproven | Major revision |
+| H01 | 4,337 | 6 | 3 | Synthetic occupancy utility; no privacy attack or real-home validation | Major revision |
+| H02 | 5,068 | 7 | 1 | Ten-seed synthetic hazard/fault evidence; high UNKNOWN burden; coupling audit pending | Major revision; safety HOLD |
+| N01 | 3,912 | 6 | 1 | Synthetic event-conditioned classification/regression; continuous reconstruction not tested | Major revision |
+| N02 | 4,172 | 7 | 3 | PROPOSED / DOCUMENTED ONLY; no implementation or experiment | Not ready for empirical review; novelty HOLD |
+| V01 | 3,485 | 6 | 3 | Synthetic scenario-state baseline below majority; no real camera validation | Major revision |
+| V02 | 3,756 | 6 | 3 | Synthetic eligibility baseline; no learned asynchronous fusion validation | Major revision; novelty HOLD |
+| M01 | 3,843 | 6 | 3 | Synthetic scalar scenario baseline below majority; no rider-view image test | Major revision |
+| M02 | 3,920 | 6 | 3 | Simplified synthetic yaw/fault baseline; no validated vehicle dynamics | Major revision; novelty/safety HOLD |
+
+The 12 internal PDFs use generic single-column A4 ReportLab layout. These page counts verify the requested internal eight-page ceiling only; they are not journal-template page counts and do not establish compliance with any selected journal.
 
 ## Verified experiment highlights and interpretation
 - **C01:** image benchmark approximately 68.9% accuracy and 68.2% macro-F1; unseen-background and occlusion performance materially lower. Synthetic only.
@@ -43,17 +46,20 @@ Counts were computed from the actual Markdown files at the branch head after the
 These results must not be described as real-world performance, physical validation, safety certification or independent replication. Deterministic seed sweeps are not independent field replications.
 
 ## Reviewer reports
-Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md`. The reviewer-round refinements are appended to each manuscript as a topic-specific section. These are internal reviewer-style assessments, not external peer reviews.
+Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md`. The C02, H02 and N01 extended reviewer-round material and detailed tables are preserved in their separate supplementary files. These are internal reviewer-style assessments, not external peer reviews.
 
-## Document production status
-- 12 canonical Markdown manuscript files: PRESENT and branch-verified.
-- 12 standalone DOCX files: NOT GENERATED / NOT VERIFIED.
-- 12 readable PDF files: NOT GENERATED / NOT VERIFIED.
-- 12 complete supplementary packages: NOT YET ASSEMBLED.
-- Per-paper reviewer reports: PRESENT in Markdown.
-- Master register: PRESENT.
-- Consolidated ZIP and SHA-256 release manifest: NOT GENERATED.
-- Automated citation/bibliography audit and journal-specific formatting: PENDING.
+## Document production and package verification status
+- Canonical Markdown Main Papers: 12/12 PRESENT.
+- Editable DOCX: 12/12 GENERATED and opened by the QA validator.
+- Rendered PDF: 12/12 GENERATED; extracted text and file-size checks passed.
+- Internal eight-page ceiling: 12/12 PASS (C01 7; C02 8; S01 6; S02 7; H01 6; H02 7; N01 6; N02 7; V01 6; V02 6; M01 6; M02 6).
+- Supplementary folders: 12/12 PRESENT; detailed material, topic figures, configs, evidence and reviewer reports packaged where available.
+- Main-paper figures: 27 embedded across the 12 DOCX files; C01 and S02 now include topic-specific figures.
+- SHA-256 manifest: 298 entries; independent local re-hash found zero mismatches.
+- Consolidated ZIP: integrity test PASS.
+- GitHub Actions build workflow: SUCCESS; H02 priority ten-seed integrity/synthetic pipeline: SUCCESS.
+- Citation/bibliography audit, journal-specific template formatting, Q1 indexing/year verification and official fee confirmation: PENDING / HOLD.
+- Scientific validity, novelty clearance, real-world transfer and physical validation: NOT ESTABLISHED; see portfolio-wide blockers below..
 
 ## Portfolio-wide blockers
 1. Systematic literature search logs, inclusion/exclusion screening and complete claim-level prior-art review are not complete for all topics.
