@@ -186,3 +186,10 @@ This correction is a software implementation change only. It does not establish 
 4. Physical safety, privacy shutter, hardware capture inhibit, E-stop, motor-disable, and restart interlock remain physical verification gates.
 5. Canonical 12-topic research experiments remain unexecuted; the leakage-audit correction does not certify any dataset or manuscript.
 
+
+
+### Follow-on hardening — 3 January 2027 (same execution branches)
+
+- **Global SUV:** `pui89_car/safety.py` now rejects malformed runtime field types for observations and proposals, requires exact boolean integrity and human-review flags, validates evidence references as non-empty strings, and rejects boolean/non-numeric/non-finite confidence values. Regression tests were added in `tests/test_safety.py`. Commits: source `9150a9a28aede1efb14902e1612a98196270a694`; tests `0da93bc53ef1d1f0dca6db4ef59968c54fd42f43`.
+- **NOMAD and Sentinel:** `proposal_requires_human_review` now treats only the literal boolean `False` as a non-physical proposal; malformed values (including `None`, numbers and strings) require human review. Regression tests added in both projects. NOMAD commits: source `528a1983c97eb533033ca429a70c3a57eff98076`, tests `ef4172650dd44c147f7c6174642d96a0ffb13efa`. Sentinel commits: source `72476b31f6bc8f2efb089b414c58ad061c30cb0a`, tests `94c42c86a1bdfa13d7fe17d869c5694a2f9f4aa8`.
+- **Verification:** the updated files were committed to the same isolated branches. These additions have **NOT RUN** status; no Python runner was available and no Actions workflow was dispatched. Existing draft PRs now include these additional commits. No merge or physical validation is implied.
