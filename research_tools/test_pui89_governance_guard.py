@@ -32,7 +32,7 @@ class GuardTests(unittest.TestCase):
     def test_incorrect_topic_title_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); make_repo(root)
-            (root/"other.md").write_text("| N02 | AI NOMAD | Incorrect alternate title | scope |",encoding="utf-8")
+            (root/"other.md").write_text("| ID | Product | Canonical Title | Scope |\\n|---|---|---|---|\\n| N02 | AI NOMAD | Incorrect alternate title | scope |",encoding="utf-8")
             out=io.StringIO()
             with contextlib.redirect_stdout(out): code=main(["--root",str(root),"--skip-links"])
             self.assertEqual(code,1); self.assertIn("N02 title mismatch",out.getvalue())
