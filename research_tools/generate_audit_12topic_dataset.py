@@ -30,28 +30,28 @@ from pui89_core.topic_generators import (  # noqa: E402
 )
 from pui89_core.synthetic_semantics import validate_semantic_records  # noqa: E402
 
-PIPELINE_VERSION = "1.0.0"
-SPLIT_POLICY = "scenario_group_hash_70_15_15_v1"
+PIPELINE_VERSION = "1.1.0"
+SPLIT_POLICY = "scenario_group_id_hash_60_15_25_v4"
 
 
-def _split(topic: str, sequence_id: str) -> str:
-    # Reserve the first three groups so even a small smoke run has all splits.
-    group_index = int(sequence_id.rsplit("-", 1)[-1])
-    if group_index == 0:
-        return "train"
-    if group_index == 1:
-        return "validation"
-    if group_index == 2:
-        return "test"
-    digest = hashlib.sha256(f"{topic}:{sequence_id}".encode("utf-8")).hexdigest()
-    bucket = int(digest[:8], 16) % 100
-    return "train" if bucket < 70 else "validation" if bucket < 85 else "test"
+def _group_split_map(topic: str, rows: list[dict[str, Any]]) -> dict[str, str]:
+    group_ids = sorted({row["scenario_group_id"] for row in rows})
+    if len(group_ids) < 3:
+        raise ValueError(f"{topic} has fewer than three scenario groups")
+    # Reserve three deterministic groups to guarantee train/validation/test in smoke runs.
+    assigned = {group_ids[0]: "train", group_ids[1]: "validation", group_ids[2]: "test"}
+    for group_id in group_ids[3:]:
+        digest = hashlib.sha256(f"{topic}:{group_id}".encode("utf-8")).hexdigest()
+        bucket = int(digest[:8], 16) % 100
+        assigned[group_id] = "train" if bucket < 60 else "validation" if bucket < 75 else "test"
+    return assigned
 
 
 def build_topic_artifacts(topic: str, count: int, seed: int) -> tuple[bytes, dict[str, Any]]:
     rows = generate_topic_records(topic, count=count, seed=seed)
+    group_splits = _group_split_map(topic, rows)
     for row in rows:
-        row["split"] = _split(topic, row["sequence_id"])
+        row["split"] = group_splits[row["scenario_group_id"]]
 
     structural = validate_topic_records(rows)
     semantic = validate_semantic_records(rows)
@@ -65,7 +65,7 @@ def build_topic_artifacts(topic: str, count: int, seed: int) -> tuple[bytes, dic
     split_counts = dict(Counter(row["split"] for row in rows))
     groups: dict[str, set[str]] = {}
     for row in rows:
-        groups.setdefault(row["sequence_id"], set()).add(row["split"])
+        groups.setdefault(row["scenario_group_id"], set()).add(row["split"])
     if any(len(assignments) != 1 for assignments in groups.values()):
         raise ValueError(f"{topic} has scenario-group split leakage")
     if set(split_counts) != {"train", "validation", "test"}:
@@ -77,6 +77,7 @@ def build_topic_artifacts(topic: str, count: int, seed: int) -> tuple[bytes, dic
         "pipeline_version": PIPELINE_VERSION,
         "split_policy": SPLIT_POLICY,
         "split_record_counts": split_counts,
+        "scenario_group_count": len(groups),
         "split_group_counts": {
             split: sum(split in values for values in groups.values())
             for split in ("train", "validation", "test")
@@ -219,13 +220,13 @@ def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, 
     groups: dict[str, set[str]] = {}
     split_counts = Counter()
     for row in rows:
-        sequence_id = row.get("sequence_id")
+        scenario_group_id = row.get("scenario_group_id")
         split = row.get("split")
-        if not isinstance(sequence_id, str) or split not in {"train", "validation", "test"}:
-            problems.append(f"{topic}:invalid_group_or_split_field")
+        if not isinstance(scenario_group_id, str) or not scenario_group_id.startswith(f"{topic}-scenario-") or split not in {"train", "validation", "test"}:
+            problems.append(f"{topic}:invalid_scenario_group_or_split_field")
             continue
         split_counts[split] += 1
-        groups.setdefault(sequence_id, set()).add(split)
+        groups.setdefault(scenario_group_id, set()).add(split)
     if any(len(splits) != 1 for splits in groups.values()):
         problems.append(f"{topic}:scenario_group_split_leakage")
     if set(split_counts) != {"train", "validation", "test"}:
@@ -276,7 +277,7 @@ def audit_existing(output_dir: Path, workers: int = 12) -> dict[str, Any]:
                           "scheduling_unit": "topic"},
         "problems": problems,
         "training_authorized": False,
-        "scope": "Artifact integrity, deterministic GT consistency and group split isolation only.",
+        "scope": "Artifact integrity, deterministic GT consistency and scenario-condition group split isolation only.",
     }
 
 

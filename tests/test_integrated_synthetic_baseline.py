@@ -43,13 +43,45 @@ def test_integrated_baseline_runs_all_topics_with_explicit_acknowledgement(tmp_p
         "C01", "C02", "S01", "S02", "H01", "H02",
         "N01", "N02", "V01", "V02", "M01", "M02",
     }
-    for topic in report["topics"].values():
+    for topic_id, topic in report["topics"].items():
         assert topic["status"] in {
-            "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY", "NOT_EVALUABLE"
+            "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
+            "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY",
+            "NOT_EVALUABLE"
         }
-        if topic["status"] == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
+        if topic_id == "C02" and topic["status"] == "COMPLETED_SYNTHETIC_GEOMETRIC_LOCALIZATION_BASELINE_ONLY":
+            assert topic["position_error_m"]["mean"] >= 0
+            assert topic["group_level_statistics"]["group_key"] == "scenario_group_id"
+            assert topic["uncertainty_evaluation"]["status"] in {
+                "CALIBRATED_3D_COVERAGE", "NOT_ESTIMABLE"
+            }
+        elif topic["status"] == "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY":
             assert 0 <= topic["accuracy"] <= 1
             assert 0 <= topic["macro_f1"] <= 1
+            assert topic["confusion_matrix"]["n"] == topic["test_known_records"]
+            assert topic["group_level_statistics"]["group_key"] == "scenario_group_id"
+            assert topic["group_level_statistics"]["test_group_count"] >= 1
+            assert "accuracy_95pct_bootstrap_ci" in topic["group_level_statistics"]
+            assert "macro_f1_95pct_bootstrap_ci" in topic["group_level_statistics"]
+            assert topic["group_level_statistics"]["ci_status"] in {
+                "ESTIMABLE_CONDITIONALLY", "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS"
+            }
+            assert topic["classical_baseline_comparison"]["gaussian_naive_bayes"]["accuracy"] >= 0
+            assert topic["negative_control"]["status"] in {"PASS", "HOLD"}
+            assert topic["negative_control"]["permutation_replicates"] == 20
+            assert len(topic["ablation"]["results"]) > 0
+            assert len(topic["robustness_and_shift"]["results"]) == 4
+            if topic_id == "S01":
+                conservative = topic["safety_evidence"]["conservative_reference_policy"]
+                assert conservative["ci_status"] == "ESTIMABLE_CONDITIONALLY"
+                assert conservative["false_safe_rate"] <= 0.05
+                assert conservative["abstention_rate"] >= 0.0
+            if topic_id in {"M01", "M02", "N01", "N02", "V01", "V02"}:
+                assert topic["regression_evidence"]
+                assert all(item["metrics"]["n"] > 0 for item in topic["regression_evidence"].values())
+            assert topic["calibration"]["status"] in {
+                "TEMPERATURE_SCALED_ON_VALIDATION", "NOT_COMPUTED"
+            }
 
 
 def test_baseline_rejects_tampered_dataset_hash(tmp_path):

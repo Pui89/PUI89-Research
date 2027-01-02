@@ -7,6 +7,25 @@
 
 This file is the source of truth for topic ID, product ownership, canonical working title and scope boundary. Companion documents may use shortened display labels, but must preserve the same ID, product and scientific scope. Final manuscript titles remain provisional until G1 literature review and G2 design approval.
 
+
+
+## Founder-approved Synthetic-Rule Standard — 3 January 2027
+
+**Portfolio-wide authority:** All 12 canonical topics (C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01 and M02) use synthetic data with deterministic, rule-defined Ground Truth (GT) as the primary research design, with modalities selected to fit each research question.
+
+1. Define and version the synthetic world, causal observation model, parameters, operating envelope and deterministic GT rules for each topic.
+2. Generate GT only from explicit rules, known simulator state or physics-based calculations. AI predictions and unverified pseudo-labels are never authoritative GT.
+3. Independently recompute GT from source state/rules and test determinism, schema, units, boundaries and UNKNOWN semantics.
+4. Freeze independent scenario/episode/environment group splits; audit duplicate scenarios, derived-frame/window leakage, identity leakage, temporal leakage and generator leakage.
+5. Record generator/configuration versions, seeds, manifests, SHA-256 hashes, coverage, nuisance/fault factors and all exclusions.
+6. Human annotation, expert taxonomy certification, real-world imagery/video, field trials and physical experiments are not universal prerequisites for a synthetic-rule paper. Do not create those as automatic blockers.
+7. Synthetic-only evidence supports claims only within the declared generator/simulator and tested parameter envelope. It does not prove real-world performance, biological validity, physical safety or sim-to-real transfer.
+8. Real-world or physical validation is an optional external-validity extension unless a specific approved research claim explicitly requires it. If that evidence is unavailable, narrow the claim and state the limitation.
+9. Each topic must retain its own GT authority, independent test groups and scientific acceptance criteria. Shared infrastructure does not make results independent.
+10. This policy does not override canonical topic scope, novelty governance, rights review or evidence-stage gates. N02 remains PROPOSED / DOCUMENTED ONLY until its scope and novelty governance are cleared.
+
+This standard supersedes any conflicting generic wording that implies real data, human annotation, expert certification or physical testing is mandatory for every topic. Topic-specific requirements remain applicable only when they are necessary to support that topic's explicitly approved claim.
+
 ## Canonical registry
 
 | ID | Product | Canonical working title | Primary research scope | Primary automatic GT | Explicit boundary |
@@ -26,7 +45,7 @@ This file is the source of truth for topic ID, product ownership, canonical work
 
 ## Founder-approved Coconut three-paper workstream (30 December 2026)
 
-The Founder approved a controlled clarification that preserves the 12-topic / six-product invariant. C01 anchors Paper 01. C02 anchors Paper 02 localization and the subordinate C02-R reachability sub-study. C02-S is a system-level safety-aware planning and fault-recovery sub-study integrating C02/C02-R outputs; it is not a thirteenth topic or a new product. Localization metrics must never be presented as reachability or safety evidence. See [Founder-approved scope amendment](../../papers/coconut_synthetic_three_paper_portfolio/FOUNDER_APPROVED_SCOPE_AMENDMENT_20261230.md) for boundaries and gates.
+The Founder approved a controlled clarification that preserves the 12-topic / six-product invariant. C01 anchors Paper 01. C02 anchors Paper 02 localization and the subordinate C02-R reachability sub-study. C02-S is a system-level safety-aware planning and fault-recovery sub-study integrating C02/C02-R outputs; it is not a thirteenth topic or a new product. Localization metrics must never be presented as reachability or safety evidence. See [Founder-approved scope clarification](#founder-approved-coconut-three-paper-workstream-30-december-2026) for boundaries and gates.
 
 ## AI NOMAD N02 status and scope lock
 

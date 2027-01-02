@@ -1,0 +1,13 @@
+topic,lexical_tokens,abstract,introduction,related_work,methods,experiments_evaluation,results,discussion,limitations,conclusion,references,evidence_disposition
+C01,5205,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic RGB/structured benchmark; real orchard image test and expert label-ontology validation absent."
+C02,6225,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic calibrated pinhole triangulation; detector/matcher and physical orchard validation absent."
+S01,4074,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic rule-derived baseline below majority in all ten seeds; physical traversability truth absent."
+S02,5273,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic signal mixture; inverse-crime risk and no physical synchronized source signals."
+H01,4486,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic occupancy utility; privacy attack, formal privacy guarantee and real-home validation absent."
+H02,6122,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"36,000-record synthetic priority run; high UNKNOWN burden and target/input coupling unresolved."
+N01,4468,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic event-conditioned records; continuous temporal reconstruction and event boundary metrics absent."
+N02,4253,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Proposed/documented only; no implementation, experiment, dataset or numerical result."
+V01,3653,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic scenario-state classifier below majority; raw road imagery and physical road/weather trial absent."
+V02,3916,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Synthetic eligibility baseline; no learned asynchronous fusion or calibrated abstention validation."
+M01,4043,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Scalar synthetic scenario baseline below majority; rider-view images and metric-depth ground truth absent."
+M02,4122,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,PRESENT,"Simplified synthetic yaw/fault baseline; validated two-wheel dynamics and physical fault injection absent."

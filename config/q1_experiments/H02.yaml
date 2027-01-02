@@ -1,5 +1,5 @@
 # PUI89 topic experiment configuration — H02
-# Status: specification only; values marked TBD must be approved before execution.
+# Status: ten-seed synthetic execution completed; confirmatory protocol and scientific acceptance remain HOLD.
 schema_version: "1.0"
 topic:
   id: "H02"
@@ -12,28 +12,30 @@ topic:
   novelty_status: "NOT_YET_CLEARED"
 research:
   question: "Can the system distinguish supported hazard, supported no-hazard and insufficient evidence under sensor faults and contradictory modalities?"
-  null_hypothesis: "Fault-aware evidence fusion does not improve hazard-state discrimination or UNKNOWN decisions over per-sensor threshold and rule-fusion baselines."
-  alternative_hypothesis: "It improves hazard-state discrimination and correctly abstains under predefined fault/conflict conditions relative to the strongest fair baseline."
-  primary_endpoint: "TBD — freeze before test evaluation"
-  practical_significance_threshold: "TBD — justify before test evaluation"
+  null_hypothesis: "At matched evidence coverage, the coverage-aware fault-diagnostic rule does not reduce false-safe rate relative to per-sensor threshold and naive fusion baselines."
+  alternative_hypothesis: "At matched evidence coverage, the coverage-aware rule reduces false-safe rate while preserving calibrated abstention under predefined fault/conflict conditions."
+  primary_endpoint: "False-safe rate among KNOWN hazard-present scenarios, with evidence coverage and UNKNOWN rate reported alongside it."
+  practical_significance_threshold: "TBD pending a documented safety-cost model; confirmatory PASS is prohibited until this threshold is justified and frozen."
   scope_boundary: "Not a substitute for certified safety detectors or emergency response systems."
 data:
   evidence_class: "SYNTHETIC_SPECIFIED"
   modalities:
-    - Declared water/leak
-    - humidity
-    - temperature
-    - electrical-load and environmental telemetry; simulator event state is GT only.
-  generator_revision: "TBD"
-  seed_policy: "Explicit deterministic seeds; record every seed"
+    - Water/leak observations
+    - Smoke observations
+    - Temperature observations
+    - Electrical-load observations
+    - Humidity observations
+    - Sensor coverage is a declared synthetic assumption, not a hardware specification.
+  generator_revision: "1.0.1"
+  seed_policy: "At least 10 independent deterministic seeds; record every seed and dataset/split manifest hash"
   ground_truth:
-    source: "Simulator hazard/event state, physical-source parameters, deterministic sensor response and injected fault states."
-    method_revision: "TBD"
+    source: "Simulator hazard-family states, declared sensor-coverage assumptions, noisy sensor observations and injected fault truth retained in GT only."
+    method_revision: "1.0.1"
     human_annotation: false
     manual_label_correction: false
     pseudo_labels: false
     ai_predictions_as_ground_truth: false
-    unknown_policy: "UNKNOWN when target is unobservable or rule preconditions fail"
+    unknown_policy: "UNKNOWN when same-hazard observers conflict, required coverage is insufficient, or no corroborated positive family and no complete negative coverage are available."
   rights:
     status: "NOT_YET_VERIFIED"
     commercial_use_and_ai_training: "Must pass asset-level review before use"
@@ -42,9 +44,9 @@ data:
 split:
   strategy: "GROUP_DISJOINT"
   group_key: "home-scene layout × event episode × sensor-fault seed; correlated time windows remain grouped."
-  train_fraction: "TBD"
-  validation_fraction: "TBD"
-  test_fraction: "TBD"
+  train_fraction: 0.60
+  validation_fraction: 0.15
+  test_fraction: 0.25
   random_frame_split_as_primary: false
   test_set_sealed: true
 model:
@@ -61,18 +63,21 @@ model:
 baselines:
   - name: "Per-sensor thresholds"
     status: "CANDIDATE_NOT_RUN"
-  - name: "rule-based evidence fusion"
+  - name: "Naive OR and majority fusion"
     status: "CANDIDATE_NOT_RUN"
-  - name: "logistic regression/Random Forest using identical eligible observations."
+  - name: "Coverage-aware three-state deterministic evidence rule"
+    status: "IMPLEMENTED_IN_GENERATOR; COMPARATIVE_METRICS_PENDING"
+  - name: "Logistic regression/Random Forest using identical eligible observations"
     status: "CANDIDATE_NOT_RUN"
 evaluation:
   metrics:
-    - "Hazard precision/recall"
-    - "false alarms"
-    - "detection delay"
-    - "fault detection"
-    - "three-state evidence accuracy"
-    - "calibration and UNKNOWN coverage."
+    - "False-safe rate among KNOWN hazard-present scenarios"
+    - "False-alarm rate among KNOWN no-hazard scenarios"
+    - "Three-state evidence-rule accuracy and UNKNOWN coverage"
+    - "Risk-coverage/selective risk"
+    - "Fault-diagnostic sensitivity, specificity, false alarms and missed faults"
+    - "Per-hazard-family conflict and usable-coverage rates"
+    - "Calibration and group-held-out performance"
   ablations:
     - "Single vs fused sensors"
     - "fault injection"
@@ -88,19 +93,19 @@ evaluation:
   uncertainty:
     calibration_metric: "TBD by output type"
     selective_metric: "Risk-coverage or task-appropriate equivalent"
-    abstention_policy: "TBD and freeze before evaluation"
+    abstention_policy: "UNKNOWN on same-family conflict, insufficient required coverage, or absence of a corroborated positive / complete negative evidence state; confirmatory cost threshold remains to be frozen."
 statistics:
-  independent_unit: "Independent unit is a home event episode. Report event-level paired differences, group-bootstrap CIs, false-alarm rates and detection-delay distributions."
+  independent_unit: "Independent unit is the held-out scenario_group_id representing a home-scene/hazard/fault condition group. Report group-bootstrap CIs, false-safe/false-alarm rates and coverage."
   confidence_intervals: "Required"
   effect_sizes: "Required"
   paired_comparison: "Use when scenarios are matched"
   multiple_comparison_policy: "TBD before confirmatory analysis"
-  sample_size_rationale: "TBD before final dataset/test generation"
+  sample_size_rationale: "At least 10 independent seeds; require at least 20 held-out KNOWN-label-bearing scenario groups per seed for KNOWN-only group-bootstrap intervals, otherwise increase per-seed records before confirmatory evaluation."
 mathematical_model:
   state: "hazard/event state z_t; physical-source variables s_t; sensor health/fault vector f_t"
   equations: "y_i(t)=h_i(s_t,z_t)+ε_i(t), with fault transform F_i(f_i). Evidence state E_t∈{SUPPORTED_HAZARD,SUPPORTED_NO_HAZARD,INSUFFICIENT_EVIDENCE}; output is determined by prespecified evidence rules and validated estimator, not by assuming missing evidence means safe."
-  sensor_forward_model: "For each declared sensor i: y_i=Q_i(h_i(s,z)+b_i+ε_i), then apply drift, stuck-at, dropout, latency and cross-channel conflict models. Define units, response range, sampling and calibration assumptions per channel."
-  parameter_sources_and_units: "TBD; distinguish assumed, analytic, literature, manufacturer and measured values"
+  sensor_forward_model: "Synthetic coverage matrix: water→water_leak,humidity_event; humidity→water_leak,humidity_event; smoke→smoke_event; temperature→smoke_event,overheat_event,electrical_overload_event; electrical→overheat_event,electrical_overload_event. Each hazard family has two declared observers. Fault-health score is sampled from overlapping Beta(5,2) healthy and Beta(2,5) faulty distributions, with estimate threshold 0.5. Coverage, distributions, sensitivity/specificity, quality and age limits are synthetic assumptions only and require manufacturer/physical validation before hardware claims."
+  parameter_sources_and_units: "All coverage, Beta diagnostic distributions, sensitivity/specificity, quality and age thresholds in v1.0.1 are synthetic assumptions; no manufacturer calibration or physical measurements are claimed."
 reproducibility:
   repository_commit: "TBD"
   environment_lock: "TBD"
@@ -113,11 +118,25 @@ physical_validation:
   status: "NOT_YET_VERIFIED"
   separate_protocol_required: true
   synthetic_results_are_physical_evidence: false
+execution_evidence:
+  status: "PASS_SYNTHETIC_EXECUTION_ONLY"
+  workflow_run: "53201181717"
+  pr_source_head: "1ca1ba4af576afb5b043ef679414dd633d9cb745"
+  workflow_checkout_commit: "77acae692bd386d1446c658d40089755d03b15e9"
+  artifact_id: "18425777231"
+  artifact_sha256: "83b095bdf5c45ca17f240c78d72eb4e1b3bd7ebfc87a148df29c908b1c172352"
+  seeds: [8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901]
+  records_per_seed: 1200
+  total_records: 12000
+  mean_known_coverage: 0.27125
+  unknown_rate: 0.72875
+  group_bootstrap_status: "NOT_ESTIMABLE_TOO_FEW_SCENARIO_GROUPS_ALL_SEEDS"
+  scientific_gate: "HOLD"
 release_gates:
-  G0_scope_and_protocol: "DOCUMENTED"
+  G0_scope_and_protocol: "DOCUMENTED_NOT_FROZEN"
   G1_data_rights_integrity: "NOT_YET_VERIFIED"
-  G2_generator_and_ground_truth: "NOT_YET_VERIFIED"
-  G3_benchmark_and_statistics: "NOT_YET_VERIFIED"
+  G2_generator_and_ground_truth: "V1.0.1_TEN_SEED_SYNTHETIC_EXECUTION_PASS_SCIENTIFIC_HOLD"
+  G3_benchmark_and_statistics: "HOLD_GROUP_COUNT_BASELINES_AND_RISK_COVERAGE_INCOMPLETE"
   G4_independent_verification: "NOT_YET_VERIFIED"
   G5_physical_evidence: "NOT_YET_VERIFIED"
   G6_novelty_and_publication: "NOT_YET_VERIFIED"

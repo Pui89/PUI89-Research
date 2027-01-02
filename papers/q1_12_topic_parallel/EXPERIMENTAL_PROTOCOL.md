@@ -2,6 +2,10 @@
 
 **Status:** Proposed; not executed. Does not override topic-specific generator behaviour or Founder-approved scope.
 
+## Synthetic-Rule authority
+
+All 12 canonical topics use deterministic synthetic-rule GT. GT is derived from explicit rules, simulator state or physics and independently recomputed; AI predictions and unverified pseudo-labels are prohibited as GT. Human annotation, expert taxonomy certification, real imagery/video, field trials and physical experiments are not universal prerequisites. Keep claims inside the tested synthetic envelope and do not imply real-world or physical validation. This protocol does not change topic scope or novelty gates.
+
 ## Reproducible execution
 Record repository commit, Python/OS/CPU, dependency versions, exact command, worker count, generator version, seeds, record counts, output paths, SHA-256 manifests, timestamps and exit codes. Preserve raw outputs; never overwrite runs. Failed/partial runs must not enter training.
 

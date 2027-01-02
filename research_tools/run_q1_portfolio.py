@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinate PUI89's fail-closed Q1 preparation and five-seed 6x12 pipeline.
+"""Coordinate PUI89's fail-closed Q1 preparation and ten-seed 6x12 pipeline.
 
 Governance, dossier, 72-workstream plan/screen, and the 12-topic synthetic
 replicates are coordinated locally. No GitHub Actions, downloads, deployments,
@@ -27,7 +27,7 @@ CONFIG_VALIDATOR = ROOT / "tools" / "validate_q1_experiment_configs.py"
 PLAN_RUNNER = ROOT / "tools" / "shared_ai_core" / "run_fast_track_plan.py"
 SCREEN_RUNNER = ROOT / "tools" / "shared_ai_core" / "screen_fast_track.py"
 MULTISEED_RUNNER = ROOT / "research_tools" / "run_q1_multiseed_synthetic.py"
-DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901)
+DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901)
 
 
 def run_stage(name: str, command: list[str], root: Path, timeout: int) -> dict[str, Any]:
@@ -80,6 +80,12 @@ def parse_json_stdout(stage: dict[str, Any]) -> dict[str, Any] | None:
         return value if isinstance(value, dict) else None
     except (json.JSONDecodeError, TypeError):
         return None
+
+
+def find_multiseed_stage(stages: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Return the current ten-seed stage, with legacy five-seed fallback."""
+    return (next((s for s in stages if s.get("stage") == "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None)
+            or next((s for s in stages if s.get("stage") == "FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -174,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             ]
             if args.authorize_synthetic_baseline:
                 multiseed_command.append("--authorize-synthetic-baseline")
-            parallel_jobs.append(("FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION", multiseed_command))
+            parallel_jobs.append(("TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION", multiseed_command))
 
         with ThreadPoolExecutor(max_workers=len(parallel_jobs)) as pool:
             futures = {
@@ -197,18 +203,33 @@ def main(argv: list[str] | None = None) -> int:
 
     plan_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_PLAN"), None)
     screen_result = next((s for s in stages if s["stage"] == "72_WORKSTREAM_EVIDENCE_SCREEN"), None)
-    seed_result = next((s for s in stages if s["stage"] == "FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION"), None)
+    seed_result = find_multiseed_stage(stages)
     plan_json = parse_json_stdout(plan_result) if plan_result else None
     screen_json = parse_json_stdout(screen_result) if screen_result else None
     seed_json = parse_json_stdout(seed_result) if seed_result else None
 
     plan_pass = plan_result is not None and plan_result["status"] == "PASS" and plan_json is not None and plan_json.get("workstreams") == 72
-    screen_pass = screen_result is not None and screen_result["status"] == "PASS" and screen_json is not None and screen_json.get("workstreams_screened") == 72
+    screen_counts = (screen_json or {}).get("status_counts", {})
+    screen_manifest_found = (screen_json or {}).get("manifest_found", False)
+    screen_pass = (
+        screen_result is not None and screen_result["status"] == "PASS"
+        and screen_json is not None and screen_json.get("workstreams_screened") == 72
+        and screen_json.get("training_started") is False
+        and screen_json.get("dataset_download_started") is False
+        and screen_counts.get("ADAPTATION_REVIEW_REQUIRED") == 60
+        and sum(value for key, value in screen_counts.items() if key != "ADAPTATION_REVIEW_REQUIRED") == 12
+        and (
+            screen_manifest_found
+            or screen_counts.get("SCREENED_BLOCKED_MISSING_EVIDENCE") == 12
+        )
+    )
     seed_pass = (
         args.plan_only or (
             seed_result is not None and seed_result["status"] == "PASS"
             and seed_json is not None and seed_json.get("status") == "PASS_ALL_SEEDS_SYNTHETIC_ONLY"
             and seed_json.get("completed_seed_count") == len(args.seeds)
+            and len(args.seeds) >= 10
+            and seed_json.get("seed_count_meets_policy") is True
         )
     )
 
@@ -219,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.plan_only and plan_pass and screen_pass:
         portfolio_status = "PLAN_AND_SCREEN_COMPLETE_NOT_EXECUTED"
     elif plan_pass and screen_pass and seed_pass and dossier_pass:
-        portfolio_status = "FIVE_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY"
+        portfolio_status = "TEN_SEED_SYNTHETIC_EVIDENCE_GENERATED_DOSSIER_STRUCTURE_PASS_NOT_Q1_READY"
     elif plan_pass and screen_pass and seed_pass:
         portfolio_status = "SYNTHETIC_EXECUTION_COMPLETE_DOSSIER_HOLD_NOT_Q1_READY"
     else:
@@ -247,6 +268,16 @@ def main(argv: list[str] | None = None) -> int:
                       "experiment_config_result": config_json},
         "workstream_plan": plan_json,
         "workstream_screen": screen_json,
+        "workstream_execution_scope": {
+            "product_topic_pairs": 72,
+            "primary_topic_pipelines": 12,
+            "cross_product_adaptation_reviews": 60,
+            "separate_72_dataset_or_72_paper_claim": False,
+            "adaptation_execution_authorized": False,
+            "screening_status_counts": screen_counts,
+            "manifest_found": screen_manifest_found,
+            "interpretation": "The 72 lanes are a product-topic applicability matrix; only 12 owner-product topics are primary. The 60 adaptation lanes remain review-only until independently approved."
+        },
         "multiseed_summary": seed_json,
         "stages": stages,
         "artifacts": hash_artifacts(output),
@@ -272,7 +303,10 @@ def main(argv: list[str] | None = None) -> int:
         "portfolio_status": portfolio_status,
         "products": 6, "topics": 12, "workstreams": 72,
         "governance_pass": governance_pass, "dossier_structure_pass": dossier_pass,
-        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass, "five_seed_execution_pass": seed_pass,
+        "experiment_config_pass": config_pass, "plan_pass": plan_pass, "screen_pass": screen_pass,
+        "screening_status_counts": screen_counts,
+        "adaptation_lanes_authorized": 0,
+        "ten_seed_execution_pass": seed_pass,
         "expected_synthetic_records": report["execution"]["expected_synthetic_records"],
         "report": str(report_path),
         "q1_readiness": report["q1_readiness"],

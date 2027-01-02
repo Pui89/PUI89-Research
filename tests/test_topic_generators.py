@@ -118,29 +118,65 @@ def test_H01_identity_free_occupancy_inputs():
         assert "face_embedding" not in row["inputs"] and "person_id" not in row["inputs"]
 
 
-def test_H02_distinct_hazard_modalities_do_not_create_false_conflicts():
-    for row in _rows("H02", 300, 20261220):
+def test_H02_shared_hazard_modalities_inject_conflicts_and_sensor_errors():
+    rows = _rows("H02", 5000, 20261220)
+    assert validate_topic_records(rows)["status"] == "PASS"
+    assert validate_semantic_records(rows)["status"] == "PASS"
+    assert any(r["inputs"]["cross_sensor_conflict"] for r in rows)
+    modes = {mode for r in rows
+             for mode in r["ground_truth"]["evaluation_reference"]["sensor_fault_mode"].values()}
+    assert {"false_positive", "false_negative", "stuck_positive", "stuck_negative"} <= modes
+    fault_tp = fault_fp = fault_fn = fault_tn = 0
+    for row in rows:
         x, gt = row["inputs"], row["ground_truth"]
-        assert x["cross_sensor_conflict"] is False
-        assert gt["status"] == ("KNOWN" if x["usable_sensor_count"] >= 3 else "UNKNOWN")
+        ev = gt["evaluation_reference"]
+        assert "sensor_fault_mode" not in x and "sensor_fault_truth" not in x
+        assert "latent_hazard_present" not in x
+        assert set(x["sensor_coverage"]) == {"water", "smoke", "temperature", "electrical", "humidity"}
+        for name, mode in ev["sensor_fault_mode"].items():
+            truth, estimate = ev["sensor_fault_truth"][name], x["sensor_fault"][name]
+            assert truth is (mode != "none")
+            assert estimate is (x["sensor_health_score"][name] < .5)
+            if truth and estimate: fault_tp += 1
+            elif truth and not estimate: fault_fn += 1
+            elif not truth and estimate: fault_fp += 1
+            else: fault_tn += 1
+        assert any(isinstance(v, bool) for channel in x["observed_hazard_flags"].values() for v in channel.values())
         if gt["status"] == "UNKNOWN":
             assert gt["value"] is None
-        assert "simulator_hazard_state" not in x
+        if x["cross_sensor_conflict"]:
+            assert gt["status"] == "UNKNOWN"
+        assert isinstance(ev["latent_hazard_present"], bool)
+        assert ev["latent_hazard_present"] is any(ev["hazard_families"].values())
+    assert fault_fn > 0 and fault_fp > 0
+    assert fault_tp + fault_fp + fault_fn + fault_tn == 5000 * 5
+    assert sum(r["ground_truth"]["status"] == "KNOWN" for r in rows) >= 500
+    assert any(r["ground_truth"]["value"] == "hazard_supported" for r in rows)
+    assert any(r["ground_truth"]["value"] == "no_hazard_supported" for r in rows)
+    assert any(r["ground_truth"]["status"] == "UNKNOWN" for r in rows)
 
 
 def test_N01_event_state_is_ground_truth_not_a_model_input():
+    known_rows = 0
     for row in _rows("N01", 600, 20261220):
-        x, gt = row["inputs"], row["ground_truth"]["value"]
+        record = row["ground_truth"]
+        if record["status"] == "UNKNOWN":
+            assert record["value"] is None
+            continue
+        known_rows += 1
+        x, gt = row["inputs"], record["value"]
         event = gt["event_type"]
         assert "simulator_event_state" not in x
         assert "peak_impact_exposure_index" not in x
         assert x["contact_event"] == (event in {"set_down", "impact"})
-        if event in {"pickup", "tilt", "rolling", "stationary"}:
-            assert x["contact_impulse_ns"] == 0.0
-        if event == "stationary":
-            assert x["imu_angular_speed_rad_s"] < .05
-        if event == "impact":
-            assert x["contact_impulse_ns"] >= 8.0
+        # Contact impulse is a noisy measurement, not a deterministic event label.
+        # Do not infer event type from a hard threshold on this single noisy sample.
+        assert x["contact_impulse_ns"] >= 0.0
+        # IMU angular-speed observations include measurement noise even for stationary GT.
+        assert x["imu_angular_speed_rad_s"] >= 0.0
+        if event in {"set_down", "impact"} and x["contact_sensor_valid"]:
+            assert x["contact_event"] is True
+    assert known_rows > 0
 
 
 def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
@@ -158,8 +194,13 @@ def test_N02_thermal_residual_is_ground_truth_and_faults_abstain():
             assert x["temperature_sensor_fault"] or x["temperature_sensor_stale"]
         else:
             residual = gt["value"]["thermal_model_residual_c"]
-            assert abs(residual - (x["temperature_telemetry_c"] -
-                                   x["healthy_reference_temperature_c"])) <= .002
+            reference = gt["evaluation_reference"]
+            latent_residual = (reference["true_temperature_c"] -
+                               reference["healthy_reference_temperature_c"])
+            observed_residual = (x["temperature_telemetry_c"] -
+                                 x["healthy_reference_temperature_c"])
+            assert abs(residual - latent_residual) <= .0002
+            assert abs(observed_residual - residual) <= .181
             assert abs(gt["value"]["fan_energy_wh"] - x["fan_energy_wh"]) <= 1e-6
 
 
@@ -213,9 +254,13 @@ def test_S01_robot_conditioned_traversability_uses_declared_limits():
     for row in _rows("S01", 500, 20261220):
         x, gt = row["inputs"], row["ground_truth"]
         if gt["status"] == "KNOWN":
-            expected = (x["slope_deg"] <= 25 and x["roughness_index"] <= .55 and
-                        x["step_height_m"] <= .18 and x["footprint_clearance_m"] >= .18 and
-                        x["friction_coefficient"] >= .35)
+            # Labels use latent terrain geometry; model inputs are noisy measurements.
+            reference = gt["evaluation_reference"]
+            expected = (reference["slope_deg"] <= 25 and
+                        reference["roughness_index"] <= .55 and
+                        reference["step_height_m"] <= .18 and
+                        reference["footprint_clearance_m"] >= .18 and
+                        reference["friction_coefficient"] >= .35)
             assert gt["value"] == ("traversable" if expected else "non_traversable")
 
 
@@ -226,7 +271,7 @@ def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
                 "terrain_component_mps2", "robot_anomaly_component_mps2",
                 "sensor_noise_component_mps2", "terrain_event_indices",
                 "robot_fault_type", "terrain_type", "sensor_fault_injected"},
-        "H02": {"simulator_hazard_state"},
+        "H02": {"simulator_hazard_state", "latent_hazard_present", "hazard_families", "sensor_fault_truth", "sensor_fault_mode"},
         "N01": {"simulator_event_state", "peak_impact_exposure_index"},
         "N02": {"simulator_thermal_resistance_k_per_w", "cooling_degradation_injected",
                 "degradation_severity", "fan_efficiency_factor", "airflow_factor",

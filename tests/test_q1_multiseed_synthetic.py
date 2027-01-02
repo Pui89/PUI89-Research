@@ -1,12 +1,16 @@
-"""Tests for five-seed Q1 synthetic execution scheduling and evidence gates."""
+"""Tests for ten-seed Q1 synthetic execution scheduling and evidence gates."""
 from __future__ import annotations
 
 import unittest
 
-from research_tools.run_q1_multiseed_synthetic import allocate_workers
+from research_tools.run_q1_multiseed_synthetic import DEFAULT_SEEDS, allocate_workers
 
 
 class MultiSeedSchedulingTests(unittest.TestCase):
+    def test_default_seed_set_meets_ten_seed_protocol(self):
+        self.assertEqual(len(DEFAULT_SEEDS), 10)
+        self.assertEqual(len(set(DEFAULT_SEEDS)), 10)
+
     def test_worker_budget_is_never_oversubscribed(self):
         allocation = allocate_workers(12, 5)
         self.assertEqual(allocation, [3, 3, 2, 2, 2])

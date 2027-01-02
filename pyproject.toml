@@ -9,6 +9,9 @@ description = "Zero-cost-first synthetic research and deterministic ground-truth
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+test = ["pytest==8.3.5"]
+
 [project.scripts]
 pui89-section1-sensors = "pui89_core.section1_sensor_cli:main"
 pui89-section1-validate = "pui89_core.section1_validation_cli:main"

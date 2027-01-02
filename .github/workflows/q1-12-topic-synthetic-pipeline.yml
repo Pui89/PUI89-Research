@@ -1,4 +1,4 @@
-name: PUI89 All-12 Five-Seed Synthetic Integrity Pipeline
+name: PUI89 H02 Priority Ten-Seed Synthetic Evidence Pipeline
 
 on:
   pull_request:
@@ -20,14 +20,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: q1-12-topic-synthetic-pipeline-${{ github.ref }}
+  group: q1-h02-priority-pipeline-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   synthetic-portfolio:
-    name: Five-seed all-12 integrity and experiment-gate pipeline
+    name: H02-only ten-seed integrity and synthetic baseline pipeline
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out research repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -42,46 +42,65 @@ jobs:
       - name: Validate canonical 12-topic experiment configurations
         run: python tools/validate_q1_experiment_configs.py
 
+      - name: Run mandatory repository governance guard
+        run: python research_tools/pui89_governance_guard.py --root .
+
+      - name: Compile Python source, tools and tests
+        run: python -m compileall -q research_tools src/pui89_core tests
+
+      - name: Install pinned test dependency
+        run: python -m pip install -e ".[test]"
+
+      - name: Run topic generator and semantic contract tests (including H02 sensor faults)
+        env:
+          PYTHONPATH: src:.
+        run: python -m pytest tests/test_topic_generators.py tests/test_h02_evidence_outcomes.py tests/test_h02_priority_runner.py -q
+
       - name: Validate 12 research dossiers
         run: python tools/validate_q1_submission_dossiers.py
 
-      - name: Test canonical topic table guard
-        run: python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
-
-      - name: Test canonical six-product portfolio alignment
-        run: python -m unittest discover -s tests -p "test_canonical_portfolio_alignment.py" -v
-
-      - name: Test fast-track CLI import paths
-        run: python -m unittest discover -s tests -p "test_q1_fast_track_cli_imports.py" -v
-
-      - name: Test all-topic baseline runner
-        env:
-          PYTHONPATH: src
-        run: python -m unittest discover -s tests -p "test_all_topic_runner.py" -v
-
-      - name: Test five-seed integrity and experiment gates
-        env:
-          PYTHONPATH: src
-        run: python -m unittest discover -s tests -p "test_five_seed_orchestrator.py" -v
-
-      - name: Test generator and ground-truth contracts
-        env:
-          PYTHONPATH: src
-        run: python -m unittest discover -s tests -p "test_fast_track_generator_contracts.py" -v
-
-      - name: Run five-seed all-12 generator and integrity audit
-        env:
-          PYTHONPATH: src
+      - name: Test governance and canonical portfolio alignment
         run: |
-          python scripts/run_five_seed_portfolio.py \
-            --count 1200 \
-            --out "$RUNNER_TEMP/pui89_five_seed_portfolio"
+          python -m unittest discover -s tests -p "test_pui89_governance_guard.py" -v
+          python -m unittest discover -s tests -p "test_canonical_portfolio_alignment.py" -v
 
-      - name: Upload immutable five-seed all-12 evidence bundle
+      - name: Test canonical 72-workstream adaptation review
+        run: python -m unittest discover -s tests -p "test_72_workstream_adaptation_review.py" -v
+
+      - name: Test fail-closed 72-workstream evidence screening
+        run: python -m unittest discover -s tools/shared_ai_core/tests -p "test_screen_fast_track.py" -v
+
+      - name: Test statistical evaluation utilities
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -p "test_statistical_evaluation.py" -v
+
+      - name: Test multi-seed scheduling and portfolio orchestration contracts
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python -m unittest discover -s tests -p "test_q1_multiseed_synthetic.py" -v
+          python -m unittest discover -s tests -p "test_q1_portfolio_orchestrator.py" -v
+
+      - name: Test all-topic scenario-group split contracts
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p "test_fasttrack_12x6.py" -v
+
+      - name: Run H02 priority lane only (ten seeds; downstream topics gated)
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python research_tools/run_h02_priority.py \
+            --output-dir "$RUNNER_TEMP/pui89_h02_priority" \
+            --count 3600 \
+            --authorize-synthetic-baseline
+
+      - name: Upload immutable H02 priority evidence bundle
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pui89-five-seed-all-12-synthetic-evidence
-          path: ${{ runner.temp }}/pui89_five_seed_portfolio/
+          name: pui89-h02-ten-seed-priority-evidence
+          path: ${{ runner.temp }}/pui89_h02_priority/
           if-no-files-found: warn
           retention-days: 14

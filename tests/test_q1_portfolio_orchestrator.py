@@ -16,6 +16,20 @@ class Q1PortfolioOrchestratorTests(unittest.TestCase):
     def test_json_stdout_parser_fails_closed_on_non_json(self):
         self.assertIsNone(parse_json_stdout({"stdout": "not json"}))
 
+    def test_ten_seed_stage_is_recognized_by_current_portfolio_gate(self):
+        from research_tools.run_q1_portfolio import find_multiseed_stage
+        stage = {"stage": "TEN_SEED_12_TOPIC_SYNTHETIC_EXECUTION", "status": "PASS"}
+        self.assertEqual(find_multiseed_stage([stage]), stage)
+
+    def test_legacy_five_seed_stage_is_supported_for_old_reports(self):
+        from research_tools.run_q1_portfolio import find_multiseed_stage
+        stage = {"stage": "FIVE_SEED_12_TOPIC_SYNTHETIC_EXECUTION", "status": "PASS"}
+        self.assertEqual(find_multiseed_stage([stage]), stage)
+
+    def test_missing_multiseed_stage_fails_closed(self):
+        from research_tools.run_q1_portfolio import find_multiseed_stage
+        self.assertIsNone(find_multiseed_stage([]))
+
     def test_run_stage_records_success_and_command(self):
         result = run_stage(
             "UNIT_SMOKE", ["python", "-c", "print('ok')"], Path.cwd(), 10

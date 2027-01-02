@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run five independent synthetic replicates across all 12 topics.
+"""Run ten independent synthetic replicates across all 12 topics.
 
 The total CPU worker budget is shared across seed runs. This prevents a naive
-5 seeds x 12 workers oversubscription. All outputs are synthetic-only and
+10 seeds x 12 workers oversubscription. All outputs are synthetic-only and
 remain separate; this script does not train deep networks or claim Q1 readiness.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "research_tools" / "run_q1_fasttrack_parallel.py"
-DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901)
+DEFAULT_SEEDS = (8901, 18901, 28901, 38901, 48901, 58901, 68901, 78901, 88901, 98901)
 
 
 def allocate_workers(total_workers: int, jobs: int) -> list[int]:
@@ -156,15 +156,15 @@ def main(argv: list[str] | None = None) -> int:
     passed = sum(item.get("status") == "PASS" for item in ordered)
     report = {
         "schema_version": "1.0.0",
-        "status": "PASS_ALL_SEEDS_SYNTHETIC_ONLY" if passed == len(args.seeds) else "HOLD",
+        "status": "PASS_ALL_SEEDS_SYNTHETIC_ONLY" if passed == len(args.seeds) and len(args.seeds) >= 10 else "HOLD",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "portfolio": {"products": 6, "topics": 12, "workstreams": 72},
         "records_per_topic_per_seed": args.count,
         "expected_records_per_seed": args.count * 12,
         "expected_total_records_all_seeds": args.count * 12 * len(args.seeds),
         "seeds": list(args.seeds),
-        "minimum_repeated_seeds_policy": 5,
-        "seed_count_meets_policy": len(args.seeds) >= 5,
+        "minimum_repeated_seeds_policy": 10,
+        "seed_count_meets_policy": len(args.seeds) >= 10,
         "total_cpu_worker_budget": args.workers,
         "workers_allocated_per_seed": worker_allocations,
         "classical_baseline_authorized": args.authorize_synthetic_baseline,
@@ -176,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         "real_world_validation": "NOT_PERFORMED",
         "q1_readiness": "NOT_ESTABLISHED_BY_SYNTHETIC_REPLICATES",
         "limitations": [
-            "Five seeds provide repeatability across generator seeds, not independent physical-world validation.",
+            "Ten seeds provide repeatability across generator seeds, not independent physical-world validation.",
             "Synthetic structured records do not establish sim-to-real transfer or physical sensor performance.",
             "The 72-cell matrix includes 12 primary topic lanes and 60 transfer-screen records; transfer experiments are not executed.",
             "Baseline scores, if explicitly enabled, measure agreement with synthetic generator ground truth only.",

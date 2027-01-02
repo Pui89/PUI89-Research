@@ -56,5 +56,30 @@ def test_sensor_stream_timestamps_remain_monotonic_at_minimum_frame_period(tmp_p
     {"seed": True},
 ])
 def test_invalid_temporal_parameters_are_rejected(tmp_path, kwargs):
+    params = {"count": 3, "seed": 89, "out_dir": tmp_path}
+    params.update(kwargs)
     with pytest.raises(ValueError):
-        generate_temporal_dataset("C01", 3, 89, tmp_path, **kwargs)
+        generate_temporal_dataset("C01", **params)
+
+
+def test_n01_stationary_is_no_event_reference_not_unobservable_active_label():
+    from pui89_core.section1_temporal_trajectories import generate_n01_trajectory, validate_temporal_trajectories
+    stationary = next(generate_n01_trajectory(89, i) for i in range(1000)
+                       if generate_n01_trajectory(89, i)["ground_truth"]["event_type"] == "stationary")
+    gt = stationary["ground_truth"]
+    assert gt["event_onset_s"] is None
+    assert gt["event_offset_s"] is None
+    assert set(gt["frame_event_state"]) == {"background"}
+    assert validate_temporal_trajectories([stationary])["status"] == "PASS"
+
+
+def test_n01_active_event_interval_matches_frame_labels():
+    from pui89_core.section1_temporal_trajectories import generate_n01_trajectory, validate_temporal_trajectories
+    active = next(row for row in (generate_n01_trajectory(91, i) for i in range(100))
+                  if row["ground_truth"]["event_type"] != "stationary")
+    gt = active["ground_truth"]
+    indices = [i for i, label in enumerate(gt["frame_event_state"]) if label != "background"]
+    assert indices
+    assert gt["event_onset_s"] == active["time_s"][indices[0]]
+    assert gt["event_offset_s"] == active["time_s"][indices[-1]]
+    assert validate_temporal_trajectories([active])["status"] == "PASS"

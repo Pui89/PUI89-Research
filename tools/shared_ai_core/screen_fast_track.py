@@ -153,6 +153,8 @@ def main() -> int:
         "manifest_found": report["manifest_found"],
         "output": str(args.output),
         "training_started": False,
+        "dataset_download_started": False,
+        "physical_validation_started": False,
     }, ensure_ascii=False, indent=2))
     return 0
 

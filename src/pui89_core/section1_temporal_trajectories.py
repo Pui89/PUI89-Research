@@ -41,7 +41,10 @@ def generate_n01_trajectory(seed: int, trajectory_index: int, *, steps: int = 12
     impulse = []
     labels = []
     for t in range(steps):
-        active = onset <= t <= offset
+        # "stationary" is the no-handling-event reference state, not an
+        # active event interval. Labeling it as active would create an
+        # unobservable frame target under this motion-only sensor model.
+        active = event != "stationary" and onset <= t <= offset
         phase = (t - onset) / max(duration, 1)
         ax = rng.gauss(0, 0.035)
         ay = rng.gauss(0, 0.035)
@@ -95,8 +98,8 @@ def generate_n01_trajectory(seed: int, trajectory_index: int, *, steps: int = 12
         },
         "ground_truth": {
             "event_type": event,
-            "event_onset_s": _round(onset * dt_s, 5),
-            "event_offset_s": _round(offset * dt_s, 5),
+            "event_onset_s": _round(onset * dt_s, 5) if event != "stationary" else None,
+            "event_offset_s": _round(offset * dt_s, 5) if event != "stationary" else None,
             "frame_event_state": labels,
             "peak_contact_impulse_ns": max(impulse),
             "human_annotation": False,
@@ -252,15 +255,30 @@ def validate_temporal_trajectories(rows: list[dict[str, Any]]) -> dict[str, Any]
             errors.append(f"row_{i}:invalid_frame_count")
             continue
         if code == "N01":
+            gt = row.get("ground_truth", {})
             series = (inputs.get("imu_accel_xyz_mps2"), inputs.get("imu_angular_speed_rad_s"),
                       inputs.get("contact_event_observed"), inputs.get("contact_impulse_ns_observed"),
-                      row.get("ground_truth", {}).get("frame_event_state"), times)
+                      gt.get("frame_event_state"), times)
             if any(not isinstance(v, list) or len(v) != n for v in series):
                 errors.append(f"row_{i}:n01_series_length_mismatch")
             elif any(times[j] <= times[j-1] for j in range(1, n)):
                 errors.append(f"row_{i}:n01_timestamps_not_monotonic")
             elif any(bool(series[2][j]) != (series[3][j] > 0) for j in range(n)):
                 errors.append(f"row_{i}:n01_contact_impulse_consistency_error")
+            else:
+                event = gt.get("event_type")
+                labels = gt.get("frame_event_state", [])
+                active = [j for j, label in enumerate(labels) if label != "background"]
+                if event not in {"pickup", "set_down", "tilt", "impact", "rolling", "stationary"}:
+                    errors.append(f"row_{i}:n01_invalid_event_type")
+                elif event == "stationary":
+                    if active or gt.get("event_onset_s") is not None or gt.get("event_offset_s") is not None:
+                        errors.append(f"row_{i}:n01_stationary_must_be_no_event_reference")
+                elif (not active or any(labels[j] != event for j in active)
+                      or active != list(range(active[0], active[-1] + 1))
+                      or abs(float(gt.get("event_onset_s", -1)) - times[active[0]]) > 1e-6
+                      or abs(float(gt.get("event_offset_s", -1)) - times[active[-1]]) > 1e-6):
+                    errors.append(f"row_{i}:n01_event_interval_ground_truth_mismatch")
         else:
             names = ("temperature_telemetry_c", "healthy_reference_temperature_c",
                      "fan_rpm", "fan_power_w")

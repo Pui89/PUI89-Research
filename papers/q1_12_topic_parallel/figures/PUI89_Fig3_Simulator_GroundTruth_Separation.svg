@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>PUI89 synthetic simulator and independent ground-truth architecture</title>
+<desc>Simulator latent state generates noisy sensor observations for model inputs while a separate audit-only path generates deterministic ground truth and independent evaluation references.</desc>
+<rect width="1600" height="900" fill="#fff"/>
+<text x="70" y="90" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#0f172a">PUI89 — Simulator, sensor model and ground-truth separation</text>
+<text x="70" y="140" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#475569">Figure. Data provenance and leakage-control architecture used across the synthetic research portfolio</text>
+<rect x="70" y="230" width="330" height="170" rx="18" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+<text x="235" y="275" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#0f172a">LATENT SCENARIO</text>
+<text x="105" y="325" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">Physics / geometry / fault state</text>
+<text x="105" y="360" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">Seed + scenario parameters</text>
+<path d="M400 315 H500" stroke="#334155" stroke-width="4" fill="none"/><path d="M480 300 L500 315 L480 330" stroke="#334155" stroke-width="4" fill="none"/>
+<rect x="500" y="230" width="330" height="170" rx="18" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+<text x="665" y="275" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#0f172a">SENSOR MODEL</text>
+<text x="535" y="325" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">Noise, bias, dropout, occlusion</text>
+<text x="535" y="360" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">Calibration and missingness</text>
+<path d="M830 315 H930" stroke="#334155" stroke-width="4" fill="none"/><path d="M910 300 L930 315 L910 330" stroke="#334155" stroke-width="4" fill="none"/>
+<rect x="930" y="230" width="300" height="170" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1080" y="275" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">OBSERVATIONS x</text>
+<text x="965" y="325" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#1e3a8a">Observable sensor inputs</text>
+<text x="965" y="360" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#1e3a8a">Model receives x only</text>
+<path d="M1230 315 H1320" stroke="#1d4ed8" stroke-width="4" fill="none"/><path d="M1300 300 L1320 315 L1300 330" stroke="#1d4ed8" stroke-width="4" fill="none"/>
+<rect x="1320" y="230" width="220" height="170" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1430" y="275" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#1e3a8a">MODEL</text>
+<text x="1350" y="325" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#1e3a8a">Fit / predict</text>
+<text x="1350" y="360" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#1e3a8a">Abstain if needed</text>
+<path d="M235 400 V570 H400" stroke="#64748b" stroke-width="3" fill="none"/><path d="M380 555 L400 570 L380 585" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="400" y="500" width="440" height="180" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+<text x="620" y="545" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#0f172a">DETERMINISTIC GT RULE</text>
+<text x="440" y="595" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">Traceable rule / analytical constraint</text>
+<text x="440" y="630" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">Known / UNKNOWN status and provenance</text>
+<path d="M840 590 H940" stroke="#475569" stroke-width="3" fill="none"/><path d="M920 575 L940 590 L920 605" stroke="#475569" stroke-width="3" fill="none"/>
+<rect x="940" y="500" width="600" height="180" rx="18" fill="#fefce8" stroke="#a16207" stroke-width="3"/>
+<text x="1240" y="545" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#713f12">AUDIT-ONLY EVALUATION REFERENCE</text>
+<text x="980" y="595" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#713f12">Latent state / geometry / component truth</text>
+<text x="980" y="630" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#713f12">Never supplied to model inputs or tuning</text>
+<path d="M1080 400 V465 H1240 V500" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="9 8" fill="none"/>
+<text x="1090" y="455" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#1d4ed8">Predictions evaluated only after freeze</text>
+<text x="70" y="780" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#991b1b">Leakage control:</text>
+<text x="250" y="780" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#334155">latent truth and deterministic labels are separated from observable model inputs; all test evaluation is held out by scenario group.</text>
+<text x="70" y="850" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#64748b">Synthetic-only framework • No human labels or pseudo-labels • Physical validation remains separate</text>
+</svg>

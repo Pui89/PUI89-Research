@@ -34,8 +34,9 @@ def _objects(code, inputs, seed):
   a=[_circle(48,35,18,2.2,1,"coconut_external_surface")]
   a += [_rect(44,12,8,7,2.5,9,"stem"),_rect(42,55,12,4,2.4,9,"husk_texture_region")]
  elif code=="C02":
-  a=[_circle(48,35,13, max(1,inputs["range_m"]),1,"3d_coconut_target"),
-     _rect(45,31,6,8,inputs["range_m"],8,"projected_target_center")]
+  # Fixed illustrative depth layer; do not leak hidden localization ground truth.
+  a=[_circle(48,35,13,4.0,1,"3d_coconut_target"),
+     _rect(45,31,6,8,4.0,8,"projected_target_center")]
  elif code=="S01":
   a=[_rect(0,0,96,72,4,2,"terrain_surface")]
   for i in range(8):
@@ -59,9 +60,9 @@ def _objects(code, inputs, seed):
    if inputs["sensor_fault"][name]:
     a.append(_rect(sx,sy,5,5,1.0,4,f"{name}_sensor_fault_indicator"))
  elif code=="N01":
-  event=inputs["simulator_event_state"]
+  # Render observable sensor state only; latent event labels are not inputs.
   a=[_rect(0,0,96,72,4,2,"travel_surface"),
-     _rect(30,24,36,26,1.2,1,f"smart_suitcase_body_{event}"),
+     _rect(30,24,36,26,1.2,1,"smart_suitcase_body"),
      _circle(33,51,4,1.3,3,"suitcase_wheel_left"),
      _circle(63,51,4,1.3,3,"suitcase_wheel_right"),
      _rect(44,12,8,12,1.1,7,"inertial_sensor_module"),
@@ -70,6 +71,7 @@ def _objects(code, inputs, seed):
   if inputs["contact_event"]:
    a.append(_rect(42,24,12,5,1.0,4,"simulated_contact_impact_marker"))
  elif code=="N02":
+  # Use observed telemetry/health only; injected degradation class is hidden GT.
   temp=inputs["temperature_telemetry_c"]
   temp_y=30 if temp is None else max(12,min(55,int(60-(temp-20)*.8)))
   fan_width=max(2,min(40,int(inputs["fan_rpm"]/105)))
@@ -79,7 +81,7 @@ def _objects(code, inputs, seed):
      _rect(23,37,fan_width,8,1.1,3,"variable_speed_cooling_fan"),
      _rect(8,10,10,10,1.0,7,"temperature_sensor_telemetry"),
      _rect(78,10,10,10,1.0,7,"fan_rpm_and_power_telemetry"),
-     _rect(8,temp_y,80,4,1.0,4 if inputs["cooling_degradation_injected"]!="healthy" else 6,"temperature_state_indicator")]
+     _rect(8,temp_y,80,4,1.0,4 if (inputs["temperature_sensor_fault"] or inputs["temperature_sensor_stale"]) else 6,"temperature_state_indicator")]
   if inputs["temperature_sensor_fault"] or inputs["temperature_sensor_stale"]:
    a.append(_rect(40,55,16,8,1.0,4,"temperature_sensor_fault_or_stale_indicator"))
  elif code=="V01":
