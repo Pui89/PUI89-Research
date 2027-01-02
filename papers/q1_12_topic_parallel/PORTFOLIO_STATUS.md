@@ -4,7 +4,7 @@
 **Repository:** `Pui89/PUI89-Research`  
 **Working branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
 **Current PR:** [#451](https://github.com/Pui89/PUI89-Research/pull/451) — Draft / not merged  
-**Latest manuscript-build CI:** commit `895f18ae05869f4d97ab33fb24993305f5e804bd` — [Run #53337158151](https://github.com/Pui89/PUI89-Research/actions/runs/53337158151) succeeded and rebuilt the 12-paper document package. The H02 priority workflow [#53337158180](https://github.com/Pui89/PUI89-Research/actions/runs/53337158180) was still in progress when this status was last checked. The current HEAD is a subsequent documentation-only status correction (`20daf8666a69298c22f15ea6459ea78174690b`); no code or experiment configuration changed in that final correction.  
+**Latest manuscript-build CI:** commit `895f18ae05869f4d97ab33fb24993305f5e804bd` — [Run #53337158151](https://github.com/Pui89/PUI89-Research/actions/runs/53337158151) succeeded and rebuilt the 12-paper document package. The H02 priority workflow [#53336766307](https://github.com/Pui89/PUI89-Research/actions/runs/53336766307) succeeded on the preceding source commit `38eaa09c60eb26db3719e43447779f0e59fdc4b4`; no H02 code or experiment configuration changed afterward. A later H02 rerun [#53337158180](https://github.com/Pui89/PUI89-Research/actions/runs/53337158180) on commit `895f18ae05869f4d97ab33fb24993305f5e804bd` was cancelled when subsequent documentation-only commits superseded it. Current HEAD `c9970677eb69227132043e98d28f569063d533f1` contains documentation/evidence updates only; no source code or experiment configuration changed.  
 **Portfolio disposition:** 12 manuscripts in development; no evidence-complete or G6 paper confirmed.
 
 ## 1. Latest verified execution
