@@ -225,3 +225,13 @@ This correction is a software implementation change only. It does not establish 
 
 - **Test-count correction:** The Research manifest/generator regression file now contains nine test methods in total: seven manifest-envelope cases plus two generator-preservation/type-boundary cases. All nine remain NOT RUN in this session.
 - **PR state read-back:** Draft PR #453 remains open against `main`, unmerged; latest head is `1cc85a1519eb19b640b090d7bebbaaa8591a220c` and the PR reports four changed files.
+
+
+### AI HOME camera-identifier boundary hardening
+
+- **Branch:** `engineering/ai-home-master-execution-20270102` (continued in place; not proposed as a whole-branch PR).
+- **Source:** `src/pui89_home/camera_privacy_interlock.py` now rejects camera IDs with leading/trailing whitespace or non-printable characters; the result remains HOLD with capture and frame-path authority denied.
+- **Source commit:** `c77ee70a47dda0ef9da58b2bad1297fea5885055`
+- **Regression tests:** Added noncanonical-ID cases to `tests/test_safety_privacy_state_models.py`.
+- **Test commit:** `91c35f425184cb5d33e6f749e68a61bd1bdcf9d3`
+- **Execution state:** IMPLEMENTED / NOT RUN. This is a software input-boundary test only; it does not verify physical shutter closure, hardware capture inhibit or actual camera frame-path isolation.
