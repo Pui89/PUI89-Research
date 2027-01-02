@@ -52,11 +52,11 @@ Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md
 - Canonical Markdown Main Papers: 12/12 PRESENT; H02 and N01 revised manuscripts updated after the latest document build; their DOCX/PDF regeneration is pending.
 - Editable DOCX: 12/12 GENERATED in the previous build; H02 and N01 DOCX files are stale relative to revised Markdown and require rebuild.
 - Rendered PDF: 12/12 GENERATED in the previous build; H02 and N01 PDFs are stale relative to revised Markdown and require rebuild.
-- Internal eight-page ceiling: 12/12 PASS (C01 7; C02 8; S01 6; S02 7; H01 6; H02 7; N01 6; N02 7; V01 6; V02 6; M01 6; M02 6).
+- Internal eight-page ceiling: 12/12 PASS in the previous build (C01 7; C02 8; S01 6; S02 7; H01 6; H02 7; N01 6; N02 7; V01 6; V02 6; M01 6; M02 6); H02/N01 revised Markdown has not yet been rendered or rechecked.
 - Supplementary folders: 12/12 PRESENT; detailed material, topic figures, configs, evidence and reviewer reports packaged where available.
-- Main-paper figures: 27 embedded across the 12 DOCX files; C01 and S02 now include topic-specific figures.
-- SHA-256 manifest: 298 entries; independent local re-hash found zero mismatches.
-- Consolidated ZIP: integrity test PASS.
+- Main-paper figures: 27 embedded across the 12 DOCX files in the previous build; H02/N01 DOCX is stale relative to revised Markdown.
+- Previous-build SHA-256 manifest: 298 entries; independent local re-hash found zero mismatches. A refreshed manifest for the H02/N01 revised source package is pending.
+- Previous-build consolidated ZIP: integrity test PASS. A new consolidated ZIP is pending the H02/N01 document rebuild.
 - GitHub Actions build workflow: SUCCESS on pre-H02-manuscript-revision commit; H02 priority ten-seed pipeline: SUCCESS on updated target-repair commit (36,000 records, artifact integrity verified); revised H02 DOCX/PDF build remains pending.
 - Citation/bibliography audit, journal-specific template formatting, Q1 indexing/year verification and official fee confirmation: PENDING / HOLD.
 - Scientific validity, novelty clearance, real-world transfer and physical validation: NOT ESTABLISHED; see portfolio-wide blockers below..
