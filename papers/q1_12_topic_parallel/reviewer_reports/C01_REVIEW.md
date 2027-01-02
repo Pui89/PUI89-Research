@@ -2,7 +2,7 @@
 
 **Canonical topic:** C01 — Automatic Coconut Appearance-Group Classification under Visual Variations  
 **Review date:** 2027-01-03  
-**Review basis:** Current branch evidence at HEAD `30262028b6f91812952d12c7cea2aa0cd0f75d68`; manuscript `papers/q1_12_topic_parallel/C01.md`; image benchmark evidence `evidence/C01_IMAGE_BENCHMARK_EVIDENCE_20270101.md`; novelty screen `evidence/C01_NOVELTY_SCREEN_20270101.md`; canonical registry v1.3.  
+**Review basis:** C01 manuscript and evidence rechecked at commit `30bb0e454bceee5a3f62eccfbb38d6da391ee703`; image benchmark evidence `evidence/C01_IMAGE_BENCHMARK_EVIDENCE_20270101.md`; novelty screen `evidence/C01_NOVELTY_SCREEN_20270101.md`; canonical registry v1.3. The manuscript's malformed LaTeX fraction commands were corrected and the advisor-critique disposition was explicitly separated from the formal G6 gate.  
 **Review type:** Internal evidence-based review for advisor discussion. This is not independent peer review, novelty clearance, or journal acceptance.
 
 ## Disposition
