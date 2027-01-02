@@ -58,6 +58,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     root = a.root.resolve()
     reg = root / REGISTRY
+    if not reg.is_file():
+        packaged_registry = root / "source_evidence" / REGISTRY
+        if packaged_registry.is_file():
+            reg = packaged_registry
     errors = []
     if not root.is_dir():
         print("FAIL: repository root is not a directory"); return 2
@@ -83,6 +87,11 @@ def main(argv=None):
                     continue
                 cells = [x.strip() for x in m.group(2).split("|")]
                 check_product, check_title = table_contract(lines, index)
+                # Headerless compact rows are ambiguous. If the first data cell
+                # exactly matches the canonical product, treat the next cell as
+                # a title assertion and enforce the canonical title.
+                if not check_product and not check_title and len(cells) >= 2:
+                    check_title = cells[0] == topics[m.group(1)]["product"]
                 if check_product and cells and cells[0] != topics[m.group(1)]["product"]:
                     errors.append(f"{p.relative_to(root)}:{index + 1}: {m.group(1)} product mismatch")
                 if check_title and len(cells) >= 2 and cells[1] != topics[m.group(1)]["title"]:
