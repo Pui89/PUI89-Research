@@ -42,6 +42,25 @@ Paired nearest-centroid minus Gaussian NB accuracy difference: **1.28 percentage
 
 Held-out scenario-group counts per seed were 43–60, above the current minimum of 20 for within-seed group bootstrap estimation.
 
+## GitHub Actions confirmation on the updated branch
+
+The updated H02 priority pipeline completed successfully on commit `4654d6919de95659d8bc3cb6a233b6694a59f484`:
+- Workflow run: [#53324342063](https://github.com/Pui89/PUI89-Research/actions/runs/53324342063)
+- Artifact ID: `18475308788`
+- Artifact ZIP SHA-256: `3a36ba87c74229e57174a8380f76d9a616c46360df391dc9e46690f9b80508e3`
+- 10/10 seeds completed; 3,600 records per seed; 36,000 total records.
+- All 31 files in the artifact SHA-256 manifest were re-hashed after download: zero mismatches.
+- Artifact ZIP integrity check: PASS.
+
+CI aggregate metrics (mean ± sample SD across ten seeds):
+- Nearest-centroid accuracy: **85.96% ± 1.38 pp**; 95% seed-level t interval **84.97–86.94%**.
+- Nearest-centroid macro-F1: **85.35% ± 1.46 pp**; 95% seed-level t interval **84.30–86.39%**.
+- Gaussian NB accuracy: **82.60% ± 1.13 pp**; 95% seed-level t interval **81.79–83.41%**.
+- Majority accuracy: **61.87% ± 1.63 pp**; 95% seed-level t interval **60.70–63.03%**.
+- Deterministic evidence-rule KNOWN coverage: **27.41% ± 0.66 pp**; 95% seed-level t interval **26.94–27.88%**.
+
+The H02 priority workflow completed with `PASS_SYNTHETIC_EXECUTION_ONLY`; the report still explicitly sets `scientific_gate=HOLD` and `journal_readiness=NOT_ESTABLISHED`. The CI workflow ran governance, compilation, configuration/dossier validation, statistical/split tests and the H02-only ten-seed pipeline. It did not establish independent physical validation or novelty.
+
 ## Interpretation boundary
 
 These metrics characterize recovery of simulator latent hazard state from synthetic sensor evidence under the current generator. They do not validate physical sensor characteristics, real-home hazard prevalence, independent hardware ground truth, real-world generalization, calibrated fail-safe behavior or a certified alarm.
@@ -62,7 +81,7 @@ Updated local tests:
 - `python -m compileall -q src research_tools tests`: **PASS**.
 - These are local execution results against the extracted release source tree; branch CI was not triggered after the branch updates.
 
-GitHub CI was not triggered after the branch updates, to conserve Actions usage. No merge, main-branch update, release publication or journal submission was performed.
+The H02 priority CI pipeline was triggered by the branch updates and completed successfully as documented above. No separate full 149-test local suite was run on GitHub Actions; the full suite result is from the local extracted source tree. No merge, main-branch update, release publication or journal submission was performed.
 
 ## Repository changes
 
