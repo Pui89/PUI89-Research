@@ -20,7 +20,7 @@ Counts below are raw whitespace-token counts from the current branch-head Markdo
 | S02 | 5,155 | 7 | 2 | Synthetic signal classification below majority in seven of ten seeds; source separation unproven | Major revision |
 | H01 | 4,337 | 6 | 3 | Synthetic occupancy utility; no privacy attack or real-home validation | Major revision |
 | H02 | 5,426 | REBUILD PENDING | 1 | 36,000-record synthetic run; latent-hazard target separated from deterministic evidence rule; 72.59% UNKNOWN; physical validation absent | Major revision; safety HOLD |
-| N01 | 4,407 | REBUILD PENDING | 1 | 6,000 correlated synthetic trajectories; sequence/frame baselines; one negative-control seed HOLD; no physical luggage validation | Major revision; scientific HOLD |
+| N01 | 4,466 | REBUILD PENDING | 1 | 6,000 correlated synthetic trajectories; sequence/frame baselines; one negative-control seed HOLD; no physical luggage validation | Major revision; scientific HOLD |
 | N02 | 4,172 | 7 | 3 | PROPOSED / DOCUMENTED ONLY; no implementation or experiment | Not ready for empirical review; novelty HOLD |
 | V01 | 3,485 | 6 | 3 | Synthetic scenario-state baseline below majority; no real camera validation | Major revision |
 | V02 | 3,756 | 6 | 3 | Synthetic eligibility baseline; no learned asynchronous fusion validation | Major revision; novelty HOLD |
