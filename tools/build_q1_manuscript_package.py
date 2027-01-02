@@ -248,7 +248,8 @@ def main():
     (OUT/"BUILD_REPORT.json").write_text(json.dumps({
         "built_at_utc":datetime.now(timezone.utc).isoformat(),
         "canonical_registry":str(REGISTRY.relative_to(ROOT)),
-        "topics":rows,\n        "page_limit_audit":{"maximum_pages":8,"papers_within_limit":sum(1 for r in rows if r["pdf_pages"]<=8),"papers_over_limit":sum(1 for r in rows if r["pdf_pages"]>8),"all_within_limit":all(r["pdf_pages"]<=8 for r in rows),"note":"Internal generic A4 PDF page count; not journal-template compliance."},
+        "topics":rows,
+        "page_limit_audit":{"maximum_pages":8,"papers_within_limit":sum(1 for r in rows if r["pdf_pages"]<=8),"papers_over_limit":sum(1 for r in rows if r["pdf_pages"]>8),"all_within_limit":all(r["pdf_pages"]<=8 for r in rows),"note":"Internal generic A4 PDF page count; not journal-template compliance."},
         "limitations":["Expanded manuscripts combine canonical Markdown with topic-specific technical appendices; this does not establish scientific validity or journal readiness.","Supplementary folders contain internal reviewer reports and technical appendices; they do not fabricate datasets or unverified physical results.","N02 remains proposed/documented only.","Literature verification is preliminary and references remain subject to full-text/source-level audit."],
         "canonical_ids":IDS,
         "source_bundle_counts":source_counts
