@@ -4,6 +4,11 @@ from leakage_audit import audit_rows
 
 
 class LeakageAuditTests(unittest.TestCase):
+    def test_empty_dataset_fails_closed(self):
+        report = audit_rows([])
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["errors"][0]["type"], "empty_dataset")
+
     def test_group_crossing_splits_is_leakage(self):
         rows = [
             {"sample_id": "a", "split": "train", "group_id": "tree-1"},
