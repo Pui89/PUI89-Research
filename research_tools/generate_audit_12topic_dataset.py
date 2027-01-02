@@ -197,7 +197,8 @@ def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, 
     if path.is_symlink() or not path.is_file() or path.resolve().parent != root:
         return topic, 0, [f"{topic}:file_missing_or_unsafe"]
     expected_hash = metadata.get("sha256_jsonl")
-    if not isinstance(expected_hash, str) or len(expected_hash) != 64:
+    if (not isinstance(expected_hash, str) or len(expected_hash) != 64
+        or any(character not in "0123456789abcdef" for character in expected_hash)):
         return topic, 0, [f"{topic}:invalid_manifest_hash"]
     payload = path.read_bytes()
     if hashlib.sha256(payload).hexdigest() != expected_hash:
@@ -208,7 +209,7 @@ def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, 
         return topic, 0, [f"{topic}:invalid_jsonl"]
     if not all(isinstance(row, dict) for row in rows):
         return topic, 0, [f"{topic}:invalid_record_shape"]
-    if len(rows) != metadata.get("record_count"):
+    if type(metadata.get("record_count")) is not int or len(rows) != metadata.get("record_count"):
         problems.append(f"{topic}:record_count_mismatch")
     structural = validate_topic_records(rows)
     semantic = validate_semantic_records(rows)
@@ -230,7 +231,91 @@ def _audit_topic_task(task: tuple[str, dict[str, Any], str]) -> tuple[str, int, 
         problems.append(f"{topic}:scenario_group_split_leakage")
     if set(split_counts) != {"train", "validation", "test"}:
         problems.append(f"{topic}:missing_or_invalid_split")
+    if metadata.get("split_record_counts") != dict(split_counts):
+        problems.append(f"{topic}:split_record_counts_mismatch")
+    actual_group_counts = {
+        split: sum(split in assignments for assignments in groups.values())
+        for split in ("train", "validation", "test")
+    }
+    if metadata.get("split_group_counts") != actual_group_counts:
+        problems.append(f"{topic}:split_group_counts_mismatch")
     return topic, len(rows), problems
+
+
+def validate_manifest_envelope(manifest: Any) -> list[str]:
+    """Validate portfolio-level manifest claims before trusting per-topic files."""
+    problems: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["manifest_not_object"]
+    if type(manifest.get("manifest_version")) is not int or manifest["manifest_version"] != 1:
+        problems.append("manifest_version_invalid")
+    if manifest.get("pipeline_version") != PIPELINE_VERSION:
+        problems.append("pipeline_version_mismatch")
+    if not isinstance(manifest.get("generator_version"), str) or not manifest["generator_version"].strip():
+        problems.append("generator_version_missing")
+    seed = manifest.get("seed")
+    if type(seed) is not int:
+        problems.append("seed_invalid")
+    count = manifest.get("records_per_topic")
+    if type(count) is not int or count < 120:
+        problems.append("records_per_topic_invalid")
+    topics = manifest.get("topics")
+    if not isinstance(topics, dict):
+        return problems + ["topics_not_object"]
+    if set(topics) != set(TOPIC_PRODUCTS):
+        problems.append("manifest_topic_registry_mismatch")
+    if type(manifest.get("topic_count")) is not int or manifest["topic_count"] != len(TOPIC_PRODUCTS):
+        problems.append("topic_count_mismatch")
+    expected_total = count * len(TOPIC_PRODUCTS) if type(count) is int else None
+    if type(manifest.get("total_records")) is not int or manifest["total_records"] != expected_total:
+        problems.append("total_record_count_mismatch")
+    policy = manifest.get("label_policy")
+    if not isinstance(policy, dict):
+        problems.append("label_policy_missing")
+    else:
+        for field in ("human_annotation", "manual_label_correction", "ai_pseudo_labels"):
+            if policy.get(field) is not False:
+                problems.append(f"label_policy_{field}_must_be_false")
+        if policy.get("unsupported_ground_truth") != "UNKNOWN":
+            problems.append("unsupported_ground_truth_policy_invalid")
+    if manifest.get("training_authorized") is not False:
+        problems.append("training_must_remain_unauthorized")
+    if manifest.get("physical_validation") != "NOT_PERFORMED":
+        problems.append("physical_validation_boundary_invalid")
+    if manifest.get("model_training") != "NOT_PERFORMED":
+        problems.append("model_training_boundary_invalid")
+    if not isinstance(manifest.get("evidence_boundary"), str) or not manifest["evidence_boundary"].strip():
+        problems.append("evidence_boundary_missing")
+    for topic, metadata in topics.items():
+        if not isinstance(metadata, dict):
+            problems.append(f"{topic}:metadata_not_object")
+            continue
+        if type(metadata.get("record_count")) is not int or metadata["record_count"] != count:
+            problems.append(f"{topic}:manifest_record_count_invalid")
+        if metadata.get("path") != f"{topic}.jsonl":
+            problems.append(f"{topic}:manifest_path_invalid")
+        digest = metadata.get("sha256_jsonl")
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            problems.append(f"{topic}:manifest_sha256_invalid")
+        for field in ("split_record_counts", "split_group_counts"):
+            counts = metadata.get(field)
+            if (not isinstance(counts, dict)
+                or set(counts) != {"train", "validation", "test"}
+                or any(type(value) is not int or value < 1 for value in counts.values())):
+                problems.append(f"{topic}:{field}_invalid")
+        for field in ("structural_audit", "semantic_audit"):
+            audit = metadata.get(field)
+            if not isinstance(audit, dict) or audit.get("status") != "PASS":
+                problems.append(f"{topic}:{field}_not_pass")
+            elif type(audit.get("records_checked")) is not int or audit["records_checked"] != count:
+                problems.append(f"{topic}:{field}_record_count_mismatch")
+        if metadata.get("training_authorized") is not False:
+            problems.append(f"{topic}:training_must_remain_unauthorized")
+        if metadata.get("physical_validation") != "NOT_PERFORMED":
+            problems.append(f"{topic}:physical_validation_boundary_invalid")
+        if metadata.get("model_training") != "NOT_PERFORMED":
+            problems.append(f"{topic}:model_training_boundary_invalid")
+    return problems
 
 
 def audit_existing(output_dir: Path, workers: int = 12) -> dict[str, Any]:
@@ -243,12 +328,10 @@ def audit_existing(output_dir: Path, workers: int = 12) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if not isinstance(manifest, dict):
         raise ValueError("manifest must be a JSON object")
+    problems = validate_manifest_envelope(manifest)
     topics = manifest.get("topics", {})
-    problems: list[str] = []
     if not isinstance(topics, dict):
         raise ValueError("manifest topics must be an object")
-    if set(topics) != set(TOPIC_PRODUCTS):
-        problems.append("manifest_topic_registry_mismatch")
     if any(not isinstance(metadata, dict) for metadata in topics.values()):
         raise ValueError("manifest topic metadata must be objects")
     tasks = [(topic, metadata, str(root)) for topic, metadata in topics.items()]
