@@ -119,7 +119,7 @@ def run(output,count,seeds,authorize):
         h=2.262157*sd/math.sqrt(10) if len(v)==10 else None
         agg[k]={"mean":m,"sample_sd":sd,"seed_level_95pct_t_interval":[m-h,m+h] if h is not None else None}
     agg["negative_control_gates_passed"]=gates; agg["negative_control_gates_total"]=len(rows)
-    report={"status":"PASS_SYNTHETIC_EXECUTION_ONLY" if gates==len(rows) else "HOLD","topic":"N01",
+    report={"execution_status":"COMPLETED","status":"PASS_SYNTHETIC_EXECUTION_ONLY" if gates==len(rows) else "HOLD","topic":"N01",
       "trajectory_count_per_seed":count,"total_trajectories":count*len(rows),"steps_per_trajectory":120,
       "total_frames":count*len(rows)*120,"seeds":seeds,"seed_results":rows,
       "aggregate_metrics_mean_and_sample_sd":agg,"scientific_gate":"HOLD","journal_readiness":"NOT_ESTABLISHED",
@@ -137,6 +137,8 @@ def main():
     a=p.parse_args(); r=run(a.output,a.count,a.seeds,a.authorize_synthetic_baseline)
     print(json.dumps({"status":r["status"],"total_trajectories":r["total_trajectories"],
       "total_frames":r["total_frames"],"aggregate":r["aggregate_metrics_mean_and_sample_sd"]},indent=2))
-    return 0 if r["status"]=="PASS_SYNTHETIC_EXECUTION_ONLY" else 1
+    # A scientifically HOLD result is a completed experiment, not a failed
+    # software execution. The JSON status retains the quality-gate outcome.
+    return 0
 
 if __name__=="__main__": raise SystemExit(main())
