@@ -178,7 +178,7 @@ def main():
         supp=OUT/"supplementary"/topic; supp.mkdir(parents=True)
         figure_dir=supp/"figures"; figure_dir.mkdir(parents=True)
         figure_sources=[]
-        for image_src in re.findall(r"!\\[[^\\]]*\\]\\(([^)]+)\\)", text):
+        for image_src in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text):
             source,_=resolve_figure(image_src,topic)
             if source not in figure_sources: figure_sources.append(source)
         for source in figure_sources: shutil.copy2(source,figure_dir/source.name)
