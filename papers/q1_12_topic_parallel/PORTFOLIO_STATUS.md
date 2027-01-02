@@ -20,6 +20,8 @@
 
 See [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md). Three vector figures were added: all-topic baseline vs majority, C02 group-bootstrap coverage, and H02 KNOWN/UNKNOWN plus conditional diagnostic metrics.
 
+An independent local re-audit on 3 January 2027 re-hashed all **173/173** files in artifact `18426905374` (ZIP SHA-256 `0bc4ce660fb78fc259ca37fc1043eff4661861289b2cd726c28e986982208464`) and re-read all **120 JSONL datasets / 144,000 records**: zero duplicate record IDs and zero scenario groups crossing splits. This verifies artifact integrity and split isolation only; it does not change the All-12 scientific gate (HOLD). See [Portfolio Independent Artifact Re-audit](evidence/PORTFOLIO_INDEPENDENT_ARTIFACT_REAUDIT_20270103.md).
+
 ### H02 dedicated priority run
 
 - Latest H02-only workflow [#53334243366](https://github.com/Pui89/PUI89-Research/actions/runs/53334243366); 10 seeds × 3,600 records = **36,000 H02 synthetic records**.
