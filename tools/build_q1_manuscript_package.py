@@ -37,7 +37,7 @@ def html_blocks(text):
 
 def resolve_figure(src, topic):
     rel = Path(src)
-    candidates = [PAPER_DIR / rel] if not rel.is_absolute() else [rel]
+    candidates = [PAPER_DIR / rel, PAPER_DIR / "supplementary" / rel] if not rel.is_absolute() else [rel]
     candidates.append(ROOT / rel)
     source = next((p for p in candidates if p.exists()), None)
     if source is None: raise SystemExit(f"Referenced figure missing for {topic}: {src}")
