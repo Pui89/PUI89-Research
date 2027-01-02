@@ -14,6 +14,15 @@ class ThermalSimulatorTests(unittest.TestCase):
     def test_airflow_blockage_increases_peak_temperature(self):
         h=simulate(self.scenario()); f=simulate(self.scenario('airflow_blockage',fault_severity=0.5))
         self.assertGreater(f['peak_hot_temp_c'],h['peak_hot_temp_c'])
+    def test_nominal_model_residual_detects_fan_degradation(self):
+        h=simulate(self.scenario()); f=simulate(self.scenario('fan_degradation',fault_severity=0.5))
+        self.assertLess(h['mean_abs_nominal_model_residual_c'],1e-12)
+        self.assertGreater(f['mean_abs_nominal_model_residual_c'],0.1)
+        self.assertFalse(f['residual_uses_hidden_ground_truth'])
+    def test_nominal_model_residual_detects_airflow_blockage(self):
+        h=simulate(self.scenario()); f=simulate(self.scenario('airflow_blockage',fault_severity=0.5))
+        self.assertLess(h['mean_abs_nominal_model_residual_c'],1e-12)
+        self.assertGreater(f['mean_abs_nominal_model_residual_c'],0.1)
     def test_stale_sensor_is_unknown(self):
         r=simulate(self.scenario('stale_sensor',stale_after_s=400))
         self.assertFalse(r['known']); self.assertLess(r['mean_sensor_valid_fraction'],1.0)
