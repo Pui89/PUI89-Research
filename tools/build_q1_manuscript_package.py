@@ -28,7 +28,7 @@ ADDENDA = ROOT / "tools" / "q1_manuscript_addenda_20270102.json"
 
 def xml_safe(text):
     # WordprocessingML is XML 1.0; remove forbidden control/surrogate code points.
-    return "".join(ch for ch in text if ch in "\\t\\n\\r" or (ord(ch) >= 0x20 and not (0xD800 <= ord(ch) <= 0xDFFF) and ord(ch) not in (0xFFFE,0xFFFF)))
+    return "".join(ch for ch in text if ch in "\t\n\r" or (ord(ch) >= 0x20 and not (0xD800 <= ord(ch) <= 0xDFFF) and ord(ch) not in (0xFFFE,0xFFFF)))
 
 def html_blocks(text):
     text = xml_safe(text)
@@ -170,6 +170,8 @@ def main():
         source_text=src.read_text(encoding="utf-8")
         if not source_text.lstrip().startswith("#"): raise SystemExit(f"Missing title {topic}")
         text=xml_safe(source_text.rstrip()+"\n\n"+addenda[topic].strip()+"\n")
+        blocks=html_blocks(text)
+        if len(blocks)<20: raise SystemExit(f"Markdown structure collapsed for {topic}: only {len(blocks)} blocks")
         count=words(text)
         if count<1000: raise SystemExit(f"Unexpectedly short manuscript {topic}: {count}")
         (OUT/f"{topic}.md").write_text(text,encoding="utf-8")
@@ -211,9 +213,15 @@ def main():
         "Evidence and generator sources remain at their original repository paths; this release does not claim to duplicate unavailable binary datasets.\n",
         encoding="utf-8")
     for topic in IDS:
-        Document(OUT/f"{topic}.docx")
+        doc_check=Document(OUT/f"{topic}.docx")
+        expected_images=len(re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text))
+        if len(doc_check.paragraphs)<20: raise SystemExit(f"DOCX structure collapsed: {topic}")
+        if len(doc_check.inline_shapes)!=expected_images: raise SystemExit(f"DOCX figure count mismatch for {topic}: {len(doc_check.inline_shapes)} != {expected_images}")
         if (OUT/f"{topic}.pdf").stat().st_size<1000: raise SystemExit(f"PDF too small: {topic}")
-        if len(PdfReader(str(OUT/f"{topic}.pdf")).pages)<1: raise SystemExit(f"Unreadable PDF: {topic}")
+        pdf_check=PdfReader(str(OUT/f"{topic}.pdf"))
+        if len(pdf_check.pages)<2: raise SystemExit(f"Unreadable/empty PDF: {topic}")
+        extracted=" ".join(page.extract_text() or "" for page in pdf_check.pages)
+        if len(extracted)<1000: raise SystemExit(f"PDF text extraction too short: {topic}")
     manifest=[]
     for p in sorted(OUT.rglob("*")):
         if p.is_file(): manifest.append(f"{digest(p)}  {p.relative_to(OUT).as_posix()}")
