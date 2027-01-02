@@ -185,3 +185,7 @@ This addendum extends, and does not overwrite, the 2027-01-02 baseline report. I
 - These are **generator-aligned reference heuristics** that deliberately reuse the exact thresholds defining simulator ground truth. Their high conditional scores expose target reconstructibility; they are not independent novel methods, image-perception results, calibrated physical uncertainty or evidence of real robot/vehicle/scooter performance.
 - The run used structured scalar/geometry measurements, not RGB imagery. The existing schematic 2D visual renderer is not a calibrated perspective scene renderer and was not represented as an image-based benchmark.
 - Evidence and limitations are recorded in `evidence/S01_V01_M01_PHYSICS_RULE_DIAGNOSTIC_20270103.md`. S01, V01 and M01 remain **C — SCIENTIFIC HOLD** until independent ground-truth mechanisms, actual perspective image benchmarks, robustness, calibration and physical reference validation are implemented.
+
+## E. Expanded local test run
+
+The full pytest suite in the local packaged source snapshot completed with **157 passed, 14 warnings, and 3 subtests passed in 21.60 seconds**. This was a local run, not GitHub Actions. The N01/H02/S01/V01/M01 source modules used for the new experiments were individually checked against current-branch Git blob SHAs; this does not assert that every file in the packaged snapshot is byte-identical to the branch.
