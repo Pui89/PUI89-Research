@@ -55,7 +55,22 @@ def _features(row):
 
 def _label(row, topic):
     gt = row.get("ground_truth", {})
-    if not isinstance(gt, dict) or gt.get("status") != "KNOWN":
+    if not isinstance(gt, dict):
+        return None
+    # H02's previous supervised target was gt.value (KNOWN/UNKNOWN evidence
+    # state), which is deterministically derived from the same observed flags
+    # supplied as inputs. That makes a 100% classifier score a rule-recovery
+    # result, not hazard-detection evidence. Use simulator latent hazard truth
+    # as evaluation/training ground truth for the separate hazard-prediction
+    # task; it is nested under ground_truth.evaluation_reference and never in
+    # inputs, so _features() cannot expose it to the model.
+    if topic == "H02":
+        evaluation = gt.get("evaluation_reference", {})
+        latent = evaluation.get("latent_hazard_present") if isinstance(evaluation, dict) else None
+        if isinstance(latent, bool):
+            return "hazard_present" if latent else "no_hazard"
+        return None
+    if gt.get("status") != "KNOWN":
         return None
     value = gt.get("value")
     if topic == "S02":
@@ -1065,6 +1080,8 @@ def _score_topic(rows, topic):
         raise ValueError(f"{topic}: sequence-group split leakage")
     known = [(row, _label(row, topic)) for row in rows]
     unknown_count = sum(label is None for _, label in known)
+    evidence_unknown_count = sum(row.get("ground_truth", {}).get("status") == "UNKNOWN" for row in rows)
+    evidence_known_count = len(rows) - evidence_unknown_count
     train = [(row, label) for row, label in known if row.get("split") == "train" and label is not None]
     validation = [(row, label) for row, label in known if row.get("split") == "validation" and label is not None]
     test = [(row, label) for row, label in known if row.get("split") == "test" and label is not None]
@@ -1188,7 +1205,8 @@ def _score_topic(rows, topic):
     raw_feature_keys = set().union(*(_flatten(row.get("inputs", {})).keys() for row in rows))
     return {
         "status": "COMPLETED_SYNTHETIC_CLASSICAL_BASELINE_ONLY",
-        "target_field": ("robot_anomaly_presence_derived_from_deterministic_source_classes" if topic == "S02" else (TARGET_FIELDS[topic] or "ground_truth.value")),
+        "target_field": ("ground_truth.evaluation_reference.latent_hazard_present" if topic == "H02" else ("robot_anomaly_presence_derived_from_deterministic_source_classes" if topic == "S02" else (TARGET_FIELDS[topic] or "ground_truth.value"))),
+        "target_interpretation": ("latent hazard presence; simulator-only independent outcome label, not the deterministic evidence-state label" if topic == "H02" else "topic-specific synthetic target"),
         "algorithm": "standardized_nearest_centroid",
         "classical_baseline_comparison": {
             "nearest_centroid": {"accuracy": round(correct / len(test), 6),
@@ -1205,6 +1223,10 @@ def _score_topic(rows, topic):
         "train_known_records": len(train), "test_known_records": len(test),
         "unknown_records_all_splits": unknown_count,
         "test_label_coverage": round(len(test) / max(1, sum(r.get("split") == "test" for r in rows)), 6),
+        "evidence_state_known_records_all_splits": evidence_known_count if topic == "H02" else None,
+        "evidence_state_unknown_records_all_splits": evidence_unknown_count if topic == "H02" else None,
+        "evidence_state_known_coverage_all_splits": round(evidence_known_count / len(rows), 6) if topic == "H02" and rows else None,
+        "test_evidence_state_known_coverage": round(sum(r.get("split") == "test" and r.get("ground_truth", {}).get("status") == "KNOWN" for r in rows) / max(1, sum(r.get("split") == "test" for r in rows)), 6) if topic == "H02" else None,
         "feature_count": len(columns),
         "excluded_leakage_features": sorted(key for key in raw_feature_keys
             if any(token in key.lower() for token in FORBIDDEN_FEATURE_TOKENS)),
