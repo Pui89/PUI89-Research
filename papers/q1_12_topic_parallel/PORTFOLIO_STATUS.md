@@ -100,7 +100,7 @@ Level 1 means substantive manuscript structure and academic content exist; it do
 - M01, S01 and V01 are below their majority-class references in all ten seeds.
 - S02 is below its majority reference in seven of ten seeds.
 - H02's conditional accuracy cannot be reported without its 72.59% UNKNOWN burden.
-- N01's current event-conditioned records do not demonstrate temporal reconstruction.
+- N01 has a separate ten-seed temporal trajectory benchmark; it demonstrates synthetic sequence/frame reconstruction but remains HOLD because one of ten negative-control gates failed and generator-independence, payload/orientation coupling, asynchronous clocks and sensor-fault tests remain incomplete.
 - N02 outputs from the All-12 artifact are not admissible under the current canonical scope.
 - The 60 cross-product entries are screening records, not executed transfer experiments.
 
