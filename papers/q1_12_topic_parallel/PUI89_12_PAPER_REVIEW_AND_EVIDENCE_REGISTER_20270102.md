@@ -2,7 +2,7 @@
 
 **Revision:** 2027-01-02 reviewer refinement pass  
 **Canonical source:** `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`  
-**Branch:** `gpt/q1-first-H02-N01-full-execution-20270102`  
+**Branch:** `gpt/canonical12-synthetic-visual-evidence-20270102`  
 **Evidence status:** development manuscripts; not submission-ready; no Q1 acceptance or independent scientific validation implied.
 
 ## Scope-control decision
@@ -73,3 +73,11 @@ Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md
 
 ## Next admissible work
 Prioritize correcting task/evidence mismatch; improve or explicitly narrow weak predictive claims; complete systematic literature and patent searches; build independent ground-truth protocols; and only then prepare journal-specific DOCX/PDF versions. Do not pad word counts. Preserve the canonical 12 IDs and evidence-state progression.
+
+## Synthetic visual completion update — 2027-01-02
+
+A topic-specific editable SVG schematic has now been added to the Figures section of each of the 12 canonical manuscripts. Each is explicitly captioned as a synthetic schematic and not empirical data, a dataset sample, a measured observation or model-performance evidence. The complete mapping and evidence boundary are documented in `evidence/PUI89_SYNTHETIC_VISUAL_ASSET_REGISTER_20270102.md`.
+
+The repeated portfolio-wide generic experimental-design and simulator/ground-truth illustrations were removed from the main-paper figure sequence where redundant; topic-specific architecture and results figures were retained. The rebuilt internal PDF page counts are: C01 8, C02 8, S01 6, S02 8, H01 6, H02 7, N01 6, N02 6, V01 5, V02 6, M01 6, M02 6. All 12 remain within the internal eight-page ceiling. These are generic A4 render counts, not journal-template compliance.
+
+**Important:** The new panels improve visual explanation only. They do not resolve the scientific blockers in this register, do not convert proposed work into experiments, and do not establish Q1 submission readiness. All prior evidence caveats remain in force.
