@@ -108,11 +108,21 @@ def _build_topic_task(task: tuple[str, int, int]) -> tuple[str, bytes, dict[str,
 def generate_all(
     output_dir: Path, count: int, seed: int, workers: int = 12
 ) -> dict[str, Any]:
-    if count < 120:
-        raise ValueError("count must be >=120 to support meaningful grouped splits")
-    if workers < 1 or workers > len(TOPIC_PRODUCTS):
-        raise ValueError(f"workers must be between 1 and {len(TOPIC_PRODUCTS)}")
-    output_dir.mkdir(parents=True, exist_ok=True)
+    if type(count) is not int or count < 120:
+        raise ValueError("count must be an integer >=120 to support meaningful grouped splits")
+    if type(seed) is not int:
+        raise ValueError("seed must be an integer")
+    if type(workers) is not int or workers < 1 or workers > len(TOPIC_PRODUCTS):
+        raise ValueError(f"workers must be an integer between 1 and {len(TOPIC_PRODUCTS)}")
+    if output_dir.exists():
+        if not output_dir.is_dir():
+            raise NotADirectoryError(f"output path is not a directory: {output_dir}")
+        if any(output_dir.iterdir()):
+            raise FileExistsError(
+                f"output directory is not empty: {output_dir}; use a new run directory"
+            )
+    else:
+        output_dir.mkdir(parents=True, exist_ok=False)
     tasks = [
         (topic, count, seed + index * 100_003)
         for index, topic in enumerate(TOPIC_PRODUCTS)
