@@ -1,0 +1,123 @@
+# PUI89 Master Execution Registry — 2 January 2027
+
+**Registry ID:** PUI89-MER-20270102  
+**Revision:** 0.1 — verified baseline snapshot  
+**Authority:** Founder — PUI89  
+**Portfolio:** Five flagship products + canonical 12-topic research portfolio  
+**Control status:** ACTIVE EXECUTION REGISTER — NOT A RELEASE OR COMPLETION CERTIFICATE
+
+> This registry is the cross-portfolio execution control plane. Product-specific specifications, the AI HOME function master, and the canonical research registry remain authoritative for their respective requirements. This file does not supersede them. A state changes only when its evidence is added and independently checked.
+
+## 1. Evidence and state rules
+
+Every task uses exactly one current state:
+
+- **PASS** — implementation and acceptance test actually passed with traceable evidence.
+- **CLOSED** — task is complete and closure evidence is recorded; not necessarily a product release.
+- **EXTERNAL DEPENDENCY** — requires a supplier, laboratory, authority, physical prototype, rights-holder, journal or other external party.
+- **FOUNDER ACTION REQUIRED** — requires an explicit Founder decision, approval or source material only the Founder can authorize.
+- **BLOCKED** — authorized internal work remains blocked by missing source, tool access, dependency, or unresolved technical input.
+
+Do not infer PASS from a document existing, a workflow being defined, a test file existing, a synthetic smoke test, or a third-party result. Synthetic results are not physical evidence. Do not mark EVT, DVT, PVT, certification, manufacturing release, journal acceptance, or product readiness without the corresponding evidence.
+
+## 2. Verified repository baseline
+
+| Workstream | Repository / controlled ref | Snapshot |
+|---|---|---|
+| AI HOME | [AI-Home-Safety-Robot](https://github.com/Pui89/AI-Home-Safety-Robot/tree/engineering/ai-home-master-execution-20270102) | Branch `engineering/ai-home-master-execution-20270102`, HEAD `3908534d4a15c0410d8dc587d2bf7f7810c751cf` |
+| NOMAD | [AI-Mobile-Assistant-Robot](https://github.com/Pui89/AI-Mobile-Assistant-Robot) | `main` HEAD `8f7a1892665fc48097c0ae9b21d283fcc2ea3204` |
+| Sentinel | [PUI89-All-Terrain-Inspection-Robot](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot) | `main` HEAD `7d2b4f5f74870f8d13fc13f766d836aed8cbfdf7` |
+| Global SUV | [PUI89-AI-Global-SUV](https://github.com/Pui89/PUI89-AI-Global-SUV) | `main` HEAD `787a8494176ac90f39b33ada9a9441d38282e93f` |
+| Scooter | [AI-Step-Through-Scooter](https://github.com/Pui89/AI-Step-Through-Scooter) | `main` HEAD `69805c65485312631421c953c4083265ccae0df3` |
+| Research | [PUI89-Research](https://github.com/Pui89/PUI89-Research) | `main` HEAD `eea453544e828f90f5f1ff255e0811da2e31003b` |
+| Coconut (separate DOA-related project) | [Coconut-Harvest-AI](https://github.com/Pui89/Coconut-Harvest-AI) | Separate from the five flagship factory-led products; no product-scope merge is authorized. |
+
+## 3. Five flagship product execution status
+
+| Product | Verified repository evidence | Current state | Principal blockers / closure evidence |
+|---|---|---|---|
+| **AI HOME — AIH-X1-001** | [95-function coverage register](https://github.com/Pui89/AI-Home-Safety-Robot/blob/engineering/ai-home-master-execution-20270102/engineering/one-person-build/AI_HOME_MASTER_95_FUNCTION_COVERAGE_REGISTER.csv); [13-gate matrix](https://github.com/Pui89/AI-Home-Safety-Robot/blob/engineering/ai-home-master-execution-20270102/engineering/one-person-build/AI_HOME_INTEGRATED_RELEASE_GATE_MATRIX.csv); [BOM](https://github.com/Pui89/AI-Home-Safety-Robot/blob/engineering/ai-home-master-execution-20270102/engineering/one-person-build/MASTER_BOM.csv) | **BLOCKED** | Exact 135-function reconciliation is not possible until Legacy 40 is recovered. All 95 New rows are unique, but all 95 are `NOT_VERIFIED`, all 95 tests are `NOT_RUN`, with zero test-procedure references and zero evidence references. No function is verified implemented. Gate states: G01/G02 `PARTIAL_REFERENCE_ONLY`; G03/G12 `NOT_RUN`; G04/G05/G06/G07/G13 `HOLD`; G08 `PARTIAL_PUBLIC_CANDIDATE_ONLY`; G09/G11 `PARTIAL_REQUIREMENTS_ONLY`; G10 `PARTIAL_PLAN_ONLY`. No gate is PASS. Architecture A remains the development candidate: two powered fixed wheels + two passive casters; Architecture B remains comparison/backup. Four wheel positions remain mandatory. Native master assembly, exact component inputs, approved BOM/COO, clearance, electrical safety and physical EVT evidence remain open. |
+| **NOMAD** | [CAD input closure register](https://github.com/Pui89/AI-Mobile-Assistant-Robot/blob/main/cad/production-input-closure/CAD_INPUT_CLOSURE_REGISTER.csv); [README](https://github.com/Pui89/AI-Mobile-Assistant-Robot/blob/main/README.md) | **BLOCKED** | 9/9 CAD input rows are `HOLD`. Product README explicitly says gate evidence and physical implementation are not yet verified. Exact dimensions, four-wheel drive/steering interfaces, motor/brake, battery/BMS, compute/sensor, enclosure, wiring and manufacturing inputs need controlled evidence. |
+| **Sentinel** | [CAD input closure register](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot/blob/main/cad/production-input-closure/CAD_INPUT_CLOSURE_REGISTER.csv); [README](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot/blob/main/README.md) | **BLOCKED** | 9/9 CAD input rows are `HOLD`. README says requirements are documented, but no physical robot, validated gait, sensor suite, terrain traversal or field validation is established. Mission envelope, joint/actuator data, mass/CG, contact model, power, sensors, E-stop and materials remain open. |
+| **Global SUV** | [CAD input closure register](https://github.com/Pui89/PUI89-AI-Global-SUV/blob/main/cad/production-input-closure/CAD_INPUT_CLOSURE_REGISTER.csv); [master design specification](https://github.com/Pui89/PUI89-AI-Global-SUV/blob/main/docs/MASTER_ENGINEERING_SPEC_V2.md) | **BLOCKED** | 8/8 CAD input rows are `HOLD`. Vehicle make/model/trim and permitted interfaces, compute/sensor exact models, isolated power, harness, driver interface, cybersecurity and environmental qualification require evidence. No road/wading/vehicle validation is claimed. |
+| **Scooter** | [CAD input closure register](https://github.com/Pui89/AI-Step-Through-Scooter/blob/main/cad/production-input-closure/CAD_INPUT_CLOSURE_REGISTER.csv); [README](https://github.com/Pui89/AI-Step-Through-Scooter/blob/main/README.md) | **BLOCKED** | 9/9 CAD input rows are `HOLD`. Vehicle category/markets, frame geometry, engine/transmission, mild-hybrid assist, battery/BMS, braking/stability, fuel/thermal safety, materials and road validation require controlled evidence. No roadworthiness or flood capability is claimed. |
+
+## 4. AI HOME — exact 135-function scope
+
+**Scope invariant:** 95 New + 40 Legacy = 135 unique functions.
+
+- The current development branch contains the authoritative MFR-001 through MFR-095 New-function register and a matching 95-row coverage CSV.
+- Static CSV audit: 95 data rows; 95 unique IDs; 95 `NOT_VERIFIED`; 95 `NOT_RUN`; 0 non-empty test-procedure references; 0 non-empty evidence references.
+- The Legacy 40 register has not been located in the inspected AI HOME branch tree, GitHub code-search results, or Library search results. A saved execution prompt confirms the 95+40 scope but is not the 40-function source register.
+- Existing blocker: [Issue #210 — recover and reconcile authoritative Legacy 40](https://github.com/Pui89/AI-Home-Safety-Robot/issues/210) remains OPEN.
+- Do not create placeholder Legacy IDs or invent function names, acceptance criteria, or tests. Preserve all 95 MFR source fields.
+- Closure requires original source/provenance for all 40, then a one-to-one 135-row register and evidence-linked implementation/test status for every row.
+
+**Current state:** **BLOCKED** — exact 135 scope cannot be certified until Legacy 40 source recovery is complete.
+
+## 5. Research — canonical 12 topics
+
+The controlling source is [PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md](https://github.com/Pui89/PUI89-Research/blob/main/docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md). The IDs and titles below are copied from that registry; no legacy paper title supersedes it.
+
+| ID | Canonical working title | Product owner in canonical registry | Current execution state |
+|---|---|---|---|
+| C01 | Automatic Coconut Appearance-Group Classification under Visual Variations | Coconut Harvest AI | **BLOCKED** — working draft exists; canonical experiment not verified |
+| C02 | Occlusion-Aware 3D Coconut Localization and Geometric Reconstruction | Coconut Harvest AI | **BLOCKED** — working draft exists; canonical experiment not verified |
+| S01 | Robot-Conditioned Terrain Traversability Assessment with Uncertainty Estimation | Sentinel | **BLOCKED** — working draft exists; simulator, dataset and experiment not verified |
+| S02 | Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies | Sentinel | **BLOCKED** — canonical experiment not verified |
+| H01 | Privacy-Preserving Identity-Free Occupancy Estimation | AI HOME | **BLOCKED** — canonical experiment not verified |
+| H02 | Sensor-Fault-Aware Multimodal Home Hazard Detection and Evidence Assessment | AI HOME | **BLOCKED** — canonical experiment not verified |
+| N01 | Luggage Handling-Event Reconstruction from Multimodal Sensor Data | AI NOMAD | **BLOCKED** — canonical experiment not verified; patent-overlap review remains HOLD |
+| N02 | Thermal-Model Residual-Based Detection of Cooling Degradation and Energy-Aware Control in Mobile Edge-AI Luggage | AI NOMAD | **BLOCKED** — canonical experiment not verified; novelty remains HOLD |
+| V01 | Vehicle-Centric Road and Water-Hazard Perception under Adverse Conditions | Global SUV | **BLOCKED** — canonical experiment not verified |
+| V02 | Asynchronous Multimodal Vehicle Risk Estimation with Fault-Aware Abstention | Global SUV | **BLOCKED** — canonical experiment not verified |
+| M01 | Rider-View Floodwater Depth Estimation and Two-Wheel Mobility Hazard Assessment | Step-Through Scooter | **BLOCKED** — canonical experiment not verified |
+| M02 | Physics-Guided Two-Wheel Stability Anomaly Detection under Sensor Faults | Step-Through Scooter | **BLOCKED** — canonical experiment not verified |
+
+### Research evidence and controls
+
+- The repository contains the canonical 12-topic registry, 12 experiment YAML specifications, research dossiers, generator/baseline tools, a leakage audit, a five-seed orchestrator and an all-12 GitHub workflow.
+- The workflow is configured to validate configurations/dossiers, run selected unit-test groups, and generate five-seed synthetic evidence. The workflow definition is not proof that it has run or passed. No new workflow was dispatched for this audit.
+- The repository contains three visible full-paper working drafts: C01, C02 and S01. Each explicitly says it is a working draft and that canonical experiments are not verified. No paper is certified submission-ready.
+- A 2 January 2027 Library review package reports 11 REVIEW DRAFT and 1 HOLD, and explicitly says no paper is READY FOR JOURNAL SUBMISSION. Its older `MASTER_STATUS_REGISTER.csv` and `MASTER_TABLE_OF_CONTENTS.pdf` use an obsolete N02 title (“Human-Aware Navigation for a Mobile Luggage Platform”). The current canonical registry, N02 YAML, N02 dossier and N02 manuscript use the thermal-model residual title. Refresh those Library review artifacts from the canonical registry before circulation; do not alter the canonical title to match the obsolete copy.
+- Archived legacy synthetic metrics must not be relabelled as canonical results. All 12 canonical experiments remain NOT YET EVALUATED until the current generator, GT, group-disjoint split, leakage audit, SHA-256, baselines, five seeds, ablations, robustness and statistical analysis are actually run and verified.
+- Preserve PSP-C03 and all three Founder-designated promotion research projects. They are protected workstreams, not disposable legacy files.
+- Coconut Harvest AI remains a separate DOA-related project and is not one of the five flagship factory-led products.
+
+## 6. Cross-portfolio priority and dependency register
+
+| ID | Priority | Work item | State | Closure evidence / next executable action |
+|---|---|---|---|---|
+| P0-01 | P0 | Recover authoritative AI HOME Legacy 40 | **BLOCKED** | Search repository history, original approved source files and dated backups; record provenance for each of 40. Issue #210 tracks this. If source material exists only outside accessible repositories/Library, Founder must supply or identify that original source. |
+| P0-02 | P0 | Preserve and verify MFR-001…095 | **BLOCKED** | Existing 95-row CSV is structurally present; add no PASS until actual implementation, test procedure and evidence exist for each function. |
+| P0-03 | P0 | AI HOME drive, E-stop, restart interlock, camera shutter and hardware capture inhibit | **EXTERNAL DEPENDENCY** | Requires approved circuit/mechanical designs, exact parts, independent design review and controlled physical fault-injection tests. |
+| P0-04 | P0 | Five product CAD/component input closure | **EXTERNAL DEPENDENCY** | Obtain approved manufacturer datasheets, exact MPNs, controlled CAD, materials, mass, interfaces, COO, manufacturing site, ownership/control and sub-tier provenance. ZCOR-6 applies; unresolved origin/control remains HOLD or exclude. |
+| P0-05 | P0 | Dataset rights and provenance | **EXTERNAL DEPENDENCY** | Rights-holder/source evidence, licence scope for commercial AI training, privacy review, source manifest and SHA-256 before ingestion/training. |
+| P1-01 | P1 | Local software/config/test execution across repositories | **BLOCKED** | Current connector session provides repository read/write operations but no checked-out local workspace or command runner. Do not claim tests were run. Use an authorized local CPU environment when available; avoid unnecessary Actions due the previously exhausted quota. |
+| P1-02 | P1 | Canonical 12-topic synthetic experiments | **BLOCKED** | Execute existing config validator, generator contracts, deterministic Auto-GT, group-disjoint leakage checks, SHA-256, five seeds, baselines, ablations, robustness and statistics; archive exact commands, environment, logs and hashes. |
+| P1-03 | P1 | Full manuscripts and journal fit | **BLOCKED** | Align every title to canonical registry; complete real literature/prior-art review; select target journals and verify current scope, page/word limits, quartile, fees and author rules; write results only from verified experiments. |
+| P2-01 | P2 | Physical EVT/DVT/PVT and safety verification | **EXTERNAL DEPENDENCY** | Requires authorized prototypes, calibrated fixtures, competent test personnel, approved procedures, actual logs and defect closure. No physical test can be simulated by this registry. |
+| P2-02 | P2 | Nine-market compliance preparation | **EXTERNAL DEPENDENCY** | Prepare evidence-backed market assessments for EU, US, UK, Canada, Australia, Japan, South Korea, Singapore and Thailand; confirm applicable standards, test labs, radio/battery/product rules and country-specific approvals. No certification is claimed. |
+| P2-03 | P2 | Manufacturing Release and supplier qualification | **EXTERNAL DEPENDENCY** | Factory capability audit, approved drawings/CAD/BOM, supplier quality controls, inspection plans, process validation, traceability and signed release approvals. No RFQ, purchase, supplier contact or fabrication is authorized by this registry. |
+| P3-01 | P3 | Single consolidated release package | **BLOCKED** | Assemble only after internal and external gates close; validate manifests, file hashes, editable CAD, drawings, BOM, software, test reports, research outputs and change history. Do not call an interim snapshot the final package. |
+
+## 7. Execution performed for this snapshot
+
+1. Read the current AI HOME branch and the five product/research repository trees and key registers.
+2. Parsed the AI HOME 95-function coverage CSV: 95 rows, 95 unique IDs, 95 NOT_VERIFIED, 95 NOT_RUN, no test-procedure refs, no evidence refs.
+3. Read all five product CAD input/release-gate registers: NOMAD 9/9 HOLD; Sentinel 9/9 HOLD; SUV 8/8 HOLD; Scooter 9/9 HOLD; AI HOME 13 release gates with no PASS.
+4. Checked the canonical 12-topic registry, N02 configuration/dossier/manuscript alignment, current research tooling and workflow definition.
+5. Confirmed that Issue #210 is still OPEN.
+6. Did not dispatch GitHub Actions, merge branches, delete files, contact suppliers, spend money, purchase parts, initiate fabrication or claim physical verification.
+
+**Execution limitation:** This is a source/repository audit and control-register update. It is not a local code/test run, CAD build, physical test, external compliance review or final engineering release. Test execution remains NOT RUN unless supported by a separate result artifact.
+
+## 8. Change control
+
+- This registry is maintained on branch `execution/master-registry-20270102`; it has not been merged to `main`.
+- Append evidence-backed updates; preserve the prior state and reference the commit containing each change.
+- Do not delete legacy research or Coconut publication artifacts except the two exact items explicitly authorized by the Founder, after their identities are unambiguously established and the preserved C03/promotion workstreams are verified.
+- Do not modify a product requirement, canonical topic ID/title, safety boundary, supplier status or release gate without the relevant source evidence and required approval.
+
+**North Star:** Globally Trusted Industrial AI & Physical Intelligence Platform Company.  
+**Build. Prove. Deliver.**
