@@ -64,3 +64,9 @@ def test_structural_validator_rejects_missing_manual_label_correction():
     report = validate_topic_records([row])
     assert report["status"] == "FAIL"
     assert any("label_policy_violation" in error for error in report["errors"])
+
+
+def test_preflight_target_registry_matches_semantic_registry():
+    from research_tools.preflight_synthetic_baseline import EXPECTED_TARGETS as PREFLIGHT_TARGETS
+    from pui89_core.synthetic_semantics import EXPECTED_TARGETS as SEMANTIC_TARGETS
+    assert PREFLIGHT_TARGETS == SEMANTIC_TARGETS
