@@ -1,5 +1,6 @@
 import unittest
 from research_tools.audit_h02_evidence_outcomes import audit_rows, COVERAGE, FAMILIES
+from research_tools.integrated_synthetic_baseline import _label, _features
 
 def make(latent, status, value, mode_by_sensor=None, estimate_by_sensor=None, conflict=False):
     modes = mode_by_sensor or {n:"none" for n in COVERAGE}
@@ -49,5 +50,16 @@ class H02EvidenceAuditTests(unittest.TestCase):
         row=make(True,"KNOWN","hazard_supported")
         row["inputs"]["sensor_fault_truth"]={n:False for n in COVERAGE}
         with self.assertRaises(ValueError): audit_rows([row],7)
+
+    def test_supervised_hazard_target_uses_latent_truth_even_when_evidence_unknown(self):
+        row=make(True,"UNKNOWN",None)
+        self.assertEqual(_label(row,"H02"),"hazard_present")
+        row=make(False,"UNKNOWN",None)
+        self.assertEqual(_label(row,"H02"),"no_hazard")
+
+    def test_latent_hazard_ground_truth_is_not_in_model_feature_vector(self):
+        row=make(True,"UNKNOWN",None)
+        features=_features(row)
+        self.assertFalse(any("latent_hazard" in key or "evaluation_reference" in key for key in features))
 
 if __name__=="__main__": unittest.main()
