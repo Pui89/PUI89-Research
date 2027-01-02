@@ -206,7 +206,7 @@ def main():
         if not src.exists(): raise SystemExit(f"Missing canonical manuscript {topic}")
         source_text=src.read_text(encoding="utf-8")
         if not source_text.lstrip().startswith("#"): raise SystemExit(f"Missing title {topic}")
-        text=xml_safe(source_text.rstrip()+"\n\n"+addenda[topic].strip()+"\n")
+        text=xml_safe(source_text.rstrip()+"\n")
         blocks=html_blocks(text)
         if len(blocks)<20: raise SystemExit(f"Markdown structure collapsed for {topic}: only {len(blocks)} blocks")
         count=words(text)
@@ -241,13 +241,13 @@ def main():
             f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\n"
             "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
         (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\n",encoding="utf-8")
-        rows.append({"id":topic,"source_word_count":words(source_text),"expanded_word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"INCLUDED","figures_embedded":len(figure_sources)})
+        pdf_pages=len(PdfReader(str(OUT/f"{topic}.pdf")).pages)\n        rows.append({"id":topic,"source_word_count":words(source_text),"main_paper_word_count":count,"supplementary_appendix_word_count":words(addenda[topic]),"docx":"GENERATED","pdf":"GENERATED","pdf_pages":pdf_pages,"page_limit_max":8,"page_limit_status":"PASS" if pdf_pages<=8 else "HOLD","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"SEPARATE_SUPPLEMENT","figures_embedded":len(figure_sources)})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
     (OUT/"BUILD_REPORT.json").write_text(json.dumps({
         "built_at_utc":datetime.now(timezone.utc).isoformat(),
         "canonical_registry":str(REGISTRY.relative_to(ROOT)),
-        "topics":rows,
+        "topics":rows,\n        "page_limit_audit":{"maximum_pages":8,"papers_within_limit":sum(1 for r in rows if r["pdf_pages"]<=8),"papers_over_limit":sum(1 for r in rows if r["pdf_pages"]>8),"all_within_limit":all(r["pdf_pages"]<=8 for r in rows),"note":"Internal generic A4 PDF page count; not journal-template compliance."},
         "limitations":["Expanded manuscripts combine canonical Markdown with topic-specific technical appendices; this does not establish scientific validity or journal readiness.","Supplementary folders contain internal reviewer reports and technical appendices; they do not fabricate datasets or unverified physical results.","N02 remains proposed/documented only.","Literature verification is preliminary and references remain subject to full-text/source-level audit."],
         "canonical_ids":IDS,
         "source_bundle_counts":source_counts
@@ -262,7 +262,7 @@ def main():
         encoding="utf-8")
     for topic in IDS:
         doc_check=Document(OUT/f"{topic}.docx")
-        expected_images=sum(len(block.find_all("img")) for block in html_blocks(text))
+        expected_images=expected_figures[topic]
         if len(doc_check.paragraphs)<20: raise SystemExit(f"DOCX structure collapsed: {topic}")
         if len(doc_check.inline_shapes)<expected_figures.get(topic,0): raise SystemExit(f"DOCX missing embedded figures for {topic}: {len(doc_check.inline_shapes)} < {expected_figures.get(topic,0)}")
         if (OUT/f"{topic}.pdf").stat().st_size<1000: raise SystemExit(f"PDF too small: {topic}")
@@ -281,6 +281,6 @@ def main():
     with zipfile.ZipFile(zip_path) as z:
         bad=z.testzip()
         if bad: raise SystemExit(f"ZIP integrity failure: {bad}")
-    print(json.dumps({"status":"PASS","topics":rows,"zip":str(zip_path.relative_to(ROOT)),"zip_bytes":zip_path.stat().st_size,"zip_sha256":digest(zip_path)},indent=2))
+    print(json.dumps({"status":"PASS" if all(r["pdf_pages"]<=8 for r in rows) else "BUILD_COMPLETE_PAGE_LIMIT_HOLD","topics":rows,"page_limit_audit":{"maximum_pages":8,"papers_within_limit":sum(1 for r in rows if r["pdf_pages"]<=8),"papers_over_limit":sum(1 for r in rows if r["pdf_pages"]>8)},"zip":str(zip_path.relative_to(ROOT)),"zip_bytes":zip_path.stat().st_size,"zip_sha256":digest(zip_path)},indent=2))
 
 if __name__=="__main__": main()
