@@ -196,8 +196,9 @@ def main():
         if candidate.exists():
             target=protocol_dir/name; target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(candidate,target); source_counts["protocol_docs"]+=1
-    shutil.copy2(Path(__file__),source_root/"tools"/Path(__file__).name)
-    shutil.copy2(ADDENDA,source_root/"tools"/ADDENDA.name)
+    tool_bundle=source_root/"tools"; tool_bundle.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(Path(__file__),tool_bundle/Path(__file__).name)
+    shutil.copy2(ADDENDA,tool_bundle/ADDENDA.name)
     rows=[]
     expected_figures={}
     for topic in IDS:
