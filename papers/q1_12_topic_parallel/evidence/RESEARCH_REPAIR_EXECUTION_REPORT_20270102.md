@@ -216,3 +216,12 @@ After adding the V02 diagnostic and its tests, the full local packaged-source py
 ## H. Expanded full-suite verification after H01 additions
 
 The full local packaged-source pytest suite now completes with **164 passed, 14 warnings and 3 subtests passed in 23.08 seconds**. This supersedes the previous 161-test count above. It is a local test run, not GitHub Actions; only source modules used in the current experiments were individually checked against current-branch Git blob SHAs.
+
+## I. N02 engineering-only RC prototype (not canonical research evidence)
+
+- Under the explicit implementation instruction, created a separate one-node RC thermal prototype under `prototypes/n02_rc_thermal_prototype_20270103/`; it is deliberately outside the canonical research evidence track.
+- Ten seeds × 60 episodes = 600 synthetic 600-second episodes. RC residual observer sensitivity 72.53%, specificity 100%, mean detection delay 407.27 s; a fixed 70°C threshold baseline had 0% sensitivity.
+- Energy-control simulation: fixed-high fan 2.000 Wh and mean peak 53.98°C; thermostat 0.1475 Wh and 57.35°C; PI control 0.0266 Wh and 59.40°C. No episode exceeded the synthetic 75°C limit.
+- The observer misses 27.47% of degraded episodes and detects late; sensor-fault episodes are excluded as UNKNOWN and fault diagnosis is not implemented.
+- The model is a synthetic one-node RC prototype, not a validated thermal network, battery/enclosure model, instrumented hardware result or novelty demonstration.
+- **N02 Canonical Registry status remains PROPOSED / DOCUMENTED ONLY; Novelty HOLD.** Prototype metrics are not accepted as manuscript results and no scope promotion was made. The manuscript was updated only to disclose this separate non-admissible prototype.
