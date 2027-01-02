@@ -8,6 +8,8 @@
 
 ## 1. Authoritative scope and identity
 
+**Founder-approved Synthetic-First standard (2 January 2027):** all 12 canonical topics use synthetic data, including synthetic images and/or videos as appropriate. Real photographs, field trials and physical tests are optional external-validity extensions unless an approved research question or explicit journal claim requires them. Absence of real data is not an automatic failure gate. Synthetic papers must still validate generator/simulator assumptions, deterministic GT, data integrity, independent splits, leakage, scenario coverage, multi-seed reproducibility, fair baselines, uncertainty, statistics and novelty. Claims are limited to the tested synthetic environment and parameter envelope. Expert taxonomy review is required only for claims of expert-defined or real-world semantic validity; deterministic synthetic labels instead require auditable definitions, boundary cases and counterexamples.
+
 The canonical registry is `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md` (version 1.3, dated 2026-12-30). It preserves 12 topic IDs. C02-R (reachability) and C02-S (system-level safety-aware planning/fault recovery) are subordinate studies under C02, not additional topic IDs.
 
 For this release, keep four manuscript packages distinct:
@@ -43,16 +45,16 @@ The registry's canonical topic IDs and boundaries remain unchanged. The PSP-C03 
 
 **Decision**
 - Synthetic benchmark execution: VERIFIED in the existing evidence record.
-- G1 novelty/taxonomy validity: HOLD.
-- G4 real-data/external validity: HOLD; no real coconut images or expert-validated taxonomy.
-- G6 statistical validity: not passed as a full scientific gate; current intervals and seed evidence do not close domain validity.
-- Submission readiness: NO-GO.
+- G1 novelty: HOLD pending claim-level prior-art review; absence of expert taxonomy certification is not itself a failure under the deterministic synthetic-label scope.
+- G4 synthetic dataset/GT integrity: existing evidence reports independent decoding, SHA-256, unique IDs, deterministic label recomputation and group-disjoint splits PASS; renderer/construct validity remains bounded to the declared synthetic generator.
+- G6 statistical validity: partial evidence exists (five seeds and group-bootstrap intervals); complete the prespecified statistical and robustness audit before gate closure.
+- Submission readiness: NO-GO because novelty, full statistical audit, independent review and journal compliance remain open.
 
 **Highest-priority closure**
-- Freeze observable definitions and counterexamples for all four groups.
-- Conduct documented systematic literature/public-dataset review.
-- Obtain rights-cleared independent real images and independent reference labels; freeze group/orchard/camera/session splits before tuning.
-- Evaluate sim-to-real transfer and calibration/abstention without overclaiming.
+- Freeze and document observable parameter definitions, deterministic label function, boundary cases and counterexamples.
+- Conduct documented systematic literature/patent search and claim-level novelty comparison.
+- Extend synthetic-only ablations and robustness only where they resolve a stated weakness; retain group-level uncertainty and nuisance-specific results.
+- Do not add real-image collection or expert taxonomy certification as mandatory work unless the research claim is deliberately expanded beyond the synthetic scope.
 
 ### Paper 02 — C02 + C02-R
 
@@ -75,12 +77,12 @@ The registry's canonical topic IDs and boundaries remain unchanged. The PSP-C03 
 - Existing synthetic geometry baseline: VERIFIED as synthetic-only.
 - Calibration selector unit/integrated tests: reported 15/15 PASS in the linked workflow evidence; not a full paper gate.
 - G1 novelty: HOLD; recent multi-view fruit localization and conformal 3D reconstruction prior art materially narrow the gap.
-- G4 physical/image ground truth: HOLD.
+- G4 synthetic geometry/observation GT: PARTIAL; current evidence uses known correspondences and structured synthetic projection records, not a verified rendered image/depth perception pipeline. This is a synthetic-scope evidence gap, not a requirement for real photographs.
 - C02-R reachability: NOT VERIFIED in the inspected evidence; no reachability conclusion may be inferred from localization error.
 - Submission readiness: NO-GO.
 
 **Highest-priority closure**
-- Build and evaluate realistic image/depth observations, calibration perturbation, correspondence failure and occlusion.
+- Complete the synthetic image/depth observation and renderer pipeline if required by the final C02 claim; test calibration perturbation, correspondence failure and occlusion.
 - Compare against strong, fair multi-view/robust geometry and uncertainty baselines.
 - Create independent C02-R reachability GT and test robot kinematic/collision constraints; keep it separate from C02 localization metrics.
 - Use group-aware precision/power rationale and predeclared test splits.
@@ -143,7 +145,7 @@ The registry's canonical topic IDs and boundaries remain unchanged. The PSP-C03 
 | G1 Novelty | HOLD | HOLD | HOLD / not evaluated | HOLD / not evaluated |
 | G2 Literature/DOI | Partial; systematic review pending | Partial; systematic review pending | Not complete | Prior-art collision identified; full review pending |
 | G3 Method validity | Partial synthetic protocol | Partial synthetic geometry | Not verified | Not verified |
-| G4 Dataset/GT | Synthetic GT only; no real expert GT | Synthetic known geometry only | Not verified | Not verified |
+| G4 Dataset/GT | Synthetic GT integrity reported PASS; renderer/construct validity bounded | Synthetic structured geometry only; image/depth perception GT incomplete | Not verified | Not verified |
 | G5 Reproducibility | Existing evidence record; source rerun needed | Existing five-seed evidence; source rerun needed | Not verified | Not verified |
 | G6 Statistics | Partial; not full gate | Partial; group uncertainty remains | Not verified | Not verified |
 | G7 Figures/numbers | Working manuscript figures; final audit pending | Working figures; final audit pending | Not verified | Not verified |
@@ -166,9 +168,9 @@ This release is a continuation branch, not a merge or final journal submission. 
 
 **Execution blockers**
 1. The connected GitHub interface can read/write repository text files but does not provide a verified local Python/robotics execution environment or binary artifact download/rendering in this task.
-2. The current inspected C02 evidence is structured synthetic projection data, not real image/camera data.
+2. The current inspected C02 evidence is structured synthetic projection data, not yet a verified rendered image/depth perception pipeline; this is a synthetic-scope implementation gap, not a demand for real data.
 3. No independent C02-R, C02-S or PSP-C03 experimental evidence package was found in the inspected prework baseline.
-4. Physical orchard/robot validation and human expert review cannot be manufactured from software-only evidence.
+4. Physical orchard/robot validation and human expert review cannot be manufactured from software-only evidence; neither is a universal prerequisite under the Synthetic-First scope unless a paper makes claims that require them.
 5. The referenced 2026-12-30 scope-amendment file path returned NOT_FOUND on `main`; the canonical registry's embedded scope statement was used instead.
 
 **Release decision:** CONTINUATION / SCIENTIFIC HOLD. This release consolidates verified status and makes one evidence-based correction; it is not a four-paper final submission release.
