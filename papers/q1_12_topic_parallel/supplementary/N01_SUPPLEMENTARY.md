@@ -41,22 +41,22 @@ Inputs used for event classification were summaries of three-axis acceleration, 
 
 | Seed | Nearest-centroid accuracy | Macro-F1 | Frame F1 | Frame recall | Onset MAE (s) | Offset MAE (s) | Negative control |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 8901 | 0.9444 | 0.9367 | 0.8655 | 0.7629 | 0.0433 | 0.0607 | PASS |
-| 18901 | 1.0000 | 1.0000 | 0.8663 | 0.7641 | 0.0493 | 0.0669 | HOLD |
-| 28901 | 0.9667 | 0.9636 | 0.8846 | 0.7932 | 0.0409 | 0.0636 | PASS |
-| 38901 | 0.9778 | 0.9777 | 0.8768 | 0.7806 | 0.0456 | 0.0619 | PASS |
-| 48901 | 0.9889 | 0.9876 | 0.8864 | 0.7960 | 0.0403 | 0.0653 | PASS |
-| 58901 | 0.9556 | 0.9521 | 0.8790 | 0.7841 | 0.0435 | 0.0649 | PASS |
-| 68901 | 0.9667 | 0.9624 | 0.8807 | 0.7868 | 0.0437 | 0.0620 | PASS |
-| 78901 | 0.9889 | 0.9882 | 0.8712 | 0.7718 | 0.0472 | 0.0674 | PASS |
-| 88901 | 0.9889 | 0.9915 | 0.8841 | 0.7923 | 0.0397 | 0.0664 | PASS |
-| 98901 | 0.9889 | 0.9907 | 0.8516 | 0.7415 | 0.0569 | 0.0757 | PASS |
+| 8901 | 0.9444 | 0.9367 | 0.7664 | 0.6213 | 0.0433 | 0.0607 | PASS |
+| 18901 | 1.0000 | 1.0000 | 0.7840 | 0.6447 | 0.0493 | 0.0669 | HOLD |
+| 28901 | 0.9667 | 0.9636 | 0.7418 | 0.5896 | 0.0409 | 0.0636 | PASS |
+| 38901 | 0.9778 | 0.9777 | 0.8220 | 0.6978 | 0.0456 | 0.0619 | PASS |
+| 48901 | 0.9889 | 0.9876 | 0.7855 | 0.6468 | 0.0403 | 0.0653 | PASS |
+| 58901 | 0.9556 | 0.9521 | 0.7907 | 0.6538 | 0.0435 | 0.0649 | PASS |
+| 68901 | 0.9667 | 0.9624 | 0.8099 | 0.6806 | 0.0437 | 0.0620 | PASS |
+| 78901 | 0.9889 | 0.9882 | 0.7670 | 0.6221 | 0.0472 | 0.0674 | PASS |
+| 88901 | 0.9889 | 0.9915 | 0.7805 | 0.6400 | 0.0397 | 0.0664 | PASS |
+| 98901 | 0.9889 | 0.9907 | 0.7512 | 0.6015 | 0.0569 | 0.0757 | PASS |
 
 ### B.3 Aggregate metrics
 
 Nearest-centroid accuracy was 0.97667 (sample SD 0.01772; 95% seed-level t interval 0.96399–0.98935) and macro-F1 was 0.97505 (SD 0.02045; interval 0.96042–0.98968). Gaussian Naive Bayes accuracy and macro-F1 were both 1.000 across all ten seeds. Majority accuracy was 0.15889 (SD 0.03554; interval 0.13346–0.18432).
 
-Frame precision was 1.000, recall 0.77733 (SD 0.01721; interval 0.76502–0.78964) and F1 0.87462 (SD 0.01098; interval 0.86676–0.88247). Event-sequence detection recall under the threshold rule was 1.000. Mean onset MAE was 0.04505 s (SD 0.00517; interval 0.04136–0.04875) and offset MAE was 0.06548 s (SD 0.00425; interval 0.06244–0.06852).
+Frame precision was 1.000, recall 0.63981 (SD 0.03323; interval 0.61604–0.66359) and F1 0.77990 (SD 0.02464; interval 0.76228–0.79752). Event-sequence detection recall under the threshold rule was 0.82222 (SD 0.04506; interval 0.78999–0.85445). Mean onset MAE was 0.04505 s (SD 0.00517; interval 0.04136–0.04875) and offset MAE was 0.06548 s (SD 0.00425; interval 0.06244–0.06852).
 
 Nearest-centroid accuracy under additive standardized feature noise was 0.98111 (SD 0.01576) at sigma 0.25, 0.95556 (SD 0.02283) at sigma 0.50 and 0.89667 (SD 0.03851) at sigma 1.00. Under a global +1 training-standard-deviation feature shift it was 0.81778 (SD 0.04294). These are synthetic feature perturbations, not calibrated sensor-fault experiments.
 
@@ -68,6 +68,6 @@ The threshold-based frame detector is not a learned temporal model. Its threshol
 
 ### B.5 Evidence provenance and SHA-256
 
-The source evaluator is archived at `research_tools/n01_temporal_10seed_eval.py`. The underlying aggregate JSON artifact used during manuscript revision was `PUI89_N01_Temporal_10Seed_Evidence_20270102.json`, SHA-256 `8f636708a88c327ee56685ec4c9eacad455de1e9beb6421d65cd9d7f04f420ab`. The JSON evidence artifact itself and all raw per-seed trajectory datasets must be archived with the final reproducibility bundle before submission. The aggregate hash verifies file identity, not data correctness or independent replication.
+The source evaluator is archived at `research_tools/n01_temporal_10seed_eval.py`. The initial aggregate JSON was superseded after the frame-level metrics failed to reproduce from the archived evaluator. The reproduced artifact is `PUI89_N01_Temporal_10Seed_Evidence_REPRODUCED_20270103.json`, SHA-256 `755e796045ad5ab2f8cb731a03b9e0669a7e0e71c034f810197c7f14775ba2b2`. The JSON evidence artifact itself and all raw per-seed trajectory datasets must be archived with the final reproducibility bundle before submission. The aggregate hash verifies file identity, not data correctness or independent replication.
 
 **Supplementary decision:** N01 remains SCIENTIFIC HOLD. No independent simulator, real luggage recordings, calibrated physical force reference, damage labels or external validation are present.
