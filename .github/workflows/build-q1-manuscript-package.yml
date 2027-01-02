@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install document toolchain
-        run: python -m pip install --disable-pip-version-check markdown beautifulsoup4 python-docx reportlab pypdf
+        run: python -m pip install --disable-pip-version-check markdown beautifulsoup4 python-docx reportlab pypdf cairosvg
       - name: Build and validate DOCX, PDF, supplements, manifest and ZIP
         run: python tools/build_q1_manuscript_package.py
       - name: Upload consolidated release candidate
