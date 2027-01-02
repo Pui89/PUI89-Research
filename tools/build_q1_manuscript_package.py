@@ -124,9 +124,9 @@ def build_docx(text, path, topic):
 def build_pdf(text,path,topic):
     styles=getSampleStyleSheet()
     styles.add(ParagraphStyle(name="PaperTitleX",parent=styles["Title"],fontName="Times-Bold",fontSize=16,leading=20,alignment=1,spaceAfter=14))
-    styles.add(ParagraphStyle(name="Head2X",parent=styles["Heading2"],fontName="Times-Bold",fontSize=13,leading=16,textColor=colors.HexColor("#1F4E79"),spaceBefore=10,spaceAfter=5))
-    styles.add(ParagraphStyle(name="Head3X",parent=styles["Heading3"],fontName="Times-Bold",fontSize=11,leading=14,spaceBefore=8,spaceAfter=4))
-    styles.add(ParagraphStyle(name="BodyX",parent=styles["BodyText"],fontName="Times-Roman",fontSize=9,leading=12,spaceAfter=6))
+    styles.add(ParagraphStyle(name="Head2X",parent=styles["Heading2"],fontName="Times-Bold",fontSize=12,leading=14,textColor=colors.HexColor("#1F4E79"),spaceBefore=7,spaceAfter=3))
+    styles.add(ParagraphStyle(name="Head3X",parent=styles["Heading3"],fontName="Times-Bold",fontSize=10,leading=12,spaceBefore=6,spaceAfter=3))
+    styles.add(ParagraphStyle(name="BodyX",parent=styles["BodyText"],fontName="Times-Roman",fontSize=8.5,leading=10.5,spaceAfter=4))
     styles.add(ParagraphStyle(name="SmallX",parent=styles["BodyText"],fontName="Courier",fontSize=7,leading=9))
     story=[]
     for block in html_blocks(text):
@@ -163,7 +163,7 @@ def build_pdf(text,path,topic):
         canvas.saveState(); canvas.setFont("Times-Roman",7); canvas.setFillColor(colors.grey)
         canvas.drawCentredString(A4[0]/2,10*mm,f"PUI89 | {topic} | Development manuscript | Page {doc.page}")
         canvas.restoreState()
-    SimpleDocTemplate(str(path),pagesize=A4,rightMargin=17*mm,leftMargin=17*mm,topMargin=16*mm,bottomMargin=18*mm,title=f"PUI89 {topic}").build(story,onFirstPage=footer,onLaterPages=footer)
+    SimpleDocTemplate(str(path),pagesize=A4,rightMargin=14*mm,leftMargin=14*mm,topMargin=13*mm,bottomMargin=14*mm,title=f"PUI89 {topic}").build(story,onFirstPage=footer,onLaterPages=footer)
 
 def main():
     if not REGISTRY.exists(): raise SystemExit("Canonical registry missing; refusing build")
@@ -246,7 +246,7 @@ def main():
             "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
         (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\n",encoding="utf-8")
         pdf_pages=len(PdfReader(str(OUT/f"{topic}.pdf")).pages)
-        rows.append({"id":topic,"source_word_count":words(source_text),"main_paper_word_count":count,"supplementary_appendix_word_count":words(addenda[topic]),"docx":"GENERATED","pdf":"GENERATED","pdf_pages":pdf_pages,"page_limit_max":8,"page_limit_status":"PASS" if pdf_pages<=8 else "HOLD","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"SEPARATE_SUPPLEMENT","figures_embedded":len(figure_sources)})
+        rows.append({"id":topic,"source_word_count":words(source_text),"main_paper_word_count":count,"supplementary_appendix_word_count":words(addenda[topic]),"docx":"GENERATED","pdf":"GENERATED","pdf_pages":pdf_pages,"page_limit_max":8,"page_limit_status":"PASS" if pdf_pages<=8 else "HOLD","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"SEPARATE_SUPPLEMENT","main_figures_embedded":expected_figures[topic],"supplementary_figures_included":max(0,len(figure_sources)-expected_figures[topic])})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
     (OUT/"BUILD_REPORT.json").write_text(json.dumps({
