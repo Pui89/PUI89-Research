@@ -48,6 +48,16 @@ def resolve_figure(src, topic):
         return source, rendered
     return source, source
 
+def copy_source_tree(source_dir, destination_dir, suffixes):
+    if not source_dir.exists(): return 0
+    copied=0
+    for source in source_dir.rglob("*"):
+        if source.is_file() and source.suffix.lower() in suffixes:
+            target=destination_dir/source.relative_to(ROOT)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(source,target); copied+=1
+    return copied
+
 def words(text): return len(text.split())
 def digest(path):
     h=hashlib.sha256()
@@ -163,6 +173,31 @@ def main():
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     report_dir=PAPER_DIR/"reviewer_reports"
+    source_root=OUT/"source_code"
+    source_counts={
+        "pui89_core":copy_source_tree(ROOT/"src"/"pui89_core",source_root,{".py"}),
+        "research_tools":copy_source_tree(ROOT/"research_tools",source_root,{".py"}),
+        "q1_configs":copy_source_tree(ROOT/"config"/"q1_experiments",source_root,{".yaml",".yml"}),
+    }
+    test_root=source_root/"tests"
+    test_root.mkdir(parents=True,exist_ok=True)
+    test_names=["test_c01_appearance.py","test_h02_evidence_outcomes.py","test_s02_vibration.py","test_topic_generators.py","test_synthetic_semantics.py","test_group_split.py","test_statistical_evaluation.py","test_multimodal_synthetic.py","test_temporal_sequences.py","test_physics_simulator.py","test_q1_multiseed_synthetic.py"]
+    source_counts["tests"]=0
+    for name in test_names:
+        candidate=ROOT/"tests"/name
+        if candidate.exists(): shutil.copy2(candidate,test_root/name); source_counts["tests"]+=1
+    evidence_bundle=OUT/"source_evidence"
+    source_counts["evidence"]=copy_source_tree(PAPER_DIR/"evidence",evidence_bundle,{".md",".json",".csv",".yaml",".yml"})
+    protocol_dir=OUT/"source_evidence"/"docs"/"q1-publication"
+    protocol_names=["PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md","PUI89_12_TOPIC_RESEARCH_PROTOCOLS_20261216.md","PUI89_12_TOPIC_LITERATURE_DOI_EVIDENCE_LEDGER_20270101.md","PUI89_LITERATURE_DISCOVERY_SEARCH_LOG_20270102.md"]
+    source_counts["protocol_docs"]=0
+    for name in protocol_names:
+        candidate=ROOT/"docs"/"q1-publication"/name
+        if candidate.exists():
+            target=protocol_dir/name; target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(candidate,target); source_counts["protocol_docs"]+=1
+    shutil.copy2(Path(__file__),source_root/"tools"/Path(__file__).name)
+    shutil.copy2(ADDENDA,source_root/"tools"/ADDENDA.name)
     rows=[]
     expected_figures={}
     for topic in IDS:
@@ -188,6 +223,13 @@ def main():
                 if source not in figure_sources: figure_sources.append(source)
         for source in figure_sources: shutil.copy2(source,figure_dir/source.name)
         expected_figures[topic]=len(figure_sources)
+        cfg=ROOT/"config"/"q1_experiments"/f"{topic}.yaml"
+        if cfg.exists():
+            cfg_dir=supp/"config"; cfg_dir.mkdir(parents=True,exist_ok=True); shutil.copy2(cfg,cfg_dir/cfg.name)
+        topic_evidence=[p for p in (PAPER_DIR/"evidence").glob(f"{topic}*") if p.is_file()]
+        if topic_evidence:
+            ev_dir=supp/"evidence"; ev_dir.mkdir(parents=True,exist_ok=True)
+            for p in topic_evidence: shutil.copy2(p,ev_dir/p.name)
         review=report_dir/f"{topic}_REVIEW.md"
         if review.exists(): shutil.copy2(review,supp/review.name)
         (supp/"README.md").write_text(
@@ -206,7 +248,8 @@ def main():
         "canonical_registry":str(REGISTRY.relative_to(ROOT)),
         "topics":rows,
         "limitations":["Expanded manuscripts combine canonical Markdown with topic-specific technical appendices; this does not establish scientific validity or journal readiness.","Supplementary folders contain internal reviewer reports and technical appendices; they do not fabricate datasets or unverified physical results.","N02 remains proposed/documented only.","Literature verification is preliminary and references remain subject to full-text/source-level audit."],
-        "canonical_ids":IDS
+        "canonical_ids":IDS,
+        "source_bundle_counts":source_counts
     },indent=2),encoding="utf-8")
     (OUT/"SOURCE_AND_EVIDENCE_INDEX.md").write_text(
         "# Source and evidence index\n\n"+
