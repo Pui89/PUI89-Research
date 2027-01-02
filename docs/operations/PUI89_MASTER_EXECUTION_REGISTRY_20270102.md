@@ -127,7 +127,23 @@ These are existing runs tied to the repository HEAD commits listed in Section 2.
 
 Separate read-only project-intelligence reports on 1 January 2027 completed successfully for NOMAD, Sentinel, SUV and Scooter. Those are repository-report jobs, not test suites, and are not counted as test passes.
 
-## 9. Change control
+## 9. Phase 2 implementation log — 2 January 2027
+
+### Research leakage-audit fail-closed correction
+
+- **Repository:** `Pui89/PUI89-Research`
+- **Branch:** `execution/phase2-leakage-audit-20270102`
+- **Change:** `research_tools/leakage_audit.py` now emits an `empty_dataset` error when `audit_rows([])` is called. An empty manifest can no longer return `passed: true`.
+- **Regression test:** `research_tools/test_leakage_audit.py` now includes `test_empty_dataset_fails_closed`, asserting that an empty dataset fails and reports the expected error type.
+- **Source blob:** `d4c3312c227fc6742e9e756f751ed4e02cad0b23`
+- **Test blob:** `d612a8c99688f726550ef0607e0a0fea8559a653`
+- **Diff against main:** 2 files changed; 7 additions; 0 deletions; branch is 2 commits ahead and 0 behind.
+- **Read-back verification:** both updated files were fetched from the execution branch and the guard/test assertions were confirmed present.
+- **Execution state:** **BLOCKED** for test closure. The new regression test has **NOT RUN** because this session has no repository checkout or local Python command runner. No GitHub Actions run was dispatched, preserving the user's preference to avoid consuming Actions minutes. Do not mark this correction PASS until the test and the existing leakage-audit regression suite run in a real Python environment.
+
+This correction is a software implementation change only. It does not establish that any PUI89 canonical dataset is leakage-free or that any research experiment has passed.
+
+## 10. Change control
 
 - This registry is maintained on branch `execution/master-registry-20270102`; it has not been merged to `main`.
 - Append evidence-backed updates; preserve the prior state and reference the commit containing each change.
