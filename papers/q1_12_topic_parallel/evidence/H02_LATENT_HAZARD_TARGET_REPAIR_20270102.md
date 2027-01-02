@@ -57,8 +57,10 @@ The local extracted release source tree was used for the reproducible run. Per-s
 - `_score_topic(rows, "H02")`
 
 Updated local tests:
-- `PYTHONPATH=src:. pytest -q tests/test_h02_evidence_outcomes.py research_tools/test_n02_thermal_sim.py research_tools/test_pui89_governance_guard.py`: **23 passed**.
-- Full local suite after the H02 and N02 repairs: **not yet rerun at the time this evidence note was drafted**; do not infer a full-suite PASS from the focused run.
+- Focused H02 + N02 + governance tests: **23 passed**.
+- Full local suite after both repairs: `PYTHONPATH=src:. pytest -q` — **149 passed**, 14 multiprocessing deprecation warnings, 3 subtests passed.
+- `python -m compileall -q src research_tools tests`: **PASS**.
+- These are local execution results against the extracted release source tree; branch CI was not triggered after the branch updates.
 
 GitHub CI was not triggered after the branch updates, to conserve Actions usage. No merge, main-branch update, release publication or journal submission was performed.
 
