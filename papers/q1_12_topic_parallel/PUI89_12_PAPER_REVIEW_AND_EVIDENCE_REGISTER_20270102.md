@@ -19,7 +19,7 @@ Counts below are raw whitespace-token counts from the current branch-head Markdo
 | S01 | 3,895 | 6 | 3 | Synthetic baseline below majority in all ten seeds | Major revision |
 | S02 | 5,155 | 7 | 2 | Synthetic signal classification below majority in seven of ten seeds; source separation unproven | Major revision |
 | H01 | 4,337 | 6 | 3 | Synthetic occupancy utility; no privacy attack or real-home validation | Major revision |
-| H02 | 5,068 | 7 | 1 | Ten-seed synthetic hazard/fault evidence; high UNKNOWN burden; coupling audit pending | Major revision; safety HOLD |
+| H02 | 5,426 | REBUILD PENDING | 1 | 36,000-record synthetic run; latent-hazard target separated from deterministic evidence rule; 72.59% UNKNOWN; physical validation absent | Major revision; safety HOLD |
 | N01 | 3,912 | 6 | 1 | Synthetic event-conditioned classification/regression; continuous reconstruction not tested | Major revision |
 | N02 | 4,172 | 7 | 3 | PROPOSED / DOCUMENTED ONLY; no implementation or experiment | Not ready for empirical review; novelty HOLD |
 | V01 | 3,485 | 6 | 3 | Synthetic scenario-state baseline below majority; no real camera validation | Major revision |
@@ -35,7 +35,7 @@ The 12 internal PDFs use generic single-column A4 ReportLab layout. These page c
 - **S01:** approximately 81.88% accuracy and 61.77% macro-F1; majority approximately 95.02%, with the learner below majority in all ten seeds.
 - **S02:** approximately 63.6% accuracy and 62.2% macro-F1; below majority in seven of ten seeds. Classification is not source reconstruction.
 - **H01:** approximately 93.95% mean accuracy and 93.80% macro-F1 on synthetic data; no attack-based privacy evidence.
-- **H02:** 36,000 deterministic synthetic records across ten seeds; mean KNOWN coverage approximately 27.41%, UNKNOWN approximately 72.59%; conditional latent-outcome sensitivity approximately 99.65%, specificity approximately 98.46%. Coverage burden and target/input coupling remain material limitations.
+- **H02:** 36,000 synthetic records across ten seeds; deterministic evidence rule KNOWN 27.41%, UNKNOWN 72.59%; conditional sensitivity/specificity 99.65%/98.46%. The supervised latent-hazard target is now separated from the evidence-state rule; nearest-centroid accuracy 85.96%, macro-F1 85.35%, Gaussian NB 82.60%, majority 61.87%; all ten 20-permutation negative-control gates passed. High UNKNOWN burden, single-generator dependence and missing physical validation remain material limitations.
 - **N01:** five-seed synthetic event-conditioned experiment; one observation per sequence does not establish continuous temporal reconstruction.
 - **N02:** no measured results; thermal network remains proposed/documented only.
 - **V01:** approximately 84.00% accuracy and 72.46% macro-F1 versus majority approximately 89.51%.
@@ -49,15 +49,15 @@ These results must not be described as real-world performance, physical validati
 Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md`. The C02, H02 and N01 extended reviewer-round material and detailed tables are preserved in their separate supplementary files. These are internal reviewer-style assessments, not external peer reviews.
 
 ## Document production and package verification status
-- Canonical Markdown Main Papers: 12/12 PRESENT.
-- Editable DOCX: 12/12 GENERATED and opened by the QA validator.
-- Rendered PDF: 12/12 GENERATED; extracted text and file-size checks passed.
+- Canonical Markdown Main Papers: 12/12 PRESENT; H02 revised manuscript updated after the latest document build and its DOCX/PDF regeneration is pending.
+- Editable DOCX: 12/12 GENERATED in the previous build; H02 DOCX is stale relative to the revised Markdown and requires rebuild.
+- Rendered PDF: 12/12 GENERATED in the previous build; H02 PDF is stale relative to the revised Markdown and requires rebuild.
 - Internal eight-page ceiling: 12/12 PASS (C01 7; C02 8; S01 6; S02 7; H01 6; H02 7; N01 6; N02 7; V01 6; V02 6; M01 6; M02 6).
 - Supplementary folders: 12/12 PRESENT; detailed material, topic figures, configs, evidence and reviewer reports packaged where available.
 - Main-paper figures: 27 embedded across the 12 DOCX files; C01 and S02 now include topic-specific figures.
 - SHA-256 manifest: 298 entries; independent local re-hash found zero mismatches.
 - Consolidated ZIP: integrity test PASS.
-- GitHub Actions build workflow: SUCCESS; H02 priority ten-seed integrity/synthetic pipeline: SUCCESS.
+- GitHub Actions build workflow: SUCCESS on pre-H02-manuscript-revision commit; H02 priority ten-seed pipeline: SUCCESS on updated target-repair commit (36,000 records, artifact integrity verified); revised H02 DOCX/PDF build remains pending.
 - Citation/bibliography audit, journal-specific template formatting, Q1 indexing/year verification and official fee confirmation: PENDING / HOLD.
 - Scientific validity, novelty clearance, real-world transfer and physical validation: NOT ESTABLISHED; see portfolio-wide blockers below..
 
@@ -66,7 +66,7 @@ Individual topic-specific reports are stored in `reviewer_reports/{ID}_REVIEW.md
 2. Patent-family and freedom-to-operate review is not complete; novelty remains HOLD where recorded.
 3. Several models remain weaker than majority baselines or have limited coverage; these negative results must remain visible.
 4. Real-world datasets, external-domain evaluation, independent ground truth and physical validation are absent or incomplete.
-5. H02 target/input coupling and fusion-baseline questions remain unresolved.
+5. H02's previous deterministic evidence-state target coupling has been removed from the supervised latent-hazard experiment; matched-coverage per-sensor/OR/majority fusion baselines, full evidence-rule risk–coverage analysis and independent physical ground truth remain unresolved.
 6. N01 temporal reconstruction, V02 asynchronous fusion and M01 rider-view image depth are not yet demonstrated by their current synthetic scalar/eligibility experiments.
 7. N02 remains a proposal only.
 8. No manuscript is certified as Q1-ready, accepted, or independently validated.
