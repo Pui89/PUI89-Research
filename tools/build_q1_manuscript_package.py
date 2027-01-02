@@ -177,15 +177,12 @@ def main():
     source_counts={
         "pui89_core":copy_source_tree(ROOT/"src"/"pui89_core",source_root,{".py"}),
         "research_tools":copy_source_tree(ROOT/"research_tools",source_root,{".py"}),
+        "scripts":copy_source_tree(ROOT/"scripts",source_root,{".py"}),
         "q1_configs":copy_source_tree(ROOT/"config"/"q1_experiments",source_root,{".yaml",".yml"}),
+        # Include the complete repository test tree, not a hand-picked subset.
+        # Preserve nested paths so test modules and their package structure remain reproducible.
+        "tests":copy_source_tree(ROOT/"tests",source_root,{".py"}),
     }
-    test_root=source_root/"tests"
-    test_root.mkdir(parents=True,exist_ok=True)
-    test_names=["test_c01_appearance.py","test_h02_evidence_outcomes.py","test_s02_vibration.py","test_topic_generators.py","test_synthetic_semantics.py","test_group_split.py","test_statistical_evaluation.py","test_multimodal_synthetic.py","test_temporal_sequences.py","test_physics_simulator.py","test_q1_multiseed_synthetic.py"]
-    source_counts["tests"]=0
-    for name in test_names:
-        candidate=ROOT/"tests"/name
-        if candidate.exists(): shutil.copy2(candidate,test_root/name); source_counts["tests"]+=1
     evidence_bundle=OUT/"source_evidence"
     source_counts["evidence"]=copy_source_tree(PAPER_DIR/"evidence",evidence_bundle,{".md",".json",".csv",".yaml",".yml"})
     protocol_dir=OUT/"source_evidence"/"docs"/"q1-publication"
