@@ -75,6 +75,11 @@ def test_C01_is_observable_appearance_group_not_biological_maturity():
     assert {r["ground_truth"]["value"] for r in rows if r["ground_truth"]["status"] == "KNOWN"} <= {
         "appearance_group_1", "appearance_group_2", "appearance_group_3", "appearance_group_4"
     }
+    for row in rows:
+        assert "appearance_score" not in row["inputs"]
+        assert "appearance_score" in row["ground_truth"]["simulator_latent_truth_audit_only"]
+        assert {"visible_hue_deg", "saturation", "brightness",
+                "surface_texture_index"}.issubset(row["inputs"])
 
 
 def test_C02_uses_multiview_observations_without_target_oracle_inputs():
@@ -221,6 +226,7 @@ def test_S01_robot_conditioned_traversability_uses_declared_limits():
 
 def test_all_12_topics_exclude_simulator_oracle_inputs_and_reject_injection():
     forbidden = {
+        "C01": {"appearance_score", "appearance_group"},
         "C02": {"target_center_camera_m", "range_m", "reprojection_error_px"},
         "S02": {"simulator_latent_truth_audit_only", "gait_component_mps2",
                 "terrain_component_mps2", "robot_anomaly_component_mps2",
