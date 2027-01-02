@@ -175,3 +175,13 @@ This addendum extends, and does not overwrite, the 2027-01-02 baseline report. I
 - No merge to `main`, release publication, journal submission, external manuscript upload or paid service was performed.
 
 **Portfolio disposition remains Q1 RELEASE HOLD.** This addendum records reproducible synthetic software execution and corrected evidence only; it does not certify novelty, external validity, physical safety or Q1 submission readiness.
+
+## D. S01 / V01 / M01 generator-aligned physics-rule diagnostic
+
+- Added `research_tools/physics_rule_baselines.py` and five unit tests; local test result: **5 passed**.
+- Executed ten seeds × 3,600 records for each of S01, V01 and M01: **108,000 synthetic records total**. Structural/semantic audits passed and scenario-group-disjoint splits passed; held-out group counts were 66, 68 and 57 per seed respectively.
+- S01 conservative interval rule: 99.973% conditional accuracy at 83.659% coverage; direct rule 97.59% accuracy. V01: 99.936% conservative accuracy at 95.710% coverage; direct rule 99.13%. M01: 99.980% conservative accuracy at 85.927% coverage; direct rule 98.38%.
+- The same run's nearest-centroid baselines remained weak (S01 81.26%, V01 84.74%, M01 82.94%) and majority references were 94.80%, 89.92% and 94.47% respectively.
+- These are **generator-aligned reference heuristics** that deliberately reuse the exact thresholds defining simulator ground truth. Their high conditional scores expose target reconstructibility; they are not independent novel methods, image-perception results, calibrated physical uncertainty or evidence of real robot/vehicle/scooter performance.
+- The run used structured scalar/geometry measurements, not RGB imagery. The existing schematic 2D visual renderer is not a calibrated perspective scene renderer and was not represented as an image-based benchmark.
+- Evidence and limitations are recorded in `evidence/S01_V01_M01_PHYSICS_RULE_DIAGNOSTIC_20270103.md`. S01, V01 and M01 remain **C — SCIENTIFIC HOLD** until independent ground-truth mechanisms, actual perspective image benchmarks, robustness, calibration and physical reference validation are implemented.
