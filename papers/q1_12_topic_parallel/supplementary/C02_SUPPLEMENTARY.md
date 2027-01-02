@@ -4,13 +4,13 @@ This file contains material moved from the Main Paper to preserve the eight-page
 
 ## Extended figure set
 
-![Figure 2. Shared 12-topic experimental design](figures/PUI89_Fig2_Experimental_Design.svg)
+![Figure 2. Shared 12-topic experimental design](../figures/PUI89_Fig2_Experimental_Design.svg)
 
-![Figure 3. Simulator, sensor model and independent ground-truth separation](figures/PUI89_Fig3_Simulator_GroundTruth_Separation.svg)
+![Figure 3. Simulator, sensor model and independent ground-truth separation](../figures/PUI89_Fig3_Simulator_GroundTruth_Separation.svg)
 
-![Figure 4. C02 localization error across five synthetic seeds](figures/C02_Fig4_Seedwise_Localization_Error.svg)
+![Figure 4. C02 localization error across five synthetic seeds](../figures/C02_Fig4_Seedwise_Localization_Error.svg)
 
-![Figure 5. C02 nominal 95% uncertainty coverage across five synthetic seeds](figures/C02_Fig5_Uncertainty_Coverage.svg)
+![Figure 5. C02 nominal 95% uncertainty coverage across five synthetic seeds](../figures/C02_Fig5_Uncertainty_Coverage.svg)
 
 ---
 
@@ -39,6 +39,6 @@ A reproducible reconstruction study must declare world/camera/object frames, han
 
 ### 7.9 Ten-seed portfolio geometry replication
 
-The all-12 portfolio run independently generated ten C02 synthetic replicates (1,200 records per seed). Mean 3D position error was 0.06933 ± 0.00395 m; P95 error was 0.21954 ± 0.02405 m; range MAE was 0.06911 ± 0.00395 m; and reprojection RMSE was 0.19666 ± 0.00646 px. Nominal 95% position and range point coverage averaged 96.98% and 97.12%, respectively. Although group-bootstrap intervals were estimable in all ten seeds, the position-coverage lower bound reached 95% in only 3/10 seeds. The result therefore does not establish robust group-level nominal calibration. The 4.50 m single-view comparator is a weak sanity check, not a state-of-the-art benchmark. All measurements remain synthetic pinhole-projection results with known calibration and correspondences. See the [portfolio evidence audit](evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md).
+The all-12 portfolio run independently generated ten C02 synthetic replicates (1,200 records per seed). Mean 3D position error was 0.06933 ± 0.00395 m; P95 error was 0.21954 ± 0.02405 m; range MAE was 0.06911 ± 0.00395 m; and reprojection RMSE was 0.19666 ± 0.00646 px. Nominal 95% position and range point coverage averaged 96.98% and 97.12%, respectively. Although group-bootstrap intervals were estimable in all ten seeds, the position-coverage lower bound reached 95% in only 3/10 seeds. The result therefore does not establish robust group-level nominal calibration. The 4.50 m single-view comparator is a weak sanity check, not a state-of-the-art benchmark. All measurements remain synthetic pinhole-projection results with known calibration and correspondences. See the [portfolio evidence audit](../evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md).
 
-![Figure C02. Empirical 95% position coverage and within-seed scenario-group bootstrap intervals across ten seeds.](figures/C02_group_bootstrap_coverage.svg)
+![Figure C02. Empirical 95% position coverage and within-seed scenario-group bootstrap intervals across ten seeds.](../figures/C02_group_bootstrap_coverage.svg)
