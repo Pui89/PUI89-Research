@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+ <rect width="1400" height="760" fill="#f7f9fb"/><rect width="1400" height="120" fill="#24384d"/>
+ <text x="64" y="72" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff">M02 — Two-wheel stability signals</text>
+ <rect x="60" y="155" width="1280" height="455" rx="24" fill="#fff" stroke="#d4dde5" stroke-width="3"/>
+ <g><circle cx="370" cy="330" r="110" fill="none" stroke="#4b7f9a" stroke-width="10"/><path d="M370 220 L370 330 L460 390" stroke="#4b7f9a" stroke-width="9" fill="none"/><path d="M650 245 Q760 180 870 245 T1090 245" stroke="#c17b35" stroke-width="7" fill="none"/><path d="M650 330 Q760 265 870 330 T1090 330" stroke="#6d8754" stroke-width="7" fill="none"/><rect x="720" y="390" width="250" height="70" rx="12" fill="#e6edf2" stroke="#52677b" stroke-width="5"/></g>
+ <g font-family="Arial,sans-serif" font-size="25" fill="#31475b" font-weight="600">
+ <text x="105" y="660">Y</text><text x="500" y="660">a</text><text x="900" y="660">w</text></g>
+ <g stroke="#9eacb8" stroke-width="2"><path d="M420 640 V685 M830 640 V685"/></g>
+ <rect x="60" y="700" width="1280" height="42" rx="10" fill="#fff0d9" stroke="#d9a35c"/>
+ <text x="700" y="729" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#85521c">SYNTHETIC SCHEMATIC — NOT EMPIRICAL DATA OR MEASURED RESULTS</text>
+ </svg>
