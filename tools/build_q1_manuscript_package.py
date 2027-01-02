@@ -23,6 +23,7 @@ PAPER_DIR = ROOT / "papers" / "q1_12_topic_parallel"
 OUT = ROOT / "dist" / "PUI89_12_Paper_Release"
 IDS = ["C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"]
 REGISTRY = ROOT / "docs" / "q1-publication" / "PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
+ADDENDA = ROOT / "tools" / "q1_manuscript_addenda_20270102.json"
 
 def html_blocks(text):
     soup = BeautifulSoup(markdown.markdown(text, extensions=["tables","fenced_code","sane_lists"]), "html.parser")
@@ -121,6 +122,9 @@ def build_pdf(text,path,topic):
 
 def main():
     if not REGISTRY.exists(): raise SystemExit("Canonical registry missing; refusing build")
+    if not ADDENDA.exists(): raise SystemExit("Topic-specific addenda missing; refusing build")
+    addenda=json.loads(ADDENDA.read_text(encoding="utf-8"))
+    if set(addenda) != set(IDS): raise SystemExit("Addenda IDs do not match canonical 12 IDs")
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     report_dir=PAPER_DIR/"reviewer_reports"
@@ -128,10 +132,12 @@ def main():
     for topic in IDS:
         src=PAPER_DIR/f"{topic}.md"
         if not src.exists(): raise SystemExit(f"Missing canonical manuscript {topic}")
-        text=src.read_text(encoding="utf-8")
-        if not text.lstrip().startswith("#"): raise SystemExit(f"Missing title {topic}")
+        source_text=src.read_text(encoding="utf-8")
+        if not source_text.lstrip().startswith("#"): raise SystemExit(f"Missing title {topic}")
+        text=source_text.rstrip()+"\\n\\n"+addenda[topic].strip()+"\\n"
         count=words(text)
         if count<1000: raise SystemExit(f"Unexpectedly short manuscript {topic}: {count}")
+        (OUT/f"{topic}.md").write_text(text,encoding="utf-8")
         build_docx(text,OUT/f"{topic}.docx",topic)
         build_pdf(text,OUT/f"{topic}.pdf",topic)
         supp=OUT/"supplementary"/topic; supp.mkdir(parents=True)
@@ -144,15 +150,25 @@ def main():
             "this package does not claim to duplicate or independently validate them.\n\n"
             f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\n"
             "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
-        rows.append({"id":topic,"word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING"})
+        (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\\n",encoding="utf-8")
+        rows.append({"id":topic,"source_word_count":words(source_text),"expanded_word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"INCLUDED"})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
     (OUT/"BUILD_REPORT.json").write_text(json.dumps({
         "built_at_utc":datetime.now(timezone.utc).isoformat(),
         "canonical_registry":str(REGISTRY.relative_to(ROOT)),
         "topics":rows,
-        "limitations":["Documents render the current Markdown and do not establish scientific validity or journal readiness.","Supplementary folders contain reviewer reports and evidence pointers, not invented datasets or unverified physical results.","N02 remains proposed/documented only."]
+        "limitations":["Expanded manuscripts combine canonical Markdown with topic-specific technical appendices; this does not establish scientific validity or journal readiness.","Supplementary folders contain internal reviewer reports and technical appendices; they do not fabricate datasets or unverified physical results.","N02 remains proposed/documented only.","Literature verification is preliminary and references remain subject to full-text/source-level audit."],
+        "canonical_ids":IDS
     },indent=2),encoding="utf-8")
+    (OUT/"SOURCE_AND_EVIDENCE_INDEX.md").write_text(
+        "# Source and evidence index\\n\\n"+
+        "Canonical registry: docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md\\n\\n"+
+        "Manuscript source: papers/q1_12_topic_parallel/{ID}.md\\n"+
+        "Topic-specific appendices: tools/q1_manuscript_addenda_20270102.json\\n"+
+        "Reviewer reports: papers/q1_12_topic_parallel/reviewer_reports/{ID}_REVIEW.md\\n"+
+        "Evidence and generator sources remain at their original repository paths; this release does not claim to duplicate unavailable binary datasets.\\n",
+        encoding="utf-8")
     for topic in IDS:
         Document(OUT/f"{topic}.docx")
         if (OUT/f"{topic}.pdf").stat().st_size<1000: raise SystemExit(f"PDF too small: {topic}")
