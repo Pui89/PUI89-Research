@@ -106,3 +106,35 @@ The following is a portfolio-level status, not a substitute for each paper's own
 | M02 | C — SCIENTIFIC HOLD |
 
 **No paper is A or B. No paper is declared Q1 Submission-Ready.** This is an evidence-preserving disposition, not a declaration that the work cannot become publishable.
+
+
+## 8. Current-HEAD reconciliation addendum — 2027-01-03
+
+**Current branch HEAD after reconciliation:** `a1d9fa3ea4c8c1387f19e869fd697f4a2e09f52c`.
+
+### Changes after the ledger's originally inspected HEAD
+
+- The branch advanced from `3c7a5540674f37c1a39da798f8f46b806c1cd4e9` through the closure-ledger commit and subsequent N02 prototype isolation changes.
+- Commit `fcd9ff462d8a0afeb20a3d2ab1b1847e659c8717` removed `research_tools/n02_rc_thermal_model.py` so the earlier one-node RC prototype is not treated as an active canonical research tool.
+- That removal left `tests/test_n02_rc_thermal_model.py` importing the deleted module. This was a stale, guaranteed test-collection failure if the suite collected that file.
+- Removed the obsolete test file in commit `a1d9fa3ea4c8c1387f19e869fd697f4a2e09f52c`. The current two-node synthetic protocol-development simulator `research_tools/n02_thermal_sim.py` and its corresponding tests `research_tools/test_n02_thermal_sim.py` remain present.
+
+### Verification boundary
+
+- GitHub branch ref was read back at HEAD `a1d9fa3ea4c8c1387f19e869fd697f4a2e09f52c`.
+- The obsolete test path returned HTTP 404 after deletion.
+- The current two-node simulator and its test file were fetched successfully.
+- **The local pytest suite was NOT RUN after this deletion** because this execution environment has repository read/write connector access but no checked-out repository runtime. Do not infer a passing test result from the GitHub commit.
+- The prior 164-pass result remains historical evidence for its original local snapshot only; it is not a post-reconciliation test result.
+
+### N02 disposition
+
+N02 remains **D — NOVELTY HOLD / prototype-only**. The retained two-node simulator is synthetic protocol-development infrastructure, not hardware-identified evidence, not a validated fault detector, and not proof of novelty. No N02 scientific gate is promoted by this cleanup.
+
+### Updated execution record
+
+- Defect fixed: stale test imports a withdrawn prototype module.
+- Fix type: repository hygiene / test-collection repair.
+- Commit: `a1d9fa3ea4c8c1387f19e869fd697f4a2e09f52c`.
+- Test command: `pytest -q` — **NOT RUN after fix**.
+- Scientific effect: none; all 12 paper dispositions and portfolio release HOLD remain unchanged.
