@@ -56,5 +56,7 @@ def test_sensor_stream_timestamps_remain_monotonic_at_minimum_frame_period(tmp_p
     {"seed": True},
 ])
 def test_invalid_temporal_parameters_are_rejected(tmp_path, kwargs):
+    params = {"count": 3, "seed": 89, "out_dir": tmp_path}
+    params.update(kwargs)
     with pytest.raises(ValueError):
-        generate_temporal_dataset("C01", 3, 89, tmp_path, **kwargs)
+        generate_temporal_dataset("C01", **params)
