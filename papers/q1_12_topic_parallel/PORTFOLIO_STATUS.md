@@ -22,14 +22,16 @@ See [All-12 Ten-Seed Synthetic Evidence Audit](evidence/ALL12_TEN_SEED_SYNTHETIC
 
 ### H02 dedicated priority run
 
-- Workflow [#53201938955](https://github.com/Pui89/PUI89-Research/actions/runs/53201938955); 10 seeds × 3,600 records = **36,000 H02 synthetic records**.
-- All 10 seeds had 20–29 KNOWN-label-bearing held-out groups; group-bootstrap intervals were estimable in 10/10.
-- Artifact ID `18426795696`; 31/31 internal SHA-256 entries verified.
-- Mean KNOWN coverage 27.41%; UNKNOWN 72.59%; conditional latent-outcome sensitivity 99.65%, specificity 98.46%; fault-diagnostic sensitivity/specificity 88.96%/89.12%; nearest-centroid accuracy 93.09% ±3.32 pp; Gaussian NB 100% in all seeds.
-- Scientific gate remains HOLD: per-sensor/naive-fusion comparators, end-to-end three-state prediction, complete risk–coverage, independent physical ground truth, novelty and physical validation remain incomplete.
+- Latest H02-only workflow [#53334243366](https://github.com/Pui89/PUI89-Research/actions/runs/53334243366); 10 seeds × 3,600 records = **36,000 H02 synthetic records**.
+- Workflow HEAD `30262028b6f91812952d12c7cea2aa0cd0f75d68`; workflow conclusion SUCCESS; artifact ID `18479554130`, GitHub SHA-256 `019b9fecdb28257b0005f22f5a774949856d6227b519da6dd8cb0f8e09bf04d5`.
+- All 10 seed structural and semantic audits passed. Each seed had 86–96 KNOWN-label-bearing held-out scenario groups; group-bootstrap intervals were estimable in 10/10.
+- Artifact integrity: 31/31 internal SHA-256 entries independently verified; downloaded ZIP digest matched GitHub's artifact digest.
+- Mean KNOWN coverage 27.41% (SD 0.66 pp); UNKNOWN 72.59%; nearest-centroid accuracy 85.96% (SD 1.38 pp), macro-F1 85.35% (SD 1.46 pp); Gaussian NB accuracy 82.60% (SD 1.13 pp); majority-class accuracy 61.87% (SD 1.63 pp); fault-diagnostic sensitivity/specificity 88.95%/89.12%.
+- Scientific gate remains HOLD: matched per-sensor/naive-fusion comparators, learned end-to-end three-state prediction, complete risk–coverage/selective-risk analysis, independent synthetic-generator verification, novelty and rights review remain incomplete. Physical validation is not a universal prerequisite for the synthetic-only claim.
 - The 3,600-record run is an exploratory sample-size adjustment using the same deterministic seeds after smaller runs failed the group-count criterion. It is not an independent confirmatory replication.
+- Provenance note: the report's self-declared `repository_commit` is `95366ef55632b3d6dbfdd75a5bbb2880cc9fdf58`, which differs from the workflow run's `head_sha` above. Preserve this discrepancy for reconciliation; do not claim the report's embedded commit is the workflow checkout SHA.
 
-See [H02 Ten-Seed 3,600-Record Evidence](evidence/H02_TEN_SEED_3600_RECORD_EVIDENCE_20270102.md).
+See [H02 Ten-Seed 3,600-Record Evidence — 3 January 2027 re-audit](evidence/H02_TEN_SEED_PRIORITY_EVIDENCE_20270103.md).
 
 ### Deterministic CI rechecks
 
@@ -56,7 +58,7 @@ Raw Markdown word counts are approximate and include headings, references and fi
 | C01 | 4,472 | 6,000-image synthetic benchmark plus separate ten-seed structured-feature baseline; no expert-validated biological maturity or real-image validation | Level 1 — FULL PAPER DRAFT |
 | C02 | 5,422 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | Level 1 — FULL PAPER DRAFT |
 | H01 | 3,815 | Ten-seed synthetic occupancy baseline; synthetic longitudinal linkability/attribute-inference attacks and privacy–utility frontier remain NOT RUN. Real-home data is optional external validation, not a synthetic-scope prerequisite. | Level 1 — FULL PAPER DRAFT |
-| H02 | 5,410 | 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | Level 1 — FULL PAPER DRAFT |
+| H02 | 5,410 | Latest 36,000-record run: 85.96% nearest-centroid accuracy, 27.41% KNOWN / 72.59% UNKNOWN; 86–96 held-out test groups per seed; matched sensor-fusion baselines and complete risk–coverage remain NOT RUN | Level 1 — FULL PAPER DRAFT |
 | N01 | 3,776 | Expanded luggage-impact prior art and event-conditioned formulation; no continuous temporal episode reconstruction or boundary metrics | Level 1 — FULL PAPER DRAFT |
 | N02 | 3,622 | Expanded thermal-observer literature and proposed RC-network/control formulation; no results accepted under canonical PROPOSED / DOCUMENTED ONLY scope | Below Level 1 — scope-locked working draft |
 | M01 | 3,352 | Expanded flood-depth prior art and scalar noise model; baseline below majority reference in 10/10 seeds; no rider-view imagery or physical flood trial | Level 1 — FULL PAPER DRAFT |
@@ -103,7 +105,7 @@ Level 1 means substantive manuscript structure and academic content exist; it do
 | Canonical scope and structural governance | PASS on latest CI |
 | All-12 artifact integrity and split isolation | PASS in independent artifact audit |
 | H02 synthetic priority execution and integrity | PASS; scientific gate HOLD |
-| Independent synthetic GT recomputation / real-world external validation | Synthetic integrity/semantic checks reported PASS for All-12; real-world external validation NOT PERFORMED and not a universal synthetic-paper prerequisite |
+| Independent synthetic GT recomputation / real-world external validation | Synthetic integrity/semantic checks reported PASS for All-12; independent alternate-generator verification and real-world external validation NOT PERFORMED. Real-world validation is not a universal synthetic-paper prerequisite |
 | Physical validation | NOT PERFORMED |
 | Claim-level novelty and patent review | HOLD — all 12 |
 | Evidence-complete papers | 0 |
