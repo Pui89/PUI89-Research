@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Leakage-aware classical baseline for the integrated PUI89 synthetic schema.
 
-UNKNOWN labels are excluded from supervised scoring and coverage is reported.
-Simulator/latent/true-state fields are excluded from model inputs. Model fitting
-requires an explicit SYNTHETIC_ONLY acknowledgement.
+For most topics, UNKNOWN task labels are excluded from supervised scoring. H02 is a
+deliberate exception: simulator-only latent hazard truth is a separate binary target
+used across KNOWN and UNKNOWN evidence states; operational evidence-state coverage
+is reported separately. Simulator/latent/true-state fields are excluded from inputs.
 """
 from __future__ import annotations
 import argparse, hashlib, json, math, time, sys, random
@@ -1276,7 +1277,7 @@ def run(root: Path, output: Path, authorize: bool):
         "limitations": [
             "Classical ML and direct sensor/physics baselines only; no deep-learning weights or model checkpoint.",
             "Simulator/latent/true-state feature fields are excluded from model inputs.",
-            "UNKNOWN ground truth remains UNKNOWN and is excluded from supervised scoring; coverage is reported.",
+            "UNKNOWN evidence-state records are excluded from supervised scoring where the task target is the evidence state; H02 instead uses simulator-only latent hazard truth across KNOWN and UNKNOWN evidence states and reports operational evidence coverage separately.",
             "Confidence intervals are conditional on independent scenario-group definitions and synthetic scenario sampling.",
             "Synthetic calibration and stress tests do not establish physical validation, real-world performance, novelty or Q1 readiness.",
         ],
