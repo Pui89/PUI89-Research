@@ -1,0 +1,1 @@
+record_id,topic_id,stage,ai_recommendation,ai_rationale,ai_evidence_span,model_provider,model_version,prompt_template_version,ai_run_id,human_decision,human_reviewer,decision_date,exclusion_reason,adjudication_status,adjudicator,adjudication_date,notes
