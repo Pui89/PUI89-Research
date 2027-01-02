@@ -117,3 +117,55 @@ No topic currently satisfies this release rule based on evidence in this remedia
 **TESTING:** NOT YET RUN.  
 **DATA RIGHTS:** no dataset approved; no data downloaded.  
 **TRAINING / PHYSICAL VALIDATION:** NOT AUTHORIZED / NOT PERFORMED.
+
+
+## 8. Governance lifecycle correction added in this remediation branch
+
+A code-level inconsistency was found in the offline governance guard: its evidence-stage list used the older generic `APPROVED` label, while the canonical evidence lifecycle uses `RIGHTS_APPROVED` to distinguish legal/data admission from later implementation approval. The guard now uses the canonical ordered lifecycle:
+
+`PROPOSED → DISCOVERED → SCREENED → RIGHTS_APPROVED → IMPLEMENTED → TRAINED → TESTED → VALIDATED`
+
+For backward compatibility, legacy evidence records with `stage: APPROVED` are normalized to `RIGHTS_APPROVED`. The guard operator note was updated, and a regression test file was added at `tests/test_governance_evidence_stages.py`.
+
+**Execution status:** the new regression tests and the full test suite have NOT RUN in this environment. This is an implemented code/documentation change, not a test PASS. The change does not approve any dataset or authorize training.
+
+
+## 9. Claim-level patent inspection — targeted five-topic batch (23 December 2026)
+
+The novelty register now contains inspected claim-text collision charts for H02, N02, V01, M01 and M02. Strongest overlaps found in this batch:
+- H02: granted US smart-home sensor malfunction claims and a WO home energy/fault mitigation family.
+- N02: CN116480535A/B claims a thermal-path prediction + residual threshold method for fan-component temperature faults; a thermal residual alone is not a novelty contribution.
+- V01: US20260185864A1 claim 1/3 expressly covers vehicle road-water hazard sensing, water-depth estimation and passage alerts (Google Patents displays the application as abandoned; disclosure remains relevant prior art).
+- M01: active CN116758134A/B claim 1 covers monocular + binocular point-cloud water-depth estimation using front-wheel dimensions/waterline.
+- M02: pending CN122186126A claim 1 and dependent claims cover synchronized two-wheeler sensor/actuator/network anomaly detection, anomaly grading, degraded stability control and redundant-sensor checks.
+
+**Decision:** all five remain HOLD / NOT CLEARED. The strongest immediate redesign pressure is N02, M01 and M02. This is a partial claim-text pass, not a complete family review: C01, C02, S01, S02, H01, N01 and V02 still need equivalent work, and all five reviewed families require official-record/prosecution/family confirmation. No novelty PASS, rejection, FTO conclusion or legal opinion is claimed.
+
+
+## 10. Extended first-pass collision screen across all 12 topics
+
+The novelty register now records additional claim-text and closest-literature collision leads for C01, C02, S01, S02, H01, N01 and V02. Combined with the five-topic claim-text batch in Section 9, all 12 canonical topics now have at least one documented prior-art collision lead. This closes the *discovery coverage gap* only; it does not close G1.
+
+Most important overlaps in this extension:
+- C01: coconut visual quality/maturity classification using GLCM/SVM, EfficientNet and colour/texture/shape features.
+- C02: occlusion-aware coconut cluster detection, multi-class cluster/leaf detection, 3D fruit reconstruction and picking-point location.
+- S01: quadruped RGB-D/IMU/point-cloud/foot-force reachability mapping and soft-terrain traversability maps.
+- S02: legged-robot inertial sensor noise suppression for contact-induced vibration; source attribution remains a possible but unproven distinction.
+- H01: active US12044789B2 claims device-free Wi-Fi CSI motion/occupancy estimation.
+- N01: active US12748941B2 family claims luggage-tag inertial data/IMU/impact readings for luggage-mass estimation; adjacent to, but not identical with, event reconstruction.
+- V02: pending US20220315052A1 claims hazard probability using operational information, perception-quality/error-rate and policy-error-rate.
+
+**G1 status:** 12/12 HOLD / NOT CLEARED. Complete family consolidation, prosecution and official-register checks, closest-paper full-text review, exact limitation mapping and inventive-step analysis remain outstanding. No novelty PASS or FTO conclusion is asserted.
+
+
+## 11. Static structural verification of the remediation branch
+
+A read-back check was performed against the actual files on `fix/12topic-rights-stage-and-claim-review-20261223` using GitHub repository content retrieval (not a local Python test run):
+
+- PASS — canonical registry contains exactly the ordered 12 IDs: C01, C02, S01, S02, H01, H02, N01, N02, V01, V02, M01, M02.
+- PASS — the first 12 topic rows in the Novelty Screening Register match the canonical registry product owner and full title for all 12/12 topics.
+- PASS — the same 12 rows all retain Novelty HOLD (N02 also remains PROPOSED).
+- PASS — governance guard source declares the canonical RIGHTS_APPROVED lifecycle and the legacy APPROVED → RIGHTS_APPROVED alias.
+- PASS — the new evidence-stage regression test file is present on the branch.
+
+**Scope of this check:** selected-file content and table alignment only. It does not scan all 711 repository paths, validate every linked product repository, execute Python, run pytest, verify patent families, approve datasets or authorize training. Full repository-wide consistency and runtime testing remain NOT YET VERIFIED.
