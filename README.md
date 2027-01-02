@@ -16,6 +16,8 @@ Product-specific engineering workflow covering component/datasheet verification,
 
 ## Q1 full-text research pipeline — free/open and local-first
 
+- [AI-Assisted SLR & Human Verification Standard](docs/q1-publication/PUI89_AI_ASSISTED_SLR_HUMAN_VERIFICATION_STANDARD_20270102.md) — mandatory human-reviewed screening, source-verified extraction, citation integrity, PRISMA audit trail, AI run logging and fail-closed release gates for all 12 canonical topics. **STANDARD DOCUMENTED; topic-level execution remains unverified.**
+
 - [PUI89 Q1 Free Full-Text Research Pipeline](docs/q1-publication/PUI89_Q1_FREE_FULL_TEXT_RESEARCH_PIPELINE_20261224.md) — lawful full-text acquisition, free metadata sources, rights ledger, 12-topic search strategy, systematic-review evidence, manuscript package and Q1 zero-fee verification gates.
 - [Free Literature Metadata Harvester](research_tools/harvest_open_literature.py) — Crossref + Europe PMC metadata discovery (no API key) for all 12 canonical topics; exports CSV/JSONL/report; no paywall bypass or automatic PDF reuse. **Source implemented; runtime/API tests NOT YET VERIFIED.**
 
