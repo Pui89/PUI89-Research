@@ -55,7 +55,7 @@ Raw Markdown word counts are approximate and include headings, references and fi
 |---|---:|---|---|
 | C01 | 4,472 | 6,000-image synthetic benchmark plus separate ten-seed structured-feature baseline; no expert-validated biological maturity or real-image validation | Level 1 — FULL PAPER DRAFT |
 | C02 | 5,422 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | Level 1 — FULL PAPER DRAFT |
-| H01 | 3,815 | Expanded PIR/thermal privacy-related work, nuisance-source model and ten-seed synthetic occupancy baseline; no real-home privacy attack or non-linkability test | Level 1 — FULL PAPER DRAFT |
+| H01 | 3,815 | Ten-seed synthetic occupancy baseline; synthetic longitudinal linkability/attribute-inference attacks and privacy–utility frontier remain NOT RUN. Real-home data is optional external validation, not a synthetic-scope prerequisite. | Level 1 — FULL PAPER DRAFT |
 | H02 | 5,410 | 36,000-record ten-seed run; group CIs estimable; 72.59% UNKNOWN and generator-target reconstructibility remain material | Level 1 — FULL PAPER DRAFT |
 | N01 | 3,776 | Expanded luggage-impact prior art and event-conditioned formulation; no continuous temporal episode reconstruction or boundary metrics | Level 1 — FULL PAPER DRAFT |
 | N02 | 3,622 | Expanded thermal-observer literature and proposed RC-network/control formulation; no results accepted under canonical PROPOSED / DOCUMENTED ONLY scope | Below Level 1 — scope-locked working draft |
@@ -103,7 +103,7 @@ Level 1 means substantive manuscript structure and academic content exist; it do
 | Canonical scope and structural governance | PASS on latest CI |
 | All-12 artifact integrity and split isolation | PASS in independent artifact audit |
 | H02 synthetic priority execution and integrity | PASS; scientific gate HOLD |
-| Independent ground truth / real-world validation | NOT PERFORMED |
+| Independent synthetic GT recomputation / real-world external validation | Synthetic integrity/semantic checks reported PASS for All-12; real-world external validation NOT PERFORMED and not a universal synthetic-paper prerequisite |
 | Physical validation | NOT PERFORMED |
 | Claim-level novelty and patent review | HOLD — all 12 |
 | Evidence-complete papers | 0 |
