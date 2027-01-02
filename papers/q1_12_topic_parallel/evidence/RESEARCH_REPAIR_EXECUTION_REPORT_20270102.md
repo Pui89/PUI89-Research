@@ -1,0 +1,135 @@
+# PUI89 — 12-Paper Scientific Validation & Research Repair
+## Execution Report — 2027-01-02
+
+**Scope:** Canonical 12 topics; evidence-first; synthetic-only local execution; no journal submission, merge, publication, paid service, or external manuscript upload.
+
+**Overall status: DEVELOPMENT / Q1 HOLD.** This report records actual work completed and explicitly distinguishes code/test validation from scientific validity and external review.
+
+## 1. Baseline inspected
+
+Inspected the consolidated release archive and verified the presence of 12 Markdown manuscripts, 12 PDFs, 12 DOCX files, 12 supplementary folders, the evidence register, 12 topic experiment configurations, research tools, and automated tests. The original build report states that the 8-page count is generic A4 rendering rather than journal-template compliance; it also records N02 as proposed/documented only and literature verification as preliminary.
+
+The canonical registry remains authoritative: `docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md`. No title or scope was changed.
+
+## 2. Code and test repairs
+
+### 2.1 S02 preflight target mismatch
+
+The generator and semantic validator declared the S02 ground-truth target as `terrain_induced_vs_robot_originated_vibration_source_attribution`, while `research_tools/preflight_synthetic_baseline.py` expected the obsolete string `terrain_vibration_vs_robot_anomaly_attribution`. This caused the preflight to reject every S02 record even though generated records matched the canonical semantic target.
+
+Correction: aligned the preflight mapping to the canonical semantic target and added a regression test asserting that the preflight target registry exactly matches `pui89_core.synthetic_semantics.EXPECTED_TARGETS`.
+
+### 2.2 Test discovery and governance
+
+- Added `tests/conftest.py` to make the project root and `src/` importable in clean local pytest runs.
+- Strengthened the governance guard so a headerless compact topic row cannot silently substitute a non-canonical title when its product cell matches the canonical product.
+- Added fallback lookup for the packaged canonical registry under `source_evidence/docs/`.
+
+### 2.3 Actual test execution
+
+Command: `PYTHONPATH=.:src pytest -q --disable-warnings --maxfail=10`
+
+Result: **149 passed, 14 warnings, 3 subtests passed** (23.81 seconds) in the repaired local source tree.
+
+Structural governance check with `--skip-links`: **PASS — 12 canonical topic IDs**. This is structural only, not scientific, novelty, legal, physical, or journal validation.
+
+The full local-package link check reports 98 missing/escaping relative links in the extracted release archive. The archive has a flattened delivery layout and does not contain every linked repository-relative figure/evidence/document path. Treat this as a package/source-tree completeness HOLD; do not infer that the full GitHub repository has the same 98 defects.
+
+## 3. Actual synthetic generation and audit
+
+### 3.1 Main generation run
+
+Command: `run_q1_local_pipeline.py --output-dir runs/repair_validation_seed8901 --count 1200 --seed 8901 --workers 4 --timeout 900 --authorize-synthetic-baseline`
+
+The outer execution window expired during the combined pipeline. Generation and audit artifacts were completed and inspected:
+
+- 12/12 topics generated.
+- 1,200 records per topic; 14,400 total.
+- `audit_report.json`: **PASS**, 14,400 records audited, zero problems.
+- Manifest records generator version, split policy, scenario-group counts, per-topic SHA-256 and synthetic-only status.
+- The subsequent model/baseline stage did not complete in this run: **NOT RUN / TIME-LIMITED**, not PASS.
+
+After correcting the S02 mapping, direct preflight returned `HOLD_TRAINING_NOT_AUTHORIZED` with zero problems. This is the expected fail-closed result because preflight is not authorization to train.
+
+### 3.2 Small exploratory end-to-end baseline
+
+Command: `run_q1_local_pipeline.py --output-dir runs/repair_smoke_seed8902 --count 120 --seed 8902 --workers 2 --timeout 90 --authorize-synthetic-baseline`
+
+Generation, audit and classical baseline all completed. This smoke run has only 120 records per topic and is not confirmatory or suitable for replacing manuscript results.
+
+| Topic | Synthetic test accuracy | Macro-F1 | Test label coverage | Majority accuracy | Interpretation |
+|---|---:|---:|---:|---:|---|
+| C01 | 0.967 | 0.897 | 0.938 | 0.600 | Exploratory baseline; tiny test set |
+| C02 | N/A | N/A | 1.000 | N/A | Geometric baseline; uncertainty calibration HOLD; only 16 test groups, too few for configured group CI |
+| S01 | 0.667 | 0.400 | 0.900 | 1.000 | Below majority baseline; HOLD |
+| S02 | 0.882 | 0.871 | 0.654 | 0.647 | Synthetic classification only; not source reconstruction |
+| H01 | 0.958 | 0.952 | 1.000 | 0.333 | Synthetic occupancy utility only; no privacy-attack evidence |
+| H02 | 1.000 | 1.000 | 0.160 | 0.250 | Very low known-label coverage; conditional accuracy is not overall hazard evidence |
+| N01 | 0.739 | 0.805 | 0.958 | 0.000 | Exploratory event proxy; temporal reconstruction not established |
+| N02 | 0.533 | 0.531 | 0.882 | 0.267 | Does not override proposed-only/novelty-HOLD status |
+| V01 | 0.833 | 0.619 | 0.706 | 0.917 | Below majority baseline; HOLD |
+| V02 | 1.000 | 1.000 | 0.326 | 0.467 | Low coverage; conditional accuracy does not establish calibrated abstention |
+| M01 | 0.833 | 0.734 | 0.818 | 0.889 | Below majority baseline; HOLD |
+| M02 | 0.769 | 0.768 | 0.684 | 0.500 | Simplified synthetic baseline only; no validated two-wheel dynamics |
+
+These values are from one small smoke dataset, not ten-seed estimates, and must not be inserted into the main manuscripts as final results.
+
+### 3.3 Ten-seed smoke orchestration
+
+A ten-seed run was started at 120 records per topic per seed with a four-worker global cap. The execution window expired after two seeds completed. Both completed seeds produced `PASS_SYNTHETIC_6X12_PARALLEL_AUDIT`; remaining seeds were not completed. This is **2/10 completed**, not a ten-seed PASS. Earlier ten-seed evidence in the existing register remains separate and was not overwritten.
+
+## 4. Preliminary literature and novelty signals
+
+A preliminary web search surfaced direct prior art that narrows several novelty claims. This is not a systematic review, complete citation verification, or patent/FTO clearance.
+
+| Topic | Directly relevant prior art surfaced | Immediate consequence |
+|---|---|---|
+| C01 | Coconut maturity/appearance and occlusion-aware cluster detection: DOI 10.1016/j.biosystemseng.2020.12.002; 10.3390/foods11233903; 10.1016/j.compag.2025.109979; 10.17485/IJST/v19i38.1293 | Cannot claim first coconut image classification, visual-variation handling or occlusion-aware coconut vision. Narrow to non-maturity operational taxonomy and benchmark only if utility is justified. |
+| C02 | Occlusion-aware coconut-cluster detection and harvesting perception: DOI 10.3390/foods11233903; 10.1016/j.compag.2025.109979 | Must compare task boundary and 3D localization carefully; novelty HOLD pending full-text comparison. |
+| S01 | Robot-centric/policy-dependent quadruped traversability: DOI 10.1109/TRO.2025.3645885; 10.1016/j.robot.2023.104494 | Robot-conditioned traversability is established prior art. Generic terrain classification is not novel; require a precise uncertainty contribution and independent validation. |
+| S02 | Mobile-robot vibration source attribution using IMU/current and condition monitoring: DOI 10.3390/math11183804; 10.3390/math11163594; 10.3390/math11173682 | Terrain/system vibration distinction is already addressed. Classification alone cannot support a physics-guided source-separation claim; require signal decomposition/reconstruction and fair comparisons. |
+| H01 | Privacy-preserving occupancy sensing: DOI 10.4218/etrij.2025-0022; 10.1007/s00521-023-09162-z; 10.1016/j.enbuild.2015.01.043 | Identity-free occupancy is not new by itself. Demonstrate privacy/utility trade-off, attack resistance, or a defensible new protocol. |
+| H02 | Uncertainty/reliability-aware multimodal fire/smoke simulation with corruption/dropout: DOI 10.1016/j.array.2026.101124 | Strong adjacent prior art. Differentiate with a home-hazard evidence contract, fault model, calibrated abstention and leakage-free independent truth. |
+| N01 | Targeted searches did not yet identify sufficiently close luggage-handling event reconstruction prior art. | No novelty conclusion possible. Broaden to baggage handling, package impact, inertial event segmentation and transport shock reconstruction. |
+| N02 | Thermal fault diagnosis, RC/lumped thermal models, residual detection and fan degradation: DOI 10.1016/j.ijrefrig.2006.12.012; 10.1016/j.microrel.2016.01.020; 10.1016/j.ijheatmasstransfer.2021.121291; 10.1016/j.applthermaleng.2023.120277 | Thermal residual detection and cooling/fan degradation are established. N02 remains PROPOSED / NOVELTY HOLD pending distinct portable-luggage/edge-AI contribution. |
+| V01 | Road-water depth estimation and vision-based flood depth: DOI 10.3390/s22228940; 10.3390/lubricants12010002; 10.1016/j.rsase.2025.101827; 10.1109/ACCESS.2026.3746267 | Road-water depth estimation is established. Vehicle-centric/adverse-condition combination needs a precise differentiated contribution and external validation. |
+| V02 | Asynchronous multimodal fusion and sensor-fault resilient estimation: DOI 10.1109/JSYST.2026.3720665; 10.1016/j.ress.2026.113375; 10.1016/j.conengprac.2024.106192 | Asynchronous fusion and sensor-fault tolerance are established. Require a distinct risk formulation, calibrated abstention and coverage-risk contribution. |
+| M01 | Road water-depth estimation from accelerometry and traffic images/vehicle geometry: DOI 10.3390/s22228940; 10.3390/lubricants12010002; 10.1016/j.rsase.2025.101827; 10.1109/ACCESS.2026.3746267 | Generic rider-view/flood-depth claims are high-overlap. Define what two-wheel-specific risk geometry adds beyond road-depth estimation and vehicle references. |
+| M02 | Motorcycle roll-angle/state estimation and two-wheel dynamics: DOI 10.3390/s22228991; 10.1109/MetroAutomotive57488.2023.10219133; 10.4271/2023-01-1828 | Motorcycle dynamics/state estimation are established. A validated reduced-order model and distinct fault-detection question are required; simplified yaw thresholding is insufficient. |
+
+## 5. Independent review
+
+Internal topic-specific reviewer briefs exist. No Valency or third-party review session was launched; no external manuscript upload was performed. No external peer review has been received. External review remains **PENDING**.
+
+## 6. Release gates
+
+| Gate | Portfolio status | Evidence/limitation |
+|---|---|---|
+| G1 Literature/reference verification | HOLD | Preliminary search only; complete source-level DOI audit and systematic screening not done |
+| G2 Novelty/contribution | HOLD | Direct prior-art overlaps identified; claim-level comparison and patent review incomplete |
+| G3 Methodological validity | HOLD | Topic-specific design issues remain; S02 preflight defect repaired, but all construct/leakage issues not cleared |
+| G4 Data/ground-truth integrity | PARTIAL PASS / HOLD | Generator consistency and split audit pass for seed 8901; independent physical/real-world GT absent |
+| G5 Reproducible experiments | PARTIAL / HOLD | 149 tests pass; one exploratory 12-topic baseline completed; 1,200-record baseline time-limited; ten-seed smoke 2/10 |
+| G6 Baseline/statistics | HOLD | Small exploratory test splits; C02 calibration not met; S01/V01/M01 below majority; H02/V02 low coverage |
+| G7 Robustness/limitations | HOLD | Synthetic stress only; no sim-to-real robustness |
+| G8 Independent review | PENDING | No external review received |
+| G9 Journal scope/guidelines | NOT RUN | No target journal selected/verified |
+| G10 Final files | HOLD | Generic PDFs within 8 pages; journal template and archive link completeness not established |
+
+## 7. Priority repair queue
+
+1. S01, V01, M01: investigate below-majority performance and improve task-specific estimands/baselines.
+2. H02, V02: address low coverage and report risk-versus-coverage, not conditional accuracy alone.
+3. C02: improve uncertainty calibration and obtain enough independent scene groups.
+4. S02: implement actual signal decomposition/reconstruction metrics.
+5. N02: implement thermal network and compare with RC/lumped observer/fan-fault prior art; retain novelty HOLD.
+6. N01: broaden literature search and implement full temporal reconstruction.
+7. M02: validate reduced-order two-wheel dynamics against an independent reference model.
+8. C01/H01: complete taxonomy/privacy construct validation and external-domain tests.
+9. Complete DOI/full-text audit, systematic search logs, patent-family screening and journal selection for all 12.
+
+## 8. Final decision
+
+No manuscript is Q1-READY. No real-world or physical validation is claimed. Synthetic visual panels are schematics, not data. Small smoke-run metrics must not replace manuscript results. Code repairs are on this development branch only; the branch has not been merged to `main`, published as a release, or submitted to a journal.
+
+**Final portfolio disposition: Q1 RELEASE HOLD.**
