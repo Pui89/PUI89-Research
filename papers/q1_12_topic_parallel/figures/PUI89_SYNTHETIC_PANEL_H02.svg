@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+ <rect width="1400" height="760" fill="#f7f9fb"/><rect width="1400" height="120" fill="#24384d"/>
+ <text x="64" y="72" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff">H02 — Multimodal hazard evidence</text>
+ <rect x="60" y="155" width="1280" height="455" rx="24" fill="#fff" stroke="#d4dde5" stroke-width="3"/>
+ <g><rect x="150" y="220" width="230" height="180" rx="18" fill="#e6f0f5" stroke="#49677c" stroke-width="5"/><rect x="450" y="220" width="230" height="180" rx="18" fill="#e6f0f5" stroke="#49677c" stroke-width="5"/><rect x="750" y="220" width="230" height="180" rx="18" fill="#f6e7dc" stroke="#b46b44" stroke-width="5"/><g fill="#4b8b83"><circle cx="265" cy="300" r="36"/><circle cx="565" cy="300" r="36"/></g><path d="M380 310 H450 M680 310 H750" stroke="#52677b" stroke-width="8"/><path d="M810 275 L920 350 M920 275 L810 350" stroke="#b46b44" stroke-width="12"/></g>
+ <g font-family="Arial,sans-serif" font-size="25" fill="#31475b" font-weight="600">
+ <text x="105" y="660">T</text><text x="500" y="660">h</text><text x="900" y="660">e</text></g>
+ <g stroke="#9eacb8" stroke-width="2"><path d="M420 640 V685 M830 640 V685"/></g>
+ <rect x="60" y="700" width="1280" height="42" rx="10" fill="#fff0d9" stroke="#d9a35c"/>
+ <text x="700" y="729" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#85521c">SYNTHETIC SCHEMATIC — NOT EMPIRICAL DATA OR MEASURED RESULTS</text>
+ </svg>
