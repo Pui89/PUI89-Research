@@ -91,3 +91,14 @@ Each seed used trajectory-disjoint partitions of 420 training, 90 validation and
 ## 7. Gate decision
 
 **N01 disposition: C — SCIENTIFIC HOLD.** The reproduced ten-seed experiment is a meaningful synthetic temporal benchmark, but it does not establish Q1 submission readiness, novelty, physical validity or generalization. The manuscript and supplement have been corrected to use the archived evaluator's results. The superseded JSON must not be used for future reporting.
+
+## 8. Independent local reproduction and test record
+
+A second full execution used the packaged N01 evaluator `research_tools/evaluate_n01_trajectory_baselines.py` from the local source snapshot, with the core generator, frozen split, baseline and statistical utility files verified against the current branch by Git blob SHA. It generated the same aggregate classification, frame-level, timing, stress and 9/10 negative-control results. Its machine-readable output SHA-256 was `045d0674e6634bb7d7ed8bfd5ae227b3be3587b8817b217be5ebccef78d3c9ff`. The runner returned process exit code 1 because its scientific gate is HOLD; the JSON report itself records all ten seeds as completed and the scientific gate as HOLD. This is an intentional fail-closed exit, not an execution crash.
+
+Local package-snapshot tests:
+- N01 temporal evaluation + temporal sequence tests: **27 passed**.
+- H02 evidence outcome + H02 priority runner tests: **7 passed**.
+- These are local test executions against a source snapshot whose core files were matched to the current branch; they are not GitHub Actions results.
+
+The first JSON artifact remains superseded. The manuscript values use the archived current-branch evaluator's reproducible output and are not based on the earlier, unreconciled frame metrics.
