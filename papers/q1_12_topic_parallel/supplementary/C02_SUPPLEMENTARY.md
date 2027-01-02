@@ -42,3 +42,23 @@ A reproducible reconstruction study must declare world/camera/object frames, han
 The all-12 portfolio run independently generated ten C02 synthetic replicates (1,200 records per seed). Mean 3D position error was 0.06933 ± 0.00395 m; P95 error was 0.21954 ± 0.02405 m; range MAE was 0.06911 ± 0.00395 m; and reprojection RMSE was 0.19666 ± 0.00646 px. Nominal 95% position and range point coverage averaged 96.98% and 97.12%, respectively. Although group-bootstrap intervals were estimable in all ten seeds, the position-coverage lower bound reached 95% in only 3/10 seeds. The result therefore does not establish robust group-level nominal calibration. The 4.50 m single-view comparator is a weak sanity check, not a state-of-the-art benchmark. All measurements remain synthetic pinhole-projection results with known calibration and correspondences. See the [portfolio evidence audit](../evidence/ALL12_TEN_SEED_SYNTHETIC_EVIDENCE_AUDIT_20270102.md).
 
 ![Figure C02. Empirical 95% position coverage and within-seed scenario-group bootstrap intervals across ten seeds.](../figures/C02_group_bootstrap_coverage.svg)
+
+
+---
+
+### 7.8 Group-max conformal comparison
+
+To test the closest recent uncertainty-calibration direction, a group-max split-conformal comparator was implemented locally on the same five archived C02 seeds. For each KNOWN record, the nonconformity score was the 3D position error divided by its deterministic 64-draw Monte Carlo 95% position radius. The calibration score for each validation scenario group was the maximum record score in that group. A finite-sample 95% quantile was fitted on validation groups only and evaluated on the held-out test groups. The comparator and current scale selector use the same Monte Carlo score family; the calibration rule is the changed factor. This is not a reproduction of Dong and Li (2026).
+
+| Seed | Calibration groups | Test groups | Group-max conformal group coverage | Existing scale-1.25 group coverage | Mean conformal radius (m) | Existing mean radius (m) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 18901 | 19 | 36 | 100.00% | 83.33% | 0.2979 | 0.1973 |
+| 28901 | 20 | 36 | 94.44% | 83.33% | 0.2470 | 0.1989 |
+| 38901 | 20 | 36 | 94.44% | 86.11% | 0.2422 | 0.2031 |
+| 48901 | 20 | 36 | 91.67% | 86.11% | 0.2274 | 0.2022 |
+| 8901 | 19 | 36 | 97.22% | 83.33% | 0.2493 | 0.2141 |
+| **Mean** | **19.6** | **36** | **95.56%** | **84.44%** | **0.2528** | **0.2031** |
+
+Mean record-level coverage was 99.24% for the group-max comparator versus 97.20% for the current selector. The conformal comparator's mean radius was 24.4% larger. In all five seeds, the finite-sample quantile was the maximum validation-group score because only 19–20 calibration groups were available. The test group coverage was below 95% in one seed (91.67%) and therefore does not support a claim of consistently attained 95% group coverage. Wilson intervals are wide with only 36 test groups per seed.
+
+This is a negative result for the existing scale selector's group-level coverage, and a conservative improvement for the simple group-max comparator. Group exchangeability remains an assumption; the comparator is not a faithful reproduction of Dong and Li's visibility-aware geometric/photometric method. Full per-seed outputs and limitations are in [the group-conformal evidence record](evidence/C02_GROUP_CONFORMAL_COMPARISON_20270101.md). The reproducible implementation is [c02_group_conformal_baseline.py](../../research_tools/c02_group_conformal_baseline.py).
