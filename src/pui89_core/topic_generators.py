@@ -34,8 +34,18 @@ def _scenario(c,r):
   d=_r(sum(v*v for v in xyz)**.5)
   return {"visible_views":views,"occlusion_mask":occlusion_mask,"projected_pixels":projected,"camera_intrinsics":{"fx_px":fx,"fy_px":fy,"cx_px":cx,"cy_px":cy},"camera_lateral_offsets_m":list(offsets),"camera_calibration_known":True,"target_geometry_known":True,"projection_noise_sigma_px":.35},{"target":"3d_harvest_target_localization","value":{"localization_valid":visible and err<=1.0,"range_m":d,"center_camera_m":xyz,"reprojection_error_px":err} if visible else None,"status":"KNOWN" if visible else "UNKNOWN","source":"known_3d_geometry_calibrated_pinhole_projection_and_injected_pixel_noise","rule":"target sampled inside common image frustum; four calibrated lateral views; per-pixel Gaussian observation noise sigma=0.35px; RMS residual calculated against known projected geometry; at least two visible views required; synthetic projection only"}
  if c=="S01":
-  s=_r(r.uniform(0,45),3); rough=_r(r.random()); step=_r(r.uniform(0,.35),3); clear=_r(r.uniform(0,.45),3); mu=_r(r.uniform(.1,1)); known=r.random()>.04; safe=s<=25 and rough<=.55 and step<=.18 and clear>=.18 and mu>=.35
-  return {"slope_deg":s,"roughness_index":rough,"step_height_m":step,"footprint_clearance_m":clear,"friction_coefficient":mu,"robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"terrain_mesh_geometry_and_declared_robot_limits","rule":"slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35"}
+  # Latent terrain properties define deterministic simulator truth. Model inputs
+  # receive noisy sensor/estimator observations, never the exact truth values.
+  s_true=r.uniform(0,45); rough_true=r.random(); step_true=r.uniform(0,.35); clear_true=r.uniform(0,.45); mu_true=r.uniform(.1,1)
+  s=_r(max(0.0,s_true+r.gauss(0,.8)),3)
+  rough=_r(max(0.0,min(1.0,rough_true+r.gauss(0,.04))))
+  step=_r(max(0.0,step_true+r.gauss(0,.015)),3)
+  clear=_r(max(0.0,clear_true+r.gauss(0,.015)),3)
+  mu_est=_r(max(.05,min(1.0,mu_true+r.gauss(0,.06))))
+  known=r.random()>.04
+  safe=s_true<=25 and rough_true<=.55 and step_true<=.18 and clear_true>=.18 and mu_true>=.35
+  latent={"slope_true_deg":_r(s_true,4),"roughness_true_index":_r(rough_true,5),"step_height_true_m":_r(step_true,4),"footprint_clearance_true_m":_r(clear_true,4),"surface_friction_true":_r(mu_true,5)}
+  return {"slope_estimate_deg":s,"roughness_estimate_index":rough,"step_height_estimate_m":step,"footprint_clearance_estimate_m":clear,"friction_estimate":mu_est,"measurement_noise_model":"slope_sigma_0.8deg;roughness_sigma_0.04;step_sigma_0.015m;clearance_sigma_0.015m;friction_sigma_0.06","robot_config_id":"sentinel_quadruped_baseline_v1","geometry_known":known},{"target":"robot_specific_traversability","value":("traversable" if safe else "non_traversable") if known else None,"status":"KNOWN" if known else "UNKNOWN","source":"latent_terrain_mesh_physics_and_declared_robot_limits","rule":"GT uses latent terrain truth: slope<=25deg;roughness<=0.55;step<=0.18m;clearance>=0.18m;friction>=0.35; model inputs are noisy estimates only","simulator_latent_truth_audit_only":latent}
  if c=="S02":
   from .s02_vibration import generate_s02_episode
   sensor_fault=r.choice(("none","none","none","none","none","none","none","none","bias","drift","dropout","saturation"))
@@ -222,6 +232,7 @@ def validate_topic_records(rows):
   if any(k in gt for k in ("prediction","model_prediction","pseudo_label_value","human_label")): errors.append(f"{p}:forbidden_gt_field")
   forbidden_by_topic={
    "C02":{"target_center_camera_m","range_m","reprojection_error_px"},
+   "S01":{"slope_true_deg","roughness_true_index","step_height_true_m","footprint_clearance_true_m","surface_friction_true"},
    "S02":{"simulator_latent_truth_audit_only","gait_component_mps2","terrain_component_mps2",
     "robot_anomaly_component_mps2","sensor_noise_component_mps2","terrain_event_indices",
     "robot_fault_type","terrain_type","sensor_fault_injected"},
