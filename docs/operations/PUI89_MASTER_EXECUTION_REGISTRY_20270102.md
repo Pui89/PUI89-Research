@@ -152,3 +152,37 @@ This correction is a software implementation change only. It does not establish 
 
 **North Star:** Globally Trusted Industrial AI & Physical Intelligence Platform Company.  
 **Build. Prove. Deliver.**
+
+
+## Phase 2 parallel implementation log — 3 January 2027
+
+### Changes created on isolated execution branches
+
+| Workstream | Branch | Implemented change | Review |
+|---|---|---|---|
+| Research | `execution/phase2-leakage-audit-20270102` | Empty leakage-audit input now fails closed with `empty_dataset`; regression test added. | [Draft PR #453](https://github.com/Pui89/PUI89-Research/pull/453) |
+| NOMAD | `execution/phase2-nomad-20270103` | SHIELD classifier rejects invalid object types, non-boolean flags, malformed severity/evidence references; severity whitespace normalized; tests added. | [Draft PR #217](https://github.com/Pui89/AI-Mobile-Assistant-Robot/pull/217) |
+| Sentinel | `execution/phase2-sentinel-20270103` | Same fail-closed SHIELD input-boundary correction and regression tests. | [Draft PR #323](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot/pull/323) |
+| Global SUV | `execution/phase2-suv-20270103` | Freshness validator rejects non-string timestamps, invalid/negative/boolean age limits and invalid `now`; observation/proposal validators reject wrong object types; tests added. | [Draft PR #199](https://github.com/Pui89/PUI89-AI-Global-SUV/pull/199) |
+| Scooter | `execution/phase2-scooter-20270103` | Added extreme-integer overflow regression coverage for all numeric risk fields; existing implementation catches conversion overflow and degrades safely. | [Draft PR #184](https://github.com/Pui89/AI-Step-Through-Scooter/pull/184) |
+| AI HOME | `engineering/ai-home-master-execution-20270102` | Added per-camera privacy evidence tests for invalid IDs, enum/state mismatches, absent independent inhibit evidence and absent owner physical confirmation. | Kept on existing development branch; no PR opened because it is 394 commits ahead of main and would bundle unrelated existing work. |
+
+### Verification state and limits
+
+- All listed changed source/test files were fetched back from their target branches after writes; returned blob IDs match the saved updates.
+- Four isolated draft PRs are open for NOMAD, Sentinel, Global SUV and Scooter, plus the Research draft PR.
+- **No Python test suite was executed in this session.** The GitHub connector provides repository file operations but no local checkout/command runner. No Actions workflows were dispatched to conserve the user's Actions quota.
+- Therefore all new regression tests are **ADDED / NOT RUN**, not PASS.
+- No physical hardware tests, FreeCAD execution, CAD generation, FEA, supplier/COO verification, road tests, EVT, or manufacturing validation were performed.
+- Scooter's existing numeric-overflow guard was confirmed by source inspection; only a regression test was added, not a source-code correction.
+- AI HOME's privacy test addition is saved on the existing development branch; it is not isolated from that branch's 394-commit history and must not be merged as a whole without separate reconciliation.
+- No branch was merged; no main branch was changed; no existing files were deleted.
+
+### Immediate execution blockers
+
+1. Provide a local Python execution environment / repository checkout to run the new and existing tests without Actions minutes.
+2. Recover and reconcile the authoritative AI HOME Legacy 40 functions; existing MFR-001…095 coverage rows remain unverified until evidence-backed tests are run.
+3. CAD work still requires an actual FreeCAD-capable runtime and source/native model verification; this session cannot truthfully claim a native master assembly or production CAD.
+4. Physical safety, privacy shutter, hardware capture inhibit, E-stop, motor-disable, and restart interlock remain physical verification gates.
+5. Canonical 12-topic research experiments remain unexecuted; the leakage-audit correction does not certify any dataset or manuscript.
+
