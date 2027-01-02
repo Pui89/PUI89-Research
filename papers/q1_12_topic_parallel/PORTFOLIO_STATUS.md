@@ -61,8 +61,8 @@ Raw Markdown word counts are approximate and include headings, references and fi
 | C02 | 5,422 | Ten-seed geometric triangulation; position-coverage group-bootstrap lower bound ≥95% in only 3/10 seeds; no RGB detector or physical orchard validation | Level 1 — FULL PAPER DRAFT |
 | H01 | 3,815 | Ten-seed synthetic occupancy baseline; synthetic longitudinal linkability/attribute-inference attacks and privacy–utility frontier remain NOT RUN. Real-home data is optional external validation, not a synthetic-scope prerequisite. | Level 1 — FULL PAPER DRAFT |
 | H02 | 5,410 | Latest 36,000-record run: 85.96% nearest-centroid accuracy, 27.41% KNOWN / 72.59% UNKNOWN; 86–96 held-out test groups per seed; matched sensor-fusion baselines and complete risk–coverage remain NOT RUN | Level 1 — FULL PAPER DRAFT |
-| N01 | 3,776 | Expanded luggage-impact prior art and event-conditioned formulation; no continuous temporal episode reconstruction or boundary metrics | Level 1 — FULL PAPER DRAFT |
-| N02 | 3,622 | Expanded thermal-observer literature and proposed RC-network/control formulation; no results accepted under canonical PROPOSED / DOCUMENTED ONLY scope | Below Level 1 — scope-locked working draft |
+| N01 | 3,776 | Ten-seed temporal benchmark: 6,000 trajectories / 720,000 frames; sequence accuracy 97.67%, frame F1 87.46%; 9/10 negative-control gates pass and seed 18901 remains HOLD. Independent generator, payload/orientation coupling, asynchronous clocks and sensor-fault tests remain open. | Level 1 — FULL PAPER DRAFT |
+| N02 | 3,622 | Two-node thermal-network prototype and 7/7 unit tests; 100-record synthetic smoke set (80 KNOWN / 20 UNKNOWN). No accepted detector/control experiment or N02 paper results; canonical PROPOSED / DOCUMENTED ONLY and novelty HOLD remain in force. | Below Level 1 — scope-locked working draft |
 | M01 | 3,352 | Expanded flood-depth prior art and scalar noise model; baseline below majority reference in 10/10 seeds; no rider-view imagery or physical flood trial | Level 1 — FULL PAPER DRAFT |
 | M02 | 3,463 | Expanded two-wheel roll/fault prior art and simplified yaw-residual formulation; no validated vehicle dynamics or physical riding trial | Level 1 — FULL PAPER DRAFT |
 | S01 | 3,380 | Expanded quadruped traversability prior art and robot-conditioned threshold formulation; baseline below majority reference in 10/10 seeds; no physical robot validation | Level 1 — FULL PAPER DRAFT |
@@ -76,6 +76,10 @@ Raw Markdown word counts are approximate and include headings, references and fi
 A preliminary all-topic journal matrix now records primary and secondary candidates for all 12 topics, with category-specific **SCImago/SJR 2025 Q1** evidence and exact source links: [PUI89 All-12 Q1 Journal Candidate Matrix](../../docs/q1-publication/PUI89_ALL12_Q1_JOURNAL_CANDIDATE_MATRIX_20270102.md). This is not a JCR quartile claim. No journal is finally selected; current author guidelines, live indexing, exact category/year, mandatory fees and submission declarations remain to be checked at the final target-journal gate. No APC or submission is authorized.
 
 The protocol coverage audit is available at [All-12 Protocol-to-Manuscript Gap Audit](evidence/ALL12_PROTOCOL_TO_MANUSCRIPT_GAP_AUDIT_20270102.md). It is an internal gap audit, not an independent external scientific audit.
+
+**N01 temporal evidence:** [Ten-Seed Temporal Trajectory Baseline Evidence](evidence/N01_TEMPORAL_10SEED_EVIDENCE_20270102.md). This is synthetic development evidence with one failed negative-control seed, not evidence-complete or Q1-ready.
+
+**N02 prototype boundary:** [N02 Fast-Track Implementation](evidence/N02_FAST_TRACK_IMPLEMENTATION_20270102.md) and [Oracle Residual Repair Audit](evidence/N02_ORACLE_RESIDUAL_REPAIR_AUDIT_20270102.md). The prototype and software tests do not override the canonical PROPOSED / DOCUMENTED ONLY scope lock or establish accepted N02 experimental results.
 
 ## 3. Completion levels
 
