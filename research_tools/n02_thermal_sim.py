@@ -66,8 +66,29 @@ def simulate(s: Scenario, p: Params = Params()) -> dict:
     if s.fault == "stale_sensor" and s.stale_after_s is not None:
         valid[times >= s.stale_after_s] = False
         observed[times >= s.stale_after_s] = observed[max(0, int(s.stale_after_s/p.dt_s)-1)]
-    residual = observed - t_hot
+
+    # Predict the healthy reference trajectory from declared exogenous inputs.
+    # Crucially, the residual is NOT observed - t_hot: t_hot is hidden plant
+    # state / ground truth and would create an oracle residual that is unusable
+    # in deployment. This nominal predictor assumes healthy cooling parameters.
+    nominal_hot = np.empty(n); nominal_air = np.empty(n)
+    nominal_hot[0] = s.ambient_c; nominal_air[0] = s.ambient_c
+    for i in range(1, n):
+        sec = i * p.dt_s
+        phase = (sec % 180.0) / 180.0
+        q_ai = s.workload_w * (0.65 + 0.35 * (1.0 if phase < 0.55 else 0.45))
+        q_in = q_ai + s.battery_heat_w
+        flow_hot_air = p.g_hot_air_w_k * (nominal_hot[i-1] - nominal_air[i-1])
+        flow_air_amb = p.airflow_w_k * (nominal_air[i-1] - s.ambient_c)
+        d_hot = (q_in - p.g_hot_ambient_w_k*(nominal_hot[i-1]-s.ambient_c) - flow_hot_air) / p.c_hot_j_k
+        d_air = (flow_hot_air - flow_air_amb) / p.c_air_j_k
+        nominal_hot[i] = nominal_hot[i-1] + p.dt_s*d_hot
+        nominal_air[i] = nominal_air[i-1] + p.dt_s*d_air
+
+    residual = observed - nominal_hot
     known = bool(valid.all()) and s.fault != "stale_sensor"
+    residual_valid = residual[valid]
+    mean_abs_model_residual = float(np.mean(np.abs(residual_valid))) if residual_valid.size else None
     return {
         "group_id": s.group_id, "seed": s.seed, "fault": s.fault,
         "known": known, "ambient_c": s.ambient_c, "workload_w": s.workload_w,
@@ -76,7 +97,14 @@ def simulate(s: Scenario, p: Params = Params()) -> dict:
         "final_hot_temp_c": float(t_hot[-1]), "mean_air_temp_c": float(np.mean(t_air)),
         "fan_rpm": rpm, "fan_power_w": fan_power,
         "mean_sensor_valid_fraction": float(np.mean(valid)),
-        "mean_abs_sensor_residual_c": float(np.mean(np.abs(residual[valid]))) if valid.any() else None,
+        # Legacy key retained for compatibility; now correctly references the
+        # nominal-model residual rather than an oracle comparison to hidden GT.
+        "mean_abs_sensor_residual_c": mean_abs_model_residual,
+        "mean_abs_nominal_model_residual_c": mean_abs_model_residual,
+        "mean_signed_nominal_model_residual_c": float(np.mean(residual_valid)) if residual_valid.size else None,
+        "peak_abs_nominal_model_residual_c": float(np.max(np.abs(residual_valid))) if residual_valid.size else None,
+        "residual_reference": "nominal_healthy_model_prediction",
+        "residual_uses_hidden_ground_truth": False,
         "temperature_limit_exceeded": bool(np.max(t_hot) > p.max_temp_c),
         "synthetic_only": True,
     }
