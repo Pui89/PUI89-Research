@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+ <rect width="1400" height="760" fill="#f7f9fb"/><rect width="1400" height="120" fill="#24384d"/>
+ <text x="64" y="72" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff">H01 — Identity-free occupancy</text>
+ <rect x="60" y="155" width="1280" height="455" rx="24" fill="#fff" stroke="#d4dde5" stroke-width="3"/>
+ <g><rect x="180" y="210" width="360" height="260" rx="10" fill="#edf2f5" stroke="#52677b" stroke-width="6"/><path d="M360 210 V470 M180 340 H540" stroke="#a2b3c1" stroke-width="4"/><g fill="#4f9b91"><circle cx="270" cy="275" r="22"/><circle cx="445" cy="390" r="22"/><circle cx="300" cy="405" r="22"/></g><g fill="#d39a4c"><circle cx="720" cy="275" r="28"/><circle cx="820" cy="390" r="28"/><circle cx="920" cy="300" r="28"/></g><path d="M620 470 L1040 470" stroke="#52677b" stroke-width="5"/></g>
+ <g font-family="Arial,sans-serif" font-size="25" fill="#31475b" font-weight="600">
+ <text x="105" y="660">R</text><text x="500" y="660">o</text><text x="900" y="660">o</text></g>
+ <g stroke="#9eacb8" stroke-width="2"><path d="M420 640 V685 M830 640 V685"/></g>
+ <rect x="60" y="700" width="1280" height="42" rx="10" fill="#fff0d9" stroke="#d9a35c"/>
+ <text x="700" y="729" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#85521c">SYNTHETIC SCHEMATIC — NOT EMPIRICAL DATA OR MEASURED RESULTS</text>
+ </svg>
