@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "record_status": "TEMPLATE_NOT_EVIDENCE",
+  "experiment_id": "REPLACE_WITH_UNIQUE_ID",
+  "created_utc": null,
+  "product_id": "REQUIRED_CANONICAL_PRODUCT_ID",
+  "topic_id": null,
+  "topic_title": null,
+  "stage": "PROPOSED",
+  "claim_status": "NOT_ASSESSED",
+  "source_revision": null,
+  "source_repository": "Pui89/PUI89-Research",
+  "configuration": {
+    "path": null,
+    "sha256": null,
+    "resolved_parameters": {}
+  },
+  "environment": {
+    "os": null,
+    "python_version": null,
+    "framework_versions": {},
+    "hardware": null,
+    "runtime_device": "CPU",
+    "dependency_lockfile_sha256": null
+  },
+  "reproducibility": {
+    "python_seed": null,
+    "numpy_seed": null,
+    "framework_seed": null,
+    "deterministic_mode": null,
+    "known_nondeterminism": []
+  },
+  "data": {
+    "mode": "SYNTHETIC_OR_RIGHTS_APPROVED_REAL_DATA_ONLY",
+    "manifest_path": null,
+    "manifest_sha256": null,
+    "split_definition": null,
+    "grouping_unit": null,
+    "leakage_audit_ref": null,
+    "rights_gate_ref": null
+  },
+  "method": {
+    "research_question": null,
+    "baseline_refs": [],
+    "method_ref": null,
+    "metrics": [],
+    "ablation_plan": [],
+    "negative_controls": [],
+    "ood_and_fault_tests": []
+  },
+  "execution": {
+    "command": null,
+    "started_utc": null,
+    "finished_utc": null,
+    "exit_code": null,
+    "logs_ref": null,
+    "artifact_refs": []
+  },
+  "results": {
+    "status": "NOT_RUN",
+    "metrics": {},
+    "confidence_intervals": {},
+    "failure_analysis_ref": null,
+    "limitations": []
+  },
+  "evidence_gates": {
+    "approval_or_gate_ref": null,
+    "test_command": null,
+    "test_result": null,
+    "independent_validation_ref": null,
+    "claim_level_patent_review_ref": null,
+    "claim_level_literature_review_ref": null
+  },
+  "integrity": {
+    "sha256_manifest_ref": null,
+    "record_is_immutable": false,
+    "reviewer": null,
+    "review_date_utc": null
+  },
+  "notes": "This file is a blank template. Do not treat placeholders, null values, or this template itself as evidence of implementation, training, testing, validation, novelty, rights approval, or physical safety."
+}
