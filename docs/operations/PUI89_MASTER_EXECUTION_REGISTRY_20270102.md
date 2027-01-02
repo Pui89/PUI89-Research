@@ -112,7 +112,22 @@ The controlling source is [PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md](https:
 
 **Execution limitation:** This is a source/repository audit and control-register update. It is not a local code/test run, CAD build, physical test, external compliance review or final engineering release. Test execution remains NOT RUN unless supported by a separate result artifact.
 
-## 8. Change control
+## 8. Existing CI evidence inspected (read-only; no workflow dispatched)
+
+These are existing runs tied to the repository HEAD commits listed in Section 2. They are valid software-test evidence only for the named test suites and commit; they do not close CAD, hardware, product, safety, physical EVT or manufacturing gates.
+
+| Product | Existing run | Observed result | Evidence boundary |
+|---|---|---|---|
+| NOMAD | [HOMEGUARD CI — 28 Dec 2026](https://github.com/Pui89/AI-Mobile-Assistant-Robot/actions/runs/52373516151) | `81 passed, 13 subtests passed`; the same job also completed the seeded HOMEGUARD simulation command and artifact upload. | Software tests and simulation only; not a physical luggage robot or mobility validation. |
+| Sentinel | [Python tests — 28 Dec 2026](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot/actions/runs/52373924977) | `453 passed` independently on Python 3.10, 3.11 and 3.12. [Agent unit tests — 30 Dec 2026](https://github.com/Pui89/PUI89-All-Terrain-Inspection-Robot/actions/runs/52725506070): 9 passed on each of Python 3.10, 3.11 and 3.12. | The named repository suites pass; this is not gait, terrain, actuator, E-stop or physical robot validation. |
+| Global SUV | [Quality and Shared Core Contract Checks — 26 Dec 2026](https://github.com/Pui89/PUI89-AI-Global-SUV/actions/runs/51985586541) | `Ran 78 tests`; dependency-free unit tests, Python compile and whitespace checks succeeded. | Software/contracts only; not vehicle installation, road testing, HEV validation or vehicle certification. |
+| Scooter | [Motorcycle Quality and Shared Core Contract Checks — 26 Dec 2026](https://github.com/Pui89/AI-Step-Through-Scooter/actions/runs/51985595314) | `Ran 17 tests`; scenario JSON validation, dependency-free regression/contract tests and whitespace checks succeeded. | Software/contracts only; not engine/hybrid integration, road testing, flood testing or roadworthiness. |
+| AI HOME | [Workflow runs for current development HEAD](https://github.com/Pui89/AI-Home-Safety-Robot/actions) | No workflow runs found for inspected HEAD `3908534d4a15c0410d8dc587d2bf7f7810c751cf`. | No CI pass may be inferred for this branch. |
+| Research | [Workflow runs for inspected main HEAD](https://github.com/Pui89/PUI89-Research/actions) | No workflow runs found for inspected HEAD `eea453544e828f90f5f1ff255e0811da2e31003b`. | The all-12 five-seed workflow definition exists, but no run/pass evidence was found for this HEAD. |
+
+Separate read-only project-intelligence reports on 1 January 2027 completed successfully for NOMAD, Sentinel, SUV and Scooter. Those are repository-report jobs, not test suites, and are not counted as test passes.
+
+## 9. Change control
 
 - This registry is maintained on branch `execution/master-registry-20270102`; it has not been merged to `main`.
 - Append evidence-backed updates; preserve the prior state and reference the commit containing each change.
