@@ -199,3 +199,7 @@ The full pytest suite in the local packaged source snapshot completed with **157
 - Under single-sensor dropout or stale timestamp, coverage fell to 9.03%; under a +0.25 sensor bias, coverage was 9.78%. This shows fail-closed abstention with a large coverage cost.
 - The generator has one static latent risk state per record; the KNOWN gate shares the same quality/age/spread thresholds as the fusion gate. No time-varying state, event-time alignment, out-of-order packet processing, dynamic state prediction, real sensor streams or physical vehicle validation were tested.
 - V02 remains **C — SCIENTIFIC HOLD**. The experiment is a freshness-aware scalar fusion diagnostic, not completed asynchronous temporal vehicle-risk estimation. Full evidence is in `evidence/V02_ASYNC_FUSION_DIAGNOSTIC_20270103.md`.
+
+### Expanded suite after V02 additions
+
+After adding the V02 diagnostic and its tests, the full local packaged-source pytest suite completed with **161 passed, 14 warnings and 3 subtests passed in 23.20 seconds**. This supersedes the earlier 157-test count above. It remains a local test run, not GitHub Actions.
