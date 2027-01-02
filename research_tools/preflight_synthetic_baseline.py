@@ -12,7 +12,7 @@ EXPECTED_TARGETS = {
     "C01": "external_appearance_group",
     "C02": "3d_harvest_target_localization",
     "S01": "robot_specific_traversability",
-    "S02": "terrain_vibration_vs_robot_anomaly_attribution",
+    "S02": "terrain_induced_vs_robot_originated_vibration_source_attribution",
     "H01": "identity_free_occupancy_state",
     "H02": "multimodal_home_hazard_evidence_state",
     "N01": "luggage_handling_event_reconstruction",
