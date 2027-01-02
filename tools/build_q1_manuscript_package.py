@@ -134,7 +134,7 @@ def main():
         if not src.exists(): raise SystemExit(f"Missing canonical manuscript {topic}")
         source_text=src.read_text(encoding="utf-8")
         if not source_text.lstrip().startswith("#"): raise SystemExit(f"Missing title {topic}")
-        text=source_text.rstrip()+"\\n\\n"+addenda[topic].strip()+"\\n"
+        text=source_text.rstrip()+"\n\n"+addenda[topic].strip()+"\n"
         count=words(text)
         if count<1000: raise SystemExit(f"Unexpectedly short manuscript {topic}: {count}")
         (OUT/f"{topic}.md").write_text(text,encoding="utf-8")
@@ -150,7 +150,7 @@ def main():
             "this package does not claim to duplicate or independently validate them.\n\n"
             f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\n"
             "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
-        (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\\n",encoding="utf-8")
+        (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\n",encoding="utf-8")
         rows.append({"id":topic,"source_word_count":words(source_text),"expanded_word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"INCLUDED"})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
@@ -162,12 +162,12 @@ def main():
         "canonical_ids":IDS
     },indent=2),encoding="utf-8")
     (OUT/"SOURCE_AND_EVIDENCE_INDEX.md").write_text(
-        "# Source and evidence index\\n\\n"+
-        "Canonical registry: docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md\\n\\n"+
-        "Manuscript source: papers/q1_12_topic_parallel/{ID}.md\\n"+
-        "Topic-specific appendices: tools/q1_manuscript_addenda_20270102.json\\n"+
-        "Reviewer reports: papers/q1_12_topic_parallel/reviewer_reports/{ID}_REVIEW.md\\n"+
-        "Evidence and generator sources remain at their original repository paths; this release does not claim to duplicate unavailable binary datasets.\\n",
+        "# Source and evidence index\n\n"+
+        "Canonical registry: docs/q1-publication/PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md\n\n"+
+        "Manuscript source: papers/q1_12_topic_parallel/{ID}.md\n"+
+        "Topic-specific appendices: tools/q1_manuscript_addenda_20270102.json\n"+
+        "Reviewer reports: papers/q1_12_topic_parallel/reviewer_reports/{ID}_REVIEW.md\n"+
+        "Evidence and generator sources remain at their original repository paths; this release does not claim to duplicate unavailable binary datasets.\n",
         encoding="utf-8")
     for topic in IDS:
         Document(OUT/f"{topic}.docx")
