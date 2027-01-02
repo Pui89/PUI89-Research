@@ -90,5 +90,33 @@ class ManifestEnvelopeTests(unittest.TestCase):
         self.assertIn("N02:semantic_audit_not_pass", errors)
 
 
+
+    def test_generator_refuses_to_overwrite_nonempty_output_directory(self):
+        import tempfile
+        from pathlib import Path
+        from generate_audit_12topic_dataset import generate_all
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "existing-run"
+            output.mkdir()
+            sentinel = output / "keep-me.txt"
+            sentinel.write_text("prior evidence", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                generate_all(output, count=120, seed=8901, workers=1)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "prior evidence")
+
+    def test_generator_rejects_boolean_seed_and_worker_values(self):
+        import tempfile
+        from pathlib import Path
+        from generate_audit_12topic_dataset import generate_all
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with self.assertRaises(ValueError):
+                generate_all(root / "seed-bool", count=120, seed=True, workers=1)
+            with self.assertRaises(ValueError):
+                generate_all(root / "worker-bool", count=120, seed=8901, workers=True)
+
+
 if __name__ == "__main__":
     unittest.main()
