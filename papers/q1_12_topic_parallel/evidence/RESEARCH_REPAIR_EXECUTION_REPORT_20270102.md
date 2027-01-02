@@ -203,3 +203,16 @@ The full pytest suite in the local packaged source snapshot completed with **157
 ### Expanded suite after V02 additions
 
 After adding the V02 diagnostic and its tests, the full local packaged-source pytest suite completed with **161 passed, 14 warnings and 3 subtests passed in 23.20 seconds**. This supersedes the earlier 157-test count above. It remains a local test run, not GitHub Actions.
+
+## G. H01 synthetic cross-session linkability and privacy–utility diagnostic
+
+- Added `research_tools/h01_privacy_linkability_attack.py` and three unit tests; local tests: **3 passed**.
+- Executed ten seeds, 100 synthetic households per seed, five sessions per household and 24 hourly bins per session: 5,000 sessions and 120,000 household-hour observations.
+- With no added noise, occupancy accuracy/F1 were 97.94%/96.86%, but cross-session linkability reached 14.43% top-1 and 38.85% top-5 against random baselines of 1% and 5%.
+- At synthetic noise sigma 0.50, top-1 linkability fell to 1.93% but occupancy accuracy fell to 71.28%; this is a synthetic utility/privacy trade-off, not a calibrated privacy mechanism.
+- Household IDs were used only as attack-evaluation labels, not as estimator or attacker features. The attack used one nearest-distance linkage method and one synthetic routine family.
+- No real-home data, formal differential privacy, demographic inference, stronger side-information attack or external validation was performed. H01 remains **C — SCIENTIFIC HOLD**. Evidence is in `evidence/H01_PRIVACY_LINKABILITY_DIAGNOSTIC_20270103.md`.
+
+## H. Expanded full-suite verification after H01 additions
+
+The full local packaged-source pytest suite now completes with **164 passed, 14 warnings and 3 subtests passed in 23.08 seconds**. This supersedes the previous 161-test count above. It is a local test run, not GitHub Actions; only source modules used in the current experiments were individually checked against current-branch Git blob SHAs.
