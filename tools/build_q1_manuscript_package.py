@@ -64,28 +64,28 @@ def build_docx(text, path, topic):
     for s in ("Heading 1","Heading 2","Heading 3"): doc.styles[s].font.name="Times New Roman"
     doc.styles["Heading 1"].font.color.rgb=RGBColor(31,78,121)
     for block in html_blocks(text):
+        imgs=block.find_all("img")
+        if imgs:
+            for img in imgs:
+                _,png=resolve_figure(img.get("src",""),topic)
+                p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+                p.add_run().add_picture(str(png),width=Inches(6.0))
+                cap=doc.add_paragraph(img.get("alt",""),style="Caption")
+                cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
+            continue
         n=block.name
         if n in ("h1","h2","h3","h4"):
             level=min(int(n[1]),3)
             p=doc.add_heading(block.get_text(" ",strip=True),level=level)
             if level==1: p.alignment=WD_ALIGN_PARAGRAPH.CENTER
         elif n=="p":
-            imgs=block.find_all("img")
-            if imgs:
-                for img in imgs:
-                    _,png=resolve_figure(img.get("src",""),topic)
-                    p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                    p.add_run().add_picture(str(png),width=Inches(6.0))
-                    cap=doc.add_paragraph(img.get("alt",""),style="Caption")
-                    cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
-            else:
-                p=doc.add_paragraph()
-                for node in block.children:
-                    if isinstance(node,NavigableString): p.add_run(str(node))
-                    elif isinstance(node,Tag):
-                        run=p.add_run(node.get_text())
-                        run.bold=node.name in ("strong","b"); run.italic=node.name in ("em","i")
-                        if node.name=="code": run.font.name="Consolas"
+            p=doc.add_paragraph()
+            for node in block.children:
+                if isinstance(node,NavigableString): p.add_run(str(node))
+                elif isinstance(node,Tag):
+                    run=p.add_run(node.get_text())
+                    run.bold=node.name in ("strong","b"); run.italic=node.name in ("em","i")
+                    if node.name=="code": run.font.name="Consolas"
         elif n in ("ul","ol"):
             style="List Bullet" if n=="ul" else "List Number"
             for li in block.find_all("li",recursive=False): doc.add_paragraph(li.get_text(" ",strip=True),style=style)
@@ -120,18 +120,18 @@ def build_pdf(text,path,topic):
     styles.add(ParagraphStyle(name="SmallX",parent=styles["BodyText"],fontName="Courier",fontSize=7,leading=9))
     story=[]
     for block in html_blocks(text):
+        imgs=block.find_all("img")
+        if imgs:
+            for img in imgs:
+                _,png=resolve_figure(img.get("src",""),topic)
+                story.append(RLImage(str(png),width=170*mm,height=105*mm,kind="proportional"))
+                if img.get("alt"): story.append(Paragraph(escape(img.get("alt")),styles["SmallX"]))
+            continue
         n=block.name; txt=block.get_text(" ",strip=True)
         if n=="h1": story.append(Paragraph(escape(txt),styles["PaperTitleX"]))
         elif n=="h2": story.append(Paragraph(escape(txt),styles["Head2X"]))
         elif n in ("h3","h4"): story.append(Paragraph(escape(txt),styles["Head3X"]))
-        elif n=="p":
-            imgs=block.find_all("img")
-            if imgs:
-                for img in imgs:
-                    _,png=resolve_figure(img.get("src",""),topic)
-                    story.append(RLImage(str(png),width=170*mm,height=105*mm,kind="proportional"))
-                    if img.get("alt"): story.append(Paragraph(escape(img.get("alt")),styles["SmallX"]))
-            else: story.append(Paragraph(escape(txt),styles["BodyX"]))
+        elif n=="p": story.append(Paragraph(escape(txt),styles["BodyX"]))
         elif n in ("ul","ol"):
             for i,li in enumerate(block.find_all("li",recursive=False),1):
                 marker="•" if n=="ul" else f"{i}."
