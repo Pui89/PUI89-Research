@@ -1,4 +1,5 @@
 from pui89_core.topics import TOPICS, TOPIC_BY_CODE, get_topic
+from pui89_core.synthetic_semantics import EXPECTED_TARGETS
 
 
 EXPECTED = {
@@ -24,7 +25,7 @@ def test_python_registry_has_exactly_twelve_canonical_topics():
         topic = get_topic(code)
         assert topic.product == product
         assert topic.title == title
-        assert topic.target
+        assert topic.target == EXPECTED_TARGETS[code]
         assert topic.label_source
 
 

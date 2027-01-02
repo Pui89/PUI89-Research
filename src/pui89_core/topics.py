@@ -43,7 +43,7 @@ TOPICS = (
         "S02",
         "PUI89 Sentinel",
         "Physics-Guided Separation of Terrain-Induced Vibration and Robot Anomalies",
-        "terrain_vibration_vs_robot_anomaly_attribution",
+        "terrain_induced_vs_robot_originated_vibration_source_attribution",
         "simulator dynamics, separated excitation components, contact state and injected faults",
     ),
     Topic(
