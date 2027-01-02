@@ -67,10 +67,6 @@ def generate_temporal_dataset(topic_code, count=30, seed=89, out_dir="artifacts/
             **{f"{n}_offset_s":deltas[n] for n in SENSOR_NAMES},
             "max_abs_offset_s":round(max_delta,9),"within_tolerance":max_delta<=sync_tolerance_s,
             "tolerance_s":sync_tolerance_s})
-        topic_rows.append({"schema_version":SCHEMA_VERSION,"topic":f"/pui89/{code.lower()}/camera",
-            "timestamp_s":times["camera"],"timestamp_ns":round(times["camera"]*1_000_000_000),
-            "frame_id":f"{code.lower()}_camera","sequence_id":record["sequence_id"],"sample_index":i,
-            "encoding":"PPM_P6","data_class":"SYNTHETIC","payload_file":sample_files["rgb.ppm"]["path"]})
         for j,point in enumerate(payloads["lidar_proxy"]["points"]):
             point_rows.append({"sequence_id":record["sequence_id"],"sample_index":i,
                 "timestamp_s":times["lidar_proxy"],"point_index":j,**point})
