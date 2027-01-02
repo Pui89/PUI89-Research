@@ -138,3 +138,33 @@ N02 remains **D — NOVELTY HOLD / prototype-only**. The retained two-node simul
 - Commit: `a1d9fa3ea4c8c1387f19e869fd697f4a2e09f52c`.
 - Test command: `pytest -q` — **NOT RUN after fix**.
 - Scientific effect: none; all 12 paper dispositions and portfolio release HOLD remain unchanged.
+
+
+## 9. Evidence reconciliation — additional 2027-01-03 diagnostics
+
+The following current-branch evidence files were inspected and reconciled. These artifacts add useful negative/diagnostic evidence but **do not close the corresponding scientific gates**.
+
+| Paper(s) | Evidence artifact | Verified interpretation | Gate effect |
+|---|---|---|---|
+| H01 | `H01_PRIVACY_LINKABILITY_DIAGNOSTIC_20270103.md` | 10-seed, 120,000 synthetic household-hour observations; top-1 cross-session linkability 14.43% at zero added noise vs 1% chance; utility falls as noise rises. One synthetic attacker only; no formal privacy guarantee. | Partial threat-analysis progress; HOLD |
+| H02 | `H02_CURRENT_BRANCH_RERUN_20270103.md` | Current-source 10-seed rerun, 36,000 records; 31/31 report-manifest hashes match; KNOWN coverage 27.4083%, UNKNOWN 72.5917%; Gaussian NB 100% is a target-reconstructibility warning. | Reproducibility evidence improved; target independence and baseline gaps remain; HOLD |
+| N01 | `N01_TEMPORAL_10SEED_EVIDENCE_20270103.md` | Corrected 10-seed temporal evaluation supersedes the earlier mismatched artifact; negative control passes 9/10 only; frame recall 63.981%; NB 100% indicates shortcut/separability concern. | Temporal metric evidence improved; one seed HOLD and simulator shortcut remain; HOLD |
+| S01, V01, M01 | `S01_V01_M01_PHYSICS_RULE_DIAGNOSTIC_20270103.md` | 10-seed, 36,000 records/topic; near-perfect direct/conservative rules reconstruct generator-aligned thresholds. Inputs are structured scalars, not RGB/rider-view images. | Demonstrates target reconstructibility; image/independent-reference contribution remains absent; HOLD |
+| V02 | `V02_ASYNC_FUSION_DIAGNOSTIC_20270103.md` | 10-seed, 36,000 records; freshness-aware scalar rule coverage 28.32%; synchronous mean performed better on the static task; ground-truth eligibility is coupled to abstention gate. | Diagnostic only; no temporal event-time fusion; HOLD |
+
+### 9.1 Superseded evidence controls
+
+- N01 earlier frame metrics and 10/10 negative-control result are superseded by the corrected archived-evaluator rerun. Only the reproduced 2027-01-03 artifact may be used for current manuscript claims.
+- H02 evidence from the divergent commit `2a8c5721031c4ed4dfc2727655f24c07cc942be4` must not be mixed with current-branch results.
+- S01/V01/M01 generator-aligned rule metrics must not be described as independent validation or learned-model performance.
+- V02 scalar freshness-aware fusion must not be described as asynchronous temporal reconstruction.
+- H01 synthetic routine-linkability evidence must not be described as a formal privacy guarantee or real-home attack result.
+
+### 9.2 Current closure interpretation
+
+The portfolio has additional reproducibility and diagnostic evidence, but no newly inspected artifact justifies promoting any paper to A or B. The current dispositions remain:
+
+- C01, C02, S01, S02, H01, H02, N01, V01, V02, M01, M02: **C — SCIENTIFIC HOLD**.
+- N02: **D — NOVELTY HOLD** (and prototype-only; no confirmatory thermal fault-detection evidence).
+
+No current-branch full-suite rerun was executed by this connector session. No external peer-review report, real-world dataset, physical validation, or current journal-specific Q1 eligibility evidence was obtained in this reconciliation.
