@@ -89,3 +89,32 @@ The H02 priority CI pipeline was triggered by the branch updates and completed s
 - `tests/test_h02_evidence_outcomes.py`
 
 **Status:** H02 synthetic target definition repaired for a separate latent-hazard prediction experiment. H02 scientific validity, independent ground truth, risk/abstention performance and Q1 readiness remain **HOLD**.
+
+
+## 10. Exact-HEAD reproducibility recheck — 2027-01-03
+
+A later PR-head update added the cross-paper synthetic-rule ground-truth protocol without changing the H02 generator, target, features, split logic or baseline implementation. The H02 priority workflow was therefore rerun as a deterministic CI recheck on the updated PR head:
+
+- PR source HEAD: `30262028b6f91812952d12c7cea2aa0cd0f75d68`.
+- Workflow: [#53334243366](https://github.com/Pui89/PUI89-Research/actions/runs/53334243366), SUCCESS.
+- Workflow checkout merge commit recorded in the report: `95366ef55632b3d6dbfdd75a5bbb2880cc9fdf58`.
+- Artifact ID: `18479554130`; GitHub artifact ZIP SHA-256: `019b9fecdb28257b0005f22f5a774949856d6227b519da6dd8cb0f8e09bf04d5`.
+- Outer ZIP digest independently recomputed after download: MATCH.
+- Internal artifact manifest: 31/31 files re-hashed successfully.
+- Ten seeds and 36,000 records completed; all ten negative-control gates passed.
+- The ten seed datasets, manifests and seed reports are byte-identical to the preceding run #53332431646; only the top-level execution report differs because its recorded synthetic merge commit changed. This is a reproducibility recheck, not an independent replication.
+
+Recomputed ten-seed summaries from the downloaded artifact:
+
+| Measure | Mean | Sample SD | 95% seed-level t interval |
+|---|---:|---:|---:|
+| Nearest-centroid accuracy | 85.96% | 1.38 pp | 84.97–86.94% |
+| Nearest-centroid macro-F1 | 85.35% | 1.46 pp | 84.30–86.39% |
+| Gaussian Naive Bayes accuracy | 82.60% | 1.13 pp | 81.79–83.41% |
+| Majority-class accuracy | 61.87% | 1.63 pp | 60.70–63.03% |
+| Evidence-rule KNOWN coverage | 27.41% | 0.66 pp | 26.94–27.88% |
+
+The H02 report continues to set `scientific_gate=HOLD`, `journal_readiness=NOT_ESTABLISHED`, `physical_validation=NOT_PERFORMED` and `real_world_validation=NOT_PERFORMED`.
+
+**Interpretation boundary:** the latent-hazard classifier uses simulator latent labels on both KNOWN and UNKNOWN evidence-state rows. The separate deterministic evidence rule has only 27.41% mean KNOWN coverage. Neither result is an end-to-end learned three-state home-hazard detector.
+
