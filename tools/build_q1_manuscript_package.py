@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build readable DOCX/PDF and a validated ZIP from the canonical 12 Markdown manuscripts."""
 from __future__ import annotations
-import hashlib, json, shutil, zipfile
+import hashlib, json, shutil, zipfile, re
 from pathlib import Path
 from datetime import datetime, timezone
 import markdown
@@ -14,7 +14,8 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Preformatted
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Preformatted, Image as RLImage
+import cairosvg
 from pypdf import PdfReader
 from xml.sax.saxutils import escape
 
@@ -33,6 +34,19 @@ def html_blocks(text):
     text = xml_safe(text)
     soup = BeautifulSoup(markdown.markdown(text, extensions=["tables","fenced_code","sane_lists"]), "html.parser")
     return [x for x in soup.contents if isinstance(x, Tag)]
+
+def resolve_figure(src, topic):
+    rel = Path(src)
+    candidates = [PAPER_DIR / rel] if not rel.is_absolute() else [rel]
+    candidates.append(ROOT / rel)
+    source = next((p for p in candidates if p.exists()), None)
+    if source is None: raise SystemExit(f"Referenced figure missing for {topic}: {src}")
+    if source.suffix.lower() == ".svg":
+        rendered = OUT / "_rendered_figures" / f"{topic}_{source.stem}.png"
+        rendered.parent.mkdir(parents=True, exist_ok=True)
+        cairosvg.svg2png(url=str(source), write_to=str(rendered), output_width=1800)
+        return source, rendered
+    return source, source
 
 def words(text): return len(text.split())
 def digest(path):
@@ -56,13 +70,22 @@ def build_docx(text, path, topic):
             p=doc.add_heading(block.get_text(" ",strip=True),level=level)
             if level==1: p.alignment=WD_ALIGN_PARAGRAPH.CENTER
         elif n=="p":
-            p=doc.add_paragraph()
-            for node in block.children:
-                if isinstance(node,NavigableString): p.add_run(str(node))
-                elif isinstance(node,Tag):
-                    run=p.add_run(node.get_text())
-                    run.bold=node.name in ("strong","b"); run.italic=node.name in ("em","i")
-                    if node.name=="code": run.font.name="Consolas"
+            imgs=block.find_all("img")
+            if imgs:
+                for img in imgs:
+                    _,png=resolve_figure(img.get("src",""),topic)
+                    p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+                    p.add_run().add_picture(str(png),width=Inches(6.0))
+                    cap=doc.add_paragraph(img.get("alt",""),style="Caption")
+                    cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
+            else:
+                p=doc.add_paragraph()
+                for node in block.children:
+                    if isinstance(node,NavigableString): p.add_run(str(node))
+                    elif isinstance(node,Tag):
+                        run=p.add_run(node.get_text())
+                        run.bold=node.name in ("strong","b"); run.italic=node.name in ("em","i")
+                        if node.name=="code": run.font.name="Consolas"
         elif n in ("ul","ol"):
             style="List Bullet" if n=="ul" else "List Number"
             for li in block.find_all("li",recursive=False): doc.add_paragraph(li.get_text(" ",strip=True),style=style)
@@ -101,7 +124,14 @@ def build_pdf(text,path,topic):
         if n=="h1": story.append(Paragraph(escape(txt),styles["PaperTitleX"]))
         elif n=="h2": story.append(Paragraph(escape(txt),styles["Head2X"]))
         elif n in ("h3","h4"): story.append(Paragraph(escape(txt),styles["Head3X"]))
-        elif n=="p": story.append(Paragraph(escape(txt),styles["BodyX"]))
+        elif n=="p":
+            imgs=block.find_all("img")
+            if imgs:
+                for img in imgs:
+                    _,png=resolve_figure(img.get("src",""),topic)
+                    story.append(RLImage(str(png),width=170*mm,height=105*mm,kind="proportional"))
+                    if img.get("alt"): story.append(Paragraph(escape(img.get("alt")),styles["SmallX"]))
+            else: story.append(Paragraph(escape(txt),styles["BodyX"]))
         elif n in ("ul","ol"):
             for i,li in enumerate(block.find_all("li",recursive=False),1):
                 marker="•" if n=="ul" else f"{i}."
@@ -146,6 +176,12 @@ def main():
         build_docx(text,OUT/f"{topic}.docx",topic)
         build_pdf(text,OUT/f"{topic}.pdf",topic)
         supp=OUT/"supplementary"/topic; supp.mkdir(parents=True)
+        figure_dir=supp/"figures"; figure_dir.mkdir(parents=True)
+        figure_sources=[]
+        for image_src in re.findall(r"!\\[[^\\]]*\\]\\(([^)]+)\\)", text):
+            source,_=resolve_figure(image_src,topic)
+            if source not in figure_sources: figure_sources.append(source)
+        for source in figure_sources: shutil.copy2(source,figure_dir/source.name)
         review=report_dir/f"{topic}_REVIEW.md"
         if review.exists(): shutil.copy2(review,supp/review.name)
         (supp/"README.md").write_text(
@@ -156,7 +192,7 @@ def main():
             f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\n"
             "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
         (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\n",encoding="utf-8")
-        rows.append({"id":topic,"source_word_count":words(source_text),"expanded_word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"INCLUDED"})
+        rows.append({"id":topic,"source_word_count":words(source_text),"expanded_word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"INCLUDED","figures_embedded":len(figure_sources)})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
     (OUT/"BUILD_REPORT.json").write_text(json.dumps({
