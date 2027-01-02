@@ -193,3 +193,24 @@ This correction is a software implementation change only. It does not establish 
 - **Global SUV:** `pui89_car/safety.py` now rejects malformed runtime field types for observations and proposals, requires exact boolean integrity and human-review flags, validates evidence references as non-empty strings, and rejects boolean/non-numeric/non-finite confidence values. Regression tests were added in `tests/test_safety.py`. Commits: source `9150a9a28aede1efb14902e1612a98196270a694`; tests `0da93bc53ef1d1f0dca6db4ef59968c54fd42f43`.
 - **NOMAD and Sentinel:** `proposal_requires_human_review` now treats only the literal boolean `False` as a non-physical proposal; malformed values (including `None`, numbers and strings) require human review. Regression tests added in both projects. NOMAD commits: source `528a1983c97eb533033ca429a70c3a57eff98076`, tests `ef4172650dd44c147f7c6174642d96a0ffb13efa`. Sentinel commits: source `72476b31f6bc8f2efb089b414c58ad061c30cb0a`, tests `94c42c86a1bdfa13d7fe17d869c5694a2f9f4aa8`.
 - **Verification:** the updated files were committed to the same isolated branches. These additions have **NOT RUN** status; no Python runner was available and no Actions workflow was dispatched. Existing draft PRs now include these additional commits. No merge or physical validation is implied.
+
+
+## Phase 3 implementation log — 3 January 2027
+
+### Research 12-topic manifest audit hardening
+
+- **Branch:** `execution/phase2-leakage-audit-20270102` (continued; no duplicate branch).
+- **Source:** `research_tools/generate_audit_12topic_dataset.py`
+- **Change:** Added fail-closed portfolio manifest-envelope validation for canonical 12-topic membership, manifest/pipeline versions, strict integer seed/count fields, total record arithmetic, explicit label policy, training/physical-validation boundaries, per-topic canonical paths, SHA-256 hexadecimal syntax, split-count metadata, and structural/semantic audit evidence.
+- **Change:** Per-topic audit now verifies manifest split-record counts and split-group counts against counts recomputed from the actual JSONL rows; malformed hashes and non-integer record-count claims are rejected.
+- **Source commit:** `1b6083cf384f5ac68920133318a36ceddb4abd17`
+- **Regression tests:** Added `research_tools/test_generate_audit_12topic_dataset.py` with seven fail-closed manifest-envelope tests.
+- **Test commit:** `5eaca353995679f5b2293e1f21a8a2b6549a1d6b`
+- **Execution state:** **IMPLEMENTED / NOT RUN**. GitHub file read/write is available, but no local repository checkout or Python command runner is available in this session. No Actions workflow was dispatched because the user's Actions quota is constrained. Do not report tests PASS.
+- **Scientific boundary:** This validates manifest consistency and dataset artifact bookkeeping only. It does not establish scientific validity, novelty, external rights, model performance, simulator fidelity, physical validity or Q1 readiness.
+
+### Phase 3 execution boundary
+
+- Phase 3 work continues on existing isolated branches and draft PRs. No branch has been merged and no default branch changed.
+- AI HOME remains blocked pending authoritative Legacy 40 source recovery; software privacy prechecks still deny capture/frame-path authority and cannot verify physical shutter or hardware inhibit.
+- Product CAD/BOM/MPN/COO and physical validation gates remain external/evidence dependencies. No FreeCAD runtime, supplier verification or hardware test was available in this session.
