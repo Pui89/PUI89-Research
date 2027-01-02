@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+ <rect width="1400" height="760" fill="#f7f9fb"/><rect width="1400" height="120" fill="#24384d"/>
+ <text x="64" y="72" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff">C01 — Coconut appearance groups</text>
+ <rect x="60" y="155" width="1280" height="455" rx="24" fill="#fff" stroke="#d4dde5" stroke-width="3"/>
+ <g><circle cx="245" cy="340" r="74" fill="#8b9b58" stroke="#43512f" stroke-width="5"/><circle cx="410" cy="340" r="74" fill="#c5a66a" stroke="#755a30" stroke-width="5"/><circle cx="575" cy="340" r="74" fill="#6d8050" stroke="#43512f" stroke-width="5"/><path d="M170 285 Q245 220 320 285 M335 285 Q410 220 485 285 M500 285 Q575 220 650 285" fill="none" stroke="#d9e4b3" stroke-width="8"/><rect x="500" y="275" width="150" height="140" fill="#34435a" opacity=".35"/></g>
+ <g font-family="Arial,sans-serif" font-size="25" fill="#31475b" font-weight="600">
+ <text x="105" y="660">O</text><text x="500" y="660">b</text><text x="900" y="660">j</text></g>
+ <g stroke="#9eacb8" stroke-width="2"><path d="M420 640 V685 M830 640 V685"/></g>
+ <rect x="60" y="700" width="1280" height="42" rx="10" fill="#fff0d9" stroke="#d9a35c"/>
+ <text x="700" y="729" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#85521c">SYNTHETIC SCHEMATIC — NOT EMPIRICAL DATA OR MEASURED RESULTS</text>
+ </svg>
