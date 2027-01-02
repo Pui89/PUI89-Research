@@ -17,7 +17,8 @@ Product-specific engineering workflow covering component/datasheet verification,
 ## Q1 full-text research pipeline — free/open and local-first
 
 - [AI-Assisted SLR & Human Verification Standard](docs/q1-publication/PUI89_AI_ASSISTED_SLR_HUMAN_VERIFICATION_STANDARD_20270102.md)
-- [12-Topic SLR Protocols](docs/q1-publication/PUI89_12_TOPIC_SLR_PROTOCOLS_20270102.md) — separate topic-specific review questions, search concepts, scope boundaries, extraction emphasis and novelty tests for C01–M02. **PROTOCOLS DOCUMENTED; searches/reviews not executed.**
+- [12-Topic SLR Protocols](docs/q1-publication/PUI89_12_TOPIC_SLR_PROTOCOLS_20270102.md)
+- [Initial Web Discovery Snapshot — 12 Topics](docs/q1-publication/PUI89_INITIAL_WEB_DISCOVERY_SNAPSHOT_12_TOPICS_20270102.md) — dated candidate leads and topic-specific overlap risks. **DISCOVERY ONLY; not deduplicated, screened, extracted or a systematic review.** — separate topic-specific review questions, search concepts, scope boundaries, extraction emphasis and novelty tests for C01–M02. **PROTOCOLS DOCUMENTED; searches/reviews not executed.**
 - [SLR Audit Ledger Templates](research/slr_templates/) — CSV schemas for search logs, records, deduplication, screening, full text, extraction, references, claims, rights and AI-run logs. **EMPTY TEMPLATES; no review records implied.** — mandatory human-reviewed screening, source-verified extraction, citation integrity, PRISMA audit trail, AI run logging and fail-closed release gates for all 12 canonical topics. **STANDARD DOCUMENTED; topic-level execution remains unverified.**
 
 - [PUI89 Q1 Free Full-Text Research Pipeline](docs/q1-publication/PUI89_Q1_FREE_FULL_TEXT_RESEARCH_PIPELINE_20261224.md) — lawful full-text acquisition, free metadata sources, rights ledger, 12-topic search strategy, systematic-review evidence, manuscript package and Q1 zero-fee verification gates.
