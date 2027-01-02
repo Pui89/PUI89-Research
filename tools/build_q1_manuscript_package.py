@@ -25,7 +25,12 @@ IDS = ["C01","C02","S01","S02","H01","H02","N01","N02","V01","V02","M01","M02"]
 REGISTRY = ROOT / "docs" / "q1-publication" / "PUI89_CANONICAL_12_TOPIC_REGISTRY_20261219.md"
 ADDENDA = ROOT / "tools" / "q1_manuscript_addenda_20270102.json"
 
+def xml_safe(text):
+    # WordprocessingML is XML 1.0; remove forbidden control/surrogate code points.
+    return "".join(ch for ch in text if ch in "\\t\\n\\r" or (ord(ch) >= 0x20 and not (0xD800 <= ord(ch) <= 0xDFFF) and ord(ch) not in (0xFFFE,0xFFFF)))
+
 def html_blocks(text):
+    text = xml_safe(text)
     soup = BeautifulSoup(markdown.markdown(text, extensions=["tables","fenced_code","sane_lists"]), "html.parser")
     return [x for x in soup.contents if isinstance(x, Tag)]
 
@@ -134,7 +139,7 @@ def main():
         if not src.exists(): raise SystemExit(f"Missing canonical manuscript {topic}")
         source_text=src.read_text(encoding="utf-8")
         if not source_text.lstrip().startswith("#"): raise SystemExit(f"Missing title {topic}")
-        text=source_text.rstrip()+"\n\n"+addenda[topic].strip()+"\n"
+        text=xml_safe(source_text.rstrip()+"\n\n"+addenda[topic].strip()+"\n")
         count=words(text)
         if count<1000: raise SystemExit(f"Unexpectedly short manuscript {topic}: {count}")
         (OUT/f"{topic}.md").write_text(text,encoding="utf-8")
