@@ -189,3 +189,13 @@ This addendum extends, and does not overwrite, the 2027-01-02 baseline report. I
 ## E. Expanded local test run
 
 The full pytest suite in the local packaged source snapshot completed with **157 passed, 14 warnings, and 3 subtests passed in 21.60 seconds**. This was a local run, not GitHub Actions. The N01/H02/S01/V01/M01 source modules used for the new experiments were individually checked against current-branch Git blob SHAs; this does not assert that every file in the packaged snapshot is byte-identical to the branch.
+
+## F. V02 freshness-aware asynchronous fusion diagnostic
+
+- Added `research_tools/v02_async_fusion_baselines.py` and four unit tests; local test result: **4 passed**.
+- Executed ten seeds × 3,600 records: **36,000 synthetic V02 records**. All structural/semantic audits and scenario-group split checks passed; held-out group counts were 68–76 per seed.
+- Freshness-aware scalar fusion achieved 96.87% conditional accuracy and 96.86% macro-F1 at 28.32% coverage of all test records; selective risk 3.13%, false-safe 3.14%, false-alarm 3.12%.
+- Synchronous mean scored 97.45% and quality-weighted fusion 97.31% at the same coverage; the proposed freshness-weighted rule did not improve accuracy on this static synthetic task.
+- Under single-sensor dropout or stale timestamp, coverage fell to 9.03%; under a +0.25 sensor bias, coverage was 9.78%. This shows fail-closed abstention with a large coverage cost.
+- The generator has one static latent risk state per record; the KNOWN gate shares the same quality/age/spread thresholds as the fusion gate. No time-varying state, event-time alignment, out-of-order packet processing, dynamic state prediction, real sensor streams or physical vehicle validation were tested.
+- V02 remains **C — SCIENTIFIC HOLD**. The experiment is a freshness-aware scalar fusion diagnostic, not completed asynchronous temporal vehicle-risk estimation. Full evidence is in `evidence/V02_ASYNC_FUSION_DIAGNOSTIC_20270103.md`.
