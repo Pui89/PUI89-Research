@@ -214,3 +214,10 @@ This correction is a software implementation change only. It does not establish 
 - Phase 3 work continues on existing isolated branches and draft PRs. No branch has been merged and no default branch changed.
 - AI HOME remains blocked pending authoritative Legacy 40 source recovery; software privacy prechecks still deny capture/frame-path authority and cannot verify physical shutter or hardware inhibit.
 - Product CAD/BOM/MPN/COO and physical validation gates remain external/evidence dependencies. No FreeCAD runtime, supplier verification or hardware test was available in this session.
+
+
+- **Additional generator protection:** `generate_all()` now refuses to write into a non-empty output directory and rejects boolean/non-integer seed, count and worker arguments. This prevents accidental overwrite of prior run evidence and Python's bool-as-int edge case.
+- **Source commit:** `de1366b42c98e9e41976fe06d0c5506905e1ba79`
+- **Regression tests:** Added checks that a non-empty run directory remains unchanged and boolean seed/worker values are rejected.
+- **Test commit:** `1cc85a1519eb19b640b090d7bebbaaa8591a220c`
+- **Execution state:** IMPLEMENTED / NOT RUN; no local runner and no Actions dispatch.
