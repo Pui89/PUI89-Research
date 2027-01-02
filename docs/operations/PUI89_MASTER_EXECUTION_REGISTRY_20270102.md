@@ -221,3 +221,7 @@ This correction is a software implementation change only. It does not establish 
 - **Regression tests:** Added checks that a non-empty run directory remains unchanged and boolean seed/worker values are rejected.
 - **Test commit:** `1cc85a1519eb19b640b090d7bebbaaa8591a220c`
 - **Execution state:** IMPLEMENTED / NOT RUN; no local runner and no Actions dispatch.
+
+
+- **Test-count correction:** The Research manifest/generator regression file now contains nine test methods in total: seven manifest-envelope cases plus two generator-preservation/type-boundary cases. All nine remain NOT RUN in this session.
+- **PR state read-back:** Draft PR #453 remains open against `main`, unmerged; latest head is `1cc85a1519eb19b640b090d7bebbaaa8591a220c` and the PR reports four changed files.
