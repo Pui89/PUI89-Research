@@ -15,6 +15,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Preformatted
+from pypdf import PdfReader
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,12 +138,12 @@ def main():
         review=report_dir/f"{topic}_REVIEW.md"
         if review.exists(): shutil.copy2(review,supp/review.name)
         (supp/"README.md").write_text(
-            f"# {topic} supplementary material\\n\\n"
+            f"# {topic} supplementary material\n\n"
             "This folder includes the internal reviewer report available at build time. "
             "Underlying source, configurations, evidence and dataset assets remain at their canonical repository paths; "
-            "this package does not claim to duplicate or independently validate them.\\n\\n"
-            f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\\n"
-            "See the master evidence register for evidence states and limitations.\\n",encoding="utf-8")
+            "this package does not claim to duplicate or independently validate them.\n\n"
+            f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\n"
+            "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
         rows.append({"id":topic,"word_count":count,"docx":"GENERATED","pdf":"GENERATED","reviewer_report":"PRESENT" if review.exists() else "MISSING"})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
@@ -155,10 +156,11 @@ def main():
     for topic in IDS:
         Document(OUT/f"{topic}.docx")
         if (OUT/f"{topic}.pdf").stat().st_size<1000: raise SystemExit(f"PDF too small: {topic}")
+        if len(PdfReader(str(OUT/f"{topic}.pdf")).pages)<1: raise SystemExit(f"Unreadable PDF: {topic}")
     manifest=[]
     for p in sorted(OUT.rglob("*")):
         if p.is_file(): manifest.append(f"{digest(p)}  {p.relative_to(OUT).as_posix()}")
-    (OUT/"SHA256SUMS.txt").write_text("\\n".join(manifest)+"\\n",encoding="utf-8")
+    (OUT/"SHA256SUMS.txt").write_text("\n".join(manifest)+"\n",encoding="utf-8")
     zip_path=ROOT/"dist"/"PUI89_12_Paper_Release.zip"
     with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as z:
         for p in sorted(OUT.rglob("*")):

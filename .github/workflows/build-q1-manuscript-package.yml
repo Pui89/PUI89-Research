@@ -1,6 +1,12 @@
 name: PUI89 Build 12 Manuscript Documents
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "papers/q1_12_topic_parallel/**"
+      - "tools/build_q1_manuscript_package.py"
+      - ".github/workflows/build-q1-manuscript-package.yml"
   push:
     branches:
       - gpt/q1-first-H02-N01-full-execution-20270102
@@ -31,7 +37,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install document toolchain
-        run: python -m pip install --disable-pip-version-check markdown beautifulsoup4 python-docx reportlab
+        run: python -m pip install --disable-pip-version-check markdown beautifulsoup4 python-docx reportlab pypdf
       - name: Build and validate DOCX, PDF, supplements, manifest and ZIP
         run: python tools/build_q1_manuscript_package.py
       - name: Upload consolidated release candidate
