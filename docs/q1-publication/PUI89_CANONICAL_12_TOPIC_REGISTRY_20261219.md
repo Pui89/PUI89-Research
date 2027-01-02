@@ -7,6 +7,20 @@
 
 This file is the source of truth for topic ID, product ownership, canonical working title and scope boundary. Companion documents may use shortened display labels, but must preserve the same ID, product and scientific scope. Final manuscript titles remain provisional until G1 literature review and G2 design approval.
 
+## Founder-approved Synthetic-First Portfolio Standard — 2 January 2027
+
+**Scope decision:** All 12 canonical research topics are to be developed and evaluated using synthetic data, including synthetic images and/or synthetic videos where appropriate to each research question. Synthetic data is the intended primary research domain, not a temporary substitute that automatically requires real-image or real-video validation before a paper can be considered complete.
+
+1. Each topic must define its synthetic world, renderer/simulator, parameter ranges, causal observation model, deterministic or independently audited ground-truth rules, and explicit operating envelope.
+2. Validate data integrity, generator determinism, label/GT recomputation, train/validation/test separation at the correct independent unit, leakage resistance, scenario coverage, nuisance/fault coverage, multi-seed reproducibility, baseline fairness, uncertainty and statistical validity.
+3. Keep evaluator-only simulator truth, future state and injected fault labels out of model/planner inputs unless the method explicitly models them as causal observations available at decision time.
+4. Use synthetic-only results to support claims only within the declared synthetic generator/simulator and tested parameter envelope. Do not imply field performance, real-world generalization, physical safety, biological truth or sim-to-real transfer without separate evidence.
+5. Real photographs, real videos, field trials and physical robot tests are optional external-validity extensions unless a specific approved research question or journal claim explicitly requires them. Their absence is not an automatic G4 failure for a synthetic-first paper.
+6. Expert taxonomy certification is not universally mandatory. For rule-generated synthetic labels, document the construct, parameterization, deterministic label function, boundary cases and limitations. Expert review is needed only when the paper claims expert-defined categories, agronomic/clinical semantics, or real-world construct validity.
+7. Do not lower scientific standards: synthetic benchmarks still require credible renderer/simulator assumptions, strong baselines, ablations, robustness, statistical analysis, reproducible artifacts and claim-level novelty review.
+
+This standard applies across all 12 topic IDs and their approved subordinate work packages, including C01, C02-R, C02-S and PSP-C03. It does not merge distinct manuscripts or permit reuse of the same test outcomes as independent evidence.
+
 ## Canonical registry
 
 | ID | Product | Canonical working title | Primary research scope | Primary automatic GT | Explicit boundary |
@@ -63,4 +77,4 @@ At minimum, keep this registry aligned with:
 - `PUI89_MASTER_RESEARCH_COMPLETENESS_MATRIX_20261217.md`
 - `PUI89_RESEARCH_NOVELTY_FRAMEWORK_V4_20261217.md`
 
-**Current gate status:** taxonomy correction documented; G1 remains HOLD for all 12; no topic is cleared for novelty; no training, testing, independent validation or physical validation is implied.
+**Current gate status:** Synthetic-First scope is Founder-approved as of 2 January 2027. G1 remains HOLD for all 12 pending topic-specific novelty evidence. This scope decision does not imply that training, testing or validation has been completed.
