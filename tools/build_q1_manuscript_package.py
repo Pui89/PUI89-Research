@@ -241,7 +241,8 @@ def main():
             f"Canonical manuscript path: papers/q1_12_topic_parallel/{topic}.md\n"
             "See the master evidence register for evidence states and limitations.\n",encoding="utf-8")
         (supp/f"{topic}_EXTENDED_APPENDIX.md").write_text(addenda[topic].strip()+"\n",encoding="utf-8")
-        pdf_pages=len(PdfReader(str(OUT/f"{topic}.pdf")).pages)\n        rows.append({"id":topic,"source_word_count":words(source_text),"main_paper_word_count":count,"supplementary_appendix_word_count":words(addenda[topic]),"docx":"GENERATED","pdf":"GENERATED","pdf_pages":pdf_pages,"page_limit_max":8,"page_limit_status":"PASS" if pdf_pages<=8 else "HOLD","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"SEPARATE_SUPPLEMENT","figures_embedded":len(figure_sources)})
+        pdf_pages=len(PdfReader(str(OUT/f"{topic}.pdf")).pages)
+        rows.append({"id":topic,"source_word_count":words(source_text),"main_paper_word_count":count,"supplementary_appendix_word_count":words(addenda[topic]),"docx":"GENERATED","pdf":"GENERATED","pdf_pages":pdf_pages,"page_limit_max":8,"page_limit_status":"PASS" if pdf_pages<=8 else "HOLD","reviewer_report":"PRESENT" if review.exists() else "MISSING","appendix":"SEPARATE_SUPPLEMENT","figures_embedded":len(figure_sources)})
     reg=PAPER_DIR/"PUI89_12_PAPER_REVIEW_AND_EVIDENCE_REGISTER_20270102.md"
     if reg.exists(): shutil.copy2(reg,OUT/reg.name)
     (OUT/"BUILD_REPORT.json").write_text(json.dumps({
